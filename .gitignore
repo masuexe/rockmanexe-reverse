@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 *.nds
 /exports/
+*.srl
+*.dat
+*.bin
+tmp/
