@@ -1,0 +1,22 @@
+# Rockman EXE Mobile (PoN & LoN) Reverse-Engineering Index
+
+Target titles (NTT DoCoMo DoJa / i-mode Java ME):
+- **PoN** — *Rockman EXE: Phantom of Network* (`JP` `1.00.00`, `EN` fan translation)
+- **LoN** — *Rockman EXE: Legend of Network* (`JP` `1.00.01`, `EN` fan translation)
+
+> **Public Repo Safety**: Never commit `.jar`, `.sp`, `.jam`, `.mld`, `.sav`, or translation text dumps.
+
+## Contents
+
+1. **Formats, ScratchPad TOC, Audio & Capcom i-mode Protocol**:
+   - [formats-and-protocol.md](formats-and-protocol.md) — `.sp` binary TOC, `sdat` PK chunks, CP932 text tables, MFi2/MFi3/MFi5 (Yamaha MA-3/MA-5), Capcom HTTP endpoints (`dataget.php`, `isr.php`, `iexe_score.php`)
+2. **PoN vs LoN Bytecode, Combat Engine & Trance Mechanics**:
+   - [pon-vs-lon-bytecode.md](pon-vs-lon-bytecode.md) — Class/method differences, `Attack`/`Ene`/`Tip`/`Folder` field layout shifts, chip/skill counts, LoN `Trance` (`Arm`) exact frame timeline (`arm_cnt = 1..55` & `100..120`), JP vs EN differences
+3. **DoJa Bytecode Survey Reports** (`surveys/`):
+   - [pon_jp_survey.md](surveys/pon_jp_survey.md) / [pon_survey.md](surveys/pon_survey.md)
+   - [lon_jp_survey.md](surveys/lon_jp_survey.md) / [lon_survey.md](surveys/lon_survey.md)
+4. **Class Symbol Maps** (`symbols/`):
+   - [pon_jp_symbols.toml](symbols/pon_jp_symbols.toml) / [pon_symbols.toml](symbols/pon_symbols.toml)
+   - [lon_jp_symbols.toml](symbols/lon_jp_symbols.toml) / [lon_symbols.toml](symbols/lon_symbols.toml)
+5. **Analysis Tooling**:
+   - `scripts/mobile/survey_doja.py` — Zero-dependency Python 3 DoJa `.jar` / `.sp` / `.jam` bytecode & resource survey generator

@@ -1,8 +1,8 @@
 # rockmanexe-reverse
 
-Shared clean-room ROM reverse-engineering knowledge base, verified symbol tables, and disassembly tooling for **Mega Man Battle Network / Rockman EXE (EXE1–EXE6, EXE5DS)** and **Mega Man Star Force**.
+Shared clean-room ROM reverse-engineering knowledge base, verified symbol tables, and disassembly tooling for **Mega Man Battle Network / Rockman EXE (EXE1–EXE6, EXE5DS)**, **DoJa Mobile (PoN / LoN)**, and **Mega Man Star Force**.
 
-> **Important**: This repository is public and contains **only** clean-room documentation, symbol tables, address maps, and analysis scripts. **Never commit ROM images (`*.gba`, `*.srl`, `*.nds`, `*.dat`), saves (`*.sav`), or copyrighted game assets.**
+> **Important**: This repository is public and contains **only** clean-room documentation, symbol tables, address maps, and analysis scripts. **Never commit ROM images (`*.gba`, `*.srl`, `*.nds`, `*.dat`), DoJa mobile packages (`*.jar`, `*.sp`, `*.jam`, `*.mld`), saves (`*.sav`), or copyrighted game assets.**
 
 ---
 
@@ -14,10 +14,11 @@ Shared clean-room ROM reverse-engineering knowledge base, verified symbol tables
 | `docs/exe4/` | EXE4 (`B4WE`/`B4BE`/`B4WJ`/`B4BJ`) — [rom-map.md](docs/exe4/rom-map.md), [against-exe3.md](docs/exe4/against-exe3.md), [navis.md](docs/exe4/navis.md), [regions.md](docs/exe4/regions.md) |
 | `docs/exe5/` | EXE5 (`BRBE`/`BRKE`/`BRBJ`/`BRKJ`) & EXE5DS — [rom-map.md](docs/exe5/rom-map.md), [regions.md](docs/exe5/regions.md), [ds-map.md](docs/exe5/ds-map.md) |
 | `docs/exe6/` | EXE6 (`BR6E`/`BR5E`/`BR6J`/`BR5J`) — [INDEX](docs/exe6/INDEX.md) & full 21-document `engine/` ROM specification |
+| `docs/mobile/` | DoJa Mobile (*Phantom of Network* / *Legend of Network*) — [INDEX](docs/mobile/INDEX.md), [formats-and-protocol.md](docs/mobile/formats-and-protocol.md), [pon-vs-lon-bytecode.md](docs/mobile/pon-vs-lon-bytecode.md), `surveys/`, `symbols/` |
 | `docs/common/` | Cross-game formats: [asset-formats.md](docs/common/asset-formats.md), [extraction-recipes.md](docs/common/extraction-recipes.md), [navicust.md](docs/common/navicust.md), [patch-cards.md](docs/common/patch-cards.md), [text-rendering.md](docs/common/text-rendering.md), [custom-screen-actions.md](docs/common/custom-screen-actions.md), [versions.md](docs/common/versions.md) |
 | `docs/context/` | ROM manifest, baseline audit, and `exe6f` (`BR6J`) matched battle function ranges |
 | `docs/research/` | Focused research reports (`exe6f` input/buster, Star Force 2/3 custom gauge) |
-| `scripts/` | Reusable analysis tooling, including **`scripts/rom_re.py`** (symbol-aware Thumb disassembler & KB CLI) |
+| `scripts/` | Reusable analysis tooling: **`scripts/rom_re.py`** (GBA Thumb-1 disassembler & KB CLI), **`scripts/mobile/survey_doja.py`** (DoJa `.jar`/`.sp`/`.jam` surveyor) |
 
 ---
 
