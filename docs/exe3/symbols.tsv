@@ -2,7 +2,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02034FC0	A6BE	ram	gEffectObjPool	32x0xC4	verified	docs/exe3/rom-map.md	Pool 4 battle effect objects (32 slots x 0xC4 B)
 0x02037270	A6BE	ram	gActorObjPool	8x0xD4	verified	docs/exe3/rom-map.md	Pool 1 battle actor objects (8 slots x 0xD4 B)
 0x02037920	A6BE	ram	gBattleNaviStats	2x0x40	verified	docs/exe3/rom-map.md	Per-side NaviStats block (0x40 B x side)
-0x020380C0	A6BE	ram	gNavRcyclLastNavi	struct	verified	docs/exe3/chip-audit.md	Global last Navi chip record {eff_id, param, boosted_dmg} written by 0x0800906E
+0x020380C0	A6BE	ram	gNavRcyclLastNavi	struct	verified	docs/exe3/chips.md	Global last Navi chip record {eff_id, param, boosted_dmg} written by 0x0800906E
 0x020389A0	A6BE	ram	gAttackObjPool	32x0xD4	verified	docs/exe3/rom-map.md	Pool 3 battle attack/obstacle objects (32 slots x 0xD4 B)
 0x03005E00	A6BE	iwram	IwramCodeBase	0x17AC B	verified	docs/exe3/rom-map.md	IWRAM hot code copied from 0x08235F00 (US) / 0x08235B00 (JP)
 0x03007020	A6BE	fn	IwramCollisionHitRegister	r0=atk_col,r1=tgt_col	verified	docs/exe3/rom-map.md	Collision & hit registration kernel (per-element buckets, max hit_mod 0..5, dual status bytes)
@@ -23,41 +23,41 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08002CF0	A6BE	fn	SetSpriteFlip	r0=hflip	verified	docs/exe3/extract-map.md	Set sprite horizontal flip
 0x08002DB8	A6BE	fn	RenderSprite_WithSprite	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Render sprite with Shadow::WithSprite
 0x08002E00	A6BE	fn	HideSpriteShadow	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Hide sprite ground shadow
-0x08002F10	A6BE	fn	BattleObjUpdateLoop	-	verified	docs/exe3/chip-audit.md	Main battle object pool update loop (reads pool dispatch ptrs at 0x08002F8C)
-0x08002F8C	A6BE	fn	SpawnActorObj	r0=kind,...	verified	docs/exe3/chip-audit.md	Spawn Pool 1 Actor object (uses 0x0800369C)
-0x0800304C	A6BE	fn	SpawnPool1Obj	r0=kind,...	verified	docs/exe3/chip-audit.md	Spawn Pool 1 Actor object (dispatched via 0x0800369C)
-0x08003084	A6BE	fn	SpawnAttackObj	r0=kind,...	verified	docs/exe3/chip-audit.md	Spawn Pool 3 Attack/Obstacle object (dispatched via 0x080038C4)
-0x080030A0	A6BE	fn	SpawnAttackObjEx	r0=kind,...	verified	docs/exe3/chip-audit.md	Spawn Pool 3 Attack object (extended params)
-0x080030BC	A6BE	fn	SpawnAttackObjChild	r0=kind,...	verified	docs/exe3/chip-audit.md	Spawn child Pool 3 Attack object
-0x080030D8	A6BE	fn	SpawnEffectObj	r0=kind,...	verified	docs/exe3/chip-audit.md	Spawn Pool 4 Effect object (dispatched via 0x08003C18)
-0x080030F4	A6BE	fn	SpawnActorObjEx	r0=kind,...	verified	docs/exe3/chip-audit.md	Spawn Pool 1 Actor object (extended params)
+0x08002F10	A6BE	fn	BattleObjUpdateLoop	-	verified	docs/exe3/chips.md	Main battle object pool update loop (reads pool dispatch ptrs at 0x08002F8C)
+0x08002F8C	A6BE	fn	SpawnActorObj	r0=kind,...	verified	docs/exe3/chips.md	Spawn Pool 1 Actor object (uses 0x0800369C)
+0x0800304C	A6BE	fn	SpawnPool1Obj	r0=kind,...	verified	docs/exe3/chips.md	Spawn Pool 1 Actor object (dispatched via 0x0800369C)
+0x08003084	A6BE	fn	SpawnAttackObj	r0=kind,...	verified	docs/exe3/chips.md	Spawn Pool 3 Attack/Obstacle object (dispatched via 0x080038C4)
+0x080030A0	A6BE	fn	SpawnAttackObjEx	r0=kind,...	verified	docs/exe3/chips.md	Spawn Pool 3 Attack object (extended params)
+0x080030BC	A6BE	fn	SpawnAttackObjChild	r0=kind,...	verified	docs/exe3/chips.md	Spawn child Pool 3 Attack object
+0x080030D8	A6BE	fn	SpawnEffectObj	r0=kind,...	verified	docs/exe3/chips.md	Spawn Pool 4 Effect object (dispatched via 0x08003C18)
+0x080030F4	A6BE	fn	SpawnActorObjEx	r0=kind,...	verified	docs/exe3/chips.md	Spawn Pool 1 Actor object (extended params)
 0x08003150	A6BE	fn	FreeObject	r5=obj	verified	docs/exe3/rom-map.md	Free battle object slot
 0x0800369C	A6BE	table	ActorObjJumpTable	104xptr	verified	docs/exe3/rom-map.md	Pool 1 Actor kind update table (0-indexed; [0]=0x080B02C9 Battle MegaMan)
-0x080038C4	A6BE	table	AttackObjJumpTable	ptr[]	verified	docs/exe3/chip-audit.md	Pool 3 Attack/Obstacle kind update table (used by 0x08003084/30A0/30BC)
-0x08003C18	A6BE	table	EffectObjJumpTable	ptr[]	verified	docs/exe3/chip-audit.md	Pool 4 Effect kind update table (used by 0x080030D8)
+0x080038C4	A6BE	table	AttackObjJumpTable	ptr[]	verified	docs/exe3/chips.md	Pool 3 Attack/Obstacle kind update table (used by 0x08003084/30A0/30BC)
+0x08003C18	A6BE	table	EffectObjJumpTable	ptr[]	verified	docs/exe3/chips.md	Pool 4 Effect kind update table (used by 0x080030D8)
 0x0800590C	A6BE	fn	BattleInit	-	verified	docs/exe3/rom-map.md	Battle initialization (round start ret at 0x080059A8 US / 0x0800593C JP)
 0x080072B8	A6BE	fn	GetStyleByte	-	verified	docs/exe3/rom-map.md	Style byte accessor packed as (style_type << 3) | element
 0x08007558	A6BE	fn	BugStyleBattleInit	-	verified	docs/exe3/notes/bug-style-and-navicust.md	Bug Style battle-start perk/bug roller (2 positive + 1 negative, clears prior NC bugs at 0x08007578..86, 32f drain mask 0x1F at 0x080075B6/BC)
-0x080076EA	A6BE	fn	CheckVirusBreederStatus	-	verified	docs/exe3/chip-audit.md	Checks Virus Breeder capture state for Virus Dimming chips (fam 0x1F)
-0x08007938	A6BE	fn	RecordNavRcyclLastNavi	-	verified	docs/exe3/chip-audit.md	Stores last Navi dimming chip into 0x020380C0 for NavRcycl
-0x08008D00	A6BE	table	DimmingEffectJumpTable	ptr[]	verified	docs/exe3/chip-audit.md	Dimming chip effect jump table (dispatched by 0x08008E54)
-0x08008E54	A6BE	fn	DimmingEffectDispatch	-	verified	docs/exe3/chip-audit.md	Central dimming chip effect dispatcher
-0x08008EA0	A6BE	fn	AntiNaviCheck	-	verified	docs/exe3/chip-audit.md	AntiNavi trap intercept & reverse trigger (pairs with 0x08008F84..0x0800904C)
-0x08008F64	A6BE	fn	NaviSummonAntiNaviStage	-	verified	docs/exe3/chip-audit.md	Navi summon dimming sequence step after initial 20f darken
-0x0800904E	A6BE	fn	NaviSummonDimStart	-	verified	docs/exe3/chip-audit.md	Navi summon dimming start (20f darken screen)
-0x0800906E	A6BE	fn	NaviDimCommonInit	-	verified	docs/exe3/chip-audit.md	Common Navi dimming init; calls 0x08007938 to record NavRcycl slot
-0x080090A8	A6BE	fn	NaviSummonUndim	-	verified	docs/exe3/chip-audit.md	Navi summon undim (20f brighten screen)
-0x080090D2	A6BE	fn	NaviSummonBanner	-	verified	docs/exe3/chip-audit.md	Navi summon 60f chip banner & cut-in window
+0x080076EA	A6BE	fn	CheckVirusBreederStatus	-	verified	docs/exe3/chips.md	Checks Virus Breeder capture state for Virus Dimming chips (fam 0x1F)
+0x08007938	A6BE	fn	RecordNavRcyclLastNavi	-	verified	docs/exe3/chips.md	Stores last Navi dimming chip into 0x020380C0 for NavRcycl
+0x08008D00	A6BE	table	DimmingEffectJumpTable	ptr[]	verified	docs/exe3/chips.md	Dimming chip effect jump table (dispatched by 0x08008E54)
+0x08008E54	A6BE	fn	DimmingEffectDispatch	-	verified	docs/exe3/chips.md	Central dimming chip effect dispatcher
+0x08008EA0	A6BE	fn	AntiNaviCheck	-	verified	docs/exe3/chips.md	AntiNavi trap intercept & reverse trigger (pairs with 0x08008F84..0x0800904C)
+0x08008F64	A6BE	fn	NaviSummonAntiNaviStage	-	verified	docs/exe3/chips.md	Navi summon dimming sequence step after initial 20f darken
+0x0800904E	A6BE	fn	NaviSummonDimStart	-	verified	docs/exe3/chips.md	Navi summon dimming start (20f darken screen)
+0x0800906E	A6BE	fn	NaviDimCommonInit	-	verified	docs/exe3/chips.md	Common Navi dimming init; calls 0x08007938 to record NavRcycl slot
+0x080090A8	A6BE	fn	NaviSummonUndim	-	verified	docs/exe3/chips.md	Navi summon undim (20f brighten screen)
+0x080090D2	A6BE	fn	NaviSummonBanner	-	verified	docs/exe3/chips.md	Navi summon 60f chip banner & cut-in window
 0x080091FC	A6BE	fn	BattleModeStateMachine	11 states	verified	docs/exe3/rom-map.md	Battle flow state machine (states 0x00..0x28; 0x0C = round result)
 0x0800942E	A6BE	fn	BattleRoundEnd	-	verified	docs/exe3/rom-map.md	Round end handler (set win 0x0800946A / loss 0x08009472)
 0x0800B2AE	A6BE	fn	BreakPanel	r0=x,r1=y	verified	docs/exe3/rom-map.md	Break panel to hole
 0x0800B568	A6BE	fn	CrackPanel	r0=x,r1=y	verified	docs/exe3/rom-map.md	Crack panel (or break if already cracked)
-0x0800BF4A	A6BE	fn	IsPanelSolid	r0=x,r1=y->bool	verified	docs/exe3/chip-audit.md	Checks whether panel is non-hole/solid (12/17 Navis abort if user stands on hole)
+0x0800BF4A	A6BE	fn	IsPanelSolid	r0=x,r1=y->bool	verified	docs/exe3/chips.md	Checks whether panel is non-hole/solid (12/17 Navis abort if user stands on hole)
 0x0800C000	A6BE	fn	PanelToCoords	r0=x,r1=y	verified	docs/exe3/rom-map.md	Convert grid (x,y) to pixel coordinates
 0x0800C080	A6BE	fn	CoordsToPanel	r0=px,r1=py	verified	docs/exe3/rom-map.md	Convert pixel coordinates to grid (x,y)
-0x08010B20	A6BE	fn	FillCustomGauge	-	verified	docs/exe3/chip-audit.md	Fills custom gauge immediately (called by FoldrBak 0x080FC50C)
+0x08010B20	A6BE	fn	FillCustomGauge	-	verified	docs/exe3/chips.md	Fills custom gauge immediately (called by FoldrBak 0x080FC50C)
 0x08011444	A6BE	fn	GetChipData	r0=chip_id	verified	docs/exe3/rom-map.md	Return pointer to 0x20-byte ChipDataTable entry
-0x08011454	A6BE	fn	RestoreBattleFolder	-	verified	docs/exe3/chip-audit.md	Reshuffles/restores all 30 folder chips (called by FoldrBak)
+0x08011454	A6BE	fn	RestoreBattleFolder	-	verified	docs/exe3/chips.md	Reshuffles/restores all 30 folder chips (called by FoldrBak)
 0x08011510	A6BE	table	ChipDataTable	385x0x20 B	verified	docs/exe3/rom-map.md	Battle chip metadata table (JP: 0x08011474); +0x06 elem, +0x07 fam, +0x08 sub, +0x0B dim bit 0x40, +0x0C u16 atk
 0x0801497C	A6BE	fn	IsBattlePaused	ret:bool	verified	docs/exe3/rom-map.md	Check if battle simulation is paused/frozen
 0x08022AE4	A6BE	fn	StartCameraShake	r0=amp,r1=ticks	verified	docs/exe3/rom-map.md	Trigger screen shake using RNG2
@@ -70,8 +70,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0804732C	A6BE	fn	SetBattleNaviStatsByte	r0=side,r1=off,r2=val	verified	docs/exe4/against-exe3.md	Writes byte into side's 0x40-byte NaviStats block
 0x0804733A	A6BE	fn	GetBattleNaviStatsByte	r0=side,r1=off->u8	verified	docs/exe4/against-exe3.md	Reads byte from side's 0x40-byte NaviStats block (halfword/signed helpers at 0x08047352/58)
 0x0804735E	A6BE	fn	NaviStatsInit	r0=side	verified	docs/exe3/rom-map.md	Initializes 0x40-byte NaviStats block & applies Style Change bonuses (Guts/Custom/Team/Shadow)
-0x080473E4	A6BE	table	NaviDimParamTable	pair<u8,u8>[]	verified	docs/exe3/chip-audit.md	Navi dimming chip param table for fam 0x14 (sub*2 -> eff_id, param; A3XE: 0x080473CC)
-0x08047494	A6BE	table	VirusDimParamTable	9xpair	verified	docs/exe3/chip-audit.md	9 virus dimming chip summon params (fam 0x1F)
+0x080473E4	A6BE	table	NaviDimParamTable	pair<u8,u8>[]	verified	docs/exe3/chips.md	Navi dimming chip param table for fam 0x14 (sub*2 -> eff_id, param; A3XE: 0x080473CC)
+0x08047494	A6BE	table	VirusDimParamTable	9xpair	verified	docs/exe3/chips.md	9 virus dimming chip summon params (fam 0x1F)
 0x080ACA38	A6BE	fn	CollisionSetup	r5=obj	verified	docs/exe3/rom-map.md	Copies obj+0x2C u16 directly to collision+0x14 (no bit-15 doubling) and sets element from obj+0x17
 0x080ACA90	A6BE	fn	FreeCollision	r5=obj	verified	docs/exe3/rom-map.md	Release object collision record
 0x080ACB48	A6BE	fn	ObjectTakeHit_CheckHP	r5=obj	verified	docs/exe3/rom-map.md	Process hit damage against object HP
@@ -82,67 +82,67 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B02C8	A6BE	fn	BattleMegaManUpdate	r5=obj	verified	docs/exe3/rom-map.md	Actor #0 Battle MegaMan main update entry (Thumb bit +1 = 0x080B02C9)
 0x080B048C	A6BE	fn	BattleMegaManInit	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Battle MegaMan init: sets FirstBar/HubBatc 100HP barrier (ID 8) or Shield Style 10HP green barrier (0x080B04A2..B0)
 0x080B0DA4	A6BE	table	PlayerActionJumpTable	62xptr	verified	docs/exe3/rom-map.md	MegaMan chip action jump table (em00atk, indexed by chip family 0..=61)
-0x080B11E4	A6BE	fn	Action_Cannon	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B11E4` (fam 4 sub 0); Atk #1 `0x080D5D28` var `0x00` (`0x080D5CE4`); MegaMan `0x20`/`0x21`; Arm `0c-01` anim 0 pal 0; Raise FX `0c-01` anim 1 (Eff #0 `0x08`); Spark `1
-0x080B14D2	A6BE	fn	Action_ShotGun	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B14D2` (fam 6 sub 0); Atk #2 `0x080D5E50` (`0x080D5FEA`); Region `0x02` (`long`), `hit_mod=0` (`0x080D5FE2`); Muzzle `0c-1c` anim 0 (`0x1F`); Burst `14-04` anim 0 (`0x
-0x080B15C0	A6BE	fn	Action_MiniBomb	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B15C0` (fam 7 sub 0, count `1` @ `0x080B1604`); Atk #3 `0x080D600C` (`0x080D61D0`); Region `0x01` (`single`, `0x080D61C0`), `hit_mod=0`; Sprite `0c-02` anim 0->1 pal 0
-0x080B16CE	A6BE	fn	Action_AirSwrd	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B16CE` (fam 8 sub 8); Atk #6 `0x080D6664` (`0x080D65CC[8]`: `0c-0c` anim 0, `reg=0x04`, `hit_mod=0`, `extra=1`) + 3× Atk #0x1E `0x080D9078` (`0x080D926C`, `r4=0x80`, `
-0x080B1968	A6BE	fn	Action_ShockWav	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B1968` (fam 10 sub 0); Atk #8 `0x080D68E4` (`0x080D6A7A`, table `0x080D68A0[0]`: `step=15t`, `col_self=0x01`, `hit_mod=3`); MegaMan `0x24`->`0x25` + `0c-07` anim 0->1;
-0x080B1AA6	A6BE	fn	PlayerAction_DimmingChip	r5=obj	verified	docs/exe3/chip-audit.md	Player action handler for fam=12 dimming chips
-0x080B1AF0	A6BE	table	DimmingChipParamTable	pair<u8,u8>[]	verified	docs/exe3/chip-audit.md	Dimming chip param table for fam 0x0C (sub*2 -> eff_id, param; A3XE: 0x080B1BE0)
+0x080B11E4	A6BE	fn	Action_Cannon	r5=obj	verified	docs/exe3/chips.md	Action `0x080B11E4` (fam 4 sub 0); Atk #1 `0x080D5D28` var `0x00` (`0x080D5CE4`); MegaMan `0x20`/`0x21`; Arm `0c-01` anim 0 pal 0; Raise FX `0c-01` anim 1 (Eff #0 `0x08`); Spark `1
+0x080B14D2	A6BE	fn	Action_ShotGun	r5=obj	verified	docs/exe3/chips.md	Action `0x080B14D2` (fam 6 sub 0); Atk #2 `0x080D5E50` (`0x080D5FEA`); Region `0x02` (`long`), `hit_mod=0` (`0x080D5FE2`); Muzzle `0c-1c` anim 0 (`0x1F`); Burst `14-04` anim 0 (`0x
+0x080B15C0	A6BE	fn	Action_MiniBomb	r5=obj	verified	docs/exe3/chips.md	Action `0x080B15C0` (fam 7 sub 0, count `1` @ `0x080B1604`); Atk #3 `0x080D600C` (`0x080D61D0`); Region `0x01` (`single`, `0x080D61C0`), `hit_mod=0`; Sprite `0c-02` anim 0->1 pal 0
+0x080B16CE	A6BE	fn	Action_AirSwrd	r5=obj	verified	docs/exe3/chips.md	Action `0x080B16CE` (fam 8 sub 8); Atk #6 `0x080D6664` (`0x080D65CC[8]`: `0c-0c` anim 0, `reg=0x04`, `hit_mod=0`, `extra=1`) + 3× Atk #0x1E `0x080D9078` (`0x080D926C`, `r4=0x80`, `
+0x080B1968	A6BE	fn	Action_ShockWav	r5=obj	verified	docs/exe3/chips.md	Action `0x080B1968` (fam 10 sub 0); Atk #8 `0x080D68E4` (`0x080D6A7A`, table `0x080D68A0[0]`: `step=15t`, `col_self=0x01`, `hit_mod=3`); MegaMan `0x24`->`0x25` + `0c-07` anim 0->1;
+0x080B1AA6	A6BE	fn	PlayerAction_DimmingChip	r5=obj	verified	docs/exe3/chips.md	Player action handler for fam=12 dimming chips
+0x080B1AF0	A6BE	table	DimmingChipParamTable	pair<u8,u8>[]	verified	docs/exe3/chips.md	Dimming chip param table for fam 0x0C (sub*2 -> eff_id, param; A3XE: 0x080B1BE0)
 0x080B1FB6	A6BE	fn	InvisActionHandler	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Shared Invis chip & Shadow Style Invis charge-shot handler; spawns Effect 0x00 table[0x13] = 0c-06 anim 0 pal 0 (16t)
-0x080B22DC	A6BE	fn	Action_PanlOut1	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B22DC` (fam 22 sub 0); Atk #7 `0x080D684C` (`r4=0x090A0901`, `r7=1`); Break `0x0800B610`; MegaMan `0x24`->`0x25` + `0c-07` anim 0->1; Break FX `14-02` anim 1 (`0x15`);
-0x080B23FC	A6BE	fn	Action_Z_Canon1	r5=obj	verified	docs/exe3/chip-audit.md	Fam 23 `0x080B23FC`, Zeta table `0x080B2450` (`0x16E`, 300t), Timer `0x080B5444`, A-reuse `0x080B4750`, Cannon `0x080B1218`→`0x080D8158` (`AttackObj[0x15]` `0x080D8018`). Sprite: `
-0x080B24B0	A6BE	fn	Action_H_Burst	r5=obj	verified	docs/exe3/chip-audit.md	Fam 24 `0x080B24B0`, `AttackObj[0x14]` `0x080D7E92`, count `0x080D7E90[0]=5`. SimpleFx `0x18` muzzle, region fx `0x17`. SFX: **`0x7D`** (`cannon`), NOT `0x74`/`0x76`.
-0x080B2558	A6BE	fn	Action_AirShot1	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B2558` (fam 25 sub 0); Atk #1 `0x080D5D28` var `0x0C` (`0x080D5D14`: `col_self=0x07` knockback, `hit_mod=4`, spark `0x0B`); MegaMan `0x38` (10t, fire tick 2); Arm `0c-
-0x080B25F2	A6BE	fn	Action_GutPunch	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B25F2` (fam 26 sub 0); Cmd `0x080B269C`->Atk #0x1A `0x080D89D8` var 2; Base `0x080B27FE`->Atk #7 (`r4=0x07020901`, `hit_mod=4`); MegaMan `0x2B` (base) / `0x2C` (cmd); 
+0x080B22DC	A6BE	fn	Action_PanlOut1	r5=obj	verified	docs/exe3/chips.md	Action `0x080B22DC` (fam 22 sub 0); Atk #7 `0x080D684C` (`r4=0x090A0901`, `r7=1`); Break `0x0800B610`; MegaMan `0x24`->`0x25` + `0c-07` anim 0->1; Break FX `14-02` anim 1 (`0x15`);
+0x080B23FC	A6BE	fn	Action_Z_Canon1	r5=obj	verified	docs/exe3/chips.md	Fam 23 `0x080B23FC`, Zeta table `0x080B2450` (`0x16E`, 300t), Timer `0x080B5444`, A-reuse `0x080B4750`, Cannon `0x080B1218`→`0x080D8158` (`AttackObj[0x15]` `0x080D8018`). Sprite: `
+0x080B24B0	A6BE	fn	Action_H_Burst	r5=obj	verified	docs/exe3/chips.md	Fam 24 `0x080B24B0`, `AttackObj[0x14]` `0x080D7E92`, count `0x080D7E90[0]=5`. SimpleFx `0x18` muzzle, region fx `0x17`. SFX: **`0x7D`** (`cannon`), NOT `0x74`/`0x76`.
+0x080B2558	A6BE	fn	Action_AirShot1	r5=obj	verified	docs/exe3/chips.md	Action `0x080B2558` (fam 25 sub 0); Atk #1 `0x080D5D28` var `0x0C` (`0x080D5D14`: `col_self=0x07` knockback, `hit_mod=4`, spark `0x0B`); MegaMan `0x38` (10t, fire tick 2); Arm `0c-
+0x080B25F2	A6BE	fn	Action_GutPunch	r5=obj	verified	docs/exe3/chips.md	Action `0x080B25F2` (fam 26 sub 0); Cmd `0x080B269C`->Atk #0x1A `0x080D89D8` var 2; Base `0x080B27FE`->Atk #7 (`r4=0x07020901`, `hit_mod=4`); MegaMan `0x2B` (base) / `0x2C` (cmd); 
 0x080B2AD4	A6BE	fn	PlasmaChipAction	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Plasma1-3 player chip action (spawns EleBall obstacle 04-23 via 0x080D938E)
-0x080B2F62	A6BE	fn	Action_DashAtk	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B2F62` (fam 33 sub 0); Atk #7 `0x080D684C` (`r4=0x01020901`, `hit_mod=3`); MegaMan `0x28` (30t)->`0x29` (7t)->`0x2A` (dash)->`0x0A` (return); Attachment `0c-1e` anim `
-0x080B31BA	A6BE	fn	Action_Hammer	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B31BA` (fam 34 sub 0); Atk #7 `0x080D684C` (`r4=0x1B020901`, `hit_mod=3`, `z=0`); MegaMan `0x24` (32t, strike tick 16)->`0x25` (5t); Arm `0c-13` anim `0`->`1` pal 0; S
-0x080B3F14	A6BE	fn	Action_Wave	r5=obj	verified	docs/exe3/chip-audit.md	Action `0x080B3F14` (fam 51 sub 0, elem `3`=Aqua); 3× Atk #0x6B `0x080E35DA` (`0x080E3782`, `step=0x14`=20t, stops if `[col+1]==0`, `col_self=0x01`, `col_target=0x03`, `hit_mod=3`)
+0x080B2F62	A6BE	fn	Action_DashAtk	r5=obj	verified	docs/exe3/chips.md	Action `0x080B2F62` (fam 33 sub 0); Atk #7 `0x080D684C` (`r4=0x01020901`, `hit_mod=3`); MegaMan `0x28` (30t)->`0x29` (7t)->`0x2A` (dash)->`0x0A` (return); Attachment `0c-1e` anim `
+0x080B31BA	A6BE	fn	Action_Hammer	r5=obj	verified	docs/exe3/chips.md	Action `0x080B31BA` (fam 34 sub 0); Atk #7 `0x080D684C` (`r4=0x1B020901`, `hit_mod=3`, `z=0`); MegaMan `0x24` (32t, strike tick 16)->`0x25` (5t); Arm `0c-13` anim `0`->`1` pal 0; S
+0x080B3F14	A6BE	fn	Action_Wave	r5=obj	verified	docs/exe3/chips.md	Action `0x080B3F14` (fam 51 sub 0, elem `3`=Aqua); 3× Atk #0x6B `0x080E35DA` (`0x080E3782`, `step=0x14`=20t, stops if `[col+1]==0`, `col_self=0x01`, `col_target=0x03`, `hit_mod=3`)
 0x080B5544	A6BE	fn	ChargeShotInitHelper	r5=obj	verified	docs/exe3/rom-map.md	Sets MegaMan charge shot chip ID (obj+0x66) & power by style/element/charge level (table 0x080B5980)
 0x080B5700	A6BE	fn	CleanupPlayerAttachments	r5=obj	verified	docs/exe3/rom-map.md	Cleanup player weapon/effect attachments
-0x080B5712	A6BE	fn	EnforceSingleObstacle	-	verified	docs/exe3/chip-audit.md	Single-obstacle-per-field replacement rule (used by Fanfare/Discord/Timpani etc.)
+0x080B5712	A6BE	fn	EnforceSingleObstacle	-	verified	docs/exe3/chips.md	Single-obstacle-per-field replacement rule (used by Fanfare/Discord/Timpani etc.)
 0x080B572A	A6BE	fn	PlayerInterruptCleanup	r5=obj	verified	docs/exe3/rom-map.md	Cleanup player state when interrupted/flinched
 0x080B57C4	A6BE	fn	EndPlayerChipAction_Lockout	r5=obj	verified	docs/exe3/rom-map.md	End chip action and clear lockout/return to idle
-0x080B595C	A6BE	fn	CheckDarkHoleOrLicense	->bool	verified	docs/exe3/chip-audit.md	Dark chip gate: checks active DarkHole on field or DarkLicense NC program (DarkAura/Bass/Bass+/Serenade)
-0x080B6790	A6BE	fn	Actor_FlashMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=0`, `eff=0x06`, `param=0`; Dim `0x080F9099` -> Spawn `0x080B6A58` -> Actor `0x03` `0x080B6791`; Hitbox `0x080B6944` (`0x080D684C`, `r4=0x1F130385/84`, `r7=0x1000`); Paralyze `
+0x080B595C	A6BE	fn	CheckDarkHoleOrLicense	->bool	verified	docs/exe3/chips.md	Dark chip gate: checks active DarkHole on field or DarkLicense NC program (DarkAura/Bass/Bass+/Serenade)
+0x080B6790	A6BE	fn	Actor_FlashMan	r5=obj	verified	docs/exe3/chips.md	`sub=0`, `eff=0x06`, `param=0`; Dim `0x080F9099` -> Spawn `0x080B6A58` -> Actor `0x03` `0x080B6791`; Hitbox `0x080B6944` (`0x080D684C`, `r4=0x1F130385/84`, `r7=0x1000`); Paralyze `
 0x080B6A74	A6BE	fn	Actor04_RollAndBigHeart	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Shared Roll V1-V3 & BigHeart PA Actor #0x04 (37t sky teleport, 24f anim 4 whip, spawns RollHeart #0x16)
-0x080B6F0C	A6BE	table	RollHealHalfTable	u8[3]	verified	docs/exe3/chip-audit.md	Roll V1-V3 half-heal values [15, 25, 40], doubled at 0x080D8252 -> 30/50/80 HP
-0x080B8EA4	A6BE	fn	Actor_GutsMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=8`, `eff=0x09`, `param=0`; Dim `0x080F92F9` -> Spawn `0x080B9190` -> Actor `0x0A` `0x080B8EA5`; Wave spawner `0x080B9148` -> `GutsWave` `0x1B` `0x080D8AFD` (panel crack `0x080
-0x080BADBC	A6BE	fn	Actor_BeastMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=13`, `eff=0x0A`, `param=0`; Dim `0x080F9391` -> Spawn `0x080BB0AA` -> Actor `0x10` `0x080BADBD`; `BeastClaw` `0x21` `0x080D9625` (table `0x080D96FC`, hitbox `0x080D9900`, `r4=
-0x080BC240	A6BE	fn	Actor_BubblMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=18`, `eff=0x0E`, `param=0`; Dim `0x080F96B5` -> Spawn `0x080BC58E` -> Actor `0x14` `0x080BC241`; Shot count `0x080BC3EE` (`0+6=6` shots); `BubblShot` `0x28` `0x080DACBD` (`vx=
-0x080BC3EE	A6BE	fn	Actor_BubblMan	r5=obj	verified	docs/exe3/chip-audit.md	BubblMan V1-V5 actor: fixed tier+6 (6..10) straight bubbles, NO low-HP bonus
-0x080BE2C0	A6BE	fn	Actor_MetalMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
-0x080C0E60	A6BE	fn	Actor_DesrtMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FA974` (sub 28, eff `0x1F`, p=0) -> Actor `0x28` `0x080C0E60` -> Atk `0x4B` `0x080DF428`. Spr: `08-03` (Navi anim 3/0-2/1, Fists anim 9/10->6/7, shadow ON). SFX: `0x11B`,
-0x080C2388	A6BE	fn	Actor_PlantMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=33`, `eff=0x27`, `param=0`; Dim `0x080FB2C5` -> Spawn `0x080C25F4` -> Actor `0x2E` `0x080C2389`; Vines `0x080C2610` (`EffectObj 0x17` `0x080EF804`), Aura `EffectObj 0x15` `0x0
-0x080C4F00	A6BE	fn	Actor_DrillMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
-0x080C6038	A6BE	fn	Actor_FlamMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB550` (sub 43, eff `0x2A`, p=0) -> Actor `0x3B` `0x080C6038` -> Atk `0x6A` `0x080E344C`, Eff `0x1D`/`0x1E` `0x080EFE00`/`0x080EFF20`. Spr: `08-05` (anim 0/3/4/6/5 + 7,21
-0x080C8304	A6BE	fn	Actor_KingMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
-0x080C9B78	A6BE	fn	Actor_Punk	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
-0x080CC7F0	A6BE	fn	Actor_MistMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=54`, `eff=0x3D`, `param=0`; Dim `0x080FCEC9` -> Spawn `0x080CCA00` -> Actor `0x4E` `0x080CC7F1`; Ghost spawner `0x080CCA1C` -> `MistGhost` `0x85` `0x080E7ABD`; Hitbox `0x080E7
-0x080CDDC0	A6BE	fn	Actor_BowlMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=59`, `eff=0x40`, `param=0`; Dim `0x080FD221` -> Spawn `0x080CE000` -> Actor `0x52` `0x080CDDC1`; Pin loop `0x080CE01C` -> `BowlPin` `0x8A` `0x080E85F5` -> `FlyingPin` `0x89` `
-0x080D18F0	A6BE	fn	Actor_ProtoMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=64`, `eff=0x44`, `param=0`; Dim `0x080FD621` -> Spawn `0x080D1D28` -> Actor `0x5A` `0x080D18F1`; Target PvE `0x080D1BEC` / PvP `0x080D1CA4`; Hitbox `0x080D1B28` (`r4=0x2B2CFE0
-0x080D1D44	A6BE	fn	Actor_DarkMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
-0x080D391C	A6BE	fn	Actor_JapanMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
-0x080D5CBC	A6BE	fn	SpawnWeaponAttachment	r5=obj	verified	docs/exe3/chip-audit.md	Spawn MegaMan 0c-xx weapon attachment effect
-0x080D5D5E	A6BE	fn	AttackObj01_Projectile	r5=obj	verified	docs/exe3/chip-audit.md	Standard fast projectile (Cannon etc.): 1 panel/frame
-0x080D65CC	A6BE	table	SwordRegionTable	rows	verified	docs/exe3/chip-audit.md	Sword hit region table (row 12 GaiaBlad = region 0x02 = 2x1 Long)
-0x080D6C08	A6BE	table	MeteorRockParamTable	rows	verified	docs/exe3/chip-audit.md	RndmMetr/HoleMetr/ShotMetr table; HoleMetr r7[5]=0 (does NOT crack/break panels)
+0x080B6F0C	A6BE	table	RollHealHalfTable	u8[3]	verified	docs/exe3/chips.md	Roll V1-V3 half-heal values [15, 25, 40], doubled at 0x080D8252 -> 30/50/80 HP
+0x080B8EA4	A6BE	fn	Actor_GutsMan	r5=obj	verified	docs/exe3/chips.md	`sub=8`, `eff=0x09`, `param=0`; Dim `0x080F92F9` -> Spawn `0x080B9190` -> Actor `0x0A` `0x080B8EA5`; Wave spawner `0x080B9148` -> `GutsWave` `0x1B` `0x080D8AFD` (panel crack `0x080
+0x080BADBC	A6BE	fn	Actor_BeastMan	r5=obj	verified	docs/exe3/chips.md	`sub=13`, `eff=0x0A`, `param=0`; Dim `0x080F9391` -> Spawn `0x080BB0AA` -> Actor `0x10` `0x080BADBD`; `BeastClaw` `0x21` `0x080D9625` (table `0x080D96FC`, hitbox `0x080D9900`, `r4=
+0x080BC240	A6BE	fn	Actor_BubblMan	r5=obj	verified	docs/exe3/chips.md	`sub=18`, `eff=0x0E`, `param=0`; Dim `0x080F96B5` -> Spawn `0x080BC58E` -> Actor `0x14` `0x080BC241`; Shot count `0x080BC3EE` (`0+6=6` shots); `BubblShot` `0x28` `0x080DACBD` (`vx=
+0x080BC3EE	A6BE	fn	Actor_BubblMan	r5=obj	verified	docs/exe3/chips.md	BubblMan V1-V5 actor: fixed tier+6 (6..10) straight bubbles, NO low-HP bonus
+0x080BE2C0	A6BE	fn	Actor_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
+0x080C0E60	A6BE	fn	Actor_DesrtMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FA974` (sub 28, eff `0x1F`, p=0) -> Actor `0x28` `0x080C0E60` -> Atk `0x4B` `0x080DF428`. Spr: `08-03` (Navi anim 3/0-2/1, Fists anim 9/10->6/7, shadow ON). SFX: `0x11B`,
+0x080C2388	A6BE	fn	Actor_PlantMan	r5=obj	verified	docs/exe3/chips.md	`sub=33`, `eff=0x27`, `param=0`; Dim `0x080FB2C5` -> Spawn `0x080C25F4` -> Actor `0x2E` `0x080C2389`; Vines `0x080C2610` (`EffectObj 0x17` `0x080EF804`), Aura `EffectObj 0x15` `0x0
+0x080C4F00	A6BE	fn	Actor_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
+0x080C6038	A6BE	fn	Actor_FlamMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB550` (sub 43, eff `0x2A`, p=0) -> Actor `0x3B` `0x080C6038` -> Atk `0x6A` `0x080E344C`, Eff `0x1D`/`0x1E` `0x080EFE00`/`0x080EFF20`. Spr: `08-05` (anim 0/3/4/6/5 + 7,21
+0x080C8304	A6BE	fn	Actor_KingMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
+0x080C9B78	A6BE	fn	Actor_Punk	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
+0x080CC7F0	A6BE	fn	Actor_MistMan	r5=obj	verified	docs/exe3/chips.md	`sub=54`, `eff=0x3D`, `param=0`; Dim `0x080FCEC9` -> Spawn `0x080CCA00` -> Actor `0x4E` `0x080CC7F1`; Ghost spawner `0x080CCA1C` -> `MistGhost` `0x85` `0x080E7ABD`; Hitbox `0x080E7
+0x080CDDC0	A6BE	fn	Actor_BowlMan	r5=obj	verified	docs/exe3/chips.md	`sub=59`, `eff=0x40`, `param=0`; Dim `0x080FD221` -> Spawn `0x080CE000` -> Actor `0x52` `0x080CDDC1`; Pin loop `0x080CE01C` -> `BowlPin` `0x8A` `0x080E85F5` -> `FlyingPin` `0x89` `
+0x080D18F0	A6BE	fn	Actor_ProtoMan	r5=obj	verified	docs/exe3/chips.md	`sub=64`, `eff=0x44`, `param=0`; Dim `0x080FD621` -> Spawn `0x080D1D28` -> Actor `0x5A` `0x080D18F1`; Target PvE `0x080D1BEC` / PvP `0x080D1CA4`; Hitbox `0x080D1B28` (`r4=0x2B2CFE0
+0x080D1D44	A6BE	fn	Actor_DarkMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
+0x080D391C	A6BE	fn	Actor_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
+0x080D5CBC	A6BE	fn	SpawnWeaponAttachment	r5=obj	verified	docs/exe3/chips.md	Spawn MegaMan 0c-xx weapon attachment effect
+0x080D5D5E	A6BE	fn	AttackObj01_Projectile	r5=obj	verified	docs/exe3/chips.md	Standard fast projectile (Cannon etc.): 1 panel/frame
+0x080D65CC	A6BE	table	SwordRegionTable	rows	verified	docs/exe3/chips.md	Sword hit region table (row 12 GaiaBlad = region 0x02 = 2x1 Long)
+0x080D6C08	A6BE	table	MeteorRockParamTable	rows	verified	docs/exe3/chips.md	RndmMetr/HoleMetr/ShotMetr table; HoleMetr r7[5]=0 (does NOT crack/break panels)
 0x080D8180	A6BE	fn	AttackObj16_RollHeart	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	RollHeart falling heal object (54t fall, raw-heals 30/50/80/300 HP; doubles 0x080B6F0C at 0x080D8252)
 0x080D9288	A6BE	fn	AttackObj_PlasmaSpark	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Plasma1-3 15t electric spark (10-07, Shadow::WithSprite at z=0, panel highlight)
 0x080D938E	A6BE	fn	AttackObj_PlasmaBall	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Plasma1-3 Class-1 Null-body EleBall obstacle (04-23, Shadow::Ground, anim 1)
-0x080DF428	A6BE	fn	Atk_DesrtMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FA974` (sub 28, eff `0x1F`, p=0) -> Actor `0x28` `0x080C0E60` -> Atk `0x4B` `0x080DF428`. Spr: `08-03` (Navi anim 3/0-2/1, Fists anim 9/10->6/7, shadow ON). SFX: `0x11B`,
-0x080E1E78	A6BE	fn	Atk_DrillMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
-0x080E26EC	A6BE	fn	Atk_DrillMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
-0x080E293C	A6BE	fn	Atk_DrillMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
-0x080E344C	A6BE	fn	Atk_FlamMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB550` (sub 43, eff `0x2A`, p=0) -> Actor `0x3B` `0x080C6038` -> Atk `0x6A` `0x080E344C`, Eff `0x1D`/`0x1E` `0x080EFE00`/`0x080EFF20`. Spr: `08-05` (anim 0/3/4/6/5 + 7,21
-0x080E37B0	A6BE	fn	Atk_DarkMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
-0x080E40F4	A6BE	fn	AttackObj_WaveLine	r5=obj	verified	docs/exe3/chip-audit.md	Wave/RedWave/MudWave: does NOT modify terrain; MudWave uses hit_mod=1 (no flash)
-0x080E4C20	A6BE	fn	Atk_KingMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
-0x080E557C	A6BE	fn	Atk_Punk	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
-0x080E5DF4	A6BE	fn	Atk_Punk	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
-0x080EA5B8	A6BE	fn	Atk_DarkMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
-0x080EA75C	A6BE	fn	Atk_DarkMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
+0x080DF428	A6BE	fn	Atk_DesrtMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FA974` (sub 28, eff `0x1F`, p=0) -> Actor `0x28` `0x080C0E60` -> Atk `0x4B` `0x080DF428`. Spr: `08-03` (Navi anim 3/0-2/1, Fists anim 9/10->6/7, shadow ON). SFX: `0x11B`,
+0x080E1E78	A6BE	fn	Atk_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
+0x080E26EC	A6BE	fn	Atk_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
+0x080E293C	A6BE	fn	Atk_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
+0x080E344C	A6BE	fn	Atk_FlamMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB550` (sub 43, eff `0x2A`, p=0) -> Actor `0x3B` `0x080C6038` -> Atk `0x6A` `0x080E344C`, Eff `0x1D`/`0x1E` `0x080EFE00`/`0x080EFF20`. Spr: `08-05` (anim 0/3/4/6/5 + 7,21
+0x080E37B0	A6BE	fn	Atk_DarkMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
+0x080E40F4	A6BE	fn	AttackObj_WaveLine	r5=obj	verified	docs/exe3/chips.md	Wave/RedWave/MudWave: does NOT modify terrain; MudWave uses hit_mod=1 (no flash)
+0x080E4C20	A6BE	fn	Atk_KingMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
+0x080E557C	A6BE	fn	Atk_Punk	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
+0x080E5DF4	A6BE	fn	Atk_Punk	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
+0x080EA5B8	A6BE	fn	Atk_DarkMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
+0x080EA75C	A6BE	fn	Atk_DarkMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
 0x080EDB88	A6BE	table	SimpleEffectSpriteTable	entries	verified	docs/exe3/notes/style-change-and-barriers.md	Effect 0x00 sprite/anim lookup table (entry 0x13 = Invis 0c-06 anim 0 pal 0)
 0x080EDCD8	A6BE	fn	Effect00_SimpleFx	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Generic one-shot sprite effect object (reads 0x080EDB88 table)
 0x080EDD90	A6BE	fn	SpawnSimpleEffect	r1=x,r2=y,r3=z,r4=row_and_side	verified	docs/exe3/notes/style-change-and-barriers.md	Spawns Pool 4 Effect 0x00 (SimpleFx) using 0x080EDB88 row index in r4
@@ -150,45 +150,45 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EDF3A	A6BE	fn	SpawnExplosionFX	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Spawn explosion visual effect
 0x080EDFF4	A6BE	table	BarrierVisualTable	entries	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier/Aura visual anim table (0c-04 anim 4 has +0x04=0 -> instant despawn at 0x080EE1C0)
 0x080EE198	A6BE	fn	BarrierVisualUpdate	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier visual lifecycle (destroys immediately at 0x080EE1C0 when down_anim==0)
-0x080EE9E4	A6BE	fn	Eff_JapanMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
-0x080EEFDC	A6BE	fn	Eff_MetalMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
-0x080EFBA0	A6BE	fn	Eff_DrillMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
-0x080F8A20	A6BE	fn	Dim_panlgrab	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0` `0x080F8A20` → AtkObj `0x0B`. Spr `0c-0e` anim 0; SFX `0x78` (drop), `0x79` (land).
-0x080F8CB8	A6BE	fn	Dim_rockcube	r5=obj	verified	docs/exe3/chip-audit.md	Dim `2` `0x080F8CB8` (place SFX `0x93`) → AtkObj `0x12` `0x080D7AA6`, table `0x080D7A88` row 1 (`anim=2 dmg=200 hp=200 life=6000`). Spr **`10-08`** anim 2; SFX **`0x93`** (place), 
-0x080F8D80	A6BE	fn	Dim_mole1	r5=obj	verified	docs/exe3/chip-audit.md	Dim `3` `0x080F8D80`, durations `0x080F8E10` (`480/720/960`), status `0x080B580C` (bit `0x80` submerged only). FX **`0c-14`** anim 0 (`0x25`); SFX `0x91`.
-0x080F8E48	A6BE	fn	Dim_repair	r5=obj	verified	docs/exe3/chip-audit.md	Dim `4` `0x080F8E48` → EffObj `0x07` `0x080EE3EC`, table `0x080EE34C` row 0 (`panel=2 mode=0`, req `0x0`/`0x20`, forbid `0x8020`/`0x8000`). 64t flicker; SFX **`0x10E`** (tick), **`
-0x080F8F3C	A6BE	fn	Dim_wind	r5=obj	verified	docs/exe3/chip-audit.md	Dim `5` `0x080F8F3C` → AtkObj `0x2D` `0x080DB4F4`, table `0x080DB4EC` row 0 (`hp=80`), wind EffObj `0x0B` `0x080EEAD2`, push AtkObj `0x1E` `0x080D926C`. Spr **`04-0b`** pal 0; SFX 
-0x080F9098	A6BE	fn	Dim_FlashMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=0`, `eff=0x06`, `param=0`; Dim `0x080F9099` -> Spawn `0x080B6A58` -> Actor `0x03` `0x080B6791`; Hitbox `0x080B6944` (`0x080D684C`, `r4=0x1F130385/84`, `r7=0x1000`); Paralyze `
-0x080F9130	A6BE	fn	Dim_Roll	r5=obj	verified	docs/exe3/chip-audit.md	`sub=5`, `eff=0x07`, `param=0`; Dim `0x080F9131` -> Spawn `0x080B7068` -> Actor `0x04` `0x080B6A75`; Target `0x080B6F22`; Hitbox `0x080B7020` (`r4=0x12130801`, `r7=3`, 3 hits @ 10f
-0x080F92F8	A6BE	fn	Dim_GutsMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=8`, `eff=0x09`, `param=0`; Dim `0x080F92F9` -> Spawn `0x080B9190` -> Actor `0x0A` `0x080B8EA5`; Wave spawner `0x080B9148` -> `GutsWave` `0x1B` `0x080D8AFD` (panel crack `0x080
-0x080F9390	A6BE	fn	Dim_BeastMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=13`, `eff=0x0A`, `param=0`; Dim `0x080F9391` -> Spawn `0x080BB0AA` -> Actor `0x10` `0x080BADBD`; `BeastClaw` `0x21` `0x080D9625` (table `0x080D96FC`, hitbox `0x080D9900`, `r4=
-0x080F96B4	A6BE	fn	Dim_BubblMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=18`, `eff=0x0E`, `param=0`; Dim `0x080F96B5` -> Spawn `0x080BC58E` -> Actor `0x14` `0x080BC241`; Shot count `0x080BC3EE` (`0+6=6` shots); `BubblShot` `0x28` `0x080DACBD` (`vx=
-0x080F9A90	A6BE	fn	Dim_timebomb	r5=obj	verified	docs/exe3/chip-audit.md	Dim `18` `0x080F9A90` (HP table `0x080F9BEC`: `0x32`=50) → AtkObj `0x29` `0x080DADF8`, countdown `0x080DAF06..0x080DAFB6`, explode `0x080DAFBC` (`0x080DB04C`: `0x01020282`/`0x01020
-0x080F9C20	A6BE	fn	Dim_mine	r5=obj	verified	docs/exe3/chip-audit.md	Dim `19` `0x080F9C20` → AtkObj `0x35` `0x080DC5B4`, cycle `0x080DC706`, trigger `0x080DC722..0x080DC76A`, panel filter `0x080DC7A4`. Spr **`0c-24`**, hit FX `14-10` anim 0 (SimpleE
-0x080F9D38	A6BE	fn	Dim_MetalMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
-0x080F9F78	A6BE	fn	Dim_metagel1	r5=obj	verified	docs/exe3/chip-audit.md	Dim `22` `0x080F9F78` → AtkObj `0x3D` `0x080DD580` (`0x080DD6D0` checks). Spr **`04-1c`** pal 0 anim 2/3/0; SFX **`0xDA`** (drop), **`0xAC`** (land).
-0x080FA094	A6BE	fn	Dim_snake	r5=obj	verified	docs/exe3/chip-audit.md	Dim `23` `0x080FA094` → AtkObj `0x3F` `0x080DD978` → AtkObj `0x3E` `0x080DD75C` (spawner `0x080DD954`, target `0x080DDB48`). Spr **`10-24`** anim 0; SFX **`0xD2`**.
-0x080FA2E0	A6BE	fn	Dim_geddon1	r5=obj	verified	docs/exe3/chip-audit.md	Dim `25` `0x080FA2E0` → EffObj `0x12` `0x080EF0F8`, table `0x080EF0B0` row 0 (`0x0800B5C0`). SFX `0x7B`.
-0x080FA4F8	A6BE	fn	Dim_shadow	r5=obj	verified	docs/exe3/chip-audit.md	Dim `27` `0x080FA4F8`, duration `0x080FA5D0` (`360t`), status `0x080B57F4` (bit `0x20` shadow ONLY — NOT hit-flash!). FX **`0c-14`** anim 0 (`0x25`); SFX `0x91`.
-0x080FA608	A6BE	fn	Dim_slogauge	r5=obj	verified	docs/exe3/chip-audit.md	Dim `28` `0x080FA608` (rate table `0x080FA6B0`: `0x10`/`0x40`, wait `0x46`=70t), warning `0x0800A0F8` (SFX `0xE3` / 16t).
-0x080FA974	A6BE	fn	Dim_DesrtMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FA974` (sub 28, eff `0x1F`, p=0) -> Actor `0x28` `0x080C0E60` -> Atk `0x4B` `0x080DF428`. Spr: `08-03` (Navi anim 3/0-2/1, Fists anim 9/10->6/7, shadow ON). SFX: `0x11B`,
-0x080FAA0C	A6BE	fn	Dim_antinavi	r5=obj	verified	docs/exe3/chip-audit.md	Dim `32` `0x080FAA0C` (arm SFX `0x91`, trap `0x0C`) → trigger `0x08014D10` + `0x08008F84..0x0800904C` (`0x080FE2C2`). Trigger FX `14-05` anim 7 pal 2 (SimpleEff `0x2011`) + `00-00`
-0x080FAB04	A6BE	fn	Dim_anubis	r5=obj	verified	docs/exe3/chip-audit.md	Dim `33` `0x080FAB04` → AtkObj `0x4C` `0x080DF75C`, table `0x080DF74C` row 1 (`0c-29` pal 1 anim 1, HP=300), drain `0x080DF8FA` (`0x080DF960`). Spr **`0c-29`** pal 1 anim 1; SFX **
-0x080FB2C4	A6BE	fn	Dim_PlantMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=33`, `eff=0x27`, `param=0`; Dim `0x080FB2C5` -> Spawn `0x080C25F4` -> Actor `0x2E` `0x080C2389`; Vines `0x080C2610` (`EffectObj 0x17` `0x080EF804`), Aura `EffectObj 0x15` `0x0
-0x080FB4B8	A6BE	fn	Dim_DrillMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
-0x080FB550	A6BE	fn	Dim_FlamMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FB550` (sub 43, eff `0x2A`, p=0) -> Actor `0x3B` `0x080C6038` -> Atk `0x6A` `0x080E344C`, Eff `0x1D`/`0x1E` `0x080EFE00`/`0x080EFF20`. Spr: `08-05` (anim 0/3/4/6/5 + 7,21
-0x080FB72C	A6BE	fn	Dim_hole	r5=obj	verified	docs/exe3/chip-audit.md	Dim `44` `0x080FB72C` → AtkObj `0x6C` `0x080E37B0`, open `0x080E3904..0x080E3950` (`0x080012B4(0x16+side)`), check `0x080B595C`. Spr **`10-42`** (anim 0/1/2); SFX **`0x8F`** (open)
-0x080FC22C	A6BE	fn	Dim_KingMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
-0x080FC4E8	A6BE	fn	Dim_pawn	r5=obj	verified	docs/exe3/chip-audit.md	Dim `53` `0x080FC4E8` → AtkObj `0x73` `0x080E51D4`, table `0x080E51BC` row 0 (`wait=1 anim=0 hp=10 life=1200`), A-press `0x080E536A`. Spr **`10-3d`** anim 0; SFX `0x92` (spawn), `0
-0x080FC50C	A3XE	fn	DimEff34_FoldrBak	r5=obj	verified	docs/exe3/chip-audit.md	Blue-exclusive FoldrBak: calls 0x08010B20 (full custom) + 0x08011454 (restore folder), NO HP heal
-0x080FC638	A6BE	fn	Dim_Punk	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
-0x080FCEC8	A6BE	fn	Dim_MistMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=54`, `eff=0x3D`, `param=0`; Dim `0x080FCEC9` -> Spawn `0x080CCA00` -> Actor `0x4E` `0x080CC7F1`; Ghost spawner `0x080CCA1C` -> `MistGhost` `0x85` `0x080E7ABD`; Hitbox `0x080E7
-0x080FD220	A6BE	fn	Dim_BowlMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=59`, `eff=0x40`, `param=0`; Dim `0x080FD221` -> Spawn `0x080CE000` -> Actor `0x52` `0x080CDDC1`; Pin loop `0x080CE01C` -> `BowlPin` `0x8A` `0x080E85F5` -> `FlyingPin` `0x89` `
-0x080FD620	A6BE	fn	Dim_ProtoMan	r5=obj	verified	docs/exe3/chip-audit.md	`sub=64`, `eff=0x44`, `param=0`; Dim `0x080FD621` -> Spawn `0x080D1D28` -> Actor `0x5A` `0x080D18F1`; Target PvE `0x080D1BEC` / PvP `0x080D1CA4`; Hitbox `0x080D1B28` (`r4=0x2B2CFE0
-0x080FD6B8	A6BE	fn	Dim_DarkMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
-0x080FD840	A3XE	fn	DimEff46_DeltaRay	r5=obj	verified	docs/exe3/chip-audit.md	Blue-exclusive DeltaRay dimming effect entry
-0x080FD970	A3XE	fn	DimEff48_BassPlus	r5=obj	verified	docs/exe3/chip-audit.md	Blue-exclusive Bass+ dimming effect entry
-0x080FD9B0	A6BE	fn	Dim_JapanMan	r5=obj	verified	docs/exe3/chip-audit.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
-0x080FDDA0	A3XE	fn	DimEff4E_AlphArmOmega	r5=obj	verified	docs/exe3/chip-audit.md	Blue-exclusive AlphArmOmega dimming effect entry
+0x080EE9E4	A6BE	fn	Eff_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
+0x080EEFDC	A6BE	fn	Eff_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
+0x080EFBA0	A6BE	fn	Eff_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
+0x080F8A20	A6BE	fn	Dim_panlgrab	r5=obj	verified	docs/exe3/chips.md	Dim `0` `0x080F8A20` → AtkObj `0x0B`. Spr `0c-0e` anim 0; SFX `0x78` (drop), `0x79` (land).
+0x080F8CB8	A6BE	fn	Dim_rockcube	r5=obj	verified	docs/exe3/chips.md	Dim `2` `0x080F8CB8` (place SFX `0x93`) → AtkObj `0x12` `0x080D7AA6`, table `0x080D7A88` row 1 (`anim=2 dmg=200 hp=200 life=6000`). Spr **`10-08`** anim 2; SFX **`0x93`** (place), 
+0x080F8D80	A6BE	fn	Dim_mole1	r5=obj	verified	docs/exe3/chips.md	Dim `3` `0x080F8D80`, durations `0x080F8E10` (`480/720/960`), status `0x080B580C` (bit `0x80` submerged only). FX **`0c-14`** anim 0 (`0x25`); SFX `0x91`.
+0x080F8E48	A6BE	fn	Dim_repair	r5=obj	verified	docs/exe3/chips.md	Dim `4` `0x080F8E48` → EffObj `0x07` `0x080EE3EC`, table `0x080EE34C` row 0 (`panel=2 mode=0`, req `0x0`/`0x20`, forbid `0x8020`/`0x8000`). 64t flicker; SFX **`0x10E`** (tick), **`
+0x080F8F3C	A6BE	fn	Dim_wind	r5=obj	verified	docs/exe3/chips.md	Dim `5` `0x080F8F3C` → AtkObj `0x2D` `0x080DB4F4`, table `0x080DB4EC` row 0 (`hp=80`), wind EffObj `0x0B` `0x080EEAD2`, push AtkObj `0x1E` `0x080D926C`. Spr **`04-0b`** pal 0; SFX 
+0x080F9098	A6BE	fn	Dim_FlashMan	r5=obj	verified	docs/exe3/chips.md	`sub=0`, `eff=0x06`, `param=0`; Dim `0x080F9099` -> Spawn `0x080B6A58` -> Actor `0x03` `0x080B6791`; Hitbox `0x080B6944` (`0x080D684C`, `r4=0x1F130385/84`, `r7=0x1000`); Paralyze `
+0x080F9130	A6BE	fn	Dim_Roll	r5=obj	verified	docs/exe3/chips.md	`sub=5`, `eff=0x07`, `param=0`; Dim `0x080F9131` -> Spawn `0x080B7068` -> Actor `0x04` `0x080B6A75`; Target `0x080B6F22`; Hitbox `0x080B7020` (`r4=0x12130801`, `r7=3`, 3 hits @ 10f
+0x080F92F8	A6BE	fn	Dim_GutsMan	r5=obj	verified	docs/exe3/chips.md	`sub=8`, `eff=0x09`, `param=0`; Dim `0x080F92F9` -> Spawn `0x080B9190` -> Actor `0x0A` `0x080B8EA5`; Wave spawner `0x080B9148` -> `GutsWave` `0x1B` `0x080D8AFD` (panel crack `0x080
+0x080F9390	A6BE	fn	Dim_BeastMan	r5=obj	verified	docs/exe3/chips.md	`sub=13`, `eff=0x0A`, `param=0`; Dim `0x080F9391` -> Spawn `0x080BB0AA` -> Actor `0x10` `0x080BADBD`; `BeastClaw` `0x21` `0x080D9625` (table `0x080D96FC`, hitbox `0x080D9900`, `r4=
+0x080F96B4	A6BE	fn	Dim_BubblMan	r5=obj	verified	docs/exe3/chips.md	`sub=18`, `eff=0x0E`, `param=0`; Dim `0x080F96B5` -> Spawn `0x080BC58E` -> Actor `0x14` `0x080BC241`; Shot count `0x080BC3EE` (`0+6=6` shots); `BubblShot` `0x28` `0x080DACBD` (`vx=
+0x080F9A90	A6BE	fn	Dim_timebomb	r5=obj	verified	docs/exe3/chips.md	Dim `18` `0x080F9A90` (HP table `0x080F9BEC`: `0x32`=50) → AtkObj `0x29` `0x080DADF8`, countdown `0x080DAF06..0x080DAFB6`, explode `0x080DAFBC` (`0x080DB04C`: `0x01020282`/`0x01020
+0x080F9C20	A6BE	fn	Dim_mine	r5=obj	verified	docs/exe3/chips.md	Dim `19` `0x080F9C20` → AtkObj `0x35` `0x080DC5B4`, cycle `0x080DC706`, trigger `0x080DC722..0x080DC76A`, panel filter `0x080DC7A4`. Spr **`0c-24`**, hit FX `14-10` anim 0 (SimpleE
+0x080F9D38	A6BE	fn	Dim_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
+0x080F9F78	A6BE	fn	Dim_metagel1	r5=obj	verified	docs/exe3/chips.md	Dim `22` `0x080F9F78` → AtkObj `0x3D` `0x080DD580` (`0x080DD6D0` checks). Spr **`04-1c`** pal 0 anim 2/3/0; SFX **`0xDA`** (drop), **`0xAC`** (land).
+0x080FA094	A6BE	fn	Dim_snake	r5=obj	verified	docs/exe3/chips.md	Dim `23` `0x080FA094` → AtkObj `0x3F` `0x080DD978` → AtkObj `0x3E` `0x080DD75C` (spawner `0x080DD954`, target `0x080DDB48`). Spr **`10-24`** anim 0; SFX **`0xD2`**.
+0x080FA2E0	A6BE	fn	Dim_geddon1	r5=obj	verified	docs/exe3/chips.md	Dim `25` `0x080FA2E0` → EffObj `0x12` `0x080EF0F8`, table `0x080EF0B0` row 0 (`0x0800B5C0`). SFX `0x7B`.
+0x080FA4F8	A6BE	fn	Dim_shadow	r5=obj	verified	docs/exe3/chips.md	Dim `27` `0x080FA4F8`, duration `0x080FA5D0` (`360t`), status `0x080B57F4` (bit `0x20` shadow ONLY — NOT hit-flash!). FX **`0c-14`** anim 0 (`0x25`); SFX `0x91`.
+0x080FA608	A6BE	fn	Dim_slogauge	r5=obj	verified	docs/exe3/chips.md	Dim `28` `0x080FA608` (rate table `0x080FA6B0`: `0x10`/`0x40`, wait `0x46`=70t), warning `0x0800A0F8` (SFX `0xE3` / 16t).
+0x080FA974	A6BE	fn	Dim_DesrtMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FA974` (sub 28, eff `0x1F`, p=0) -> Actor `0x28` `0x080C0E60` -> Atk `0x4B` `0x080DF428`. Spr: `08-03` (Navi anim 3/0-2/1, Fists anim 9/10->6/7, shadow ON). SFX: `0x11B`,
+0x080FAA0C	A6BE	fn	Dim_antinavi	r5=obj	verified	docs/exe3/chips.md	Dim `32` `0x080FAA0C` (arm SFX `0x91`, trap `0x0C`) → trigger `0x08014D10` + `0x08008F84..0x0800904C` (`0x080FE2C2`). Trigger FX `14-05` anim 7 pal 2 (SimpleEff `0x2011`) + `00-00`
+0x080FAB04	A6BE	fn	Dim_anubis	r5=obj	verified	docs/exe3/chips.md	Dim `33` `0x080FAB04` → AtkObj `0x4C` `0x080DF75C`, table `0x080DF74C` row 1 (`0c-29` pal 1 anim 1, HP=300), drain `0x080DF8FA` (`0x080DF960`). Spr **`0c-29`** pal 1 anim 1; SFX **
+0x080FB2C4	A6BE	fn	Dim_PlantMan	r5=obj	verified	docs/exe3/chips.md	`sub=33`, `eff=0x27`, `param=0`; Dim `0x080FB2C5` -> Spawn `0x080C25F4` -> Actor `0x2E` `0x080C2389`; Vines `0x080C2610` (`EffectObj 0x17` `0x080EF804`), Aura `EffectObj 0x15` `0x0
+0x080FB4B8	A6BE	fn	Dim_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
+0x080FB550	A6BE	fn	Dim_FlamMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB550` (sub 43, eff `0x2A`, p=0) -> Actor `0x3B` `0x080C6038` -> Atk `0x6A` `0x080E344C`, Eff `0x1D`/`0x1E` `0x080EFE00`/`0x080EFF20`. Spr: `08-05` (anim 0/3/4/6/5 + 7,21
+0x080FB72C	A6BE	fn	Dim_hole	r5=obj	verified	docs/exe3/chips.md	Dim `44` `0x080FB72C` → AtkObj `0x6C` `0x080E37B0`, open `0x080E3904..0x080E3950` (`0x080012B4(0x16+side)`), check `0x080B595C`. Spr **`10-42`** (anim 0/1/2); SFX **`0x8F`** (open)
+0x080FC22C	A6BE	fn	Dim_KingMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
+0x080FC4E8	A6BE	fn	Dim_pawn	r5=obj	verified	docs/exe3/chips.md	Dim `53` `0x080FC4E8` → AtkObj `0x73` `0x080E51D4`, table `0x080E51BC` row 0 (`wait=1 anim=0 hp=10 life=1200`), A-press `0x080E536A`. Spr **`10-3d`** anim 0; SFX `0x92` (spawn), `0
+0x080FC50C	A3XE	fn	DimEff34_FoldrBak	r5=obj	verified	docs/exe3/chips.md	Blue-exclusive FoldrBak: calls 0x08010B20 (full custom) + 0x08011454 (restore folder), NO HP heal
+0x080FC638	A6BE	fn	Dim_Punk	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
+0x080FCEC8	A6BE	fn	Dim_MistMan	r5=obj	verified	docs/exe3/chips.md	`sub=54`, `eff=0x3D`, `param=0`; Dim `0x080FCEC9` -> Spawn `0x080CCA00` -> Actor `0x4E` `0x080CC7F1`; Ghost spawner `0x080CCA1C` -> `MistGhost` `0x85` `0x080E7ABD`; Hitbox `0x080E7
+0x080FD220	A6BE	fn	Dim_BowlMan	r5=obj	verified	docs/exe3/chips.md	`sub=59`, `eff=0x40`, `param=0`; Dim `0x080FD221` -> Spawn `0x080CE000` -> Actor `0x52` `0x080CDDC1`; Pin loop `0x080CE01C` -> `BowlPin` `0x8A` `0x080E85F5` -> `FlyingPin` `0x89` `
+0x080FD620	A6BE	fn	Dim_ProtoMan	r5=obj	verified	docs/exe3/chips.md	`sub=64`, `eff=0x44`, `param=0`; Dim `0x080FD621` -> Spawn `0x080D1D28` -> Actor `0x5A` `0x080D18F1`; Target PvE `0x080D1BEC` / PvP `0x080D1CA4`; Hitbox `0x080D1B28` (`r4=0x2B2CFE0
+0x080FD6B8	A6BE	fn	Dim_DarkMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
+0x080FD840	A3XE	fn	DimEff46_DeltaRay	r5=obj	verified	docs/exe3/chips.md	Blue-exclusive DeltaRay dimming effect entry
+0x080FD970	A3XE	fn	DimEff48_BassPlus	r5=obj	verified	docs/exe3/chips.md	Blue-exclusive Bass+ dimming effect entry
+0x080FD9B0	A6BE	fn	Dim_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
+0x080FDDA0	A3XE	fn	DimEff4E_AlphArmOmega	r5=obj	verified	docs/exe3/chips.md	Blue-exclusive AlphArmOmega dimming effect entry
 0x081335EC	A6BE	fn	m4aSongNumStart	r0=song_id	verified	docs/exe3/rom-map.md	M4A audio driver entry (A3XE: 0x081336EC, A6BJ: 0x08133E88, A3XJ: 0x08133F98)
 0x08148B6C	A6BE	table	gSongTable	331 entries	verified	docs/exe3/rom-map.md	M4A song/SFX table (A3XE: 0x08148C6C, A6BJ: 0x08149408, A3XJ: 0x08149518)

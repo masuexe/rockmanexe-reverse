@@ -12,7 +12,7 @@ Target ROMs (Legacy Collection Vol. 1 & standalone GBA):
 2. **Core architecture & battle systems**: [rom-map.md](rom-map.md) (pools, chip record, IWRAM hit registration `0x03007020`, battle flow, Style Change)
 3. **Master 4-ROM asset & pointer map**: [extract-map.md](extract-map.md) (all 4 ROM versions' pointers for HUD, custom screen, panels, sprites, fonts, M4A)
 4. **Cross-generation lineage vs EXE4**: [../exe4/against-exe3.md](../exe4/against-exe3.md)
-5. **All 344 Battle Chips ROM audit**: [chip-audit.md](chip-audit.md) (includes counter-intuitive ROM truths & `assets.toml` sprite IDs)
+5. **All 344 Battle Chips ROM Reference**: [chips.md](chips.md) (verified ROM behavior, addresses, frame timings, collision rows, sprite/SFX IDs & counter-intuitive ROM truths)
 6. **Deep-dive topic notes**:
    - [notes/bug-style-and-navicust.md](notes/bug-style-and-navicust.md) — Bug Style rolls & NaviCust HP/Custom drain masks
    - [notes/style-change-and-barriers.md](notes/style-change-and-barriers.md) — Shield/Shadow styles, `0c-04` barrier break, `0c-06` Invis FX
