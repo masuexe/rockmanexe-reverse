@@ -375,6 +375,8 @@ def disasm_thumb_one(rom: GbaRom, pc: int, addr_map: dict):
 
 def cmd_lookup(args):
     game = args.game.lower()
+    if game in ("pon", "lon", "doja"):
+        game = "mobile"
     query = args.query.strip()
     rows, _ = load_symbols(game, args.code)
 

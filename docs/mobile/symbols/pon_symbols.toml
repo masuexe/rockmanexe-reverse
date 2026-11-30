@@ -1,0 +1,74 @@
+# Auto-generated Symbol Map for rmexe-mobile-recomp
+jar_name = "PoN.jar"
+jar_sha256 = "b04937ecba41462d70b8e35e346cc7e04cade318e787a6c475f39da500df313b"
+
+[[classes]]
+obfuscated = "app/AppMain"
+name = "AppMain"
+super = "com/nttdocomo/ui/IApplication"
+
+[[classes]]
+obfuscated = "app/Attack"
+name = "Class_app_Attack"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/BtPanel"
+name = "Class_app_BtPanel"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/CpCanvas"
+name = "GameCanvas"
+super = "com/nttdocomo/ui/Canvas"
+
+[[classes]]
+obfuscated = "app/CpDataDownload"
+name = "Class_app_CpDataDownload"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Edit"
+name = "Class_app_Edit"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Ene"
+name = "Class_app_Ene"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Folder"
+name = "Class_app_Folder"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Mail"
+name = "Class_app_Mail"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Okimono"
+name = "Class_app_Okimono"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Rock"
+name = "Class_app_Rock"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Skill"
+name = "Class_app_Skill"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Tip"
+name = "Class_app_Tip"
+super = "java/lang/Object"
+
+[[classes]]
+obfuscated = "app/Waza"
+name = "Class_app_Waza"
+super = "java/lang/Object"
+
