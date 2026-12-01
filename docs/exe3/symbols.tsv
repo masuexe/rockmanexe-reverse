@@ -37,9 +37,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080038C4	A6BE	table	AttackObjJumpTable	ptr[]	verified	docs/exe3/chips.md	Pool 3 Attack/Obstacle kind update table (used by 0x08003084/30A0/30BC)
 0x08003C18	A6BE	table	EffectObjJumpTable	ptr[]	verified	docs/exe3/chips.md	Pool 4 Effect kind update table (used by 0x080030D8)
 0x0800590C	A6BE	fn	BattleInit	-	verified	docs/exe3/rom-map.md	Battle initialization (round start ret at 0x080059A8 US / 0x0800593C JP)
+0x08005A32	A6BE	fn	StageActorListSpawner	r6=list	verified	docs/exe3/notes/netbattle-stages.md	Spawns stage actor list entries (types 0x00..0x0B via jump table 0x08005A58)
 0x080072B8	A6BE	fn	GetStyleByte	-	verified	docs/exe3/rom-map.md	Style byte accessor packed as (style_type << 3) | element
 0x08007558	A6BE	fn	BugStyleBattleInit	-	verified	docs/exe3/notes/bug-style-and-navicust.md	Bug Style battle-start perk/bug roller (2 positive + 1 negative, clears prior NC bugs at 0x08007578..86, 32f drain mask 0x1F at 0x080075B6/BC)
 0x080076EA	A6BE	fn	CheckVirusBreederStatus	-	verified	docs/exe3/chips.md	Checks Virus Breeder capture state for Virus Dimming chips (fam 0x1F)
+0x080078C8	A6BE	fn	SelectNetBattleStage	r5=ctx->u8	verified	docs/exe3/notes/netbattle-stages.md	Weighted NetBattle stage picker from 3 weight-class pools (0x08021594); Tri-Battle uses round index 0/1/2
 0x08007938	A6BE	fn	RecordNavRcyclLastNavi	-	verified	docs/exe3/chips.md	Stores last Navi dimming chip into 0x020380C0 for NavRcycl
 0x08008D00	A6BE	table	DimmingEffectJumpTable	ptr[]	verified	docs/exe3/chips.md	Dimming chip effect jump table (dispatched by 0x08008E54)
 0x08008E54	A6BE	fn	DimmingEffectDispatch	-	verified	docs/exe3/chips.md	Central dimming chip effect dispatcher
@@ -54,6 +56,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800B2AE	A6BE	fn	BreakPanel	r0=x,r1=y	verified	docs/exe3/rom-map.md	Break panel to hole
 0x0800B568	A6BE	fn	CrackPanel	r0=x,r1=y	verified	docs/exe3/rom-map.md	Crack panel (or break if already cracked)
 0x0800BF4A	A6BE	fn	IsPanelSolid	r0=x,r1=y->bool	verified	docs/exe3/chips.md	Checks whether panel is non-hole/solid (12/17 Navis abort if user stands on hole)
+0x0800BFDC	A6BE	table	PanelLayoutTable	0x18B/entry	verified	docs/exe3/notes/netbattle-stages.md	3x8 battle panel layout table (A3XE:0x0800BFDC A6BJ/A3XJ:0x0800BF58)
 0x0800C000	A6BE	fn	PanelToCoords	r0=x,r1=y	verified	docs/exe3/rom-map.md	Convert grid (x,y) to pixel coordinates
 0x0800C080	A6BE	fn	CoordsToPanel	r0=px,r1=py	verified	docs/exe3/rom-map.md	Convert pixel coordinates to grid (x,y)
 0x0800F46C	A6BE	table	CustomScreen_RegularFrameOam	3x8B	verified	docs/exe3/extract-map.md	Regular chip frame 3x 32x8 OAM strips at X=2, Y=100/108/116 (0x40024064/0x4002406C/0x40024074; JP at 0x0800F3E8)
@@ -64,6 +67,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801493A	A6BE	fn	IsBattleOver	->bool	verified	docs/exe3/notes/style-change-and-barriers.md	Returns [[r10+0xC]+0x10] (round/battle over flag, set when a side's unit count reaches 0)
 0x0801497C	A6BE	fn	IsBattlePaused	ret:bool	verified	docs/exe3/rom-map.md	Check if battle simulation is paused/frozen
 0x080149BE	A6BE	fn	IsTimeFreeze	->bool	verified	docs/exe3/notes/style-change-and-barriers.md	Returns [[r10+0xC]+0x16] & 1 (dimming time-freeze active, set by DimmingEffectDispatch 0x08008E6C)
+0x08021594	A6BE	table	NetBattleStagePools	3 ptrs	verified	docs/exe3/notes/netbattle-stages.md	Pointer table to Light (8), Middle (64), Heavy (34) NetBattle pools (A3XE:0x0802157C A6BJ:0x080214F8 A3XJ:0x080214E0)
 0x08022AE4	A6BE	fn	StartCameraShake	r0=amp,r1=ticks	verified	docs/exe3/rom-map.md	Trigger screen shake using RNG2
 0x0802477C	A6BE	table	SpritePointersList	9 categories	verified	docs/exe3/rom-map.md	Master sprite archive pointer table (A3XE: 0x08024764, A6BJ: 0x080248DC, A3XJ: 0x080248C4)
 0x08039420	A6BE	table	NaviCustPartsTable	204x0x10 B	verified	docs/exe3/extract-map.md	NaviCust programs table (50 usable programs; A3XE -0x18, A6BJ +0x4B8)
@@ -145,9 +149,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080D5D5E	A6BE	fn	AttackObj01_Projectile	r5=obj	verified	docs/exe3/chips.md	Standard fast projectile (Cannon etc.): 1 panel/frame
 0x080D65CC	A6BE	table	SwordRegionTable	rows	verified	docs/exe3/chips.md	Sword hit region table (row 12 GaiaBlad = region 0x02 = 2x1 Long)
 0x080D6C08	A6BE	table	MeteorRockParamTable	rows	verified	docs/exe3/chips.md	RndmMetr/HoleMetr/ShotMetr table; HoleMetr r7[5]=0 (does NOT crack/break panels)
+0x080D6E40	A6BE	fn	AttackObj_StageBoulder	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Atk 0x0B 500-HP immovable stage boulder (10-09, 100 dmg, SFX 0x95)
+0x080D7A88	A6BE	table	CubeVariantTable	5x6B	verified	docs/exe3/notes/netbattle-stages.md	Atk 0x12 cube table (var 1 RockCube 200HP, var 2 MetalCube 500HP, var 3 IceCube 200HP Aqua SFX 0x125)
 0x080D8180	A6BE	fn	AttackObj16_RollHeart	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	RollHeart falling heal object (54t fall, raw-heals 30/50/80/300 HP; doubles 0x080B6F0C at 0x080D8252)
 0x080D9288	A6BE	fn	AttackObj_PlasmaSpark	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Plasma1-3 15t electric spark (10-07, Shadow::WithSprite at z=0, panel highlight)
 0x080D938E	A6BE	fn	AttackObj_PlasmaBall	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Plasma1-3 Class-1 Null-body EleBall obstacle (04-23, Shadow::Ground, anim 1)
+0x080DB2F4	A6BE	fn	AttackObj_StageFlag	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Atk 0x2B 1000-HP Heavy stage Flag/Target (10-33, HP HUD 0x080103C4, defeat on 0 HP via 0x080148E2)
+0x080DCB88	A6BE	fn	AttackObj_StageGear	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Atk 0x38 80-HP rolling stage Gear (10-26, 20 dmg, +-0x8000 px/t, SFX 0x70)
 0x080DF428	A6BE	fn	Atk_DesrtMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FA974` (sub 28, eff `0x1F`, p=0) -> Actor `0x28` `0x080C0E60` -> Atk `0x4B` `0x080DF428`. Spr: `08-03` (Navi anim 3/0-2/1, Fists anim 9/10->6/7, shadow ON). SFX: `0x11B`,
 0x080E1E78	A6BE	fn	Atk_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
 0x080E26EC	A6BE	fn	Atk_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
@@ -167,7 +175,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EDF3A	A6BE	fn	SpawnExplosionFX	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Spawn explosion visual effect
 0x080EDFF4	A6BE	table	BarrierVisualTable	entries	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier/Aura visual anim table (0c-04 anim 4 has +0x04=0 -> instant despawn at 0x080EE1C0)
 0x080EE198	A6BE	fn	BarrierVisualUpdate	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier visual lifecycle (destroys immediately at 0x080EE1C0 when down_anim==0)
+0x080EE8B0	A6BE	fn	EffectObj_StagePlasma	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0A periodic 12t stage PlasmaSpark hazard (spawns Atk 0x1E 50 Elec dmg)
 0x080EE9E4	A6BE	fn	Eff_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
+0x080EEDE0	A6BE	fn	EffectObj_TurnGuardian	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0F turn-start Guardian spawner triggering Dim 0x10 (0x080F981C)
 0x080EEFDC	A6BE	fn	Eff_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
 0x080EFBA0	A6BE	fn	Eff_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
 0x080F8A20	A6BE	fn	Dim_panlgrab	r5=obj	verified	docs/exe3/chips.md	Dim `0` `0x080F8A20` → AtkObj `0x0B`. Spr `0c-0e` anim 0; SFX `0x78` (drop), `0x79` (land).
@@ -180,6 +190,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080F92F8	A6BE	fn	Dim_GutsMan	r5=obj	verified	docs/exe3/chips.md	`sub=8`, `eff=0x09`, `param=0`; Dim `0x080F92F9` -> Spawn `0x080B9190` -> Actor `0x0A` `0x080B8EA5`; Wave spawner `0x080B9148` -> `GutsWave` `0x1B` `0x080D8AFD` (panel crack `0x080
 0x080F9390	A6BE	fn	Dim_BeastMan	r5=obj	verified	docs/exe3/chips.md	`sub=13`, `eff=0x0A`, `param=0`; Dim `0x080F9391` -> Spawn `0x080BB0AA` -> Actor `0x10` `0x080BADBD`; `BeastClaw` `0x21` `0x080D9625` (table `0x080D96FC`, hitbox `0x080D9900`, `r4=
 0x080F96B4	A6BE	fn	Dim_BubblMan	r5=obj	verified	docs/exe3/chips.md	`sub=18`, `eff=0x0E`, `param=0`; Dim `0x080F96B5` -> Spawn `0x080BC58E` -> Actor `0x14` `0x080BC241`; Shot count `0x080BC3EE` (`0+6=6` shots); `BubblShot` `0x28` `0x080DACBD` (`vx=
+0x080F981C	A6BE	fn	DimEff10_StageGuardian	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Dim 0x10 stage Guardian spawn dimming handler (calls 0x080DC196 200 dmg)
 0x080F9A90	A6BE	fn	Dim_timebomb	r5=obj	verified	docs/exe3/chips.md	Dim `18` `0x080F9A90` (HP table `0x080F9BEC`: `0x32`=50) → AtkObj `0x29` `0x080DADF8`, countdown `0x080DAF06..0x080DAFB6`, explode `0x080DAFBC` (`0x080DB04C`: `0x01020282`/`0x01020
 0x080F9C20	A6BE	fn	Dim_mine	r5=obj	verified	docs/exe3/chips.md	Dim `19` `0x080F9C20` → AtkObj `0x35` `0x080DC5B4`, cycle `0x080DC706`, trigger `0x080DC722..0x080DC76A`, panel filter `0x080DC7A4`. Spr **`0c-24`**, hit FX `14-10` anim 0 (SimpleE
 0x080F9D38	A6BE	fn	Dim_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
