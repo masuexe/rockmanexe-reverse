@@ -10,6 +10,7 @@ Shared clean-room ROM reverse-engineering knowledge base, verified symbol tables
 
 | Path | Contents |
 | :--- | :--- |
+| `docs/exe2/` | EXE2 (`AE2E`/`AE2J`) — [INDEX](docs/exe2/INDEX.md), [symbols.tsv](docs/exe2/symbols.tsv), [rom-map.md](docs/exe2/rom-map.md), [extract-map.md](docs/exe2/extract-map.md), `notes/` |
 | `docs/exe3/` | EXE3 (`A6BE`/`A3XE`/`A6BJ`/`A3XJ`) — [INDEX](docs/exe3/INDEX.md), [symbols.tsv](docs/exe3/symbols.tsv), [rom-map.md](docs/exe3/rom-map.md), [extract-map.md](docs/exe3/extract-map.md), [chips.md](docs/exe3/chips.md), `notes/` |
 | `docs/exe4/` | EXE4 (`B4WE`/`B4BE`/`B4WJ`/`B4BJ`) — [rom-map.md](docs/exe4/rom-map.md), [against-exe3.md](docs/exe4/against-exe3.md), [navis.md](docs/exe4/navis.md), [regions.md](docs/exe4/regions.md) |
 | `docs/exe5/` | EXE5 (`BRBE`/`BRKE`/`BRBJ`/`BRKJ`) & EXE5DS — [rom-map.md](docs/exe5/rom-map.md), [regions.md](docs/exe5/regions.md), [ds-map.md](docs/exe5/ds-map.md) |

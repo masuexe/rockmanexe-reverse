@@ -1,0 +1,360 @@
+addr	rom	kind	name	args_ret	status	note_ref	summary
+0x02004EE0	ALL	ram	gBattleState	0x70 B struct	verified	docs/exe2/rom-map.md	Master battle state (+0x0B turn, +0x0C gauge_full, +0x0E hand_size, +0x0F gauge_speed, +0x15 local_side, +0x16 dim_active, +0x1B battle_mode, +0x2C gauge_acc, +0x40/+0x44 player_objs)
+0x02005E90	ALL	ram	gPanelOverlayGrid	8x4 u8 grid	verified	docs/exe2/notes/combat-and-auras.md	Per-panel frame overlay flags (0x11 Grass+Heat 2x, 0x22 Ice+Elec 2x, 0x80 Poison drain tick)
+0x020063C0	ALL	ram	gObjPaletteBuffer	0x200 B	verified	docs/exe2/extract-map.md	EWRAM OBJ palette buffer (16 x 0x20 B -> 0x05000200)
+0x020068A0	ALL	ram	gEffectObjectPool	32 x 0xB0 B	verified	docs/exe2/rom-map.md	Pool 4 battle visual effects array (slot bitmask at 0x02006268)
+0x02007F20	ALL	ram	gCollisionPool	32 x 0x40 B	verified	docs/exe2/notes/combat-and-auras.md	Battle collision records pool (slot bitmask at 0x02006258)
+0x020087D0	ALL	ram	gPlayerOverworldPool	1 x 0xB0 B	verified	docs/exe2/rom-map.md	Pool 0 overworld player object
+0x02008A70	ALL	ram	gActorObjectPool	8 x 0xC0 B	verified	docs/exe2/rom-map.md	Pool 1 battle actors array (slot bitmask at 0x02004C54)
+0x02009080	ALL	ram	gRngState	u32	verified	docs/exe2/rom-map.md	Single global 32-bit RNG state (initial seed 0xA338244F)
+0x02009090	ALL	ram	gBgPaletteBuffer	0x200 B	verified	docs/exe2/extract-map.md	EWRAM BG palette buffer (16 x 0x20 B -> 0x05000000; field slots 1..8 at 0x020090B0)
+0x02009BF0	ALL	ram	gMegaManBattleRuntime	2 x 0x80 B	verified	docs/exe2/rom-map.md	Per-side MegaMan battle runtime structs (side 0 at 0x02009BF0, side 1 at 0x02009C70)
+0x0200A180	ALL	ram	gDimmingChipState	struct	verified	docs/exe2/rom-map.md	Time-freeze / screen-dimming chip sequencer state
+0x0200A9B0	ALL	ram	gAttackObjectPool	32 x 0xC0 B	verified	docs/exe2/rom-map.md	Pool 3 battle attacks and obstacles array (slot bitmask at 0x02006110)
+0x0200EC20	ALL	ram	gPanelGrid	8x4 x 0x10 B	verified	docs/exe2/notes/combat-and-auras.md	Battlefield panel state grid (+0x00 panel_type, +0x04 panel_flags)
+0x02016000	ALL	ram	gPanelCollisionGrid	(y<<10)+(x<<7) ptrs	verified	docs/exe2/notes/combat-and-auras.md	Per-panel active collision pointer buckets
+0x020349C0	ALL	ram	gCustomWindowTilemapBuf	0x800 B	verified	docs/exe2/extract-map.md	EWRAM Custom Screen BG2/BG3 tilemap staging buffer
+0x03006300	ALL	iwram	IwramCodeOverlayBase	0x15B8 B	verified	docs/exe2/extract-map.md	IWRAM hot code & lookup overlay copied from ROM 0x081E5800 at boot
+0x030072E0	ALL	iwram	gPanelFlagsTableIwram	10xu32	verified	docs/exe2/extract-map.md	10-entry panel property flags table in IWRAM (copied from 0x081E67E0)
+0x03007338	ALL	fn	IwramCollisionInsertPanel	(r0: x, r1: y, r7: col*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Inserts a collision record into gPanelCollisionGrid and triggers Grass/Ice/Lava panel reactions
+0x0300736C	ALL	fn	IwramCollisionClearGrid	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Clears active collision pointers from gPanelCollisionGrid
+0x030073AC	ALL	fn	IwramPanelElementReactOnHitbox	(r0: x, r1: y, r7: col*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies Heat-on-Grass (reset + 0x11 2x), Elec-on-Ice (0x22 2x), and Aqua-on-Lava (reset) when attack hitbox registers
+0x03007478	ALL	fn	IwramCollisionHitRegister	(r6: atk_col*, r7: tgt_col*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Core IWRAM hit registration checking Invis/Mercy, Shadow, Screen-Dim, Guard/Break, elemental damage buckets, and max hit_mod
+0x0800049C	ALL	table	gGlobalManagerTable	u32[]	verified	docs/exe2/rom-map.md	Global EWRAM subsystem pointer table permanently addressed via r10
+0x08000578	ALL	fn	SoundInit	-	verified	docs/exe2/extract-map.md	Initializes M4A sound engine and applies sound mode 0x0093D400
+0x08000598	ALL	fn	PlaySFX	(r0: sfx_id) -> void	verified	docs/exe2/rom-map.md	Plays sound effect ID r0
+0x080005A8	ALL	fn	PlayMusic	(r0: bgm_id) -> void	verified	docs/exe2/rom-map.md	Starts background music track ID r0
+0x08001218	ALL	fn	SpawnHitSparkOrGuardTink	(r0: fx_id, r3: z_off, r5: atk_obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns hit spark or Guard Tink spark (0x2B + SFX 0x112 when blocked by col+0x05 & 0x04)
+0x08001478	ALL	fn	SeedRNG	(void) -> void	verified	docs/exe2/rom-map.md	Initializes gRngState (0x02009080) to 0xA338244F
+0x08001480	ALL	fn	GetRNG	(void) -> u32	verified	docs/exe2/rom-map.md	Advances gRngState via ((rotl32(s,1) + 1) ^ 0x873CA9E5) and returns u32
+0x08001494	ALL	fn	GetPositiveSignedRNG	(void) -> i32	verified	docs/exe2/rom-map.md	Advances gRngState and returns (s >> 1) as non-negative i32
+0x08001764	ALL	fn	FlushPaletteBuffers	-	verified	docs/exe2/extract-map.md	DMAs 0x02009090 -> 0x05000000 and 0x020063C0 -> 0x05000200
+0x0800191C	ALL	fn	BgScrollCallbacks	table	verified	docs/exe2/extract-map.md	Battle background scroll velocity callback base (+0x00..+0x88)
+0x08001A70	ALL	fn	BgGfxAnimSetup	r0=anim_list	verified	docs/exe2/extract-map.md	Installs battle BG tile/palette GfxAnim (palette param1 in 32-bit words)
+0x08002134	ALL	fn	SpriteLoadArchive	(r0: flags, r1: group, r2: index, r5: obj*) -> void	verified	docs/exe2/rom-map.md	Loads sprite archive pointer from 0x0801E9D8 into object's embedded sprite block
+0x08002738	ALL	fn	DecompressSpriteArchive	r5=slot	verified	docs/exe2/extract-map.md	Handles bit-31 LZ77 sprite archives with 4-byte uncompressed size header
+0x08002824	ALL	table	gPoolMasterConfigTables	u32[5][]	verified	docs/exe2/rom-map.md	Master spawn/free/update/render function tables for Object Pools 0..4
+0x08002B30	ALL	table	gPlayerObjJumpTable	u32[1]	verified	docs/exe2/rom-map.md	Pool 0 overworld player update jump table
+0x08002CBC	ALL	table	gActorJumpTable	u32[92]	verified	docs/exe2/rom-map.md	Pool 1 battle actor kind jump table ([0] = BattleMegaManUpdate)
+0x08002E2C	ALL	fn	Pool1SpawnActor	(r0: kind, r1..r4: coords/sub) -> r5: obj*	verified	docs/exe2/rom-map.md	Allocates and initializes a 0xC0-byte Battle Actor in Pool 1 (0x02008A70)
+0x08002E70	ALL	fn	Pool1FreeActor	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Frees a Pool 1 Battle Actor slot and clears its bit in 0x02004C54
+0x08002E8A	ALL	fn	Pool1UpdateActors	(void) -> void	verified	docs/exe2/rom-map.md	Iterates all 8 Pool 1 slots and dispatches gActorJumpTable[kind]
+0x08002FE8	AE2J	data	Pool3AttackJumpTable	u32[]	verified	docs/exe2/rom-map.md	Pool 3 battle attack object update jump table
+0x08002FEC	ALL	table	gAttackJumpTable	u32[158]	verified	docs/exe2/rom-map.md	Pool 3 battle attack/obstacle kind jump table (158 entries)
+0x08003264	ALL	fn	Pool3SpawnAttack	(r0: kind, r1..r4: coords/sub) -> r5: obj*	verified	docs/exe2/rom-map.md	Allocates and initializes a 0xC0-byte Battle Attack in Pool 3 (0x0200A9B0)
+0x080032A8	ALL	fn	Pool3FreeAttack	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Frees a Pool 3 Battle Attack slot and clears its bit in 0x02006110
+0x080032C2	ALL	fn	Pool3UpdateAttacks	(void) -> void	verified	docs/exe2/rom-map.md	Iterates all 32 Pool 3 slots and dispatches gAttackJumpTable[kind]
+0x08003424	ALL	table	gEffectJumpTable	u32[92]	verified	docs/exe2/rom-map.md	Pool 4 battle visual effect kind jump table (92 entries)
+0x08003594	ALL	fn	Pool4SpawnEffect	(r0: kind, r1..r4: coords/sub) -> r5: obj*	verified	docs/exe2/rom-map.md	Allocates and initializes a 0xB0-byte Battle Effect in Pool 4 (0x020068A0)
+0x080035D8	ALL	fn	Pool4FreeEffect	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Frees a Pool 4 Battle Effect slot and clears its bit in 0x02006268
+0x080035F2	ALL	fn	Pool4UpdateEffects	(void) -> void	verified	docs/exe2/rom-map.md	Iterates all 32 Pool 4 slots and dispatches gEffectJumpTable[kind]
+0x08003754	ALL	table	gOverworldNpcJumpTable	u32[1]	verified	docs/exe2/rom-map.md	Pool 2 overworld NPC object jump table
+0x08004D68	AE2J	fn	BattleInitState	(void) -> void	verified	docs/exe2/rom-map.md	Initializes BattleState, Custom hand size (5/7/10), Turn=1, and Normal Custom Gauge speed (0x20)
+0x08004D6C	AE2E	fn	BattleInitState	(void) -> void	verified	docs/exe2/rom-map.md	Initializes BattleState, Customhand size (5/7/10), Turn=1, and Normal Custom Gauge speed (0x20)
+0x08004D9A	AE2J	fn	BattleInit_SetCustomHandSize	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes [0x02004EEE] Custom hand size once per battle: 10 (HubStyle), 7 (Custom), or 5 (others)
+0x08004D9E	AE2E	fn	BattleInit_SetCustomHandSize	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes [0x02004EEE] Custom hand size once per battle: 10 (HubStyle), 7 (Custom), or 5 (others)
+0x08004E54	AE2J	fn	BattleInitArenaAndObjects	(void) -> void	verified	docs/exe2/rom-map.md	Loads battle background, panels, and spawns initial actors
+0x08004E58	AE2E	fn	BattleInitArenaAndObjects	(void) -> void	verified	docs/exe2/rom-map.md	Loads battle background, panels, and spawns initial actors
+0x08005354	AE2J	fn	BattleInitGfxAndBg	-	verified	docs/exe2/extract-map.md	Runs BattleInitDmaTable (0x08005360) and dispatches BgAnimJumpTable (US: 0x08005358)
+0x08005358	AE2E	fn	BattleInitGfxAndBg	-	verified	docs/exe2/extract-map.md	Runs BattleInitDmaTable (0x08005364) and dispatches BgAnimJumpTable (JP: 0x08005354)
+0x08005360	AE2J	table	BattleInitDmaTable	9x12 B	verified	docs/exe2/extract-map.md	Battle init DMA list (JP)
+0x08005364	AE2E	table	BattleInitDmaTable	9x12 B	verified	docs/exe2/extract-map.md	Battle init DMA list: FieldTiles, FieldPalettes, HudObjTiles, HudPals, GaugeTiles, HpTiles
+0x080053EC	AE2J	table	BgAnimJumpTable	33xptr	verified	docs/exe2/extract-map.md	33 Thumb BG animation & scroll setup handlers (0..32, JP)
+0x080053F0	AE2E	table	BgAnimJumpTable	33xptr	verified	docs/exe2/extract-map.md	33 Thumb BG animation & scroll setup handlers (0..32)
+0x0800581C	AE2J	fn	BattleModeMain	(void) -> void	verified	docs/exe2/rom-map.md	Top-level per-frame battle mode dispatcher
+0x08005820	AE2E	fn	BattleModeMain	(void) -> void	verified	docs/exe2/rom-map.md	Top-level per-frame battle mode dispatcher
+0x08005860	AE2J	table	gBattleModeJumpTable	u32[5]	verified	docs/exe2/rom-map.md	Main battle state jump table (Init, Active, RoundEnd, CommError, Exit)
+0x08005864	AE2E	table	gBattleModeJumpTable	u32[5]	verified	docs/exe2/rom-map.md	Main battle state jump table (Init, Active, RoundEnd, CommError, Exit)
+0x080059D6	AE2J	fn	SioSyncInitRecv	void -> void	verified	docs/exe2/rom-map.md	Receives 0x10-byte Link Battle init packet into remote NaviStats (0x02009C70)
+0x080059E2	AE2E	fn	SioSyncInitRecv	void -> void	verified	docs/exe2/rom-map.md	Receives 0x10-byte Link Battle init packet into remote NaviStats (0x02009C70)
+0x08005AE4	AE2J	table	gBattleActivePhaseJumpTable	u32[]	verified	docs/exe2/rom-map.md	Active battle sub-phase jump table ([0] ActiveCombat, [1] CustomScreen)
+0x08005AF4	AE2E	table	gBattleActivePhaseJumpTable	u32[]	verified	docs/exe2/rom-map.md	Active battle sub-phase jump table ([0] ActiveCombat, [1] CustomScreen)
+0x08005B18	AE2J	fn	BattleRoundEndMain	(void) -> void	verified	docs/exe2/rom-map.md	Battle round-end dispatcher (Win, Loss, Escape, NetBattle Judge/Draw)
+0x08005B28	AE2E	fn	BattleRoundEndMain	(void) -> void	verified	docs/exe2/rom-map.md	Battle round-end dispatcher (Win, Loss, Escape, NetBattle Judge/Draw)
+0x08005B64	AE2J	table	gBattleRoundEndJumpTable	u32[6]	verified	docs/exe2/rom-map.md	Round-end outcome jump table
+0x08005B74	AE2E	table	gBattleRoundEndJumpTable	u32[6]	verified	docs/exe2/rom-map.md	Round-end outcome jump table
+0x08005EC4	AE2J	fn	BattleRoundEndDrawOrJudge	(void) -> void	verified	docs/exe2/rom-map.md	Handles 10-turn timeout banner and NetBattle cumulative-damage Judge
+0x08005ED4	AE2E	fn	BattleRoundEndDrawOrJudge	(void) -> void	verified	docs/exe2/rom-map.md	Handles 10-turn timeout banner and NetBattle cumulative-damage Judge
+0x08005F8C	AE2J	fn	NetBattleJudgeCompareDamage	(void) -> void	verified	docs/exe2/rom-map.md	Compares cumulative damage taken (mm_runtime+0x74) to decide Win, Loss, or Draw
+0x08005F9C	AE2E	fn	NetBattleJudgeCompareDamage	(void) -> void	verified	docs/exe2/rom-map.md	Compares cumulative damage taken (mm_runtime+0x74) to decide Win, Loss, or Draw
+0x080061A8	AE2J	fn	BattleCheckRoundTransition	(void) -> u32	verified	docs/exe2/rom-map.md	Checks round start, win/loss, 10-turn Judge, Custom Screen trigger, and screen dim
+0x080061B8	AE2E	fn	BattleCheckRoundTransition	(void) -> u32	verified	docs/exe2/rom-map.md	Checks round start, win/loss, 10-turn Judge, Custom Screen trigger, and screen dim
+0x08006280	AE2J	fn	BattleEvaluateWinLossOrTurnEnd	(void) -> u32	verified	docs/exe2/rom-map.md	Evaluates local KO (2), enemy KO (1), Final Turn Judge (5), or L/R Custom open (3)
+0x08006290	AE2E	fn	BattleEvaluateWinLossOrTurnEnd	(void) -> u32	verified	docs/exe2/rom-map.md	Evaluates local KO (2), enemy KO (1), Final Turn Judge (5), or L/R Custom open (3)
+0x08006714	AE2J	fn	SioBuildInitPkt	void -> void	verified	docs/exe2/rom-map.md	Builds Type 1 0x10-byte Link Battle init packet at 0x0200EAF0
+0x08006724	AE2E	fn	SioBuildInitPkt	void -> void	verified	docs/exe2/rom-map.md	Builds Type 1 0x10-byte Link Battle init packet at 0x0200EAF0 (title badge, NaviStats[0..5], HP, stage/seed)
+0x0800676C	AE2J	fn	SioBuildTurnChipsPkt	void -> void	verified	docs/exe2/rom-map.md	Builds Type 2..4 0x10-byte Link Battle per-turn chip ID, base atk, and bonus atk packets
+0x08006784	AE2E	table	NetBattleWireCompatTable	64xu32	verified	docs/exe2/rom-map.md	64 AE2J encounter ROM pointers transmitted over Link Cable for US-JP interoperability
+0x08006884	AE2E	fn	SioBuildTurnChipsPkt	void -> void	verified	docs/exe2/rom-map.md	Builds Type 2..4 0x10-byte Link Battle per-turn chip ID, base atk, and bonus atk packets
+0x08006940	AE2J	table	gDimmingChipJumpTable	u32[]	verified	docs/exe2/rom-map.md	Screen-dimming chip effect jump table indexed by dim_kind
+0x08006A48	AE2J	fn	StartDimmingChipSequence	(r0: kind, r1: sub, r2: side, r3: dmg, r5: owner*) -> void	verified	docs/exe2/rom-map.md	Starts a time-freeze chip sequence in 0x0200A180 and sets BattleState+0x16 = 1
+0x08006A58	AE2E	fn	TranslateNetBattleWirePtr	r0=wire_ptr->enc_ptr	verified	docs/exe2/rom-map.md	Maps received AE2J NetBattle wire pointer (0x08006784) to AE2E 0x08009C44 entry
+0x08006A80	AE2E	table	gDimmingChipJumpTable	u32[]	verified	docs/exe2/rom-map.md	Screen-dimming chip effect jump table indexed by dim_kind
+0x08006B54	AE2J	fn	BattlePhaseActiveCombat	(void) -> void	verified	docs/exe2/rom-map.md	Active combat phase state machine (single-player and Link hand sync)
+0x08006B88	AE2E	fn	StartDimmingChipSequence	(r0: kind, r1: sub, r2: side, r3: dmg, r5: owner*) -> void	verified	docs/exe2/rom-map.md	Starts a time-freeze chip sequence in 0x0200A180 and sets BattleState+0x16 = 1
+0x08006C94	AE2E	fn	BattlePhaseActiveCombat	(void) -> void	verified	docs/exe2/rom-map.md	Active combat phase state machine (single-player and Link hand sync)
+0x08006E28	AE2J	fn	BattlePhaseCustomScreen	(void) -> void	verified	docs/exe2/rom-map.md	Custom Screen phase state machine
+0x08006F68	AE2E	fn	BattlePhaseCustomScreen	(void) -> void	verified	docs/exe2/rom-map.md	Custom Screen phase state machine
+0x08007C14	AE2E	fn	InitBattleFieldAndPattern	r0=pat_idx,r1=bg_id	verified	docs/exe2/rom-map.md	Initializes 0x0200EC20 panel grid and copies 24-byte pattern from 0x08008DEC
+0x08007D3E	AE2J	fn	RenderFieldPanels	-	verified	docs/exe2/extract-map.md	Renders 6x3 battle grid panels, highlights, and front edges onto BG2 (JP)
+0x08007D94	AE2J	table	PanelBlockOffsets	60xu16	verified	docs/exe2/extract-map.md	Base-tile addends for 60 PanelBlocks entries (JP)
+0x08007E7E	AE2E	fn	RenderFieldPanels	-	verified	docs/exe2/extract-map.md	Renders 6x3 battle grid panels, highlights, and front edges onto BG2
+0x08007ED4	AE2E	table	PanelBlockOffsets	60xu16	verified	docs/exe2/extract-map.md	Base-tile addends for 60 PanelBlocks entries (6*type + 3*owner + row)
+0x08007ED4	AE2J	table	FrontEdgeOffsets	2xu16	verified	docs/exe2/extract-map.md	Base-tile addends [0x03E7, 0x03EB] for FrontEdges (JP)
+0x08007F04	AE2J	fn	InitPanelPaletteAnims	-	verified	docs/exe2/extract-map.md	Installs 6 cycling panel palette animations (JP)
+0x08008014	AE2E	table	FrontEdgeOffsets	2xu16	verified	docs/exe2/extract-map.md	Base-tile addends [0x03E7, 0x03EB] for FrontEdges
+0x08008044	AE2E	fn	InitPanelPaletteAnims	-	verified	docs/exe2/extract-map.md	Installs 6 cycling panel palette animations (period 14 ticks, slots 2/6/3/7/4/8)
+0x08008396	AE2J	fn	GetPanelFlags	(r0: x, r1: y) -> u32	verified	docs/exe2/notes/combat-and-auras.md	Returns 32-bit panel flags from 0x0200EC20 for (x, y)
+0x0800840C	AE2J	fn	PanelApplyGeddon1	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Cracks normal panels and breaks unoccupied cracked panels
+0x080084D6	AE2E	fn	GetPanelFlags	(r0: x, r1: y) -> u32	verified	docs/exe2/notes/combat-and-auras.md	Returns 32-bit panel flags from 0x0200EC20 for (x, y)
+0x080084D8	AE2J	fn	PanelApplyGeddon2	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Breaks unoccupied panels and cracks occupied panels
+0x08008524	AE2J	fn	PanelApplyGeddon3Poison	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Converts panel to Poison/Swamp (type 4, flag 0x0100)
+0x0800854C	AE2E	fn	PanelApplyGeddon1	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Cracks normal panels and breaks unoccupied cracked panels
+0x08008564	AE2J	fn	SetPanelType	(r0: x, r1: y, r2: type) -> void	verified	docs/exe2/notes/combat-and-auras.md	Sets panel type at (x, y) and refreshes panel flags/tiles
+0x08008598	AE2J	fn	StartBrokenPanelRegenTimer	(r0: idx) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initializes broken panel timer at 0x0200EEA0 to 1800 frames (30.0s)
+0x08008618	AE2E	fn	PanelApplyGeddon2	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Breaks unoccupied panels and cracks occupied panels
+0x08008664	AE2E	fn	PanelApplyGeddon3Poison	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Converts panel to Poison/Swamp (type 4, flag 0x0100)
+0x080086A4	AE2E	fn	SetPanelType	(r0: x, r1: y, r2: type) -> void	verified	docs/exe2/notes/combat-and-auras.md	Sets panel type at (x, y) and refreshes panel flags/tiles
+0x080086D8	AE2E	fn	StartBrokenPanelRegenTimer	(r0: idx) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initializes broken panel timer at 0x0200EEA0 to 1800 frames (30.0s)
+0x08008CAC	AE2J	table	PanelPatternTable	stride 24 B	verified	docs/exe2/extract-map.md	3x8 panel type pattern table written to 0x0200ECA0 (JP)
+0x08008DEC	AE2E	table	PanelPatternTable	stride 24 B	verified	docs/exe2/extract-map.md	3x8 panel type pattern table written to 0x0200ECA0 (cols 1..6 = 6x3 grid)
+0x08009B04	AE2J	table	NetBattleEncounterTable	64xptr	verified	docs/exe2/rom-map.md	64-entry NetBattle arena encounter pointer table (JP)
+0x08009C44	AE2E	table	NetBattleEncounterTable	64xptr	verified	docs/exe2/rom-map.md	64-entry NetBattle arena encounter pointer table (32 symmetric stage/obstacle pairs)
+0x0800A3F8	AE2J	fn	CustomScreenMain	void -> u8	verified	docs/exe2/notes/style-change-and-custom.md	Top-level Custom Screen state machine (r5 = 0x0200EEF0)
+0x0800A538	AE2E	fn	CustomScreenMain	void -> u8	verified	docs/exe2/notes/style-change-and-custom.md	Top-level Custom Screen state machine (r5 = 0x0200EEF0)
+0x0800AF5C	AE2J	fn	CustomExecuteAdd	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Discards K selected chips from deck and permanently sets [0x02004EEE] = min(10, hand_size + K)
+0x0800B09C	AE2E	fn	CustomExecuteAdd	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Discards K selected chips from deck and permanently sets [0x02004EEE] = min(10, hand_size + K)
+0x0800B6A0	AE2J	fn	CustomScreenInit	u8 is_tutorial -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes 0x0200EEF0 for a Custom phase and copies [0x02004EEE] hand size to [0x0200EEF9]
+0x0800B700	AE2J	fn	CustomScreenInitGfx	-	verified	docs/exe2/extract-map.md	Initializes Custom Screen tilemap and runs CustomScreenDmaTable (0x0800B72C, JP)
+0x0800B72C	AE2J	table	CustomScreenDmaTable	6x12 B	verified	docs/exe2/extract-map.md	Custom Screen DMA list (JP)
+0x0800B7E0	AE2E	fn	CustomScreenInit	u8 is_tutorial -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes 0x0200EEF0 for a Custom phase and copies [0x02004EEE] hand size to [0x0200EEF9]
+0x0800B840	AE2E	fn	CustomScreenInitGfx	-	verified	docs/exe2/extract-map.md	Initializes Custom Screen tilemap and runs CustomScreenDmaTable (0x0800B86C)
+0x0800B86C	AE2E	table	CustomScreenDmaTable	6x12 B	verified	docs/exe2/extract-map.md	Custom Screen DMA list: WindowTiles, FramePal, AuxTiles, IconPal, Cursor, CursorPal
+0x0800B8EE	AE2J	fn	CustomCanSelectChip	u8 hand_slot -> u32 can_select	verified	docs/exe2/notes/style-change-and-custom.md	Checks chip selection compatibility using 2-bit Same-ID / Same-Code mask and '*' (26) inheritance
+0x0800B9FC	AE2J	fn	CustomIsAddEnabled	void -> u8 state	verified	docs/exe2/notes/style-change-and-custom.md	Returns 1 (ADD enabled) iff selected_count >= 1 and hand_size <= 9, else 2 (disabled)
+0x0800BA2E	AE2E	fn	CustomCanSelectChip	u8 hand_slot -> u32 can_select	verified	docs/exe2/notes/style-change-and-custom.md	Checks chip selection compatibility using 2-bit Same-ID / Same-Code mask and '*' (26) inheritance
+0x0800BA30	AE2J	fn	ProgramAdvanceCheck	u8 selected_count -> (u16 pa_id, u8 start, u8 len)	verified	docs/exe2/notes/program-advances.md	Scans selected chips for PAs longest-first (5->4->3), left-to-right; max 1 PA per turn
+0x0800BA98	AE2J	fn	ProgramAdvanceMatchTable	u32* seq, u8 len -> u16 pa_id	verified	docs/exe2/notes/program-advances.md	Matches normalized (code<<16)|id sequence against ProgramAdvanceTablePtrs[len - 3]
+0x0800BAF0	AE2J	data	ProgramAdvanceTablePtrs	u32[3]	verified	docs/exe2/notes/program-advances.md	PA table pointers: [0x0800BC08 (3-chip), 0x0800BF5C (4-chip empty), 0x0800BF60 (5-chip)]
+0x0800BAFC	AE2J	fn	PrepareProgramAdvanceInput	void -> void	verified	docs/exe2/notes/program-advances.md	Normalizes selected chips for PA matching (<=1 '*' resolved for same-ID consec; all '*' for multi-ID)
+0x0800BB3C	AE2E	fn	CustomIsAddEnabled	void -> u8 state	verified	docs/exe2/notes/style-change-and-custom.md	Returns 1 (ADD enabled) iff selected_count >= 1 and hand_size <= 9, else 2 (disabled)
+0x0800BB78	AE2E	fn	ProgramAdvanceCheck	u8 selected_count -> (u16 pa_id, u8 start, u8 len)	verified	docs/exe2/notes/program-advances.md	Scans selected chips for PAs longest-first (5->4->3), left-to-right; max 1 PA per turn
+0x0800BBE0	AE2E	fn	ProgramAdvanceMatchTable	u32* seq, u8 len -> u16 pa_id	verified	docs/exe2/notes/program-advances.md	Matches normalized (code<<16)|id sequence against ProgramAdvanceTablePtrs[len - 3]
+0x0800BC08	AE2J	data	ProgramAdvanceTable3	PARecipe3[53]	verified	docs/exe2/notes/program-advances.md	53 x 0x10-byte 3-chip PA recipes (100% identical to AE2E)
+0x0800BC38	AE2E	data	ProgramAdvanceTablePtrs	u32[3]	verified	docs/exe2/notes/program-advances.md	PA table pointers: [0x0800BD50 (3-chip), 0x0800C0A4 (4-chip empty), 0x0800C0A8 (5-chip)]
+0x0800BC44	AE2E	fn	PrepareProgramAdvanceInput	void -> void	verified	docs/exe2/notes/program-advances.md	Normalizes selected chips for PA matching (<=1 '*' resolved for same-ID consec; all '*' for multi-ID)
+0x0800BD50	AE2E	data	ProgramAdvanceTable3	PARecipe3[53]	verified	docs/exe2/notes/program-advances.md	53 x 0x10-byte 3-chip PA recipes (24 Zeta rows + 29 multi-chip rows) + 0xFF sentinel
+0x0800BF60	AE2J	data	ProgramAdvanceTable5	PARecipe5[8]	verified	docs/exe2/notes/program-advances.md	8 x 0x18-byte 5-chip Omega PA recipes (100% identical to AE2E)
+0x0800C0A8	AE2E	data	ProgramAdvanceTable5	PARecipe5[8]	verified	docs/exe2/notes/program-advances.md	8 x 0x18-byte 5-chip Omega PA recipes (IDs 280..287) + 0xFF sentinel
+0x0800C18C	AE2J	fn	ApplyAtkPlusSupportChip	u16 support_id, u16 prev_id -> u16 bonus	verified	docs/exe2/notes/style-change-and-custom.md	Evaluates Atk+10/20/30, Navi+20/40, and Fire/Aqua/Wood/Elec+40 support bonuses
+0x0800C2D4	AE2E	fn	ApplyAtkPlusSupportChip	u16 support_id, u16 prev_id -> u16 bonus	verified	docs/exe2/notes/style-change-and-custom.md	Evaluates Atk+10/20/30, Navi+20/40, and Fire/Aqua/Wood/Elec+40 support bonuses
+0x0800CA08	AE2J	table	CustomEmblemSteps	16xu8	verified	docs/exe2/extract-map.md	16-step animation sequence for Custom Screen PET emblem (JP)
+0x0800CA48	AE2J	table	CustomEmblemFrames	4xptr	verified	docs/exe2/extract-map.md	4 pointers to 2x3 tilemaps for Custom Screen PET emblem (JP)
+0x0800CAD4	AE2J	table	CustomCursorTable	3xptr	verified	docs/exe2/extract-map.md	Custom Screen cursor corner tables [slot, OK, ADD] (JP)
+0x0800CB50	AE2E	table	CustomEmblemSteps	16xu8	verified	docs/exe2/extract-map.md	16-step animation sequence for Custom Screen PET emblem
+0x0800CB7C	AE2J	table	CustomRegularOamList	3x8 B	verified	docs/exe2/extract-map.md	3 wide 32x8 OAM entries for Regular chip border (JP)
+0x0800CB90	AE2E	table	CustomEmblemFrames	4xptr	verified	docs/exe2/extract-map.md	4 pointers to 2x3 tilemaps for Custom Screen PET emblem
+0x0800CBD8	AE2J	fn	BattleHudUpdate	(void) -> void	verified	docs/exe2/rom-map.md	Updates 14 battle HUD subsystems (HP, enemy HP, Custom Gauge, chip icons)
+0x0800CC1C	AE2E	table	CustomCursorTable	3xptr	verified	docs/exe2/extract-map.md	Custom Screen cursor corner tables [slot, OK, ADD] (dx:i8, dy:i8, oam_flip:u16)
+0x0800CCC4	AE2E	table	CustomRegularOamList	3x8 B	verified	docs/exe2/extract-map.md	3 wide 32x8 OAM entries for Regular chip border (row 2 V-flips row 0)
+0x0800CD20	AE2E	fn	BattleHudUpdate	(void) -> void	verified	docs/exe2/rom-map.md	Updates 14 battle HUD subsystems (HP, enemy HP, Custom Gauge, chip icons)
+0x0800CD5C	AE2J	fn	CustomGaugeUpdate	(void) -> void	verified	docs/exe2/rom-map.md	Advances BattleState+0x2C by +0x0F (0x20/0x40/0x10) toward 0x4000
+0x0800CEA4	AE2E	fn	CustomGaugeUpdate	(void) -> void	verified	docs/exe2/rom-map.md	Advances BattleState+0x2C by +0x0F (0x20/0x40/0x10) toward 0x4000
+0x0800D27C	AE2J	table	HudPauseBgMap	7x2 u16	verified	docs/exe2/extract-map.md	7x2 BG0 tilemap for pause label at (18, 3) (JP)
+0x0800D3D0	AE2E	table	HudPauseBgMap	7x2 u16	verified	docs/exe2/extract-map.md	7x2 BG0 tilemap for PAUSE label at (18, 3)
+0x0800D454	AE2J	table	HudGaugeFrameMap	18x2 u16	verified	docs/exe2/extract-map.md	18x2 Custom Gauge frame tilemap (JP; full-flash maps at 0x0800D4BC)
+0x0800D5A8	AE2E	table	HudGaugeFrameMap	18x2 u16	verified	docs/exe2/extract-map.md	18x2 Custom Gauge frame tilemap (full-flash maps at 0x0800D610)
+0x0800D660	AE2J	table	HudHpBoxMap	6x2 u16	verified	docs/exe2/extract-map.md	6x2 HP box frame tilemap (JP)
+0x0800D7B4	AE2E	table	HudHpBoxMap	6x2 u16	verified	docs/exe2/extract-map.md	6x2 HP box frame tilemap
+0x0800DDF0	AE2J	table	HudBannerCoords	14x2 u8	verified	docs/exe2/extract-map.md	(center_x, y) table for 12 battle banners + 2 dimming telops (JP)
+0x0800DE68	AE2J	table	HudBanners	12xptr	verified	docs/exe2/extract-map.md	12 battle banner glyph-index string pointers (JP)
+0x0800DF3C	AE2J	table	HudBannerOffsets	49xu16	verified	docs/exe2/extract-map.md	Byte offsets into HudBannerFont (0x086C0868, JP)
+0x0800DF44	AE2E	table	HudBannerCoords	14x2 u8	verified	docs/exe2/extract-map.md	(center_x, y) table for 12 battle banners (0..11) + 2 dimming telops (12..13)
+0x0800DFBC	AE2E	table	HudBanners	12xptr	verified	docs/exe2/extract-map.md	12 battle banner glyph-index string pointers (0xFF-terminated)
+0x0800E02C	AE2J	table	HudPauseDmaList	2x12 B	verified	docs/exe2/extract-map.md	DMA list loading BG0 pause tiles (0x086C18E8) and palette (0x086C0828, JP)
+0x0800E090	AE2E	table	HudBannerOffsets	49xu16	verified	docs/exe2/extract-map.md	Byte offsets into HudBannerFont (0x086BFAA8)
+0x0800E180	AE2E	table	HudPauseDmaList	2x12 B	verified	docs/exe2/extract-map.md	DMA list loading BG0 PAUSE tiles (0x086C0B28) and palette (0x086BFA68)
+0x0800E29C	AE2J	fn	GetChipData	u16 chip_id -> ChipData*	verified	docs/exe2/rom-map.md	Returns &ChipDataTable[chip_id] (0x20-byte stride)
+0x0800E2FC	AE2J	data	ChipDataTable	ChipData[316]	verified	docs/exe2/rom-map.md	Master 316-entry x 0x20-byte chip database
+0x0800E3F0	AE2E	fn	GetChipData	u16 chip_id -> ChipData*	verified	docs/exe2/rom-map.md	Returns &ChipDataTable[chip_id] (0x20-byte stride)
+0x0800E450	AE2E	data	ChipDataTable	ChipData[316]	verified	docs/exe2/rom-map.md	Master 316-entry x 0x20-byte chip database
+0x08010FF0	AE2J	fn	NaviStatsInit	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes 0x02009BF0 NaviStats from effective player stats and unpacks active_style byte
+0x080110D0	AE2J	fn	IsFinalNetBattleTurn	(r5: BattleState*) -> bool	verified	docs/exe2/rom-map.md	Returns 1 in Link Battle (+0x1B >= 10) when turn counter (+0x0B) >= 10
+0x0801114C	AE2E	fn	NaviStatsInit	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes 0x02009BF0 NaviStats from effective player stats and unpacks active_style byte
+0x0801122C	AE2E	fn	IsFinalNetBattleTurn	(r5: BattleState*) -> bool	verified	docs/exe2/rom-map.md	Returns 1 in Link Battle (+0x1B >= 10) when turn counter (+0x0B) >= 10 and not yet latched
+0x080112B6	AE2J	fn	BattlePostVictoryStyleCheck	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Handles Style Change / Style Level Up triggers (skips leveling for Normal=0 and HubStyle=5)
+0x0801142A	AE2E	fn	BattlePostVictoryStyleCheck	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Handles Style Change / Style Level Up triggers (skips leveling for Normal=0 and HubStyle=5)
+0x080118BC	AE2J	fn	LoadCustomSpecialPicture	r0=kind	verified	docs/exe2/extract-map.md	Loads 8x7 OK, OK_PICKED, or ADD picture & palette ([0x080118C0..0x080118D4], JP)
+0x08011A30	AE2E	fn	LoadCustomSpecialPicture	r0=kind	verified	docs/exe2/extract-map.md	Loads 8x7 OK, OK_PICKED, or ADD picture & palette ([0x08011A34..0x08011A48])
+0x08014FE0	AE2J	table	ActorInfoTable	stride 8 B	verified	docs/exe2/extract-map.md	Battle actor metadata table (JP)
+0x08015154	AE2E	table	ActorInfoTable	stride 8 B	verified	docs/exe2/extract-map.md	Battle actor metadata table (entry[0].byte[+2] = 50 px MegaMan overhead HP dy)
+0x0801E864	AE2J	table	SpritePointersList	9xptr	verified	docs/exe2/extract-map.md	9-category sprite archive root table (0x00..0x20, JP)
+0x0801E9D8	AE2E	table	SpritePointersList	9xptr	verified	docs/exe2/extract-map.md	9-category sprite archive root table (0x00..0x20)
+0x0801F900	AE2J	table	BgAreaF0Table	33x12 B	verified	docs/exe2/extract-map.md	33 Area 0xF0 battle background descriptors (0..32, JP)
+0x0801FA74	AE2E	table	BgAreaF0Table	33x12 B	verified	docs/exe2/extract-map.md	33 Area 0xF0 battle background descriptors (0..32)
+0x08020E9C	AE2J	fn	DecodeDialogueText	-	verified	docs/exe2/extract-map.md	Text decoder (JP; first_control=0xE5, terminator=0xE7, newline=0xE8)
+0x08021010	AE2E	fn	DecodeDialogueText	-	verified	docs/exe2/extract-map.md	Text decoder (first_control=0xE5, terminator=0xE7, newline=0xE8)
+0x080223A4	AE2J	table	ChatboxArrowFrameTable	20xptr	verified	docs/exe2/extract-map.md	20-step pointer table into 3x0x80 B BG0 chatbox arrow frames (0x086A28D0, JP)
+0x08022518	AE2E	table	ChatboxArrowFrameTable	20xptr	verified	docs/exe2/extract-map.md	20-step pointer table into 3x0x80 B BG0 chatbox arrow frames (0x086A1B10)
+0x080246A4	AE2J	fn	CountOwnedStyles	void -> u8 count	verified	docs/exe2/notes/style-change-and-custom.md	Counts non-zero owned non-Normal Styles in KeyItem[0x81..=0x99] (capped at 2)
+0x080247A8	AE2E	fn	CountOwnedStyles	void -> u8 count	verified	docs/exe2/notes/style-change-and-custom.md	Counts non-zero owned non-Normal Styles in KeyItem[0x81..=0x99] (capped at 2)
+0x080247CC	AE2J	fn	RecalcEffectivePlayerStats	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies Guts/Hub 2x Buster Attack + Rapid=Lv.1 override and HubStyle 50% MaxHP halving
+0x080248D0	AE2E	fn	RecalcEffectivePlayerStats	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies Guts/Hub 2x Buster Attack + Rapid=Lv.1 override and HubStyle 50% MaxHP halving
+0x08025544	AE2J	fn	CheckFolderNaviLimit	ChipSlot* folder -> flags	verified	docs/exe2/notes/style-change-and-custom.md	Counts Navi chips (flags & 0x04) in 30-chip folder against limit (8 in Team/HubStyle, 5 otherwise)
+0x08025644	AE2E	fn	CheckFolderNaviLimit	ChipSlot* folder -> flags	verified	docs/exe2/notes/style-change-and-custom.md	Counts Navi chips (flags & 0x04) in 30-chip folder against limit (8 in Team/HubStyle, 5 otherwise)
+0x08026B58	AE2J	table	ChipNamesTable	2xptr	verified	docs/exe2/extract-map.md	2-bank ChipNames archive pointers [0x087291D0, 0x08729B3C] (JP)
+0x08026B60	AE2J	table	ChipDescriptionsTable	2xptr	verified	docs/exe2/extract-map.md	2-bank ChipDescriptions archive pointers [0x08729FA0, 0x0872C658] (JP)
+0x08026C78	AE2E	table	ChipNamesTable	2xptr	verified	docs/exe2/extract-map.md	2-bank ChipNames archive pointers [0x08728570, 0x08728FC4]
+0x08026C80	AE2E	table	ChipDescriptionsTable	2xptr	verified	docs/exe2/extract-map.md	2-bank ChipDescriptions archive pointers [0x0872942C, 0x0872B8F4]
+0x08027A88	AE2J	fn	ValidateRegularChipSlot	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Validates ChipData.mb <= RegMB (allows Navi chips if MB <= RegMB)
+0x08027BA8	AE2E	fn	ValidateRegularChipSlot	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Validates ChipData.mb <= RegMB (allows Navi chips if MB <= RegMB)
+0x08027F20	AE2J	fn	FolderCanAddChip	u16 chip_id, u8 code -> u8 err	verified	docs/exe2/notes/style-change-and-custom.md	Enforces <=5 copies per chip_id (including Navi chips) and <=5/8 total Navi chips
+0x08028040	AE2E	fn	FolderCanAddChip	u16 chip_id, u8 code -> u8 err	verified	docs/exe2/notes/style-change-and-custom.md	Enforces <=5 copies per chip_id (including Navi chips) and <=5/8 total Navi chips
+0x08029794	AE2J	fn	PetUpgradeBusterStat	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Upgrades Attack/Rapid/Charge (0..4) for flat 1 PowerUP (KeyItem 0x61) per level
+0x080298D4	AE2E	fn	PetUpgradeBusterStat	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Upgrades Attack/Rapid/Charge (0..4) for flat 1 PowerUP (KeyItem 0x61) per level
+0x08029D1C	AE2J	fn	PetCheckCanSwitchStyle	u8 target_style_item -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Blocks switching out of Team/HubStyle if equipped folder has >5 Navi chips
+0x08029E5C	AE2E	fn	PetCheckCanSwitchStyle	u8 target_style_item -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Blocks switching out of Team/HubStyle if equipped folder has >5 Navi chips
+0x0802B608	AE2J	table	NetBattleStages	8xu8	verified	docs/exe2/extract-map.md	PvP NetBattle stage BG IDs [0, 1, 2, 3, 5, 8, 21, 24] (JP; weights at 0x0802B610)
+0x0802B78C	AE2E	table	NetBattleStages	8xu8	verified	docs/exe2/extract-map.md	PvP NetBattle stage BG IDs [0, 1, 2, 3, 5, 8, 21, 24] (weights 8x32 at 0x0802B794)
+0x08030A64	AE2J	fn	SaveWrite	void -> u8 ok	verified	docs/exe2/rom-map.md	Writes 0x3A78-byte save buffer (0x02000000) with signature and checksum to dual-slot SRAM
+0x08030B08	AE2J	fn	SaveComputeChecksum	void -> void	verified	docs/exe2/rom-map.md	Computes u32 [0x0200114C] = sum(bytes[0x0000..=0x3A77]) + 0x16
+0x08030C18	AE2E	fn	SaveWrite	void -> u8 ok	verified	docs/exe2/rom-map.md	Writes 0x3A78-byte save buffer (0x02000000) with signature and checksum to dual-slot SRAM
+0x08030CBC	AE2E	fn	SaveComputeChecksum	void -> void	verified	docs/exe2/rom-map.md	Computes u32 [0x0200114C] = sum(bytes[0x0000..=0x3A77]) + 0x16
+0x08082954	AE2J	fn	CollisionSetupForActorOrAttack	(r1: self_idx, r2: vuln_idx, r3: hit_mod, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Populates collision slot from obj (+0x2C raw u16 damage -> col+0x10, masks from gCollisionSelfTargetBitmaskTable)
+0x08082B1C	AE2E	fn	CollisionSetupForActorOrAttack	(r1: self_idx, r2: vuln_idx, r3: hit_mod, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Populates collision slot from obj (+0x2C raw u16 damage -> col+0x10, masks from gCollisionSelfTargetBitmaskTable)
+0x08082DC8	AE2J	fn	ActorHitReactionAndMercyApply	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies non-MegaMan actor flinch and 60f/120f mercy invincibility from gActorHitModReactionTable
+0x08082E56	AE2J	fn	ActorDamageAuraAndStatusIntake	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Processes Guard break, panel modifiers, Barriers/Auras, Jealosy, Paralyze, Freeze, Bubble, and Blind
+0x08082F54	AE2J	fn	ActorConveyorIceAndWindPushUpdate	(r5: obj*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Initiates 8-frame forced panel slides for Ice, Conveyor, and Wind push (0x2000/0x4000)
+0x08082F90	AE2E	fn	ActorHitReactionAndMercyApply	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies non-MegaMan actor flinch and 60f/120f mercy invincibility from gActorHitModReactionTable
+0x0808301E	AE2E	fn	ActorDamageAuraAndStatusIntake	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Processes Guard break, panel modifiers, Barriers/Auras, Jealosy, Paralyze, Freeze, Bubble, and Blind
+0x0808311C	AE2E	fn	ActorConveyorIceAndWindPushUpdate	(r5: obj*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Initiates 8-frame forced panel slides for Ice, Conveyor, and Wind push (0x2000/0x4000)
+0x080831DC	AE2J	fn	ActorBonusBreakAndStatusWeaknessDamage	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Adds +200 Null dmg on Break-vs-Paralyze or 0x100000, and +300 Null dmg on elemental status weakness
+0x08083258	AE2J	fn	ActorElementWeaknessAndStoneBodyCalc	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies +10 Bubble step dmg, 2x body weakness (Heat>Wood>Elec>Aqua>Heat), and StoneBody 1-HP clamp
+0x0808330C	AE2J	table	gElementWeaknessBucketOffsetTable	u8[5]	verified	docs/exe2/notes/combat-and-auras.md	Maps target element (0..4) to 2x weakness bucket byte offset [0, 8, 6, 2, 4]
+0x08083332	AE2J	fn	BarrierDamageCheck	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Resolves Barrier/Aura damage absorption (state 4 = 1-hit Barrier used by Shield/HubStyle FirstBarrier)
+0x08083344	AE2J	table	gBarrierAndAuraHandlerTable	u32[11]	verified	docs/exe2/notes/combat-and-auras.md	Jump table for Barrier, BblWrap, LeafShld, Aqua/Fire/Wood/ElecAura, and LifeAur1..3
+0x080833A4	AE2E	fn	ActorBonusBreakAndStatusWeaknessDamage	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Adds +200 Null dmg on Break-vs-Paralyze or 0x100000, and +300 Null dmg on elemental status weakness
+0x08083420	AE2E	fn	ActorElementWeaknessAndStoneBodyCalc	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies +10 Bubble step dmg, 2x body weakness (Heat>Wood>Elec>Aqua>Heat), and StoneBody 1-HP clamp
+0x080834D8	AE2E	table	gElementWeaknessBucketOffsetTable	u8[5]	verified	docs/exe2/notes/combat-and-auras.md	Maps target element (0..4) to 2x weakness bucket byte offset [0, 8, 6, 2, 4]
+0x080834FE	AE2E	fn	BarrierDamageCheck	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Resolves Barrier/Aura damage absorption (state 4 = 1-hit Barrier used by Shield/HubStyle FirstBarrier)
+0x08083510	AE2E	table	gBarrierAndAuraHandlerTable	u32[11]	verified	docs/exe2/notes/combat-and-auras.md	Jump table for Barrier, BblWrap, LeafShld, Aqua/Fire/Wood/ElecAura, and LifeAur1..3
+0x08083C2C	AE2J	fn	CollisionAllocSlot	(r5: obj*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Allocates a 0x40-byte slot in gCollisionPool (0x02007F20) and links obj+0x50
+0x08083C68	AE2J	fn	CollisionFreeSlot	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Marks obj's collision slot for release
+0x08083D04	AE2J	fn	CollisionFrameBuildAndCheckAll	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Per-frame collision pass: builds panel grid, checks all panel pairs in IWRAM, and clears grid
+0x08083D4C	AE2J	fn	CollisionClearFrameBuckets	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Resets received damage buckets (+0x12..+0x27) and recv_hit_mod (+0x0B) for next frame
+0x08083E40	AE2J	fn	LookupHitModReactionFlags	(r0: hit_mod, r1: is_mm) -> u8	verified	docs/exe2/notes/combat-and-auras.md	Returns reaction flags (0x01 flinch, 0x02 mercy, 0x04 knockback) for hit_mod 0..5
+0x08083E68	AE2E	fn	CollisionAllocSlot	(r5: obj*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Allocates a 0x40-byte slot in gCollisionPool (0x02007F20) and links obj+0x50
+0x08083EA4	AE2E	fn	CollisionFreeSlot	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Marks obj's collision slot for release
+0x08083F34	AE2J	fn	CollisionCheckPanelPairs	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Iterates all 18 panels and calls IwramCollisionHitRegister on each pair
+0x08083F40	AE2E	fn	CollisionFrameBuildAndCheckAll	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Per-frame collision pass: builds panel grid, checks all panel pairs in IWRAM, and clears grid
+0x08083F88	AE2E	fn	CollisionClearFrameBuckets	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Resets received damage buckets (+0x12..+0x27) and recv_hit_mod (+0x0B) for next frame
+0x08084014	AE2J	fn	PanelHazardAndModifierIntake	(r5: obj*, r7: col*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies Lava (50 Heat), Poison (1 Direct), Wood-on-Grass heal, Holy 0.5x, Grass+Heat 2x, and Ice+Elec 2x
+0x0808407C	AE2E	fn	LookupHitModReactionFlags	(r0: hit_mod, r1: is_mm) -> u8	verified	docs/exe2/notes/combat-and-auras.md	Returns reaction flags (0x01 flinch, 0x02 mercy, 0x04 knockback) for hit_mod 0..5
+0x0808414C	AE2J	table	gActorHitModReactionTable	u8[6]	verified	docs/exe2/notes/combat-and-auras.md	Actor reaction flags [0x00, 0x01, 0x00, 0x03, 0x05, 0x07] for hit_mod 0..5
+0x08084152	AE2J	table	gMegaManHitModReactionTable	u8[6]	verified	docs/exe2/notes/combat-and-auras.md	MegaMan reaction flags [0x00, 0x01, 0x03, 0x03, 0x05, 0x07] for hit_mod 0..5
+0x08084170	AE2E	fn	CollisionCheckPanelPairs	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Iterates all 18 panels and calls IwramCollisionHitRegister on each pair
+0x08084250	AE2E	fn	PanelHazardAndModifierIntake	(r5: obj*, r7: col*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies Lava (50 Heat), Poison (1 Direct), Wood-on-Grass heal, Holy 0.5x, Grass+Heat 2x, and Ice+Elec 2x
+0x080842A4	AE2J	table	gCollisionSelfTargetBitmaskTable	u32[][2]	verified	docs/exe2/notes/combat-and-auras.md	Table of per-side 32-bit self/target collision category and status masks
+0x08084388	AE2E	table	gActorHitModReactionTable	u8[6]	verified	docs/exe2/notes/combat-and-auras.md	Actor reaction flags [0x00, 0x01, 0x00, 0x03, 0x05, 0x07] for hit_mod 0..5
+0x0808438E	AE2E	table	gMegaManHitModReactionTable	u8[6]	verified	docs/exe2/notes/combat-and-auras.md	MegaMan reaction flags [0x00, 0x01, 0x03, 0x03, 0x05, 0x07] for hit_mod 0..5
+0x080844F0	AE2E	table	gCollisionSelfTargetBitmaskTable	u32[][2]	verified	docs/exe2/notes/combat-and-auras.md	Table of per-side 32-bit self/target collision category and status masks
+0x08084D10	AE2J	fn	BattlePoisonOverlayUpdate	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Shifts gPanelOverlayGrid and marks 0x80 on all Poison panels (flag 0x0100) every 6 frames
+0x08084D88	AE2J	fn	BattleMegaManUpdate	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Pool 1 Battle MegaMan top-level update
+0x08084DAC	AE2J	fn	BattleMegaManInit	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes MegaMan battle actor, Style palette (0x33 Hub), and Shield/Hub 1-hit FirstBarrier
+0x08084EE0	AE2J	fn	BattleMegaManMainActive	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Per-frame MegaMan tick: Blind mash, hit intake, StoneBody/Barrier/Invis/Shadow, state, chip, charge
+0x08084F68	AE2E	fn	BattlePoisonOverlayUpdate	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Shifts gPanelOverlayGrid and marks 0x80 on all Poison panels (flag 0x0100) every 6 frames
+0x08084FE0	AE2E	fn	BattleMegaManUpdate	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Pool 1 Battle MegaMan top-level update
+0x08085004	AE2E	fn	BattleMegaManInit	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes MegaMan battle actor, Style palette (0x33 Hub), and Shield/Hub 1-hit FirstBarrier
+0x08085138	AE2E	fn	BattleMegaManMainActive	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Per-frame MegaMan tick: Blind mash, hit intake, StoneBody/Barrier/Invis/Shadow, state, chip, charge
+0x0808513C	AE2J	fn	MegaManForcedSlideMoveUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Handles 8-frame (4f+4f) forced slide movement across Ice, Conveyor, and Wind push
+0x08085382	AE2J	fn	MegaManParalyzeStateUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Ticks 240f Paralyze state (-1/frame or -11/frame on button press)
+0x08085394	AE2E	fn	MegaManForcedSlideMoveUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Handles 8-frame (4f+4f) forced slide movement across Ice, Conveyor, and Wind push
+0x080854D2	AE2J	fn	MegaManKnockbackStateUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Handles hit-knockback 1 panel back
+0x080855D6	AE2J	fn	MegaManWarpMoveState0Idle	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initiates 4f warp-out + 4f warp-in D-pad panel movement (with Confuse RNG rotation)
+0x080855DA	AE2E	fn	MegaManParalyzeStateUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Ticks 240f Paralyze state (-1/frame or -11/frame on button press)
+0x0808572A	AE2E	fn	MegaManKnockbackStateUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Handles hit-knockback 1 panel back
+0x08085764	AE2J	fn	BusterChargeAndFireCheck	Actor* self -> u32 mult_16_16	verified	docs/exe2/notes/style-change-and-custom.md	Advances Buster charge timer, returns 5x for Null full charge, sets B-guard window
+0x08085808	AE2J	fn	GetChargedBusterMultiplier	(r0: charge_acc) -> (r0: anim, r1: mult_16_16)	verified	docs/exe2/notes/combat-and-auras.md	Returns 1x (0x00010000) below 0xFFFF and 5x (0x00050000) at full charge (0xFFFF)
+0x08085832	AE2E	fn	MegaManWarpMoveState0Idle	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initiates 4f warp-out + 4f warp-in D-pad panel movement (with Confuse RNG rotation)
+0x080858BC	AE2J	fn	MegaManHitIntakeMain	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Full MegaMan hit intake: Anti-traps, status/aura/element intake, UnderShirt, cumulative dmg, SuperArmor, Mercy
+0x08085932	AE2J	fn	BattleMegaManHitReaction	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies SuperArmor flinch immunity for Guts/HubStyle and 60-frame stun on paralysis
+0x080859D0	AE2E	fn	BusterChargeAndFireCheck	Actor* self -> u32 mult_16_16	verified	docs/exe2/notes/style-change-and-custom.md	Advances Buster charge timer (disabled at Lv.1 for Normal/Hub), returns 5x for Null full charge, sets B-guard window
+0x08085A14	AE2J	data	SuperArmorStyleTable	u8[6]	verified	docs/exe2/notes/style-change-and-custom.md	Per-style SuperArmor flag table: [0, 1, 0, 0, 0, 1] (Guts and HubStyle)
+0x08085A1C	AE2J	fn	ApplyDamageWithUnderShirt	(r0: dmg, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Subtracts damage from HP, clamping lethal hits to 1 HP if UnderShirt (0x0100) and HP > 1
+0x08085A40	AE2J	fn	MegaManConfuseIntake	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies 180-frame Confuse status when col+0x24 & 0x8000 is set
+0x08085A74	AE2E	fn	GetChargedBusterMultiplier	(r0: charge_acc) -> (r0: anim, r1: mult_16_16)	verified	docs/exe2/notes/combat-and-auras.md	Returns 1x (0x00010000) below 0xFFFF and 5x (0x00050000) at full charge (0xFFFF)
+0x08085A86	AE2J	fn	MegaManAntiTrapDispatch	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Dispatches active AntiDmg / AntiSwrd counter-traps
+0x08085B28	AE2E	fn	MegaManHitIntakeMain	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Full MegaMan hit intake: Anti-traps, status/aura/element intake, UnderShirt, cumulative dmg, SuperArmor, Mercy
+0x08085BA4	AE2E	fn	BattleMegaManHitReaction	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies SuperArmor flinch immunity for Guts/HubStyle and 60-frame stun on paralysis
+0x08085C42	AE2J	fn	MegaManHardModeDamageBoost	(r5: obj*) -> u16	verified	docs/exe2/notes/combat-and-auras.md	Multiplies MegaMan received damage buckets by 1.5x when Hard Mode flag (8, 100) is set
+0x08085C88	AE2E	data	SuperArmorStyleTable	u8[6]	verified	docs/exe2/notes/style-change-and-custom.md	Per-style SuperArmor flag table: [0, 1, 0, 0, 0, 1] (Guts and HubStyle)
+0x08085C90	AE2E	fn	ApplyDamageWithUnderShirt	(r0: dmg, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Subtracts damage from HP, clamping lethal hits to 1 HP if UnderShirt (0x0100) and HP > 1
+0x08085C94	AE2J	fn	MegaManMercyAndInvisBlinkUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Ticks 60f white flash (col+0x05 |= 0x01) and 120f mercy / Invis blink (col+0x05 |= 0x02)
+0x08085CB4	AE2E	fn	MegaManConfuseIntake	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies 180-frame Confuse status when col+0x24 & 0x8000 is set
+0x08085CFA	AE2E	fn	MegaManAntiTrapDispatch	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Dispatches active AntiDmg / AntiSwrd counter-traps
+0x08085DD6	AE2J	fn	MegaManBarrierVisualAndBubbleWrapUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Manages Barrier/Aura visual Effect (0x2A) and ticks 180f BblWrap regeneration
+0x08085ECE	AE2E	fn	MegaManHardModeDamageBoost	(r5: obj*) -> u16	verified	docs/exe2/notes/combat-and-auras.md	Multiplies MegaMan received damage buckets by 1.5x when Hard Mode flag (8, 100) is set
+0x08085F20	AE2E	fn	MegaManMercyAndInvisBlinkUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Ticks 60f white flash (col+0x05 |= 0x01) and 120f mercy / Invis blink (col+0x05 |= 0x02)
+0x08086062	AE2E	fn	MegaManBarrierVisualAndBubbleWrapUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Manages Barrier/Aura visual Effect (0x2A) and ticks 180f BblWrap regeneration
+0x08086150	AE2J	fn	MegaManChipActionDispatch	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Dispatches active chip/buster handler via gMegaManChipActionJumpTable + obj[+0x06]
+0x08086164	AE2J	data	MegaManChipActionTable	u32[]	verified	docs/exe2/rom-map.md	MegaMan battle chip & Charge Shot action handler table (indexed by pre-multiplied fam)
+0x08086242	AE2J	fn	ChipAct01_MegaBuster	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	MegaBuster handler (2f startup, Rapid recovery table, 10f arm hold)
+0x080863DC	AE2E	fn	MegaManChipActionDispatch	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Dispatches active chip/buster handler via gMegaManChipActionJumpTable + obj[+0x06]
+0x080863F0	AE2E	data	MegaManChipActionTable	u32[]	verified	docs/exe2/rom-map.md	MegaMan battle chip & Charge Shot action handler table (indexed by pre-multiplied fam)
+0x08086434	AE2J	fn	Action_Bubbler	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	ShotGun/Bubbler/HeatShot action; Aqua Charge Shot deals 30/40/50 and splashes 1 panel behind
+0x080864CE	AE2E	fn	ChipAct01_MegaBuster	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	MegaBuster handler (2f startup, Rapid recovery table, 10f arm hold)
+0x080866C0	AE2E	fn	Action_Bubbler	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	ShotGun/Bubbler/HeatShot action; Aqua Charge Shot deals 30/40/50 and splashes 1 panel behind
+0x08086CC8	AE2J	fn	ChipAct13_DimmingChips	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Maps dimming chip subfamily via table and calls StartDimmingChipSequence
+0x08086DCC	AE2J	fn	Action_Flamethrower	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Heat Charge Shot (Chip 266): 50/70/100 Heat damage, 3 panels ahead, 30f lock
+0x08086F54	AE2E	fn	ChipAct13_DimmingChips	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Maps dimming chip subfamily via 0x08086FA0 and calls StartDimmingChipSequence
+0x08086FB8	AE2J	fn	Action_ZapRing	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	ZapRing action; Elec Charge Shot deals 10/20/30 Elec damage with 60f paralyze
+0x08087058	AE2E	fn	Action_Flamethrower	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Heat Charge Shot (Chip 266): 50/70/100 Heat damage, 3 panels ahead, 30f lock
+0x0808713E	AE2J	fn	Action_Guard	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Guard chip (sub=0, 40-dmg ShockWave) and Shield/Hub B+Back Guard (sub=2, 26f pure block + 6f recovery)
+0x08087244	AE2E	fn	Action_ZapRing	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	ZapRing action; Elec Charge Shot deals 10/20/30 Elec damage with 60f paralyze
+0x080873C6	AE2J	fn	ChipAct21_Invis	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates Invis1/2/3 (180/300/420f)
+0x080873CA	AE2E	fn	Action_Guard	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Guard chip (sub=0, 40-dmg ShockWave) and Shield/Hub B+Back Guard (sub=2, 26f pure block + 6f recovery)
+0x08087652	AE2E	fn	ChipAct21_Invis	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates Invis1/2/3 (180/300/420f)
+0x08087A8E	AE2J	fn	Action_Twister	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Tornado/Twister action; Wood Charge Shot deals 10/15/20 Wood x 8 hits (32f/4f) 2 panels ahead
+0x08087D1A	AE2E	fn	Action_Twister	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Tornado/Twister action; Wood Charge Shot deals 10/15/20 Wood x 8 hits (32f/4f) 2 panels ahead
+0x08087E64	AE2J	fn	ChipAct35_BarrierAndAura	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Equips Barrier, BblWrap, LeafShld, Elemental Auras, and LifeAur1..3 into col+0x06
+0x080880F0	AE2E	fn	ChipAct35_BarrierAndAura	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Equips Barrier, BblWrap, LeafShld, Elemental Auras, and LifeAur1..3 into col+0x06
+0x08088F60	AE2J	fn	MegaManActionInputAndRapidTrigger	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Processes B-release charge fire, rapid-fire cooldown, A-chip trigger, and Shield B+Left Guard
+0x08088FA4	AE2J	fn	CheckShieldStyleGuardInput	Actor* self -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Returns true when style_type in {4, 5}, Back held, and 8f B-press buffer > 0
+0x08088FC8	AE2J	fn	MegaManFireWeaponDispatch	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Dispatches queued chips, Charge Shots (incl. Shadow->StepSwrd 80 override), Shield Guard, or MegaBstr
+0x080890E0	AE2J	data	ChargeShotChipIdTable	u16[5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-element Charge Shot chip IDs: [0 MegaBstr, 65 ZapRing1, 266 Flamethrower, 8 Bubbler, 62 Twister]
+0x080890F4	AE2J	data	ChargeSpeedTable	u16[5][5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-frame Buster charge accumulator increments by [element][charge_lv]
+0x08089148	AE2J	data	BusterRapidDelayTable	u8[5][8]	verified	docs/exe2/notes/style-change-and-custom.md	Post-shot Buster cooldown frames by [rapid_lv][panel_dist]
+0x08089180	AE2J	data	BusterAttackTable	u16[20]	verified	docs/exe2/notes/style-change-and-custom.md	Maps 0-based attack index to 1..20 base Buster damage
+0x0808918B	AE2J	table	MegaManStylePalTable	16xu8	verified	docs/exe2/extract-map.md	16-byte Style/element base palette lookup for Battle MegaMan (JP)
+0x080891EC	AE2E	fn	MegaManActionInputAndRapidTrigger	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Processes B-release charge fire, rapid-fire cooldown, A-chip trigger, and Shield B+Left Guard
+0x08089230	AE2E	fn	CheckShieldStyleGuardInput	Actor* self -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Returns true when style_type in {4, 5}, Back held, and 8f B-press buffer > 0
+0x08089254	AE2E	fn	MegaManFireWeaponDispatch	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Dispatches queued chips, Charge Shots (incl. Shadow->StepSwrd 80 override), Shield Guard, or MegaBstr
+0x0808936C	AE2E	data	ChargeShotChipIdTable	u16[5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-element Charge Shot chip IDs: [0 MegaBstr, 65 ZapRing1, 266 Flamethrower, 8 Bubbler, 62 Twister]
+0x08089380	AE2E	data	ChargeSpeedTable	u16[5][5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-frame Buster charge accumulator increments by [element][charge_lv]
+0x080893D4	AE2E	data	BusterRapidDelayTable	u8[5][8]	verified	docs/exe2/notes/style-change-and-custom.md	Post-shot Buster cooldown frames by [rapid_lv][panel_dist]
+0x0808940C	AE2E	data	BusterAttackTable	u16[20]	verified	docs/exe2/notes/style-change-and-custom.md	Maps 0-based attack index to 1..20 base Buster damage
+0x08089417	AE2E	table	MegaManStylePalTable	16xu8	verified	docs/exe2/extract-map.md	16-byte Style/element base palette lookup for Battle MegaMan (HubStyle=51)
+0x080C3600	AE2J	fn	DimChip05_WindAndFan	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Wind or Fan obstacle (does not strip Barriers/Auras in EXE2)
+0x080C3718	AE2E	fn	DimChip05_WindAndFan	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Wind or Fan obstacle (does not strip Barriers/Auras in EXE2)
+0x080C4DB0	AE2J	fn	DimChip18_Geddon	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Executes Geddon1 (crack/break), Geddon2 (break unoccupied), and Geddon3 (Poison panels)
+0x080C4EC8	AE2E	fn	DimChip18_Geddon	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Executes Geddon1 (crack/break), Geddon2 (break unoccupied), and Geddon3 (Poison panels)
+0x080C4FD4	AE2J	fn	DimChip1A_Shadow	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates Shadow1/2/3 (360/540/720f Sword-only immunity + 80-dmg StepSwrd charge shot)
+0x080C50E4	AE2J	fn	DimChip1B_StoneBody	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates StoneBod (1200f 1-HP damage clamp, shattered by Break)
+0x080C50EC	AE2E	fn	DimChip1A_Shadow	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates Shadow1/2/3 (360/540/720f Sword-only immunity + 80-dmg StepSwrd charge shot)
+0x080C51FC	AE2E	fn	DimChip1B_StoneBody	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates StoneBod (1200f 1-HP damage clamp, shattered by Break)
+0x080C5DD0	AE2J	fn	DimChip25_DropDownAndPopUp	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates DropDown or PopUp (1200f underground invulnerability)
+0x080C5EE8	AE2E	fn	DimChip25_DropDownAndPopUp	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates DropDown or PopUp (1200f underground invulnerability)
+0x080C5FF4	AE2J	fn	DimChip27_SlowAndFastGauge	(r5: DimState*) -> void	verified	docs/exe2/rom-map.md	Sets Custom Gauge speed (BattleState+0x0F) to 0x10 (SloGauge) or 0x40 (FstGauge)
+0x080C60D8	AE2J	fn	DimChip28_AnubisAndPoisPhar	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Anubis / PoisPhar statue draining 1 HP every 6 frames via 0x02005E90
+0x080C610C	AE2E	fn	DimChip27_SlowAndFastGauge	(r5: DimState*) -> void	verified	docs/exe2/rom-map.md	Sets Custom Gauge speed (BattleState+0x0F) to 0x10 (SloGauge) or 0x40 (FstGauge)
+0x080C61F0	AE2E	fn	DimChip28_AnubisAndPoisPhar	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Anubis / PoisPhar statue draining 1 HP every 6 frames via 0x02005E90
+0x080E7090	AE2J	fn	m4aSoundInit	-	verified	docs/exe2/extract-map.md	M4A sound engine initialization (JP)
+0x080E709C	AE2J	fn	m4aSongNumStart	r0=song_id	verified	docs/exe2/extract-map.md	M4A song/SFX start routine (JP)
+0x080E71B4	AE2E	fn	m4aSoundInit	-	verified	docs/exe2/extract-map.md	M4A sound engine initialization
+0x080E71C0	AE2E	fn	m4aSongNumStart	r0=song_id	verified	docs/exe2/extract-map.md	M4A song/SFX start routine
+0x080F35F4	AE2J	table	mPlayTable	32x12 B	verified	docs/exe2/extract-map.md	M4A 32-entry MusicPlayerTable (JP)
+0x080F3718	AE2E	table	mPlayTable	32x12 B	verified	docs/exe2/extract-map.md	M4A 32-entry MusicPlayerTable (player 31 = BGM, 0..30 = SFX)
+0x080F3774	AE2J	table	gSongTable	304x8 B	verified	docs/exe2/extract-map.md	M4A 304-entry SongTable (JP)
+0x080F3898	AE2E	table	gSongTable	304x8 B	verified	docs/exe2/extract-map.md	M4A 304-entry SongTable (38 BGM 0x00..0x25 + 187 SFX in 0x64..0x12F)
+0x081E67E0	ALL	table	PanelFlagsTableRom	10xu32	verified	docs/exe2/extract-map.md	ROM source of 10-entry panel property flags table (copied to 0x030072E0)
+0x081E7840	ALL	data	SpriteBattleMegaMan	archive	verified	docs/exe2/extract-map.md	Battle MegaMan sprite archive ("00-00", 57 animations, 60 palettes at 0x081FD83C)

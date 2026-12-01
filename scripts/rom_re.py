@@ -23,7 +23,11 @@ DOCS_DIR = REPO_ROOT / "docs"
 
 ROM_CANDIDATES = {
     ("exe1", None): ["bn1.gba", "exe1.gba"],
+    ("exe1", "AREE"): ["bn1.gba"],
+    ("exe1", "AREJ"): ["exe1.gba"],
     ("exe2", None): ["bn2.gba", "exe2.gba"],
+    ("exe2", "AE2E"): ["bn2.gba"],
+    ("exe2", "AE2J"): ["exe2.gba"],
     ("exe3", None): ["bn3.gba", "exe3.gba"],
     ("exe3", "A6BE"): ["bn3.gba"],
     ("exe3", "A3XE"): ["bn3b.gba"],
@@ -49,6 +53,8 @@ ROM_CANDIDATES = {
 
 # Known IWRAM code copy overlays: rom_code -> (iwram_dst, rom_src, length)
 IWRAM_OVERLAYS = {
+    "AE2E": (0x03006300, 0x081E5800, 0x15B8),
+    "AE2J": (0x03006300, 0x081E5800, 0x15B8),
     "A6BE": (0x03005E00, 0x08235F00, 0x17AC),
     "A3XE": (0x03005E00, 0x08235F00, 0x17AC),
     "A6BJ": (0x03005E00, 0x08235B00, 0x17AC),

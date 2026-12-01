@@ -1,0 +1,162 @@
+# EXE2 Collision, Damage Intake, Barriers/Auras, Statuses & Movement
+
+Verified against both `AE2E` (US) and `AE2J` (JP).
+
+## 1. Collision Pool, Spatial Grid & IWRAM Hit Registration
+
+- **Collision Pool**: `0x02007F20` (`32` slots × `0x40` B, slot allocation bitmask at `0x02006258`). Allocated by `0x08083E68` (`AE2E`) / `0x08083C2C` (`AE2J`), freed by `0x08083EA4` (`AE2E`) / `0x08083C68` (`AE2J`).
+- **Panel Collision Grid**: `0x02016000`, indexed by `(panel_y << 10) + (panel_x << 7)` (`0x80` B = up to 32 `u32` collision pointers per panel). Populated each frame in IWRAM via `0x03007338` (`ALL`), cleared via `0x0300736C` (`ALL`), and pair-tested via `CollisionCheckPanelPairs` (`0x08084170` US / `0x08083F34` JP) calling IWRAM **`IwramCollisionHitRegister` (`0x03007478`, `ALL`)** symmetrically for `(A, B)` and `(B, A)`.
+- **No Packed Damage Word**: `CollisionSetupForActorOrAttack` (`0x08082B1C` US / `0x08082954` JP) copies `obj[+0x2C]` (`u16`) directly into `col[+0x10]` (`u16`) with no flag bits in the damage integer.
+
+### `0x40`-Byte Collision Record (`0x02007F20 + 0x40 * slot`)
+
+| Offset | Type | Field | Description |
+| :--- | :--- | :--- | :--- |
+| `+0x00` | `u8` | `flags` | `0x01` allocated, `0x02` pending free, `0x10` submitted this frame |
+| `+0x01` | `u8` | `region` | `0x00` disabled; `0x01..0x7F` panel-offset list (`0x0808444C` US); `>= 0x80` 18-panel bitmask (`0x080844A8` US) |
+| `+0x02` | `u8` | `element` | `0` Null, `1` Elec, `2` Heat, `3` Aqua, `4` Wood, `5` Direct/Guard-Bypass |
+| `+0x03` | `u8` | `side` | `0` left, `1` right |
+| `+0x05` | `u8` | `body_immunity` | `0x01` mercy white-flash, `0x02` Invis / DropDown / PopUp / mercy-blink, `0x04` Guard / Shield, `0x80` Shadow body |
+| `+0x06` | `u8` | `barrier_id` | Active Barrier/Aura ID (`0x00`, or `0x04..0x28` step `4`) |
+| `+0x08..+0x09` | `u8[2]` | `panel_x`, `panel_y` | Center panel coordinates (`1..6`, `1..3`) |
+| `+0x0A` | `u8` | `atk_hit_mod` | Outgoing hit reaction index (`0..5`) |
+| `+0x0B` | `u8` | `recv_hit_mod` | Max received hit reaction index (`max(recv_hit_mod, atk_hit_mod)`) |
+| `+0x10` | `u16` | `atk_damage` | Outgoing raw damage |
+| `+0x12` | `u16` | `total_damage` | Summed elemental + Null received damage (`+0x14..+0x1C`) |
+| `+0x14..+0x1E` | `u16[6]` | `dmg_buckets[6]` | Per-element received damage: `+0x14` Null (`0`), `+0x16` Elec (`1`), `+0x18` Heat (`2`), `+0x1A` Aqua (`3`), `+0x1C` Wood (`4`), `+0x1E` Direct/Poison (`5`) |
+| `+0x20` | `u32` | `already_hit_mask` | Per-attack bitmask of collision slots already struck (prevents multi-frame re-hits) |
+| `+0x24` | `u32` | `recv_hit_flags` | Accumulated `atk.self_mask & tgt.vuln_mask` status/property bitflags |
+| `+0x28` | `u32` | `self_slot_bit` | `1u << slot` |
+| `+0x2C` | `u32` | `self_mask` | Category (bits `31..25`) + attack property/status flags (`0x080844F0` US / `0x080842A4` JP) |
+| `+0x30` | `u32` | `vuln_mask` | Accepted attacker categories + accepted status/property flags |
+| `+0x34` | `void*` | `owner_obj` | Owning Pool object pointer |
+
+### `col+0x2C` / `col+0x24` Attack Property & Status Bitflags
+
+EXE2 stores statuses and hit properties directly in the 32-bit collision mask (`col+0x2C` → `col+0x24`):
+- `0x00000001`: Freeze / Hit-Stop (`90`f)
+- `0x00000008`: Blind (`300`f)
+- `0x00000010`: Paralyze (`240`f)
+- `0x00000020`: Bubble (`180`f)
+- `0x00000040`: **Break** (pierces Guard `col+0x05 & 0x04`, shatters `StoneBod`, deals `+200` bonus Null damage to Paralyzed targets)
+- `0x00000080` / `0x00001000`: **Sword / Underground-hit** (`0x00001080` required to hit `Shadow` `col+0x05 & 0x80`; `0x00001000` triggers `AntiSwrd`)
+- `0x00000100..0x00000800`: Elemental status hit markers (`0x0100` Elec, `0x0200` Heat, `0x0400` Aqua, `0x0800` Wood; used for `+300` Bubble/weakness shatter)
+- `0x00002000` / `0x00004000`: Wind push Left (`dir=1`) / Right (`dir=3`)
+- `0x00008000`: Confuse (`180`f)
+- `0x00010000`: Active during Screen Dim
+- `0x00020000`: **Invis-piercing** (hits through `col+0x05 & 0x03`, i.e. Mercy, `Invis1..3`, `DropDown`, `PopUp`)
+- `0x00080000`: `Jealosy` chip-destruction flag (zeroes `obj[+0x1A]`)
+- `0x00100000`: `+200` bonus Null damage marker
+
+### Exact Order of Operations: Hit Registration (`0x03007478`) & MegaMan Hit Intake (`0x08085B28` US / `0x080858BC` JP)
+
+1. **IWRAM `IwramCollisionHitRegister` (`0x03007478`)**:
+   - **Invis / Mercy Gate (`0x030074F4`)**: If either side has `col[+0x05] & 0x03` (`Mercy` `0x01` or `Invis`/`DropDown`/`PopUp` `0x02`) and the opposing `col[+0x2C]` lacks `0x00020000`, the pair is ignored.
+   - **Shadow Gate (`0x0300751C`)**: If either side has `col[+0x05] & 0x80` (`Shadow1..3`) and the opposing `col[+0x2C]` lacks `0x00001080` (Sword), the pair is ignored.
+   - **Screen-Dim Gate (`0x0300748A`)**: While `BattleState[+0x16] != 0`, at least one side must carry `0x00010000`.
+   - **Category Alignment (`0x030074A4`)**: `(tgt.vuln_mask & atk.self_mask & 0xFE000000) != 0`.
+   - **Guard Gate (`0x030074B4..0x030074D8`)**:
+     - If `atk.element == 5`: bypasses Guard completely, ORs flags into `tgt.recv_hit_flags`, and adds `atk_damage` into `tgt.dmg_buckets[5]` (`+0x1E`).
+     - Otherwise `r0 = tgt.vuln_mask & atk.self_mask` is ORed into `tgt.recv_hit_flags`. If `tgt.body_immunity & 0x04` (Guard) and `!(r0 & 0x40)` (not Break), damage and `hit_mod` are blocked (spawning Guard Tink FX `0x2B` + SFX `0x6F`/`0x112` at `0x08001218`).
+   - **Accumulation (`0x030074DA..0x030074EC`)**: `tgt.dmg_buckets[atk.element] += atk.atk_damage`; `tgt.recv_hit_mod = max(tgt.recv_hit_mod, atk.atk_hit_mod)`.
+2. **`MegaManAntiTrapDispatch` (`0x08085CFA` US / `0x08085A86` JP)**: Checks `AntiDmg` (`0x14`, `100` dmg counter) and `AntiSwrd` (`0x18`, `100` dmg `3`-slash counter); if triggered while MegaMan is in neutral state `0x24`, zeroes all incoming damage/status buckets and fires the counter-attack (`em00atk[53]`/`[54]`).
+3. **`ActorBonusBreakAndStatusWeaknessDamage` (`0x080833A4` US / `0x080831DC` JP)**:
+   - Flag `0x00100000` → `+200` Null damage (`+0x14`), `recv_hit_mod >= 3`.
+   - Elemental status weakness hit (`0x08083404` table) → **`+300` Null damage**, `recv_hit_mod >= 3`.
+   - Break (`0x40`) against a **Paralyzed** target (`obj+0x2E & 0x0800`) → **`+200` Null damage**, `recv_hit_mod >= 3`.
+4. **`ActorDamageAuraAndStatusIntake` (`0x0808301E` US / `0x08082E56` JP)**:
+   - Guard strip: if `col+0x05 & 0x04` and Break `0x40` hit, clears Guard (`0x04`); if non-Break hit, strips `0x0030FFFF` from `col+0x24`.
+   - **`PanelHazardAndModifierIntake` (`0x08084250` US / `0x08084014` JP)**: applies Lava (`+50` Heat), Poison (`+1` to `+0x1E`), Wood-on-Grass (`+1` HP heal), Holy (`0.5×` rounded up), Grass+Heat (`2×` Heat), Ice+Elec (`2×` Elec).
+   - Sums buckets `+0x14..+0x1C` into `col+0x12`; if `col+0x12 > 0`, runs **`BarrierAndAuraDamageIntake` (`0x080834FE` US / `0x08083332` JP)**.
+   - Applies `Jealosy` (`0x00080000`), `Paralyze` (`0x10`), `Freeze` (`0x01`), `Bubble` (`0x20`), `Blind` (`0x08`), and `Confuse` (`0x8000` at `0x08085CB4` US).
+5. **`ActorElementWeaknessAndStoneBodyCalc` (`0x08083420` US / `0x08083258` JP)**:
+   - Stepping onto a panel while **Bubbled** (`obj+0x2E & 0x1000` & `0x0040`) adds `+10` Null damage (`hit_mod >= 1`).
+   - **Elemental Body Weakness (`2×`)**: doubles the weakness bucket in `col+0x14..+0x1C` via `0x080834D8` (`[0, 8, 6, 2, 4]`) and spawns `[!]` FX `0x22`:
+     - **Heat (`2`) > Wood (`4`) > Elec (`1`) > Aqua (`3`) > Heat (`2`)**.
+   - **StoneBody (`obj+0x2E & 0x4000`)**: re-sums `+0x14..+0x1C`; if total `> 0` and not Break (`!(col+0x24 & 0x40)`), clamps `col+0x12` to **`1` HP**. (If Break `0x40` hit, `StoneBod` shatters at `0x08085174` US.)
+6. **Post-Multiplier & HP Subtraction (`0x08085ECE` & `0x08085C90` US)**:
+   - Hard Mode flag `(8, 100)` (`0x08085ECE` US) multiplies MegaMan received buckets by `1.5×` (`dmg + ((dmg + 1) >> 1)`).
+   - Adds `col[+0x1E] + col[+0x12]` into `mm_runtime[+0x74]` (capped at `99,999`).
+   - **`UnderShirt` (`obj+0x2E & 0x0100`, `0x08085C90` US)**: if `damage >= current_hp` and `current_hp > 1`, clamps `current_hp` to **`1`**.
+7. **Hit Reaction, SuperArmor & Mercy Invincibility (`0x08085BE8` US)**:
+   - Looks up `recv_hit_mod` (`0..5`) in `gActorHitModReactionTable` (`0x08084388` US: `[0x00, 0x01, 0x00, 0x03, 0x05, 0x07]`) or `gMegaManHitModReactionTable` (`0x0808438E` US: `[0x00, 0x01, 0x03, 0x03, 0x05, 0x07]`):
+     - `hit_mod = 0` (`0x00`): No flinch, no mercy invincibility.
+     - `hit_mod = 1` (`0x01`): Flinch **without** mercy invincibility (`No-Flash`).
+     - `hit_mod = 2` (`0x03` MegaMan / `0x00` Actor): Flinches + grants mercy invincibility to MegaMan; does not flinch/flash non-MegaMan actors.
+     - `hit_mod = 3` (`0x03`): Standard flinch + mercy invincibility.
+     - `hit_mod = 4` (`0x05`): 1-panel knockback (`obj+0x09 = 0x10`) **without** mercy invincibility.
+     - `hit_mod = 5` (`0x07`): 1-panel knockback + mercy invincibility.
+   - **Mercy Invincibility (`bit 0x02`)**: Suppressed if Paralyzed (`obj+0x2E & 0x0800`). Otherwise sets `obj[+0x1B] = 60`f (white palette flash, `col+0x05 |= 0x01`) and `obj[+0x2A] = 120`f (remaining `60`f `61..120` toggle visibility every `2`f with `col+0x05 |= 0x02`, **120 frames = 2.0 s total**).
+   - **SuperArmor (`0x08085C20` → `0x08085C88` US = `[0, 1, 0, 0, 0, 1]`)**: Active in **Guts Style (`1`)** and **HubStyle (`5`)**; skips both `bit 0x01` flinch and `bit 0x04` knockback while preserving `bit 0x02` mercy invincibility.
+
+## 2. Barriers & Auras (`col+0x06`, `0x08083510` US / `0x08083344` JP)
+
+EXE2 has **10 Barriers/Auras** activated by `ChipAct35_BarrierAndAura` (`0x080880F0` US / `0x08087E64` JP; `Shield` Style `4` and `HubStyle` `5` also start battle with `Barrier` `0x04` at `0x080850FE` US). `BarrierAndAuraDamageIntake` runs **after** panel modifiers (`0x08084250`) and **before** target body weakness (`0x08083456`):
+
+| `col+0x06` | Chip ID & Name | Type & Threshold | Elemental Weakness & Exact ROM Behavior |
+| :---: | :--- | :--- | :--- |
+| `0x04` | `112` `Barrier` | 1-hit Barrier (any dmg) | Absorbs 100% of any single hit (`+0x14..+0x1C`, `hit_mod`, `0x0030FFFF` statuses cleared) and breaks (`col+0x06 = 0`). |
+| `0x08` | `163` `BblWrap` | Regenerating 1-hit (`180`f) | Non-Elec hit: absorbs 100% and breaks, then regenerates after **`180` frames (`3.0` s)** (`mm_runtime+0x14` at `0x080860AA` US). **Elec (`+0x16 > 0`)**: breaks **permanently** (`+0x14 = 0` at `0x0808609A`) AND **Elec damage, statuses, and `hit_mod` pierce straight through to HP**. |
+| `0x0C` | `164` `LeafShld` | Healing 1-hit Shield | Absorbs 100% of any single hit, **heals owner by `col[+0x12]`** (`0x08083582` US), and breaks (`col+0x06 = 0`). No Heat pierce. |
+| `0x10` | `165` `AquaAura` | Threshold **`10`** | Zeroes all non-Elec buckets if `< 10`; breaks if non-Elec `>= 10` (still dealing `0` HP damage). **Weak to Elec (`+0x16 > 0`)**: breaks instantly regardless of damage AND **Elec damage + statuses + `hit_mod` pierce through to HP**. |
+| `0x14` | `166` `FireAura` | Threshold **`40`** | Blocks `< 40`; breaks on `>= 40` (`0` HP dmg). **Weak to Aqua (`+0x1A > 0`)**: breaks instantly AND **Aqua damage pierces to HP**. |
+| `0x18` | `167` `WoodAura` | Threshold **`80`** | Blocks `< 80`; breaks on `>= 80` (`0` HP dmg). **Weak to Heat (`+0x18 > 0`)**: breaks instantly AND **Heat damage pierces to HP**. |
+| `0x1C` | `168` `ElecAura` | Threshold **`100`** | Blocks `< 100`; breaks on `>= 100` (`0` HP dmg). **Weak to Wood (`+0x1C > 0`)**: breaks instantly AND **Wood damage pierces to HP**. |
+| `0x20` | `169` `LifeAur1` | Threshold **`100`** | Blocks all `< 100`; breaks on single hit `>= 100` (`0` HP dmg). No elemental weakness. |
+| `0x24` | `170` `LifeAur2` | Threshold **`150`** | Blocks all `< 150`; breaks on single hit `>= 150` (`0` HP dmg). No elemental weakness. |
+| `0x28` | `171` `LifeAur3` | Threshold **`200`** | Blocks all `< 200`; breaks on single hit `>= 200` (`0` HP dmg). No elemental weakness. |
+
+- **Duration & Wind Interaction**:
+  - All 10 Barriers and Auras in EXE2 have **infinite duration** (no expiration timer exists on `MegaManBarrierVisualAndBubbleWrapUpdate` `0x08086062` US or Effect `0x2A` `0x080BD72C` US).
+  - **`Wind`, `Fan`, `Tornado`, `Twister`, `Blower`, and `AirMan` DO NOT remove Barriers or Auras in EXE2** (`NorthWind` does not exist in EXE2). Across the entire ROM and IWRAM overlay, the only external attack that clears a target's `col[+0x06]` is `Bass` / `Darkness` PA (`Chip 303`, spawning Actors `0x4E`/`0x4F` at `0x080A1D24` & `0x080A1FF8` US with SFX `0x113`).
+
+### Body-State Chips (`Invis`, `DropDown`, `PopUp`, `Shadow`, `StoneBod`)
+- `Invis1` / `Invis2` / `Invis3` (`Chips 153..155`, `0x08087652` US): `col+0x05 |= 0x02` for **`180` / `300` / `420` frames** (`3` / `5` / `7` s).
+- `DropDown` (`Chip 156`, `0x080C5EE8` US): `col+0x05 |= 0x02` for **`1200` frames (`20.0` s)**; canceled permanently on the first non-buster chip used (`0x08089340` US).
+- `PopUp` (`Chip 157`, `0x080C5EE8` US): `col+0x05 |= 0x02` (hidden) for **`1200` frames (`20.0` s)**; surfaces (`col+0x05 &= ~0x02`) only while executing a chip (`obj+0x06 > 4`, `0x080851C0` US) and submerges again afterward.
+- `Shadow1` / `Shadow2` / `Shadow3` (`Chips 159..161`, `0x080C50EC` US): `col+0x05 |= 0x80` (immune to all non-Sword attacks) for **`360` / `540` / `720` frames** (`6` / `9` / `12` s); replaces MegaMan's Charged Buster with **`StepSwrd` (`Chip 32`) overridden to `80` Null damage** (`0x08089270` US).
+- `StoneBod` (`Chip 158`, `0x080C51FC` US): `obj+0x2E |= 0x4000` for **`1200` frames (`20.0` s)**; clamps all non-Break hit totals to `1` HP; shattered immediately by Break (`0x40`).
+
+## 3. Panel Interactions (`0x0200EC20`, `0x030073AC`, `0x08084250` US)
+
+- **Grass (`panel.flags & 0x0400`)**:
+  - **Heat (`elem == 2`) hitbox** (`0x030073B8` + `0x08084334`): consumes Grass back to Normal (`type 2`) and **doubles (`2×`)** the Heat damage bucket (`+0x18 <<= 1`). Stacks multiplicatively with Wood body weakness (`2× * 2× = 4×`).
+  - **Wood body (`obj+0x17 == 4`)**: heals `1` HP every `11` frames (`BattleState[+0x19]` cycles `10..0` at `0x08005AA6` US → **`~5.45` HP/s**).
+- **Ice (`panel.flags & 0x0800`)**:
+  - **Elec (`elem == 1`) hitbox** (`0x030073EE` + `0x08084342`): **doubles (`2×`)** the Elec damage bucket (`+0x16 <<= 1`) and **does NOT consume** the Ice panel.
+  - Grounded non-floating actors arriving on `0x0800` slide along `slide_dir` (`0x08083156` US).
+- **Lava (`panel.flags & 0x1000`)**:
+  - **Aqua (`elem == 3`) hitbox** (`0x03007410`): resets Lava to Normal with no damage multiplier.
+  - **Step Hazard (`0x08084272`)**: grounded (`!(obj+0x2E & 0x0080)`), non-Invis/Mercy (`!(col+0x05 & 0x03)`), non-Heat (`obj+0x17 != 2`) actor takes **`50` Heat damage** (`+0x18 += 50`), `recv_hit_mod = max(recv_hit_mod, 3)`, and the Lava panel resets to Normal (`FloatShoes` does *not* prevent Lava damage).
+- **Holy (`panel.flags & 0x2000`, `0x080842F0`)**: Halves every received bucket (`+0x14..+0x1C` and `+0x12`) **rounded UP**: `dmg = (dmg + 1) >> 1`.
+- **Poison / Swamp (`panel.flags & 0x0100`, `Geddon3` `Chip 135` @ `0x08008664` US) & `Anubis`/`PoisPhar` (`0x08084F68` US)**:
+  - `Geddon3` converts panels to Poison (`type 4`, `flags |= 0x0114`). Every **`6` frames** (`10.0` HP/s), `BattlePoisonOverlayUpdate` (`0x08084F68` US) writes `0x80` to `0x02005E90[(y << 3) + x]` for all Poison panels (and `Anubis`/`PoisMask`/`PoisFace`/`PoisPhar` write `0x80` on their target panels).
+  - Grounded actors on `0x80` receive **`+1` damage in `col[+0x1E]` (Direct bucket)** every 6 frames — **bypassing Invis, Mercy invincibility, Guard, StoneBody, Holy panels, Barriers, and Auras**, without causing flinch.
+- **Cracked / Broken (`type 3` / `type 1`)**: Stepping off a Cracked panel without `FloatShoes` (`mm_runtime+0x17`) breaks it (`type 1`), starting a **`1800`-frame (`30.0` s)** regeneration timer (`0x080086D8` US / `0x08008598` JP).
+
+## 4. Status Ailments, Movement, Buster & Charge Timing
+
+### Status Ailments (`0x08083060..0x08083110` & `0x08085CB4` US)
+Priority hierarchy in `0x0808306C..0x08083110`: **Paralyze > Freeze > Bubble > Blind** (lower-priority statuses cannot overwrite an active higher-priority one; applying Freeze/Bubble/Blind clears `0x1C18`).
+1. **Paralyze** (`col+0x24 & 0x10` → `obj+0x2E |= 0x0800`): **`240` frames (`4.0` s)** in `obj+0x32` (`60` frames on Elec `ZapRing` Charge Shot via `hit_reaction == 3` at `0x08085C16`). Flashes yellow; suppresses Mercy Invincibility; Break (`0x40`) deals **`+200` bonus Null damage**; any D-pad/button press subtracts **`11` frames** instead of `1` (`0x0808565C` US).
+2. **Freeze / Hit-Stop** (`col+0x24 & 0x01` → `obj+0x2E |= 0x0400`): **`90` frames (`1.5` s)** in `obj+0x32`. Any button press subtracts **`3` frames** instead of `1` (`0x08085360` US).
+3. **Bubble** (`col+0x24 & 0x20` → `obj+0x2E |= 0x1000`): **`180` frames (`3.0` s)** in `obj+0x30`. Stepping onto a panel deals `+10` Null damage (`0x0808343C` US); weakness/Elec status hit deals **`+300` bonus Null damage**.
+4. **Blind** (`col+0x24 & 0x08` → `obj+0x2E |= 0x0008`): **`300` frames (`5.0` s)** in `obj+0x30`. Hides enemy sprites/HP; any button press subtracts **`11` frames** (`0x08085164` US).
+5. **Confuse** (`col+0x24 & 0x8000` → `obj+0x2E |= 0x8000`, MegaMan only at `0x08085CB4` US): **`180` frames (`3.0` s)** in `mm_runtime+0x3E`. Randomly rotates D-pad direction by `+2`, `+4`, or `+6` (`90°`/`180°`/`270°`) via `GetPositiveSignedRNG() % 3` on each move attempt (`0x08085932` US).
+
+### MegaMan Movement, Buster & Charge Frame Counts
+- **D-Pad Panel Warp (`0x08085832..0x080858D6` US, Sprite `0x081E7840` Anims `4` & `5`)**:
+  - **Warp-Out (`Anim 5`)**: **`4` frames** (`4 × 1`f) on origin panel → teleports `(panel_x, panel_y)` and `(x, y)` on frame 4.
+  - **Warp-In (`Anim 4`)**: **`4` frames** (`4 × 1`f) on destination panel → immediately restores `action_gate |= 0x03` (`0`f post-move recovery; **`8` animation frames**, `9` total update ticks per move).
+- **Forced Slide (`Ice` / `Wind` / `Conveyor`, `0x08085394` US)**: **`4` frames** out + **`4` frames** in (`8` frames/panel at `10` px/f X or `6` px/f Y).
+- **MegaBuster (`ChipAct01_MegaBuster`, `0x080864CE` US / `0x08086242` JP, Anim `6`)**:
+  - **Startup**: **`2` frames** (bullet spawns on frame `3` on keyframe `[2]` trigger flag `0x01`; `action_gate |= 0x01` immediately unlocks **movement** on frame `3`).
+  - **Shot Recovery (`gBusterRapidRecoveryTable` at `0x080893D4` US / `0x08089148` JP)**: indexed by `rapid_idx * 8 + travel_panels` (`travel_panels = 0..5` panels until first obstacle/enemy or grid edge):
+    - `Rapid 0` (`1` star; forced on **Guts** & **HubStyle**): `[4, 8, 12, 16, 20, 24, 24, 24]`f
+    - `Rapid 1` (`2` stars): `[3, 7, 10, 14, 17, 20, 20, 20]`f
+    - `Rapid 2` (`3` stars): `[3, 6, 9, 12, 15, 17, 17, 17]`f
+    - `Rapid 3` (`4` stars): `[2, 5, 7, 10, 13, 15, 15, 15]`f
+    - `Rapid 4` (`5` stars): `[2, 4, 6, 8, 10, 12, 12, 12]`f
+  - When shot recovery expires, `action_gate |= 0x02` unlocks the next shot/chip immediately while holding the buster pose for **`10` cosmetic frames** (`0x080865B0` US).
+- **Charge Frame Counts (`10`f initial `B`-hold delay + `ceil(65535 / speed)` accumulator frames)**:
+  - Detailed per-element charge speed & damage tables (`5×` Normal/HubStyle Charge Shot, `V1/V2/V3` Elemental Style Charge Shots, and Shield/HubStyle `26`f `B + Back` Guard) are documented in [style-change-and-custom.md](style-change-and-custom.md).
