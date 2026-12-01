@@ -42,7 +42,7 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 | `DecompressSpriteArchive` | `08002738` | `08002738` | Bit 31 LZ77 flag + 4-byte uncompressed size prefix |
 | `FieldTiles` (DMA[0]) | `[08005364]=08720C10` | `[08005360]=08721870` | **Uncompressed** `0x5DC0` B (`750` tiles) → `0x06002020` (`first_tile=0x101`) |
 | `FieldPalettes` (DMA[1]) | `[08005370]=087275D0` | `[0800536C]=08728230` | `0x100` B (8 pals) → `0x020090B0` (BG slots 1..=8) |
-| `HudObjTiles` (DMA[2]) | `[0800537C]=086CB648` | `[08005378]=086CC408` | `0x540` B (42 tiles) → `0x06017000` (HP digits, `WAITING`, arrows) |
+| `HudObjTiles` (DMA[2]) | `[0800537C]=086CB648` | `[08005378]=086CC408` | `0x540` B (42 tiles) → `0x06017000` (HP digits, `<PAUSE>`, arrows) |
 | `HudSpritePal` (DMA[3]) | `[08005388]=086CC9C8` | `[08005384]=086CD788` | `0x40` B → `0x02006520` (OBJ slots 11..=12) |
 | `HudEnemyPal` (DMA[4]) | `[08005394]=086C0D28` | `[08005390]=086C1AE8` | `0x20` B → `0x02006500` (OBJ slot 10, queued chip icons) |
 | `HudGaugeTiles` (DMA[5]) | `[080053A0]=086CBE88` | `[0800539C]=086CCC48` | `0x6C0` B (54 tiles) → `0x06008600` (`first_tile=0x30`; dmg digits at `+0x380`) |
@@ -77,8 +77,8 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 | `CustomEmblemSteps` | `[0800CBA4]=0800CB50` | `[0800CA5C]=0800CA08` | `16` frame-index bytes |
 | `CustomCursorTable` | `[0800CC18]=0800CC1C` | `[0800CAD0]=0800CAD4` | `3 × u32` (`[slot, OK, ADD]` corner tables) |
 | `CustomRegularTiles` | `[0800CCDC]=086CE660` | `[0800CB94]=086CF420` | `2 × 0x100` B (`4×2` tiles/frame → `0x06016E80`; row 0 V-flipped) |
-| `HudPauseBgMap` | `[0800D3CC]=0800D3D0` | `[0800D278]=0800D27C` | `7 × 2` `u16` BG0 map at `(18, 3)` |
-| `HudWaitingOam` | `[0800D414]=0800D418` | `[0800D2C0]=0800D2C4` | 3 OAM entries for NetBattle `"WAITING"` sprite |
+| `HudWaitingBgMap` | `[0800D3CC]=0800D3D0` | `[0800D278]=0800D27C` | `7 × 2` `u16` BG0 map at `(18, 3)` (`"Busy."` US / `"選択中…"` JP) |
+| `HudPauseOam` | `[0800D414]=0800D418` | `[0800D2C0]=0800D2C4` | 3 OAM entries for `<PAUSE>` sprite at `(92, 72)` |
 | `HudGaugeFrameMap` | `[0800D5A4]=0800D5A8` | `[0800D450]=0800D454` | `18 × 2` `u16` map (full-flash 4×maps at `[0800D60C]`/`[0800D4B8]`) |
 | `HudHpPalettes` | `[0800D7A8]=086CC548` | `[0800D654]=086CD308` | `3 × 0x20` B (normal, heal, danger/low) |
 | `HudHpBoxMap` | `[0800D7B0]=0800D7B4` | `[0800D65C]=0800D660` | `6 × 2` `u16` map |
@@ -90,11 +90,11 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 | `HudBanners` | `[0800DFAC]=0800DFBC` | `[0800DE58]=0800DE68` | `12 × u32` ptrs (`0..=11`, `0xFF`-terminated glyph indices) |
 | `HudBannerOffsets` | `[0800DFB0]=0800E090` | `[0800DE5C]=0800DF3C` | `49 × u16` byte offsets into `HudBannerFont` |
 | `HudBannerFont` | `[0800DFB4]=086BFAA8` | `[0800DE60]=086C0868` | `49 × 0x40` B (`0xC40` B) |
-| `HudPauseDmaList` | `[0800E17C]=0800E180` | `[0800E028]=0800E02C` | `PAUSE` BG0 tiles (`086C0B28`/`086C18E8`, `0x1C0` B) + pal (`086BFA68`/`086C0828`) |
+| `HudWaitingDmaList` | `[0800E17C]=0800E180` | `[0800E028]=0800E02C` | NetBattle `"Busy."` / `"選択中…"` BG0 tiles (`086C0B28`/`086C18E8`, `0x1C0` B) + pal (`086BFA68`/`086C0828`) |
 | `ChipTable` | `[0800E3FC]=0800E450` | `[0800E2A8]=0800E2FC` | `316 × 0x20` B records (`0..=315`) |
-| `CustomPicOKPicked / Pal` | `[08011A34/38]` | `[080118C0/C4]` | `0871C630` + `08720B70` US / `0871D290` + `087217D0` JP (`0x700`+`0x20` B) |
-| `CustomPicOK / Pal` | `[08011A3C/40]` | `[080118C8/CC]` | `0871CD30` + `08720B90` US / `0871D990` + `087217F0` JP (`0x700`+`0x20` B) |
-| `CustomPicAdd / Pal` | `[08011A44/48]` | `[080118D0/D4]` | `0871DB30` + `08720BD0` US / `0871E790` + `08721830` JP (`0x700`+`0x20` B) |
+| `CustomPicOK / Pal` | `[08010A68/6C]` | `[08010914/18]` | `ChipTable[0x130]`: `0871D430` + `08720BB0` US / `0871E090` + `08721810` JP (`"NO DATA SELECTED"`, `0x700`+`0x20` B) |
+| `CustomPicOKPicked / Pal` | `[08010A88/8C]` | `[08010934/38]` | `ChipTable[0x131]`: `0871BF30` + `08720B50` US / `0871CB90` + `087217B0` JP (`"CHIP DATA TRANSMISSION"`, `0x700`+`0x20` B) |
+| `CustomPicAdd / Pal` | `[08010AA8/AC]` | `[08010954/58]` | `ChipTable[0x132]`: `0871B830` + `08720B30` US / `0871C490` + `08721790` JP (`"ADDITIONAL CHIP DATA"`, `0x700`+`0x20` B) |
 | `ActorInfoTable` | `[08015150]=08015154` | `[08014FDC]=08014FE0` | `8` B/entry; `entry[0].byte[+2] = 0x32` (`50` px MegaMan HP height) |
 | `BgAreaTableRoot` | `[0801D2C0]=0801F248` | `[0801D14C]=0801F0D4` | `[0801F248]=0801FA74` US / `[0801F0D4]=0801F900` JP (`33 × 12` B Area `0xF0` BGs) |
 | `ChatboxMapTable` | `[08020EF4]=08020EF8` | `[08020D80]=08020D84` | `2 × u32` ptrs to `32×8` BG0 maps (`08022E70/3070` US, `08022CFC/2EFC` JP) |
@@ -161,8 +161,8 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
   - `270` (`0x10E`): `Snctuary` (`library_index = 266`)
   - `271` (`0x10F`): Unused/blank separator
   - `272..=303` (`0x110..=0x12F`): **32 Program Advances** (`Z-Canon1` .. `Darkness`)
-  - `304..=315` (`0x130..=0x13B`): Internal enemy/helper attack entries (`315` = `????` placeholder)
-  - *(Custom Screen `OK`, `OK_PICKED`, and `ADD` pictures use direct pointers at `0x08011A34..0x08011A48` US / `0x080118C0..0x080118D4` JP rather than dummy `ChipTable` rows.)*
+  - `304..=315` (`0x130..=0x13B`): Custom Screen preview entries (`304 = OK`, `305 = OK_PICKED`, `306 = ADD`, loaded at `0x0800B9C2` US / `0x0800B882` JP) and internal enemy/helper attack entries (`315` = `????` placeholder)
+  - *(Note: `[0x08011A34..0x08011A48]` US / `[0x080118C0..0x080118D4]` JP hold Data Library uncollected-chip mystery silhouettes, not the Custom Screen `OK`/`ADD` preview panels.)*
 - **`0x20`-Byte Chip Record Layout**:
   - `+0x00..+0x05` (`u8[6]`): Up to 6 chip codes (`0` = `'A'` .. `25` = `'Z'`, **`26` (`0x1A`) = `'*'`**, `0xFF` = unused slot).
   - `+0x06` (`u8`): Element (`0` = Null, `1` = Elec, `2` = Heat, `3` = Aqua, `4` = Wood, `0xFF` = untyped/internal).
@@ -274,7 +274,7 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
   - `[1]` `FieldPalettes`: `0x087275D0` US / `0x08728230` JP → `0x020090B0`, `0x100` B
   - `[2]` `HudObjTiles`: `0x086CB648` US / `0x086CC408` JP → `0x06017000`, `0x540` B (`42` OBJ tiles):
     - `+0x000..+0x27F` (`20` tiles): `10 × 8×16` overhead actor/enemy HP digits `'0'..'9'` (1 color set, OBJ palette 11)
-    - `+0x280..+0x43F` (`14` tiles): NetBattle `"WAITING"` sprite (`3` OAM entries at `0x0800D418` US / `0x0800D2C4` JP, OBJ palette 11)
+    - `+0x280..+0x43F` (`14` tiles): `<PAUSE>` OAM sprite (`3` OAM entries at `0x0800D418` US / `0x0800D2C4` JP, drawn at `(92, 72)` in OBJ palette 11)
     - `+0x440..+0x53F` (`8` tiles): Off-screen attack warning indicator arrows
   - `[3]` `HudSpritePal`: `0x086CC9C8` US / `0x086CD788` JP → `0x02006520`, `0x40` B (OBJ slots 11..=12)
   - `[4]` `HudEnemyPal`: `0x086C0D28` US / `0x086C1AE8` JP → `0x02006500`, `0x20` B (OBJ slot 10, overhead queued chip icons)
@@ -284,11 +284,11 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
   - `[6]` `HudHpTiles`: `0x086CBB88` US / `0x086CC948` JP → `0x0600A000` (`first_tile = 0x100`), `0x300` B (`12 × 8×16` HP box glyphs `'0'..'9'`, blank, right cap; `6×2` map at `0x0800D7B4` US / `0x0800D660` JP)
   - `[7]` `HudHpPal` (BG slot 14): `0x086CC548` US / `0x086CD308` JP → `0x02009250`, `0x20` B (`3 × 0x20` B `[normal, heal, low]` at `[0x0800D7A8]` US / `[0x0800D654]` JP)
   - `[8]` `HudTextGaugePal` (BG slot 13): `0x086CC548` US / `0x086CD308` JP → `0x02009230`, `0x20` B
-- **`PAUSE` Label (BG0 Tilemap, NOT OAM)**:
-  - Loaded on pause via DMA list `[0x0800E17C] = 0x0800E180` US / `[0x0800E028] = 0x0800E02C` JP:
+- **NetBattle Custom Waiting Label (BG0 Tilemap, NOT OAM)**:
+  - Loaded via DMA list `[0x0800E17C] = 0x0800E180` US / `[0x0800E028] = 0x0800E02C` JP:
     - Tiles: `0x086C0B28` US / `0x086C18E8` JP (`0x1C0` B = `7×2` = `14` tiles → `0x06008020`)
     - Palette: `0x086BFA68` US / `0x086C0828` JP (`0x20` B → `0x020091B0`, BG slot 9)
-    - Map: `0x0800D3D0` US / `0x0800D27C` JP (`7×2` `u16` entries drawn on BG0 at tile `(18, 3)`: spells `PAUSE` in `AE2E`, `ポーズちゅう` in `AE2J`).
+    - Map: `0x0800D3D0` US / `0x0800D27C` JP (`7×2` `u16` entries drawn on BG0 at tile `(18, 3)`: spells `"Busy."` in `AE2E`, `"選択中…"` in `AE2J`).
 - **Battle Banners (`12` banners `0..=11`) & Dimming-Chip Telops (`12..=13`)**:
   - Each banner in `HudBanners` (`0x0800DFBC` US / `0x0800DE68` JP) is a `0xFF`-terminated `u8` string indexing `HudBannerOffsets` (`49 × u16` at `0x0800E090` US / `0x0800DF3C` JP) into `HudBannerFont` (`49 × 0x40 = 0xC40` B at `0x086BFAA8` US / `0x086C0868` JP).
   - Palette: IDs `2` (`megaman-deleted`) and `9` (`lose`) use `HudBannerDefeatPal` (`0x086BFA88` US / `0x086C0848` JP); all other banners use `HudBannerDefeatPal - 0x20` (`0x086BFA68` US / `0x086C0828` JP) in OBJ slot 15 (`0x020065A0`).
@@ -352,11 +352,11 @@ All Custom Screen graphics and tilemaps are byte-for-byte identical between `AE2
     - `(2, 100)`: tiles `0x374..0x377` (top `32×8` border)
     - `(2, 108)`: tiles `0x378..0x37B` (middle `32×8` side bars)
     - `(2, 116)`: tiles `0x374..0x377` with `attr1 |= 0x2000` (**V-flip**, reusing row 0 as the bottom `32×8` border for a total `32×24` px frame).
-- **`OK` / `OK_PICKED` / `ADD` Preview Pictures**:
+- **`OK` / `OK_PICKED` / `ADD` Preview Pictures (`ChipTable[0x130..0x132]`, `0x0800B9C2` US / `0x0800B882` JP)**:
   - Each picture is **`0x700` B (`8×7` = 56 tiles, `64×56` px)** + **`0x20` B** palette:
-    - `OK_PICKED`: `0x0871C630` + `0x08720B70` (`AE2E`) | `0x0871D290` + `0x087217D0` (`AE2J`)
-    - `OK`: `0x0871CD30` + `0x08720B90` (`AE2E`) | `0x0871D990` + `0x087217F0` (`AE2J`)
-    - `ADD`: `0x0871DB30` + `0x08720BD0` (`AE2E`) | `0x0871E790` + `0x08721830` (`AE2J`)
+    - `OK` (`0x130`, `"NO DATA SELECTED"`): `0x0871D430` + `0x08720BB0` (`AE2E`) | `0x0871E090` + `0x08721810` (`AE2J`)
+    - `OK_PICKED` (`0x131`, `"CHIP DATA TRANSMISSION"`): `0x0871BF30` + `0x08720B50` (`AE2E`) | `0x0871CB90` + `0x087217B0` (`AE2J`)
+    - `ADD` (`0x132`, `"ADDITIONAL CHIP DATA"`): `0x0871B830` + `0x08720B30` (`AE2E`) | `0x0871C490` + `0x08721790` (`AE2J`)
 
 ---
 
