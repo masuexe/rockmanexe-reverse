@@ -81,6 +81,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AF3B0	A6BE	table	HitReactionTableB	6 entries	verified	docs/exe3/rom-map.md	Secondary hit intake reaction flags table
 0x080B02C8	A6BE	fn	BattleMegaManUpdate	r5=obj	verified	docs/exe3/rom-map.md	Actor #0 Battle MegaMan main update entry (Thumb bit +1 = 0x080B02C9)
 0x080B048C	A6BE	fn	BattleMegaManInit	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Battle MegaMan init: sets FirstBar/HubBatc 100HP barrier (ID 8) or Shield Style 10HP green barrier (0x080B04A2..B0)
+0x080B089C	A6BE	fn	BattleMegaMan_DimmedUpdate	r5=obj	verified	docs/exe3/notes/timing-guard.md	Dimmed-state MegaMan update: Timing Guard timer/input, hit shake, and undim cleanup
+0x080B0932	A6BE	fn	BattleMegaMan_TimingGuardInput	r5=obj	verified	docs/exe3/notes/timing-guard.md	Polls dimmed Back press ([ai+0x3E]) to arm Timing Guard (ai+0x12=3, coll+0x05|=0x10)
+0x080B095C	A6BE	table	TimingGuardKeyTable	u8[2]	verified	docs/exe3/notes/timing-guard.md	Per-side Timing Guard Back key mask ([0x20, 0x10] = LEFT/RIGHT after side-1 mirror)
+0x080B095E	A6BE	fn	BattleMegaMan_TimingGuardTick	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ticks signed i8 Timing Guard timer ([ai+0x12]): 3t active window -> -30t cooldown
 0x080B0DA4	A6BE	table	PlayerActionJumpTable	62xptr	verified	docs/exe3/rom-map.md	MegaMan chip action jump table (em00atk, indexed by chip family 0..=61)
 0x080B11E4	A6BE	fn	Action_Cannon	r5=obj	verified	docs/exe3/chips.md	Action `0x080B11E4` (fam 4 sub 0); Atk #1 `0x080D5D28` var `0x00` (`0x080D5CE4`); MegaMan `0x20`/`0x21`; Arm `0c-01` anim 0 pal 0; Raise FX `0c-01` anim 1 (Eff #0 `0x08`); Spark `1
 0x080B14D2	A6BE	fn	Action_ShotGun	r5=obj	verified	docs/exe3/chips.md	Action `0x080B14D2` (fam 6 sub 0); Atk #2 `0x080D5E50` (`0x080D5FEA`); Region `0x02` (`long`), `hit_mod=0` (`0x080D5FE2`); Muzzle `0c-1c` anim 0 (`0x1F`); Burst `14-04` anim 0 (`0x
@@ -99,7 +103,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B2F62	A6BE	fn	Action_DashAtk	r5=obj	verified	docs/exe3/chips.md	Action `0x080B2F62` (fam 33 sub 0); Atk #7 `0x080D684C` (`r4=0x01020901`, `hit_mod=3`); MegaMan `0x28` (30t)->`0x29` (7t)->`0x2A` (dash)->`0x0A` (return); Attachment `0c-1e` anim `
 0x080B31BA	A6BE	fn	Action_Hammer	r5=obj	verified	docs/exe3/chips.md	Action `0x080B31BA` (fam 34 sub 0); Atk #7 `0x080D684C` (`r4=0x1B020901`, `hit_mod=3`, `z=0`); MegaMan `0x24` (32t, strike tick 16)->`0x25` (5t); Arm `0c-13` anim `0`->`1` pal 0; S
 0x080B3F14	A6BE	fn	Action_Wave	r5=obj	verified	docs/exe3/chips.md	Action `0x080B3F14` (fam 51 sub 0, elem `3`=Aqua); 3× Atk #0x6B `0x080E35DA` (`0x080E3782`, `step=0x14`=20t, stops if `[col+1]==0`, `col_self=0x01`, `col_target=0x03`, `hit_mod=3`)
+0x080B4BF0	A6BE	fn	BattleMegaMan_HitIntake	r5=obj	verified	docs/exe3/notes/timing-guard.md	MegaMan hit intake; checks coll+0x05&0x18 for Block/Timing Guard halving, spawns SimpleFx 0x20 + SFX 0x109
 0x080B5544	A6BE	fn	ChargeShotInitHelper	r5=obj	verified	docs/exe3/rom-map.md	Sets MegaMan charge shot chip ID (obj+0x66) & power by style/element/charge level (table 0x080B5980)
+0x080B55B8	A6BE	fn	BattleMegaMan_HalveElementDamage	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ceiling-halves all 6 element damage buckets (coll+0x1A..+0x24) via (d+1)>>1 into coll+0x18
 0x080B5700	A6BE	fn	CleanupPlayerAttachments	r5=obj	verified	docs/exe3/rom-map.md	Cleanup player weapon/effect attachments
 0x080B5712	A6BE	fn	EnforceSingleObstacle	-	verified	docs/exe3/chips.md	Single-obstacle-per-field replacement rule (used by Fanfare/Discord/Timpani etc.)
 0x080B572A	A6BE	fn	PlayerInterruptCleanup	r5=obj	verified	docs/exe3/rom-map.md	Cleanup player state when interrupted/flinched
