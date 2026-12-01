@@ -76,3 +76,4 @@ In the battle intro state (`0x08007464`):
 ## Notes
 - Battle RNG (`RNG2`) is never called by any tournament intro variant; only visual `RNG1` (`0x02001790`) is used.
 - `BLDCNT = 0x0094` targets only `BG2` (panels) and `OBJ` (Navis/objects), leaving the backdrop black while the stage materializes in white, then fading the real battle background in smoothly from black behind the arena.
+- While `intro_bits & 0x01 == 0`, the tournament Navi silhouette routine (`0x0800FD80`) hides each Navi's normal sprite (`flags &= ~2`) and renders its OAM parts using the solid-green silhouette palette (`0x080E1C30`, `0x03E0`) via `0x080078A8` (`r2 = 2`), so both Navis are revealed as neon-green holograms behind the HBlank scanline bars before flashing into full color during Variant `0`.
