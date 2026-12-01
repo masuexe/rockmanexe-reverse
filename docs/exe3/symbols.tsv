@@ -59,7 +59,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08011444	A6BE	fn	GetChipData	r0=chip_id	verified	docs/exe3/rom-map.md	Return pointer to 0x20-byte ChipDataTable entry
 0x08011454	A6BE	fn	RestoreBattleFolder	-	verified	docs/exe3/chips.md	Reshuffles/restores all 30 folder chips (called by FoldrBak)
 0x08011510	A6BE	table	ChipDataTable	385x0x20 B	verified	docs/exe3/rom-map.md	Battle chip metadata table (JP: 0x08011474); +0x06 elem, +0x07 fam, +0x08 sub, +0x0B dim bit 0x40, +0x0C u16 atk
+0x0801493A	A6BE	fn	IsBattleOver	->bool	verified	docs/exe3/notes/style-change-and-barriers.md	Returns [[r10+0xC]+0x10] (round/battle over flag, set when a side's unit count reaches 0)
 0x0801497C	A6BE	fn	IsBattlePaused	ret:bool	verified	docs/exe3/rom-map.md	Check if battle simulation is paused/frozen
+0x080149BE	A6BE	fn	IsTimeFreeze	->bool	verified	docs/exe3/notes/style-change-and-barriers.md	Returns [[r10+0xC]+0x16] & 1 (dimming time-freeze active, set by DimmingEffectDispatch 0x08008E6C)
 0x08022AE4	A6BE	fn	StartCameraShake	r0=amp,r1=ticks	verified	docs/exe3/rom-map.md	Trigger screen shake using RNG2
 0x0802477C	A6BE	table	SpritePointersList	9 categories	verified	docs/exe3/rom-map.md	Master sprite archive pointer table (A3XE: 0x08024764, A6BJ: 0x080248DC, A3XJ: 0x080248C4)
 0x08039420	A6BE	table	NaviCustPartsTable	204x0x10 B	verified	docs/exe3/extract-map.md	NaviCust programs table (50 usable programs; A3XE -0x18, A6BJ +0x4B8)
@@ -75,6 +77,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080ACA38	A6BE	fn	CollisionSetup	r5=obj	verified	docs/exe3/rom-map.md	Copies obj+0x2C u16 directly to collision+0x14 (no bit-15 doubling) and sets element from obj+0x17
 0x080ACA90	A6BE	fn	FreeCollision	r5=obj	verified	docs/exe3/rom-map.md	Release object collision record
 0x080ACB48	A6BE	fn	ObjectTakeHit_CheckHP	r5=obj	verified	docs/exe3/rom-map.md	Process hit damage against object HP
+0x080AD890	A6BE	fn	BarrierHandler	r5=obj,r7=coll,r0=total_dmg	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier/Aura absorption & timer update (table 0x080AD8B0); Wind strip coll+0x2C&0x40; no IsTimeFreeze check so Aura/LifeAura/DarkAura timers tick down during dimming
+0x080AD8B0	A6BE	table	BarrierHandlerTable	ptr[10]	verified	docs/exe3/notes/style-change-and-barriers.md	10-entry barrier handler jump table indexed by coll+0x06 (steps of 4): none, plain HP x4, BubbleWrap, Aura 100, LifeAura 200, DarkAura 300, absorb/heal
 0x080AE9BC	A6BE	fn	UpdateCollisionPosAndPresent	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Sync collision coords and present hurtbox/hitbox
 0x080AF088	A6BE	table	HitReactionTableA	6 entries	verified	docs/exe3/rom-map.md	Hit modifier (0..=5) reaction lookup table
 0x080AF100	A6BE	fn	SetCollisionRegion	r0=reg_idx	verified	docs/exe3/rom-map.md	Set active collision hitbox region index
@@ -104,6 +108,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B31BA	A6BE	fn	Action_Hammer	r5=obj	verified	docs/exe3/chips.md	Action `0x080B31BA` (fam 34 sub 0); Atk #7 `0x080D684C` (`r4=0x1B020901`, `hit_mod=3`, `z=0`); MegaMan `0x24` (32t, strike tick 16)->`0x25` (5t); Arm `0c-13` anim `0`->`1` pal 0; S
 0x080B3F14	A6BE	fn	Action_Wave	r5=obj	verified	docs/exe3/chips.md	Action `0x080B3F14` (fam 51 sub 0, elem `3`=Aqua); 3× Atk #0x6B `0x080E35DA` (`0x080E3782`, `step=0x14`=20t, stops if `[col+1]==0`, `col_self=0x01`, `col_target=0x03`, `hit_mod=3`)
 0x080B4BF0	A6BE	fn	BattleMegaMan_HitIntake	r5=obj	verified	docs/exe3/notes/timing-guard.md	MegaMan hit intake; checks coll+0x05&0x18 for Block/Timing Guard halving, spawns SimpleFx 0x20 + SFX 0x109
+0x080B4DB8	A6BE	fn	BattleMegaMan_ProcessDamageAndBarrier	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	MegaMan panel effect (0x080AF22A), element damage sum, and BarrierHandler (0x080AD890); runs during dimming without IsTimeFreeze gate
+0x080B5478	A6BE	fn	BattleMegaMan_SyncBarrierVisual	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Spawns/destroys MegaMan barrier visual (0x080EE1D6) based on coll+0x06 and navi+0x40; runs during dimming
 0x080B5544	A6BE	fn	ChargeShotInitHelper	r5=obj	verified	docs/exe3/rom-map.md	Sets MegaMan charge shot chip ID (obj+0x66) & power by style/element/charge level (table 0x080B5980)
 0x080B55B8	A6BE	fn	BattleMegaMan_HalveElementDamage	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ceiling-halves all 6 element damage buckets (coll+0x1A..+0x24) via (d+1)>>1 into coll+0x18
 0x080B5700	A6BE	fn	CleanupPlayerAttachments	r5=obj	verified	docs/exe3/rom-map.md	Cleanup player weapon/effect attachments

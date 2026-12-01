@@ -29,7 +29,28 @@
   - Duration: 8 frames × 2 ticks = **16 ticks**.
   - (Not `14-02` `small-puff` smoke!)
 
-## 4. Related Verified Combat Details (Style / Hit Timing)
-- **Guts Machine Gun**, **mercy white flash**, and **non-restarting flinch** were verified against `A6BE` (ref: `saito` commit `0d41dc5`).
+## 4. Aura Timers Do NOT Stop During Dimming Time-Freeze (`0x080AD890`)
+
+- **Verified ROMs**: `A6BE` (`0x080AD890`), `A3XE` (`0x080AD988`), `A6BJ` (`0x080AE1B8`), `A3XJ` (`0x080AE2B0`) — byte-for-byte identical across all 4 versions (audit date: 2026-12-02).
+- **Dispatch chain (`A6BE`)**:
+  1. `BattleObjUpdateLoop` (`0x08002F10`):
+     - When paused (`[[r10+0x8]+0x9] != 0`, e.g. Custom Screen), skips objects lacking `obj[0] & 0x04`. Pool 1 Actors default to `obj[0] = 0x19` (`0x0800300C`), so Actors pause during Custom Screen.
+     - When dimming time-freeze is active (`IsTimeFreeze` `0x080149BE`, `[[r10+0xC]+0x16] & 1`, set by `DimmingEffectDispatch` `0x08008E6C`), runs all objects with `obj[0] & 0x10 != 0`. Because Pool 1 Actors have `0x19` (bit `0x10` set), `BattleMegaManUpdate` (`0x080B04EC`) runs every frame during dimming.
+  2. `BattleMegaManUpdate` (`0x080B04EC`) calls `BattleMegaMan_HitIntake` (`0x080B4BF0`, at `0x080B0514`) and `BattleMegaMan_SyncBarrierVisual` (`0x080B4F84` → `0x080B5478`, at `0x080B0518`) **before** checking `IsTimeFreeze` at `0x080B051C` (which skips status timers `0x080B5390` and mercy/Invis timers `0x080B5270`; Shadow/Mole `0x080B52E8` separately skips decrement via `obj+0x2E & 0x4`).
+  3. Inside `BattleMegaMan_HitIntake` (`0x080B4BF0`), after only checking `IsBattleOver` (`0x0801493A`, `[[r10+0xC]+0x10]`) and active collision (`[coll+0x01] != 0 && [coll+0x38] != 0`), it calls `BattleMegaMan_ProcessDamageAndBarrier` (`0x080B4DB8`), which runs panel intake (`0x080AF22A`, which *does* check `IsTimeFreeze` at `0x080AF240` to skip lava/poison/grass), sums element damage, and calls `BarrierHandler` (`0x080AD890`) with **no `IsTimeFreeze` check**.
+     - Note: Navi-summon hiding (`0x0800137E`) only clears sprite visibility bit `0x02`, leaving `[coll+0x01]` active, so even the summoning MegaMan's own Aura continues ticking during their own Navi summon.
+     - Enemy/Boss hit intake (`0x080AD476` → `0x080AD4AE`) calls the same `BarrierHandler` (`0x080AD890`) without an `IsTimeFreeze` guard.
+- **`BarrierHandlerTable` (`0x080AD8B0`, indexed by `coll+0x06` in steps of 4)**:
+  - `0x00` (`0x080AD8D8`): None.
+  - `0x04`–`0x10` (`0x080AD8DA`): Plain HP barriers (`Barrier` 10, `Barr100`/`FirstBarrier` 100, `Barr200` 200, `500Barr` 500) — no timer; `coll+0x16` stores HP only.
+  - `0x14` (`0x080AD900`): Bubble barrier (enemy/BubbleMan only; no timer in `BarrierHandler`).
+  - `0x18` (`0x080AD928`): **`Aura`** (100 threshold, `3000f` = 50s from `ChipDataTable+0x0C`). If `dmg < 100`, unconditionally decrements `coll+0x16` by 1 (`0x080AD946..0x080AD94C`) and clears `coll+0x06` on 0.
+  - `0x1C` (`0x080AD956`): **`LifeAura`** (200 threshold, `3000f` = 50s). Unconditionally decrements `coll+0x16` by 1 (`0x080AD974..0x080AD97A`).
+  - `0x20` (`0x080AD984`): **`DarkAura`** (300 threshold, `3000f` = 50s). Unconditionally decrements `coll+0x16` by 1 (`0x080AD9A6..0x080AD9AC`).
+  - `0x24` (`0x080AD9B6`): Absorb/heal barrier (heals attacker's damage via `0x080ADA0C`).
+- **Wind strip (`0x080AD892..0x080AD89E`)**: Tested before table dispatch via `coll+0x2C & 0x40`; immediately clears `coll+0x06 = 0`.
+
+## 5. Related Verified Combat Details (Style / Hit Timing)
+- **Guts Machine Gun**, **mercy white flash**, and **non-restarting flinch** were verified against `A6BE`.
 - **HUD & Custom Screen White vs Black versions** (`A6BE`/`A6BJ` vs `A3XE`/`A3XJ`):
   - Black/Blue (`A3XE`/`A3XJ`) uses green banner + gold-white text + orange digits, dark-gray HP/gauge frame palettes, monochrome Custom Screen frame palettes, and `A3XJ` pointed `<===>` banner endcaps.
