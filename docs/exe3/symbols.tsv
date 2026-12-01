@@ -21,6 +21,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08002900	A6BE	fn	GetSpriteAnimStatus	ret:u8	verified	docs/exe3/extract-map.md	Query sprite animation loop/end flags
 0x08002C80	A6BE	fn	RenderSprite_GroundShadow	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Render sprite with Shadow::Ground
 0x08002CF0	A6BE	fn	SetSpriteFlip	r0=hflip	verified	docs/exe3/extract-map.md	Set sprite horizontal flip
+0x08002D18	A6BE	fn	Sprite_SetColorShader	r5=obj,r0=u16_shader	verified	docs/exe3/notes/style-change-and-barriers.md	Writes u16 color shader to sprite+0x06 (bit 15 clear adds RGB555, bit 15 set subtracts; 0xFFFF = solid black silhouette used by Shadow)
 0x08002DB8	A6BE	fn	RenderSprite_WithSprite	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Render sprite with Shadow::WithSprite
 0x08002E00	A6BE	fn	HideSpriteShadow	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Hide sprite ground shadow
 0x08002F10	A6BE	fn	BattleObjUpdateLoop	-	verified	docs/exe3/chips.md	Main battle object pool update loop (reads pool dispatch ptrs at 0x08002F8C)
@@ -55,6 +56,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800BF4A	A6BE	fn	IsPanelSolid	r0=x,r1=y->bool	verified	docs/exe3/chips.md	Checks whether panel is non-hole/solid (12/17 Navis abort if user stands on hole)
 0x0800C000	A6BE	fn	PanelToCoords	r0=x,r1=y	verified	docs/exe3/rom-map.md	Convert grid (x,y) to pixel coordinates
 0x0800C080	A6BE	fn	CoordsToPanel	r0=px,r1=py	verified	docs/exe3/rom-map.md	Convert pixel coordinates to grid (x,y)
+0x0800F46C	A6BE	table	CustomScreen_RegularFrameOam	3x8B	verified	docs/exe3/extract-map.md	Regular chip frame 3x 32x8 OAM strips at X=2, Y=100/108/116 (0x40024064/0x4002406C/0x40024074; JP at 0x0800F3E8)
 0x08010B20	A6BE	fn	FillCustomGauge	-	verified	docs/exe3/chips.md	Fills custom gauge immediately (called by FoldrBak 0x080FC50C)
 0x08011444	A6BE	fn	GetChipData	r0=chip_id	verified	docs/exe3/rom-map.md	Return pointer to 0x20-byte ChipDataTable entry
 0x08011454	A6BE	fn	RestoreBattleFolder	-	verified	docs/exe3/chips.md	Reshuffles/restores all 30 folder chips (called by FoldrBak)
@@ -109,6 +111,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B3F14	A6BE	fn	Action_Wave	r5=obj	verified	docs/exe3/chips.md	Action `0x080B3F14` (fam 51 sub 0, elem `3`=Aqua); 3× Atk #0x6B `0x080E35DA` (`0x080E3782`, `step=0x14`=20t, stops if `[col+1]==0`, `col_self=0x01`, `col_target=0x03`, `hit_mod=3`)
 0x080B4BF0	A6BE	fn	BattleMegaMan_HitIntake	r5=obj	verified	docs/exe3/notes/timing-guard.md	MegaMan hit intake; checks coll+0x05&0x18 for Block/Timing Guard halving, spawns SimpleFx 0x20 + SFX 0x109
 0x080B4DB8	A6BE	fn	BattleMegaMan_ProcessDamageAndBarrier	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	MegaMan panel effect (0x080AF22A), element damage sum, and BarrierHandler (0x080AD890); runs during dimming without IsTimeFreeze gate
+0x080B4F84	A6BE	fn	BattleMegaMan_PostIntakeVisualAndShadowBreak	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Syncs barrier visual (0x080B5478) and clears Shadow (coll+5&=~0x20) if hit flags coll+0x2C contain Sword bit 0x08
+0x080B52E8	A6BE	fn	BattleMegaMan_TickShadowMole	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Ticks ai+0x3A Shadow/Mole timer (paused while obj+0x2E&4), applies Sprite_SetColorShader(0xFFFF) when coll+5&0x20, plays SFX 0x92 and clears coll+5&0xE0 on expiry
 0x080B5478	A6BE	fn	BattleMegaMan_SyncBarrierVisual	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Spawns/destroys MegaMan barrier visual (0x080EE1D6) based on coll+0x06 and navi+0x40; runs during dimming
 0x080B5544	A6BE	fn	ChargeShotInitHelper	r5=obj	verified	docs/exe3/rom-map.md	Sets MegaMan charge shot chip ID (obj+0x66) & power by style/element/charge level (table 0x080B5980)
 0x080B55B8	A6BE	fn	BattleMegaMan_HalveElementDamage	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ceiling-halves all 6 element damage buckets (coll+0x1A..+0x24) via (d+1)>>1 into coll+0x18
@@ -116,6 +120,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B5712	A6BE	fn	EnforceSingleObstacle	-	verified	docs/exe3/chips.md	Single-obstacle-per-field replacement rule (used by Fanfare/Discord/Timpani etc.)
 0x080B572A	A6BE	fn	PlayerInterruptCleanup	r5=obj	verified	docs/exe3/rom-map.md	Cleanup player state when interrupted/flinched
 0x080B57C4	A6BE	fn	EndPlayerChipAction_Lockout	r5=obj	verified	docs/exe3/rom-map.md	End chip action and clear lockout/return to idle
+0x080B57F4	A6BE	fn	BattleMegaMan_ApplyShadow	r5=obj,r1=ticks	verified	docs/exe3/notes/style-change-and-barriers.md	Clears Invis/Mole/Shadow (0x080B5832), stores ticks at ai+0x3A, and sets coll+5 bit 0x20 (Shadow)
 0x080B595C	A6BE	fn	CheckDarkHoleOrLicense	->bool	verified	docs/exe3/chips.md	Dark chip gate: checks active DarkHole on field or DarkLicense NC program (DarkAura/Bass/Bass+/Serenade)
 0x080B6790	A6BE	fn	Actor_FlashMan	r5=obj	verified	docs/exe3/chips.md	`sub=0`, `eff=0x06`, `param=0`; Dim `0x080F9099` -> Spawn `0x080B6A58` -> Actor `0x03` `0x080B6791`; Hitbox `0x080B6944` (`0x080D684C`, `r4=0x1F130385/84`, `r7=0x1000`); Paralyze `
 0x080B6A74	A6BE	fn	Actor04_RollAndBigHeart	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Shared Roll V1-V3 & BigHeart PA Actor #0x04 (37t sky teleport, 24f anim 4 whip, spawns RollHeart #0x16)
