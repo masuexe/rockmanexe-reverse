@@ -32,6 +32,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800191C	ALL	fn	BgScrollCallbacks	table	verified	docs/exe2/extract-map.md	Battle background scroll velocity callback base (+0x00..+0x88)
 0x08001A70	ALL	fn	BgGfxAnimSetup	r0=anim_list	verified	docs/exe2/extract-map.md	Installs battle BG tile/palette GfxAnim (palette param1 in 32-bit words)
 0x08002134	ALL	fn	SpriteLoadArchive	(r0: flags, r1: group, r2: index, r5: obj*) -> void	verified	docs/exe2/rom-map.md	Loads sprite archive pointer from 0x0801E9D8 into object's embedded sprite block
+0x08002378	ALL	fn	SpriteHasShadow	r5=obj*	verified	docs/exe2/rom-map.md	Enables ground shadow bit (+0x03 |= 0x04, &= ~0x08) on embedded sprite
+0x0800259C	ALL	fn	SpriteNoShadow	r5=obj*	verified	docs/exe2/rom-map.md	Sets with-sprite/no-ground-shadow bit (+0x03 |= 0x08, &= ~0x04) on embedded sprite
 0x08002738	ALL	fn	DecompressSpriteArchive	r5=slot	verified	docs/exe2/extract-map.md	Handles bit-31 LZ77 sprite archives with 4-byte uncompressed size header
 0x08002824	ALL	table	gPoolMasterConfigTables	u32[5][]	verified	docs/exe2/rom-map.md	Master spawn/free/update/render function tables for Object Pools 0..4
 0x08002B30	ALL	table	gPlayerObjJumpTable	u32[1]	verified	docs/exe2/rom-map.md	Pool 0 overworld player update jump table
@@ -242,6 +244,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080834FE	AE2E	fn	BarrierDamageCheck	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Resolves Barrier/Aura damage absorption (state 4 = 1-hit Barrier used by Shield/HubStyle FirstBarrier)
 0x08083510	AE2E	table	gBarrierAndAuraHandlerTable	u32[11]	verified	docs/exe2/notes/combat-and-auras.md	Jump table for Barrier, BblWrap, LeafShld, Aqua/Fire/Wood/ElecAura, and LifeAur1..3
 0x080836F0	AE2E	fn	ActorCanMoveCheck	(r5: Actor*) -> bool	verified	docs/exe2/notes/combat-and-collision.md	Returns 0 when status_flags & 0x420A != 0 (including 0x4000 StoneBod)
+0x080837CA	AE2E	fn	HealOrTriggerAntiRecv	r0=amount,r5=mm*	verified	docs/exe2/notes/combat-and-auras.md	Used by Recov10..300: heals r0 (+0c-05 FX + SFX 0x72) or triggers opponent AntiRecv in real-time for 2*r0 HP damage (+SFX 0x127)
 0x08083C2C	AE2J	fn	CollisionAllocSlot	(r5: obj*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Allocates a 0x40-byte slot in gCollisionPool (0x02007F20) and links obj+0x50
 0x08083C68	AE2J	fn	CollisionFreeSlot	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Marks obj's collision slot for release
 0x08083D04	AE2J	fn	CollisionFrameBuildAndCheckAll	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Per-frame collision pass: builds panel grid, checks all panel pairs in IWRAM, and clears grid
@@ -262,6 +265,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08084388	AE2E	table	gActorHitModReactionTable	u8[6]	verified	docs/exe2/notes/combat-and-auras.md	Actor reaction flags [0x00, 0x01, 0x00, 0x03, 0x05, 0x07] for hit_mod 0..5
 0x0808438E	AE2E	table	gMegaManHitModReactionTable	u8[6]	verified	docs/exe2/notes/combat-and-auras.md	MegaMan reaction flags [0x00, 0x01, 0x03, 0x03, 0x05, 0x07] for hit_mod 0..5
 0x080844F0	AE2E	table	gCollisionSelfTargetBitmaskTable	u32[][2]	verified	docs/exe2/notes/combat-and-auras.md	Table of per-side 32-bit self/target collision category and status masks
+0x08084760	AE2E	fn	ObstacleRegisterClass0	r0=side,r5=obj*	verified	docs/exe2/notes/combat-and-auras.md	Registers object in 2-slot per-side FIFO registry (RockCube, Guardian, Mine)
 0x08084D10	AE2J	fn	BattlePoisonOverlayUpdate	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Shifts gPanelOverlayGrid and marks 0x80 on all Poison panels (flag 0x0100) every 6 frames
 0x08084D88	AE2J	fn	BattleMegaManUpdate	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Pool 1 Battle MegaMan top-level update
 0x08084DAC	AE2J	fn	BattleMegaManInit	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes MegaMan battle actor, Style palette (0x33 Hub), and Shield/Hub 1-hit FirstBarrier
@@ -303,6 +307,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08086062	AE2E	fn	MegaManBarrierVisualAndBubbleWrapUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Manages Barrier/Aura visual Effect (0x2A) and ticks 180f BblWrap regeneration
 0x08086150	AE2J	fn	MegaManChipActionDispatch	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Dispatches active chip/buster handler via gMegaManChipActionJumpTable + obj[+0x06]
 0x08086164	AE2J	data	MegaManChipActionTable	u32[]	verified	docs/exe2/rom-map.md	MegaMan battle chip & Charge Shot action handler table (indexed by pre-multiplied fam)
+0x080861BE	AE2E	fn	ObstacleRegisterClass1	r0=side,r5=obj*	verified	docs/exe2/notes/combat-and-auras.md	Registers object in 1-slot per-side summon registry mm_runtime[+0x6C], evicting previous
 0x08086242	AE2J	fn	ChipAct01_MegaBuster	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	MegaBuster handler (2f startup, Rapid recovery table, 10f arm hold)
 0x080863DC	AE2E	fn	MegaManChipActionDispatch	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Dispatches active chip/buster handler via gMegaManChipActionJumpTable + obj[+0x06]
 0x080863F0	AE2E	data	MegaManChipActionTable	u32[]	verified	docs/exe2/rom-map.md	MegaMan battle chip & Charge Shot action handler table (indexed by pre-multiplied fam)
@@ -341,7 +346,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080893D4	AE2E	data	BusterRapidDelayTable	u8[5][8]	verified	docs/exe2/notes/style-change-and-custom.md	Post-shot Buster cooldown frames by [rapid_lv][panel_dist]
 0x0808940C	AE2E	data	BusterAttackTable	u16[20]	verified	docs/exe2/notes/style-change-and-custom.md	Maps 0-based attack index to 1..20 base Buster damage
 0x08089417	AE2E	table	MegaManStylePalTable	16xu8	verified	docs/exe2/extract-map.md	16-byte Style/element base palette lookup for Battle MegaMan (HubStyle=51)
-0x080BD64C	AE2E	fn	Effect2A_BarrierVisual	(r5: Effect*) -> void	verified	docs/exe2/notes/combat-and-collision.md	14-row Barrier/Aura sprite (10-50) visual controller (table at 0x080BD72C: pal 2 Aqua, 1 Fire, 4 Wood, 3 Elec, 0 Barrier/LifeAur)
+0x080A9FD4	AE2E	fn	Atk26_TreeBomPillar	r5=Attack*	verified	docs/exe2/notes/combat-and-auras.md	TreeBom Wood pillar eruption (0c-07, SFX 0x76, hit_mod=3)
+0x080AC906	AE2E	fn	SpawnGuardianObstacle	r1=x,r2=y,r3=side,r6=dmg	verified	docs/exe2/notes/combat-and-auras.md	Spawns Attack 0x37 Guardian (10-2d, Class 0, 10 HP, 6000f, Dim 0x0C 200-Elec punish on destruction)
+0x080B51BC	AE2E	fn	Atk79_AnubisAndPoisPhar	r5=Attack*	verified	docs/exe2/notes/combat-and-auras.md	Anubis (10-41, 50 HP, 6f drain) and PoisPhar (08-11 anim 3, 300 HP, 1f drain) Class-1 statues (table at 0x080B51AC)
+0x080B75EC	AE2E	fn	Atk86_PrismLanded	r5=Attack*	verified	docs/exe2/notes/combat-and-auras.md	Landed Prism (10-34, Class 1, 600f, 0xFFFF HP): relays incoming damage as Null hit_mod=0 onto occupied enemy 8-ring panels
+0x080B7870	AE2E	fn	Atk87_PrismThrown	r5=Attack*	verified	docs/exe2/notes/combat-and-auras.md	Thrown Prism (0c-38, 30f arc + 6f settle, SFX 0x7E -> spawns Atk 0x86)
+0x080BA1CC	AE2E	table	gEffect00SpriteTable	78x4B	verified	docs/exe2/extract-map.md	78-entry one-shot battle FX table [group, index, anim, pad] for Effect 0x00
+0x080BD64C	AE2E	table	gBarrierVisualTable	10x16B	verified	docs/exe2/notes/combat-and-auras.md	10-entry Barrier/Aura visual table (0c-04 Barrier, 0c-1c BblWrap, 0c-1d LeafShld, 0c-1a Auras + hidden_parts digit masks)
+0x080BD72C	AE2E	fn	Effect2A_BarrierVisual	r5=Effect*	verified	docs/exe2/notes/combat-and-auras.md	Barrier/Aura visual Effect (0x2A) reading gBarrierVisualTable at 0x080BD64C
 0x080C3600	AE2J	fn	DimChip05_WindAndFan	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Wind or Fan obstacle (does not strip Barriers/Auras in EXE2)
 0x080C3718	AE2E	fn	DimChip05_WindAndFan	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Wind or Fan obstacle (does not strip Barriers/Auras in EXE2)
 0x080C4DB0	AE2J	fn	DimChip18_Geddon	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Executes Geddon1 (crack/break), Geddon2 (break unoccupied), and Geddon3 (Poison panels)
@@ -356,6 +368,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080C60D8	AE2J	fn	DimChip28_AnubisAndPoisPhar	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Anubis / PoisPhar statue draining 1 HP every 6 frames via 0x02005E90
 0x080C610C	AE2E	fn	DimChip27_SlowAndFastGauge	(r5: DimState*) -> void	verified	docs/exe2/rom-map.md	Sets Custom Gauge speed (BattleState+0x0F) to 0x10 (SloGauge) or 0x40 (FstGauge)
 0x080C61F0	AE2E	fn	DimChip28_AnubisAndPoisPhar	(r5: DimState*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Anubis / PoisPhar statue draining 1 HP every 6 frames via 0x02005E90
+0x080C7240	AE2E	fn	DimChip35_Gater	r5=dim*	verified	docs/exe2/notes/combat-and-auras.md	Gater PA (Chip 298) screen-dimming handler: spawns PA MegaMan + GateMan and fires 3x3=9 aimed Atk 0x88 shots (0x080B7A8C)
 0x080E7090	AE2J	fn	m4aSoundInit	-	verified	docs/exe2/extract-map.md	M4A sound engine initialization (JP)
 0x080E709C	AE2J	fn	m4aSongNumStart	r0=song_id	verified	docs/exe2/extract-map.md	M4A song/SFX start routine (JP)
 0x080E71B4	AE2E	fn	m4aSoundInit	-	verified	docs/exe2/extract-map.md	M4A sound engine initialization
