@@ -75,7 +75,7 @@ During NaviCust bug accumulation (`A6BE` `0x0803B480`), `0x0803B740` (`A3XE` `0x
 
 | `bug_type` | Key | Source Programs (`+0x04`) | Battle / Stat Effect (`Lv1 / Lv2 / Lv3`) |
 | :---: | :--- | :--- | :--- |
-| `0x01` | `move` | `SprArmor`, `Block`/`Shield`/`Reflect`/`AntiDmg`, `FlotShoe`, `ShdwShoe`, `AirShoes`, `UnderSht`, `Humor`, `BlckMind`, `Alpha` | `NaviStats[0x10]` = `4 / 8 / 12` (confused / forced forward / forced back) |
+| `0x01` | `move` | `SprArmor`, `Block`/`Shield`/`Reflect`/`AntiDmg`, `FlotShoe`, `ShdwShoe`, `AirShoes`, `UnderSht`, `Humor`, `BlckMind`, `Alpha` | `NaviStats[0x10]` = `4 / 8 / 12` (forced up / forced down / permanent confusion; verified at `A6BE` `0x080B4A3C` / `0x080B046E` / `0x080B4266`) |
 | `0x02` | `hp` | `HP+*`, `Press`, `EngyChng` | `NaviStats[0x11]` = `0x1F / 0x0F / 0x07` (32 / 16 / 8 ticks per −1 HP in battle) |
 | `0x03` | `custom` | `Custom1/2`, `MegFldr1/2`, `Reg+5`, `BugStop` | `NaviStats[0x16]` = `0x1F / 0x0F / 0x07` (32 / 16 / 8 ticks per −1 HP on Custom Screen) |
 | `0x04` | `panel` | `SetGreen`/`SetIce`/`SetLava`/`SetSand`/`SetMetal`/`SetHoly` | `NaviStats[0x17]` = `0x13` (Lv1: own panels start Cracked) / `0x14` (Lv2–3: own panels start Poison), applied at `0x08006C62..0x08006D04` |
