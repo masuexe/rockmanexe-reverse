@@ -16,4 +16,5 @@ Target ROMs (Legacy Collection Vol. 1 & standalone GBA):
 6. **Deep-dive topic notes**:
    - [notes/bug-style-and-navicust.md](notes/bug-style-and-navicust.md) — Bug Style rolls & NaviCust HP/Custom drain masks
    - [notes/style-change-and-barriers.md](notes/style-change-and-barriers.md) — Shield/Shadow styles, `0c-04` barrier break, `0c-06` Invis FX
+   - [notes/sand-panels.md](notes/sand-panels.md) — Sand panel 14t landing hold, `FlotShoe`/`ShdwShoe` immunities, `14-02` pal 4 puff, obstacle slide
    - [notes/verified-chip-mechanics.md](notes/verified-chip-mechanics.md) — Plasma, Roll/BigHeart, BeastMan, FoldrBak, GutsMan, IceWave, sprite shadows
