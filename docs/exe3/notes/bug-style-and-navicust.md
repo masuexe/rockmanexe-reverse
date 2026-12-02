@@ -40,3 +40,23 @@ Both battle HP drain and custom-screen HP drain use bitmask tests against the fr
 | Lv1 | `0x1F` | **32** |
 | Lv2 | `0x0F` | **16** |
 | Lv3 | `0x07` | **8** |
+
+## 3. Inherent NaviCust Program Bugs (`0x0803B740` / `0x0803C388` / `0x080B0C54`)
+
+During NaviCust bug accumulation (`A6BE` `0x0803B480`), `0x0803B740` (`A3XE` `0x0803B728`) scans all 25 installed NaviCust slots and unconditionally increments `bug_counts[part_def.bug_type]` (`0x02001B60[bug_type]`) for **four** programs (`program_id = part_id >> 2`), regardless of whether they are placed legally on the command line:
+
+| Program ID | Program | `NaviCustPartsTable` (`A6BE`) | `bug_type` (`+0x04`) | `NaviCustBugTable` (`0x0803C3E8`) | Effect (Lv1/Lv2/Lv3) |
+| :---: | :--- | :---: | :---: | :---: | :--- |
+| `0x2F` (47) | `BustrMAX` | `0x08039FE0..0x0803A01F` | `0x0B` (11) | `0x0803C674` / `0x0803C680` / `0x0803C68C` | Sets `NaviStats[0x1E] = 1` (Auto-chip use) |
+| `0x30` (48) | `GigFldr1` | `0x0803A020..0x0803A05F` | `0x0C` (12) | `0x0803C69C` / `0x0803C6A8` / `0x0803C6B4` | Sets `NaviStats[0x1F] = 1` (Poison panel trail) |
+| `0x31` (49) | `HubBatc` | `0x0803A060..0x0803A09F` | `0x0D` (13) | `0x0803C6C4` / `0x0803C6DE` / `0x0803C6F8` | Sets `NaviStats[0x2B] = 1`, halves base max HP (`0x2C`) |
+| `0x32` (50) | `DarkLic` | `0x0803A0A0..0x0803A0DF` | `0x0E` (14) | `0x0803C716` / `0x0803C72A` / `0x0803C73E` | Decrements `NaviStats[0x13]` (Custom −1) |
+
+- **`BugStop` interaction (`0x0803C392..0x0803C39A`)**: Because `0x0803B740` writes into the standard `0x02001B60` bug-count array, an active `BugStop` (`NaviStats[0x23] == 1`) skips the entire bug loop and cancels all four inherent bugs.
+- **`BugStyleBattleInit` interaction (`0x08007578..0x08007586`)**: Bug Style only clears offsets `0x07`, `0x10`, `0x11`, and `0x16`; it does **not** clear `0x1E` (`BustrMAX`), `0x1F` (`GigFldr1`), `0x2B` (`HubBatc`), or `0x13` (`DarkLic`).
+- **`BustrMAX` auto-chip runtime (`0x080B0C44..0x080B0C72`)**:
+  - In MegaMan's normal non-dimmed battle idle/control state (`0x080B0C44`), after `!IsBattleOver()` (`0x0801493A`) and `!0x080B5920()` (low-HP Tango support intercept), the routine checks `GetBattleNaviStatsByte(0x1E, side)` (`0x080B0C54..0x080B0C5E`).
+  - If non-zero, it ORs `0x10` (A button / Use Chip) into `[r5 + 0x64]` (current tick's battle button input bitmask) immediately before `0x080B46B4` (button/lockout parser) and `0x080B4720` (action executor).
+  - `0x080B46DE` still respects chip lockout (`[r5 + 0x60]`), and `0x080B4750` / `0x080B4772` dispatches either active Zeta PA rapid-fire or the top chip in hand (`0xFFFF` = empty hand does nothing, allowing normal buster/movement).
+  - `0x080B0C58` is the sole read of `NaviStats[0x1E]` in the ROM — it does **not** trigger during dimming cut-ins or after battle end.
+

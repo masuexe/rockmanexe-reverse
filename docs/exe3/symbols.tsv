@@ -72,6 +72,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08022AE4	A6BE	fn	StartCameraShake	r0=amp,r1=ticks	verified	docs/exe3/rom-map.md	Trigger screen shake using RNG2
 0x0802477C	A6BE	table	SpritePointersList	9 categories	verified	docs/exe3/rom-map.md	Master sprite archive pointer table (A3XE: 0x08024764, A6BJ: 0x080248DC, A3XJ: 0x080248C4)
 0x08039420	A6BE	table	NaviCustPartsTable	204x0x10 B	verified	docs/exe3/extract-map.md	NaviCust programs table (50 usable programs; A3XE -0x18, A6BJ +0x4B8)
+0x0803B740	A6BE	fn	NaviCustInherentBugs	-	verified	docs/exe3/notes/bug-style-and-navicust.md	Adds +1 bug_counts[part.bug_type] for inherent-bug programs 0x2F BustrMAX (0x0B), 0x30 GigFldr1 (0x0C), 0x31 HubBatc (0x0D), 0x32 DarkLic (0x0E) (A3XE 0x0803B728)
 0x0803B938	A6BE	fn	MatchModToolsExCode	(r1=input_buf)->u32	verified	docs/exe3/notes/modtools-ex-codes.md	Matches 8-char ModTools input against 0x0803ACA0[0x1E..0x41] via alphabet table 0x0803B990 and calls SetAndApplyModToolsExCode
 0x0803C3E8	A6BE	table	NaviCustBugTable	56xptr	verified	docs/exe3/notes/style-change-and-barriers.md	NaviCust bug effect setters (56 entries; e.g. 0x0803C6C4 halves HP for HubBatc bug)
 0x0803C504	A6BE	fn	NaviCustDrainMaskSetters	-	verified	docs/exe3/notes/bug-style-and-navicust.md	NaviCust Lv1/Lv2/Lv3 HP & Custom drain bug masks 0x1F/0x0F/0x07 (32/16/8 ticks/HP, 0x0803C504..0x0803C54E)
@@ -102,6 +103,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B0932	A6BE	fn	BattleMegaMan_TimingGuardInput	r5=obj	verified	docs/exe3/notes/timing-guard.md	Polls dimmed Back press ([ai+0x3E]) to arm Timing Guard (ai+0x12=3, coll+0x05|=0x10)
 0x080B095C	A6BE	table	TimingGuardKeyTable	u8[2]	verified	docs/exe3/notes/timing-guard.md	Per-side Timing Guard Back key mask ([0x20, 0x10] = LEFT/RIGHT after side-1 mirror)
 0x080B095E	A6BE	fn	BattleMegaMan_TimingGuardTick	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ticks signed i8 Timing Guard timer ([ai+0x12]): 3t active window -> -30t cooldown
+0x080B0C44	A6BE	fn	BattleMegaManIdleDispatch	r5=obj	verified	docs/exe3/notes/bug-style-and-navicust.md	MegaMan normal idle action dispatch: checks IsBattleOver, Tango (0x080B5920), then NaviStats[0x1E] (BustrMAX auto-chip bug) to OR 0x10 (A button) into [r5+0x64] before 0x080B46B4/0x080B4720
 0x080B0DA4	A6BE	table	PlayerActionJumpTable	62xptr	verified	docs/exe3/rom-map.md	MegaMan chip action jump table (em00atk, indexed by chip family 0..=61)
 0x080B11E4	A6BE	fn	Action_Cannon	r5=obj	verified	docs/exe3/chips.md	Action `0x080B11E4` (fam 4 sub 0); Atk #1 `0x080D5D28` var `0x00` (`0x080D5CE4`); MegaMan `0x20`/`0x21`; Arm `0c-01` anim 0 pal 0; Raise FX `0c-01` anim 1 (Eff #0 `0x08`); Spark `1
 0x080B14D2	A6BE	fn	Action_ShotGun	r5=obj	verified	docs/exe3/chips.md	Action `0x080B14D2` (fam 6 sub 0); Atk #2 `0x080D5E50` (`0x080D5FEA`); Region `0x02` (`long`), `hit_mod=0` (`0x080D5FE2`); Muzzle `0c-1c` anim 0 (`0x1F`); Burst `14-04` anim 0 (`0x
