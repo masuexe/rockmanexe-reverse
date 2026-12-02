@@ -1,4 +1,5 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
+0x02001270	ALL	ram	gActiveModToolsExCode	u8	verified	docs/exe3/notes/modtools-ex-codes.md	Active ModTools EX code byte in EWRAM/save (0x00=none, 0x1E..0x41=36 EX codes)
 0x02034FC0	A6BE	ram	gEffectObjPool	32x0xC4	verified	docs/exe3/rom-map.md	Pool 4 battle effect objects (32 slots x 0xC4 B)
 0x02037270	A6BE	ram	gActorObjPool	8x0xD4	verified	docs/exe3/rom-map.md	Pool 1 battle actor objects (8 slots x 0xD4 B)
 0x02037920	A6BE	ram	gBattleNaviStats	2x0x40	verified	docs/exe3/rom-map.md	Per-side NaviStats block (0x40 B x side)
@@ -71,10 +72,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08022AE4	A6BE	fn	StartCameraShake	r0=amp,r1=ticks	verified	docs/exe3/rom-map.md	Trigger screen shake using RNG2
 0x0802477C	A6BE	table	SpritePointersList	9 categories	verified	docs/exe3/rom-map.md	Master sprite archive pointer table (A3XE: 0x08024764, A6BJ: 0x080248DC, A3XJ: 0x080248C4)
 0x08039420	A6BE	table	NaviCustPartsTable	204x0x10 B	verified	docs/exe3/extract-map.md	NaviCust programs table (50 usable programs; A3XE -0x18, A6BJ +0x4B8)
+0x0803B938	A6BE	fn	MatchModToolsExCode	(r1=input_buf)->u32	verified	docs/exe3/notes/modtools-ex-codes.md	Matches 8-char ModTools input against 0x0803ACA0[0x1E..0x41] via alphabet table 0x0803B990 and calls SetAndApplyModToolsExCode
 0x0803C3E8	A6BE	table	NaviCustBugTable	56xptr	verified	docs/exe3/notes/style-change-and-barriers.md	NaviCust bug effect setters (56 entries; e.g. 0x0803C6C4 halves HP for HubBatc bug)
 0x0803C504	A6BE	fn	NaviCustDrainMaskSetters	-	verified	docs/exe3/notes/bug-style-and-navicust.md	NaviCust Lv1/Lv2/Lv3 HP & Custom drain bug masks 0x1F/0x0F/0x07 (32/16/8 ticks/HP, 0x0803C504..0x0803C54E)
 0x0803C7F8	A6BE	table	NaviCustEffectTable	51xptr	verified	docs/exe3/notes/style-change-and-barriers.md	NaviCust program effect setters (0=null, 1..50 programs; [49]=0x0803CC91 HubBatc)
 0x0803CC90	A6BE	fn	NaviCustEffect_HubBatc	-	verified	docs/exe3/notes/style-change-and-barriers.md	HubBatc NaviCust effect: sets BrakBust/BrakChrg/SprArmor/FlotShoe/AirShoes/UnderSht/Shield/Custom+1/MegFldr+1 (NO FirstBarrier 0x2A)
+0x0803CCF8	A6BE	fn	ClearModToolsExCode	()	verified	docs/exe3/notes/modtools-ex-codes.md	Clears active ModTools EX code byte at 0x02001270 to 0
+0x0803CD00	A6BE	fn	ReapplyModToolsExCode	()	verified	docs/exe3/notes/modtools-ex-codes.md	Re-applies active ModTools EX code from 0x02001270 via 0x0803CD38[id-0x1E] after NaviCust bugs (A3XE 0x0803CCE8, A6BJ 0x0803D1B8, A3XJ 0x0803D1A0)
+0x0803CD0C	A6BE	fn	SetAndApplyModToolsExCode	(r0=ex_id)	verified	docs/exe3/notes/modtools-ex-codes.md	Stores ModTools EX code id (0x1E..0x41) to 0x02001270 and dispatches handler in 0x0803CD38
+0x0803CD38	A6BE	table	ModToolsExCodeHandlerTable	36xptr	verified	docs/exe3/notes/modtools-ex-codes.md	36 ModTools EX code effect handlers indexed by id-0x1E (A3XE 0x0803CD20, A6BJ 0x0803D1F0, A3XJ 0x0803D1D8)
 0x0803EA98	A6BE	fn	NetBattleStageSelect	-	verified	docs/exe3/rom-map.md	Selects PvP stage from 8 IDs at 0x0803EAB0 with weights at 0x0803EABC
 0x0804732C	A6BE	fn	SetBattleNaviStatsByte	r0=side,r1=off,r2=val	verified	docs/exe4/against-exe3.md	Writes byte into side's 0x40-byte NaviStats block
 0x0804733A	A6BE	fn	GetBattleNaviStatsByte	r0=side,r1=off->u8	verified	docs/exe4/against-exe3.md	Reads byte from side's 0x40-byte NaviStats block (halfword/signed helpers at 0x08047352/58)
