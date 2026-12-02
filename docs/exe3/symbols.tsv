@@ -72,6 +72,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800F7DC	A6BE	fn	CustomScreen_FoldPlusModifiers	r5=cs	verified	docs/exe3/notes/standard-chips-audit-findings.md	Forms PAs, folds Plus modifiers onto preceding chip, then folds Gaia absorbers
 0x0800F878	A6BE	fn	CustomScreen_FoldGaiaAbsorbers	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Folds trailing Custom Screen chips into GaiaSwrd/GaiaBlad bonus
 0x0800F964	A6BE	fn	CheckPlusModifierEligibility	r0=mod_id,r1=prev_id->bonus	verified	docs/exe3/notes/standard-chips-audit-findings.md	Rejects 11 excluded IDs (CustSwrd, 9 Virus chips, Muramasa) and checks +0x0B & 5 / element
+0x0800FB78	A6BE	fn	HudUpdate_LowHpAlarm	void	verified	docs/exe3/notes/battle-audio-and-deletion.md	HUD task update: unconditionally increments [r5+0x2C] counter every tick before checking LowHp alarm gates
+0x0800FC00	A6BE	fn	HudLowHpAlarm_Check	r5=hud	verified	docs/exe3/notes/battle-audio-and-deletion.md	Plays 0xD7 when hp != 0 && hp <= max_hp>>2 && [r5+0x2C]%42==0 && !IsBattlePaused && !IsTimeFreeze && !IsBattleOver && [0x02006CA0+0]!=8
 0x080103F0	A6BE	fn	Hud_HideActorHpEntry	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Hides opponent overhead HP byte in 0x0200F8B0 during link-battle Invis (0x080B0574)
 0x08010B20	A6BE	fn	FillCustomGauge	-	verified	docs/exe3/chips.md	Fills custom gauge immediately (called by FoldrBak 0x080FC50C)
 0x08011444	A6BE	fn	GetChipData	r0=chip_id	verified	docs/exe3/rom-map.md	Return pointer to 0x20-byte ChipDataTable entry
@@ -135,8 +137,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B0932	A6BE	fn	BattleMegaMan_TimingGuardInput	r5=obj	verified	docs/exe3/notes/timing-guard.md	Polls dimmed Back press ([ai+0x3E]) to arm Timing Guard (ai+0x12=3, coll+0x05|=0x10)
 0x080B095C	A6BE	table	TimingGuardKeyTable	u8[2]	verified	docs/exe3/notes/timing-guard.md	Per-side Timing Guard Back key mask ([0x20, 0x10] = LEFT/RIGHT after side-1 mirror)
 0x080B095E	A6BE	fn	BattleMegaMan_TimingGuardTick	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ticks signed i8 Timing Guard timer ([ai+0x12]): 3t active window -> -30t cooldown
+0x080B0B38	A6BE	fn	PlayerAction_Delete	r5=obj	verified	docs/exe3/notes/battle-audio-and-deletion.md	Navi deletion sequence: clears barrier/state, plays 0x73, spawns single SimpleFx[0x19] (21t), waits 21t, then runs 32t mosaic/alpha fade
 0x080B0C44	A6BE	fn	BattleMegaManIdleDispatch	r5=obj	verified	docs/exe3/notes/bug-style-and-navicust.md	MegaMan normal idle action dispatch: checks IsBattleOver, Tango (0x080B5920), then NaviStats[0x1E] (BustrMAX auto-chip bug) to OR 0x10 (A button) into [r5+0x64] before 0x080B46B4/0x080B4720
 0x080B0DA4	A6BE	table	PlayerActionJumpTable	62xptr	verified	docs/exe3/rom-map.md	MegaMan chip action jump table (em00atk, indexed by chip family 0..=61)
+0x080B1040	A6BE	fn	Action_WeaponBugShot	r5=obj	verified	docs/exe3/notes/battle-audio-and-deletion.md	Weapon Bug Lv1-3 keyframe/follow-up handler (0x164..0x166, sub=2..4); indexes 0x080B10BC without <<1 and spawns AtkLo[0x07] on sub=3
+0x080B10BC	A6BE	table	WeaponBugSfxTable	5x u16 (indexed unshifted)	verified	docs/exe3/notes/battle-audio-and-deletion.md	Weapon Bug keyframe SFX table [0,0,0,0,0x93,0] read via ldrh r0,[r0,r1] without <<1 (sub=2->0, ARM7 odd ldrh sub=3->0, sub=4->0x93)
 0x080B11E4	A6BE	fn	Action_Cannon	r5=obj	verified	docs/exe3/chips.md	Action `0x080B11E4` (fam 4 sub 0); Atk #1 `0x080D5D28` var `0x00` (`0x080D5CE4`); MegaMan `0x20`/`0x21`; Arm `0c-01` anim 0 pal 0; Raise FX `0c-01` anim 1 (Eff #0 `0x08`); Spark `1
 0x080B12D4	A6BE	fn	Action_Guard	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Guard/CrsShld/Reflect action: 26t shield, 6t recovery; Guard spawns row-4 ShockWav hardcoded 40 dmg + solid-gated 60t lockout
 0x080B14D2	A6BE	fn	Action_ShotGun	r5=obj	verified	docs/exe3/chips.md	Action `0x080B14D2` (fam 6 sub 0); Atk #2 `0x080D5E50` (`0x080D5FEA`); Region `0x02` (`long`), `hit_mod=0` (`0x080D5FE2`); Muzzle `0c-1c` anim 0 (`0x1F`); Burst `14-04` anim 0 (`0x
@@ -210,6 +215,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080D5CE4	A6BE	table	AtkObj01_ShotParamTable	entries[]	verified	docs/exe3/notes/standard-chips-audit-findings.md	LavaCan/Volcano rows 0x0D/0x0E: both col_self=0x01; 0x8E enables pass-through + blast sparks at 0x080D5DB8
 0x080D5D5E	A6BE	fn	AttackObj01_Projectile	r5=obj	verified	docs/exe3/chips.md	Standard fast projectile (Cannon etc.): 1 panel/frame
 0x080D65CC	A6BE	table	SwordRegionTable	rows	verified	docs/exe3/chips.md	Sword hit region table (row 12 GaiaBlad = region 0x02 = 2x1 Long)
+0x080D684C	A6BE	fn	SpawnSimpleAttackObj	r0=elem,r1=x,r2=y,r3=z,r4=packed,r6=dmg,r7=hitmod_status	verified	docs/exe3/notes/battle-audio-and-deletion.md	Spawns AttackObj[0x07] instant single-panel hitbox (no SFX; element spark via 0x080ADB80 unless [r5+5]==0xFE)
 0x080D68A0	A6BE	table	ShockWavParamTable	12x4B	verified	docs/exe3/notes/standard-chips-audit-findings.md	ShockWave params {spr, anim, step_ticks}; row 4=Guard 14t/10t, rows 0xD..0xF=RockArm1-3 23/15/10t
 0x080D6C08	A6BE	table	MeteorRockParamTable	rows	verified	docs/exe3/chips.md	RndmMetr/HoleMetr/ShotMetr table; HoleMetr r7[5]=0 (does NOT crack/break panels)
 0x080D6E40	A6BE	fn	AttackObj_StageBoulder	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Atk 0x0B 500-HP immovable stage boulder (10-09, 100 dmg, SFX 0x95)
@@ -261,6 +267,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EE1EC	A6BE	fn	Effect_RisingPuff	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Pool 4 EffObj 0x05 rising puff (14-02 anim 1, +2 px/t; used by Magnum, Shake fallback, AntiDmg, AntiRecv)
 0x080EE8B0	A6BE	fn	EffectObj_StageWind	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0A periodic 12t stage Wind/Fan hazard (spawns Atk 0x1E air gust via 0x080D926C with alliance=side^1, param=b0^1, sandstorm dmg=50)
 0x080EE9E4	A6BE	fn	Eff_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
+0x080EED0C	A6BE	table	Eff0E_Table	4x 2B {simple_fx_row, sfx}	verified	docs/exe3/notes/battle-audio-and-deletion.md	Eff[0x0E] storm table; row 2 (Balance) = {0x2C (lightning 0c-2c), 0xBB}
 0x080EEDE0	A6BE	fn	EffectObj_TurnGuardian	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0F turn-start Guardian spawner triggering Dim 0x10 (0x080F981C)
 0x080EEFDC	A6BE	fn	Eff_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
 0x080EFBA0	A6BE	fn	Eff_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
@@ -301,6 +308,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080FD840	A3XE	fn	DimEff46_DeltaRay	r5=obj	verified	docs/exe3/chips.md	Blue-exclusive DeltaRay dimming effect entry
 0x080FD970	A3XE	fn	DimEff48_BassPlus	r5=obj	verified	docs/exe3/chips.md	Blue-exclusive Bass+ dimming effect entry
 0x080FD9B0	A6BE	fn	Dim_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
+0x080FDAF4	A6BE	fn	Dim_Balance	r5=obj	verified	docs/exe3/notes/battle-audio-and-deletion.md	Balance (0x134) dimming script: spawns Eff[0x0E] r4=2 at t=0 and t=110 (all 0xBB SFX come from Eff[0x0E] bolts); t=90 flashes/shakes silently
 0x080FDDA0	A3XE	fn	DimEff4E_AlphArmOmega	r5=obj	verified	docs/exe3/chips.md	Blue-exclusive AlphArmOmega dimming effect entry
 0x081335EC	A6BE	fn	m4aSongNumStart	r0=song_id	verified	docs/exe3/rom-map.md	M4A audio driver entry (A3XE: 0x081336EC, A6BJ: 0x08133E88, A3XJ: 0x08133F98)
 0x08148B6C	A6BE	table	gSongTable	331 entries	verified	docs/exe3/rom-map.md	M4A song/SFX table (A3XE: 0x08148C6C, A6BJ: 0x08149408, A3XJ: 0x08149518)
