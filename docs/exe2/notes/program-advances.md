@@ -68,7 +68,7 @@ Pointer array `u32[3]` indexed by `len - 3`:
 | **19** | `290` | `LifeSrd1` | `ドリームソード1` | `400` | 3-Multi (any `*`) | `Sword (23)` + `WideSwrd (24)` + `LongSwrd (25)` | `0x0800BEF0` | `0x0800BDA8` |
 | **20** | `291` | `LifeSrd2` | `ドリームソード2` | `500` | 3-Multi (any `*`) | `FireSwrd (26)` + `AquaSwrd (27)` + `ElecSwrd (28)` | `0x0800BF00` | `0x0800BDB8` |
 | **21** | `292` | `LifeSrd3` | `ドリームソード3` | `600` | 3-Multi (any `*`) | `FireBlde (29)` + `AquaBlde (30)` + `ElecBlde (31)` | `0x0800BF10` | `0x0800BDC8` |
-| **22** | `293` | `Punch` | `マシンガンパンチ` | `80` (×8) | 3-Multi (any `*`) | `GutPunch (45)` + `ColdPnch (46)` + `DashAtk (50)` | `0x0800BF20` | `0x0800BDD8` |
+| **22** | `293` | `Punch` | `マシンガンパンチ` | `80` (×6) | 3-Multi (any `*`) | `GutPunch (45)` + `ColdPnch (46)` + `DashAtk (50)` | `0x0800BF20` | `0x0800BDD8` |
 | **23** | `294` | `Curse` | `カースアンガー` | `500` | 3-Multi (any `*`) | `CrsShld1 (85)` + `CrsShld2 (86)` + `CrsShld3 (87)` | `0x0800C090` | `0x0800BF48` |
 | **24** | `295` | `TimeBom+` | `ギガカウントボム` | `500` | 3-Multi (any `*`) | `TimeBom1 (88)` + `TimeBom2 (89)` + `TimeBom3 (90)` | `0x0800BF30` | `0x0800BDE8` |
 | **25** | `296` | `HvyStamp` | `ヘビースタンプ` | `800` | 3-Multi (any `*`) | `Quake1 (42)` + `Quake2 (43)` + `Quake3 (44)` | `0x0800BF40` | `0x0800BDF8` |

@@ -34,11 +34,11 @@ Verified against both `AE2E` (US) and `AE2J` (JP).
 ### `col+0x2C` / `col+0x24` Attack Property & Status Bitflags
 
 EXE2 stores statuses and hit properties directly in the 32-bit collision mask (`col+0x2C` → `col+0x24`):
-- `0x00000001`: Freeze / Hit-Stop (`90`f)
+- `0x00000001`: **Paralyze** (`90`f, `obj+0x2E |= 0x0400`, `0x080852EE` US; `-3`f per button press; `60`f on Elec Style Charge Shot)
 - `0x00000008`: Blind (`300`f)
-- `0x00000010`: Paralyze (`240`f)
+- `0x00000010`: **Ice Freeze** (`240`f, `obj+0x2E |= 0x0800`, `0x080855DA` US, `"10-0e"` Ice Cube visual; `-11`f per button press)
 - `0x00000020`: Bubble (`180`f)
-- `0x00000040`: **Break** (pierces Guard `col+0x05 & 0x04`, shatters `StoneBod`, deals `+200` bonus Null damage to Paralyzed targets)
+- `0x00000040`: **Break** (pierces Guard `col+0x05 & 0x04`, shatters `StoneBod`, deals `+200` bonus Null damage to Ice-Frozen targets)
 - `0x00000080` / `0x00001000`: **Sword / Underground-hit** (`0x00001080` required to hit `Shadow` `col+0x05 & 0x80`; `0x00001000` triggers `AntiSwrd`)
 - `0x00000100..0x00000800`: Elemental status hit markers (`0x0100` Elec, `0x0200` Heat, `0x0400` Aqua, `0x0800` Wood; used for `+300` Bubble/weakness shatter)
 - `0x00002000` / `0x00004000`: Wind push Left (`dir=1`) / Right (`dir=3`)
@@ -63,7 +63,7 @@ EXE2 stores statuses and hit properties directly in the 32-bit collision mask (`
 3. **`ActorBonusBreakAndStatusWeaknessDamage` (`0x080833A4` US / `0x080831DC` JP)**:
    - Flag `0x00100000` → `+200` Null damage (`+0x14`), `recv_hit_mod >= 3`.
    - Elemental status weakness hit (`0x08083404` table) → **`+300` Null damage**, `recv_hit_mod >= 3`.
-   - Break (`0x40`) against a **Paralyzed** target (`obj+0x2E & 0x0800`) → **`+200` Null damage**, `recv_hit_mod >= 3`.
+   - Break (`0x40`) against an **Ice-Frozen** target (`obj+0x2E & 0x0800`) → **`+200` Null damage**, `recv_hit_mod >= 3`.
 4. **`ActorDamageAuraAndStatusIntake` (`0x0808301E` US / `0x08082E56` JP)**:
    - Guard strip: if `col+0x05 & 0x04` and Break `0x40` hit, clears Guard (`0x04`); if non-Break hit, strips `0x0030FFFF` from `col+0x24`.
    - **`PanelHazardAndModifierIntake` (`0x08084250` US / `0x08084014` JP)**: applies Lava (`+50` Heat), Poison (`+1` to `+0x1E`), Wood-on-Grass (`+1` HP heal), Holy (`0.5×` rounded up), Grass+Heat (`2×` Heat), Ice+Elec (`2×` Elec).
@@ -113,7 +113,7 @@ EXE2 has **10 Barriers/Auras** activated by `ChipAct35_BarrierAndAura` (`0x08088
   - `AquaAura`..`LifeAur3` (`0x10..=0x28`): `"0c-1a"` (`anim 0: 9L` up, `anim 1: 19E` dissolve), offset `(0, -2, -3)`, spawn SFX **`0xCE`**, palettes **`[2, 1, 4, 3, 0, 0, 0]`**, OAM sub-part hide masks (`spr+0x28` hiding unused threshold digit parts) = **`[0x01F00000 ("10"), 0x02F00000 ("40"), 0x03700000 ("80"), 0x03B00000 ("100"), 0x03B00000 ("100"), 0x03D00000 ("150"), 0x03E00000 ("200")]`**.
 - **Duration & Wind Interaction**:
   - All 10 Barriers and Auras in EXE2 have **infinite duration** (no expiration timer exists on `MegaManBarrierVisualAndBubbleWrapUpdate` `0x08086062` US or Effect `0x2A` `0x080BD72C` US).
-  - **`Wind`, `Fan`, `Tornado`, `Twister`, `Blower`, and `AirMan` DO NOT remove Barriers or Auras in EXE2** (`NorthWind` does not exist in EXE2). Across the entire ROM and IWRAM overlay, the only external attack that clears a target's `col[+0x06]` is `Bass` / `Darkness` PA (`Chip 303`, spawning Actors `0x4E`/`0x4F` at `0x080A1D24` & `0x080A1FF8` US with SFX `0x113`).
+  - **`Wind`, `Fan`, `Tornado`, `Twister`, `Blower`, `AirMan`, `Gater`, `Bass`, and `Darkness` DO NOT write `col[+0x06] = 0` in EXE2** (`NorthWind` does not exist in EXE2; `0x080A1D24` & `0x080A1FF8` in `Gater` Actors `0x4E`/`0x4F` clear partner `Object[+0x06]` sync flags, not `CollisionRecord[+0x06]`). Instead, `Darkness` (`Chip 303`, `Dim 0x41` `0x080C81F0`) executes **two sequential `3000`-damage `Break` attacks**: Gospel's `7`-panel breath (`Act 0x57` / `Atk 0x96`, `3000` Null `Break`) shatters even `LifeAur3` (`200`), and Bass's `1×3` Earthbreaker swoop (`Act 0x59` / `Atk 0x6B`, `3000` Null `Break`) immediately strikes the exposed target for `3000` HP.
 
 ### Obstacle Registries, `Prism`, `AntiRecv` & Key Field Objects (`AE2E`)
 - **Two Separate Per-Side Obstacle Registries**:
