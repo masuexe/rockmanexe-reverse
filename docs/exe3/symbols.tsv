@@ -112,6 +112,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AD670	A6BE	fn	Actor_CheckWindPushSlide	r5=obj->bool	verified	docs/exe3/notes/standard-chips-audit-findings.md	Reads [coll+0x2C] 0x0800/0x1000 push bits regardless of Paralyzed/Frozen/Bubbled; starts 4t slide
 0x080AD890	A6BE	fn	BarrierHandler	r5=obj,r7=coll,r0=total_dmg	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier/Aura absorption & timer update (table 0x080AD8B0); Wind strip coll+0x2C&0x40; no IsTimeFreeze check so Aura/LifeAura/DarkAura timers tick down during dimming
 0x080AD8B0	A6BE	table	BarrierHandlerTable	ptr[10]	verified	docs/exe3/notes/style-change-and-barriers.md	10-entry barrier handler jump table indexed by coll+0x06 (steps of 4): none, plain HP x4, BubbleWrap, Aura 100, LifeAura 200, DarkAura 300, absorb/heal
+0x080ADA34	A6BE	fn	Object_CanMove	r5=obj->bool	verified	docs/exe3/notes/sand-panels.md	Checks obj+0x2E & 0x020A (IMMOBILIZED|SLIDING|MOVING) only; standing on Sand never permanently traps
 0x080ADB04	A6BE	fn	Actor_HealOrAntiRecv	r0=amt,r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	If opponent AntiRecv trap 0x10 armed, instantly (non-dimming) deals 2*amt + SimpleFx 0x2011 pal0 + SFX 0x127 + 2 puffs
 0x080ADB80	A6BE	fn	ResolveHitSparkByElement	r0=def,r5=obj->u8	verified	docs/exe3/notes/standard-chips-audit-findings.md	Maps element 1..4 via 0x080ADB94 [0,3,4,5,6] (Elec/Fire/Aqua/Wood hit sparks)
 0x080ADC6C	A6BE	fn	Flag_TakeDamage	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Heavy Stage Flag damage handler: SpawnHitSpark, Lava 1-dmg burn + Grass/Ice/Holy panel mods, white flash + SFX 0x6F
@@ -175,6 +176,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B50C8	A6BE	fn	TriggerAntiSwrdTrap	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	AntiSwrd trap: tests sword bit 0x08 on both undimmed and dimmed hits (catches dimmed Sword Navis), launches 3x SonicBoom
 0x080B5192	A6BE	fn	TriggerAntiDmgStance	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	B+Left AntiDmg NCP stance: triggers 1 shuriken at player+0x61
 0x080B52E8	A6BE	fn	BattleMegaMan_TickShadowMole	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Ticks ai+0x3A Shadow/Mole timer (paused while obj+0x2E&4), applies Sprite_SetColorShader(0xFFFF) when coll+5&0x20, plays SFX 0x92 and clears coll+5&0xE0 on expiry
+0x080B542E	A6BE	fn	MegaMan_TickImmobilize	r5=obj	verified	docs/exe3/notes/sand-panels.md	Decrements obj+0x32 strictly by 1/tick (no button mashing) and clears IMMOBILIZED (obj+0x2E bit 0x08) at 0
 0x080B5478	A6BE	fn	BattleMegaMan_SyncBarrierVisual	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Spawns/destroys MegaMan barrier visual (0x080EE1D6) based on coll+0x06 and navi+0x40; runs during dimming
 0x080B5544	A6BE	fn	SelectChargeShot	-	verified	-	Selects charge shot honoring weapon bug 0x0C (RockCube/Bubble/Taunt) then WeaponLV/Style
 0x080B55B0	A6BE	table	SpecialChargeRates	-	verified	-	Fixed charge rates for Shadow Invis and weapon bug Lv1-3 shots
