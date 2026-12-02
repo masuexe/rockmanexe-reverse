@@ -61,6 +61,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C000	A6BE	fn	PanelToCoords	r0=x,r1=y	verified	docs/exe3/rom-map.md	Convert grid (x,y) to pixel coordinates
 0x0800C080	A6BE	fn	CoordsToPanel	r0=px,r1=py	verified	docs/exe3/rom-map.md	Convert pixel coordinates to grid (x,y)
 0x0800F46C	A6BE	table	CustomScreen_RegularFrameOam	3x8B	verified	docs/exe3/extract-map.md	Regular chip frame 3x 32x8 OAM strips at X=2, Y=100/108/116 (0x40024064/0x4002406C/0x40024074; JP at 0x0800F3E8)
+0x0800F878	A6BE	fn	CustomScreen_FoldGaiaAbsorbers	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Folds trailing Custom Screen chips into GaiaSwrd/GaiaBlad bonus
 0x08010B20	A6BE	fn	FillCustomGauge	-	verified	docs/exe3/chips.md	Fills custom gauge immediately (called by FoldrBak 0x080FC50C)
 0x08011444	A6BE	fn	GetChipData	r0=chip_id	verified	docs/exe3/rom-map.md	Return pointer to 0x20-byte ChipDataTable entry
 0x08011454	A6BE	fn	RestoreBattleFolder	-	verified	docs/exe3/chips.md	Reshuffles/restores all 30 folder chips (called by FoldrBak)
@@ -99,6 +100,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AF088	A6BE	table	HitReactionTableA	6 entries	verified	docs/exe3/rom-map.md	Hit modifier (0..=5) reaction lookup table
 0x080AF100	A6BE	fn	SetCollisionRegion	r0=reg_idx	verified	docs/exe3/rom-map.md	Set active collision hitbox region index
 0x080AF3B0	A6BE	table	HitReactionTableB	6 entries	verified	docs/exe3/rom-map.md	Secondary hit intake reaction flags table
+0x080AF51C	A6BE	table	CollisionMaskTable	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Attack vs target collision mask table (8 bytes/entry: side0, side1)
 0x080B02C8	A6BE	fn	BattleMegaManUpdate	r5=obj	verified	docs/exe3/rom-map.md	Actor #0 Battle MegaMan main update entry (Thumb bit +1 = 0x080B02C9)
 0x080B048C	A6BE	fn	BattleMegaManInit	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Battle MegaMan init: sets Bug Style FirstBarrier 100HP green barrier (0x2A -> coll+6=8) or Shield Style 10HP cyan barrier (0x080B04A2..B0); anim/palette setup at 0x080B0426..40
 0x080B089C	A6BE	fn	BattleMegaMan_DimmedUpdate	r5=obj	verified	docs/exe3/notes/timing-guard.md	Dimmed-state MegaMan update: Timing Guard timer/input, hit shake, and undim cleanup
@@ -152,11 +154,16 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080C6038	A6BE	fn	Actor_FlamMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB550` (sub 43, eff `0x2A`, p=0) -> Actor `0x3B` `0x080C6038` -> Atk `0x6A` `0x080E344C`, Eff `0x1D`/`0x1E` `0x080EFE00`/`0x080EFF20`. Spr: `08-05` (anim 0/3/4/6/5 + 7,21
 0x080C8304	A6BE	fn	Actor_KingMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
 0x080C9B78	A6BE	fn	Actor_Punk	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
+0x080CA478	A3XE	fn	Punk_Move4TeleportTarget	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Move 4 teleport panel scan along row 2 using occupancy mask 0x0E000000
+0x080CA590	A3XE	fn	Punk_PollCommand1	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Command 1 (B -> Back within 48t with same-frame fallthrough)
+0x080CA5C2	A3XE	fn	Punk_PollCommand2	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Command 2 (exclusive held Down -> Forward -> Down -> Forward within 48t)
 0x080CC7F0	A6BE	fn	Actor_MistMan	r5=obj	verified	docs/exe3/chips.md	`sub=54`, `eff=0x3D`, `param=0`; Dim `0x080FCEC9` -> Spawn `0x080CCA00` -> Actor `0x4E` `0x080CC7F1`; Ghost spawner `0x080CCA1C` -> `MistGhost` `0x85` `0x080E7ABD`; Hitbox `0x080E7
 0x080CDDC0	A6BE	fn	Actor_BowlMan	r5=obj	verified	docs/exe3/chips.md	`sub=59`, `eff=0x40`, `param=0`; Dim `0x080FD221` -> Spawn `0x080CE000` -> Actor `0x52` `0x080CDDC1`; Pin loop `0x080CE01C` -> `BowlPin` `0x8A` `0x080E85F5` -> `FlyingPin` `0x89` `
 0x080D18F0	A6BE	fn	Actor_ProtoMan	r5=obj	verified	docs/exe3/chips.md	`sub=64`, `eff=0x44`, `param=0`; Dim `0x080FD621` -> Spawn `0x080D1D28` -> Actor `0x5A` `0x080D18F1`; Target PvE `0x080D1BEC` / PvP `0x080D1CA4`; Hitbox `0x080D1B28` (`r4=0x2B2CFE0
 0x080D1D44	A6BE	fn	Actor_DarkMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD6B8` (sub 69, eff `0x45`, p=0) -> Actor `0x5B` `0x080D1D44` -> Atk `0x99` `0x080EA5B8` -> Atk `0x9A` `0x080EA75C` & Atk `0x6C` `0x080E37B0`. Spr: `08-0f` (anim 0/3/6, s
 0x080D391C	A6BE	fn	Actor_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
+0x080D3B76	A6BE	fn	JapanMan_FinisherHitbox	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	JapanMan finisher hitbox setup (0x2B2C0901, row 0x2B non-piercing slash, 4t active)
+0x080D3C98	A6BE	fn	JapanMan_FlurryHitbox	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	JapanMan flurry hitbox setup (0x2B2C0904, row 0x2B non-piercing slash)
 0x080D5CBC	A6BE	fn	SpawnWeaponAttachment	r5=obj	verified	docs/exe3/chips.md	Spawn MegaMan 0c-xx weapon attachment effect
 0x080D5D5E	A6BE	fn	AttackObj01_Projectile	r5=obj	verified	docs/exe3/chips.md	Standard fast projectile (Cannon etc.): 1 panel/frame
 0x080D65CC	A6BE	table	SwordRegionTable	rows	verified	docs/exe3/chips.md	Sword hit region table (row 12 GaiaBlad = region 0x02 = 2x1 Long)
