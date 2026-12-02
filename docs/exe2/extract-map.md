@@ -127,8 +127,8 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 | `1` | `+0x04` | `41` | `0x0801EA00` | `0x0801E88C` | `33` | Viruses (`[0]` dummy fallback `0x083EA580` US / `0x083E9DE0` JP; `[1]` Mettaur, etc.) |
 | `2` | `+0x08` | `19` | `0x0801EAA4` | `0x0801E930` | `19` | Navi bosses (AirMan, QuickMan, CutMan, ShadowMan, FreezeMan, etc.) |
 | `3` | `+0x0C` | `62` | `0x0801EAF0` | `0x0801E97C` | `62` | Battle weapon attachments (buster, cannon, sword, etc.) |
-| `4` | `+0x10` | `100` | `0x0801EBE8` | `0x0801EA74` | `100` | Battle projectiles, bombs, obstacles (`"10-05"` TimeBom, `"10-0a"` Candle, `"10-0e"` Cubes, `"10-2d"` Guardian, `"10-30"` BlkBomb, `"10-34"` Prism, `"10-41"` Anubis) |
-| `5` | `+0x14` | `23` | `0x0801ED78` | `0x0801EC04` | `23` | Battle hit sparks, explosions & glow effects (`"14-00"` Explosion, `"14-01"` Puff, `"14-02"` Hit Sparks, `"14-08"` Charge Glow, `"14-0c"` Aura Block) |
+| `4` | `+0x10` | `100` | `0x0801EBE8` | `0x0801EA74` | `100` | Battle projectiles, bombs, obstacles (`"10-05"` TimeBom, `"10-0a"` Candle, `"10-0e"` Cubes, `"10-1b"` PoisMask, `"10-25"` Guardian, `"10-2d"` Roll, `"10-30"` BlkBomb, `"10-34"` Prism, `"10-41"` Anubis) |
+| `5` | `+0x14` | `23` | `0x0801ED78` | `0x0801EC04` | `23` | Battle hit sparks, explosions & status FX (`"14-00"` Explosion, `"14-01"` Puff, `"14-02"` Hit Sparks, `"14-08"` Charge Glow, `"14-0b"` Blind, `"14-0c"` Aura Block, `"14-15"` Confuse) |
 | `6` | `+0x18` | `95` | `0x0801EDD4` | `0x0801EC60` | `8` | Overworld humans (`"18-00"` = Overworld Lan, 65 animations) |
 | `7` | `+0x1C` | `65` | `0x0801EF50` | `0x0801EDDC` | `51` US / `55` JP | Overworld Navis & cyberworld objects |
 | `8` | `+0x20` | `95` | `0x0801F054` | `0x0801EEE0` | `0` | Dialogue mugshot portraits (`1` anim × `3` sub-anims: idle, blink, talk) |
