@@ -175,7 +175,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EDF3A	A6BE	fn	SpawnExplosionFX	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Spawn explosion visual effect
 0x080EDFF4	A6BE	table	BarrierVisualTable	entries	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier/Aura visual anim table (0c-04 anim 4 has +0x04=0 -> instant despawn at 0x080EE1C0)
 0x080EE198	A6BE	fn	BarrierVisualUpdate	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier visual lifecycle (destroys immediately at 0x080EE1C0 when down_anim==0)
-0x080EE8B0	A6BE	fn	EffectObj_StagePlasma	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0A periodic 12t stage PlasmaSpark hazard (spawns Atk 0x1E 50 Elec dmg)
+0x080EE8B0	A6BE	fn	EffectObj_StageWind	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0A periodic 12t stage Wind/Fan hazard (spawns Atk 0x1E air gust via 0x080D926C with alliance=side^1, param=b0^1, sandstorm dmg=50)
 0x080EE9E4	A6BE	fn	Eff_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
 0x080EEDE0	A6BE	fn	EffectObj_TurnGuardian	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0F turn-start Guardian spawner triggering Dim 0x10 (0x080F981C)
 0x080EEFDC	A6BE	fn	Eff_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
