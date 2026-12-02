@@ -9,17 +9,26 @@
   - `0x080EDB88` / `0x080EDCD8` — `Effect 0x00` (`SimpleEffectSpriteTable` + `Effect00_SimpleFx`)
   - `0x080EDFF4` / `0x080EE198..0x080EE1D4` — Barrier visual table & update (`0x080EE1C0` instant despawn)
 
-## 1. Shield Style vs `FirstBar` Starting Barrier (`0x080B048C..0x080B04B2`)
+## 1. Shield Style, Bug Style `FirstBarrier` & `HubBatc` (`0x080B048C` / `0x0803CC90`)
 
-- **Shield Style alone (`0x080B04A2..0x080B04B0`)**: Starts battle with a **10 HP green `Barrier`** (`ID = 1`, `palette = 0`), **NOT** a 100 HP `FirstBar`.
-- **`FirstBar` / `HubBatc` (`0x080B048C`)**: Upgrades/sets the starting barrier to **100 HP blue barrier** (`ID = 8`).
+- **Shield Style alone (`0x080B04A2..0x080B04B0`)**: Starts battle with a **10 HP cyan `Barrier`** (`coll+0x06 = 4`, `0c-04` anim 4 pal `0 + 6 = 6`), **NOT** a 100 HP `FirstBar`.
+- **Bug Style `FirstBarrier` (`0x0800763E` → `0x080B048C`)**: NaviStats byte `0x2A` is **only** set by Bug Style's battle-start positive perk roll (`0x0800763E`), NOT by any NaviCust program (EXE3 has no `FirstBar` NCP). When set, `BattleMegaManInit` grants a **100 HP green `Barr100`** (`coll+0x06 = 8`, `0c-04` anim 4 pal `1 + 6 = 7`).
+- **`HubBatc` (`0x0803CC90`, `NaviCustEffectTable[49]` at `0x0803C7F8`)**: Grants exactly 9 NaviStats effects — `BrakBust` (`0x06=1`), `BrakChrg` (`0x0E=1`), `SprArmor` (`0x01=1`), `FlotShoe` (`0x02=2`), `AirShoes` (`0x03=1`), `UnderSht` (`0x04=1`), `Shield` (`0x0F=4`), `Custom+1` (`0x13+=1`), `MegFldr+1` (`0x14=min(+1,10)`). It does **NOT** grant `FirstBarrier` (`0x2A`).
 
-## 2. Barrier Visual `0c-04` Animation & Break (`0x080EDFF4` / `0x080EE198`)
+## 2. Barrier Visual `0c-04` Layer, Animation & Break (`0x080EDFF4` / `0x080EE128..0x080EE1D4`)
 
 - Sprite archive `0c-04` has only **5 animations (`0..4`)** — there is **no `anim 5`**.
-- `anim 4` (used by `Barrier` / `Barr100` / `Barr200`) has an appear/loop period of **22 frames** (`up_steps = 22`).
+- `anim 4` (used by `Barrier` / `Barr100` / `Barr200` / `500Barr`) has an appear/loop period of **22 frames** (`up_steps = 22`) and OAM part palette offset `+6` (mapping `look.palette = 0..3` to palettes `6..9`: cyan / green / yellow / pink).
+- **Depth layering (`0x080EE132..0x080EE15A`)**: `BarrierVisualTable` byte `+0x03` is signed `z_ofs` and byte `+0x06` bit 0 is `behind_owner`:
+  - Rows 1..4 (`Barrier`/`Barr100`/`Barr200`/`500Barr`) & Row 5 (`BubbleWrap`): `+0x03 = 0`, `+0x06 = 0` → `y = owner.y`, `z = owner.z` (drawn **in front of** MegaMan via Effect pool draw order).
+  - Rows 6..8 (`Aura`/`LifeAura`/`DarkAura`): `+0x03 = -4` (`0xFC`), `+0x06 = 1` → `y = owner.y - 1`, `z = owner.z - 5` (drawn **behind** MegaMan at `z_ofs = -4`).
 - In `BarrierVisualTable` (`0x080EDFF4`), `anim 4` has break-animation field `+0x04 = 0` (`down_steps = 0`).
 - At `0x080EE1C0`, when barrier HP drops to 0 and `+0x04 == 0`, the game **immediately frees/destroys the visual object** rather than switching to a shatter animation.
+
+## 2b. Bug Style Palette Offset (`0x080B0426..0x080B0440`)
+
+- `BattleMegaManInit` sets `sprite.palette = element * 3` (`0/3/6/9/12` for Null/Elec/Heat/Aqua/Wood) for all Styles including Bug Style, and sets `idle_anim = style_type` (`7`), `buster_anim = 12 + style_type` (`19`), `attack_anim = 20 + style_type` (`27`).
+- In battle MegaMan sprite `00-00`, all three Bug Style animations (`7`, `19`, `27`) carry OAM part palette nibble `0xF` (`+15`), applied immediately on animation load to map `0/3/6/9/12` → `15/18/21/24/27` (`NullBug`/`ElecBug`/`HeatBug`/`AquaBug`/`WoodBug`).
 
 ## 3. Shadow Style Invis Charge Shot & Invis Chip FX (`0x080B1FB6`)
 

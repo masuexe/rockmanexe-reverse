@@ -71,9 +71,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08022AE4	A6BE	fn	StartCameraShake	r0=amp,r1=ticks	verified	docs/exe3/rom-map.md	Trigger screen shake using RNG2
 0x0802477C	A6BE	table	SpritePointersList	9 categories	verified	docs/exe3/rom-map.md	Master sprite archive pointer table (A3XE: 0x08024764, A6BJ: 0x080248DC, A3XJ: 0x080248C4)
 0x08039420	A6BE	table	NaviCustPartsTable	204x0x10 B	verified	docs/exe3/extract-map.md	NaviCust programs table (50 usable programs; A3XE -0x18, A6BJ +0x4B8)
-0x0803C3E8	A6BE	table	NaviCustEffectTable	56xptr	verified	docs/exe3/rom-map.md	NaviCust program effect setters (56 entries)
+0x0803C3E8	A6BE	table	NaviCustBugTable	56xptr	verified	docs/exe3/notes/style-change-and-barriers.md	NaviCust bug effect setters (56 entries; e.g. 0x0803C6C4 halves HP for HubBatc bug)
 0x0803C504	A6BE	fn	NaviCustDrainMaskSetters	-	verified	docs/exe3/notes/bug-style-and-navicust.md	NaviCust Lv1/Lv2/Lv3 HP & Custom drain bug masks 0x1F/0x0F/0x07 (32/16/8 ticks/HP, 0x0803C504..0x0803C54E)
-0x0803C7FC	A6BE	table	NaviCustBugTable	50xptr	verified	docs/exe3/rom-map.md	NaviCust bug effect table (50 entries)
+0x0803C7F8	A6BE	table	NaviCustEffectTable	51xptr	verified	docs/exe3/notes/style-change-and-barriers.md	NaviCust program effect setters (0=null, 1..50 programs; [49]=0x0803CC91 HubBatc)
+0x0803CC90	A6BE	fn	NaviCustEffect_HubBatc	-	verified	docs/exe3/notes/style-change-and-barriers.md	HubBatc NaviCust effect: sets BrakBust/BrakChrg/SprArmor/FlotShoe/AirShoes/UnderSht/Shield/Custom+1/MegFldr+1 (NO FirstBarrier 0x2A)
 0x0803EA98	A6BE	fn	NetBattleStageSelect	-	verified	docs/exe3/rom-map.md	Selects PvP stage from 8 IDs at 0x0803EAB0 with weights at 0x0803EABC
 0x0804732C	A6BE	fn	SetBattleNaviStatsByte	r0=side,r1=off,r2=val	verified	docs/exe4/against-exe3.md	Writes byte into side's 0x40-byte NaviStats block
 0x0804733A	A6BE	fn	GetBattleNaviStatsByte	r0=side,r1=off->u8	verified	docs/exe4/against-exe3.md	Reads byte from side's 0x40-byte NaviStats block (halfword/signed helpers at 0x08047352/58)
@@ -90,7 +91,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AF100	A6BE	fn	SetCollisionRegion	r0=reg_idx	verified	docs/exe3/rom-map.md	Set active collision hitbox region index
 0x080AF3B0	A6BE	table	HitReactionTableB	6 entries	verified	docs/exe3/rom-map.md	Secondary hit intake reaction flags table
 0x080B02C8	A6BE	fn	BattleMegaManUpdate	r5=obj	verified	docs/exe3/rom-map.md	Actor #0 Battle MegaMan main update entry (Thumb bit +1 = 0x080B02C9)
-0x080B048C	A6BE	fn	BattleMegaManInit	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Battle MegaMan init: sets FirstBar/HubBatc 100HP barrier (ID 8) or Shield Style 10HP green barrier (0x080B04A2..B0)
+0x080B048C	A6BE	fn	BattleMegaManInit	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Battle MegaMan init: sets Bug Style FirstBarrier 100HP green barrier (0x2A -> coll+6=8) or Shield Style 10HP cyan barrier (0x080B04A2..B0); anim/palette setup at 0x080B0426..40
 0x080B089C	A6BE	fn	BattleMegaMan_DimmedUpdate	r5=obj	verified	docs/exe3/notes/timing-guard.md	Dimmed-state MegaMan update: Timing Guard timer/input, hit shake, and undim cleanup
 0x080B0932	A6BE	fn	BattleMegaMan_TimingGuardInput	r5=obj	verified	docs/exe3/notes/timing-guard.md	Polls dimmed Back press ([ai+0x3E]) to arm Timing Guard (ai+0x12=3, coll+0x05|=0x10)
 0x080B095C	A6BE	table	TimingGuardKeyTable	u8[2]	verified	docs/exe3/notes/timing-guard.md	Per-side Timing Guard Back key mask ([0x20, 0x10] = LEFT/RIGHT after side-1 mirror)
@@ -173,7 +174,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EDD90	A6BE	fn	SpawnSimpleEffect	r1=x,r2=y,r3=z,r4=row_and_side	verified	docs/exe3/notes/style-change-and-barriers.md	Spawns Pool 4 Effect 0x00 (SimpleFx) using 0x080EDB88 row index in r4
 0x080EDE98	A6BE	fn	SpawnHitSpark	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Spawn hit impact spark effect
 0x080EDF3A	A6BE	fn	SpawnExplosionFX	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Spawn explosion visual effect
-0x080EDFF4	A6BE	table	BarrierVisualTable	entries	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier/Aura visual anim table (0c-04 anim 4 has +0x04=0 -> instant despawn at 0x080EE1C0)
+0x080EDFF4	A6BE	table	BarrierVisualTable	entries	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier/Aura visual anim table (16B/row: +0x03=z_ofs, +0x04=down_anim, +0x05=pal, +0x06=behind_owner flag 0=front/1=behind)
+0x080EE128	A6BE	fn	BarrierVisualTick	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier visual position/depth sync: copies owner xyz, adds z_ofs (+0x03), subtracts 1 from y & z only when +0x06&1 (Auras behind MegaMan; Barriers in front)
 0x080EE198	A6BE	fn	BarrierVisualUpdate	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier visual lifecycle (destroys immediately at 0x080EE1C0 when down_anim==0)
 0x080EE8B0	A6BE	fn	EffectObj_StageWind	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0A periodic 12t stage Wind/Fan hazard (spawns Atk 0x1E air gust via 0x080D926C with alliance=side^1, param=b0^1, sandstorm dmg=50)
 0x080EE9E4	A6BE	fn	Eff_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
