@@ -95,6 +95,7 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 | `CustomPicOK / Pal` | `[08010A68/6C]` | `[08010914/18]` | `ChipTable[0x130]`: `0871D430` + `08720BB0` US / `0871E090` + `08721810` JP (`"NO DATA SELECTED"`, `0x700`+`0x20` B) |
 | `CustomPicOKPicked / Pal` | `[08010A88/8C]` | `[08010934/38]` | `ChipTable[0x131]`: `0871BF30` + `08720B50` US / `0871CB90` + `087217B0` JP (`"CHIP DATA TRANSMISSION"`, `0x700`+`0x20` B) |
 | `CustomPicAdd / Pal` | `[08010AA8/AC]` | `[08010954/58]` | `ChipTable[0x132]`: `0871B830` + `08720B30` US / `0871C490` + `08721790` JP (`"ADDITIONAL CHIP DATA"`, `0x700`+`0x20` B) |
+| `ProgramAdvancePalettes` | `[08011D28]=086D2150` | `[08011BB4]=086D2DB0` | `3 × 0x20` B cycling PA chip-name BG palettes (white, lime, orange) |
 | `ActorInfoTable` | `[08015150]=08015154` | `[08014FDC]=08014FE0` | `8` B/entry; `entry[0].byte[+2] = 0x32` (`50` px MegaMan HP height) |
 | `BgAreaTableRoot` | `[0801D2C0]=0801F248` | `[0801D14C]=0801F0D4` | `[0801F248]=0801FA74` US / `[0801F0D4]=0801F900` JP (`33 × 12` B Area `0xF0` BGs) |
 | `ChatboxMapTable` | `[08020EF4]=08020EF8` | `[08020D80]=08020D84` | `2 × u32` ptrs to `32×8` BG0 maps (`08022E70/3070` US, `08022CFC/2EFC` JP) |
@@ -300,7 +301,7 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 | `1` | `enemy-deleted` | `(120, 64)`, `15` | `(120, 64)`, `15` | `<ENEMY DELETED>` |
 | `2` | `megaman-deleted` | `(120, 64)`, `17` | `(120, 64)`, `17` | `<MEGAMAN DELETED>` US / `<ROCKMAN DELETED>` JP (defeat pal) |
 | `3` | `turn-start` | `(120, 64)`, `15` | `(120, 64)`, `14` | `<START TURN  !>` (`left_x + 104` px US) / `<TURN   START!>` (`left_x + 52` px JP) |
-| `4` | `hit-damage` / `judge` | `(120, 16)`, `18` | `(120, 16)`, `19` | `<DAMAGE AMOUNT!>` US / `<HIT DAMAGE JUDGE!>` JP |
+| `4` | `hit-damage` / `judge` | `(120, 16)`, `18` | `(120, 16)`, `19` | `<DAMAGE ANALYSIS!>` US / `<HIT DAMAGE JUDGE!>` JP |
 | `5` | `final-turn` | `(120, 64)`, `12` | `(120, 64)`, `12` | `<FINAL TURN>` |
 | `6` | `time-up` | `(120, 64)`, `9` | `(120, 64)`, `9` | `<TIME UP>` |
 | `7` | `program-advance` | `(68, 24)`, `12` | `(60, 24)`, `12` | `Program Advance` US / `プログラムアドバンス` JP |
@@ -371,41 +372,46 @@ All Custom Screen graphics and tilemaps are byte-for-byte identical between `AE2
 
 | SFX ID | Dec | Player | Verified Call Site (`AE2E`) | Description |
 | :---: | :---: | :---: | :---: | :--- |
-| `0x65` | `101` | `1` | `0x08020CCA` | Dialogue text blip |
-| `0x66` | `102` | `2` | `0x0800B10A` / `0x0800B128` | Custom chip description (`R`) open / close |
-| `0x69` | `105` | `5` | `0x0800A700` / `0x0800A7CE` | Custom Screen cursor move |
-| `0x6A` | `106` | `6` | `0x0800A8EC` | Custom Screen chip select |
-| `0x6B` | `107` | `7` | `0x0800A92A` | Custom Screen chip cancel / deselect |
-| `0x6C` | `108` | `8` | `0x0800A8FA` | Custom Screen invalid chip buzzer |
-| `0x6D` | `109` | `9` | `0x0800ACF0` / `0x0800AEEC` | Custom Screen `OK` / `ADD` confirm |
-| `0x6E` | `110` | `10` | `0x0808651E` | MegaBuster normal shot |
-| `0x6F` | `111` | `11` | `0x08084816` / `0x080ADA8A` | Guard / Tink (invulnerable/shielded hit) |
-| `0x70` | `112` | `12` | `0x080BA502` / `0x080ADA66` | Buster / projectile hit spark |
-| `0x71` | `113` | `13` | `0x08085BA0` | Buster charge start |
-| `0x72` | `114` | `14` | `0x080837F4` / `0x08011B12` | HP Recovery (`Recov10..300`) & PA flash |
-| `0x73` | `115` | `15` | `0x08085770` | MegaMan battle appear / warp-in |
-| `0x74` | `116` | `16` | `0x08086686` | Cannon fire (`Cannon`, `HiCannon`, `M-Cannon`) |
-| `0x75` | `117` | `17` | `0x080868F2` | Sword slash (`Sword`, `WideSwrd`, `LongSwrd`, elemental blades) |
-| `0x76` | `118` | `18` | `0x080BA4F2` / `0x080BB7F0` | Bomb / projectile explosion & virus delete explosion |
-| `0x77` | `119` | `19` | `0x0808680C` | Bomb / lob throw (`MiniBomb`, `LilBomb`, `CrosBomb`, `BigBomb`) |
-| `0x7B` | `123` | `23` | `0x0800828A` / `0x080BD386` | Panel crack / break & AreaGrab star impact |
-| `0x7D` | `125` | `25` | `0x08086748` | ShotGun / V-Gun / CrossGun / Spreader shot |
-| `0x7F` | `127` | `27` | `0x0808659A` | Charged Buster shot fire |
-| `0x8F` | `143` | `13` | `0x080BE03C` / `0x080BE08E` | Barrier / LifeAura activate & loop pulse |
-| `0x92` | `146` | `16` | `0x0808510E` / `0x08085F92` | Style Change transform / revert |
-| `0xB5` | `181` | `21` | `0x08085A20` | Buster charge full |
-| `0xB6` | `182` | `22` | `0x080BD392` | AreaGrab blocked |
-| `0xBE` | `190` | `30` | `0x0800A566` | Custom Screen open |
-| `0xC8` | `200` | `10` | `0x0800CED4` | Custom Gauge full chime |
-| `0xCA` | `202` | `12` | `0x08011A9E` | Program Advance component roll tick |
-| `0xCB` | `203` | `13` | `0x08011B00` | Program Advance formed chime (part 1) |
-| `0xCC` | `204` | `14` | `0x08011AE6` | Program Advance formed chime (part 2) |
-| `0xD6` | `214` | `24` | `0x08086954` | ShadowSwrd / Muramasa slash |
-| `0xD7` | `215` | `25` | `0x0800CDF0` | Low HP danger alarm |
-| `0xDF` | `223` | `3` | `0x0800B6A0` | Custom Screen `ADD` slot reveal |
-| `0xE3` | `227` | `7` | `0x080072A6` / `0x0800B5AC` | Custom Screen chip slot deal |
-| `0x10E` | `270` | `20` | `0x080BC862` | AreaGrab target panel flash |
-| `0x10F` | `271` | `21` | `0x080BC8D2` | AreaGrab falling star |
-| `0x124` | `292` | `12` | `0x08085614` | MegaMan hurt |
-| `0x125` | `293` | `13` | `0x0808568A` | MegaMan deleted |
-| `0x127` | `295` | `15` | `0x08011586` | Dimming-chip time-freeze chime |
+| `0x65` | `101` | `28` | `0x08020CCA` | Dialogue text blip |
+| `0x66` | `102` | `8` | `0x0800B10A` / `0x0800B128` | Custom chip description (`R`) open / close |
+| `0x69` | `105` | `8` | `0x0800A700` / `0x0800A7CE` | Custom Screen cursor move |
+| `0x6A` | `106` | `8` | `0x0800A8EC` | Custom Screen chip select |
+| `0x6B` | `107` | `8` | `0x0800A92A` | Custom Screen chip cancel / deselect |
+| `0x6C` | `108` | `8` | `0x0800A8FA` | Custom Screen invalid chip / insufficient gauge buzzer |
+| `0x6D` | `109` | `8` | `0x0800ACF0` / `0x0800AEEC` | Custom Screen `OK` / `ADD` confirm |
+| `0x6E` | `110` | `13` | `0x0808651E` | MegaBuster normal shot |
+| `0x6F` | `111` | `6` | `0x08082B9C` | Enemy / virus damage hit intake |
+| `0x70` | `112` | `5` | `0x08082BC0` / `0x080BA502` | Virus / Navi deleted explosion |
+| `0x71` | `113` | `2` | `0x08085BA0` | MegaMan hurt |
+| `0x72` | `114` | `3` | `0x080837F4` / `0x08011B12` | HP Recovery (`Recov10..300`) & PA flash |
+| `0x73` | `115` | `1` | `0x08085770` | MegaMan battle appear / warp-in |
+| `0x74` | `116` | `27` | `0x08086686` | Cannon fire (`Cannon`, `HiCannon`, `M-Cannon`) |
+| `0x75` | `117` | `26` | `0x080868F2` | Sword slash (`Sword`, `WideSwrd`, `LongSwrd`, elemental blades) |
+| `0x76` | `118` | `11` | `0x080BA4F2` / `0x080BB7F0` | Bomb / projectile explosion |
+| `0x77` | `119` | `25` | `0x0808680C` | Bomb / lob throw (`MiniBomb`, `LilBomb`, `CrosBomb`, `BigBomb`) |
+| `0x78` | `120` | `24` | `0x080A68A0` | `AreaGrab` / `PanlGrab` falling seed |
+| `0x79` | `121` | `23` | `0x080A6900` | `AreaGrab` / `PanlGrab` panel-steal impact & `PanlOut` swing |
+| `0x7B` | `123` | `14` | `0x0800828A` | Panel crack / break |
+| `0x7D` | `125` | `24` | `0x08086748` | ShotGun / V-Gun / CrossGun / Spreader shot |
+| `0x7F` | `127` | `23` | `0x0808659A` | Charged Buster shot fire |
+| `0x80` | `128` | `22` | `0x08083C12` | Heat / lava damage burn (`50` HP lava panel & `Fire` pillar) |
+| `0x8F` | `143` | `17` | `0x080BE03C` / `0x080BE08E` | Barrier / Aura activate & loop pulse |
+| `0x92` | `146` | `27` | `0x0808510E` / `0x08085F92` | Style Change transform / revert |
+| `0x93` | `147` | `26` | `0x08084D78` | Barrier / Invis fade & `Poltrgst` obstacle lift |
+| `0xB5` | `181` | `9` | `0x08085A20` | Buster charge start (looping on `player 9`; no extra SFX on full charge) |
+| `0xB6` | `182` | `16` | `0x08083BAE` | `Invis` activate |
+| `0xBE` | `190` | `8` | `0x0800A566` | Custom Screen open |
+| `0xC7` | `199` | `7` | `0x080043CA` | Battle encounter start |
+| `0xC8` | `200` | `0` | `0x0800CED4` | Custom Gauge full chime |
+| `0xCA` | `202` | `8` | `0x08011A9E` | Program Advance component roll tick |
+| `0xCB` | `203` | `7` | `0x08011B00` | Program Advance failed fizzle |
+| `0xCC` | `204` | `7` | `0x08011AE6` | Program Advance formed ascending chime |
+| `0xD6` | `214` | `15` | `0x08086954` | ShadowSwrd / Muramasa slash |
+| `0xD7` | `215` | `4` | `0x0800CDF0` | Low HP danger alarm |
+| `0xDF` | `223` | `24` | `0x0800B6A0` | Custom Screen `ADD` slot reveal |
+| `0xE3` | `227` | `8` | `0x080072A6` / `0x0800B5AC` | Custom Screen chip slot deal |
+| `0xED` | `237` | `10` | `0x080AD938` | Large explosion / heavy damage impact |
+| `0x112` | `274` | `6` | `0x08001234` | Guard / Tink (invulnerable / shielded metallic clang) |
+| `0x124` | `292` | `21` | `0x08083C4E` / `0x08085614` | Ice Freeze encase |
+| `0x125` | `293` | `20` | `0x08083C8A` / `0x080C7B9C` | Ice shatter & `Poltrgst` thrown-obstacle impact |
+| `0x127` | `295` | `18` | `0x08011586` / `0x0808381E` | Anti-trap (`AntiDmg` / `AntiRecv` / `BodyGrd`) trigger chime |
