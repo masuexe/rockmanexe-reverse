@@ -68,7 +68,7 @@ EXE2 stores statuses and hit properties directly in the 32-bit collision mask (`
    - Guard strip: if `col+0x05 & 0x04` and Break `0x40` hit, clears Guard (`0x04`); if non-Break hit, strips `0x0030FFFF` from `col+0x24`.
    - **`PanelHazardAndModifierIntake` (`0x08084250` US / `0x08084014` JP)**: applies Lava (`+50` Heat), Poison (`+1` to `+0x1E`), Wood-on-Grass (`+1` HP heal), Holy (`0.5×` rounded up), Grass+Heat (`2×` Heat), Ice+Elec (`2×` Elec).
    - Sums buckets `+0x14..+0x1C` into `col+0x12`; if `col+0x12 > 0`, runs **`BarrierAndAuraDamageIntake` (`0x080834FE` US / `0x08083332` JP)**.
-   - Applies `Jealosy` (`0x00080000`), `Paralyze` (`0x10`), `Freeze` (`0x01`), `Bubble` (`0x20`), `Blind` (`0x08`), and `Confuse` (`0x8000` at `0x08085CB4` US).
+   - Applies `Jealosy` (`0x00080000`), `Ice Freeze` (`0x10`, `240`f), `Paralyze` (`0x01`, `90`f), `Bubble` (`0x20`, `180`f), `Blind` (`0x08`, `300`f), and `Confuse` (`0x8000` at `0x08085CB4` US).
 5. **`ActorElementWeaknessAndStoneBodyCalc` (`0x08083420` US / `0x08083258` JP)**:
    - Stepping onto a panel while **Bubbled** (`obj+0x2E & 0x1000` & `0x0040`) adds `+10` Null damage (`hit_mod >= 1`).
    - **Elemental Body Weakness (`2×`)**: doubles the weakness bucket in `col+0x14..+0x1C` via `0x080834D8` (`[0, 8, 6, 2, 4]`) and spawns `[!]` FX `0x22`:
@@ -86,7 +86,7 @@ EXE2 stores statuses and hit properties directly in the 32-bit collision mask (`
      - `hit_mod = 3` (`0x03`): Standard flinch + mercy invincibility.
      - `hit_mod = 4` (`0x05`): 1-panel knockback (`obj+0x09 = 0x10`) **without** mercy invincibility.
      - `hit_mod = 5` (`0x07`): 1-panel knockback + mercy invincibility.
-   - **Mercy Invincibility (`bit 0x02`)**: Suppressed if Paralyzed (`obj+0x2E & 0x0800`). Otherwise sets `obj[+0x1B] = 60`f (white palette flash, `col+0x05 |= 0x01`) and `obj[+0x2A] = 120`f (remaining `60`f `61..120` toggle visibility every `2`f with `col+0x05 |= 0x02`, **120 frames = 2.0 s total**).
+   - **Mercy Invincibility (`bit 0x02`)**: Suppressed if Ice-Frozen (`obj+0x2E & 0x0800`; both Ice Freeze `0x10` at `0x08083088` and Paralyze `0x01` at `0x080830BA` also zero `recv_hit_mod` `col[+0x0B]` on infliction). Otherwise sets `obj[+0x1B] = 60`f (white palette flash, `col+0x05 |= 0x01`) and `obj[+0x2A] = 120`f (remaining `60`f `61..120` toggle visibility every `2`f with `col+0x05 |= 0x02`, **120 frames = 2.0 s total**).
    - **SuperArmor (`0x08085C20` → `0x08085C88` US = `[0, 1, 0, 0, 0, 1]`)**: Active in **Guts Style (`1`)** and **HubStyle (`5`)**; skips both `bit 0x01` flinch and `bit 0x04` knockback while preserving `bit 0x02` mercy invincibility.
 
 ## 2. Barriers & Auras (`col+0x06`, `0x08083510` US / `0x08083344` JP)
@@ -155,9 +155,9 @@ EXE2 has **10 Barriers/Auras** activated by `ChipAct35_BarrierAndAura` (`0x08088
 ## 4. Status Ailments, Movement, Buster & Charge Timing
 
 ### Status Ailments (`0x08083060..0x08083110` & `0x08085CB4` US)
-Priority hierarchy in `0x0808306C..0x08083110`: **Paralyze > Freeze > Bubble > Blind** (lower-priority statuses cannot overwrite an active higher-priority one; applying Freeze/Bubble/Blind clears `0x1C18`).
-1. **Paralyze** (`col+0x24 & 0x10` → `obj+0x2E |= 0x0800`): **`240` frames (`4.0` s)** in `obj+0x32` (`60` frames on Elec `ZapRing` Charge Shot via `hit_reaction == 3` at `0x08085C16`). Flashes yellow; suppresses Mercy Invincibility; Break (`0x40`) deals **`+200` bonus Null damage**; any D-pad/button press subtracts **`11` frames** instead of `1` (`0x0808565C` US).
-2. **Freeze / Hit-Stop** (`col+0x24 & 0x01` → `obj+0x2E |= 0x0400`): **`90` frames (`1.5` s)** in `obj+0x32`. Any button press subtracts **`3` frames** instead of `1` (`0x08085360` US).
+Priority hierarchy in `0x0808306C..0x08083110`: **Ice Freeze (`0x10`) > Paralyze (`0x01`) > Bubble (`0x20`) > Blind (`0x08`)** (lower-priority statuses cannot overwrite an active higher-priority one; applying Paralyze/Bubble/Blind clears lower status bits). All status timers on MegaMan pause while `BattleIsScreenDimmed` (`0x08010F84`, `BattleState[+0x16] != 0`) is non-zero (`0x080851AC`, `0x0808521C` US).
+1. **Ice Freeze** (`col+0x24 & 0x10` → `obj+0x2E |= 0x0800`): **`240` frames (`4.0` s)** in `obj+0x32` (`"10-0e"` Ice Cube visual via `ActorSpawnStatusVisual(0)` + SFX `0x124` at `0x0808560A` US). Zeroes `recv_hit_mod` (`col[+0x0B] = 0` at `0x08083088`) and suppresses Mercy Invincibility; Break (`0x40`) deals **`+200` bonus Null damage**; any D-pad/button press subtracts **`11` frames** instead of `1` (`0x0808565C` US).
+2. **Paralyze** (`col+0x24 & 0x01` → `obj+0x2E |= 0x0400`): **`90` frames (`1.5` s)** in `obj+0x32` (`60` frames on Elec `ZapRing` Charge Shot via `0x08085C16` US). Flashes yellow, zeroes `recv_hit_mod` (`col[+0x0B] = 0` at `0x080830BA`), and subtracts **`3` frames** per button press instead of `1` (`0x08085360` US).
 3. **Bubble** (`col+0x24 & 0x20` → `obj+0x2E |= 0x1000`): **`180` frames (`3.0` s)** in `obj+0x30`. Stepping onto a panel deals `+10` Null damage (`0x0808343C` US); weakness/Elec status hit deals **`+300` bonus Null damage**.
 4. **Blind** (`col+0x24 & 0x08` → `obj+0x2E |= 0x0008`): **`300` frames (`5.0` s)** in `obj+0x30`. Hides enemy sprites/HP; any button press subtracts **`11` frames** (`0x08085164` US).
 5. **Confuse** (`col+0x24 & 0x8000` → `obj+0x2E |= 0x8000`, MegaMan only at `0x08085CB4` US): **`180` frames (`3.0` s)** in `mm_runtime+0x3E`. Randomly rotates D-pad direction by `+2`, `+4`, or `+6` (`90°`/`180°`/`270°`) via `GetPositiveSignedRNG() % 3` on each move attempt (`0x08085932` US).
