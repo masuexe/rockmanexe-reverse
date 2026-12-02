@@ -72,9 +72,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08022AE4	A6BE	fn	StartCameraShake	r0=amp,r1=ticks	verified	docs/exe3/rom-map.md	Trigger screen shake using RNG2
 0x0802477C	A6BE	table	SpritePointersList	9 categories	verified	docs/exe3/rom-map.md	Master sprite archive pointer table (A3XE: 0x08024764, A6BJ: 0x080248DC, A3XJ: 0x080248C4)
 0x08039420	A6BE	table	NaviCustPartsTable	204x0x10 B	verified	docs/exe3/extract-map.md	NaviCust programs table (50 usable programs; A3XE -0x18, A6BJ +0x4B8)
+0x0803B4C0	A6BE	fn	NaviCustCheckConflictGroups	-	verified	-	Checks mutual-exclusion b0 conflict groups across placed parts
+0x0803B528	A6BE	fn	NaviCustScanCommandLine	-	verified	-	Scans Command Line left-to-right (x=0..4) deduplicating placed slots
 0x0803B740	A6BE	fn	NaviCustInherentBugs	-	verified	docs/exe3/notes/bug-style-and-navicust.md	Adds +1 bug_counts[part.bug_type] for inherent-bug programs 0x2F BustrMAX (0x0B), 0x30 GigFldr1 (0x0C), 0x31 HubBatc (0x0D), 0x32 DarkLic (0x0E) (A3XE 0x0803B728)
 0x0803B938	A6BE	fn	MatchModToolsExCode	(r1=input_buf)->u32	verified	docs/exe3/notes/modtools-ex-codes.md	Matches 8-char ModTools input against 0x0803ACA0[0x1E..0x41] via alphabet table 0x0803B990 and calls SetAndApplyModToolsExCode
-0x0803C3E8	A6BE	table	NaviCustBugTable	56xptr	verified	docs/exe3/notes/style-change-and-barriers.md	NaviCust bug effect setters (56 entries; e.g. 0x0803C6C4 halves HP for HubBatc bug)
+0x0803C3E8	A6BE	table	NaviCustBugTable	-	verified	-	14-entry NaviCust bug handler table (3 levels each)
 0x0803C504	A6BE	fn	NaviCustDrainMaskSetters	-	verified	docs/exe3/notes/bug-style-and-navicust.md	NaviCust Lv1/Lv2/Lv3 HP & Custom drain bug masks 0x1F/0x0F/0x07 (32/16/8 ticks/HP, 0x0803C504..0x0803C54E)
 0x0803C7F8	A6BE	table	NaviCustEffectTable	51xptr	verified	docs/exe3/notes/style-change-and-barriers.md	NaviCust program effect setters (0=null, 1..50 programs; [49]=0x0803CC91 HubBatc)
 0x0803CC90	A6BE	fn	NaviCustEffect_HubBatc	-	verified	docs/exe3/notes/style-change-and-barriers.md	HubBatc NaviCust effect: sets BrakBust/BrakChrg/SprArmor/FlotShoe/AirShoes/UnderSht/Shield/Custom+1/MegFldr+1 (NO FirstBarrier 0x2A)
@@ -127,7 +129,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B4F84	A6BE	fn	BattleMegaMan_PostIntakeVisualAndShadowBreak	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Syncs barrier visual (0x080B5478) and clears Shadow (coll+5&=~0x20) if hit flags coll+0x2C contain Sword bit 0x08
 0x080B52E8	A6BE	fn	BattleMegaMan_TickShadowMole	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Ticks ai+0x3A Shadow/Mole timer (paused while obj+0x2E&4), applies Sprite_SetColorShader(0xFFFF) when coll+5&0x20, plays SFX 0x92 and clears coll+5&0xE0 on expiry
 0x080B5478	A6BE	fn	BattleMegaMan_SyncBarrierVisual	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Spawns/destroys MegaMan barrier visual (0x080EE1D6) based on coll+0x06 and navi+0x40; runs during dimming
-0x080B5544	A6BE	fn	ChargeShotInitHelper	r5=obj	verified	docs/exe3/rom-map.md	Sets MegaMan charge shot chip ID (obj+0x66) & power by style/element/charge level (table 0x080B5980)
+0x080B5544	A6BE	fn	SelectChargeShot	-	verified	-	Selects charge shot honoring weapon bug 0x0C (RockCube/Bubble/Taunt) then WeaponLV/Style
+0x080B55B0	A6BE	table	SpecialChargeRates	-	verified	-	Fixed charge rates for Shadow Invis and weapon bug Lv1-3 shots
 0x080B55B8	A6BE	fn	BattleMegaMan_HalveElementDamage	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ceiling-halves all 6 element damage buckets (coll+0x1A..+0x24) via (d+1)>>1 into coll+0x18
 0x080B5700	A6BE	fn	CleanupPlayerAttachments	r5=obj	verified	docs/exe3/rom-map.md	Cleanup player weapon/effect attachments
 0x080B5712	A6BE	fn	EnforceSingleObstacle	-	verified	docs/exe3/chips.md	Single-obstacle-per-field replacement rule (used by Fanfare/Discord/Timpani etc.)
