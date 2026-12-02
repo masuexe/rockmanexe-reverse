@@ -60,3 +60,34 @@ During NaviCust bug accumulation (`A6BE` `0x0803B480`), `0x0803B740` (`A3XE` `0x
   - `0x080B46DE` still respects chip lockout (`[r5 + 0x60]`), and `0x080B4750` / `0x080B4772` dispatches either active Zeta PA rapid-fire or the top chip in hand (`0xFFFF` = empty hand does nothing, allowing normal buster/movement).
   - `0x080B0C58` is the sole read of `NaviStats[0x1E]` in the ROM — it does **not** trigger during dimming cut-ins or after battle end.
 
+## 4. Mutual-Exclusion Conflict Groups & Execution Order (`0x0803B4C0` / `0x0803B528` / `0x0803C75E`)
+
+- **Conflict group pass (`A6BE` `0x0803B4C0`)**: Each entry in `NaviCustPartsTable` (`0x08039420`, stride `0x40`) has a conflict-group byte at `+0x00` (`b0`). For every ordered pair of distinct placed parts `(i != j)` sharing the same non-zero `b0`, the compiler increments `bug_counts[part_j.bug_type]` (`+0x04`). Stackable programs (`Custom1/2`, `MegFldr1/2`, `GigFldr1`, `WeapLV+1`, `HP+*`, `Reg+5`, `Atk/Speed/Charge+1`, `BugStop`, `Humor`, `BlckMind`) have `b0 = 0`.
+  - Notable multi-program conflict groups:
+    - `b0 = 4`: `SetGreen`, `SetIce`, `SetLava`, `SetSand`, `SetMetal`, `SetHoly` → `bug_type = 4` (`panel`)
+    - `b0 = 5`: `Block`, `Shield`, `Reflect`, `AntiDmg` → `bug_type = 1` (`move`)
+    - `b0 = 6`: `ShdwShoe`, `FlotShoe` → `bug_type = 1` (`move`)
+    - `b0 = 11`: `OilBody`, `Fish`, `Battery`, `Jungle` → `bug_type = 6` (`encounter`)
+    - `b0 = 16`: `Rush`, `Beat`, `Tango` → `bug_type = 8` (`support`)
+- **Command Line scan & execution order (`0x0803B528` / `0x0803C75E`)**: Scans the 5 Command Line cells **left-to-right** (`x = 0..4`), deduplicating by placed slot index. Consequently, for single-slot stats (`support` `0x1C`, `back_special` `0x09`, `stage_panel` `0x17`), the **rightmost** program on the Command Line writes last and wins whenever `BugStop` cancels the conflict bug. Without `BugStop`, placing two supports (`Rush`/`Beat`/`Tango`) raises `bug_counts[8] = 2`, and `NaviCustBugTable[8]` clears `NaviStats[0x1C] = 0` so **none** of the supports activate.
+
+## 5. Complete `NaviCustBugTable` (`A6BE` `0x0803C3E8`, 14 Bug Types)
+
+| `bug_type` | Key | Source Programs (`+0x04`) | Battle / Stat Effect (`Lv1 / Lv2 / Lv3`) |
+| :---: | :--- | :--- | :--- |
+| `0x01` | `move` | `SprArmor`, `Block`/`Shield`/`Reflect`/`AntiDmg`, `FlotShoe`, `ShdwShoe`, `AirShoes`, `UnderSht`, `Humor`, `BlckMind`, `Alpha` | `NaviStats[0x10]` = `4 / 8 / 12` (confused / forced forward / forced back) |
+| `0x02` | `hp` | `HP+*`, `Press`, `EngyChng` | `NaviStats[0x11]` = `0x1F / 0x0F / 0x07` (32 / 16 / 8 ticks per −1 HP in battle) |
+| `0x03` | `custom` | `Custom1/2`, `MegFldr1/2`, `Reg+5`, `BugStop` | `NaviStats[0x16]` = `0x1F / 0x0F / 0x07` (32 / 16 / 8 ticks per −1 HP on Custom Screen) |
+| `0x04` | `panel` | `SetGreen`/`SetIce`/`SetLava`/`SetSand`/`SetMetal`/`SetHoly` | `NaviStats[0x17]` = `0x13` (Lv1: own panels start Cracked) / `0x14` (Lv2–3: own panels start Poison), applied at `0x08006C62..0x08006D04` |
+| `0x05` | `gauge` | `FstGauge` | `NaviStats[0x18] = 2` (`SlowGauge`) |
+| `0x06` | `encounter` | `SneakRun`, `OilBody`, `Fish`, `Battery`, `Jungle` | `NaviStats[0x19] = 1` (overworld encounter bug only) |
+| `0x07` | `buster` | `BrakBust`, `Atk+1`, `Speed+1`, `Charge+1` | `NaviStats[0x07]` = `2 / 4`, Lv3 `0x07 = 0, 0x0B = 0x0F` (misfire) |
+| `0x08` | `support` | `Rush`, `Beat`, `Tango` | Clears `NaviStats[0x1C] = 0` (disables all supports) |
+| `0x09` | `weapon` | `BrakChrg`, `WeapLV+1` | `NaviStats[0x0C]` = `1 / 2 / 3` → `0x080B5544` overrides charged shot with chips `0x164` (RockCube, rate `0x016C` = 191t), `0x165` (Bubble 100 Aqua, rate `0x02D8` = 101t), `0x166` (Taunt 0 dmg, rate `0x02D8` = 101t); rates at `0x080B55B0` |
+| `0x0A` | `result` | `Collect` | `NaviStats[0x1D] = 1` (overworld battle result bug only) |
+| `0x0B` | `auto_chip` | `BustrMAX` (inherent) | `NaviStats[0x1E] = 1` (auto-uses chips in battle) |
+| `0x0C` | `panel_trail` | `GigFldr1` (inherent) | `NaviStats[0x1F] = 1` (`0x080B0CBC` → `0x0800B73C`, stepped-off panels turn Poison `4`) |
+| `0x0D` | `hub` | `HubBatc` (inherent) | `NaviStats[0x2B] = 1`, halves base max HP (`0x2C`) |
+| `0x0E` | `custom_down` | `DarkLic` (inherent) | Decrements `NaviStats[0x13]` (Custom −1) |
+
+
