@@ -79,6 +79,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08010218	A6BE	fn	Hud_DrawWaitingLabel	-	verified	docs/exe3/extract-map.md	Draws blinking NetBattle waiting label on BG0 at col 18 row 3 (10x2 US, 7x2 JP at 0x08010194)
 0x08010268	A6BE	fn	Hud_DrawPauseOam	-	verified	docs/exe3/extract-map.md	Queues 2 OBJ entries (0x08010294: 8x16 + 32x16 at x=100,y=72, tiles 0x394..0x39D) for PAUSE
 0x080103F0	A6BE	fn	Hud_HideActorHpEntry	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Hides opponent overhead HP byte in 0x0200F8B0 during link-battle Invis (0x080B0574)
+0x08010496	A6BE	fn	Hud_ClearDefensiveMarks	-	verified	docs/exe3/extract-map.md	Clears 4x2 ???? defensive marks at BG0 col 0 row 2 (local) and col 26 row 2 (opponent)
 0x08010A14	A6BE	table	Hud_WaitingLabelDma	-	verified	docs/exe3/extract-map.md	DMA list for NetBattle Customizing (0x280B 10x2 US) / カスタム中… (0x1C0B 7x2 JP at 0x08010978) + BG9 palette at +0x0C
 0x08010B20	A6BE	fn	FillCustomGauge	-	verified	docs/exe3/chips.md	Fills custom gauge immediately (called by FoldrBak 0x080FC50C)
 0x08011444	A6BE	fn	GetChipData	r0=chip_id	verified	docs/exe3/rom-map.md	Return pointer to 0x20-byte ChipDataTable entry
@@ -99,6 +100,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0803C3E8	A6BE	table	NaviCustBugTable	-	verified	-	14-entry NaviCust bug handler table (3 levels each)
 0x0803C504	A6BE	fn	NaviCustDrainMaskSetters	-	verified	docs/exe3/notes/bug-style-and-navicust.md	NaviCust Lv1/Lv2/Lv3 HP & Custom drain bug masks 0x1F/0x0F/0x07 (32/16/8 ticks/HP, 0x0803C504..0x0803C54E)
 0x0803C7F8	A6BE	table	NaviCustEffectTable	51xptr	verified	docs/exe3/notes/style-change-and-barriers.md	NaviCust program effect setters (0=null, 1..50 programs; [49]=0x0803CC91 HubBatc)
+0x0803CBB8	A6BE	fn	NaviCustEffect_Reg5	-	verified	docs/exe3/notes/bug-style-and-navicust.md	NaviCust Reg+5 effect: adds +5 to ability 0x12 on top of save base RegUP (max 50), capped at 99 (0x63)
 0x0803CC90	A6BE	fn	NaviCustEffect_HubBatc	-	verified	docs/exe3/notes/style-change-and-barriers.md	HubBatc NaviCust effect: sets BrakBust/BrakChrg/SprArmor/FlotShoe/AirShoes/UnderSht/Shield/Custom+1/MegFldr+1 (NO FirstBarrier 0x2A)
 0x0803CCF8	A6BE	fn	ClearModToolsExCode	()	verified	docs/exe3/notes/modtools-ex-codes.md	Clears active ModTools EX code byte at 0x02001270 to 0
 0x0803CD00	A6BE	fn	ReapplyModToolsExCode	()	verified	docs/exe3/notes/modtools-ex-codes.md	Re-applies active ModTools EX code from 0x02001270 via 0x0803CD38[id-0x1E] after NaviCust bugs (A3XE 0x0803CCE8, A6BJ 0x0803D1B8, A3XJ 0x0803D1A0)
@@ -145,6 +147,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B0932	A6BE	fn	BattleMegaMan_TimingGuardInput	r5=obj	verified	docs/exe3/notes/timing-guard.md	Polls dimmed Back press ([ai+0x3E]) to arm Timing Guard (ai+0x12=3, coll+0x05|=0x10)
 0x080B095C	A6BE	table	TimingGuardKeyTable	u8[2]	verified	docs/exe3/notes/timing-guard.md	Per-side Timing Guard Back key mask ([0x20, 0x10] = LEFT/RIGHT after side-1 mirror)
 0x080B095E	A6BE	fn	BattleMegaMan_TimingGuardTick	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ticks signed i8 Timing Guard timer ([ai+0x12]): 3t active window -> -30t cooldown
+0x080B0ABE	A6BE	fn	PlayerAction_Flinch	-	verified	docs/exe3/notes/standard-chips-audit-findings.md	Player flinch state 0x20: clears coll+0x05&0xC0 (Mole+Underground) at 0x080B0AF2; skipped during IsTimeFreeze (0x080B4D1A)
 0x080B0B38	A6BE	fn	PlayerAction_Delete	r5=obj	verified	docs/exe3/notes/battle-audio-and-deletion.md	Navi deletion sequence: clears barrier/state, plays 0x73, spawns single SimpleFx[0x19] (21t), waits 21t, then runs 32t mosaic/alpha fade
 0x080B0C44	A6BE	fn	BattleMegaManIdleDispatch	r5=obj	verified	docs/exe3/notes/bug-style-and-navicust.md	MegaMan normal idle action dispatch: checks IsBattleOver, Tango (0x080B5920), then NaviStats[0x1E] (BustrMAX auto-chip bug) to OR 0x10 (A button) into [r5+0x64] before 0x080B46B4/0x080B4720
 0x080B0CBC	A6BE	fn	MegaManMove_PoisonTrail	r5=obj	verified	docs/exe3/notes/buster-and-poison-trail.md	Steps off panel with NaviStats[0x1F] set; calls Geddon3_SetPoisonPanel (0x0800B73C), plays SFX 0xB6, and spawns Effect_RisingPuff (kind=5, r4=1)
