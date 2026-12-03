@@ -42,6 +42,7 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 | `PanelPalAnim2` (slot 3) | `[0800B1E0]=0800B1E4` | same | `[0800B15C]=0800B160` | same | 6 frames × 14 ticks → `0x02009870` |
 | `PanelPalAnim3` (slot 7) | `[0800B1FC]=0800B200` | same | `[0800B178]=0800B17C` | same | 6 frames × 14 ticks → `0x020098F0` |
 | `CustomWindowMap` | `[0800EBBC]=086B01A8` | `[0800EBBC]=086B02B4` | `[0800EB38]=086B0F00` | `[0800EB38]=086B10B8` | 15 × 20 map entries |
+| `ProgramAdvancePalettes` | `[0800E768]=086B5300` | `[0800E768]=086B540C` | `[0800E6E4]=086B60D8` | `[0800E6E4]=086B6290` | `0x60` B (3 palettes → BG9 white, BG10 lime green, BG11 coral) |
 | `CustomWindowTiles` | `[0800EBC4]=086AFB68` | `[0800EBC4]=086AFC74` | `[0800EB40]=086B08C0` | `[0800EB40]=086B0A78` | `0x5A0` B (45 tiles) → `0x06008020` |
 | `CustomFramePal` | `[0800EBD0]=086B0108` | `[0800EBD0]=086B0214` | `[0800EB4C]=086B0E60` | `[0800EB4C]=086B1018` | `0x80` B (4 palettes) → `0x02009930` |
 | `CustomAuxTiles` | `[0800EBDC]=086B0400` | `[0800EBDC]=086B050C` | `[0800EB58]=086B1158` | `[0800EB58]=086B1310` | `0xB40` B (90 tiles) → `0x06009000` |
@@ -57,7 +58,8 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 | `CustomRegular0 / 1` | `[0800F488/8C]` | same | `[0800F404/08]` | same | 2 × `0x180` B (Regular chip frame) |
 | `HudBannerDigits / Pal` | `[08010794/88]` | same | `[08010704/06F8]` | same | 10+1 digits (`0x40` B ea) & palette |
 | `HudBannerTbl/Offs/Font` | `[08010810/14/18]` | same | `[08010780/84/88]` | same | 13 banners, `u16` offsets, `0x40` B glyphs |
-| `HudPauseTiles` | `[08010A14]=086A6248` | `[08010A14]=086A6354` | `[08010978]=086A7060` | `[08010978]=086A7218` | `0x280` B (PAUSE tiles) |
+| `HudWaitingDma` | `08010A14` (`tiles=086A6248`, `pal=086A5288`) | `08010A14` (`tiles=086A6354`, `pal=086A5394`) | `08010978` (`tiles=086A7060`, `pal=086A61A0`) | `08010978` (`tiles=086A7218`, `pal=086A6358`) | NetBattle `"Customizing"` (`0x280` B = 10×2 US) / `"カスタム中…"` (`0x1C0` B = 7×2 JP) + BG9 pal (`+0x0C`) |
+| `HudPauseTiles` | `[08005FF8]+0x280` | same | `[08005F8C]+0x280` | same | `0x140` B (5×2 `"PAUSE"` OBJ tiles `0x394..0x39D`, OAM at `0x08010294`: `(100, 72)`, order `{0,1,2,6,3,7,4,8,5,9}`) |
 | `HudTexts` | `[08010AA0]=087090E0` | `[08010AA0]=08708ACC` | `[08010A04]=0870A0A4` | `[08010A04]=08709B1C` | 51 entries, `u16` offsets, terminator `0xE7` |
 | `HudGaugeFrameMap` | `08010BE0` (stated) | `08010BE0` | `08010B44` | `08010B44` | 18 × 2 map entries |
 | `HudHpPalettes` | `[08010DE0]=086AFAA8` | `[08010DE0]=086AFBB4` | `[08010D44]=086B0800` | `[08010D44]=086B09B8` | 3 × `0x20` B (normal, heal, low) |
