@@ -312,7 +312,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08085808	AE2J	fn	GetChargedBusterMultiplier	(r0: charge_acc) -> (r0: anim, r1: mult_16_16)	verified	docs/exe2/notes/combat-and-auras.md	Returns 1x (0x00010000) below 0xFFFF and 5x (0x00050000) at full charge (0xFFFF)
 0x08085832	AE2E	fn	MegaManWarpMoveState0Idle	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initiates 4f warp-out + 4f warp-in D-pad panel movement (with Confuse RNG rotation)
 0x080858BC	AE2J	fn	MegaManHitIntakeMain	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Full MegaMan hit intake: Anti-traps, status/aura/element intake, UnderShirt, cumulative dmg, SuperArmor, Mercy
-0x08085932	AE2J	fn	BattleMegaManHitReaction	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies SuperArmor flinch immunity for Guts/HubStyle and 60-frame stun on paralysis
+0x08085932	AE2J	fn	BattleMegaManHitReaction	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies 60f/120f mercy flash (0x02) and SuperArmor flinch/knockback immunity (0x01/0x04) for Guts/HubStyle
 0x080859D0	AE2E	fn	BusterChargeAndFireCheck	Actor* self -> u32 mult_16_16	verified	docs/exe2/notes/style-change-and-custom.md	Advances Buster charge timer (disabled at Lv.1 for Normal/Hub), returns 5x for Null full charge, sets B-guard window
 0x08085A14	AE2J	data	SuperArmorStyleTable	u8[6]	verified	docs/exe2/notes/style-change-and-custom.md	Per-style SuperArmor flag table: [0, 1, 0, 0, 0, 1] (Guts and HubStyle)
 0x08085A1C	AE2J	fn	ApplyDamageWithUnderShirt	(r0: dmg, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Subtracts damage from HP, clamping lethal hits to 1 HP if UnderShirt (0x0100) and HP > 1
@@ -320,7 +320,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08085A74	AE2E	fn	GetChargedBusterMultiplier	(r0: charge_acc) -> (r0: anim, r1: mult_16_16)	verified	docs/exe2/notes/combat-and-auras.md	Returns 1x (0x00010000) below 0xFFFF and 5x (0x00050000) at full charge (0xFFFF)
 0x08085A86	AE2J	fn	MegaManAntiTrapDispatch	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Dispatches active AntiDmg / AntiSwrd counter-traps
 0x08085B28	AE2E	fn	MegaManHitIntakeMain	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Full MegaMan hit intake: Anti-traps, status/aura/element intake, UnderShirt, cumulative dmg, SuperArmor, Mercy
-0x08085BA4	AE2E	fn	BattleMegaManHitReaction	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies SuperArmor flinch immunity for Guts/HubStyle and 60-frame stun on paralysis
+0x08085BA4	AE2E	fn	BattleMegaManHitReaction	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies 60f/120f mercy flash (0x02) and SuperArmor flinch/knockback immunity (0x01/0x04) for Guts/HubStyle
 0x08085C42	AE2J	fn	MegaManHardModeDamageBoost	(r5: obj*) -> u16	verified	docs/exe2/notes/combat-and-auras.md	Multiplies MegaMan received damage buckets by 1.5x when Hard Mode flag (8, 100) is set
 0x08085C88	AE2E	data	SuperArmorStyleTable	u8[6]	verified	docs/exe2/notes/style-change-and-custom.md	Per-style SuperArmor flag table: [0, 1, 0, 0, 0, 1] (Guts and HubStyle)
 0x08085C90	AE2E	fn	ApplyDamageWithUnderShirt	(r0: dmg, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Subtracts damage from HP, clamping lethal hits to 1 HP if UnderShirt (0x0100) and HP > 1
@@ -362,10 +362,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08086DCC	AE2J	fn	Action_Flamethrower	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Heat Charge Shot (Chip 266): 50/70/100 Heat damage, 3 panels ahead, 30f lock
 0x08086EE4	AE2E	fn	ChipAct12_Fizzle	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Chip fizzle / modifier fallback (spawns small puff at z=48px, plays SFX 0xB6, waits 10f; used by mismatched Secret chips)
 0x08086F54	AE2E	fn	ChipAct13_DimmingChips	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Maps dimming chip subfamily via 0x08086FA0 and calls StartDimmingChipSequence
-0x08086FB8	AE2J	fn	Action_ZapRing	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	ZapRing action; Elec Charge Shot deals 10/20/30 Elec damage with 60f paralyze
+0x08086FB8	AE2J	fn	Action_ZapRing	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	ZapRing action; Elec Charge Shot (sub=0, 8px/f) deals 10/20/30 Elec damage with 90f paralyze (0x0808309C)
 0x08087058	AE2E	fn	Action_Flamethrower	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Heat Charge Shot (Chip 266): 50/70/100 Heat damage, 3 panels ahead, 30f lock
 0x0808713C	AE2E	fn	ChipAct15_ZetaOmega	((r5: obj*) -> void)	verified	docs/exe2/chips.md	ChipJumpTable[15]: Zeta (300f) and Omega (600f) rapid-fire Invis PA activator using 0x080C34BC[sub]
-0x0808713E	AE2J	fn	Action_Guard	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Guard chip (sub=0, 40-dmg ShockWave) and Shield/Hub B+Back Guard (sub=2, 26f pure block + 6f recovery)
+0x0808713E	AE2J	fn	Action_Guard	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Guard chip (sub=0, 40-dmg ShockWave) and Shield/Hub B+Back Guard (sub=2, 26f pure block, immediate idle/move unlock on fade-out)
 0x08087190	AE2E	fn	ChipAct16_TreeBom	(r5: Actor*) -> void	verified	docs/exe2/chips.md	TreeBom1..3 throw handler (tick 7 SFX 0x77, spawns Atk27 seed, 60f lockout)
 0x08087244	AE2E	fn	ChipAct17_ZapRing	(r5: Actor*) -> void	verified	docs/exe2/chips.md	ZapRing1..3 & Elec Style Charge Shot handler (0c-2b arm, SFX 0xB0, spawns Atk16 paralyzing ring)
 0x080872FE	AE2E	fn	ChipAct18_GutPunch	(r5: Actor*) -> void	verified	docs/exe2/chips.md	GutPunch/ColdPnch & unboosted Fist melee punch (anim 40, 0c-13 pal 0..4, SFX 0x7F, Atk07 hit_mod=4)
@@ -408,7 +408,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08088E52	AE2E	fn	ChipAct52_Punch	((r5: obj*) -> void)	verified	docs/exe2/chips.md	ChipJumpTable[52]: Punch PA handler firing 6 rocket-fist projectiles (Atk 0x8D sub=3) every 10f
 0x08088F2E	AE2E	fn	ChipAct53_AntiDmgCounter	(r5: Actor*) -> void	verified	docs/exe2/notes/combat-and-collision.md	8f flinch (SFX 0xB6) -> 8f hidden -> z=48px ninja shuriken throw (00-00 anims 0x29..0x2B)
 0x08088F60	AE2J	fn	MegaManActionInputAndRapidTrigger	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Processes B-release charge fire, rapid-fire cooldown, A-chip trigger, and Shield B+Left Guard
-0x08088FA4	AE2J	fn	CheckShieldStyleGuardInput	Actor* self -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Returns true when style_type in {4, 5}, Back held, and 8f B-press buffer > 0
+0x08088FA4	AE2J	fn	CheckShieldStyleGuardInput	Actor* self -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Raises Guard request (0x08) when style_type in {4, 5}, newly pressed Back (+0x10), and 8f B-press buffer (+0x11) > 0
 0x08088FC8	AE2J	fn	MegaManFireWeaponDispatch	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Dispatches queued chips, Charge Shots (incl. Shadow->StepSwrd 80 override), Shield Guard, or MegaBstr
 0x080890DE	AE2E	fn	ChipAct54_AntiSwrdCounter	(r5: Actor*) -> void	verified	docs/exe2/notes/combat-and-collision.md	Fires 3 sequential SonicBoom (Attack 0x31) sword shockwaves
 0x080890E0	AE2J	data	ChargeShotChipIdTable	u16[5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-element Charge Shot chip IDs: [0 MegaBstr, 65 ZapRing1, 266 Flamethrower, 8 Bubbler, 62 Twister]
@@ -417,7 +417,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08089180	AE2J	data	BusterAttackTable	u16[20]	verified	docs/exe2/notes/style-change-and-custom.md	Maps 0-based attack index to 1..20 base Buster damage
 0x0808918B	AE2J	table	MegaManStylePalTable	16xu8	verified	docs/exe2/extract-map.md	16-byte Style/element base palette lookup for Battle MegaMan (JP)
 0x080891EC	AE2E	fn	MegaManActionInputAndRapidTrigger	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Processes B-release charge fire, rapid-fire cooldown, A-chip trigger, and Shield B+Left Guard
-0x08089230	AE2E	fn	CheckShieldStyleGuardInput	Actor* self -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Returns true when style_type in {4, 5}, Back held, and 8f B-press buffer > 0
+0x08089230	AE2E	fn	CheckShieldStyleGuardInput	Actor* self -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Raises Guard request (0x08) when style_type in {4, 5}, newly pressed Back (+0x10), and 8f B-press buffer (+0x11) > 0
 0x08089254	AE2E	fn	MegaManFireWeaponDispatch	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Dispatches queued chips, Charge Shots (incl. Shadow->StepSwrd 80 override), Shield Guard, or MegaBstr
 0x0808936C	AE2E	data	ChargeShotChipIdTable	u16[5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-element Charge Shot chip IDs: [0 MegaBstr, 65 ZapRing1, 266 Flamethrower, 8 Bubbler, 62 Twister]
 0x08089380	AE2E	data	ChargeSpeedTable	u16[5][5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-frame Buster charge accumulator increments by [element][charge_lv]

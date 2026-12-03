@@ -63,11 +63,16 @@ Verified in `RecalcEffectivePlayerStats` (`0x080248D0` US / `0x080247CC` JP), `B
 1. **Guts & HubStyle Rapid Penalty (`0x080248EC..0x080248FA`)**: Both `Guts` (`1`) and `HubStyle` (`5`) double effective uncharged Buster Attack (`(raw_atk + 1) * 2 - 1` → `2, 4, 6, 8, 10`) **and overwrite effective Rapid to `0` (Lv.1)** regardless of installed `PowerUP`s (no `B`-mashing Guts MachineGun exists in EXE2).
 2. **SuperArmor (`0x08085C88` US / `0x08085A14` JP)**: `u8[6] = {0, 1, 0, 0, 0, 1}`. Suppresses hit-flinch and knockback (`0x08085C1E..0x08085C28`), preventing chip interruption; paralysis (`hit_reaction == 3` at `0x08085C08`) still stuns.
 3. **Shield & HubStyle FirstBarrier (`0x080850F0..0x08085100`, `0x0808353E`)**: Sets `[Collision + 0x06] = 4` (`Barrier` visual). In `BarrierDamageCheck` (`0x080834FE` US / `0x08083332` JP), state `4` is a **1-hit Barrier** (not a 10 HP barrier): it absorbs a single hit of **any** nonzero damage and immediately breaks (`[col + 0x06] = 0`).
-4. **Shield & HubStyle `B + Back` Guard (`0x08085A9C`, `0x08089230`, `0x080873CA`)**:
-   - Pressing `B` sets an `8`-frame buffer `[NaviStats + 0x11] = 8` (`0x08085AD8`); holding `Back` (`Left` for Side 0, `Right` for Side 1) sets `[NaviStats + 0x10] = 1`.
-   - When both are non-zero in `Shield` (`4`) or `HubStyle` (`5`), MegaMan executes `Chip 111` (`Guard`) with `sub = 2` (`0x080873FA`): sets guard flag `[col + 0x05] |= 0x04` for **`26` frames** (`0x1A`) followed by **`6` frames** recovery (`32` frames total).
+4. **Shield & HubStyle `B + Back` Guard (`0x08085A9C`, `0x08089230`, `0x08089254`, `0x080873CA`)**:
+   - Pressing `B` sets an `8`-frame buffer `[NaviStats + 0x11] = 8` (`0x08085AD8`, persists even after `B` is released: frames `1..=8` inclusive); **newly pressing** `Back` (`Left` = `0x20` for Side 0, `Right` = `0x10` for Side 1; checked against `pressed` `[+0x22]`, NOT held `[+0x20]`, at `0x08085AB8`) sets `[NaviStats + 0x10] = 1`.
+   - When both are non-zero in `Shield` (`4`) or `HubStyle` (`5`), `CheckShieldStyleGuardInput` raises request bit `0x08` and clears `[+0x10..+0x11]`. In `MegaManFireWeaponDispatch` (`0x08089254`), dispatch priority is **`Charge Shot (0x04) > Chip (0x02) > Shield Guard (0x08) > Uncharged Buster (0x01)`** — so releasing `B` and pressing `Back` on the same frame triggers **Guard**, not Buster.
+   - MegaMan executes `Chip 111` (`Guard`) with `sub = 2` (`0x080873FA`): sets guard flag `[col + 0x05] |= 0x04` for **`26` frames** (`0x1A`), then clears guard, spawns the fade effect (`0x36`), and **immediately unlocks movement/action/charge (`action_gate |= 0x07` at `0x08087520`)** while the `6`-frame fade wait counts down.
    - Unlike the `Guard` battle chip (`sub = 0`, which spawns a `40`-damage ShockWave on block), `sub = 2` performs a **pure block** (deals **no** reflected attack and restores **no** HP).
 5. **HubStyle MaxHP Halving (`0x0802490A..0x08024918`)**: Applied directly in `RecalcEffectivePlayerStats` (`effective_max_hp = raw_max_hp >> 1`, clamping `cur_hp <= effective_max_hp`), so MegaMan's MaxHP is already halved (`50..=500`) on the PET menu, overworld, Link Battle init packet, and battle start.
+6. **Elemental Terrain Interactions (`0x0808311C`, `0x08084250`)**:
+   - **Aqua Style (`element == 3`) still slides on Ice panels**: `ActorConveyorIceAndWindPushUpdate` (`0x0808311C` US / `0x08082F54` JP) checks only `0x0800` Ice flag and panel occupancy — there is no Aqua element exemption in EXE2 (Aqua Ice-slide immunity was introduced in EXE3).
+   - **Heat Style (`element == 2`)**: Immune to Lava (`0x1000`) step hazard and does **not** extinguish the Lava panel (`0x08084278`).
+   - **Wood Style (`element == 4`)**: Standing on Grass (`0x0400`) heals `+1` HP every `11` frames when `[gBattleState + 0x19] == 0` (`0x080842CE`, `0x08005AA6`).
 
 ---
 
@@ -96,17 +101,17 @@ Holding `B` first counts a **`10`-frame** startup (`[NaviStats + 0x2C] == 10` at
 ### Charge Shot Attacks & Damage Formulas (`0x08089254` US / `0x08088FC8` JP)
 
 - **`Shadow` Chip Override (`0x08089266`)**: While `Shadow` body status (`0x80`) is active, **every** Style's Charge Shot overrides to `Chip 32` (`StepSwrd`) for **`80` Null** damage.
-- **Normal & HubStyle (`element == 0`)**: Fires `MegaBstr` (`Chip 0`) with fixed-point multiplier **`5×`** (`0x00050000` at `0x08085A98`):
+- **Normal & HubStyle (`element == 0`)**: Fires `MegaBstr` (`Chip 0`, `0x080864CE`, SFX **`0x6E`** for both uncharged and charged shots) with fixed-point multiplier **`5×`** (`0x00050000` at `0x08085A98`) and `MegaManSetMinChipLockout(10)` (`0x080865B4`) on natural recovery completion:
   - **Normal Style**: `5 × Attack` = **`5, 10, 15, 20, 25`** Null damage (Charge Lv.2..5).
   - **HubStyle**: `5 × (2 × Attack)` = **`10, 20, 30, 40, 50`** Null damage (Charge Lv.2..5).
 - **Elemental Styles (`element == 1..4`)**: **Ignore Buster `Attack` level completely** and look up damage strictly by **`style_level` (`0 = V1, 1 = V2, 2 = V3`)**:
 
 | Element | Chip Dispatched | Damage (`V1 / V2 / V3`) | Range / Coverage / Status Effects |
 | :--- | :--- | :---: | :--- |
-| **`1` Elec** | `Chip 65` (`ZapRing1`, `0x08087244`) | **`10 / 20 / 30`** (`0x080872B4`) | Straight-row ring projectile (`#0x16` / `#0x07`); inflicts **`60`-frame paralyze** (`hit_reaction = 3` → `0x3C` frames at `0x08085C16`); `2×` on Ice panels or vs Aqua |
-| **`2` Heat** | `Chip 266` (Flamethrower, `0x08087058`) | **`50 / 70 / 100`** (`0x080870BC`) | Piercing flame **`3` panels ahead** (`#0x0C`, `r4 = 0x1E03`, locks MegaMan `30`f); `2×` on Grass panels or vs Wood |
-| **`3` Aqua** | `Chip 8` (`Bubbler`, `sub=4`, `0x080866C0`) | **`30 / 40 / 50`** (`0x08086734`) | Straight-row shot (`#0x02`) that splashes **`1` panel behind** the hit target (`sub & 3 == 0` at `0x080A5DB6`); **does not crack panels**; `2×` vs Heat |
-| **`4` Wood** | `Chip 62` (`Twister`, `sub=1`, `0x08087D1A`) | **`10 / 15 / 20` × `8` hits** (`80 / 120 / 160`, `0x08087D8C`) | Spawns `#0x49` (`0x080AE8D8`) **`2` panels ahead** (`x + 2*dir`) for `32` frames, re-arming hitbox every `4` frames (`8` non-flinching hits); **no** Grass/Sand panel bonus in EXE2; `2×` per hit vs Elec |
+| **`1` Elec** | `Chip 65` (`ZapRing1`, `sub=0`, `0x08087244`) | **`10 / 20 / 30`** (`0x080872B4`) | `1`f startup, `20`f hold, `0`f A-lockout; arm `0c-2b`, ring `10-06` (`Atk16`, `sub=0` speed **`8` px/f** at `0x080A7D0C[0]`, `hit_mod=0`); inflicts **`90`-frame paralyze** (`0x5A` via `0x0808309C`); `2×` on Ice panels or vs Aqua |
+| **`2` Heat** | `Chip 266` (Flamethrower, `0x08087058`) | **`50 / 70 / 100`** (`0x080870BC`) | Arm `0c-24` (`anim 0→1`), flame `0c-25` (`Atk0C`, `r4 = 0x1E03`, `hit_mod=3`): each of **`3` panels ahead** starts with `CollisionDisableActive` (`0x080A6D96`) for its `6`f spawn anim before enabling hitbox & chaining; `30`f lock + **`30`f A-lockout** (`0x08087130`); `2×` on Grass or vs Wood |
+| **`3` Aqua** | `Chip 8` (`Bubbler`, `sub=4`, `0x080866C0`) | **`30 / 40 / 50`** (`0x08086734`) | Straight-row shot (`Atk02`, `hit_mod=3`) that splashes **`1` panel behind** the hit target (`0c-08` burst, `sub & 3 == 0` at `0x080A5DB6`); **does not crack panels**; `15`f recovery + **`15`f A-lockout** (`0x0808677A`); `2×` vs Heat |
+| **`4` Wood** | `Chip 62` (`Twister`, `sub=1`, `0x08087D1A`) | **`10 / 15 / 20` × `8` hits** (`80 / 120 / 160`, `0x08087D8C`) | Arm `0c-18` (`anim 0→1→2→3`), spawns `Atk49` (`0x080AE8D8`, `0c-2e` `anim 0 pal 3`) **`2` panels ahead** (`x + 2*dir`) for `32`f, re-arming hitbox every `4`f (`8` hits with **`hit_mod = 1` = flinch without mercy invincibility**, `0x080AE956` → `0x0808438E[1] = 0x01`); **`8`f A-lockout** (`0x08087E54`); **no** Grass/Sand bonus in EXE2; `2×` per hit vs Elec |
 
 ---
 
