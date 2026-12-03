@@ -25,9 +25,18 @@
 - Note: BeastMan mode-0 claw afterimages are one of the very few legitimate `shadow = hidden` sprite sites in EXE3.
 
 ## 4. FoldrBak (`A3XE` `0x080FC50C`, `A6BE` `0x08010B20` / `0x08011454`)
-- **Non-dimming** white-flash time-freeze (NOT standard dimming banner freeze).
+- **Non-dimming** white-flash time-freeze (NOT standard dimming banner freeze):
+  - `ChipDataTable[0x12F]` (`A3XE 0x08013AF0`, `A3XJ 0x08013A54`): `fam = 0x0C (12)`, `sub = 0x3D (61)`, **`b11 (+0x0B) = 0x02`** (bit `0x40` clear — the only `fam=12` chip without bit `0x40`), `b13 (+0x13) = 0x82`.
+  - Because `b11 & 0x40 == 0`, chip use (`A3XE 0x080B48B4`) shows the non-dimming bottom-left chip name popup (`0x080109C0`). `PlayerAction[12]` (`A3XE 0x080B1B96` -> `DimmingChipParamTable[61]` = `(0x34, 0)`) still dispatches `DimEff34_FoldrBak` (`0x080FC50C`) through `DimmingEffectDispatch` (`0x08008E54`, setting `IsTimeFreeze = 1`), and `DimEff34_FoldrBak` state 0 omits both `0x08005288` (screen dim) and `0x08010690` (dimming banner / 65t pause), jumping straight into SFX `0x120` + 70t camera shake `(3, 70)` + 70t white palette flash (`0x00014600`) -> `0x08010B20` + `0x08011454` -> 20t wait -> Custom Screen open (`[battle+0x36] = 1`).
 - Calls `0x08010B20` (immediately fills Custom Gauge / opens Custom Screen) + `0x08011454` (reshuffles & restores all 30 folder chips, including FoldrBak itself, resetting class usage counters).
 - **Does NOT heal HP** (zero HP-restore code in ROM).
+
+## 4b. Vine Bind (`0x30`–`0x32`, PlantMan / Rope) vs Paralyze (`0x10`–`0x12`) (`A6BE`)
+- **Distinct status bits & handlers (`0x080B4E28`, `0x080B5390`, `0x080AD778`)**:
+  - **Paralyze (`0x10..0x12`)**: `MegaMan_StatusApplyJumpTable[1]` (`0x080B4E3F`) sets `[obj+0x2E] |= 0x0400`, duration `[90, 140, 190]` (`0x080B5A0C`), tick `0x080B53E2` decrements by `1/t` (or `2/t` while mashing), `Actor_StatusColorShader` (`0x080AD778`) blinks **`0x03FF` (yellow)**, no overlay object.
+  - **Vine Bind (`0x30..0x32`)**: `MegaMan_StatusApplyJumpTable[3]` (`0x080B4EF8`) sets `[obj+0x2E] |= 0x0800`, duration `[120, 180, 240]` (`0x080B5A1A`), tick `0x080B5414` decrements by `1/t` (or **`4/t`** while mashing), `Actor_StatusColorShader` (`0x080AD778`) blinks **`0x03E0` (green)**, and `0x080ADAC2(r4=0)` immediately spawns `EffectObj 0x16` (`0x080EF5BC`, table `0x080EF624` row 0 = sprite `14-17` `wood-vines`, monitors `[owner+0x2E] & 0x0800`, pauses animation during `IsTimeFreeze`).
+- **PlantMan hit count (`0x080C24E6..0x080C253A`)**: Initializes `[obj+0x22] = 3` and decrements before `blt` (`2, 1, 0` → **3 hits** at 15t intervals; hit 3 when `[obj+0x22] == 0` applies `0x3000/0x3100/0x3200`).
+- **FlashMan target panels (`0x080B6944`, `0x080AF4F4`/`0x080AF4FC`)**: Regions `0x84`/`0x85` require panel occupancy bits `0x00800000` (side 0 actor) / `0x00400000` (side 1 actor), populated from `[coll+0x34] & 0xFFF80000` (`0x03006EB0`). Obstacles (e.g. Rook `row 0x32` `0x84000010 / 0x42000010`) do not set `0x00800000`/`0x00400000`, so FlashMan never targets obstacle-only panels.
 
 ## 5. GutsMan V1–V5 & ShockWav
 - `10-00` shockwaves use `Shadow::WithSprite`.

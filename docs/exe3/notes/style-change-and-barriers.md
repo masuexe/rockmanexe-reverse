@@ -59,6 +59,16 @@
   - `0x24` (`0x080AD9B6`): Absorb/heal barrier (heals attacker's damage via `0x080ADA0C`).
 - **Wind strip (`0x080AD892..0x080AD89E`)**: Tested before table dispatch via `coll+0x2C & 0x40`; immediately clears `coll+0x06 = 0`.
 
+## 4b. Barrier / Aura Visual Visibility Under Mole vs Invis (`0x080B52E8` / `0x080EE128`)
+
+- **Verified ROM**: `A6BE` (audit date: 2026-12-03).
+- **`BarrierVisualTick` (`0x080EE128..0x080EE196`)**:
+  - Writes its own `hidden_parts` bitmask from `BarrierVisualTable+0x08` via `Sprite_SetHiddenParts` (`0x08002DD0`) at `0x080EE12A..0x080EE12E`.
+  - Copies owner's palette-flash / shader / alpha (`0x080EE15C..0x080EE17A`) and mirrors **only** `[owner+0x00] & 0x02` (`visible`) into `[barrier+0x00] & 0x02` at `0x080EE184..0x080EE194` — it does **not** copy `[owner_sprite+0x2C]` (`hidden_parts`).
+- **`BattleMegaMan_TickShadowMole` (`0x080B52E8..0x080B534A`)**:
+  - While submerged under Mole (`[coll+0x05] & 0x80` and `[obj+0x06] == 0`), MegaMan hides his own sprite via `Sprite_SetHiddenParts(0xFFFFFFFF)` (`0x080B5326..0x080B5328`) and spawns the underground hole (`Eff[0x0B][2]`, `14-12`), **without clearing `[obj+0x00] & 0x02`** (which stays set from `0x080B527C`).
+  - Consequently, **under Mole the Barrier/Aura visual remains visible above the underground hole** (unlike Invis on the opponent's console `0x080B056C` or mercy/Invis visibility blink `0x080B52C2`, both of which clear `[obj+0x00] & 0x02` and therefore hide the barrier too).
+
 ## 5. Related Verified Combat Details (Style / Hit Timing)
 - **Guts Machine Gun**, **mercy white flash**, and **non-restarting flinch** were verified against `A6BE`.
 - **HUD & Custom Screen White vs Black versions** (`A6BE`/`A6BJ` vs `A3XE`/`A3XJ`):
