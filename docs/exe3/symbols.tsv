@@ -69,13 +69,17 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C000	A6BE	fn	PanelToCoords	r0=x,r1=y	verified	docs/exe3/rom-map.md	Convert grid (x,y) to pixel coordinates
 0x0800C080	A6BE	fn	CoordsToPanel	r0=px,r1=py	verified	docs/exe3/rom-map.md	Convert pixel coordinates to grid (x,y)
 0x0800D793	A6BE	table	VirusTierWeightTable	u8[38]	verified	docs/exe3/notes/standard-chips-audit-findings.md	Weighted V1-V3/Omega tier roulette odds for 9 Virus Breeder chips (6 tiers for Scuttlst)
+0x0800E768	A6BE	table	ProgramAdvance_PaletteDma	-	verified	docs/exe3/extract-map.md	DMA list loading 3x0x20B PA name palettes into BG9..11 (white/lime-green/coral over #282828 outline; JP at 0x0800E6E4)
 0x0800F46C	A6BE	table	CustomScreen_RegularFrameOam	3x8B	verified	docs/exe3/extract-map.md	Regular chip frame 3x 32x8 OAM strips at X=2, Y=100/108/116 (0x40024064/0x4002406C/0x40024074; JP at 0x0800F3E8)
 0x0800F7DC	A6BE	fn	CustomScreen_FoldPlusModifiers	r5=cs	verified	docs/exe3/notes/standard-chips-audit-findings.md	Forms PAs, folds Plus modifiers onto preceding chip, then folds Gaia absorbers
 0x0800F878	A6BE	fn	CustomScreen_FoldGaiaAbsorbers	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Folds trailing Custom Screen chips into GaiaSwrd/GaiaBlad bonus
 0x0800F964	A6BE	fn	CheckPlusModifierEligibility	r0=mod_id,r1=prev_id->bonus	verified	docs/exe3/notes/standard-chips-audit-findings.md	Rejects 11 excluded IDs (CustSwrd, 9 Virus chips, Muramasa) and checks +0x0B & 5 / element
 0x0800FB78	A6BE	fn	HudUpdate_LowHpAlarm	void	verified	docs/exe3/notes/battle-audio-and-deletion.md	HUD task update: unconditionally increments [r5+0x2C] counter every tick before checking LowHp alarm gates
 0x0800FC00	A6BE	fn	HudLowHpAlarm_Check	r5=hud	verified	docs/exe3/notes/battle-audio-and-deletion.md	Plays 0xD7 when hp != 0 && hp <= max_hp>>2 && [r5+0x2C]%42==0 && !IsBattlePaused && !IsTimeFreeze && !IsBattleOver && [0x02006CA0+0]!=8
+0x08010218	A6BE	fn	Hud_DrawWaitingLabel	-	verified	docs/exe3/extract-map.md	Draws blinking NetBattle waiting label on BG0 at col 18 row 3 (10x2 US, 7x2 JP at 0x08010194)
+0x08010268	A6BE	fn	Hud_DrawPauseOam	-	verified	docs/exe3/extract-map.md	Queues 2 OBJ entries (0x08010294: 8x16 + 32x16 at x=100,y=72, tiles 0x394..0x39D) for PAUSE
 0x080103F0	A6BE	fn	Hud_HideActorHpEntry	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Hides opponent overhead HP byte in 0x0200F8B0 during link-battle Invis (0x080B0574)
+0x08010A14	A6BE	table	Hud_WaitingLabelDma	-	verified	docs/exe3/extract-map.md	DMA list for NetBattle Customizing (0x280B 10x2 US) / カスタム中… (0x1C0B 7x2 JP at 0x08010978) + BG9 palette at +0x0C
 0x08010B20	A6BE	fn	FillCustomGauge	-	verified	docs/exe3/chips.md	Fills custom gauge immediately (called by FoldrBak 0x080FC50C)
 0x08011444	A6BE	fn	GetChipData	r0=chip_id	verified	docs/exe3/rom-map.md	Return pointer to 0x20-byte ChipDataTable entry
 0x08011454	A6BE	fn	RestoreBattleFolder	-	verified	docs/exe3/chips.md	Reshuffles/restores all 30 folder chips (called by FoldrBak)
