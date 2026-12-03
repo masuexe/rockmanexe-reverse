@@ -24,6 +24,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08002CF0	A6BE	fn	SetSpriteFlip	r0=hflip	verified	docs/exe3/extract-map.md	Set sprite horizontal flip
 0x08002D18	A6BE	fn	Sprite_SetColorShader	r5=obj,r0=u16_shader	verified	docs/exe3/notes/style-change-and-barriers.md	Writes u16 color shader to sprite+0x06 (bit 15 clear adds RGB555, bit 15 set subtracts; 0xFFFF = solid black silhouette used by Shadow)
 0x08002DB8	A6BE	fn	RenderSprite_WithSprite	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Render sprite with Shadow::WithSprite
+0x08002DD0	A6BE	fn	Sprite_SetHiddenParts	r5=obj,r0=mask	verified	docs/exe3/notes/style-change-and-barriers.md	Writes u32 OAM hidden-parts bitmask to [sprite+0x2C] (0xFFFFFFFF hides MegaMan during Mole without clearing [obj+0x00]&0x02)
 0x08002E00	A6BE	fn	HideSpriteShadow	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Hide sprite ground shadow
 0x08002F10	A6BE	fn	BattleObjUpdateLoop	-	verified	docs/exe3/chips.md	Main battle object pool update loop (reads pool dispatch ptrs at 0x08002F8C)
 0x08002F8C	A6BE	fn	SpawnActorObj	r0=kind,...	verified	docs/exe3/chips.md	Spawn Pool 1 Actor object (uses 0x0800369C)
@@ -110,9 +111,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080ACB48	A6BE	fn	ObjectTakeHit_CheckHP	r5=obj	verified	docs/exe3/rom-map.md	Process hit damage against object HP
 0x080AD5D8	A6BE	fn	BattleMegaMan_CheckPushSlide	r5=obj->bool	verified	docs/exe3/notes/standard-chips-audit-findings.md	Checks 0x0800/0x1000 knockback push ignoring SuperArmor, checks dest forbid 0x3E080080/A0, starts 4t slide
 0x080AD670	A6BE	fn	Actor_CheckWindPushSlide	r5=obj->bool	verified	docs/exe3/notes/standard-chips-audit-findings.md	Reads [coll+0x2C] 0x0800/0x1000 push bits regardless of Paralyzed/Frozen/Bubbled; starts 4t slide
+0x080AD778	A6BE	fn	Actor_StatusColorShader	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Blinks RGB555 status shader while [obj+0x32]>0 outside IsTimeFreeze: 0x0400 Paralyze=0x03FF yellow, 0x0800 Vine Bind=0x03E0 green, 0x1000 Confuse=0x421F pink
 0x080AD890	A6BE	fn	BarrierHandler	r5=obj,r7=coll,r0=total_dmg	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier/Aura absorption & timer update (table 0x080AD8B0); Wind strip coll+0x2C&0x40; no IsTimeFreeze check so Aura/LifeAura/DarkAura timers tick down during dimming
 0x080AD8B0	A6BE	table	BarrierHandlerTable	ptr[10]	verified	docs/exe3/notes/style-change-and-barriers.md	10-entry barrier handler jump table indexed by coll+0x06 (steps of 4): none, plain HP x4, BubbleWrap, Aura 100, LifeAura 200, DarkAura 300, absorb/heal
 0x080ADA34	A6BE	fn	Object_CanMove	r5=obj->bool	verified	docs/exe3/notes/sand-panels.md	Checks obj+0x2E & 0x020A (IMMOBILIZED|SLIDING|MOVING) only; standing on Sand never permanently traps
+0x080ADAC2	A6BE	fn	SpawnStatusOverlayEffect	r4=kind,r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Replaces [obj+0x84] and spawns EffectObj 0x16 (0x080EF5BC via 0x080EF6FA): r4=0 wood-vines 14-17 (flag 0x0800), r4=1 confuse stars 14-0F z+40 (flag 0x1000)
 0x080ADB04	A6BE	fn	Actor_HealOrAntiRecv	r0=amt,r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	If opponent AntiRecv trap 0x10 armed, instantly (non-dimming) deals 2*amt + SimpleFx 0x2011 pal0 + SFX 0x127 + 2 puffs
 0x080ADB80	A6BE	fn	ResolveHitSparkByElement	r0=def,r5=obj->u8	verified	docs/exe3/notes/standard-chips-audit-findings.md	Maps element 1..4 via 0x080ADB94 [0,3,4,5,6] (Elec/Fire/Aqua/Wood hit sparks)
 0x080ADC6C	A6BE	fn	Flag_TakeDamage	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Heavy Stage Flag damage handler: SpawnHitSpark, Lava 1-dmg burn + Grass/Ice/Holy panel mods, white flash + SFX 0x6F
@@ -176,6 +179,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B50C8	A6BE	fn	TriggerAntiSwrdTrap	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	AntiSwrd trap: tests sword bit 0x08 on both undimmed and dimmed hits (catches dimmed Sword Navis), launches 3x SonicBoom
 0x080B5192	A6BE	fn	TriggerAntiDmgStance	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	B+Left AntiDmg NCP stance: triggers 1 shuriken at player+0x61
 0x080B52E8	A6BE	fn	BattleMegaMan_TickShadowMole	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Ticks ai+0x3A Shadow/Mole timer (paused while obj+0x2E&4), applies Sprite_SetColorShader(0xFFFF) when coll+5&0x20, plays SFX 0x92 and clears coll+5&0xE0 on expiry
+0x080B5414	A6BE	fn	MegaMan_TickVineBind	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Decrements Vine Bind timer [obj+0x32] by 1/tick (or 4/tick when mashing buttons, vs 2/tick for Paralyze 0x080B53E2)
 0x080B542E	A6BE	fn	MegaMan_TickImmobilize	r5=obj	verified	docs/exe3/notes/sand-panels.md	Decrements obj+0x32 strictly by 1/tick (no button mashing) and clears IMMOBILIZED (obj+0x2E bit 0x08) at 0
 0x080B5478	A6BE	fn	BattleMegaMan_SyncBarrierVisual	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Spawns/destroys MegaMan barrier visual (0x080EE1D6) based on coll+0x06 and navi+0x40; runs during dimming
 0x080B5544	A6BE	fn	SelectChargeShot	-	verified	-	Selects charge shot honoring weapon bug 0x0C (RockCube/Bubble/Taunt) then WeaponLV/Style
@@ -283,6 +287,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EED0C	A6BE	table	Eff0E_Table	4x 2B {simple_fx_row, sfx}	verified	docs/exe3/notes/battle-audio-and-deletion.md	Eff[0x0E] storm table; row 2 (Balance) = {0x2C (lightning 0c-2c), 0xBB}
 0x080EEDE0	A6BE	fn	EffectObj_TurnGuardian	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0F turn-start Guardian spawner triggering Dim 0x10 (0x080F981C)
 0x080EEFDC	A6BE	fn	Eff_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
+0x080EF5BC	A6BE	fn	EffectObj16_StatusOverlay	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	EffectObj 0x16 status overlay (table 0x080EF624): row 0 wood-vines 14-17 (flag 0x0800, pauses anim in IsTimeFreeze), row 1 confuse 14-0F (flag 0x1000, z+40, SFX 0x128 every 48t)
 0x080EFBA0	A6BE	fn	Eff_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
 0x080F8A20	A6BE	fn	Dim_panlgrab	r5=obj	verified	docs/exe3/chips.md	Dim `0` `0x080F8A20` → AtkObj `0x0B`. Spr `0c-0e` anim 0; SFX `0x78` (drop), `0x79` (land).
 0x080F8CB8	A6BE	fn	Dim_rockcube	r5=obj	verified	docs/exe3/chips.md	Dim `2` `0x080F8CB8` (place SFX `0x93`) → AtkObj `0x12` `0x080D7AA6`, table `0x080D7A88` row 1 (`anim=2 dmg=200 hp=200 life=6000`). Spr **`10-08`** anim 2; SFX **`0x93`** (place), 
