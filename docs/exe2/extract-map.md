@@ -393,7 +393,7 @@ All Custom Screen graphics and tilemaps are byte-for-byte identical between `AE2
 | `0x79` | `121` | `23` | `0x080A6900` | `AreaGrab` / `PanlGrab` panel-steal impact & `PanlOut` swing |
 | `0x7B` | `123` | `14` | `0x0800828A` | Panel crack / break |
 | `0x7D` | `125` | `24` | `0x08086748` | ShotGun / V-Gun / CrossGun / Spreader shot |
-| `0x7F` | `127` | `23` | `0x0808659A` | Charged Buster shot fire |
+| `0x7F` | `127` | `23` | `0x0808732C` / `0x08088B58` | GutPunch / Fist / KnightMan heavy impact (MegaBuster uses `0x6E` for both uncharged & charged shots) |
 | `0x80` | `128` | `22` | `0x08083C12` | Heat / lava damage burn (`50` HP lava panel & `Fire` pillar) |
 | `0x8F` | `143` | `17` | `0x080BE03C` / `0x080BE08E` | Barrier / Aura activate & loop pulse |
 | `0x92` | `146` | `27` | `0x0808510E` / `0x08085F92` | Style Change transform / revert |

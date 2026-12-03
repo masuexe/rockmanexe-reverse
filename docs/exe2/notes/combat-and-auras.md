@@ -142,7 +142,7 @@ EXE2 has **10 Barriers/Auras** activated by `ChipAct35_BarrierAndAura` (`0x08088
   - **Wood body (`obj+0x17 == 4`)**: heals `1` HP every `11` frames (`BattleState[+0x19]` cycles `10..0` at `0x08005AA6` US → **`~5.45` HP/s**).
 - **Ice (`panel.flags & 0x0800`)**:
   - **Elec (`elem == 1`) hitbox** (`0x030073EE` + `0x08084342`): **doubles (`2×`)** the Elec damage bucket (`+0x16 <<= 1`) and **does NOT consume** the Ice panel.
-  - Grounded non-floating actors arriving on `0x0800` slide along `slide_dir` (`0x08083156` US).
+  - Grounded non-floating actors arriving on `0x0800` slide along `slide_dir` (`0x08083156` US / `0x08082F8E` JP) — **including Aqua Style (`element == 3`)**, as EXE2 has no Aqua Ice-slide immunity.
 - **Lava (`panel.flags & 0x1000`)**:
   - **Aqua (`elem == 3`) hitbox** (`0x03007410`): resets Lava to Normal with no damage multiplier.
   - **Step Hazard (`0x08084272`)**: grounded (`!(obj+0x2E & 0x0080)`), non-Invis/Mercy (`!(col+0x05 & 0x03)`), non-Heat (`obj+0x17 != 2`) actor takes **`50` Heat damage** (`+0x18 += 50`), `recv_hit_mod = max(recv_hit_mod, 3)`, and the Lava panel resets to Normal (`FloatShoes` does *not* prevent Lava damage).
@@ -157,7 +157,7 @@ EXE2 has **10 Barriers/Auras** activated by `ChipAct35_BarrierAndAura` (`0x08088
 ### Status Ailments (`0x08083060..0x08083110` & `0x08085CB4` US)
 Priority hierarchy in `0x0808306C..0x08083110`: **Ice Freeze (`0x10`) > Paralyze (`0x01`) > Bubble (`0x20`) > Blind (`0x08`)** (lower-priority statuses cannot overwrite an active higher-priority one; applying Paralyze/Bubble/Blind clears lower status bits). All status timers on MegaMan pause while `BattleIsScreenDimmed` (`0x08010F84`, `BattleState[+0x16] != 0`) is non-zero (`0x080851AC`, `0x0808521C` US).
 1. **Ice Freeze** (`col+0x24 & 0x10` → `obj+0x2E |= 0x0800`): **`240` frames (`4.0` s)** in `obj+0x32` (`"10-0e"` Ice Cube visual via `ActorSpawnStatusVisual(0)` + SFX `0x124` at `0x0808560A` US). Zeroes `recv_hit_mod` (`col[+0x0B] = 0` at `0x08083088`) and suppresses Mercy Invincibility; Break (`0x40`) deals **`+200` bonus Null damage**; any D-pad/button press subtracts **`11` frames** instead of `1` (`0x0808565C` US).
-2. **Paralyze** (`col+0x24 & 0x01` → `obj+0x2E |= 0x0400`): **`90` frames (`1.5` s)** in `obj+0x32` (`60` frames on Elec `ZapRing` Charge Shot via `0x08085C16` US). Flashes yellow, zeroes `recv_hit_mod` (`col[+0x0B] = 0` at `0x080830BA`), and subtracts **`3` frames** per button press instead of `1` (`0x08085360` US).
+2. **Paralyze** (`col+0x24 & 0x01` → `obj+0x2E |= 0x0400`): **`90` frames (`1.5` s)** in `obj+0x32` (`0x5A` at `0x0808309C` US, including Elec `ZapRing` Charge Shot via `Atk16_ZapRing` `self_idx=0x0F`; note `0x08085C16`'s `0x3C` = `60`f is the Mercy white-flash timer `[r5, #0x1B]`, not Paralyze). Flashes yellow, zeroes `recv_hit_mod` (`col[+0x0B] = 0` at `0x080830BA`), and subtracts **`3` frames** per button press instead of `1` (`0x08085360` US).
 3. **Bubble** (`col+0x24 & 0x20` → `obj+0x2E |= 0x1000`): **`180` frames (`3.0` s)** in `obj+0x30`. Stepping onto a panel deals `+10` Null damage (`0x0808343C` US); weakness/Elec status hit deals **`+300` bonus Null damage**.
 4. **Blind** (`col+0x24 & 0x08` → `obj+0x2E |= 0x0008`): **`300` frames (`5.0` s)** in `obj+0x30`. Hides enemy sprites/HP; any button press subtracts **`11` frames** (`0x08085164` US).
 5. **Confuse** (`col+0x24 & 0x8000` → `obj+0x2E |= 0x8000`, MegaMan only at `0x08085CB4` US): **`180` frames (`3.0` s)** in `mm_runtime+0x3E`. Randomly rotates D-pad direction by `+2`, `+4`, or `+6` (`90°`/`180°`/`270°`) via `GetPositiveSignedRNG() % 3` on each move attempt (`0x08085932` US).
@@ -175,6 +175,6 @@ Priority hierarchy in `0x0808306C..0x08083110`: **Ice Freeze (`0x10`) > Paralyze
     - `Rapid 2` (`3` stars): `[3, 6, 9, 12, 15, 17, 17, 17]`f
     - `Rapid 3` (`4` stars): `[2, 5, 7, 10, 13, 15, 15, 15]`f
     - `Rapid 4` (`5` stars): `[2, 4, 6, 8, 10, 12, 12, 12]`f
-  - When shot recovery expires, `action_gate |= 0x02` unlocks the next shot/chip immediately while holding the buster pose for **`10` cosmetic frames** (`0x080865B0` US).
+  - When shot recovery expires, `MegaManSetMinChipLockout(10)` (`0x080865B4` US) enforces a **`10`-frame A-button chip lockout** (`mm[+0x60] = max(mm[+0x60], 10)`) while `action_gate |= 0x02` immediately unlocks Buster/Shield and holds the buster pose for **`10` frames** (`0x080865B0` US). Both uncharged and charged `MegaBstr` play SFX `0x6E` (`0x0808651C` US).
 - **Charge Frame Counts (`10`f initial `B`-hold delay + `ceil(65535 / speed)` accumulator frames)**:
   - Detailed per-element charge speed & damage tables (`5×` Normal/HubStyle Charge Shot, `V1/V2/V3` Elemental Style Charge Shots, and Shield/HubStyle `26`f `B + Back` Guard) are documented in [style-change-and-custom.md](style-change-and-custom.md).
