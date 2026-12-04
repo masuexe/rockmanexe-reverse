@@ -47,6 +47,40 @@ Each DoJa release consists of three files:
 | `data/data*` | `3396` (`0x0D44`) | `365,281` B | `364,096` B |
 | `data/mld/mld*` | `420,624` (`0x66B10`) | `19,841` B | `22,474` B |
 
+### 2.1 Persistent Save Slot vs. Scenario / Quest ScratchPad Region (`dat[48]`)
+
+Verified from `app/CpCanvas` bytecode (`writeSP`, `Save`, `Load`, `GetData`, `GetScenario`, `QDawn`, `QClear`, `MapSet`, `IventRead`, `IventMain`, `Option`):
+
+| ScratchPad Region (excluding 64-byte SDK header) | PoN | LoN | Contents |
+| :--- | :---: | :---: | :--- |
+| `writeSP()` header table (`dat[]`) | `pos=0, len=300` (75 × BE32) | `pos=0, len=400` (100 × BE32) | TOC sizes, active scenario/quest sizes, `dat[48]` scenario base offset, `dat[49]` init flag |
+| Local save slot (`Save(0)` / `Load(0)`) | `pos=300`, 437 × BE32 (`1,748` B) | `pos=400`, 548 × BE32 (`2,192` B) | Player stats, folders, chips, `sina_no`, `sina_flg`, `quest_no`, `talk_flg`, `item_flg`, `tobi_flg`, `chara_flg`, `dat[58..63]` |
+| Active scenario & quest payload (`dat[48]`) | `pos=dat[48]` (`368,677` JP / `354,573` EN) | `pos=dat[48]` (`367,492` JP) | In-place `m.dat` (machi + map objects/NPCs), `e.jar` (events), `s.dat` (scenario dialogue), active quest `m.dat`/`e.jar`/`s.jar` |
+
+- **Separation of flags vs. placement data**: `Save(0)`/`Load(0)` only serializes progress flags (`sina_no`, `quest_no`, `item_flg`, `tobi_flg`, `chara_flg`, `talk_flg`) and never writes `sp[dat[48]..]`. Map object placements (`m_warp`, `m_item`, `m_tobi`, `m_chara`), event scripts, and dialogue are read directly from `sp[dat[48]..]` via `GetData(idx)`.
+- **Chapter delta semantics (`GetScenario`)**:
+  - PoN ships scenarios `1..8` and quests `1..63`; LoN ships scenarios `1..9` and quests `1..64`.
+  - `GetScenario(1)` writes the full base `m.dat` (PoN: `4,424` B = `836` B machi/move/talk tables + `69 × 48` B map records + `276` B initial map flags), `e.jar`, and `s.dat` into `sp[dat[48]..]`.
+  - `GetScenario(N)` for `N >= 2` is a **delta patch** on top of scenario 1: in PoN it preserves `m_warp`/`m_item`/`m_tobi` while overwriting the `836` B machi header and the `12` B `m_chara[0..2]` slice (offset `+32` within each 48-byte map record), mutating RAM `item_flg`/`tobi_flg`/`chara_flg`, and wrapping machi quest NPCs with `QGard(0)`/`QGard(1)`.
+  - `QDawn(0, quest_no)` (PoN) / `QDawn(quest_no)` (LoN) patches quest slot `m_chara[3]` (offset `+44` in PoN's 48-byte map record), machi quest NPCs, quest `e.jar`, and quest `s.jar` into `sp[dat[48]..]`.
+  - Because `GetScenario(N >= 2)` and `QDawn` mutate RAM flags, the original game's `Option()` cloud-save recovery sequence explicitly runs `GetScenario(1)` → `GetScenario(sina_no)` → `QDawn(quest_no)` → `Load(0)` and resets `i_cnt[0..1] = 0` so `IventRead` re-parses the new `e.jar` header.
+
+#### PoN 48-Byte Map Record (`GetData(3)`, stride `48` B × `69` maps, BE32 words)
+
+| Word Offset | Field | Bit Layout (LSB = bit 0) |
+| :---: | :--- | :--- |
+| `0..1` | `m_warp[0..3]` | Four packed 16-bit warp destinations (2 per word: low16 = `[0]`/`[2]`, high16 = `[1]`/`[3]`) |
+| `2..5` | `m_item[0..3]` | `bits[0..4]` type (`0`=chip, `1`=zenny×10, `4`=FullEnrg, `5`=RegUp, `6`=HP Mem, `7`=Slot), `bits[5..13]` value, `bits[14..18]` tile X, `bits[19..23]` tile Y |
+| `6..7` | `m_tobi[0..1]` | `bits[0..7]` event1, `bits[8..15]` event2, `bits[16..20]` tile X, `bits[21..25]` tile Y |
+| `8..11` | `m_chara[0..3]` | `bits[0..4]` sprite ID (`1..30` visible solid NPC/object, `31` invisible floor trigger), `bits[5..12]` event1, `bits[13..20]` event2, `bits[21..25]` tile X, `bits[26..30]` tile Y (`m_chara[3]` reserved for active quest) |
+
+- **PoN `m_data` tile bitmask** (`24 × 18` grid, 4-bit nibbles in `JarGet(6)` `216` B/map): `MapSet` overlays active `item_flg` as `32 + idx`, active `tobi_flg` as `64 + idx`, and active `chara_flg` (with `spr > 0`) as `(base_tile << 16) + 128 + idx`.
+- **PoN `e.jar` (`data.dat`) event script format**: BE32 `N` (event count), `N` BE32 word-lengths (`i_siz`), followed by packed BE32 command words unpacked by `IventMain`:
+  - `ivent_set = w & 3` (`0`=dialogue, `1`=effect/audio/wait, `2`=state/flag/battle, `3`=end)
+  - `i_id[0] = (w >> 2) & 63`, `i_id[1] = (w >> 8) & 255`, `i_id[2] = (w >> 16) & 1023`, `i_id[3] = (w >> 26) & 31`
+  - `ivent_set == 2, i_id[0] == 1` mutates map object flags for `map = i_id[1]`: `i_id[2] = 0..3` → `item_flg`, `4..5` → `tobi_flg[idx-4]`, `6..9` → `chara_flg[idx-6]` set to `i_id[3]`.
+- **PoN Save Word Indices (`Save(0)` / `Load(0)`, 437 × BE32)**: `sav[0..5]` = `map_no, map_x, map_y, max_hp, now_hp, zenny`; `sav[16]` = `back_menu`; `sav[286..306]` = `talk_flg[0..20][0..3]` (8 bits/slot); `sav[317..325]` = `item_flg` (1 bit/slot); `sav[326..334]` = `tobi_flg` (2 bits/slot); `sav[335..352]` = `chara_flg` (2 bits/slot, 4 maps/word); `sav[353..356]` = `quest_flg, machi_no, sina_no, sina_flg`; `sav[360]` = `quest_no`.
+
 ---
 
 ## 3. Audio Format (MFi / MLD, Yamaha MA-3 / MA-5)
