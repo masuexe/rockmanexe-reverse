@@ -1,0 +1,68 @@
+# EXE2 Battle Sprites, Visual Flags & SFX Ground Truth (`AE2E`)
+
+Verified directly from `AE2E` (`Mega Man Battle Network 2`, US) Thumb disassembly and archive headers.
+
+## 1. Sprite Category Boundaries
+
+All battle actors, attacks, and effects load exclusively from categories `00`, `04`, `08`, `0c`, `10`, and `14`:
+
+- `00-*`: Battle MegaMan (`00-00`).
+- `04-*`: Viruses and virus-based chip summons (e.g. `04-11` Quake kettle, `04-13` Remobit, `04-16` LineOut, `04-19` Satellite, `04-23` WindBox, `04-24` Catcher UFO, `04-27` LavaDrag).
+- `08-*`: Navis and Gospel (`08-00` AirMan .. `08-12` Bass; `08-07` Gospel).
+- `0c-*`: Weapon attachments, barriers, traps, and chip objects (`0c-00` Sword, `0c-01` Cannon, `0c-02` Bomb, `0c-03` Guard shield, `0c-04` Barrier, `0c-06` Mettaur pickaxe, `0c-09` Sword slash arc, `0c-1f` Mine, `0c-21` GtsShoot trail, `0c-22` Invis flash, `0c-2c` MagBomb field, `0c-33` Sensor pulse, `0c-39` GodStone, `0c-3c` OldWood).
+- `10-*`: Projectiles, Navi attacks, and obstacles (`10-0b` Spice bloom, `10-45` Bass charge, `10-52` BigHeart, `10-60` Gospel breath).
+- `14-*`: Shared battle effects (`14-00` Explosion, `14-01` Small puff, `14-02` Hit sparks, `14-04` Cannon spark, `14-06` Napalm explosion, `14-08` Charge glow, `14-09` AntiDmg decoy doll, `14-0a` Weakness/cut-in marker, `14-0e` Warp beam, `14-0f` Navi deletion burst, `14-14` Thunder bolt, `14-16` Mine blast).
+- `18-*` and `1c-*`: Overworld characters, cutscenes, and map props (handlers call map-priority setup `0x0801E4A8`). No battle chip or Navi uses `1c-*`.
+
+## 2. Embedded Sprite Visual Rules (`0x08002048..0x080025FE`)
+
+- **Part-0 Palette Nibble (`SpriteStep` `0x080020A4`, specifically `0x0800212C`)**: When loading a frame, the sprite engine reads `part0[+4] >> 4` and applies it as the palette offset. Across EXE2's 406 battle archives, 41 sprites rely on non-zero frame-0 part-0 palette nibbles (including `0c-03` Guard shield, `10-0e` Cube, `10-4c` PlanetMan planets, `14-02` Hit sparks, and `14-08` Charge glow).
+- **Shadow Bits (`sprite[+0x03]`)**:
+  - `SpriteHasShadow` (`0x08002378`): `+0x03 |= 0x04; &= ~0x08`. Draws Part 0 on the ground plane (`z = 0`) as a shadow oval while drawing Parts `1..N` at `(x, y, z)`.
+  - `SpriteNoShadow` (`0x0800259C`): `+0x03 |= 0x08; &= ~0x04`. Draws ALL parts `0..N` together at `(x, y, z)`. Mandatory for 1-part sprites and shadowless actors (`Act2A` SnakeMan, `Act57` Gospel, `Act58` LavaDrag, `Atk03` Bomb, `Atk0A` Meteor, `Atk1D` BoxingGlove, `Atk24` Needle, `Atk27` TreeBom seed, `Atk2A` AirGust, `Atk2D` WindBox, `Atk32` LineOut, `Atk33` Satellite, `Atk3C` AirMan tornado, `Atk3D` ShadowMan shuriken, `Atk48` SnakeMan snake, `Atk5C` Vortex, `Atk68` Bass explosion, `Atk76` FireRat, `Atk78` Mine, `Atk84` GateMan portal, `Atk86/87` Prism, `Atk8E` Napalm shell, `Eff1E` Roll/BigHeart).
+  - `SpriteHideShadow` (`0x08002390`): `+0x03 &= ~0x0C`. Suppresses Part 0 entirely; only valid when Part 0 is a ground shadow oval that should be hidden temporarily.
+- **ColorShader (`SpriteSetColorShader` `0x08002468`)**: `Act57_Gospel` (`0x080A4BBC`) tints `08-07` via additive RGB555 words at `0x080A4C60`:
+  - Fire: `0x0008`, Aqua: `0x2000`, Elec: `0x0108`, Wood: `0x0100`, Darkness: `0x0000`.
+- **Gospel Breath (`Atk96` `0x080B9564`)**: Loads `10-60` with `SpriteNoShadow`, plays looping `anim 1` (`4` frames, `8` ticks), and selects palette via `0x080B9618` (`pal 0` Fire orange, `pal 1` Aqua ice-blue, `pal 2` Elec yellow, `pal 3` Wood green, `pal 4` Darkness purple).
+
+## 3. Selected Verified `gEffect00SpriteTable` (`0x080BA1CC`) Entries
+
+4-byte stride `{group, index, anim, pad}`:
+
+| Index | Sprite | Anim | ROM Steps | Usage |
+| :--- | :--- | :---: | :---: | :--- |
+| `0x00` | `14-00` | `0` | `29` | Standard explosion |
+| `0x01` | `14-01` | `0` | `16` | Small puff (white) |
+| `0x02` | `14-01` | `1` | `16` | Small puff (smoke) |
+| `0x0B` / `0x40` | `14-02` | `6` | `17` | Elec hit / paralyze spark |
+| `0x0F` | `14-04` | `0` | `26` | Cannon impact spark |
+| `0x11` | `0c-01` | `1` | `28` | Cannon muzzle flash |
+| `0x12` | `0c-23` | `0` | `7` | Spreader / Bubbler muzzle flash |
+| `0x13` | `0c-05` | `0` | `16` | Recovery sparkle |
+| `0x14..0x19` | `14-0e` | `0..5` | `4` | Warp beams (`0/1` Navi, `2/3` StepSwrd, `4/5` spawn) |
+| `0x1A` | `0c-08` | `0` | `26` | Bubbler water burst |
+| `0x1B` | `0c-07` | `0` | `36` | HeatShot / TreeBom pillar |
+| `0x1C` | `14-0f` | `0` | `22` | MegaMan / Navi deletion burst |
+| `0x20` | `14-06` | `0` | `19` | Napalm / Meteor explosion |
+| `0x22` | `14-0a` | `0` | `18` | Weakness / chip-break / cut-in marker |
+| `0x2F` | `0c-22` | `0` | `12` | Invis activation flash |
+| `0x37` | `10-0b` | `0` | `15` | Spice spore bloom |
+| `0x3A` / `0x3B` | `0c-2c` | `0` / `1` | `9` / `22L` | MagBomb magnetic field |
+| `0x3F` | `14-16` | `0` | `22` | Mine blast |
+| `0x47..0x49` | `14-08` | `0..2` | `20/20/25` | Charge glow / 2xHero / Darkness countdown |
+| `0x4B` | `14-09` | `0` | `51` | AntiDmg MegaMan substitution decoy doll |
+
+## 4. Selected Verified Battle SFX Corrections (`AE2E`)
+
+- `0x6E`: `MegaBstr` (both uncharged and charged Normal/HubStyle Buster shots, `0x0808651C`).
+- `0x6F`: Standard hit damage (`0x80` is `HeatPillar`, not generic damage).
+- `0x73`: MegaMan / Navi deletion (`0x08085770`), paired with single `Eff00[0x1C]` (`14-0f:0`).
+- `0x75` / `0xD6`: `ChipAct05_Sword` (`0x08086954`) plays `0x75` for standard/elemental/Ftr/Kngt/Hero/Cust/Muramasa swords and `0xD6` for `LifeSrd1..3`. All non-elemental swords (including `FtrSword`, `KngtSwrd`, `HeroSwrd`, `LifeSrd1..3`) attach `0c-00` (`0x08086908`), never `0c-06` (Mettaur pickaxe).
+- `0x82`: `Flamethrower` and `LavaDrag` (`Act58` `0x080A4F24`).
+- `0x86`: Overworld chatbox arrow blip (`ChatboxArrowFrameTable`); NOT used in battle (`Invis` uses `0x91`).
+- `0x92`: Appear / materialize / Invis-end / FreezeMan aura (`Act00`, `Act43`).
+- `0xA9` / `0xBB` / `0xAE`: `Dim3A` AntiFire / AntiElec / AntiWatr punish SFX (`0x080C7A47`).
+- `0xD0`: `StoneBod` activation (`Dim1B` `0x080C51FC`).
+- `0x109`: `Slasher` hold and `AntiSwrd` counter chime (`ChipAct08`, `ChipAct36` `0x08089108`).
+- `0x10D`: `Spice` spore bloom (`Atk4E` `0x080AF0C8`).
+- `0x118`: `AntiElement` sensor trigger (`Atk90` `0x080B8C40`).
