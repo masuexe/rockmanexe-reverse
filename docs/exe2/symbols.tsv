@@ -33,9 +33,22 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08001764	ALL	fn	FlushPaletteBuffers	-	verified	docs/exe2/extract-map.md	DMAs 0x02009090 -> 0x05000000 and 0x020063C0 -> 0x05000200
 0x0800191C	ALL	fn	BgScrollCallbacks	table	verified	docs/exe2/extract-map.md	Battle background scroll velocity callback base (+0x00..+0x88)
 0x08001A70	ALL	fn	BgGfxAnimSetup	r0=anim_list	verified	docs/exe2/extract-map.md	Installs battle BG tile/palette GfxAnim (palette param1 in 32-bit words)
+0x08002048	ALL	fn	SpriteAnimInit	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Initializes embedded sprite animation playback state for current animation index
+0x080020A4	ALL	fn	SpriteStep	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Advances embedded sprite frame timer and loads part-0 palette nibble (part0[+4] >> 4) at 0x0800212C
 0x08002134	ALL	fn	SpriteLoadArchive	(r0: flags, r1: group, r2: index, r5: obj*) -> void	verified	docs/exe2/rom-map.md	Loads sprite archive pointer from 0x0801E9D8 into object's embedded sprite block
+0x08002204	ALL	fn	SpriteSetAlpha	(r0: level, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Enables or clears semi-transparent alpha blending on embedded sprite
+0x080022D0	ALL	fn	SpriteSetPalette	(r0: pal_idx, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Selects active palette bank index on embedded sprite
+0x080022E8	ALL	fn	SpriteSetAnim	(r0: anim_idx, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets animation index on embedded sprite
+0x080022F4	ALL	fn	SpriteForceWhitePalette	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Applies solid white hit-flash palette override on embedded sprite
+0x08002360	ALL	fn	SpriteSetPriority	(r0: prio, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets OAM BG priority level on embedded sprite
 0x08002378	ALL	fn	SpriteHasShadow	r5=obj*	verified	docs/exe2/rom-map.md	Enables ground shadow bit (+0x03 |= 0x04, &= ~0x08) on embedded sprite
+0x08002390	ALL	fn	SpriteHideShadow	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Clears both ground-shadow and with-sprite bits (+0x03 &= ~0x0C), hiding part 0
+0x08002440	ALL	fn	SpriteNoMirrorFlip	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets no-mirror-flip flag (+0x16 |= 1) on embedded sprite (used by Auras and symmetric effects)
+0x08002468	ALL	fn	SpriteSetColorShader	(r0: rgb555, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Applies additive RGB555 color tint shader to embedded sprite palette
+0x08002484	ALL	fn	SpriteSetMosaic	(r0: mosaic, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets OAM mosaic effect flag on embedded sprite
+0x08002528	ALL	fn	SpriteSetFlip	(r0: flip_bits, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets horizontal/vertical flip bits on embedded sprite
 0x0800259C	ALL	fn	SpriteNoShadow	r5=obj*	verified	docs/exe2/rom-map.md	Sets with-sprite/no-ground-shadow bit (+0x03 |= 0x08, &= ~0x04) on embedded sprite
+0x080025B4	ALL	fn	SpriteSetHiddenParts	(r0: mask, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets per-part visibility bitmask on embedded sprite (used by Barrier/Aura numbers)
 0x08002738	ALL	fn	DecompressSpriteArchive	r5=slot	verified	docs/exe2/extract-map.md	Handles bit-31 LZ77 sprite archives with 4-byte uncompressed size header
 0x08002824	ALL	table	gPoolMasterConfigTables	u32[5][]	verified	docs/exe2/rom-map.md	Master spawn/free/update/render function tables for Object Pools 0..4
 0x08002B30	ALL	table	gPlayerObjJumpTable	u32[1]	verified	docs/exe2/rom-map.md	Pool 0 overworld player update jump table
@@ -354,6 +367,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080866C0	AE2E	fn	ChipAct03_Spreader	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Shotgun..Spreader, Bubbler..BubSprd, and HeatShot..HeatSprd handler (0c-23 muzzle, Atk02 prober, 15f lockout)
 0x0808678C	AE2E	fn	ChipAct04_ThrowBombsAndQuakes	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Throws MiniBomb..BigBomb (Atk03), Wrecker/CannBall (Atk05), and Quake1..3 (Atk04) on tick 7 (SFX 0x77, 60f lockout)
 0x08086880	AE2E	fn	ChipAct05_Sword	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Standard/Elemental/Life/Cust/Muramasa/Secret sword swing handler (Normal-Style gate on sub 6..8, spawns Atk06)
+0x08086908	AE2E	table	gSwordAttachmentTable	u32[19]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	ChipAct05_Sword held blade sprite words (0c-00, 0c-10, 0c-11, 0c-12; LifeSrd/Ftr/Kngt/Hero all use 0c-00)
+0x08086954	AE2E	table	gSwordSfxTable	u8[19]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	ChipAct05_Sword swing SFX table (0x75 standard/Ftr/Kngt/Hero, 0xD6 for LifeSrd1..3)
 0x080869C8	AE2E	fn	ChipAct06_StepSwrd	(r5: Actor*) -> void	verified	docs/exe2/chips.md	StepSwrd (Chip 32) & Shadow Charge Shot: warps +2 panels ahead (14-0e anim 2/3), swings 1x3 Atk06[1], warps back
 0x08086B1E	AE2E	fn	ChipAct07_Kunai	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Kunai1..3 handler (anim 54, SFX 0xF1, spawns Atk70 at y-1 and y+1 N panels ahead, 1f lockout)
 0x08086BAA	AE2E	fn	ChipAct08_Slasher	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Slasher (Chip 38) hold-A counter stance (SFX 0x109, 80f Atk9C aura, swings 1x3 Atk06[1] on intruder column)
@@ -453,6 +468,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A2588	AE2E	fn	Act52_2xHeroProtoMan	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 1 Actor 0x52: 2xHero PA ProtoMan partner actor (08-0d, synced 3-2-1 countdown and sword slash visuals)
 0x080A343C	AE2E	fn	Act54_NapalmMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x54: NapalmMn V1-V3 Navi summon (08-10); fires up to 5 shuffled Heat Atk8E shells across columns x+2*dir..x+4*dir
 0x080A4BBC	AE2E	fn	Act57_GospelSummon	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 1 Actor 0x57: FireGspl..WoodGspl (sub=0..3) and Darkness PA Gospel (sub=4, 3000 Null Break 7-panel breath)
+0x080A4C60	AE2E	table	gGospelColorShaderTable	u32[5]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Act57_Gospel RGB555 ColorShader table: Fire 0x0008, Aqua 0x2000, Elec 0x0108, Wood 0x0100, Darkness 0x0000
 0x080A518C	AE2E	fn	Act59_DarknessBass	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 1 Actor 0x59: Darkness PA Bass actor (08-12, 3-2-1 dive + 1x3 Atk 0x6B 3000 Null Break panel-breaking slam)
 0x080A566C	AE2E	fn	Act5A_GodStone	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x5A: GodStone monolith hole summon (0c-39); spawns Atk99/Atk9A falling boulders
 0x080A5858	AE2E	fn	Act5B_OldWood	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x5B: OldWood tree hole summon (0c-3c); erupts 100-dmg Atk97 WoodTowers across solid enemy panels
@@ -529,6 +545,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B72DC	AE2E	fn	Atk84_GateCannonBarrel	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x84: GateMan chest cannon barrel (10-57 anim 0); fires Atk0E at frame 30 with SFX 0x74
 0x080B75EC	AE2E	fn	Atk86_PrismCrystal	(r5: Attack*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Pool 3 Attack 0x86: Landed Prism crystal (10-34, 600f, HP=0xFFFF, relays incoming hits as Null hit_mod=0 to enemy-occupied 8-ring)
 0x080B7870	AE2E	fn	Atk87_PrismThrown	(r5: Attack*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Pool 3 Attack 0x87: Thrown Prism (0c-38, 30f arc + 6f settle) -> spawns Atk86 on solid panel (SFX 0x7E)
+0x080B7A6C	AE2E	table	gGaterCreatureTable	4B[8]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Atk88_GaterCreature sprite table {group, index, anim, flip}: 0c-09:0, 10-55:1, 10-39:0, 10-15:0, 10-38:13, 14-09:0, 10-33:0, 10-4f:0
 0x080B7A8C	AE2E	fn	Atk88_GaterCreature	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x88: Gater PA homing creature (8 random sprites @ 0x080B7A6C, 10 px/f, Mask 0x09)
 0x080B7C1C	AE2E	fn	Atk89_BgRedWavColumn	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x89: BgRedWav Heat wave cell (0c-35 anim 0, SFX 0xB3, 20f/panel, hit_mod=3, stops row on hit or hole)
 0x080B7DC0	AE2E	fn	Atk8A_FreezBom	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x8A: FreezBom 40f arc (0c-36) -> SFX 0x9C + 10-4a anim 0 -> 11f delay -> + cross 240f Freeze (hit_mod=0)
@@ -538,6 +555,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B85B4	AE2E	fn	Atk8E_NapalmShell	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x8E: Arcing Heat shell (10-5d, 3 px/f, SFX 0x76); chip mode breaks unoccupied panel via 0x0800859C
 0x080B8C40	AE2E	fn	Atk90_AntiElementSensor	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x90: Invisible AntiFire/AntiElec/AntiWatr element-bucket sensor triggering Dim 0x3A
 0x080B9564	AE2E	fn	Atk96_GospelBreath	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x96: Gospel 7-panel breath (10-60, byte5=1 Darkness PA uses Mask 0x0A Break, 180f)
+0x080B9618	AE2E	table	gGospelBreathPaletteTable	u8[5]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Atk96_GospelBreath palette index lookup [4, 2, 0, 1, 3] on sprite 10-60 anim 1
 0x080B9810	AE2E	fn	Atk97_TowerEruption	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x97: Elemental tower eruption (sub=4: OldWood 0c-0d WoodTower, SFX 0x9C)
 0x080B9A6C	AE2E	fn	Atk98_SummonHoleSeed	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x98: Falling seed (0c-0e, SFX 0x78) verifying unoccupied hole ahead for LavaDrag/GodStone/OldWood
 0x080B9B74	AE2E	fn	Atk99_GodStoneSpawner	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x99: GodStone portal/spawner (0c-3a) dropping random Atk9A boulders
@@ -549,7 +567,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080BC9A8	AE2E	fn	Eff1E_RollHeal	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 4 Effect 0x1E: Roll/BigHeart heal delivery (restores full max_hp when amount==0, bypasses AntiRecv)
 0x080BD64C	AE2E	table	gBarrierVisualTable	10x16B	verified	docs/exe2/notes/combat-and-auras.md	10-entry Barrier/Aura visual table (0c-04 Barrier, 0c-1c BblWrap, 0c-1d LeafShld, 0c-1a Auras + hidden_parts digit masks)
 0x080BD72C	AE2E	fn	Effect2A_BarrierVisual	r5=Effect*	verified	docs/exe2/notes/combat-and-auras.md	Barrier/Aura visual Effect (0x2A) reading gBarrierVisualTable at 0x080BD64C
-0x080BEF40	AE2E	fn	Eff3B_GtsShootTrail	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 4 Effect 0x3B: GtsShoot flying MegaMan aura trail (1c-39)
+0x080BEE80	AE2E	fn	Eff3B_GtsShootTrail	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Pool 4 Effect 0x3B: GtsShoot flying MegaMan aura trail (0c-21 anim 0, SpriteNoShadow)
+0x080BEF40	AE2E	fn	Eff3C_OverworldProp	((r5: obj*) -> void)	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Pool 4 Effect 0x3C: overworld sprite 1c-39 with map priority (not GtsShoot trail, which is Eff3B @ 0x080BEE80)
 0x080C2738	AE2E	fn	Eff5B_NaviSwapMegaMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 4 Effect 0x5B: MegaMan warp-out/warp-in visual clone during Navi dimming chips (helpers 0x080C8348 / 0x080C8386)
 0x080C3078	AE2E	table	gNaviDimParamTable	u8[2][]	verified	docs/exe2/chips.md	Maps ChipAct24 sub index to (dim_kind, dim_sub) pairs for Navi summons and Program Advances
 0x080C3100	AE2E	fn	ChipAct24_NaviSummons	(r5: obj*) -> void	verified	docs/exe2/chips.md	Player chip action family 24: reads gNaviDimParamTable[sub] and starts screen-dimming Navi summon via 0x08006B88
@@ -614,6 +633,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080C76A8	AE2E	fn	DimChip38_2xHero	((r5: dim*) -> void)	verified	docs/exe2/chips.md	gDimmingChipJumpTable[0x38]: 2xHero PA screen-dimming sequencer spawning Act51_2xHeroMegaMan + Act52_2xHeroProtoMan (bypasses AntiNavi)
 0x080C7800	AE2E	fn	DimChip39_ArmAntiTrap	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x39: Arms AntiFire/Elec/Watr/Dmg/Swrd/Navi/Recv overhead ???? trap
 0x080C78FC	AE2E	fn	DimChip3A_AntiElementPunish	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x3A: Triggered AntiFire/AntiElec/AntiWatr 200-dmg full-side 3x3 elemental punish
+0x080C7A47	AE2E	table	gAntiElementPunishSfxTable	u8[3]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Dim3A AntiFire/AntiElec/AntiWatr punish SFX table: [0xA9, 0xBB, 0xAE]
 0x080C7A4C	AE2E	fn	DimChip3B_NapalmMan	(r5: dim*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x3B: NapalmMn V1-V3 summon sequencer
 0x080C7B9C	AE2E	fn	DimChip3C_Poltergeist	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x3C: Poltrgst (260) sets gBattleState[+0x60] bit to hurl all field obstacles for 200 Null dmg
 0x080C7C88	AE2E	fn	DimChip3D_GospelBreath	(r5: dim*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x3D: FireGspl / AquaGspl / ElecGspl / WoodGspl summon sequencer
