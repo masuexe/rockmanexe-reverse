@@ -4,6 +4,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800DF4A	BRBE	fn	CancelSubmerged	r5=obj	verified	docs/exe5/rom-map.md	Zeroes timed submerged timer CollisionData+0x28 and clears flag1 bit 0x4 (SUBMERGED); does NOT clear sea-dive bit 0x80000000
 0x0800DF5A	BRBE	fn	TickSeaDive	r5=obj	verified	docs/exe5/rom-map.md	Updates sea-dive timer CollisionData+0x2C (0xFFFF while diving navi stands on sea) and sets flag1 0x80000000 unless flag1 & 0x00500C00
 0x0800DFC0	BRBE	fn	ClearSeaDive	r5=obj	verified	docs/exe5/rom-map.md	Zeroes sea-dive timer CollisionData+0x2C and clears flag1 bit 0x80000000; called from player deletion explode phase 0x080140D4
+0x0800EB58	BRBE	fn	MenuGetSpChipDamage	r0=chip_id	verified	-	Computes SP navi chip menu damage from save deletion times (0x02002670) via step table 0x0800EB9C and damage table 0x0801D27E
 0x0800FA3E	BRBE	fn	ChaosWeapon_DarkInvs	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	ShadowSoul Chaos Unison weapon: loads chip 0xBD (DarkInvs) via 0x0800FE78 with no use counter
 0x080136E0	BRBE	fn	UpdateAutoBattleDriveFlicker	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	White/gray 32-frame triangle-wave flicker when status 0x200 active and 1 <= AIData+0x36 <= 180 (0xB4)
 0x0801404C	BRBE	fn	PlayerDeletion_Begin	r5=obj	verified	docs/exe5/rom-map.md	Player deletion phase 0: removes collision, clears status links/barrier/charge, calls CancelSubmerged (0x0800DF4A), advances to phase 4
@@ -15,3 +16,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EF188	BRBE	fn	Action49_AutoBattleDriveEnd	r5=obj,r7=atk	verified	docs/exe5/notes/auto-battle-drive-duration.md	Drive expiry action (request 0x80000): clears 0x200, stands white 23f (image at 9), clears untouchable, grants 120f flash
 0x080EFE22	BRBE	fn	Action30_DarkMegaLastStand	r5=obj,r7=atk	verified	docs/exe5/notes/auto-battle-drive-duration.md	Evil MegaMan 1 HP survival (once/battle): fade out, 61f dark shade, StartAutoBattleDrive(720 / 0x2D0), fade in
 0x08104210	BRBE	fn	DarkMegaMan_Idle	r5=obj,r6=ai_ext	verified	docs/exe5/notes/auto-battle-drive-duration.md	Chaos Unison fail Dark MegaMan (AI 0x16) idle: initializes AIData+0x88=720 (0x2D0), leaves via action 7 at 0
+0x0812304C	BRBE	fn	MenuDrawChipDamage	r7=chip_data,r5=slot	verified	-	Folder/library chip damage draw: flags&0x10 (DS navis, RollSP, Muramasa, etc.) draws ??? (0xAAAA); else flags&2 calls 0x0800EB58 when damage>999
