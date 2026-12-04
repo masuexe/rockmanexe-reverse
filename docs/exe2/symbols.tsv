@@ -161,6 +161,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C18C	AE2J	fn	ApplyAtkPlusSupportChip	u16 support_id, u16 prev_id -> u16 bonus	verified	docs/exe2/notes/style-change-and-custom.md	Evaluates Atk+10/20/30, Navi+20/40, and Fire/Aqua/Wood/Elec+40 support bonuses
 0x0800C20C	AE2E	fn	CustomConfirmApplyGaiaSwrdSteal	(void) -> void	verified	docs/exe2/chips.md	Consumes non-PA chips (<272) queued after GaiaSwrd (0xFE) on Custom OK, adding eligible attack chips' base+plus damage
 0x0800C2D4	AE2E	fn	ApplyAtkPlusSupportChip	u16 support_id, u16 prev_id -> u16 bonus	verified	docs/exe2/notes/style-change-and-custom.md	Evaluates Atk+10/20/30, Navi+20/40, and Fire/Aqua/Wood/Elec+40 support bonuses
+0x0800C4B4	AE2J	fn	CustomDrawChipName	r0=text_id -> void	verified	docs/exe2/extract-map.md	Renders 8-cell Custom Screen chip name to VRAM 0x0600B700 (tiles 0x1B8..0x1C7) using DialogueFont (0x086973B0) at palette shift 0 in BG9
+0x0800C5FC	AE2E	fn	CustomDrawChipName	r0=text_id -> void	verified	docs/exe2/extract-map.md	Renders 8-cell Custom Screen chip name to VRAM 0x0600B700 (tiles 0x1B8..0x1C7) using DialogueFont (0x086965F0) at palette shift 0 in BG9
 0x0800CA08	AE2J	table	CustomEmblemSteps	16xu8	verified	docs/exe2/extract-map.md	16-step animation sequence for Custom Screen PET emblem (JP)
 0x0800CA48	AE2J	table	CustomEmblemFrames	4xptr	verified	docs/exe2/extract-map.md	4 pointers to 2x3 tilemaps for Custom Screen PET emblem (JP)
 0x0800CAD4	AE2J	table	CustomCursorTable	3xptr	verified	docs/exe2/extract-map.md	Custom Screen cursor corner tables [slot, OK, ADD] (JP)
