@@ -1,0 +1,3 @@
+addr	rom	kind	name	args_ret	status	note_ref	summary
+0x08010CE0	BR6E	fn	MenuGetSpChipBaseDamage	r0=chip_id	verified	-	Returns SP navi chip menu base damage from 0x08020E54 (step 10) for damage>=1001
+0x08119500	BR6E	fn	MenuDrawChipDamage	r7=chip_data,r5=slot	verified	-	Folder/library chip damage draw: flags&0x10 (Muramasa, NumbrBl) draws ???; else flags&2 evaluates SP damage when damage>1000
