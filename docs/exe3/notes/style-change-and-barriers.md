@@ -69,6 +69,21 @@
   - While submerged under Mole (`[coll+0x05] & 0x80` and `[obj+0x06] == 0`), MegaMan hides his own sprite via `Sprite_SetHiddenParts(0xFFFFFFFF)` (`0x080B5326..0x080B5328`) and spawns the underground hole (`Eff[0x0B][2]`, `14-12`), **without clearing `[obj+0x00] & 0x02`** (which stays set from `0x080B527C`).
   - Consequently, **under Mole the Barrier/Aura visual remains visible above the underground hole** (unlike Invis on the opponent's console `0x080B056C` or mercy/Invis visibility blink `0x080B52C2`, both of which clear `[obj+0x00] & 0x02` and therefore hide the barrier too).
 
+## 4c. Single-Channel Hit Registration: Invis / Flash / Shadow / Mole Protect Barriers & Auras (`0x03007020` / `0x080AD890`)
+
+- **Verified ROMs**: `A6BE`, `A3XE`, `A6BJ`, `A3XJ` (`0x03007020..0x0300712C` is byte-for-byte identical across all 4 versions; audit date: 2026-12-04).
+- **No unfiltered "raw" barrier channel (unlike EXE4–6)**:
+  - Pairwise tile collision (`0x080AF178`) invokes **only** `IwramCollisionHitRegister` (`0x03007020`) in both directions (`(r6, r7)` and `(r7, r6)`). There is no secondary unfiltered raw-damage accumulator (such as EXE4–6's `accumulate_raw` / `sub_3007692`).
+  - At the very start of `IwramCollisionHitRegister`, three symmetric body-state gates run before any flags or damage are recorded:
+    1. `0x030070C8` (**Flash / Invis**): tests `[coll+0x05] & 0x03` (`0x01` = mercy flash, `0x02` = Invis from `0x080B57DA` / `0x080B5270`) against opponent's pierce-invis bit `0x01` (`[atk+0x34] & 0x01`). If the target is flashing/invisible and the attack lacks bit `0x01`, `r0` (target hurtbox mask) is zeroed, causing `0x03007058` (`tst r2, r3; beq 0x030070C0`) to return immediately.
+    2. `0x030070EA` (**Shadow**): tests `[coll+0x05] & 0x20` against attack mask `0x28` (Sword/anti-Shadow). Non-matching attacks return early at `0x03007058`.
+    3. `0x0300710C` (**Mole / Underground**): tests `[coll+0x05] & 0x40` against attack mask `0x80` (anti-underground). Non-matching attacks return early at `0x03007058`.
+  - Because early return skips writing both the 5 element damage buckets (`[tgt+0x1A..+0x22]`) and hit flags (`[tgt+0x2C]`, including Wind strip bit `0x40`), `BattleMegaMan_ProcessDamageAndBarrier` (`0x080B4DB8`) and Enemy hit intake (`0x080AD476`) pass `total_dmg = 0` and `coll+0x2C & 0x40 == 0` into `BarrierHandler` (`0x080AD890`).
+- **Consequences**:
+  - **Non-piercing attacks while Invis (or Flash) do NOT damage plain Barriers (`Barrier`/`Barr100`/`Barr200`/`500Barr`/`FirstBarrier`), do NOT pop `BubbleWrap`, do NOT break Auras (`Aura`/`LifeAura`/`DarkAura`), and do NOT strip Barriers via Wind (`coll+0x2C & 0x40`)** — including `NrthWind` (`AtkObj 0x2C` `0x080DB404`, `CMT[0x25] = 0x80000044 / 0x40000044`, which lacks bit `0x01`).
+  - **Coexistence**: Applying Invis (`0x080B57DA`) clears only Invis/Flash/Shadow/Mole (`0x080B5832`) and preserves `coll+0x06`/`coll+0x16`; applying a Barrier/Aura (`0x080B117C`) writes `coll+0x06`/`coll+0x16` without clearing `coll+0x05`.
+  - **Panel effects (`Actor_ApplyPanelEffects` `0x080AF22A`)**: Lava (`0x1000`) explicitly checks `coll+0x05 & 0x03` (`0x080AF252..0x080AF258`) and skips Invis/Flash targets; Poison (`0x080B02AC`) adds to the barrier-bypassing drain bucket `[coll+0x24]` (not `0x1A..0x22`), so it bypasses both Invis and Barriers without damaging the Barrier.
+
 ## 5. Related Verified Combat Details (Style / Hit Timing)
 - **Guts Machine Gun**, **mercy white flash**, and **non-restarting flinch** were verified against `A6BE`.
 - **Charge Shot Timing (`0x080B4AE0..0x080B4B5C`, `0x080B5570`, `0x080B5980`)**:
