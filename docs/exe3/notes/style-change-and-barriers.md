@@ -71,5 +71,15 @@
 
 ## 5. Related Verified Combat Details (Style / Hit Timing)
 - **Guts Machine Gun**, **mercy white flash**, and **non-restarting flinch** were verified against `A6BE`.
+- **Charge Shot Timing (`0x080B4AE0..0x080B4B5C`, `0x080B5570`, `0x080B5980`)**:
+  - Charge hold counter `[player_sub+0x2A]` counts `0..10` (10 startup hold ticks returning early); on tick 11 spawns charge glow (`0x080EDFDE`) + SFX `0xB5` and performs the first `+rate` addition to `[player_sub+0x26]`.
+  - Full charge triggers when `(acc + 1) >> 16 != 0` (`acc >= 0xFFFF`), clamping to `0xFFFF` and playing SFX `0x149`.
+  - `ChargeSpeedTable` (`0x080B5980`, 5 elements × 5 `u16` Charge levels, total ticks = `10 + ceil(65535 / rate)`):
+    - Null (0) & Aqua (3): `[0x0147, 0x0181, 0x01D4, 0x0253, 0x0333]` = `[327, 385, 468, 595, 819]` → **`211, 181, 151, 121, 91`** ticks.
+    - Elec (1): `[0x00DA, 0x0106, 0x0138, 0x0181, 0x01F8]` = `[218, 262, 312, 385, 504]` → **`311, 261, 221, 181, 141`** ticks.
+    - Heat (2) & Wood (4): `[0x00FC, 0x0129, 0x016C, 0x01D4, 0x028F]` = `[252, 297, 364, 468, 655]` → **`271, 231, 191, 151, 111`** ticks.
+  - **Elec Style ZapRing (`0x080B1CB8`, `0x080D7190`, `0x080B5A0C`)**: Table `0x080D7190` pairs `(speed_px, status_id)`: `[0]` `(0x0A, 0x10)` (ZapRing1 & Elec Style charge shot after `[r5+0x61]=3->0`), `[1]` `(0x0E, 0x11)`, `[2]` `(0x12, 0x12)`, `[3..6]` `(0x08, 0x10)`. Paralyze duration table `0x080B5A0C`: `[90, 140, 190]` ticks, so Elec Style ZapRing inflicts **90t** paralyze (`0x10`).
+- **HeatArm Flamethrower Panel Highlights (`0x080D6FB4..0x080D7140`)**:
+  - `AttackObj_Flamethrower` disables collision on hit (`[coll+0x2C] != 0` at `0x080D7080..0x080D7086`) and calls `HighlightPanel(panel_x, panel_y)` (`0x0800B76C`) every update tick while `[coll+1] != 0` (`0x080D70B4..0x080D70C2`), lighting each flame segment's tile progressively as it chains forward.
 - **HUD & Custom Screen White vs Black versions** (`A6BE`/`A6BJ` vs `A3XE`/`A3XJ`):
   - Black/Blue (`A3XE`/`A3XJ`) uses green banner + gold-white text + orange digits, dark-gray HP/gauge frame palettes, monochrome Custom Screen frame palettes, and `A3XJ` pointed `<===>` banner endcaps.

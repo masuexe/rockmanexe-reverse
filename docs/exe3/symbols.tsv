@@ -124,6 +124,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080ADAC2	A6BE	fn	SpawnStatusOverlayEffect	r4=kind,r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Replaces [obj+0x84] and spawns EffectObj 0x16 (0x080EF5BC via 0x080EF6FA): r4=0 wood-vines 14-17 (flag 0x0800), r4=1 confuse stars 14-0F z+40 (flag 0x1000)
 0x080ADB04	A6BE	fn	Actor_HealOrAntiRecv	r0=amt,r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	If opponent AntiRecv trap 0x10 armed, instantly (non-dimming) deals 2*amt + SimpleFx 0x2011 pal0 + SFX 0x127 + 2 puffs
 0x080ADB80	A6BE	fn	ResolveHitSparkByElement	r0=def,r5=obj->u8	verified	docs/exe3/notes/standard-chips-audit-findings.md	Maps element 1..4 via 0x080ADB94 [0,3,4,5,6] (Elec/Fire/Aqua/Wood hit sparks)
+0x080ADC0C	A6BE	fn	StageGear_TakeDamage	r5=obj->i32	verified	docs/exe3/notes/netbattle-stages.md	Stage Gear damage handler: calls SpawnHitSpark (0x080AF36C, Guard clang SFX 0x112), sums damage, white flash + SFX 0x6F
 0x080ADC6C	A6BE	fn	Flag_TakeDamage	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Heavy Stage Flag damage handler: SpawnHitSpark, Lava 1-dmg burn + Grass/Ice/Holy panel mods, white flash + SFX 0x6F
 0x080AE9BC	A6BE	fn	UpdateCollisionPosAndPresent	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Sync collision coords and present hurtbox/hitbox
 0x080AF088	A6BE	table	HitReactionTableA	6 entries	verified	docs/exe3/rom-map.md	Hit modifier (0..=5) reaction lookup table
@@ -190,6 +191,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B542E	A6BE	fn	MegaMan_TickImmobilize	r5=obj	verified	docs/exe3/notes/sand-panels.md	Decrements obj+0x32 strictly by 1/tick (no button mashing) and clears IMMOBILIZED (obj+0x2E bit 0x08) at 0
 0x080B5478	A6BE	fn	BattleMegaMan_SyncBarrierVisual	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Spawns/destroys MegaMan barrier visual (0x080EE1D6) based on coll+0x06 and navi+0x40; runs during dimming
 0x080B5544	A6BE	fn	SelectChargeShot	-	verified	-	Selects charge shot honoring weapon bug 0x0C (RockCube/Bubble/Taunt) then WeaponLV/Style
+0x080B5570	A6BE	fn	GetChargeShotRate	r5=obj->u16	verified	docs/exe3/notes/style-change-and-barriers.md	Looks up per-tick buster charge increment from ChargeSpeedTable (0x080B5980) or SpecialChargeRates (0x080B55B0)
 0x080B55B0	A6BE	table	SpecialChargeRates	-	verified	-	Fixed charge rates for Shadow Invis and weapon bug Lv1-3 shots
 0x080B55B8	A6BE	fn	BattleMegaMan_HalveElementDamage	r5=obj	verified	docs/exe3/notes/timing-guard.md	Ceiling-halves all 6 element damage buckets (coll+0x1A..+0x24) via (d+1)>>1 into coll+0x18
 0x080B5700	A6BE	fn	CleanupPlayerAttachments	r5=obj	verified	docs/exe3/rom-map.md	Cleanup player weapon/effect attachments
@@ -200,6 +202,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B5846	A6BE	fn	BattleMegaMan_ClearShadowMole	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Clears Shadow/Mole without clearing Invis; called by Confuse and Immobilize
 0x080B5920	A6BE	fn	CheckTangoSupport	r5=obj->bool	verified	docs/exe3/notes/supports.md	Checks [ai+0x1E]==3 and hp <= max_hp >> 2 in idle, clears slot, dispatches Dimming[0x18] variant 2
 0x080B595C	A6BE	fn	CheckDarkHoleOrLicense	->bool	verified	docs/exe3/chips.md	Dark chip gate: checks active DarkHole on field or DarkLicense NC program (DarkAura/Bass/Bass+/Serenade)
+0x080B5980	A6BE	table	ChargeSpeedTable	u16[5][5]	verified	docs/exe3/notes/style-change-and-barriers.md	Element x ChargeLv1-5 charge rate table (Null/Aqua 327..819, Elec 218..504, Heat/Wood 252..655; total = 10 + ceil(65535/rate))
 0x080B59D4	A6BE	table	BusterRecoveryTable	5x8 u8	verified	docs/exe3/notes/buster-and-poison-trail.md	Buster recovery ticks indexed by (rapid << 3) + open_panels ({4,8,12,16,20,24} down to {2,4,6,8,10,12})
 0x080B5A0C	A6BE	table	StatusDurationTable	u8[]	verified	docs/exe3/notes/standard-chips-audit-findings.md	Indexed status duration table: [0..2]=90/140/190t Paralyze, [7..9]=120/180/240t Immobilize
 0x080B6790	A6BE	fn	Actor_FlashMan	r5=obj	verified	docs/exe3/chips.md	`sub=0`, `eff=0x06`, `param=0`; Dim `0x080F9099` -> Spawn `0x080B6A58` -> Actor `0x03` `0x080B6791`; Hitbox `0x080B6944` (`0x080D684C`, `r4=0x1F130385/84`, `r7=0x1000`); Paralyze `
@@ -222,7 +225,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080C7E6C	A6BE	fn	Actor_Magnum	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Actor 0x40 Magnum1-3: 3x reticle 10-41, 30t post-lock pause, Effect #5 puff, CMT[0x18] thrown Fire, BreakEmptyPanel
 0x080C8304	A6BE	fn	Actor_KingMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
 0x080C9B78	A6BE	fn	Actor_Punk	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
+0x080CA388	A6BE	fn	Punk_TeleportTarget	r5=obj->(col,ok)	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Actions 0x10/0x14 teleport scan: locates opponent body (0x10000000/0x20000000), steps 1 col back, scans row 2 allowing enemy panels
 0x080CA478	A3XE	fn	Punk_Move4TeleportTarget	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Move 4 teleport panel scan along row 2 using occupancy mask 0x0E000000
+0x080CA528	A6BE	fn	Punk_MoveDispatch	r5=obj	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk 5-move priority dispatch reading WrstBand ([r5+0xD]), back-center ([r5+0xE]), full-charge snapshot ([r5+0xF]), and Cmd1/Cmd2
 0x080CA590	A3XE	fn	Punk_PollCommand1	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Command 1 (B -> Back within 48t with same-frame fallthrough)
 0x080CA5C2	A3XE	fn	Punk_PollCommand2	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Command 2 (exclusive held Down -> Forward -> Down -> Forward within 48t)
 0x080CC7F0	A6BE	fn	Actor_MistMan	r5=obj	verified	docs/exe3/chips.md	`sub=54`, `eff=0x3D`, `param=0`; Dim `0x080FCEC9` -> Spawn `0x080CCA00` -> Actor `0x4E` `0x080CC7F1`; Ghost spawner `0x080CCA1C` -> `MistGhost` `0x85` `0x080E7ABD`; Hitbox `0x080E7
@@ -241,6 +246,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080D68A0	A6BE	table	ShockWavParamTable	12x4B	verified	docs/exe3/notes/standard-chips-audit-findings.md	ShockWave params {spr, anim, step_ticks}; row 4=Guard 14t/10t, rows 0xD..0xF=RockArm1-3 23/15/10t
 0x080D6C08	A6BE	table	MeteorRockParamTable	rows	verified	docs/exe3/chips.md	RndmMetr/HoleMetr/ShotMetr table; HoleMetr r7[5]=0 (does NOT crack/break panels)
 0x080D6E40	A6BE	fn	AttackObj_StageBoulder	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Atk 0x0B 500-HP immovable stage boulder (10-09, 100 dmg, SFX 0x95)
+0x080D6FB4	A6BE	fn	AttackObj_Flamethrower	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	HeatArm flame segment: chains 3 panels ahead, calls HighlightPanel (0x0800B76C) each tick while collision active, disarms on hit
 0x080D71A0	A6BE	table	Bunny_ZapRingParams	4x2B	verified	docs/exe3/notes/standard-chips-audit-findings.md	Bunny ZapRing speeds/statuses [8,0x10..0x12]: 8 px/t across all 4 tiers
 0x080D7A88	A6BE	table	CubeVariantTable	5x6B	verified	docs/exe3/notes/netbattle-stages.md	Atk 0x12 cube table (var 1 RockCube 200HP, var 2 MetalCube 500HP, var 3 IceCube 200HP Aqua SFX 0x125)
 0x080D8180	A6BE	fn	AttackObj16_RollHeart	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	RollHeart falling heal object (54t fall, raw-heals 30/50/80/300 HP; doubles 0x080B6F0C at 0x080D8252)
