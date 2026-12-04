@@ -1,0 +1,11 @@
+addr	rom	kind	name	args_ret	status	note_ref	summary
+0x0800DBE0	BRBE	fn	TickAutoBattleDriveTimer	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	Decrements AIData+0x36 by 1/frame when status 0x200 active and not dimmed/paused; raises request 0x80000 at 0
+0x0800FA3E	BRBE	fn	ChaosWeapon_DarkInvs	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	ShadowSoul Chaos Unison weapon: loads chip 0xBD (DarkInvs) via 0x0800FE78 with no use counter
+0x080136E0	BRBE	fn	UpdateAutoBattleDriveFlicker	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	White/gray 32-frame triangle-wave flicker when status 0x200 active and 1 <= AIData+0x36 <= 180 (0xB4)
+0x0802C03A	BRBE	fn	ClearAutoBattleAIState	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	Zeroes 64 bytes of auto-battle AI runtime state at AIData+0xF0
+0x0802C110	BRBE	fn	StartAutoBattleDrive	r0=ticks,r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	Sets AIData+0x36=r0, AIData+0xF0=1, and actor status flag 0x200 (NO_CHARGE)
+0x0802C126	BRBE	fn	StopAutoBattleDrive	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	Clears AIData+0x36, AIData+0xF0, and status flag 0x200; called on Soul Unison transform/revert and deletion
+0x080E22A8	BRBE	fn	Effect18_DarkInvs	r5=effect_obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	DarkInvs (0x0BD) dimming controller: 30f stand-in actor #9 then StartAutoBattleDrive(600 / 0x258) + untouchable
+0x080EF188	BRBE	fn	Action49_AutoBattleDriveEnd	r5=obj,r7=atk	verified	docs/exe5/notes/auto-battle-drive-duration.md	Drive expiry action (request 0x80000): clears 0x200, stands white 23f (image at 9), clears untouchable, grants 120f flash
+0x080EFE22	BRBE	fn	Action30_DarkMegaLastStand	r5=obj,r7=atk	verified	docs/exe5/notes/auto-battle-drive-duration.md	Evil MegaMan 1 HP survival (once/battle): fade out, 61f dark shade, StartAutoBattleDrive(720 / 0x2D0), fade in
+0x08104210	BRBE	fn	DarkMegaMan_Idle	r5=obj,r6=ai_ext	verified	docs/exe5/notes/auto-battle-drive-duration.md	Chaos Unison fail Dark MegaMan (AI 0x16) idle: initializes AIData+0x88=720 (0x2D0), leaves via action 7 at 0
