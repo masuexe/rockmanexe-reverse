@@ -33,9 +33,19 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 | :--- | :--- | :---: | :---: | :--- |
 | `0x00` | `14-00` | `0` | `29` | Standard explosion |
 | `0x01` | `14-01` | `0` | `16` | Small puff (white) |
-| `0x02` | `14-01` | `1` | `16` | Small puff (smoke) |
-| `0x0B` / `0x40` | `14-02` | `6` | `17` | Elec hit / paralyze spark |
-| `0x0F` | `14-04` | `0` | `26` | Cannon impact spark |
+| `0x02` | `14-01` | `1` | `16` | Small puff (smoke; PanlOut break puff) |
+| `0x03` | `14-02` | `0` | `6` | Uncharged Buster / plain hit spark (`Atk01[1]`) |
+| `0x04` | `14-03` | `0` | `12` | Spreader / half-charge burst (`Atk01[2]`, `Atk02[0]`) |
+| `0x05` | `14-03` | `1` | `12` | 5× Charged MegaBuster hit starburst (`Atk01[3]`, `Act51`) |
+| `0x06` / `0x2B` | `14-02` | `1` | `11` | Heavy / AreaGrab / Guard tink spark (`Atk09`, `0x0800122C`) |
+| `0x07` | `14-02` | `4` | `13` | Elec elemental hit spark (`0x08001216`: `elem 1 + 6`) |
+| `0x08` | `14-02` | `2` | `18` | Fire elemental hit spark (`0x08001216`: `elem 2 + 6`) |
+| `0x09` | `14-02` | `3` | `14` | Aqua elemental hit spark (`0x08001216`: `elem 3 + 6`) |
+| `0x0A` | `14-02` | `5` | `16` | Wood elemental hit spark (`0x08001216`: `elem 4 + 6`) |
+| `0x0B` / `0x40` | `14-02` | `6` | `17` | Paralyze / stun electric spark |
+| `0x0C` / `0x41` | `14-02` | `7` | `24` | Curse / trap `!` mark |
+| `0x0D` | `14-02` | `8` | `5` | Break / Shockwave / Hammer / PanlOut / Yo-Yo / CutMan impact spark |
+| `0x0F` | `14-04` | `0` | `26` | Cannon impact spark (`Atk01[0]`) |
 | `0x11` | `0c-01` | `1` | `28` | Cannon muzzle flash |
 | `0x12` | `0c-23` | `0` | `7` | Spreader / Bubbler muzzle flash |
 | `0x13` | `0c-05` | `0` | `16` | Recovery sparkle |

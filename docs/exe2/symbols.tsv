@@ -473,6 +473,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A566C	AE2E	fn	Act5A_GodStone	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x5A: GodStone monolith hole summon (0c-39); spawns Atk99/Atk9A falling boulders
 0x080A5858	AE2E	fn	Act5B_OldWood	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x5B: OldWood tree hole summon (0c-3c); erupts 100-dmg Atk97 WoodTowers across solid enemy panels
 0x080A5A6C	AE2E	fn	Atk00_WeaponAttachment	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x00: synced MegaMan weapon attachment sprite (spawner at 0x080A5B68)
+0x080A5B90	AE2E	table	gAtk01LinearShotTable	4B[7]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Atk01_LinearShot config table: [0] Cannon 0x0F, [1] Buster 1x 0x03, [2] Half 0x04, [3] Charged 5x 0x05 (14-03:a1), [6] Break 0x0D (14-02:a8)
 0x080A5BAC	AE2E	fn	Atk01_LinearShot	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x01: 1-panel/frame linear shot (config 0x080A5B90; sub=0 Cannon hit_mod=2, sub=5 Mindbndr 30 Null+Confuse)
 0x080A5CAC	AE2E	fn	Atk02_SpreaderShot	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x02: Shotgun..HeatSprd 1-panel/frame prober + Long/V/Cross/3x3 burst (hit_mod=0, FX table 0x080A5DFC)
 0x080A5E30	AE2E	fn	Atk03_StandardBomb	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x03: MiniBomb..BigBomb held 7f + 40f arc + 1x1/1x3/+/3x3 blast (0c-02, SFX 0x76, hit_mod=0)
