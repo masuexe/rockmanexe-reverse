@@ -1,7 +1,13 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800DBE0	BRBE	fn	TickAutoBattleDriveTimer	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	Decrements AIData+0x36 by 1/frame when status 0x200 active and not dimmed/paused; raises request 0x80000 at 0
+0x0800DEB2	BRBE	fn	UpdateDiveRipple	r5=obj	verified	docs/exe5/rom-map.md	Checks flag1 & 0x80000004 (sea-dive or submerged); hides navi and spawns/maintains Effect 0x3E dive ripple at CollisionData+0x50, else destroys it
+0x0800DF4A	BRBE	fn	CancelSubmerged	r5=obj	verified	docs/exe5/rom-map.md	Zeroes timed submerged timer CollisionData+0x28 and clears flag1 bit 0x4 (SUBMERGED); does NOT clear sea-dive bit 0x80000000
+0x0800DF5A	BRBE	fn	TickSeaDive	r5=obj	verified	docs/exe5/rom-map.md	Updates sea-dive timer CollisionData+0x2C (0xFFFF while diving navi stands on sea) and sets flag1 0x80000000 unless flag1 & 0x00500C00
+0x0800DFC0	BRBE	fn	ClearSeaDive	r5=obj	verified	docs/exe5/rom-map.md	Zeroes sea-dive timer CollisionData+0x2C and clears flag1 bit 0x80000000; called from player deletion explode phase 0x080140D4
 0x0800FA3E	BRBE	fn	ChaosWeapon_DarkInvs	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	ShadowSoul Chaos Unison weapon: loads chip 0xBD (DarkInvs) via 0x0800FE78 with no use counter
 0x080136E0	BRBE	fn	UpdateAutoBattleDriveFlicker	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	White/gray 32-frame triangle-wave flicker when status 0x200 active and 1 <= AIData+0x36 <= 180 (0xB4)
+0x0801404C	BRBE	fn	PlayerDeletion_Begin	r5=obj	verified	docs/exe5/rom-map.md	Player deletion phase 0: removes collision, clears status links/barrier/charge, calls CancelSubmerged (0x0800DF4A), advances to phase 4
+0x0801409E	BRBE	fn	PlayerDeletion_Explode	r5=obj	verified	docs/exe5/rom-map.md	Player deletion phase 4: when not dimmed, sets reaction anim, plays SFX 0x6C, spawns two deletion explosions, sets timer 0x15, calls ClearSeaDive (0x0800DFC0), advances to phase 8
 0x0802C03A	BRBE	fn	ClearAutoBattleAIState	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	Zeroes 64 bytes of auto-battle AI runtime state at AIData+0xF0
 0x0802C110	BRBE	fn	StartAutoBattleDrive	r0=ticks,r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	Sets AIData+0x36=r0, AIData+0xF0=1, and actor status flag 0x200 (NO_CHARGE)
 0x0802C126	BRBE	fn	StopAutoBattleDrive	r5=obj	verified	docs/exe5/notes/auto-battle-drive-duration.md	Clears AIData+0x36, AIData+0xF0, and status flag 0x200; called on Soul Unison transform/revert and deletion
