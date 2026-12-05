@@ -47,9 +47,18 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 - **GutsMan (`Act1C_GutsMan` `0x08093044`, `Atk39_GutsShockwave` `0x080ACD40`)**:
   - `Act1C_GutsMan` (`08-0c`, `SpriteHasShadow`, `flip = alliance ^ 1`) plays `anim 4` (`7`f appear) -> `anim 0` (`30`f) -> `anim 5` (`49`f punch, triggering waves + `SFX 0x7E` + `45`f shake at tick `25` / `0x19`) -> `15`f wait -> `anim 6` (`60`f post-punch flex).
   - `Atk39_GutsShockwave` (`10-00` `anim 1`, `21`t loop, `SpriteNoShadow`) passes **`flip = alliance ^ 1`** (`0x080ACDA4..0x080ACDAA`, `eor r0, r1`).
-- **ShadowMan (`Act20_ShadowManClone` `0x08093964`, `Atk3D_ShadowShuriken` `0x080AD494`) & BodyGrd (`Atk23_ShadowShuriken` `0x080A9A84`)**:
+- **ShadowMan (`Act20_ShadowManClone` `0x08093964`, `Atk3D_ShadowShuriken` `0x080AD494`) & BodyGrd (`Act4A` `0x080A0BB4`, `Atk23_ShadowShuriken` `0x080A9A84`)**:
   - `Act20_ShadowManClone` (`08-03`, `SpriteHasShadow`, `flip = alliance ^ 1`, `z = 48`) plays `anim 4` (`6`f appear) -> `anim 0` -> `anim 5` (throw) and spawns `Atk3D` `5`f later (`0x08093A8E`) with `SFX 0xB7`.
   - `Atk3D_ShadowShuriken` (`0x080AD5CE`) anchors directly at the **target panel `(tx, ty)` with `z = 0`** (NOT at ShadowMan's `z = 48` back-column panel), loads `10-1c` (`SpriteNoShadow`, `flip = alliance ^ 1`), stays hidden for `3`f (`timer 10 -> 7`), then reveals `anim 0` (whose built-in sprite parts fall diagonally from `(48, -92)` to `(-18, -26)` while Part 0 sits at `(-8, -4)` on ground) before embedding (`anim 1`, `30`f, `SFX 0x7B`). `Atk23` (`BodyGrd`) likewise passes `flip = 1 - alliance` (`0x080A9ACE`).
+  - `Act4A_BodyGuardShadowMan` (`08-03`) plays `anim 4` (`6`f appear) -> `anim 0` -> `anim 3` (`6`f vanish into ceiling with `SFX 0x91`) before raining `18` `Atk23` shurikens.
+- **Synced Multi-Part Navi Companions & Attack Animations**:
+  - `Act22_ToadMan` (`08-0a`, `0x08093DD4`): spawns `Atk3F` (`10-28` lilypad, `SpriteNoShadow`, `flip = alliance`, `dy = -1, dz = -1`, fixed `anim 0`); plays `anim 4` (`3`f appear) -> `anim 0` -> `anim 7` (`9`f) -> `anim 8` (singing loop) -> `anim 9` (`8`f).
+  - `Act38_ThunderMan` (`08-0b`, `0x0809B474`): spawns `Atk9B` (`10-44` cloud, `SpriteNoShadow`, `flip = alliance ^ 1`, `dy = -1, dz = -1`, mirrors `anim`); plays `anim 0` -> `anim 3` (`5`f) -> `anim 4` (lightning cast loop) -> `anim 5` (`5`f).
+  - `Act2A_SnakeMan` (`08-08`, `0x080965C8`): spawns `Atk40` (`10-21` pot, `SpriteHasShadow`, `flip = alliance ^ 1`, `dy = -1`, fixed `anim 0`); plays `anim 4` (`6`f appear) -> `anim 0` -> `anim 3` (`6`f duck) -> `anim 8` (`5`f emerge) -> `anim 9` (gatling loop) -> `anim 10` (`5`f retract).
+  - `Act54_NapalmMan` (`08-10`, `0x080A343C`): plays `anim 4` (`5`f appear) -> `anim 0` -> `anim 7` (`20`f aim) -> `anim 8` (`15`f shell launch, retriggered per shell).
+  - `Act3F_Bass` (`08-12`, `0x0809D984`) & `Act59_DarknessBass` (`0x080A518C`): spawn `Atk9D` (`10-46` cape, `SpriteNoShadow`, `flip = alliance ^ 1`, mirrors `anim`); `Act3F` plays `anim 4` (`4`f) -> `anim 0` -> `anim 5` (charge) -> `anim 7` (`15`f) -> `anim 8` (rapid-fire loop); `Act59` plays `anim 4` -> `anim 0` -> `anim 11` (swoop strike).
+  - `Act57_GospelSummon` (`08-07`, `0x080A4BBC`): spawns `3` `Atk92` body parts (`10-58/59/5a`, `SpriteNoShadow`, `flip = alliance ^ 1`, `dy/dz = -2/-3/-4`, mirroring `anim`, `palette`, and `color_shader`).
+  - `Act3C_PharaohMan` (`08-11`, `0x0809C78C`) & `Act47_PlanetMan` (`08-0f`, `0x0809FDE8`): use only `anim 0` (`54`t / `68`t looping hover) throughout their summon sequences.
 
 ## 3. Selected Verified `gEffect00SpriteTable` (`0x080BA1CC`) Entries
 
