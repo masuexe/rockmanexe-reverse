@@ -72,7 +72,10 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 - `0x86`: Overworld chatbox arrow blip (`ChatboxArrowFrameTable`); NOT used in battle (`Invis` uses `0x91`).
 - `0x92`: Appear / materialize / Invis-end / FreezeMan aura (`Act00`, `Act43`).
 - `0xA9` / `0xBB` / `0xAE`: `Dim3A` AntiFire / AntiElec / AntiWatr punish SFX (`0x080C7A47`).
+- `0xB5`: Buster charge start (`BusterChargeAndFireCheck`). EXE2 (`AE2E` and `AE2J`) has **no** separate full-charge completion chime (that chime was introduced in EXE3 as `0x149`).
+- `0xCC`: Mystery Data / GetData fanfare (`LoadLibraryMysteryPicture`); **not** Program Advance.
 - `0xD0`: `StoneBod` activation (`Dim1B` `0x080C51FC`).
+- `0xDF` / `0xE3`: Program Advance formation sequence in the Custom Screen PA handler (`AE2E` `0x0800B5AC` / `AE2J` `0x0800B46A` plays `0xE3` when flashing ingredient chip slots; `AE2E` `0x0800B6A0` / `AE2J` `0x0800B55E` plays `0xDF` when revealing the formed PA name).
 - `0x109`: `Slasher` hold and `AntiSwrd` counter chime (`ChipAct08`, `ChipAct36` `0x08089108`).
 - `0x10D`: `Spice` spore bloom (`Atk4E` `0x080AF0C8`).
 - `0x118`: `AntiElement` sensor trigger (`Atk90` `0x080B8C40`).
