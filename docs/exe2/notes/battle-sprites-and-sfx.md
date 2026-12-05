@@ -24,6 +24,14 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 - **ColorShader (`SpriteSetColorShader` `0x08002468`)**: `Act57_Gospel` (`0x080A4BBC`) tints `08-07` via additive RGB555 words at `0x080A4C60`:
   - Fire: `0x0008`, Aqua: `0x2000`, Elec: `0x0108`, Wood: `0x0100`, Darkness: `0x0000`.
 - **Gospel Breath (`Atk96` `0x080B9564`)**: Loads `10-60` with `SpriteNoShadow`, plays looping `anim 1` (`4` frames, `8` ticks), and selects palette via `0x080B9618` (`pal 0` Fire orange, `pal 1` Aqua ice-blue, `pal 2` Elec yellow, `pal 3` Wood green, `pal 4` Darkness purple).
+- **Barrier vs Aura Depth Ordering (`Effect2A_BarrierVisual` `0x080BD72C`, `gBarrierVisualTable` `0x080BD64C`)**:
+  - Battle draw order (`0x08003F6C..0x08003F78`) queues Pool 1 (`0x08002F38`) before Pool 4 (`0x080036A0`), and OAM bucket insertion (`0x0801C9FC..0x0801CA2A`) pushes parts LIFO to the bucket head (lower OAM index = in front).
+  - Rows `0..3` (`0c-04` Barrier, `0c-1c` BblWrap, `0c-1d` LeafShld): `+0x03 = 0`, `+0x06 = 0` -> `y = owner.y`, `z = owner.z` (drawn **in front of** MegaMan).
+  - Rows `4..10` (`0c-1a` Elemental Auras & `LifeAur1..3`): `+0x03 = -4`, `+0x06 = 1` -> `0x080BD7C8..0x080BD7D2` executes `y -= 1; z += 1`, giving `y = owner.y - 1`, `z = owner.z - 3` (drawn **behind** MegaMan).
+  - `0x080BD7FC..0x080BD80E` mirrors bit `0x02` (`VISIBLE`) from `owner` to the barrier effect.
+- **Horizontal Flip Polarity (`SpriteSetFlip` `0x0800252A`)**:
+  - `08-*` boss Navis face left in their archives and pass `alliance ^ 1`.
+  - Right-facing archives pass `alliance` directly (no XOR): `00-00` MegaMan (`0x08085024`, `0x080A1F3A`, `0x080B833C`), `10-2d` Roll (`0x080AC97E`), `0c-2f` CrsShld (`0x080AF220`), `0c-30` FireRat (`0x080B54BE`), `0c-32` Sensor (`0x080B6244`), `10-24` Needle (`0x080A9CC4`), `10-32` PharaohRatton (`0x080B0178`), `10-47` BassExplosion (`0x080B36A2`), `10-55` GateSoldier (`0x080B6B4C`), `10-57` GatePortal (`0x080B732C`), `10-5d` NapalmShell (`0x080B85E8`), and `Atk1D` BoxingGlove (`0x080A8EE2`).
 
 ## 3. Selected Verified `gEffect00SpriteTable` (`0x080BA1CC`) Entries
 
