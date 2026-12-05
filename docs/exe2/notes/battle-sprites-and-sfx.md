@@ -40,6 +40,16 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 - **Wind / Fan Box (`Atk2D_WindBox` `0x080AAE64` + `Eff 0x1C` `0x080BC64E` + `Atk2A_AirGust` `0x080AAA38`)**:
   - `Atk2D_WindBox` (`04-23`, pal `0` Wind / `1` Fan, `flip = alliance ^ 1`) starts on `anim 0`, plays `SFX 0xEF`, spawns `Eff 0x1C` (`sub = 1`, `0x080BC648[1]` = `10-2c` airflow cone, `anim 0` 18f loop, `SpriteNoShadow`, `flip = alliance ^ 1`) attached to the box, then switches to `anim 1` and cycles rows `3 -> 2 -> 1` every `12`f.
   - `0x080AB068` (`0x080AB0C4` mask table `[0x20, 0x00, 0x00, 0x20]`) spawns `Atk2A_AirGust` (`10-31`, `anim 0`, `SpriteNoShadow`, `flip = alliance`, `z = 0`, `10.0 px/f`) **only** on the opponent's area (front-most enemy panel for `Wind`; farthest unobstructed enemy panel for `Fan`).
+- **HeatMan (`Act30_HeatMan` `0x08098D34`, `Atk50_HeatManBackFlame` `0x080AF374`, `Atk53_HeatManFlamePillar` `0x080AFA08`)**:
+  - `Act30_HeatMan` (`08-09`, `SpriteHasShadow`, `flip = alliance ^ 1`) spawns `Atk50_HeatManBackFlame` (`10-17`, `SpriteNoShadow`, `flip = alliance ^ 1`) in init (`0x08098D84`); `Atk50` mirrors HeatMan's `visible`, `(x, y, z)`, and `anim` every frame (`anim 0` 10t loop idle flame, `anim 3` 86t attack flame).
+  - During attack (`0x08098E60`), HeatMan plays `anim 3` (`86`t), spawns `Atk53` at tick `17` (`0x11`) on `(x + dir, y)`, returns to `anim 0` once `anim 3` completes, and holds `50`f (`0x32`).
+  - `Atk53_HeatManFlamePillar` (`10-18`, `SpriteHasShadow`, `flip = 1 - alliance`, `SFX 0x80`) cycles `anim 0` (`3`f rise) -> `anim 1` (`50`f burn) -> `anim 2` (`3`f shrink), propagating `1 -> 3 -> 3` every `10`f across solid panels.
+- **GutsMan (`Act1C_GutsMan` `0x08093044`, `Atk39_GutsShockwave` `0x080ACD40`)**:
+  - `Act1C_GutsMan` (`08-0c`, `SpriteHasShadow`, `flip = alliance ^ 1`) plays `anim 4` (`7`f appear) -> `anim 0` (`30`f) -> `anim 5` (`49`f punch, triggering waves + `SFX 0x7E` + `45`f shake at tick `25` / `0x19`) -> `15`f wait -> `anim 6` (`60`f post-punch flex).
+  - `Atk39_GutsShockwave` (`10-00` `anim 1`, `21`t loop, `SpriteNoShadow`) passes **`flip = alliance ^ 1`** (`0x080ACDA4..0x080ACDAA`, `eor r0, r1`).
+- **ShadowMan (`Act20_ShadowManClone` `0x08093964`, `Atk3D_ShadowShuriken` `0x080AD494`) & BodyGrd (`Atk23_ShadowShuriken` `0x080A9A84`)**:
+  - `Act20_ShadowManClone` (`08-03`, `SpriteHasShadow`, `flip = alliance ^ 1`, `z = 48`) plays `anim 4` (`6`f appear) -> `anim 0` -> `anim 5` (throw) and spawns `Atk3D` `5`f later (`0x08093A8E`) with `SFX 0xB7`.
+  - `Atk3D_ShadowShuriken` (`0x080AD5CE`) anchors directly at the **target panel `(tx, ty)` with `z = 0`** (NOT at ShadowMan's `z = 48` back-column panel), loads `10-1c` (`SpriteNoShadow`, `flip = alliance ^ 1`), stays hidden for `3`f (`timer 10 -> 7`), then reveals `anim 0` (whose built-in sprite parts fall diagonally from `(48, -92)` to `(-18, -26)` while Part 0 sits at `(-8, -4)` on ground) before embedding (`anim 1`, `30`f, `SFX 0x7B`). `Atk23` (`BodyGrd`) likewise passes `flip = 1 - alliance` (`0x080A9ACE`).
 
 ## 3. Selected Verified `gEffect00SpriteTable` (`0x080BA1CC`) Entries
 
