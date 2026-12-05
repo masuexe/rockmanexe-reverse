@@ -37,6 +37,9 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
   - `Atk82_GateManSoldier` (`10-55`, `flip = 1 - alliance`): Phase 0 plays `anim 0` (`32`f jump-out, `SpriteNoShadow`, `SFX 0x81` at tick `16`) stationary on GateMan's panel; Phase 1 switches to `anim 1` (`SpriteHasShadow`) and marches at `4.0 px/f` (`0x04_0000`, `0x080B6CF8 + sub*4` for chip `sub = 3..5`).
   - `Act4E_GaterGateMan` + `Act4F_GaterMegaMan`: `3` synced waves (`3 × 3 = 9` creatures). Each wave, MegaMan (`00-00`) plays `anim 40` (`0x28`, `30`f push pose) and signals GateMan at tick `5`; GateMan opens chest (`anim 5`, `8`f, `SFX 0x113`), spawns `3` `Atk88` creatures `4`f apart, holds `10`f, closes chest (`anim 7`, `8`f), and returns to `anim 0`.
   - `Atk88_GaterCreature` (`0x080B7A6C` table): entry `0` (`0c-09:0`) has `flip_xor = 0`, entries `1..7` (`10-55:1`, `10-39:0`, `10-15:0`, `10-38:13`, `14-09:0`, `10-33:0`, `10-4f:0`) have `flip_xor = 1`. Velocity is normalized 2D Euclidean `10.0 px/f` (`0x000A0000`) via `atan2` (`0x08000DA0`) + `(cos, sin)` (`0x08000DE4`).
+- **Wind / Fan Box (`Atk2D_WindBox` `0x080AAE64` + `Eff 0x1C` `0x080BC64E` + `Atk2A_AirGust` `0x080AAA38`)**:
+  - `Atk2D_WindBox` (`04-23`, pal `0` Wind / `1` Fan, `flip = alliance ^ 1`) starts on `anim 0`, plays `SFX 0xEF`, spawns `Eff 0x1C` (`sub = 1`, `0x080BC648[1]` = `10-2c` airflow cone, `anim 0` 18f loop, `SpriteNoShadow`, `flip = alliance ^ 1`) attached to the box, then switches to `anim 1` and cycles rows `3 -> 2 -> 1` every `12`f.
+  - `0x080AB068` (`0x080AB0C4` mask table `[0x20, 0x00, 0x00, 0x20]`) spawns `Atk2A_AirGust` (`10-31`, `anim 0`, `SpriteNoShadow`, `flip = alliance`, `z = 0`, `10.0 px/f`) **only** on the opponent's area (front-most enemy panel for `Wind`; farthest unobstructed enemy panel for `Fan`).
 
 ## 3. Selected Verified `gEffect00SpriteTable` (`0x080BA1CC`) Entries
 
