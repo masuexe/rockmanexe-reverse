@@ -13,6 +13,10 @@ Verified against Rockman EXE 3 / Mega Man Battle Network 3 Blue US (`A6BE`).
   - Consequently, if the player held `B` to charge before opening the Custom Screen and released `B` while in Custom or during the Turn Start banner, the `B` release edge (`[r7+0x24] & 0x02`) is computed on the **first active Fighting tick** rather than being swallowed during the banner.
 - **`0x080B4B66` -> `0x080B46B4` (`NaviReadBattleButtons`)**:
   - Tests `[r7+0x24] & 0x02` (B released) and sets `[r5+0x64] |= 0x80`, triggering Buster (`0x1`) or Charged Shot (`0x5` when `[r7+0x26] == 0xFFFF`) on the first frame of the new turn.
+- **Dimming / TimeFreeze (`0x08006BBE`, Fight State `0xC`)**:
+  - Entering TimeFreeze (`0x08006B44..0x08006B5E`) clears the dimmed pad buffer via `0x08007094` and switches `BattleFightStateMachine` to State `0xC` (`0x08006BBE`).
+  - Every dimmed tick in State `0xC` calls **only** `0x080070A4` (`UpdateBattleActorDimmedPads`, writing `[+0x3C/+0x3E]`) and does **not** call `0x0800703C` (`UpdateBattleActorPads`), leaving the main actor pad (`[+0x20/+0x22/+0x24]`) frozen at its pre-dimming held state.
+  - Thus, releasing `B` during an opponent's dimming chip produces a `B` release edge on the first tick after undimming (firing Charged Shot or Buster), identical to EXE2 (`AE2E 0x0800634A`) and unlike EXE4–6 (`BR6E 0x08012DFC`, which updates both main and dimmed pads every tick while dimmed so releasing `B` cancels charge silently).
 
 ## 2. Wind / Fan Push Bits vs. Physical Obstacle Push Bits
 

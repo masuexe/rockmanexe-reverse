@@ -44,7 +44,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800590C	A6BE	fn	BattleInit	-	verified	docs/exe3/rom-map.md	Battle initialization (round start ret at 0x080059A8 US / 0x0800593C JP)
 0x08005A32	A6BE	fn	StageActorListSpawner	r6=list	verified	docs/exe3/notes/netbattle-stages.md	Spawns stage actor list entries (types 0x00..0x0B via jump table 0x08005A58)
 0x080069DC	A6BE	fn	BattleFightStateMachine	-	verified	docs/exe3/notes/battle-input-and-wind-push.md	Fight phase state machine; Turn Start banner skips UpdateBattleActorPads until unpause at sub 0xC
+0x08006BBE	A6BE	fn	BattleFightState_TimeFreeze	-	verified	docs/exe3/notes/battle-input-and-wind-push.md	Fight state 0xC (dimmed): updates dimmed pads only (0x080070A4), leaving main actor pads frozen until undim
 0x0800703C	A6BE	fn	UpdateBattleActorPads	-	verified	docs/exe3/notes/battle-input-and-wind-push.md	Refreshes battle actor pad held/pressed/released bitmasks ([+0x20/+0x22/+0x24])
+0x080070A4	A6BE	fn	UpdateBattleActorDimmedPads	-	verified	docs/exe3/notes/battle-input-and-wind-push.md	Refreshes dimmed-screen actor pad buffers ([+0x3C/+0x3E]) during TimeFreeze
 0x080072B8	A6BE	fn	GetStyleByte	-	verified	docs/exe3/rom-map.md	Style byte accessor packed as (style_type << 3) | element
 0x08007558	A6BE	fn	BugStyleBattleInit	-	verified	docs/exe3/notes/bug-style-and-navicust.md	Bug Style battle-start perk/bug roller (2 positive + 1 negative, clears prior NC bugs at 0x08007578..86, 32f drain mask 0x1F at 0x080075B6/BC)
 0x080076EA	A6BE	fn	CheckVirusBreederStatus	-	verified	docs/exe3/chips.md	Checks Virus Breeder capture state for Virus Dimming chips (fam 0x1F)
