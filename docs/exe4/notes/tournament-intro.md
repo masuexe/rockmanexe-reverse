@@ -76,4 +76,15 @@ In the battle intro state (`0x08007464`):
 ## Notes
 - Battle RNG (`RNG2`) is never called by any tournament intro variant; only visual `RNG1` (`0x02001790`) is used.
 - `BLDCNT = 0x0094` targets only `BG2` (panels) and `OBJ` (Navis/objects), leaving the backdrop black while the stage materializes in white, then fading the real battle background in smoothly from black behind the arena.
-- While `intro_bits & 0x01 == 0`, the tournament Navi silhouette routine (`0x0800FD80`) hides each Navi's normal sprite (`flags &= ~2`) and renders its OAM parts using the solid-green silhouette palette (`0x080E1C30`, `0x03E0`) via `0x080078A8` (`r2 = 2`), so both Navis are revealed as neon-green holograms behind the HBlank scanline bars before flashing into full color during Variant `0`.
+
+## Navi Entry Silhouette Routine (`0x0800FCAC..0x0800FDFE`)
+In player Action `0` (`0x0800FCAC`), when `BattleSettings[+0x6] & 0x20 != 0`, execution branches to `0x0800FCDE` (3-phase jump table at `0x0800FCF0`):
+1. **Phase `0` (`0x0800FCFC`, `TournamentNaviSilhouetteInit`)**:
+   - Clears `obj.flags &= ~0x02` (hiding the normal live Navi sprite).
+   - Calls `0x080019D0` once at battle start to snapshot the Navi's static frame-0 OAM parts into the buffer stored at `[obj + 0x4C]` (`count` in `[obj + 0x0C]`), and DMA-copies its tiles into the silhouette OBJ buffer (`0x02037810`).
+   - Immediately submits the static OAM parts via `0x080078A8` (`r2 = 2`, solid green palette `0x080E1C30`) and sets `phase = 4`.
+2. **Phase `4` (`0x0800FD80`, `TournamentNaviSilhouetteUpdate`)**:
+   - While `intro_bits & 0x01 == 0`: keeps `obj.flags &= ~0x02` and re-submits the exact frozen frame-0 OAM snapshot from `[obj + 0x4C]` with solid green palette `0x080E1C30` — Navis do **not** animate, blink, or display barriers/overlays during the scanline and grid phases.
+   - Once `intro_bits & 0x01 != 0` (start of Variant `0` flash): advances to `phase = 8` (allowing the normal live sprite to materialize).
+3. **Phase `8` (`0x0800FDB0`, `TournamentNaviEntryWait`)**:
+   - Waits for `intro_bits & 0x02 != 0`, initializes the opponent HP display if applicable, and transitions to Action `1` (`phase = 0`).
