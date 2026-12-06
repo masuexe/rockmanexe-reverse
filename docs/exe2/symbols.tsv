@@ -24,6 +24,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08000578	ALL	fn	SoundInit	-	verified	docs/exe2/extract-map.md	Initializes M4A sound engine and applies sound mode 0x0093D400
 0x08000598	ALL	fn	PlaySFX	(r0: sfx_id) -> void	verified	docs/exe2/rom-map.md	Plays sound effect ID r0
 0x080005A8	ALL	fn	PlayMusic	(r0: bgm_id) -> void	verified	docs/exe2/rom-map.md	Starts background music track ID r0
+0x08000E1A	AE2E	fn	ObjectUpdateSprite	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Loads/inits sprite anim on change, else advances step unless object flags skip updates
+0x08000E5C	AE2E	fn	ObjectUpdateSpriteAlways	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Loads/inits sprite anim on change and advances sprite step unconditionally
+0x08000E7C	AE2E	fn	ObjectUpdateSpriteDimmed	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Loads/inits sprite anim on change, else steps sprite while flags & 0x5 is clear
+0x08000EA8	AE2E	fn	ObjectUpdateSpriteIfMoving	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Loads/inits sprite anim on change, else steps sprite while obj+0x09 state byte is non-zero
+0x08001034	AE2E	fn	SpawnRegionEffect00	(r0: x, r1: y, r2: z, r3: region, r4: alliance) -> void	verified	docs/exe2/chips.md	Spawns Pool 4 Effect 0x00 over panels in collision region r3 via gCollisionRegionPointerTable
 0x08001164	AE2E	fn	BattleFlagSetBit	(r0: bit) -> void	verified	docs/exe2/chips.md	Sets (1 << r0) in gBattleState[+0x60] (bits 0x1A/0x1B trigger Poltrgst obstacle levitation)
 0x08001174	AE2E	fn	BattleFlagTestBit	(r0: bit) -> u32	verified	docs/exe2/chips.md	Tests (1 << r0) against (gBattleState[+0x60] | gBattleState[+0x64])
 0x08001218	ALL	fn	SpawnHitSparkOrGuardTink	(r0: fx_id, r3: z_off, r5: atk_obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns hit spark or Guard Tink spark (0x2B + SFX 0x112 when blocked by col+0x05 & 0x04)
@@ -40,6 +45,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080022D0	ALL	fn	SpriteSetPalette	(r0: pal_idx, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Selects active palette bank index on embedded sprite
 0x080022E8	ALL	fn	SpriteSetAnim	(r0: anim_idx, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets animation index on embedded sprite
 0x080022F4	ALL	fn	SpriteForceWhitePalette	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Applies solid white hit-flash palette override on embedded sprite
+0x080022F8	AE2E	fn	SpriteForceYellowPalette	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Applies solid yellow palette override nibble (0xE0) on embedded sprite via 0x080022FA
+0x080022FA	AE2E	fn	SpriteSetColorOverrideNibble	(r1: nibble_hi, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Writes 0xF0 palette override nibble on embedded sprite+0x15 (white 0xF0, yellow 0xE0)
+0x08002310	AE2E	fn	SpriteGetColorOverride	(r0: obj*) -> u8	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Reads embedded sprite+0x15 & 0xF0 palette override nibble into r1
+0x08002320	AE2E	fn	SpriteClearColorOverride	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Clears embedded sprite+0x15 & 0xF0 palette override nibble
 0x08002360	ALL	fn	SpriteSetPriority	(r0: prio, r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets OAM BG priority level on embedded sprite
 0x08002378	ALL	fn	SpriteHasShadow	r5=obj*	verified	docs/exe2/rom-map.md	Enables ground shadow bit (+0x03 |= 0x04, &= ~0x08) on embedded sprite
 0x08002390	ALL	fn	SpriteHideShadow	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Clears both ground-shadow and with-sprite bits (+0x03 &= ~0x0C), hiding part 0
@@ -139,6 +148,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080086D8	AE2E	fn	StartBrokenPanelRegenTimer	(r0: idx) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initializes broken panel timer at 0x0200EEA0 to 1800 frames (30.0s)
 0x08008B8C	AE2E	fn	FindFrontmostEnemyFreeColumnPanels	(r0: side, r7: out*) -> u32	verified	docs/exe2/chips.md	Scans opponent columns front-to-back for the first column with unoccupied solid panels (used by TimeBom1..3 & TimeBom+)
 0x08008CAC	AE2J	table	PanelPatternTable	stride 24 B	verified	docs/exe2/extract-map.md	3x8 panel type pattern table written to 0x0200ECA0 (JP)
+0x08008D46	AE2E	fn	PanelFlagCheck	(r0: x, r1: y, r2: req, r3: forbid) -> bool	verified	docs/exe2/chips.md	Returns 1 if GetPanelFlags(x, y) is non-zero with (flags & forbid)==0 and (flags & req)==req
 0x08008D8A	AE2E	fn	IsObjPanelSolid	(r5: obj*) -> u32	verified	docs/exe2/chips.md	Returns GetPanelFlags(obj.panel_x, obj.panel_y) & 0x10 (non-zero when solid, 0 when hole)
 0x08008DEC	AE2E	table	PanelPatternTable	stride 24 B	verified	docs/exe2/extract-map.md	3x8 panel type pattern table written to 0x0200ECA0 (cols 1..6 = 6x3 grid)
 0x08009B04	AE2J	table	NetBattleEncounterTable	64xptr	verified	docs/exe2/rom-map.md	64-entry NetBattle arena encounter pointer table (JP)
@@ -278,7 +288,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080834FE	AE2E	fn	BarrierDamageCheck	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Resolves Barrier/Aura damage absorption (state 4 = 1-hit Barrier used by Shield/HubStyle FirstBarrier)
 0x08083510	AE2E	table	gBarrierAndAuraHandlerTable	u32[11]	verified	docs/exe2/notes/combat-and-auras.md	Jump table for Barrier, BblWrap, LeafShld, Aqua/Fire/Wood/ElecAura, and LifeAur1..3
 0x080836F0	AE2E	fn	ActorCanMoveCheck	(r5: Actor*) -> bool	verified	docs/exe2/notes/combat-and-collision.md	Returns 0 when status_flags & 0x420A != 0 (including 0x4000 StoneBod)
-0x08083788	AE2E	fn	ActorSpawnStatusVisual	(r4: idx, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Pool 4 Effect 0x0C status visual (0=Ice 10-0e, 1=Blind 14-0b, 2=Confuse 14-15) from 0x080BB698
+0x08083788	AE2E	fn	ActorSpawnStatusVisual	(r4: idx, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Pool 4 Effect 0x0D (0x080BB630) status visual (0=Ice 10-0e anim 4, 1=Blind 14-0b, 2=Confuse 14-15) from 0x080BB698 (0x0C is shatter debris)
 0x080837CA	AE2E	fn	HealOrTriggerAntiRecv	r0=amount,r5=mm*	verified	docs/exe2/notes/combat-and-auras.md	Used by Recov10..300: heals r0 (+0c-05 FX + SFX 0x72) or triggers opponent AntiRecv in real-time for 2*r0 HP damage (+SFX 0x127)
 0x08083C2C	AE2J	fn	CollisionAllocSlot	(r5: obj*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Allocates a 0x40-byte slot in gCollisionPool (0x02007F20) and links obj+0x50
 0x08083C68	AE2J	fn	CollisionFreeSlot	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Marks obj's collision slot for release
@@ -306,6 +316,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080844A8	AE2E	table	gNegativeRegionFilterTable	0x08 B[9]	verified	docs/exe2/notes/combat-and-auras.md	Panel-flag (require, forbid) filters for whole-field collision codes 0x80..0x88 (0x81/0x82 side turf, 0x87/0x88 solid side turf)
 0x080844F0	AE2E	table	gCollisionMaskTable	u32[2][]	verified	docs/exe2/chips.md	Per-side self/vulnerability bitmask table indexed by (row*2+side) (0x09=Dim, 0x0F=Paralyze, 0x10=IceFreeze, 0x30=Dim+Paralyze, 0x31=Dim+Break+Confuse, 0x32=Dim+Break+Blind, 0x33=Dim+Bubble, 0x34=Dim+Sword)
 0x08084760	AE2E	fn	ObstacleRegisterClass0	r0=side,r5=obj*	verified	docs/exe2/notes/combat-and-auras.md	Registers object in 2-slot per-side FIFO registry (RockCube, Guardian, Mine)
+0x080847B8	AE2E	fn	ObstacleHitIntake	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Registers obstacle on grid, applies damage/flash/SFX 0x6F, and routes to destroy (0x10) or Poltrgst (0x08)
+0x08084878	AE2E	fn	ObstacleHitIntakeNoCrushCheck	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Registers obstacle on grid and processes hit/Poltrgst intake skipping solidity/crush test
+0x08084A40	AE2E	fn	ObstacleLavaIgniteCheck	(r5: obj*, r7: col*) -> void	verified	docs/exe2/chips.md	Checks undimmed obstacle over Lava (0x1000) to spawn Eff 0x08 and inject 1 Fire damage + hit_mod=3
 0x08084AD4	AE2E	fn	ObstacleTickLifetimeAndPoltrgst	(r5: obj*) -> void	verified	docs/exe2/chips.md	Ticks obstacle lifetime timer (+0x20), final 180f blink, and Poltrgst levitation/throw state machine
 0x08084D10	AE2J	fn	BattlePoisonOverlayUpdate	(void) -> void	verified	docs/exe2/notes/combat-and-auras.md	Shifts gPanelOverlayGrid and marks 0x80 on all Poison panels (flag 0x0100) every 6 frames
 0x08084D20	AE2E	fn	ObstaclePoltrgstStateUpdate	(r5: obj*) -> void	verified	docs/exe2/chips.md	Levitates obstacle (32f rise, SFX 0x93), shakes 30f, and hurls onto opposing actor panel for 200 Null dmg
@@ -373,6 +386,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08086880	AE2E	fn	ChipAct05_Sword	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Standard/Elemental/Life/Cust/Muramasa/Secret sword swing handler (Normal-Style gate on sub 6..8, spawns Atk06)
 0x08086908	AE2E	table	gSwordAttachmentTable	u32[19]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	ChipAct05_Sword held blade sprite words (0c-00, 0c-10, 0c-11, 0c-12; LifeSrd/Ftr/Kngt/Hero all use 0c-00)
 0x08086954	AE2E	table	gSwordSfxTable	u8[19]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	ChipAct05_Sword swing SFX table (0x75 standard/Ftr/Kngt/Hero, 0xD6 for LifeSrd1..3)
+0x08086967	AE2E	table	gSwordNormalOnlyTable	u8[19]	verified	docs/exe2/chips.md	ChipAct05_Sword Normal-Style-only gate (1 for FtrSword/KngtSwrd/HeroSwrd indices 6..8)
 0x080869C8	AE2E	fn	ChipAct06_StepSwrd	(r5: Actor*) -> void	verified	docs/exe2/chips.md	StepSwrd (Chip 32) & Shadow Charge Shot: warps +2 panels ahead (14-0e anim 2/3), swings 1x3 Atk06[1], warps back
 0x08086B1E	AE2E	fn	ChipAct07_Kunai	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Kunai1..3 handler (anim 54, SFX 0xF1, spawns Atk70 at y-1 and y+1 N panels ahead, 1f lockout)
 0x08086BAA	AE2E	fn	ChipAct08_Slasher	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Slasher (Chip 38) hold-A counter stance (SFX 0x109, 80f Atk9C aura, swings 1x3 Atk06[1] on intruder column)
@@ -494,10 +508,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A7BAC	AE2E	fn	Atk15_ZetaCannonHit	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x15: Z-Canon1..3 and O-Canon1..3 row shot dealing 3 hits on impact panel at 0f, +8f, +16f (14-04)
 0x080A7D14	AE2E	fn	Atk16_ZapRing	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x16: ZapRing1..3 projectile (10-06, self_idx=0x0F = 90f Paralyze, hit_mod=0)
 0x080A8A9C	AE2E	fn	Atk1C_ElemBall	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x1C: AquaBall/ElecBall/HeatBall 0.6px/f orb (10-1a, Eff18 14-13 counter up to 999, 0x3E000040 contact-before-absorb, push reversal, +-6px bob)
+0x080A8CD8	AE2E	table	gElemBallBlastCfgTable	u32[2]	verified	docs/exe2/chips.md	Packed SpawnAtk07_InstantHitbox configs for Atk1C_ElemBall turf blast (enemy vs own side)
 0x080A9A84	AE2E	fn	Atk23_ShadowShuriken	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x23: ShadowMan/BodyGrd falling shuriken (10-1c, 15f drop, Mask 0x22 Sword, hit_mod=1 when sub!=0)
 0x080A9C58	AE2E	fn	Atk24_LinearShot	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x24: Linear gun/arrow projectile (cfg[7] = Arrows PA, 0c-15 anim 6, 4f/panel, hit_mod=1)
-0x080A9FD4	AE2E	fn	Atk26_TreeBomPillar	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x26: TreeBom Wood pillar eruption (0c-07, SFX 0x76, hit_mod=3, center spawns 4 cardinal pillars)
-0x080AA138	AE2E	fn	Atk27_TreeBomSeed	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x27: TreeBom1..3 40f seed (0c-28, 90f fuse; actor/Prism hit deals 1x Wood; Aqua hit 2x instant Atk26)
+0x080A9D90	AE2E	table	gAtk25ElemTowerTable	6 x 8B	verified	docs/exe2/chips.md	Pool 3 Attack 0x25 descriptors: (sfx, sprite_group, sprite_idx, ..., hit_mod)
+0x080A9DF0	AE2E	fn	Atk25_ElemTower	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x25: Elemental column tower (0c-0d WoodTower used by TreeBom1..3 & OldWood, SFX 0x9C)
+0x080A9FD4	AE2E	fn	Atk26_TreeBomPillar	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x26: 0c-07 cross-pillar eruption (SFX 0x76, hit_mod=3, never called by Atk27_TreeBomSeed which spawns Atk25 0c-0d WoodTower)
+0x080AA12C	AE2E	table	gAtk27TreeBomTable	3 x 4B	verified	docs/exe2/chips.md	Atk27_TreeBomSeed descriptors (sprite 10-27, seed/erupt params)
+0x080AA138	AE2E	fn	Atk27_TreeBomSeed	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x27: TreeBom1..3 40f seed (10-27 via 0x080AA12C, 90f fuse; actor/Prism hit deals 1x Wood; Aqua/expiry spawns Atk25 0x080A9DF0 0c-0d WoodTower)
 0x080AA770	AE2E	fn	Atk29_TimeBomb	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x29: TimeBom1..3 and TimeBom+ (sub=0, 300 HP, 3x60f+30f countdown, 500 Null side-wide blast)
 0x080AB2BE	AE2E	fn	Atk2F_Geyser	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x2F: Geyser ball (10-05) and 3x3 Aqua column eruption (0c-0b) on hole panels
 0x080AB530	AE2E	fn	Atk30_MeteorRod	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x30: Meteor9..18 Class-1 rod obstacle (0c-26, 40/60/80/100 HP) dropping 9/12/15/18 Atk0A meteors
@@ -534,6 +552,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B1018	AE2E	fn	Atk5C_VortexPit	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x5C: Whirlpl (120f) / Blckhole (240f) Class-1 vortex pit (10-35, self_idx=0x14)
 0x080B11D8	AE2E	fn	Atk5D_ThunderManBolt	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x5D: ThunMan Elec bolt (14-14, SFX 0xBB, Mask 0x33 = 180f Bubble) breaking unoccupied panels
 0x080B21B8	AE2E	fn	Atk61_PharaohLaser	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x61: Pharaoh coffin row laser (10-40, SFX 0x97) sweeping +1..+5 panels at ticks 6, 9, 12, 14, 17
+0x080B2344	AE2E	fn	SpawnAtk61_PharaohLaser	(r0: x, r1: y, r2: tbl*, r5: owner*, r6: dmg) -> obj*	verified	docs/exe2/chips.md	Spawns Pool 3 Attack 0x61 (PharoMan single 10-40 beam) linked to owner+0x4C
 0x080B2368	AE2E	fn	Atk62_PharaohStoneCube	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x62: 100-HP stone cube obstacle (10-0e anim 3, 6000f) dealing 100 Null impact damage on landing
 0x080B2658	AE2E	fn	Atk63_MagBomb	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x63: MagBomb1..3 arc (0c-27, 43f) and 300f immobilize Elec detonation
 0x080B2F48	AE2E	fn	Atk66_PharaohCoffin	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x66: Pharaoh coffin (10-3d, SFX 0x7E) rolling 16-entry RNG table (0x080B30C8) for Laser, 2 Rattons, or Stone Cube
@@ -568,6 +587,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B9088	AE2E	fn	SpawnAtk92_GospelBodyPart	(r5: owner*) -> obj*	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Spawns Atk92 (10-58/59/5a Gospel body parts 1..3, dy/dz=-(1+idx), flip=alliance^1) mirroring anim and shader
 0x080B9564	AE2E	fn	Atk96_GospelBreath	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x96: Gospel 7-panel breath (10-60, byte5=1 Darkness PA uses Mask 0x0A Break, 180f)
 0x080B9618	AE2E	table	gGospelBreathPaletteTable	u8[5]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Atk96_GospelBreath palette index lookup [4, 2, 0, 1, 3] on sprite 10-60 anim 1
+0x080B97E8	AE2E	table	gAtk97TowerTable	4 x 8B	verified	docs/exe2/chips.md	Pool 3 Attack 0x97 elemental tower table ([0]=10-19 Fire, [1]=10-4A Aqua, [2]=14-14 Elec, [3]=10-19 LavaDrag)
 0x080B9810	AE2E	fn	Atk97_TowerEruption	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x97: Elemental tower eruption (sub=4: OldWood 0c-0d WoodTower, SFX 0x9C)
 0x080B9A6C	AE2E	fn	Atk98_SummonHoleSeed	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x98: Falling seed (0c-0e, SFX 0x78) verifying unoccupied hole ahead for LavaDrag/GodStone/OldWood
 0x080B9B74	AE2E	fn	Atk99_GodStoneSpawner	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x99: GodStone portal/spawner (0c-3a) dropping random Atk9A boulders
@@ -576,10 +596,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080BA020	AE2E	fn	Atk9C_SlasherAura	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x9C: Slasher 80f hold-A detection aura (10-46, polls 0x08086320 each frame)
 0x080BA1A2	AE2E	fn	SpawnAtk9D_BassCape	(r5: owner*) -> obj*	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Spawns Atk9D (10-46 cape, SpriteNoShadow, flip=alliance^1) mirroring Bass anim (Act3F and Act59)
 0x080BA1CC	AE2E	table	gEffect00SpriteTable	0x04 B[]	verified	docs/exe2/chips.md	Pool 4 Effect 0x00 one-shot sprite descriptors {u8 group, u8 index, u8 anim, u8 pad} (4-byte stride)
-0x080BB698	AE2E	table	gStatusVisualTable	3 x 8B	verified	docs/exe2/notes/combat-and-auras.md	Pool 4 Effect 0x0C status visual descriptors (0=Ice 10-0e, 1=Blind 14-0b, 2=Confuse 14-15 z=40)
+0x080BB544	AE2E	fn	Eff0C_ShatterDebris	(r5: Effect*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Pool 4 Effect 0x0C: Gravity-falling (-0x14000/f) shatter debris particle spawning puff on ground
+0x080BB630	AE2E	fn	Eff0D_StatusVisual	(r5: Effect*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Pool 4 Effect 0x0D: Status overlay visual (0=Ice 10-0e anim 4, 1=Blind 14-0b, 2=Confuse 14-15 z=40)
+0x080BB698	AE2E	table	gStatusVisualTable	3 x 8B	verified	docs/exe2/notes/combat-and-auras.md	Pool 4 Effect 0x0D (0x080BB630) status visual descriptors (0=Ice 10-0e anim 4, 1=Blind 14-0b, 2=Confuse 14-15 z=40; 0x0C is shatter debris)
 0x080BC190	AE2E	fn	Eff18_ElemBallCounter	(r5: Effect*) -> void	verified	docs/exe2/chips.md	Pool 4 Effect 0x18: unmirrored 3-digit counter (14-13, z+48, hidden_parts table 0x080BC24C) attached to Atk1C ElemBall
 0x080BC7EC	AE2E	fn	Eff1D_PanelChangeSequence	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 4 Effect 0x1D: 64f flashing panel transformation for Repair, Line, Stage, HolyPanl, and Snctuary
 0x080BC9A8	AE2E	fn	Eff1E_RollHeal	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 4 Effect 0x1E: Roll/BigHeart heal delivery (restores full max_hp when amount==0, bypasses AntiRecv)
+0x080BD558	AE2E	table	gEff29OverlayTable	3 x 4B	verified	docs/exe2/chips.md	Pool 4 Effect 0x29 attached overlay sprite descriptors ([0]=10-03 rain curtain anim 0)
+0x080BD564	AE2E	fn	Eff29_AttachedOverlay	(r5: Effect*) -> void	verified	docs/exe2/chips.md	Pool 4 Effect 0x29: Attached overlay following owner+0x4C via 0x08000E1A (Cloud rain curtain)
 0x080BD64C	AE2E	table	gBarrierVisualTable	10x16B	verified	docs/exe2/notes/combat-and-auras.md	10-entry Barrier/Aura visual table (0c-04 Barrier, 0c-1c BblWrap, 0c-1d LeafShld, 0c-1a Auras + hidden_parts digit masks)
 0x080BD72C	AE2E	fn	Effect2A_BarrierVisual	r5=Effect*	verified	docs/exe2/notes/combat-and-auras.md	Barrier/Aura visual Effect (0x2A) reading gBarrierVisualTable at 0x080BD64C
 0x080BEE80	AE2E	fn	Eff3B_GtsShootTrail	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Pool 4 Effect 0x3B: GtsShoot flying MegaMan aura trail (0c-21 anim 0, SpriteNoShadow)
@@ -600,6 +624,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080C3B94	AE2E	fn	DimChip09_Satellite	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x09: Satelit1..3 (71..73) Class-1 airborne orbiter spawn ahead
 0x080C3C80	AE2E	fn	DimChip0A_Roll	((r5: dim*) -> void)	verified	docs/exe2/chips.md	gDimmingChipJumpTable[0x0A]: Roll1..3 (sub=0..2) and BigHeart PA (sub=3, skips AntiNavi, 1 hit + full heal)
 0x080C3ED0	AE2E	fn	DimChip0B_Guardian	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x0B: Guardian (146) Class-0 10-HP statue spawn ahead (punishes via Dim 0x0C on 0-HP destruction)
+0x080C3FA4	AE2E	fn	DimChip0C_GuardianPunish	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x0C: 200-Elec area punish triggered when Atk37_GuardianStatue hits 0 HP
 0x080C4064	AE2E	fn	DimChip0D_GutsMan	(r5: dim*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x0D: GutsMan V1-V3 summon sequencer
 0x080C41A4	AE2E	fn	DimChip0E_CutMan	(r5: dim*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x0E: CutMan V1-V3 summon sequencer
 0x080C42E4	AE2E	fn	DimChip0F_QuickMan	(r5: dim*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x0F: QuickMan V1-V3 summon sequencer
@@ -665,4 +690,5 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080F3774	AE2J	table	gSongTable	304x8 B	verified	docs/exe2/extract-map.md	M4A 304-entry SongTable (JP)
 0x080F3898	AE2E	table	gSongTable	304x8 B	verified	docs/exe2/extract-map.md	M4A 304-entry SongTable (38 BGM 0x00..0x25 + 187 SFX in 0x64..0x12F)
 0x081E67E0	ALL	table	PanelFlagsTableRom	10xu32	verified	docs/exe2/extract-map.md	ROM source of 10-entry panel property flags table (copied to 0x030072E0)
+0x081E7800	AE2E	table	gObjFlashYellowPalette	16 u16	verified	docs/exe2/notes/battle-sprites-and-sfx.md	RGB555 solid yellow (0x03DE) flash palette for Sparker charge shader override
 0x081E7840	ALL	data	SpriteBattleMegaMan	archive	verified	docs/exe2/extract-map.md	"Battle MegaMan sprite archive (""00-00"", 57 animations, 60 palettes at 0x081FD83C)"
