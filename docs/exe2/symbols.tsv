@@ -408,7 +408,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080880F0	AE2E	fn	ChipAct35_BarrierAndAura	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Equips Barrier, BblWrap, LeafShld, Elemental Auras, and LifeAur1..3 into col+0x06
 0x08088138	AE2E	fn	ChipAct36_WhirlpoolAndBlackhole	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Whirlpl (109) / Blckhole (110): throws Atk60 3 panels ahead to open 120f/240f Class-1 Atk5C vortex
 0x080881EC	AE2E	fn	ChipAct37_MagBomb	(r5: Actor*) -> void	verified	docs/exe2/chips.md	MagBomb1..3 (77..79): throws Atk63 (0c-27) 3 panels ahead; 300f immobilize on solid landing
-0x080882A0	AE2E	fn	ChipAct38_Catcher	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Catcher (136): launches Atk67 UFO saucer (04-24) to steal enemy column
+0x080882A0	AE2E	fn	ChipAct38_Catcher	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Catcher (136): launches Atk67 UFO saucer (04-24) to steal opponent queued chips
 0x08088326	AE2E	fn	ChipAct39_FullCust	(r5: Actor*) -> void	verified	docs/exe2/chips.md	FullCust (152): calls CustomGaugeFillInstant and finishes action
 0x08088332	AE2E	fn	ChipAct40_Lance	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Lance (Chip 116): instant 3-row Atk77 spawn at enemy back column (SFX 0x75, 20f lockout)
 0x0808836E	AE2E	fn	ChipAct41_ZeusHamr	(r5: Actor*) -> void	verified	docs/exe2/chips.md	ZeusHamr (Chip 117): swings 0c-1e; if panel ahead solid, spawns Atk7A hitting all actors on solid panels (incl. user)
@@ -532,7 +532,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B2368	AE2E	fn	Atk62_PharaohStoneCube	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x62: 100-HP stone cube obstacle (10-0e anim 3, 6000f) dealing 100 Null impact damage on landing
 0x080B2658	AE2E	fn	Atk63_MagBomb	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x63: MagBomb1..3 arc (0c-27, 43f) and 300f immobilize Elec detonation
 0x080B2F48	AE2E	fn	Atk66_PharaohCoffin	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x66: Pharaoh coffin (10-3d, SFX 0x7E) rolling 16-entry RNG table (0x080B30C8) for Laser, 2 Rattons, or Stone Cube
-0x080B33A0	AE2E	fn	Atk67_CatcherSaucer	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x67: Catcher UFO saucer (04-24) stealing opponent column if unhit
+0x080B33A0	AE2E	fn	Atk67_CatcherSaucer	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x67: Catcher UFO saucer (04-24) homing on opponent to steal queued chips (bit 0x00080000 -> mm_runtime[+0x08]=10) and retreat with Eff29[1] (10-3c)
 0x080B3658	AE2E	fn	Atk68_BassExplosionWave	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x68: Bass row-sweeping buster explosion (10-47 anim 1, 7f/panel over holes, Null, hit_mod=3)
 0x080B3B60	AE2E	fn	Atk6B_BassEarthbreaker	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x6B: Bass/Darkness PA explosion pillar (10-48, sub=1 Mask 0x0A Break + PanelBreakIfUnoccupiedSolid)
 0x080B3C88	AE2E	fn	Atk6C_RemobitDrone	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x6C: Remobit1..3 patrolling drone (04-13) dropping 80-dmg Elec bolts and cracking/breaking panels
