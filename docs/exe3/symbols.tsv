@@ -221,6 +221,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B57C4	A6BE	fn	EndPlayerChipAction_Lockout	r5=obj	verified	docs/exe3/rom-map.md	End chip action and clear lockout/return to idle
 0x080B57DA	A6BE	fn	BattleMegaMan_ApplyInvis	r5=obj,r0=side,r1=ticks,r2=flag	verified	docs/exe3/notes/style-change-and-barriers.md	Clears Invis/Flash/Shadow/Mole (0x080B5832), sets Invis timer [obj+0x2A] and coll+0x05|=0x02 without touching Barrier (coll+0x06/0x16)
 0x080B57F4	A6BE	fn	BattleMegaMan_ApplyShadow	r5=obj,r1=ticks	verified	docs/exe3/notes/style-change-and-barriers.md	Clears Invis/Mole/Shadow (0x080B5832), stores ticks at ai+0x3A, and sets coll+5 bit 0x20 (Shadow)
+0x080B5832	A6BE	fn	BattleMegaMan_ClearInvisAndShadowMole	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Clears mercy flash ([obj+0x1B]), Invis ([obj+0x2A], [ai+0x0D] without Appear SFX), and Shadow/Mole (0x080B5850); called by Paralyze (0x080B4E3E) and Vine Bind (0x080B4EF8)
 0x080B5846	A6BE	fn	BattleMegaMan_ClearShadowMole	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Clears Shadow/Mole without clearing Invis; called by Confuse and Immobilize
 0x080B5920	A6BE	fn	CheckTangoSupport	r5=obj->bool	verified	docs/exe3/notes/supports.md	Checks [ai+0x1E]==3 and hp <= max_hp >> 2 in idle, clears slot, dispatches Dimming[0x18] variant 2
 0x080B595C	A6BE	fn	CheckDarkHoleOrLicense	->bool	verified	docs/exe3/chips.md	Dark chip gate: checks active DarkHole on field or DarkLicense NC program (DarkAura/Bass/Bass+/Serenade)
