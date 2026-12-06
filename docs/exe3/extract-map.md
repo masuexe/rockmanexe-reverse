@@ -149,7 +149,7 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
   - Game Name: `0x1E00` (`"ROCKMANEXE3 20021002"`, 20 bytes).
   - Checksum: `0x1DD8` (`u32` LE) = byte sum of `0x0000..0x57B0` (excluding `0x1DD8..0x1DDC`, **including byte 0 in both US and JP**) `+ 0x16` (White) or `+ 0x22` (Blue/Black).
   - Folders: `0x1410` (3 × `0x78` B = 30 × 4 B: `id: u16` at `+0`, `code: u8` at `+2`; Regular chip is NOT rotated to slot 0).
-  - Style: `0x1881` (`(style_type << 3) | element`), Equipped Folder `0x1882`, Regular Memory `0x1898`, Active Regular `0x189C`, Per-Folder Regular `0x189D..0x189F`, HP/MaxHP `0x18A0`/`0x18A2`, HP Memory count `0x1A20` (`base_max_hp = 100 + 20 * count`).
+  - Style: `0x1881` (`equipped_style`: `(style_type << 3) | element`), `0x1894` (`held_style`), Equipped Folder `0x1882`, Regular Memory `0x1897` (verified `A6BE` `0x0803CBBE` & `0x0803C912`), Active Regular `0x189C`, Per-Folder Regular `0x189D..0x189F`, HP/MaxHP `0x18A0`/`0x18A2`, HP Memory count `0x1A20` (`base_max_hp = 100 + 20 * count`).
   - NaviCust: `0x1300` (25 × 8 B list), `0x1D90` (5×5 grid, 1-based), compression learned flags at event flag `0x1700 + part_id` (`EVENT_FLAGS = 0x0030`).
   - NaviStats: `0x5770` (`0x40` bytes).
 - **Hand Block (`0x24` bytes, `0x02034060 + 0x24*side`)**: `6 × u16` IDs (`0xFFFF` empty), `6 × u16` base damage, `6 × u16` bonus damage.
