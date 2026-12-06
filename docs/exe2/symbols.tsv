@@ -11,6 +11,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02009BF0	ALL	ram	gMegaManBattleRuntime	2 x 0x80 B	verified	docs/exe2/rom-map.md	Per-side MegaMan battle runtime structs (side 0 at 0x02009BF0, side 1 at 0x02009C70)
 0x0200A180	ALL	ram	gDimmingChipState	struct	verified	docs/exe2/rom-map.md	Time-freeze / screen-dimming chip sequencer state
 0x0200A9B0	ALL	ram	gAttackObjectPool	32 x 0xC0 B	verified	docs/exe2/rom-map.md	Pool 3 battle attacks and obstacles array (slot bitmask at 0x02006110)
+0x0200EB4E	ALL	ram	gPanelHighlightGrid	8x5 u8 grid	verified	docs/exe2/extract-map.md	Per-panel 1-frame highlight flags set by PanelHighlight and rendered by RenderFieldPanels (0x08007D64 -> 0x08007F60)
 0x0200EC20	ALL	ram	gPanelGrid	8x4 x 0x10 B	verified	docs/exe2/notes/combat-and-auras.md	Battlefield panel state grid (+0x00 panel_type, +0x04 panel_flags)
 0x02016000	ALL	ram	gPanelCollisionGrid	(y<<10)+(x<<7) ptrs	verified	docs/exe2/notes/combat-and-auras.md	Per-panel active collision pointer buckets
 0x020349C0	ALL	ram	gCustomWindowTilemapBuf	0x800 B	verified	docs/exe2/extract-map.md	EWRAM Custom Screen BG2/BG3 tilemap staging buffer
@@ -138,12 +139,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080084D8	AE2J	fn	PanelApplyGeddon2	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Breaks unoccupied panels and cracks occupied panels
 0x08008524	AE2J	fn	PanelApplyGeddon3Poison	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Converts panel to Poison/Swamp (type 4, flag 0x0100)
 0x0800854C	AE2E	fn	PanelApplyGeddon1	(r0: panel_x, r1: panel_y) -> bool	verified	docs/exe2/chips.md	Cracks uncracked solid panels (including special turf -> type 3) and breaks unoccupied cracked panels (-> type 1)
+0x08008554	AE2J	fn	PanelHighlight	(r0: x, r1: y) -> void	verified	docs/exe2/extract-map.md	Marks gPanelHighlightGrid[y*8 + x] = 1 (0x0200EB4E) to highlight panel (x, y) for the current frame (JP)
 0x08008564	AE2J	fn	SetPanelType	(r0: x, r1: y, r2: type) -> void	verified	docs/exe2/notes/combat-and-auras.md	Sets panel type at (x, y) and refreshes panel flags/tiles
 0x08008598	AE2J	fn	StartBrokenPanelRegenTimer	(r0: idx) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initializes broken panel timer at 0x0200EEA0 to 1800 frames (30.0s)
 0x0800859C	AE2E	fn	PanelBreakIfUnoccupiedSolid	(r0: x, r1: y) -> bool	verified	docs/exe2/chips.md	Directly breaks solid unoccupied breakable panel at (x, y) to type 1 (Broken)
 0x080085D0	AE2E	fn	PanelBreakOrCrackIfOccupied	(r0: x, r1: y) -> bool	verified	docs/exe2/chips.md	Breaks unoccupied breakable solid panel (type 1) or cracks occupied solid panel (type 3); used by Wrecker/CannBall/Z-Ball
 0x08008618	AE2E	fn	PanelApplyGeddon2	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Breaks unoccupied panels and cracks occupied panels
 0x08008664	AE2E	fn	PanelApplyGeddon3Poison	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Converts panel to Poison/Swamp (type 4, flag 0x0100)
+0x08008694	AE2E	fn	PanelHighlight	(r0: x, r1: y) -> void	verified	docs/exe2/extract-map.md	Marks gPanelHighlightGrid[y*8 + x] = 1 (0x0200EB4E) to highlight panel (x, y) for the current frame
 0x080086A4	AE2E	fn	SetPanelType	(r0: x, r1: y, r2: type) -> void	verified	docs/exe2/notes/combat-and-auras.md	Sets panel type at (x, y) and refreshes panel flags/tiles
 0x080086D8	AE2E	fn	StartBrokenPanelRegenTimer	(r0: idx) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initializes broken panel timer at 0x0200EEA0 to 1800 frames (30.0s)
 0x08008B8C	AE2E	fn	FindFrontmostEnemyFreeColumnPanels	(r0: side, r7: out*) -> u32	verified	docs/exe2/chips.md	Scans opponent columns front-to-back for the first column with unoccupied solid panels (used by TimeBom1..3 & TimeBom+)
@@ -503,6 +506,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A64A0	AE2E	fn	Atk06_SwordSlash	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x06: melee sword slash arc hitbox (self_idx=0x22 Sword, hit_mod=3, table 0x080A6454)
 0x080A663E	AE2E	fn	SpawnAtk07_InstantHitbox	(r0: elem, r1: x, r2: y, r3: z, r4: packed_cfg, r6: dmg, r7: hit_mod) -> obj*	verified	docs/exe2/chips.md	Spawns Pool 3 Attack 0x07 (0x080A657C) with r4 = (self_idx<<24)|(vuln_idx<<16)|(spark<<8)|region
 0x080A6684	AE2E	fn	Atk08_GroundWave	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x08: creeping ground shockwave (10-00, SFX 0x7A, pierces actors/obstacles, stops on holes; sub 4..6 = 15/10/6f)
+0x080A6A44	AE2J	fn	Atk0C_Flamethrower	(r5: obj*) -> void	verified	docs/exe2/chips.md	Heat Style Flamethrower segment (JP): 6f startup with hitbox off, chains 3 panels ahead, calls PanelHighlight(x,y) while col_ptr[+0x01] != 0
+0x080A6D0C	AE2E	fn	Atk0C_Flamethrower	(r5: obj*) -> void	verified	docs/exe2/chips.md	Heat Style Flamethrower segment: 6f startup with hitbox off, chains 3 panels ahead, calls PanelHighlight(x,y) while col_ptr[+0x01] != 0
 0x080A7020	AE2E	fn	Atk0E_GateCannonBall	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x0E: Row-advancing cannonball (sub=1: 10-57 anim 1, 6f/panel, SFX 0x74, flies over holes)
 0x080A7678	AE2E	fn	Atk12_CubeObstacle	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x12: RockCube / IceCube Class-0 obstacle (10-0e, 200 HP, 6000f, slides at 10px/f for 200 Null Break)
 0x080A7BAC	AE2E	fn	Atk15_ZetaCannonHit	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x15: Z-Canon1..3 and O-Canon1..3 row shot dealing 3 hits on impact panel at 0f, +8f, +16f (14-04)
