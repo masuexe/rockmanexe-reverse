@@ -198,6 +198,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800DDB0	AE2E	fn	CalcChipDamage_CustSwrd	(void) -> u16	verified	docs/exe2/chips.md	Piecewise Custom Gauge damage (10..32..128..256 for gauge>>7 in 0..127; 0 when full >=128) for CustSwrd (Chip 34)
 0x0800DDF0	AE2J	table	HudBannerCoords	14x2 u8	verified	docs/exe2/extract-map.md	(center_x, y) table for 12 battle banners + 2 dimming telops (JP)
 0x0800DE68	AE2J	table	HudBanners	12xptr	verified	docs/exe2/extract-map.md	12 battle banner glyph-index string pointers (JP)
+0x0800DED2	AE2E	fn	StartBattleBanner	r0=chip_id,r1=side	verified	-	Draws dimming chip telop banner with chip name only (no damage/bonus number)
 0x0800DF3C	AE2J	table	HudBannerOffsets	49xu16	verified	docs/exe2/extract-map.md	Byte offsets into HudBannerFont (0x086C0868, JP)
 0x0800DF44	AE2E	table	HudBannerCoords	14x2 u8	verified	docs/exe2/extract-map.md	(center_x, y) table for 12 battle banners (0..11) + 2 dimming telops (12..13)
 0x0800DFBC	AE2E	table	HudBanners	12xptr	verified	docs/exe2/extract-map.md	12 battle banner glyph-index string pointers (0xFF-terminated)

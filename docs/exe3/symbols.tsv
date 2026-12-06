@@ -12,6 +12,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0300710C	ALL	fn	IwramCollision_CheckMole	r0=tgt_mask,r1=atk_mask,r2=atk_f5,r3=tgt_f5	verified	docs/exe3/notes/style-change-and-barriers.md	Gates Mole/Underground (coll+0x05 & 0x40) against anti-underground bit 0x80 before damage/flags/barrier intake
 0x080005B8	ALL	fn	PlaySFX	r0=sfx_id	verified	docs/exe3/rom-map.md	Play M4A sound effect (identical across all 4 EXE3 ROMs)
 0x080005C8	ALL	fn	PlayMusic	r0=song_id	verified	docs/exe3/rom-map.md	Play M4A BGM (identical across all 4 EXE3 ROMs)
+0x0800137E	A6BE	fn	HidePlayer	r0=side	verified	-	Clears VISIBLE flag bit 0x02 on player actor, barrier visual [r7+0x4C], and linked sprite [sprite+0x40]
+0x080013A8	A6BE	fn	ShowPlayer	r0=side	verified	-	Sets VISIBLE flag bit 0x02 on player actor, barrier visual [r7+0x4C], and linked sprite [sprite+0x40]
 0x08001684	A6BE	fn	SeedRNG2	-	verified	docs/exe3/rom-map.md	Seed RNG2
 0x0800168C	A6BE	fn	GetRNG2	ret:u32	verified	docs/exe3/rom-map.md	Battle RNG2 generator
 0x080016A2	A6BE	fn	GetPositiveSignedRNG2	ret:i32	verified	docs/exe3/rom-map.md	Positive signed RNG2
@@ -88,6 +90,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08010268	A6BE	fn	Hud_DrawPauseOam	-	verified	docs/exe3/extract-map.md	Queues 2 OBJ entries (0x08010294: 8x16 + 32x16 at x=100,y=72, tiles 0x394..0x39D) for PAUSE
 0x080103F0	A6BE	fn	Hud_HideActorHpEntry	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Hides opponent overhead HP byte in 0x0200F8B0 during link-battle Invis (0x080B0574)
 0x08010496	A6BE	fn	Hud_ClearDefensiveMarks	-	verified	docs/exe3/extract-map.md	Clears 4x2 ???? defensive marks at BG0 col 0 row 2 (local) and col 26 row 2 (opponent)
+0x08010690	A6BE	fn	StartBattleBanner	r0=chip_id,r1=side	verified	-	Draws dimming chip telop banner with chip name only (no damage/bonus number; blits via 0x08010732)
+0x08010732	A6BE	fn	RenderBattleBannerName	r0=chip_id,r5=banner	verified	-	Blits dimming banner chip name glyphs to OBJ tiles with no attack/bonus suffix
 0x08010A14	A6BE	table	Hud_WaitingLabelDma	-	verified	docs/exe3/extract-map.md	DMA list for NetBattle Customizing (0x280B 10x2 US) / カスタム中… (0x1C0B 7x2 JP at 0x08010978) + BG9 palette at +0x0C
 0x08010B20	A6BE	fn	FillCustomGauge	-	verified	docs/exe3/chips.md	Fills custom gauge immediately (called by FoldrBak 0x080FC50C)
 0x08011444	A6BE	fn	GetChipData	r0=chip_id	verified	docs/exe3/rom-map.md	Return pointer to 0x20-byte ChipDataTable entry
@@ -364,5 +368,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080FDAF4	A6BE	fn	Dim_Balance	r5=obj	verified	docs/exe3/notes/battle-audio-and-deletion.md	Balance (0x134) dimming script: spawns Eff[0x0E] r4=2 at t=0 and t=110 (all 0xBB SFX come from Eff[0x0E] bolts); t=90 flashes/shakes silently
 0x080FDD48	A6BE	fn	DimEff4F_GelRain	r5=obj	verified	docs/exe3/chips.md	GelRain PA dimming controller: scans front enemy column via 0x0800BA80 with ownership-only mask 0x080FDE7C (0x20/0x00, does not skip occupied panels), drops up to 6 AttackObj[0x3D] MetaGels every 32t with random pal 0..3, rescans front enemy column after finishing column count (re-targeting uncaptured panels or advancing), then waits 60t before undimming
 0x080FDDA0	A3XE	fn	DimEff4E_AlphArmOmega	r5=obj	verified	docs/exe3/chips.md	Blue-exclusive AlphArmOmega dimming effect entry
+0x080FE284	A6BE	fn	WarpOutPlayer	r5=dim_ctrl	verified	-	Unconditionally hides player via 0x0800137E, hides remote HP, and spawns Effect #0 row 0x1A (00-00 anim 0x0A, 3 visible frames)
+0x080FE2C2	A6BE	fn	WarpInPlayer	r5=dim_ctrl	verified	-	Unconditionally restores player via 0x080013A8, restores remote HP, and spawns Effect #0 row 0x1B (00-00 anim 0x09, 0 visible frames)
 0x081335EC	A6BE	fn	m4aSongNumStart	r0=song_id	verified	docs/exe3/rom-map.md	M4A audio driver entry (A3XE: 0x081336EC, A6BJ: 0x08133E88, A3XJ: 0x08133F98)
 0x08148B6C	A6BE	table	gSongTable	331 entries	verified	docs/exe3/rom-map.md	M4A song/SFX table (A3XE: 0x08148C6C, A6BJ: 0x08149408, A3XJ: 0x08149518)
