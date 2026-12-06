@@ -31,7 +31,9 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
   - `0x080BD7FC..0x080BD80E` mirrors bit `0x02` (`VISIBLE`) from `owner` to the barrier effect.
 - **Horizontal Flip Polarity (`SpriteSetFlip` `0x0800252A`)**:
   - `08-*` boss Navis face left in their archives and pass `alliance ^ 1` (`eor r0, #1`). Left-facing virus/object/projectile archives that also pass `alliance ^ 1` (`eor r0, #1` or `1 - alliance`) include: `04-11` Quake kettle (`0x080A61D6`), `04-13` Remobit (`0x080B4250`), `04-19` Satellite (`0x080ABE10`), `04-27` LavaDrag (`0x080A4F5E`), `0c-31` Lance (`0x080B57B2`), `0c-39` GodStone (`0x080A5698`), `0c-3c` OldWood (`0x080A5884`), `10-00` Shockwave (`0x080ACDAA`), `10-02` RainCloud (`0x080AF688`), `10-07` Meteor (`0x080A6A02`), `10-18` HeatMan pillar (`0x080AFA7A`), `10-32` PharaohRatton (`0x080B0192`), `10-3d` PharaohCoffin (`0x080B18E2`), `10-40` PharaohLaser, `10-43` Kunai (`0x080B482E`), `10-45` BassCharge, `10-47` BassExplosion (`0x080B36BC`), `10-49` FreezeIcicle, `10-55` GateSoldier (`0x080B6B66`), `10-57` GateCannon (`0x080B7346`), `10-5d` NapalmShell (`0x080B8602`), and `10-60` GospelBreath.
-  - Right-facing archives pass `alliance` directly (no XOR): `00-00` MegaMan (`0x08085024`, `0x080A1F3A`, `0x080B833C`), `10-2d` Roll (`0x080AC97E`), `0c-2f` CrsShld (`0x080AF220`), `0c-30` FireRat (`0x080B54BE`), `0c-32` Sensor (`0x080B6244`), `10-24` Needle (`0x080A9CC4`), and `Atk1D` BoxingGlove (`0x080A8EE2`).
+  - Right-facing archives pass `alliance` directly (no XOR): `00-00` MegaMan (`0x08085024`, `0x080A1F3A`, `0x080B833C`), `10-2d` Roll (`0x080AC97E`), `0c-13` Punch PA rocket fist (`0x080B84E0`), `0c-15` Arrows PA (`0x080A9CC4`), `0c-2f` CrsShld (`0x080AF220`), `0c-30` FireRat (`0x080B54BE`), `0c-32` Sensor (`0x080B6244`), `10-24` Needle (`0x080A9CC4`), and `Atk1D` BoxingGlove (`0x080A8EE2`).
+  - **Unmirrored Countdown Digits (`SpriteNoMirrorFlip` `0x080AA7C2`)**: `Atk29_TimeBomb` (`10-05` TimeBom1..3, `0c-29` TimeBom+) disables horizontal mirroring on Console 1 so digits `3, 2, 1` never mirror, and never calls `SpriteSetPalette` (`pal 0` for all tiers; `10-05` only has `2` palettes `0..1`).
+  - **Ratton Palette Bank (`Atk55` `0x080AFE50`, `0x080AFED4`)**: `10-0d` has only `1` animation (`anim 0`) and `3` palette banks (`pal 0..2`) for Ratton1..3 / Z-Raton1..3 / O-Raton1..3.
 - **GateMan (`Act4C` `0x080A173C`, `Atk82` `0x080B6B14`) & Gater PA (`Act4E` `0x080A1BC4`, `Act4F` `0x080A1EC0`, `Atk88` `0x080B7A8C`)**:
   - `Act4C_GateMan` (`08-0e`): warps in with `anim 4` (5f) -> `anim 0`, opens chest with `anim 5` (8f, `SFX 0x113`), waits 6f + 1f, dispatches 3/4/5 `Atk82` soldiers every `20`f, waits `30`f, closes chest with `anim 7` (8f), waits `30`f, and leaves.
   - `Atk82_GateManSoldier` (`10-55`, `flip = 1 - alliance`): Phase 0 plays `anim 0` (`32`f jump-out, `SpriteNoShadow`, `SFX 0x81` at tick `16`) stationary on GateMan's panel; Phase 1 switches to `anim 1` (`SpriteHasShadow`) and marches at `4.0 px/f` (`0x04_0000`, `0x080B6CF8 + sub*4` for chip `sub = 3..5`).
@@ -91,6 +93,7 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 | `0x1C` | `14-0f` | `0` | `22` | MegaMan / Navi deletion burst |
 | `0x20` | `14-06` | `0` | `19` | Napalm / Meteor explosion |
 | `0x22` | `14-0a` | `0` | `18` | Weakness / chip-break / cut-in marker |
+| `0x25` | `14-00` | `1` | `8` | UltraBmb cascading ring explosion (`Atk3A`) |
 | `0x2F` | `0c-22` | `0` | `12` | Invis activation flash |
 | `0x37` | `10-0b` | `0` | `15` | Spice spore bloom |
 | `0x3A` / `0x3B` | `0c-2c` | `0` / `1` | `9` / `22L` | MagBomb magnetic field |
