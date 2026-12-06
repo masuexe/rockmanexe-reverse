@@ -330,6 +330,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08085832	AE2E	fn	MegaManWarpMoveState0Idle	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Initiates 4f warp-out + 4f warp-in D-pad panel movement (with Confuse RNG rotation)
 0x080858BC	AE2J	fn	MegaManHitIntakeMain	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Full MegaMan hit intake: Anti-traps, status/aura/element intake, UnderShirt, cumulative dmg, SuperArmor, Mercy
 0x08085932	AE2J	fn	BattleMegaManHitReaction	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Applies 60f/120f mercy flash (0x02) and SuperArmor flinch/knockback immunity (0x01/0x04) for Guts/HubStyle
+0x08085988	AE2E	fn	BusterScanOpenPanels	(r5: obj*) -> u32 open_panels	verified	docs/exe2/notes/style-change-and-custom.md	Counts open panels ahead of MegaMan for BusterRapidDelayTable using side-specific gBusterOpenPanelMasks
+0x080859C8	AE2E	table	gBusterOpenPanelMasks	u32[2]	verified	docs/exe2/notes/style-change-and-custom.md	Side-specific Buster open-panel scan stop masks ([0]=0x1A000000, [1]=0x2C000000)
 0x080859D0	AE2E	fn	BusterChargeAndFireCheck	Actor* self -> u32 mult_16_16	verified	docs/exe2/notes/style-change-and-custom.md	Advances Buster charge timer (disabled at Lv.1 for Normal/Hub), returns 5x for Null full charge, sets B-guard window
 0x08085A14	AE2J	data	SuperArmorStyleTable	u8[6]	verified	docs/exe2/notes/style-change-and-custom.md	Per-style SuperArmor flag table: [0, 1, 0, 0, 0, 1] (Guts and HubStyle)
 0x08085A1C	AE2J	fn	ApplyDamageWithUnderShirt	(r0: dmg, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Subtracts damage from HP, clamping lethal hits to 1 HP if UnderShirt (0x0100) and HP > 1
@@ -390,6 +392,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080872FE	AE2E	fn	ChipAct18_GutPunch	(r5: Actor*) -> void	verified	docs/exe2/chips.md	GutPunch/ColdPnch & unboosted Fist melee punch (anim 40, 0c-13 pal 0..4, SFX 0x7F, Atk07 hit_mod=4)
 0x080873C6	AE2J	fn	ChipAct21_Invis	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Activates Invis1/2/3 (180/300/420f)
 0x080873CA	AE2E	fn	ChipAct19_CurseShield	((r5: obj*) -> void)	verified	docs/exe2/chips.md	ChipJumpTable[19]: CrsShld1..3 (1 bite on user row) and Curse PA (sub=6, 3 bites across rows 1..3) 26f counter-guard handler
+0x08087438	AE2E	table	gGuardShieldAttachTable	u32[4]	verified	docs/exe2/notes/style-change-and-custom.md	Guard/Shield attachment descriptors ([0]=0x0C030080 Guard chip, [1]=0x0C030081, [2]=0x0C030380 Shield/HubStyle 0c-03 anim 3, [3]=0x0C2F0080)
+0x08087544	AE2E	table	gGuardShieldFadeEffectTable	u32[4]	verified	docs/exe2/notes/style-change-and-custom.md	Guard/Shield fade Effect 0x00 IDs ([0]=0x29 0c-03:2, [1]=0x2A 0c-2d:2, [2]=0x36 0c-03:5 8f, [3]=0x38 0c-2f:2)
 0x08087570	AE2E	fn	ChipAct20_Hammer	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Hammer (Chip 84) melee smash (0c-14, SFX 0x7E hit / 0xCD whiff, 1x1 Break Atk07)
 0x08087652	AE2E	fn	ChipAct21_Invis	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Invis1..3 (153..155) handler: sets col+0x05 |= 0x02 blink invulnerability for 180/300/420f (SFX 0x91)
 0x080876C8	AE2E	fn	ChipAct22_Geyser	(r5: Actor*) -> void	verified	docs/exe2/chips.md	Geyser (103): throws Atk2F 3 panels ahead; erupts 3x3 Aqua 200 dmg only if target panel is a hole
