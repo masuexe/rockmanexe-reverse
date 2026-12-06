@@ -100,6 +100,7 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 | `0x3F` | `14-16` | `0` | `22` | Mine blast |
 | `0x47..0x49` | `14-08` | `0..2` | `20/20/25` | Charge glow / 2xHero / Darkness countdown |
 | `0x4B` | `14-09` | `0` | `51` | AntiDmg MegaMan substitution decoy doll |
+| `0x4C` | `10-61` | `0` | `16` | LavaDrag hole emergence lava splash (`Act58`) |
 
 ## 4. Selected Verified Battle SFX Corrections (`AE2E`)
 
