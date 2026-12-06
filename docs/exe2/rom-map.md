@@ -204,19 +204,20 @@ Validated and mirrored to dual-slot SRAM (`0x0E000000` and `0x0E004000`) by `Sav
 | `+0x0AB0` | `0x02000AB0` | `ChipSlot[3][30]` | 3 Folders (`3 × 0x78` = `0x168` B); each slot = `{u16 chip_id, u16 code}` (`4` B) |
 | `+0x0DC1` | `0x02000DC1` | `u8` | `active_style` byte: `(style_level << 6) \| (style_type << 3) \| element` |
 | `+0x0DC2` | `0x02000DC2` | `u8` | `equipped_folder_idx` (`0..=2`) |
+| `+0x0DD4..+0x0DD6` | `0x02000DD4` | `u8[3]` | Effective Buster stats (`0..4`; `attack = 1,3,5,7,9` and `rapid = 0` in Guts/HubStyle; verified `AE2E` `0x080248FC..0x08024904`) |
 | `+0x0DD7` | `0x02000DD7` | `u8` | `reg_mb` (`4..=50` MB; `4 + 1*RegUP1 + 2*RegUP2 + 3*RegUP3`) |
 | `+0x0DDC` | `0x02000DDC` | `u8` | Active folder's `regular_slot` (`0..=29`, or `0xFF` = none) |
-| `+0x0DE2` | `0x02000DE2` | `u16` | `cur_hp` (clamped to `effective_max_hp`) |
-| `+0x0DE4` | `0x02000DE4` | `u16` | `effective_max_hp` (`raw_max_hp`, or `raw_max_hp >> 1` when `HubStyle` is active) |
-| `+0x0DE8` | `0x02000DE8` | `u8[3]` | Effective Buster stats (`0..4`; `attack` = `1,3,5,7,9` and `rapid` = `0` in Guts/HubStyle) |
+| `+0x0DDD..+0x0DDF` | `0x02000DDD` | `u8[3]` | Per-folder Regular Chip slot indices (`0..=29` or `0xFF`) for Folders 1–3 (verified `AE2E` `0x080270F0..0x080270F4`) |
+| `+0x0DE0` | `0x02000DE0` | `u16` | `cur_hp` (clamped to `effective_max_hp`; verified `AE2E` `0x08024916`) |
+| `+0x0DE2` | `0x02000DE2` | `u16` | `effective_max_hp` (`raw_max_hp`, or `raw_max_hp >> 1` when `HubStyle` is active; verified `AE2E` `0x08024918` / `0x08006732`) |
 | `+0x0E34` | `0x02000E34` | `u32` | Zenny (`0..=999,999`) |
 | `+0x0EE0..+0x0EE5` | `0x02000EE0` | `u8[6]` | `KeyItem[0x60..0x65]`: `HPMemory` (`0..45`), bag `PowerUP`, `RegUP1..3`, base `4` MB |
 | `+0x0F00..+0x0F19` | `0x02000F00` | `u8[26]` | `KeyItem[0x80..0x99]`: Owned Styles (`0x80 + 5*style_type + element`; `0` unowned or `1..3` Lv.1..3; `0x80` = Normal `1`, `0x99` = HubStyle `1`) |
 | `+0x1128..+0x112A` | `0x02001128` | `u8[3]` | Raw Buster upgrade levels: `[0]` Attack (`0..4`), `[1]` Rapid (`0..4`), `[2]` Charge (`0..4`) |
+| `+0x1130` | `0x02001130` | `u16` | `raw_cur_hp` (`1..=1000`) |
 | `+0x1132` | `0x02001132` | `u16` | `raw_max_hp` (`100 + 20 * HPMemory`, `100..=1000`) |
 | `+0x114C` | `0x0200114C` | `u32` | Checksum (`sum_bytes + 0x16`) |
 | `+0x1198` | `0x02001198` | `char[20]` | `"ROCKMANEXE2 20011016"` |
-| `+0x3A40` | `0x02003A40` | `u8[3]` | Per-folder Regular Chip slot indices (`0..29` or `0xFF`) for Folders 1–3 |
 
 ### Link Battle (`SIO`) `0x10`-Byte Packets (`0x0200EAF0`)
 Built by `SioBuildInitPkt` (`0x08006724` US / `0x08006714` JP) and `SioBuildTurnChipsPkt` (`0x08006884` US / `0x0800676C` JP):
