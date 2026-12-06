@@ -459,7 +459,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0809D984	AE2E	fn	Act3F_Bass	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x3F: Bass V1-V3 Navi summon (08-12 + 10-46 cape); charges 60f then fires 20 row-sweeping Atk68 buster waves
 0x0809EBF8	AE2E	fn	Act43_FreezeMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x43: FreezeMan V1-V3 Navi summon (spawner at 0x0809EFE0; drops 8x Atk6E Aqua icicles)
 0x0809FDE8	AE2E	fn	Act47_PlanetMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x47: PlanetMn V1-V3 Navi summon (08-0f); spawns 4 cardinal Wood Atk80 planets around target that converge inward
-0x080A0BB4	AE2E	fn	Act4A_BodyGuardShadowMan	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 1 Actor 0x4A: BodyGrd PA ShadowMan summon (08-05, 18 x Atk 0x23 shurikens every 20f at lowest-HP enemy)
+0x080A0BB4	AE2E	fn	Act4A_BodyGuardShadowMan	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 1 Actor 0x4A: BodyGrd PA ShadowMan (08-03, +20*dir px ahead of MegaMan; anim 4 6f -> anim 0 30+60f -> anim 3 6f SFX 0x91 -> 15f -> clears dim flag; then real-time 18 x Atk 0x23 every 20f at PvP opp or highest-HP enemy)
 0x080A173C	AE2E	fn	Act4C_GateMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x4C: GateMan V1-V3 Navi summon (08-0e); dispatches 3/4/5 straight-marching Atk82 soldiers (sub=3..5) every 20f
 0x080A1990	AE2E	fn	Act4D_GateSP	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x4D: GateSP Navi summon (08-0e); spawns Atk84 chest barrel (10-57) firing single-row 300-dmg Atk0E cannonball
 0x080A1BC4	AE2E	fn	Act4E_GaterGateMan	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 1 Actor 0x4E: Gater PA GateMan summon (08-14, SFX 0x113, spawns 3x3=9 Atk 0x88 homing creatures)
@@ -637,7 +637,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080C6FA0	AE2E	fn	DimChip33_GateMan	(r5: dim*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x33: GateMan V1-V3 summon sequencer
 0x080C70F0	AE2E	fn	DimChip34_GateSP	(r5: dim*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x34: GateSP summon sequencer
 0x080C7240	AE2E	fn	DimChip35_Gater	((r5: dim*) -> void)	verified	docs/exe2/chips.md	gDimmingChipJumpTable[0x35]: Gater PA screen-dimming sequencer spawning Act4E_GaterGateMan + Act4F_GaterMegaMan (bypasses AntiNavi)
-0x080C73B8	AE2E	fn	DimChip36_Jealousy	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x36: Jealosy (180) destroys opponent queued hand and deals 50 Null dmg per chip (10f apart)
+0x080C73B8	AE2E	fn	DimChip36_Jealousy	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x36: Jealosy (180) counts opponent chips_held N and strikes N times (10f apart) with Atk07 self_idx=0x0C (0x80030040 Break+Invis-pierce, NO chip destruction in EXE2), hit_fx=0x0D, hit_mod=3
 0x080C7548	AE2E	fn	DimChip37_GutsShoot	((r5: dim*) -> void)	verified	docs/exe2/chips.md	gDimmingChipJumpTable[0x37]: GtsShoot PA screen-dimming sequencer spawning Act50_GutsShootGutsMan (bypasses AntiNavi)
 0x080C76A8	AE2E	fn	DimChip38_2xHero	((r5: dim*) -> void)	verified	docs/exe2/chips.md	gDimmingChipJumpTable[0x38]: 2xHero PA screen-dimming sequencer spawning Act51_2xHeroMegaMan + Act52_2xHeroProtoMan (bypasses AntiNavi)
 0x080C7800	AE2E	fn	DimChip39_ArmAntiTrap	(r5: DimState*) -> void	verified	docs/exe2/chips.md	Dimming handler 0x39: Arms AntiFire/Elec/Watr/Dmg/Swrd/Navi/Recv overhead ???? trap
