@@ -53,6 +53,8 @@ ROM_CANDIDATES = {
 
 # Known IWRAM code copy overlays: rom_code -> (iwram_dst, rom_src, length)
 IWRAM_OVERLAYS = {
+    "AREE": (0x03006800, 0x08180000, 0x0E40),
+    "AREJ": (0x03006800, 0x08180000, 0x0E40),
     "AE2E": (0x03006300, 0x081E5800, 0x15B8),
     "AE2J": (0x03006300, 0x081E5800, 0x15B8),
     "A6BE": (0x03005E00, 0x08235F00, 0x17AC),
@@ -168,10 +170,8 @@ def load_symbols(game: str, rom_code: str | None = None):
         a = parse_addr(r["addr"]) & ~1
         r_rom = (r.get("rom") or "").upper()
         if code_u and r_rom not in (code_u, "ALL", ""):
-            if a not in addr_map:
-                addr_map[a] = r
-        else:
-            addr_map[a] = r
+            continue
+        addr_map[a] = r
     return rows, addr_map
 
 
@@ -196,21 +196,25 @@ def disasm_thumb_one(rom: GbaRom, pc: int, addr_map: dict):
     hw = rom.u16(pc)
     top5 = (hw >> 11) & 0x1F
 
-    # Format 19: BL (two halfwords)
+    # Format 19: BL / BLX (two halfwords)
     if top5 == 0b11110:
         try:
             hw2 = rom.u16(pc + 2)
         except ValueError:
             hw2 = 0
-        if ((hw2 >> 11) & 0x1F) == 0b11111:
+        top5_2 = (hw2 >> 11) & 0x1F
+        if top5_2 in (0b11111, 0b11101):
             hi = hw & 0x7FF
             if hi & 0x400:
                 hi -= 0x800
             lo = hw2 & 0x7FF
-            target = (pc + 4 + (hi << 12) + (lo << 1)) & 0xFFFFFFFF
-            sym = addr_map.get(target & ~1)
+            is_blx = top5_2 == 0b11101
+            base_pc = ((pc + 4) & ~3) if is_blx else (pc + 4)
+            target = (base_pc + (hi << 12) + (lo << 1)) & 0xFFFFFFFF
+            mnem = "blx" if is_blx else "bl"
+            sym = addr_map.get(target & ~1) or addr_map.get(target)
             comment = f" ; {fmt_sym_note(sym)}" if sym else ""
-            return 4, f"{hw:04x} {hw2:04x}", f"bl      0x{target:08X}{comment}", False
+            return 4, f"{hw:04x} {hw2:04x}", f"{mnem:<7} 0x{target:08X}{comment}", False
 
     raw = f"{hw:04x}     "
 
@@ -379,6 +383,168 @@ def disasm_thumb_one(rom: GbaRom, pc: int, addr_map: dict):
     return 2, raw, f".hword  0x{hw:04X}", False
 
 
+ARM_REGS = [f"r{i}" for i in range(13)] + ["sp", "lr", "pc"]
+
+
+def arm_reg_list(mask: int) -> str:
+    return "{" + ", ".join(ARM_REGS[i] for i in range(16) if (mask >> i) & 1) + "}"
+
+
+def fmt_arm_shift(op2: int) -> str:
+    rm = ARM_REGS[op2 & 0xF]
+    st = ["lsl", "lsr", "asr", "ror"][(op2 >> 5) & 3]
+    if op2 & 0x10:
+        rs = ARM_REGS[(op2 >> 8) & 0xF]
+        return f"{rm}, {st} {rs}"
+    amt = (op2 >> 7) & 0x1F
+    if amt == 0:
+        if st == "lsl":
+            return rm
+        if st == "ror":
+            return f"{rm}, rrx"
+        amt = 32
+    return f"{rm}, {st} #{amt}"
+
+
+def disasm_arm_one(rom, pc: int, addr_map: dict):
+    pc &= ~3
+    w = rom.u32(pc)
+    raw = f"{w:08x}"
+    cond = (w >> 28) & 0xF
+    cs = "" if cond >= 0xE else CONDS[cond]
+
+    # Unconditional BLX imm (ARMv5TE)
+    if cond == 0xF and ((w >> 25) & 7) == 0b101:
+        imm = w & 0x00FFFFFF
+        if imm & 0x00800000:
+            imm -= 0x01000000
+        h = (w >> 24) & 1
+        target = (pc + 8 + (imm << 2) + (h << 1)) & 0xFFFFFFFF
+        sym = addr_map.get(target & ~1) or addr_map.get(target)
+        comment = f" ; {fmt_sym_note(sym)}" if sym else ""
+        return 4, raw, f"blx     0x{target:08X}{comment}", False
+
+    if cond == 0xF:
+        return 4, raw, f".word   0x{w:08X}", False
+
+    # BX / BLX Rm
+    if (w & 0x0FFFFFF0) in (0x012FFF10, 0x012FFF30):
+        rm = w & 0xF
+        mnem = "blx" if (w & 0x20) else "bx"
+        is_ret = (cond == 0xE) and (mnem == "bx") and (rm == 14)
+        return 4, raw, f"{mnem + cs:<8} {ARM_REGS[rm]}", is_ret
+
+    # B / BL
+    if ((w >> 25) & 7) == 0b101:
+        l_bit = (w >> 24) & 1
+        imm = w & 0x00FFFFFF
+        if imm & 0x00800000:
+            imm -= 0x01000000
+        target = (pc + 8 + (imm << 2)) & 0xFFFFFFFF
+        mnem = ("bl" if l_bit else "b") + cs
+        sym = addr_map.get(target & ~1) or addr_map.get(target)
+        comment = f" ; {fmt_sym_note(sym)}" if sym else ""
+        return 4, raw, f"{mnem:<8} 0x{target:08X}{comment}", False
+
+    # LDM / STM
+    if ((w >> 25) & 7) == 0b100:
+        p, u, s, wb, l_bit = (w >> 24) & 1, (w >> 23) & 1, (w >> 22) & 1, (w >> 21) & 1, (w >> 20) & 1
+        rn = (w >> 16) & 0xF
+        mask = w & 0xFFFF
+        suffix = ["da", "ia", "db", "ib"][(p << 1) | u]
+        if rn == 13 and not l_bit and p and not u and wb:
+            mnem = "push" + cs
+            return 4, raw, f"{mnem:<8} {arm_reg_list(mask)}", False
+        if rn == 13 and l_bit and not p and u and wb:
+            mnem = "pop" + cs
+            is_ret = (cond == 0xE) and bool(mask & 0x8000)
+            return 4, raw, f"{mnem:<8} {arm_reg_list(mask)}", is_ret
+        mnem = ("ldm" if l_bit else "stm") + suffix + cs
+        bang = "!" if wb else ""
+        hat = "^" if s else ""
+        is_ret = (cond == 0xE) and bool(l_bit and (mask & 0x8000))
+        return 4, raw, f"{mnem:<8} {ARM_REGS[rn]}{bang}, {arm_reg_list(mask)}{hat}", is_ret
+
+    # LDR / STR / LDRB / STRB
+    if ((w >> 26) & 3) == 0b01:
+        i_reg, p, u, b, wb, l_bit = (w >> 25) & 1, (w >> 24) & 1, (w >> 23) & 1, (w >> 22) & 1, (w >> 21) & 1, (w >> 20) & 1
+        rn = (w >> 16) & 0xF
+        rd = (w >> 12) & 0xF
+        mnem = ("ldr" if l_bit else "str") + ("b" if b else "") + cs
+        sign = "" if u else "-"
+        if not i_reg:
+            imm12 = w & 0xFFF
+            if rn == 15 and p and not b and l_bit:
+                lit_addr = (pc + 8 + (imm12 if u else -imm12)) & 0xFFFFFFFF
+                try:
+                    val = rom.u32(lit_addr)
+                    sym = addr_map.get(val & ~1) or addr_map.get(val)
+                    extra = f" -> {fmt_sym_note(sym)}" if sym else ""
+                    return 4, raw, f"{mnem:<8} {ARM_REGS[rd]}, [pc, #{sign}0x{imm12:X}] ; [0x{lit_addr:08X}] = 0x{val:08X}{extra}", False
+                except ValueError:
+                    pass
+            off_s = f"#{sign}0x{imm12:X}" if imm12 else ""
+        else:
+            off_s = f"{sign}{fmt_arm_shift(w & 0xFFF)}"
+        if p:
+            addr_s = f"[{ARM_REGS[rn]}" + (f", {off_s}]" if off_s else "]") + ("!" if wb else "")
+        else:
+            addr_s = f"[{ARM_REGS[rn]}], {off_s or '#0'}"
+        is_ret = (cond == 0xE) and l_bit and (rd == 15)
+        return 4, raw, f"{mnem:<8} {ARM_REGS[rd]}, {addr_s}", is_ret
+
+    # Halfword / signed byte load-store (Format: 000 P U I W L Rn Rd hi4 1 SH 1 lo4)
+    if (w & 0x0E000090) == 0x00000090 and ((w >> 5) & 3) != 0:
+        p, u, i_imm, wb, l_bit = (w >> 24) & 1, (w >> 23) & 1, (w >> 22) & 1, (w >> 21) & 1, (w >> 20) & 1
+        sh = (w >> 5) & 3
+        if not (not l_bit and sh != 1):
+            rn, rd = (w >> 16) & 0xF, (w >> 12) & 0xF
+            ty = {1: "h", 2: "sb", 3: "sh"}[sh]
+            mnem = ("ldr" if l_bit else "str") + ty + cs
+            sign = "" if u else "-"
+            if i_imm:
+                imm8 = ((w >> 4) & 0xF0) | (w & 0xF)
+                off_s = f"#{sign}0x{imm8:X}" if imm8 else ""
+            else:
+                off_s = f"{sign}{ARM_REGS[w & 0xF]}"
+            if p:
+                addr_s = f"[{ARM_REGS[rn]}" + (f", {off_s}]" if off_s else "]") + ("!" if wb else "")
+            else:
+                addr_s = f"[{ARM_REGS[rn]}], {off_s or '#0'}"
+            return 4, raw, f"{mnem:<8} {ARM_REGS[rd]}, {addr_s}", False
+
+    # Data processing
+    if ((w >> 26) & 3) == 0b00:
+        # Exclude multiply / misc extension encodings with bit 7 & bit 4 set when not imm
+        if not ((w & 0x02000090) == 0x00000090):
+            i_bit = (w >> 25) & 1
+            op = (w >> 21) & 0xF
+            s_bit = (w >> 20) & 1
+            rn = (w >> 16) & 0xF
+            rd = (w >> 12) & 0xF
+            ops = ["and", "eor", "sub", "rsb", "add", "adc", "sbc", "rsc", "tst", "teq", "cmp", "cmn", "orr", "mov", "bic", "mvn"]
+            if op in (8, 9, 10, 11) and not s_bit:
+                return 4, raw, f".word   0x{w:08X}", False
+            if i_bit:
+                rot = ((w >> 8) & 0xF) * 2
+                imm8 = w & 0xFF
+                val = ((imm8 >> rot) | (imm8 << (32 - rot))) & 0xFFFFFFFF if rot else imm8
+                rhs = f"#0x{val:X}"
+            else:
+                rhs = fmt_arm_shift(w & 0xFFF)
+            s_sfx = "s" if (s_bit and op not in (8, 9, 10, 11)) else ""
+            mnem = ops[op] + s_sfx + cs
+            if op in (13, 15):  # mov, mvn
+                is_ret = (cond == 0xE) and (op == 13) and (rd == 15) and (rhs == "lr")
+                return 4, raw, f"{mnem:<8} {ARM_REGS[rd]}, {rhs}", is_ret
+            if op in (8, 9, 10, 11):  # tst, teq, cmp, cmn
+                return 4, raw, f"{mnem:<8} {ARM_REGS[rn]}, {rhs}", False
+            is_ret = (cond == 0xE) and (rd == 15)
+            return 4, raw, f"{mnem:<8} {ARM_REGS[rd]}, {ARM_REGS[rn]}, {rhs}", is_ret
+
+    return 4, raw, f".word   0x{w:08X}", False
+
+
 def cmd_lookup(args):
     game = args.game.lower()
     if game in ("pon", "lon", "doja"):
@@ -457,15 +623,16 @@ def cmd_disasm(args):
     rom_code = args.code or rom.code
     _, addr_map = load_symbols(game, rom_code)
 
-    pc = parse_addr(args.addr) & ~1
+    pc = parse_addr(args.addr) & (~3 if args.arm else ~1)
     hdr_sym = addr_map.get(pc)
     hdr_extra = f"  [{fmt_sym_note(hdr_sym)}]" if hdr_sym else ""
-    print(f"; ROM: {rom_path.name} ({rom.code}) @ {fmt_addr(pc)}{hdr_extra}")
+    mode = "ARM32" if args.arm else "Thumb"
+    print(f"; ROM: {rom_path.name} ({rom.code}) [{mode}] @ {fmt_addr(pc)}{hdr_extra}")
 
     for i in range(args.count):
         if i > 0 and pc in addr_map:
             print(f"; --- {fmt_sym_note(addr_map[pc])} ---")
-        size, raw, text, is_ret = disasm_thumb_one(rom, pc, addr_map)
+        size, raw, text, is_ret = disasm_arm_one(rom, pc, addr_map) if args.arm else disasm_thumb_one(rom, pc, addr_map)
         print(f"0x{pc:08X}: {raw}  {text}")
         pc += size
         if args.until_ret and is_ret:
@@ -556,6 +723,7 @@ def main():
     p_da.add_argument("--until-ret", action="store_true", help="Stop at first pop {..., pc} or bx lr")
     p_da.add_argument("--rom", help="Explicit ROM file path")
     p_da.add_argument("--code", help="4-char ROM code (e.g. A6BE, A3XE, A6BJ, A3XJ)")
+    p_da.add_argument("--arm", action="store_true", help="Disassemble ARM32 instructions instead of Thumb")
     p_da.set_defaults(func=cmd_disasm)
 
     p_tb = sub.add_parser("table", help="Dump pointer or fixed-stride ROM table")
