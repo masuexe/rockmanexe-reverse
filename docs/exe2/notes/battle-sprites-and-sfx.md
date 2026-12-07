@@ -31,7 +31,7 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
   - `0x080BD7FC..0x080BD80E` mirrors bit `0x02` (`VISIBLE`) from `owner` to the barrier effect.
 - **Horizontal Flip Polarity (`SpriteSetFlip` `0x0800252A`)**:
   - `08-*` boss Navis face left in their archives and pass `alliance ^ 1` (`eor r0, #1`). Left-facing virus/object/projectile archives that also pass `alliance ^ 1` (`eor r0, #1` or `1 - alliance`) include: `04-11` Quake kettle (`0x080A61D6`), `04-13` Remobit (`0x080B4250`), `04-19` Satellite (`0x080ABE10`), `04-27` LavaDrag (`0x080A4F5E`), `0c-31` Lance (`0x080B57B2`), `0c-39` GodStone (`0x080A5698`), `0c-3c` OldWood (`0x080A5884`), `10-00` Shockwave (`0x080ACDAA`), `10-02` RainCloud (`0x080AF688`), `10-07` Meteor (`0x080A6A02`), `10-18` HeatMan pillar (`0x080AFA7A`), `10-32` PharaohRatton (`0x080B0192`), `10-3d` PharaohCoffin (`0x080B18E2`), `10-40` PharaohLaser, `10-43` Kunai (`0x080B482E`), `10-45` BassCharge, `10-47` BassExplosion (`0x080B36BC`), `10-49` FreezeIcicle, `10-55` GateSoldier (`0x080B6B66`), `10-57` GateCannon (`0x080B7346`), `10-5d` NapalmShell (`0x080B8602`), and `10-60` GospelBreath.
-  - Right-facing archives pass `alliance` directly (no XOR): `00-00` MegaMan (`0x08085024`, `0x080A1F3A`, `0x080B833C`), `10-2d` Roll (`0x080AC97E`), `0c-13` Punch PA rocket fist (`0x080B84E0`), `0c-15` Arrows PA (`0x080A9CC4`), `0c-2f` CrsShld (`0x080AF220`), `0c-30` FireRat (`0x080B54BE`), `0c-32` Sensor (`0x080B6244`), `10-24` Needle (`0x080A9CC4`), and `Atk1D` BoxingGlove (`0x080A8EE2`).
+  - Right-facing archives pass `alliance` directly (no XOR): `00-00` MegaMan (`0x08085024`, `0x080A1F3A`, `0x080B833C`), `10-2d` Roll (`0x080AC97E`), `0c-13` Punch PA rocket fist (`0x080B84E0`), `0c-15` bow & Needles/Trident/Arrows PA (`0x080A9C18` rows `3..7`, `0x080A9CC4`: `0..2` bow draw/fire/retract, `3..6` projectiles), `0c-2f` CrsShld (`0x080AF220`), `0c-30` FireRat (`0x080B54BE`), `0c-32` Sensor (`0x080B6244`), `10-24` virus Needler (`gAtk24LinearShotTable[0..2]`), and `Atk1D` BoxingGlove (`0x080A8EE2`).
   - **Unmirrored Countdown Digits (`SpriteNoMirrorFlip` `0x080AA7C2`)**: `Atk29_TimeBomb` (`10-05` TimeBom1..3, `0c-29` TimeBom+) disables horizontal mirroring on Console 1 so digits `3, 2, 1` never mirror, and never calls `SpriteSetPalette` (`pal 0` for all tiers; `10-05` only has `2` palettes `0..1`).
   - **Ratton Palette Bank (`Atk55` `0x080AFE50`, `0x080AFED4`)**: `10-0d` has only `1` animation (`anim 0`) and `3` palette banks (`pal 0..2`) for Ratton1..3 / Z-Raton1..3 / O-Raton1..3.
 - **GateMan (`Act4C` `0x080A173C`, `Atk82` `0x080B6B14`) & Gater PA (`Act4E` `0x080A1BC4`, `Act4F` `0x080A1EC0`, `Atk88` `0x080B7A8C`)**:
@@ -108,7 +108,7 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 - `0x6E`: `MegaBstr` (both uncharged and charged Normal/HubStyle Buster shots, `0x0808651C`).
 - `0x6F`: Standard hit damage (`0x80` is `HeatPillar`, not generic damage).
 - `0x73`: MegaMan / Navi deletion (`0x08085770`), paired with single `Eff00[0x1C]` (`14-0f:0`).
-- `0x75` / `0xD6`: `ChipAct05_Sword` (`0x08086954`) plays `0x75` for standard/elemental/Ftr/Kngt/Hero/Cust/Muramasa swords and `0xD6` for `LifeSrd1..3`. All non-elemental swords (including `FtrSword`, `KngtSwrd`, `HeroSwrd`, `LifeSrd1..3`) attach `0c-00` (`0x08086908`), never `0c-06` (Mettaur pickaxe).
+- `0x75` / `0xD6`: `ChipAct05_Sword` (`0x08086954`) plays `0x75` for standard/elemental/Ftr/Kngt/Hero/Cust/Muramasa swords and `0xD6` for `LifeSrd1..3`. All non-elemental swords (including `FtrSword`, `KngtSwrd`, `HeroSwrd`, `LifeSrd1..3`) attach `0c-00` (`0x08086908`) via `SpawnAtk00_WeaponAttachment` (`0x080A5B68`, `[r5+0x4C]`), never `0c-06` (Mettaur pickaxe), and call `ClearOwnerAttachment` (`0x080861AC`, sets `[r7+0x05]=1` and clears `[r5+0x4C]`) on transition to recover (`anim 8`) so the weapon sprite detaches immediately without lingering during recovery frames.
 - `0x82`: `Flamethrower` and `LavaDrag` (`Act58` `0x080A4F24`).
 - `0x86`: Overworld chatbox arrow blip (`ChatboxArrowFrameTable`); NOT used in battle (`Invis` uses `0x91`).
 - `0x92`: Appear / materialize / Invis-end / FreezeMan aura (`Act00`, `Act43`).
@@ -120,3 +120,10 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 - `0x109`: `Slasher` hold and `AntiSwrd` counter chime (`ChipAct08`, `ChipAct36` `0x08089108`).
 - `0x10D`: `Spice` spore bloom (`Atk4E` `0x080AF0C8`).
 - `0x118`: `AntiElement` sensor trigger (`Atk90` `0x080B8C40`).
+
+## 5. Navi Dimming End & Leave Timing (`AE2E`)
+
+- **`Eff5B_NaviSwapMegaMan` (`0x080C2738` / `0x080C8386`)**: Once a Navi's leave phase ends, `Eff5B` warps MegaMan back at the start of `POST_WAIT` and holds **`15`f** before un-dimming the screen.
+- **Leave Patterns**:
+  - **Pattern A (`anim 3` + `15`f wait)**: `GutsMan` (`08-0c` `5`f), `ProtoMan` (`08-0d` `3`f), `CutMan` (`08-02` `3`f), `AirMan` (`08-00` `3`f), `QuickMan` (`08-01` `2`f), `ToadMan` (`08-0a` `3`f), `GateMan` / `GateSP` (`08-0e` `3`f), `NapalmMn` (`08-10` `4`f), and `Bass` (`08-12` `4`f) play `anim 3` for the sprite's frame count and wait `15`f hidden before `POST_WAIT`.
+  - **Pattern B (warp-out)**: `HeatMan`, `ThunMan`, `PlanetMn`, `PharoMan`, `FreezeMan`, and `MagnetMn` play `anim 3` (`2..4`f) and a `30`f warp beam before `POST_WAIT`.
