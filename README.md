@@ -10,15 +10,17 @@ Shared clean-room ROM reverse-engineering knowledge base, verified symbol tables
 
 | Path | Contents |
 | :--- | :--- |
+| `docs/exe1/` | EXE1 (`AREE`/`AREJ`) — [INDEX](docs/exe1/INDEX.md), [symbols.tsv](docs/exe1/symbols.tsv), [rom-map.md](docs/exe1/rom-map.md), [extract-map.md](docs/exe1/extract-map.md), [chips.md](docs/exe1/chips.md), `notes/` |
 | `docs/exe2/` | EXE2 (`AE2E`/`AE2J`) — [INDEX](docs/exe2/INDEX.md), [symbols.tsv](docs/exe2/symbols.tsv), [rom-map.md](docs/exe2/rom-map.md), [extract-map.md](docs/exe2/extract-map.md), `notes/` |
 | `docs/exe3/` | EXE3 (`A6BE`/`A3XE`/`A6BJ`/`A3XJ`) — [INDEX](docs/exe3/INDEX.md), [symbols.tsv](docs/exe3/symbols.tsv), [rom-map.md](docs/exe3/rom-map.md), [extract-map.md](docs/exe3/extract-map.md), [chips.md](docs/exe3/chips.md), `notes/` |
 | `docs/exe4/` | EXE4 (`B4WE`/`B4BE`/`B4WJ`/`B4BJ`) — [rom-map.md](docs/exe4/rom-map.md), [against-exe3.md](docs/exe4/against-exe3.md), [navis.md](docs/exe4/navis.md), [regions.md](docs/exe4/regions.md) |
 | `docs/exe5/` | EXE5 (`BRBE`/`BRKE`/`BRBJ`/`BRKJ`) & EXE5DS — [rom-map.md](docs/exe5/rom-map.md), [regions.md](docs/exe5/regions.md), [ds-map.md](docs/exe5/ds-map.md) |
 | `docs/exe6/` | EXE6 (`BR6E`/`BR5E`/`BR6J`/`BR5J`) — [INDEX](docs/exe6/INDEX.md) & full 21-document `engine/` ROM specification |
 | `docs/mobile/` | DoJa Mobile (*Phantom of Network* / *Legend of Network*) — [INDEX](docs/mobile/INDEX.md), [formats-and-protocol.md](docs/mobile/formats-and-protocol.md), [pon-vs-lon-bytecode.md](docs/mobile/pon-vs-lon-bytecode.md), `surveys/`, `symbols/` |
+| `docs/oss/` | Operate Shooting Star (`B6XJ`) — [INDEX](docs/oss/INDEX.md), [symbols.tsv](docs/oss/symbols.tsv), [rom-map.md](docs/oss/rom-map.md), [extract-map.md](docs/oss/extract-map.md), [diff-vs-exe1.md](docs/oss/diff-vs-exe1.md) |
 | `docs/context/` | ROM manifest, baseline audit, and `exe6f` (`BR6J`) matched battle function ranges |
 | `docs/research/` | Focused research reports (`exe6f` input/buster, Star Force 2/3 custom gauge) |
-| `scripts/` | Reusable analysis tooling: **`scripts/rom_re.py`** (GBA Thumb-1 disassembler & KB CLI), **`scripts/mobile/survey_doja.py`** (DoJa `.jar`/`.sp`/`.jam` surveyor) |
+| `scripts/` | Reusable analysis tooling: **`scripts/rom_re.py`** (GBA Thumb-1/ARM32 disassembler & KB CLI), **`scripts/exe1_dump.py`** (EXE1 dual-ROM verification & dumper), **`scripts/oss_re.py`** (OSS NDS overlay/container/SDAT & `diff-exe1` helper), **`scripts/verify_exe1_oss_docs.py`** (EXE1/OSS symbol, coverage & repo hygiene verifier), **`scripts/mobile/survey_doja.py`** (DoJa `.jar`/`.sp`/`.jam` surveyor) |
 
 ---
 
@@ -32,8 +34,9 @@ Shared clean-room ROM reverse-engineering knowledge base, verified symbol tables
 2. **Disassemble with automatic symbol & literal-pool annotation** (only when not already verified):
    ```bash
    python3 scripts/rom_re.py disasm exe3 0x08007558 --count 50
+   python3 scripts/oss_re.py diff-exe1
    ```
-   The tool automatically resolves ROM files from `$EXE_REVERSE_LOCAL_DIR/roms`, `~/projects/gba/roms`, or `--rom <path>`, annotating `bl` targets and PC-relative literal pool entries directly from `docs/<game>/symbols.tsv`.
+   The tools automatically resolve GBA/NDS ROM files from `$EXE_REVERSE_LOCAL_DIR/roms`, `~/projects/gba/roms`, `~/projects/nds/roms`, or `--rom <path>`, annotating `bl`/`blx` targets and PC-relative literal pool entries directly from `docs/<game>/symbols.tsv`. Run `python3 scripts/verify_exe1_oss_docs.py` after updating EXE1 or OSS documentation.
 3. **Persist new verified findings back to this repo**:
    ```bash
    python3 scripts/rom_re.py add-symbol exe3 0x080XXXXX A6BE MyFuncName \
