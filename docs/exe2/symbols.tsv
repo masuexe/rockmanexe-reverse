@@ -374,6 +374,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080860D0	AE2E	fn	MatchCommandInputTable	(r5: Actor*, r7: u16**) -> int	verified	docs/exe2/chips.md	Advances per-sequence command cursors against mm_runtime[+0x20] and returns completed sequence index (4..0) or -1
 0x08086150	AE2J	fn	MegaManChipActionDispatch	(r5: obj*) -> void	verified	docs/exe2/rom-map.md	Dispatches active chip/buster handler via gMegaManChipActionJumpTable + obj[+0x06]
 0x08086164	AE2J	data	MegaManChipActionTable	u32[]	verified	docs/exe2/rom-map.md	MegaMan battle chip & Charge Shot action handler table (indexed by pre-multiplied fam)
+0x080861AC	AE2E	fn	ClearOwnerAttachment	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Sets [r7+0x05]=1 and zeroes [r5+0x4C] to detach owner's active Atk00 weapon attachment immediately on swing/action end
 0x080861BE	AE2E	fn	ObstacleRegisterClass1	r0=side,r5=obj*	verified	docs/exe2/notes/combat-and-auras.md	Registers object in 1-slot per-side summon registry mm_runtime[+0x6C], evicting previous
 0x08086242	AE2J	fn	ChipAct01_MegaBuster	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	MegaBuster handler (2f startup, Rapid recovery table, 10f arm hold)
 0x0808626C	AE2E	fn	MegaManSetMinChipLockout	(r0: u16, r5: Actor*) -> void	verified	docs/exe2/chips.md	Sets mm[+0x60] = max(mm[+0x60], r0) post-chip A-button lockout frames
@@ -498,6 +499,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A566C	AE2E	fn	Act5A_GodStone	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x5A: GodStone monolith hole summon (0c-39); spawns Atk99/Atk9A falling boulders
 0x080A5858	AE2E	fn	Act5B_OldWood	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x5B: OldWood tree hole summon (0c-3c); erupts 100-dmg Atk97 WoodTowers across solid enemy panels
 0x080A5A6C	AE2E	fn	Atk00_WeaponAttachment	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x00: synced MegaMan weapon attachment sprite (spawner at 0x080A5B68)
+0x080A5B68	AE2E	fn	SpawnAtk00_WeaponAttachment	(r0=arg,r1..r4=coords/sub,r5=owner*) -> r7: obj*	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Pool 3 Attack 0x00: spawns weapon/tool visual attachment bound to owner (r5) at [r7+0x64], cleared via ClearOwnerAttachment
 0x080A5B90	AE2E	table	gAtk01LinearShotTable	4B[7]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Atk01_LinearShot config table: [0] Cannon 0x0F, [1] Buster 1x 0x03, [2] Half 0x04, [3] Charged 5x 0x05 (14-03:a1), [6] Break 0x0D (14-02:a8)
 0x080A5BAC	AE2E	fn	Atk01_LinearShot	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x01: 1-panel/frame linear shot (config 0x080A5B90; sub=0 Cannon hit_mod=2, sub=5 Mindbndr 30 Null+Confuse)
 0x080A5CAC	AE2E	fn	Atk02_SpreaderShot	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x02: Shotgun..HeatSprd 1-panel/frame prober + Long/V/Cross/3x3 burst (hit_mod=0, FX table 0x080A5DFC)
@@ -517,6 +519,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A8A9C	AE2E	fn	Atk1C_ElemBall	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x1C: AquaBall/ElecBall/HeatBall 0.6px/f orb (10-1a, Eff18 14-13 counter up to 999, 0x3E000040 contact-before-absorb, push reversal, +-6px bob)
 0x080A8CD8	AE2E	table	gElemBallBlastCfgTable	u32[2]	verified	docs/exe2/chips.md	Packed SpawnAtk07_InstantHitbox configs for Atk1C_ElemBall turf blast (enemy vs own side)
 0x080A9A84	AE2E	fn	Atk23_ShadowShuriken	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x23: ShadowMan/BodyGrd falling shuriken (10-1c, 15f drop, Mask 0x22 Sword, hit_mod=1 when sub!=0)
+0x080A9C18	AE2E	table	gAtk24LinearShotTable	8B[8]	verified	docs/exe2/chips.md	Atk24 linear shot table: [0..2] virus 10-24 (12/9/6f/panel); [3..7] DoubNdl/TripNdl/QuadNdl/Trident/Arrows 0c-15 anims 3/3/4/5/6 (4f/panel, single-row)
 0x080A9C58	AE2E	fn	Atk24_LinearShot	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x24: Linear gun/arrow projectile (cfg[7] = Arrows PA, 0c-15 anim 6, 4f/panel, hit_mod=1)
 0x080A9D90	AE2E	table	gAtk25ElemTowerTable	6 x 8B	verified	docs/exe2/chips.md	Pool 3 Attack 0x25 descriptors: (sfx, sprite_group, sprite_idx, ..., hit_mod)
 0x080A9DF0	AE2E	fn	Atk25_ElemTower	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x25: Elemental column tower (0c-0d WoodTower used by TreeBom1..3 & OldWood, SFX 0x9C)
@@ -567,6 +570,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B3658	AE2E	fn	Atk68_BassExplosionWave	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x68: Bass row-sweeping buster explosion (10-47 anim 1, 7f/panel fresh respawn over holes, Eff00[0x0D] hit spark, Null, hit_mod=3, skips 0x08010F06 when byte5 != 0)
 0x080B3B60	AE2E	fn	Atk6B_BassEarthbreaker	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x6B: Bass/Darkness PA explosion pillar (10-48, sub=1 Mask 0x0A Break + PanelBreakIfUnoccupiedSolid)
 0x080B3C88	AE2E	fn	Atk6C_RemobitDrone	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x6C: Remobit1..3 patrolling drone (04-13) dropping 80-dmg Elec bolts and cracking/breaking panels
+0x080B4208	AE2E	table	gRemobitConfigTable	8B[3]	verified	docs/exe2/chips.md	Remobit1..3 config (tier u16, box HP u16, drone speed i32): HP 40/10/100, speed 0x4CCC/0x6666/0x3333 px/f, pal (tier*2)
 0x080B4220	AE2E	fn	Atk6D_RemobitController	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x6D: Remobit1..3 Class-1 controller box obstacle (04-13, 40/10/100 HP, 6000f)
 0x080B4444	AE2E	fn	Atk6E_FreezeIcicle	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x6E: FreezeMan z=80 falling Aqua icicle (10-49, spawner at 0x080B46C6; r4=1 skips boss hang)
 0x080B47C8	AE2E	fn	Atk70_Kunai	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x70: Kunai1..3 projectile at y-1 and y+1 (10-43, self_idx=0x22 Sword, hit_mod=1)
