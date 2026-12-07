@@ -224,6 +224,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E3F0	AE2E	fn	GetChipData	u16 chip_id -> ChipData*	verified	docs/exe2/rom-map.md	Returns &ChipDataTable[chip_id] (0x20-byte stride)
 0x0800E400	AE2E	fn	InitBattleDeck	(r0: do_shuffle, r1: regular_slot) -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes gBattleDeck (0x02005EC0), pins Regular chip to slot 0, and shuffles remaining 29/30 slots uniformly with 0 Giga holdback
 0x0800E450	AE2E	data	ChipDataTable	ChipData[316]	verified	docs/exe2/rom-map.md	Master 316-entry x 0x20-byte chip database
+0x08010F06	AE2E	fn	BattleIsOver	(void) -> bool	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Tests gBattleState[+0x10] != 0 (battle ended); dimming summons with byte5 != 0 skip this check so lethal animations finish
 0x08010F84	AE2E	fn	BattleIsScreenDimmed	(void) -> bool	verified	docs/exe2/rom-map.md	Returns non-zero when gBattleState[+0x16] != 0 (time-freeze / screen-dim active)
 0x08010F8C	AE2E	fn	ResolveVariableChipDamage	(r5: Actor*) -> u16	verified	docs/exe2/chips.md	Computes runtime chip attack power (+ plus bonus) including Muramasa (33) and CustSwrd (34)
 0x08010FF0	AE2J	fn	NaviStatsInit	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Initializes 0x02009BF0 NaviStats from effective player stats and unpacks active_style byte
@@ -493,6 +494,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A4BBC	AE2E	fn	Act57_GospelSummon	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 1 Actor 0x57: FireGspl..WoodGspl (sub=0..3) and Darkness PA Gospel (sub=4, 3000 Null Break 7-panel breath)
 0x080A4C60	AE2E	table	gGospelColorShaderTable	u32[5]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Act57_Gospel RGB555 ColorShader table: Fire 0x0008, Aqua 0x2000, Elec 0x0108, Wood 0x0100, Darkness 0x0000
 0x080A518C	AE2E	fn	Act59_DarknessBass	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 1 Actor 0x59: Darkness PA Bass actor (08-12, 3-2-1 dive + 1x3 Atk 0x6B 3000 Null Break panel-breaking slam)
+0x080A54FC	AE2E	fn	Act59_DarknessBassFindTarget	(r5: obj*) -> (u8, u8)	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Selects target for Darkness Bass swoop; returns 0xFF if BattleIsOver (0x08010F06) or no valid panel
 0x080A566C	AE2E	fn	Act5A_GodStone	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x5A: GodStone monolith hole summon (0c-39); spawns Atk99/Atk9A falling boulders
 0x080A5858	AE2E	fn	Act5B_OldWood	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x5B: OldWood tree hole summon (0c-3c); erupts 100-dmg Atk97 WoodTowers across solid enemy panels
 0x080A5A6C	AE2E	fn	Atk00_WeaponAttachment	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x00: synced MegaMan weapon attachment sprite (spawner at 0x080A5B68)
@@ -562,7 +564,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B2658	AE2E	fn	Atk63_MagBomb	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x63: MagBomb1..3 arc (0c-27, 43f) and 300f immobilize Elec detonation
 0x080B2F48	AE2E	fn	Atk66_PharaohCoffin	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x66: Pharaoh coffin (10-3d, SFX 0x7E) rolling 16-entry RNG table (0x080B30C8) for Laser, 2 Rattons, or Stone Cube
 0x080B33A0	AE2E	fn	Atk67_CatcherSaucer	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x67: Catcher UFO saucer (04-24) homing on opponent to steal queued chips (bit 0x00080000 -> mm_runtime[+0x08]=10) and retreat with Eff29[1] (10-3c)
-0x080B3658	AE2E	fn	Atk68_BassExplosionWave	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x68: Bass row-sweeping buster explosion (10-47 anim 1, 7f/panel over holes, Null, hit_mod=3)
+0x080B3658	AE2E	fn	Atk68_BassExplosionWave	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x68: Bass row-sweeping buster explosion (10-47 anim 1, 7f/panel fresh respawn over holes, Eff00[0x0D] hit spark, Null, hit_mod=3, skips 0x08010F06 when byte5 != 0)
 0x080B3B60	AE2E	fn	Atk6B_BassEarthbreaker	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x6B: Bass/Darkness PA explosion pillar (10-48, sub=1 Mask 0x0A Break + PanelBreakIfUnoccupiedSolid)
 0x080B3C88	AE2E	fn	Atk6C_RemobitDrone	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x6C: Remobit1..3 patrolling drone (04-13) dropping 80-dmg Elec bolts and cracking/breaking panels
 0x080B4220	AE2E	fn	Atk6D_RemobitController	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x6D: Remobit1..3 Class-1 controller box obstacle (04-13, 40/10/100 HP, 6000f)
@@ -589,7 +591,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B848C	AE2E	fn	Atk8D_RocketFist	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x8D: Command-boosted Brnz/Silv/GoldFist (16px/f, hit_mod=3) & Punch PA (sub=3, 8px/f, Confuse, hit_mod=1)
 0x080B85B4	AE2E	fn	Atk8E_NapalmShell	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x8E: Arcing Heat shell (10-5d, 3 px/f, SFX 0x76); chip mode breaks unoccupied panel via 0x0800859C
 0x080B8C40	AE2E	fn	Atk90_AntiElementSensor	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x90: Invisible AntiFire/AntiElec/AntiWatr element-bucket sensor triggering Dim 0x3A
-0x080B9088	AE2E	fn	SpawnAtk92_GospelBodyPart	(r5: owner*) -> obj*	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Spawns Atk92 (10-58/59/5a Gospel body parts 1..3, dy/dz=-(1+idx), flip=alliance^1) mirroring anim and shader
+0x080B9088	AE2E	fn	SpawnAtk92_GospelBodyPart	(r5: owner*) -> obj*	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Spawns Atk92 via 0x080B8E48 (sub=0->10-59 SpriteNoShadow, sub=1->10-58 SpriteHasShadow, sub=2->10-5a SpriteNoShadow; dy/dz=-(1+byte5)=-2 when byte5=1, flip=alliance^1)
 0x080B9564	AE2E	fn	Atk96_GospelBreath	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x96: Gospel 7-panel breath (10-60, byte5=1 Darkness PA uses Mask 0x0A Break, 180f)
 0x080B9618	AE2E	table	gGospelBreathPaletteTable	u8[5]	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Atk96_GospelBreath palette index lookup [4, 2, 0, 1, 3] on sprite 10-60 anim 1
 0x080B97E8	AE2E	table	gAtk97TowerTable	4 x 8B	verified	docs/exe2/chips.md	Pool 3 Attack 0x97 elemental tower table ([0]=10-19 Fire, [1]=10-4A Aqua, [2]=14-14 Elec, [3]=10-19 LavaDrag)
@@ -611,6 +613,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080BD564	AE2E	fn	Eff29_AttachedOverlay	(r5: Effect*) -> void	verified	docs/exe2/chips.md	Pool 4 Effect 0x29: Attached overlay following owner+0x4C via 0x08000E1A (Cloud rain curtain)
 0x080BD64C	AE2E	table	gBarrierVisualTable	10x16B	verified	docs/exe2/notes/combat-and-auras.md	10-entry Barrier/Aura visual table (0c-04 Barrier, 0c-1c BblWrap, 0c-1d LeafShld, 0c-1a Auras + hidden_parts digit masks)
 0x080BD72C	AE2E	fn	Effect2A_BarrierVisual	r5=Effect*	verified	docs/exe2/notes/combat-and-auras.md	Barrier/Aura visual Effect (0x2A) reading gBarrierVisualTable at 0x080BD64C
+0x080BDAD8	AE2E	fn	Eff2E_BassCharge	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Pool 4 Effect 0x2E: Bass charge aura (10-45 anim 0, pal=byte4, SpriteNoShadow, flip=alliance^1, tracks owner pos at z=0, byte5=1, frees when owner[+0x4C]==0)
+0x080BDB88	AE2E	fn	SpawnEff2E_BassCharge	(r5: owner*, r4: pal_packed) -> obj*	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Spawns Pool 4 Effect 0x2E (Bass charge aura) with related owner=r5 and alliance copied
 0x080BEE80	AE2E	fn	Eff3B_GtsShootTrail	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Pool 4 Effect 0x3B: GtsShoot flying MegaMan aura trail (0c-21 anim 0, SpriteNoShadow)
 0x080BEF40	AE2E	fn	Eff3C_OverworldProp	((r5: obj*) -> void)	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Pool 4 Effect 0x3C: overworld sprite 1c-39 with map priority (not GtsShoot trail, which is Eff3B @ 0x080BEE80)
 0x080C2738	AE2E	fn	Eff5B_NaviSwapMegaMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 4 Effect 0x5B: MegaMan warp-out/warp-in visual clone during Navi dimming chips (helpers 0x080C8348 / 0x080C8386)
