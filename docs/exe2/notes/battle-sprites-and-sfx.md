@@ -99,7 +99,7 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 | `0x37` | `10-0b` | `0` | `15` | Spice spore bloom |
 | `0x3A` / `0x3B` | `0c-2c` | `0` / `1` | `9` / `22L` | MagBomb magnetic field |
 | `0x3F` | `14-16` | `0` | `22` | Mine blast |
-| `0x47..0x49` | `14-08` | `0..2` | `20/20/25` | Charge glow / 2xHero / Darkness countdown |
+| `0x47..0x49` | `14-08` | `0..2` | `20` (`r4>>16`) | Charge glow / `2xHero` (`z=0`, `r4=(0x14<<16)\|row`; stage waits `20/20/25`f) / `Darkness` (`12`f at `z+16`) |
 | `0x4B` | `14-09` | `0` | `51` | AntiDmg MegaMan substitution decoy doll |
 | `0x4C` | `10-61` | `0` | `16` | LavaDrag hole emergence lava splash (`Act58`) |
 

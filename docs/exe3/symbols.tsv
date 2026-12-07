@@ -14,6 +14,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080005C8	ALL	fn	PlayMusic	r0=song_id	verified	docs/exe3/rom-map.md	Play M4A BGM (identical across all 4 EXE3 ROMs)
 0x0800137E	A6BE	fn	HidePlayer	r0=side	verified	-	Clears VISIBLE flag bit 0x02 on player actor, barrier visual [r7+0x4C], and linked sprite [sprite+0x40]
 0x080013A8	A6BE	fn	ShowPlayer	r0=side	verified	-	Sets VISIBLE flag bit 0x02 on player actor, barrier visual [r7+0x4C], and linked sprite [sprite+0x40]
+0x08001478	A6BE	fn	TestPlayerActionFlags	(r0=mask,r1=side)->u8	verified	docs/exe3/notes/standard-chips-audit-findings.md	Tests [ai+0x0F] & mask for player side (0x40=SuperArmor from NaviStats[0x01], 0x80=action SuperArmor; tested with 0xC0 at 0x080B4D50 before flinch)
+0x0800148C	A6BE	fn	SetPlayerActionFlags	(r0=mask,r1=side)->void	verified	docs/exe3/notes/standard-chips-audit-findings.md	ORs mask into [ai+0x0F] for player side (0x40=SuperArmor at 0x080B0408, 0x81=Tornado action SuperArmor at 0x080B1EE2)
 0x08001684	A6BE	fn	SeedRNG2	-	verified	docs/exe3/rom-map.md	Seed RNG2
 0x0800168C	A6BE	fn	GetRNG2	ret:u32	verified	docs/exe3/rom-map.md	Battle RNG2 generator
 0x080016A2	A6BE	fn	GetPositiveSignedRNG2	ret:i32	verified	docs/exe3/rom-map.md	Positive signed RNG2
@@ -143,6 +145,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080ADC0C	A6BE	fn	StageGear_TakeDamage	r5=obj->i32	verified	docs/exe3/notes/netbattle-stages.md	Stage Gear damage handler: calls SpawnHitSpark (0x080AF36C, Guard clang SFX 0x112), sums damage, white flash + SFX 0x6F
 0x080ADC6C	A6BE	fn	Flag_TakeDamage	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Heavy Stage Flag damage handler: SpawnHitSpark, Lava 1-dmg burn + Grass/Ice/Holy panel mods, white flash + SFX 0x6F
 0x080AE9BC	A6BE	fn	UpdateCollisionPosAndPresent	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	Sync collision coords and present hurtbox/hitbox
+0x080AEF94	A6BE	fn	CollisionPresent	(r5=obj)->void	verified	docs/exe3/notes/standard-chips-audit-findings.md	Clears [col+0x18..0x2B] damage accumulators every tick; preserves [col+0x0B] hit_mod_final, [col+0x11] status_final, and [col+0x2C] hit_flags while IsTimeFreeze is active (0x080AEFAA)
 0x080AF088	A6BE	table	HitReactionTableA	6 entries	verified	docs/exe3/rom-map.md	Hit modifier (0..=5) reaction lookup table
 0x080AF0A0	A6BE	fn	Collision_SetStatusBits	r0=col,r1=bits	verified	docs/exe3/notes/standard-chips-audit-findings.md	ORs bits into [col+0x05] (e.g. Guard bit 0x04 on IceWave 0x080DDD22 and Yo-Yo 0x080DD076)
 0x080AF100	A6BE	fn	SetCollisionRegion	r0=reg_idx	verified	docs/exe3/rom-map.md	Set active collision hitbox region index

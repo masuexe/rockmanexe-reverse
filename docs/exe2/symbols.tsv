@@ -29,6 +29,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08000E5C	AE2E	fn	ObjectUpdateSpriteAlways	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Loads/inits sprite anim on change and advances sprite step unconditionally
 0x08000E7C	AE2E	fn	ObjectUpdateSpriteDimmed	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Loads/inits sprite anim on change, else steps sprite while flags & 0x5 is clear
 0x08000EA8	AE2E	fn	ObjectUpdateSpriteIfMoving	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Loads/inits sprite anim on change, else steps sprite while obj+0x09 state byte is non-zero
+0x08000F2C	AE2E	fn	CalcBallisticVzAndTicks	(r0=origin*,r1=tx,r2=ty,r3=tz,r4=speed_xy,r6=grav)->(r0=vz0,r1=ticks)	verified	docs/exe2/chips.md	Ballistic arc solver used by Atk05_IronBall (Wrecker/CannBall/Z-Ball/O-Ball) and Atk3A_UltraBomb (speed_xy=0x02C000, grav=-0x2800 -> ticks=45, vz0=0x0272EF)
 0x08001034	AE2E	fn	SpawnRegionEffect00	(r0: x, r1: y, r2: z, r3: region, r4: alliance) -> void	verified	docs/exe2/chips.md	Spawns Pool 4 Effect 0x00 over panels in collision region r3 via gCollisionRegionPointerTable
 0x08001164	AE2E	fn	BattleFlagSetBit	(r0: bit) -> void	verified	docs/exe2/chips.md	Sets (1 << r0) in gBattleState[+0x60] (bits 0x1A/0x1B trigger Poltrgst obstacle levitation)
 0x08001174	AE2E	fn	BattleFlagTestBit	(r0: bit) -> u32	verified	docs/exe2/chips.md	Tests (1 << r0) against (gBattleState[+0x60] | gBattleState[+0x64])
