@@ -480,6 +480,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08097B38	AE2E	fn	Act2D_KnightMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x2D: KnightMan V1-V3 Navi summon (spawner at 0x08097D9C; drops from z=100 and orbits Atk4D ball)
 0x08098D34	AE2E	fn	Act30_HeatMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x30: HeatMan V1-V3 Navi summon (08-09 + 10-17 back flame); spawns 1-3-3 advancing Heat pillar cone (Atk53)
 0x08099BC0	AE2E	fn	Act33_MagnetMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x33: MagnetMan V1-V3 Navi summon (spawner at 0x08099FD4; same-row bipolar tackle + 2x Elec/Break/Blind clash)
+0x08099EEC	AE2E	fn	Act33_MagnetManFindTargetPvE	(r5: obj*) -> u8	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Finds nearest living enemy ahead on same row and computes mirror column r1 = 2*tx - x
+0x08099F6C	AE2E	fn	Act33_MagnetManFindTargetPvP	(r5: obj*) -> u8	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Checks opponent Navi strictly on same row and computes mirror column r1 = 2*tx - x
+0x08099F9E	AE2E	fn	Act33_MagnetManCanSpawnClone	(r0: x, r1: y) -> bool	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Returns 1 if (x,y) is in-bounds 1..6 x 1..3 and passes PanelFlagCheck req=0 forbid=0x3E100000
 0x0809B474	AE2E	fn	Act38_ThunderMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x38: ThunMan V1-V3 Navi summon (08-0b + 10-44 cloud); drops 3 sequential Atk5D bolts at x+3*facing (y=1..3)
 0x0809C78C	AE2E	fn	Act3C_PharaohMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x3C: PharoMan V1-V3 Navi summon (08-11); drops Atk66 coffin at (x+facing, y) with weighted Laser/Ratton/Cube RNG
 0x0809D984	AE2E	fn	Act3F_Bass	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x3F: Bass V1-V3 Navi summon (08-12 + 10-46 cape); charges 60f then fires 20 row-sweeping Atk68 buster waves
@@ -583,6 +586,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B58C4	AE2E	fn	Atk78_Mine	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x78: Mine hidden 1-HP obstacle (0c-1f, 6000f, 300 Null step dmg)
 0x080B5E98	AE2E	fn	Atk7A_ZeusHamrQuake	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x7A: ZeusHamr 2-frame solid-panel Break quake (self_idx=0x2A both sides, 0x87/0x88 own then enemy solid panels)
 0x080B6214	AE2E	fn	Atk7D_Sensor	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x7D: FrntSnsr (forward) & DblSnsr (45-deg diagonals only) Class-1 30-HP 3000f obstacle (0c-32)
+0x080B6598	AE2E	fn	Atk7F_SensorWave	(r5: obj*) -> void	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Pool 3 Attack 0x7F: Sensor triggered explosion wave (14-00 anim 1, no hit-spark call)
+0x080B66EE	AE2E	fn	SpawnAtk7F_SensorWave	(r0: elem, r1: x, r2: y, r6: dmg) -> obj*	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Spawns Pool 3 Attack 0x7F Sensor explosion wave
 0x080B670C	AE2E	fn	Atk80_PlanetManChipPlanet	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x80: Wood planet (10-4c anim 0..3, SFX 0xD2) hovering 40f on cardinal neighbor then converging at 2 px/f
 0x080B6B14	AE2E	fn	Atk82_GateManSoldier	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x82: Toy soldier (10-55, SFX 0x81); chip sub 3..5 is unshootable 4 px/f straight march
 0x080B72DC	AE2E	fn	Atk84_GateCannonBarrel	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x84: GateMan chest cannon barrel (10-57 anim 0); fires Atk0E at frame 30 with SFX 0x74

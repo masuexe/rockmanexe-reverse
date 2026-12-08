@@ -127,3 +127,17 @@ All battle actors, attacks, and effects load exclusively from categories `00`, `
 - **Leave Patterns**:
   - **Pattern A (`anim 3` + `15`f wait)**: `GutsMan` (`08-0c` `5`f), `ProtoMan` (`08-0d` `3`f), `CutMan` (`08-02` `3`f), `AirMan` (`08-00` `3`f), `QuickMan` (`08-01` `2`f), `ToadMan` (`08-0a` `3`f), `GateMan` / `GateSP` (`08-0e` `3`f), `NapalmMn` (`08-10` `4`f), and `Bass` (`08-12` `4`f) play `anim 3` for the sprite's frame count and wait `15`f hidden before `POST_WAIT`.
   - **Pattern B (warp-out)**: `HeatMan`, `ThunMan`, `PlanetMn`, `PharoMan`, `FreezeMan`, and `MagnetMn` play `anim 3` (`2..4`f) and a `30`f warp beam before `POST_WAIT`.
+
+## 6. Dimming Body-State VFX, MagnetMan Clone Check & Navi Hit-Spark Ground Truth (`AE2E`)
+
+- **Dimming Body-State Chips (`Eff00[0x2F]`, never `Eff00[0x02]`)**: `DimChip1A_Shadow` (`0x080C516E`), `DimChip1B_StoneBody` (`0x080C527E`), `DimChip25_DropDownAndPopUp` (`0x080C5F6A`), and `DimChip31_UnderShirt` (`0x080C6D82`) all spawn `Eff00[0x2F]` (`0c-22 anim 0`, 12 steps) at `user.pos` with `flip = side` — **never** `Eff00[0x02]` (`14-01 anim 1` grey smoke).
+- **MagnetMan Clone Mirror Rule (`Act33_MagnetMan` `0x08099BC0`, `Atk57_MagnetClone` `0x080B02C4`, identical in `AE2E` and `AE2J`)**:
+  - `Act33_MagnetManFindTargetPvE` (`0x08099EEC`) and `Act33_MagnetManFindTargetPvP` (`0x08099F6C`) compute the symmetric mirror column `mx = my.x + dir * 2 * |opp.x - my.x|` (`= 2*tx - x`).
+  - `Act33_MagnetManCanSpawnClone` (`0x08099F9E`) checks `0x08010C68` (`1 <= mx <= 6 && 1 <= y <= 3`) and `PanelFlagCheck(mx, y, req=0, forbid=0x3E100000)` (allows holes and `RESERVED` `0x80` panels, rejects missing/obstacle/actor panels).
+  - When valid, `Atk57` spawns at `(mx, y)` with `08-05 pal 1` (blue palette), vanishes cleanly without a warp-out beam after its post-clash shake (`0x080B050E`), and `Act33` clashes on `(tx, y)` via `SpawnAtk07` (`0x32030701`, emitting only `Eff00[0x07]` `14-02:4` Elec spark on hit, no extra paralyze `0x0B` spark).
+- **Verified Navi, Navi-PA & Sensor Hit Sparks (`SpawnHitSparkOrGuardTink` `0x0800120E` / `SpawnAtk07` `0x080A663E`)**:
+  - `Eff00[0x0D]` (`14-02 anim 8`, break/shockwave spark): `Roll` (`Atk38` `0x080ACB44`), `GutsMan` (`Atk39` `0x080ACE04`), `AirMan` (`Atk3C` `0x080AD39A`), `QuickMan` (`Atk3B` `0x080AD1B6`), `CutMan` (`Act1D` `0x080933EE`), `KnightMn` (`Atk4A`/`Atk4D`), `Bass` (`Atk68`), `Gater` PA (`Atk88` `0x080B7B56`), `Darkness` PA (`Atk96`/`Atk6B`).
+  - `0xFE` / No hit spark: `ProtoMan` (`Act23` `0x080942FA`, `0x3435FE04`), `ShadoMan` (`Atk3D` `0x080AD494`), `PharoMan` laser (`Atk61` `0x080B22C2`, `0x0903FE01`), `BodyGrd` PA (`Atk23` `0x080A9A84`), `2xHero` PA (`Act51` `0x080A24F0`, `0x3435FE82/81`), `FrntSnsr`/`DblSnsr` wave (`Atk7F` `0x080B6598`).
+  - `Eff00[0x00]` (`14-00 anim 0`, explosion): `GateMan` (`Atk82` `0x080B6C10`), `GateSP` (`Act4D` -> `Atk84` `sub=3` -> `Atk0E` `byte5=1` at `0x080A710C`), `PharoMan` ratton (`Atk55` `0x080AFF84`), `GtsShoot` PA (`Atk8C` `0x080B838A`).
+  - Elemental hit sparks (`obj.element + 6`): `MagnetMn` (`0x07`), `HeatMan` / `NapalmMn` (`0x08`), `FreezeMn` (`0x09`), `ToadMan` / `ThunMan` (`0x07`), `SnakeMan` / `PlanetMn` (`0x0A`).
+  - `Zeroed` / `Cannon` (`Atk01` `sub=0`, `gAtk01LinearShotTable[0]` = `01 0F 02 01`): `Eff00[0x0F]` (`14-04 anim 0`).
