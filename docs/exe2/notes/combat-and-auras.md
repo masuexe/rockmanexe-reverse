@@ -37,10 +37,10 @@ EXE2 stores statuses and hit properties directly in the 32-bit collision mask (`
 - `0x00000001`: **Paralyze** (`90`f, `obj+0x2E |= 0x0400`, `0x080852EE` US; `-3`f per button press; `60`f on Elec Style Charge Shot)
 - `0x00000008`: Blind (`300`f)
 - `0x00000010`: **Ice Freeze** (`240`f, `obj+0x2E |= 0x0800`, `0x080855DA` US, `"10-0e"` Ice Cube visual; `-11`f per button press)
-- `0x00000020`: Bubble (`180`f)
+- `0x00000020`: **Step-Shock** (`180`f, `obj+0x2E |= 0x1000`)
 - `0x00000040`: **Break** (pierces Guard `col+0x05 & 0x04`, shatters `StoneBod`, deals `+200` bonus Null damage to Ice-Frozen targets)
 - `0x00000080` / `0x00001000`: **Sword / Underground-hit** (`0x00001080` required to hit `Shadow` `col+0x05 & 0x80`; `0x00001000` triggers `AntiSwrd`)
-- `0x00000100..0x00000800`: Elemental status hit markers (`0x0100` Elec, `0x0200` Heat, `0x0400` Aqua, `0x0800` Wood; used for `+300` Bubble/weakness shatter)
+- `0x00000100..0x00000800`: Elemental status hit markers (`0x0100` Elec, `0x0200` Heat, `0x0400` Aqua, `0x0800` Wood; matched by `ActorBonusBreakAndStatusWeaknessDamage` `[0, 0x100, 0x200, 0x400, 0x800][obj.elem]` for `+300` weakness damage — unrelated to Step-Shock `0x1000`)
 - `0x00002000` / `0x00004000`: Wind push Left (`dir=1`) / Right (`dir=3`)
 - `0x00008000`: Confuse (`180`f)
 - `0x00010000`: Active during Screen Dim
@@ -62,15 +62,15 @@ EXE2 stores statuses and hit properties directly in the 32-bit collision mask (`
 2. **`MegaManAntiTrapDispatch` (`0x08085CFA` US / `0x08085A86` JP)**: Checks `AntiDmg` (`0x14`, `100` dmg counter) and `AntiSwrd` (`0x18`, `100` dmg `3`-slash counter); if triggered while MegaMan is in neutral state `0x24`, zeroes all incoming damage/status buckets and fires the counter-attack (`em00atk[53]`/`[54]`).
 3. **`ActorBonusBreakAndStatusWeaknessDamage` (`0x080833A4` US / `0x080831DC` JP)**:
    - Flag `0x00100000` → `+200` Null damage (`+0x14`), `recv_hit_mod >= 3`.
-   - Elemental status weakness hit (`0x08083404` table) → **`+300` Null damage**, `recv_hit_mod >= 3`.
+   - Elemental status weakness hit (`0x08083404` table: `col+0x24 & [0, 0x100, 0x200, 0x400, 0x800][obj.elem]`) → **`+300` Null damage**, `recv_hit_mod >= 3` (unrelated to Step-Shock `0x1000`).
    - Break (`0x40`) against an **Ice-Frozen** target (`obj+0x2E & 0x0800`) → **`+200` Null damage**, `recv_hit_mod >= 3`.
 4. **`ActorDamageAuraAndStatusIntake` (`0x0808301E` US / `0x08082E56` JP)**:
    - Guard strip: if `col+0x05 & 0x04` and Break `0x40` hit, clears Guard (`0x04`); if non-Break hit, strips `0x0030FFFF` from `col+0x24`.
    - **`PanelHazardAndModifierIntake` (`0x08084250` US / `0x08084014` JP)**: applies Lava (`+50` Heat), Poison (`+1` to `+0x1E`), Wood-on-Grass (`+1` HP heal), Holy (`0.5×` rounded up), Grass+Heat (`2×` Heat), Ice+Elec (`2×` Elec).
    - Sums buckets `+0x14..+0x1C` into `col+0x12`; if `col+0x12 > 0`, runs **`BarrierAndAuraDamageIntake` (`0x080834FE` US / `0x08083332` JP)**.
-   - Applies `Jealosy` (`0x00080000`), `Ice Freeze` (`0x10`, `240`f), `Paralyze` (`0x01`, `90`f), `Bubble` (`0x20`, `180`f), `Blind` (`0x08`, `300`f), and `Confuse` (`0x8000` at `0x08085CB4` US).
+   - Applies `Jealosy` (`0x00080000`), `Ice Freeze` (`0x10`, `240`f), `Paralyze` (`0x01`, `90`f), `Step-Shock` (`0x20`, `180`f), `Blind` (`0x08`, `300`f), and `Confuse` (`0x8000` at `0x08085CB4` US).
 5. **`ActorElementWeaknessAndStoneBodyCalc` (`0x08083420` US / `0x08083258` JP)**:
-   - Stepping onto a panel while **Bubbled** (`obj+0x2E & 0x1000` & `0x0040`) adds `+10` Null damage (`hit_mod >= 1`).
+   - Stepping onto a panel while **Step-Shocked** (`obj+0x2E & 0x1000` & `0x0040`, set at D-pad move completion `0x080858C4` and forced slide arrival `0x08085454`) adds `+10` Null damage and sets `recv_hit_mod >= 1` (`0x0808342A..0x08083454` US — runs after Guard/Invis/Mercy/Barrier/Holy and before StoneBody clamp `0x0808347A` and UnderShirt `0x08085C90`).
    - **Elemental Body Weakness (`2×`)**: doubles the weakness bucket in `col+0x14..+0x1C` via `0x080834D8` (`[0, 8, 6, 2, 4]`) and spawns `[!]` FX `0x22`:
      - **Heat (`2`) > Wood (`4`) > Elec (`1`) > Aqua (`3`) > Heat (`2`)**.
    - **StoneBody (`obj+0x2E & 0x4000`)**: re-sums `+0x14..+0x1C`; if total `> 0` and not Break (`!(col+0x24 & 0x40)`), clamps `col+0x12` to **`1` HP**. (If Break `0x40` hit, `StoneBod` shatters at `0x08085174` US.)
@@ -108,7 +108,7 @@ EXE2 has **10 Barriers/Auras** activated by `ChipAct35_BarrierAndAura` (`0x08088
 
 - **Visuals, Sprites, Palettes, `hidden_parts` & SFX (`Effect2A_BarrierVisual` `0x080BD72C` US, Table `0x080BD64C` US)**:
   - `Barrier` (`0x04`): `"0c-04"` (`anim 0: 22L`), `palette = 0`, offset `(0, -2, 0)`, spawn SFX **`0xCE`**.
-  - `BblWrap` (`0x08`): `"0c-1c"` (`anim 0: 46L` up, `anim 1: 6E` pop), `palette = 0`, offset `(0, -2, 0)`, spawn/regrow SFX **`0xAB`**, pop SFX **`0xAD`**. Its `180`f regrow timer (`0x08086062` US) ticks independently of status ailments (even while Frozen or Bubbled).
+  - `BblWrap` (`0x08`): `"0c-1c"` (`anim 0: 46L` up, `anim 1: 6E` pop), `palette = 0`, offset `(0, -2, 0)`, spawn/regrow SFX **`0xAB`**, pop SFX **`0xAD`**. Its `180`f regrow timer (`0x08086062` US) ticks independently of status ailments (even while Frozen or Step-Shocked).
   - `LeafShld` (`0x0C`): `"0c-1d"` (`anim 0: 30L`), `palette = 0`, offset `(0, -2, 0)`, spawn SFX **`0xCE`**.
   - `AquaAura`..`LifeAur3` (`0x10..=0x28`): `"0c-1a"` (`anim 0: 9L` up, `anim 1: 19E` dissolve), offset `(0, -2, -3)`, spawn SFX **`0xCE`**, palettes **`[2, 1, 4, 3, 0, 0, 0]`**, OAM sub-part hide masks (`spr+0x28` hiding unused threshold digit parts) = **`[0x01F00000 ("10"), 0x02F00000 ("40"), 0x03700000 ("80"), 0x03B00000 ("100"), 0x03B00000 ("100"), 0x03D00000 ("150"), 0x03E00000 ("200")]`**.
 - **Duration & Wind Interaction**:
@@ -155,10 +155,10 @@ EXE2 has **10 Barriers/Auras** activated by `ChipAct35_BarrierAndAura` (`0x08088
 ## 4. Status Ailments, Movement, Buster & Charge Timing
 
 ### Status Ailments (`0x08083060..0x08083110` & `0x08085CB4` US)
-Priority hierarchy in `0x0808306C..0x08083110`: **Ice Freeze (`0x10`) > Paralyze (`0x01`) > Bubble (`0x20`) > Blind (`0x08`)** (lower-priority statuses cannot overwrite an active higher-priority one; applying Paralyze/Bubble/Blind clears lower status bits). All status timers on MegaMan pause while `BattleIsScreenDimmed` (`0x08010F84`, `BattleState[+0x16] != 0`) is non-zero (`0x080851AC`, `0x0808521C` US).
+Priority hierarchy in `0x0808306C..0x08083110`: **Ice Freeze (`0x10`) > Paralyze (`0x01`) > Step-Shock (`0x20`) > Blind (`0x08`)** (lower-priority statuses cannot overwrite an active higher-priority one; applying Paralyze/Step-Shock/Blind clears lower status bits). All status timers on MegaMan pause while `BattleIsScreenDimmed` (`0x08010F84`, `BattleState[+0x16] != 0`) is non-zero (`0x080851AC`, `0x0808521C` US).
 1. **Ice Freeze** (`col+0x24 & 0x10` → `obj+0x2E |= 0x0800`): **`240` frames (`4.0` s)** in `obj+0x32` (`"10-0e"` Ice Cube visual via `ActorSpawnStatusVisual(0)` + SFX `0x124` at `0x0808560A` US). Zeroes `recv_hit_mod` (`col[+0x0B] = 0` at `0x08083088`) and suppresses Mercy Invincibility; Break (`0x40`) deals **`+200` bonus Null damage**; any D-pad/button press subtracts **`11` frames** instead of `1` (`0x0808565C` US).
 2. **Paralyze** (`col+0x24 & 0x01` → `obj+0x2E |= 0x0400`): **`90` frames (`1.5` s)** in `obj+0x32` (`0x5A` at `0x0808309C` US, including Elec `ZapRing` Charge Shot via `Atk16_ZapRing` `self_idx=0x0F`; note `0x08085C16`'s `0x3C` = `60`f is the Mercy white-flash timer `[r5, #0x1B]`, not Paralyze). Flashes yellow, zeroes `recv_hit_mod` (`col[+0x0B] = 0` at `0x080830BA`), and subtracts **`3` frames** per button press instead of `1` (`0x08085360` US).
-3. **Bubble** (`col+0x24 & 0x20` → `obj+0x2E |= 0x1000`): **`180` frames (`3.0` s)** in `obj+0x30`. Stepping onto a panel deals `+10` Null damage (`0x0808343C` US); weakness/Elec status hit deals **`+300` bonus Null damage**.
+3. **Step-Shock** (`col+0x24 & 0x20` → `obj+0x2E |= 0x1000`, EXE2 has **no** Bubble encasement): **`180` frames (`3.0` s)** in `obj+0x30` (`0x080830C8..0x080830E2` US; does not spawn `ActorSpawnStatusVisual`, does not immobilize, and does not clear `recv_hit_mod`). Outside dimming (`0x08010F84`), `ActorStepShockAndParalyzeFlashUpdate` (`0x080832E8..0x08083322` US) decrements `obj+0x30`, forces a yellow palette via `SpriteForceYellowPalette` (`0x080022F8`) when `(timer & 2) == 0`, and clears `obj+0x2E &= ~0x1008` at `0` (not mashable: `0x08085146` only mashes Blind `0x0008`). Stepping onto a panel (`obj+0x2E & 0x0040`) deals `+10` Null damage and sets `recv_hit_mod >= 1` (`0x08083420..0x08083454` US, running after Guard/Invis/Mercy/Barrier/Holy and before StoneBody clamp `0x0808347A` and UnderShirt `0x08085C90`); the `+300` Null bonus at `0x080833A4..0x080833D6` tests `col+0x24 & [0, 0x100, 0x200, 0x400, 0x800][obj.elem]`, not `0x1000`.
 4. **Blind** (`col+0x24 & 0x08` → `obj+0x2E |= 0x0008`): **`300` frames (`5.0` s)** in `obj+0x30`. Hides enemy sprites/HP; any button press subtracts **`11` frames** (`0x08085164` US).
 5. **Confuse** (`col+0x24 & 0x8000` → `obj+0x2E |= 0x8000`, MegaMan only at `0x08085CB4` US): **`180` frames (`3.0` s)** in `mm_runtime+0x3E`. Randomly rotates D-pad direction by `+2`, `+4`, or `+6` (`90°`/`180°`/`270°`) via `GetPositiveSignedRNG() % 3` on each move attempt (`0x08085932` US).
 

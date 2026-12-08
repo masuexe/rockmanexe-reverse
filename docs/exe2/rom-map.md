@@ -99,8 +99,8 @@ The upper nibble of `obj[+0x02]` (`(tag >> 4) << 4`) gives the byte offset of th
 | `+0x24`, `+0x26` | `u16[2]` | `hp`, `max_hp` | Current HP & Max HP |
 | `+0x2A` | `u16` | `invis_mercy_timer` | `120`f mercy invincibility; `180`/`300`/`420`f `Invis1..3`; `1200`f `DropDown`/`PopUp` |
 | `+0x2C` | `u16` | `damage` | Outgoing raw attack damage (`u16` copied straight to `col[+0x10]`) |
-| `+0x2E` | `u16` | `status_flags` | `0x0002` dead, `0x0004` dim-frozen, `0x0008` Blind, `0x0020` moving, `0x0040` arrived_panel, `0x0080` airborne, `0x0100` UnderShirt, `0x0200` knockback/sliding, `0x0400` freeze-flinch, `0x0800` Paralyze, `0x1000` Bubble, `0x4000` StoneBody, `0x8000` Confuse |
-| `+0x30` | `u16` | `status_timer_a` | Shared countdown for Bubble (`180`f) and Blind (`300`f) |
+| `+0x2E` | `u16` | `status_flags` | `0x0002` dead, `0x0004` dim-frozen, `0x0008` Blind, `0x0020` moving, `0x0040` arrived_panel, `0x0080` airborne, `0x0100` UnderShirt, `0x0200` knockback/sliding, `0x0400` freeze-flinch, `0x0800` Paralyze, `0x1000` Step-Shock, `0x4000` StoneBody, `0x8000` Confuse |
+| `+0x30` | `u16` | `status_timer_a` | Shared countdown for Step-Shock (`180`f) and Blind (`300`f) |
 | `+0x32` | `u16` | `status_timer_b` | Shared countdown for Freeze/Hit-Stop (`90`f) and Paralyze (`240`f) |
 | `+0x34, +0x38, +0x3C` | `i32[3]` | `x`, `y`, `z` | `16.16` fixed-point world coordinates (`+0x58`, `+0x5C` save `x`, `z` during shake) |
 | `+0x40, +0x44, +0x48` | `i32[3]` | `vx`, `vy`, `vz` | `16.16` velocity / projectile step |
@@ -113,7 +113,7 @@ The upper nibble of `obj[+0x02]` (`(tag >> 4) << 4`) gives the byte offset of th
 | `+0x68` | `void*` | `mm_runtime_ptr` | Pointer to `BattleNaviStats` (`0x02009BF0 + 0x80 * side`) |
 | `+0x70` | `void*` | `charge_fx_ptr` | Attached buster charge ring Effect pointer |
 | `+0x80` | `u32` | `panel_flags` | Cached current panel flags (`GetPanelFlags(panel_x, panel_y)`) |
-| `+0x84` | `void*` | `status_fx_ptr` | Attached Bubble / Blind / Paralyze visual Effect pointer |
+| `+0x84` | `void*` | `status_fx_ptr` | Attached Blind / Paralyze / Ice Freeze visual Effect pointer (Step-Shock spawns no visual actor) |
 | `+0x88` | `u32` | `slide_frames` | Per-half-panel frame counter (`4`f leave + `4`f arrive) for forced slides |
 
 ## `BattleNaviStats` Layout (`0x80` B @ `0x02009BF0` / `0x02009C70`)
