@@ -51,3 +51,10 @@
 - **PoisMask / PoisFace**: Placeable obstacle (`10-10`) that continuously sprays poison while holding A.
 - **Yo-Yo1–3**: Verified ROM trajectory & multi-hit cadence (ref: `saito` commit `49ac0e7`).
 - **Pushed Actor Hurtbox Sync**: When an actor is pushed during hit intake, its collision panel coordinates must be synced immediately to avoid ghost hurtboxes.
+
+## 8. Weapon Attachment Lifetime (`AttackObj #0`, `0x080D5BD0`) & Sword Blades
+- `SpawnWeaponAttachment` (`0x080D5CBC`) spawns `AttackObj #0` with owner at `[obj+0x64]` and sprite at `[obj+0x60]`; the action stores it in the owner's `[+0x4C]`.
+- Update `0x080D5C64`: frees itself (hide + `0x08003168`) when `[obj+5] != 0`, or — unless `byte4` bit 6 is set — as soon as its animation reports done & non-looping (`0x08002C3C` `& 0x80`, `!(& 0x40)`); it clears the owner's `[+0x4C]` only if that still points to itself (`0x080D5C9A..0x080D5CA4`).
+- Blade animations are one-shots matching MegaMan's swing poses: `0c-00` / `0c-08..0b` anim 0 = **22 steps** (= `00-00` anim `0x1D` `SWORD_SWING`, 22t); `0c-00` / `0c-0b` anim 1 = **16 steps** (= `0x1E` `SWORD_HOLD`, 16t). So every sword blade disappears with the end of the swing and is **never shown during `0x1F` (7t recover)**, even though the actions (`0x080B17EE`, `0x080B2F1C`) switch to `0x1F` without clearing `[+0x4C]`.
+- VarSwrd SonicBoom / ElemSonic (`0x080B2F08..0x080B2F4A`): each next wave re-spawns `0c-00` without clearing `[+0x4C]`; the previous blade has already freed itself at its 22nd step.
+- Saito (S-281): content followers live while the owner's slot holds *anything*, so a multi-swing action must re-attach without clearing the slot first (`attachment.attach` frees the previous blade) and must clear `related1` when entering `0x1F`.
