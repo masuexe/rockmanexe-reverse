@@ -10,6 +10,10 @@ When `NaviStats[0x1F]` is non-zero (from `GigFldr1`'s inherent bug or NaviCust E
 2. Plays SFX **`0xB6`** (`arrive`) at `0x080B0CD4..0x080B0CD6` (not `0x10F` `panel-poison`).
 3. Spawns `Effect_RisingPuff` (`kind = 5`, `r4 = 1`, purple palette `1`) at `(from_x, from_y, z = 0)` (`0x080B0CDA..0x080B0CEA`).
 
+### Poison Damage Judge Accounting (`0x080B4CD4..0x080B4CEC`)
+
+In `BattleMegaMan_AccumulateTotalDamageTaken` (`0x080B4CD4`), `mm_runtime[+0x50]` (`total_damage_taken`, clamped at `99999`) accumulates **both** `col[+0x18]` (`final_damage`) **and** `col[+0x24]` (`element_damage[5]`, covering both poison gas from `PoisMask`/`PoisFace`/`Anubis`/`PoisPhar` and poison panel drain via `Actor_ApplyPanelEffects` `0x080AF29E -> 0x080B02AC`). (Matches EXE2 `AE2E 0x08085BA4`; EXE4–EXE6 exclude `element_damage[5]` from `total_damage_taken`.)
+
 ## MegaBuster State Machine (`0x080B0E9E..0x080B1038`)
 
 ### Open-Panel Scan & Recovery Table (`0x080B4A7C` & `0x080B59D4`)
