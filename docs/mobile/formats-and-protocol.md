@@ -85,7 +85,13 @@ Verified from `app/CpCanvas` bytecode (`writeSP`, `Save`, `Load`, `GetData`, `Ge
 
 ## 3. Audio Format (MFi / MLD, Yamaha MA-3 / MA-5)
 
-- Music and SFX use NTT DoCoMo **MFi2 / MFi3 / MFi5** (`.mld`, `melo` magic) targeting Yamaha **MA-3 (`YMU762`)** / **MA-5 (`YMU765`)** FM sound chips.
+- Music and SFX use NTT DoCoMo **MFi2 / MFi3 / MFi5** (`.mld`, `melo` magic, `vers="0500"`, `note=0001`, `exst=0001`) targeting Yamaha **MA-3 (`YMU762`)** / **MA-5 (`YMU765`)** FM sound chips (30 MLDs in PoN, 28 MLDs in LoN inside `data/mld/mld*` at ScratchPad offset `0x66B10`).
+- **Pitch Base Convention**:
+  - Melodic channels (`mode != 1`): `midi_note = 45 + (status & 0x3F) + octave_shift * 12` (MFi pitch `0` = A2 / MIDI 45; octave bits `00→0, 01→+1, 10→-2, 11→-1`).
+  - Percussion channels (`ch == 9`, `FF BA` with `(arg & 7) == 1`, or `FF E1` bank `52`): `midi_note = 35 + (status & 0x3F) + octave_shift * 12` (GM drum map 35–79).
+- **Bank & Program (`FF E1` / `FF E0`)**: PoN/LoN use banks `2`, `3` (`GM program = ((bank & 1) << 6) | (arg & 0x3F)`) and bank `52` (percussion).
+- **Pitch Bend & Modulation**: `FF E7` sets bend range, `FF E9` latches fine bend (center `32`), `FF E4` executes coarse bend, `FF E8` executes fine bend immediately, and `FF EA` sets vibrato modulation depth (`0..63`).
+- **Sampled Audio (`adat` & `0x7F` Resource Events)**: 4 MLDs in PoN and 4 in LoN embed `adat` chunks with `0x81` `adpm` headers (`8 kHz`, `4-bit`, `1 ch`) encoded as **ITU-T G.726 32 kbps ADPCM** (low nibble first). Track `0x7F` events trigger (`cmd=0x00`: `arg1 = (voice << 6) | res_idx`, `arg2 = velocity & 0x3F`) and adjust per-voice volume (`cmd=0x80`) or pan (`cmd=0x81`).
 - Features 6-waveform 4-operator FM synthesis (`WS_SINE`, `WS_HALF_SINE`, `WS_ABS_SINE`, `WS_PULSE_SINE`, `WS_ALT_2X_SINE`, `WS_ABS_2X_SINE`), 26-note FM/noise drum kit, stereo panpot, 12-bit pitch bend, vibrato modulation, and MA-5 stereo reflection.
 
 ---
