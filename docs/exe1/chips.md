@@ -36,7 +36,7 @@
    - `Atk[0x19]` (`0x0807190C`): `ColAttr`-indexed box (`byte0`=hit `Fx00` ID, `byte2`=`ColAttr` for `col`, `byte3`=`ColAttr` for `CheckCollisionWrapper` break-on-contact, `duration = obj[+0x1C]`); on hit calls `SpawnElementalHitSpark(byte0)` (`0x0800168A`: spawns `Fx00[25 + elem]` if `elem != 0`, else `Fx00[byte0]`, overriding to `Fx00[2]` `Spr 212` if `gPanelGrid & 0x40000`).
 3. **Shared Helper Pool Objects**:
    - `Atk[0x00]` (`SpawnAtk00_BusterOverlay`, `0x0806F5A4`): synced chip-weapon visual overlay attached to `Act00`; packs `r4 = (spr_id << 16) | (anim << 8) | flags_pal` (`[+0x04]` low nibble `pal`, bit `0x80` disables auto-free on anim end).
-   - `Fx[0x00]` (`0x0807B474` / `SpawnFx00_PanelVisual` `0x0807B5E8`): 4-byte `Fx00_Table` (`0x0807B4E4`) `{u16 spr, u8 pal, u8 anim}` visual sparks/muzzle flashes. Key Batch 3A entries: `[1]=211 p0`, `[2]=212 p0`, `[3]=109 p1`, `[6]=216 p1`, `[7]=217 p0`, `[8]=217 p1`, `[9]=218 p0`, `[12]=120 p0`, `[13]=127 p0`, `[15]=231 p0`, `[19]=231 p4`, `[24]=245 p0`, `[25]=248 p0`, `[26]=250 p0` (Elec), `[27]=249 p0` (Fire), `[28]=251 p0` (Aqua), `[29]=252 p0` (Wood), `[43]=245 p1`.
+   - `Fx[0x00]` (`0x0807B474` / `SpawnFx00_PanelVisual` `0x0807B5E8`): 4-byte `Fx00_Table` (`0x0807B4E4`) `{u16 spr, u16 anim}` visual sparks/muzzle flashes (`0x0807B4B6` sets palette from `obj[+0x5] & 0x0F`, while `0x0807B4BE` loads `u16` at `+0x02` into `Sprite_SetAnim`). Key Batch 3A entries: `[1]=211 a0`, `[2]=212 a0`, `[3]=109 a1`, `[6]=216 a1`, `[7]=217 a0`, `[8]=217 a1`, `[9]=218 a0`, `[12]=120 a0`, `[13]=127 a0`, `[15]=231 a0`, `[19]=231 a4`, `[24]=245 a0`, `[25]=248 a0`, `[26]=250 a0` (Elec), `[27]=249 a0` (Fire), `[28]=251 a0` (Aqua), `[29]=252 a0` (Wood), `[43]=245 a1`.
 
 ---
 
@@ -111,7 +111,7 @@
 #### Family 1 — MegaBuster (`0: Buster`)
 
 - **Dispatch**: `family_idx=1, sub=0` → `Act00_Chip01_Buster` (`0x08057712` AREE / `0x080574BA` AREJ) → `SpawnAtk12_BusterCannonShot` (`0x0807128E`) → `Atk[0x12]` (`0x08071198` / `0x08070EFC`).
-- **Sprites & Flip**: `Spr 0` `a4` (`5f: [1, 1, 1@0x01, 1, 1@0x80]`, held until idle transition); no `Atk[0x00]` overlay. Hit sparks spawned via `Atk[0x12]` + `Fx[0x00]`: `Fx00[25]` (`Spr 248 p0 a0`, `6f`, uncharged tier `0`), `Fx00[7]` (`Spr 217 p0 a0`, `12f`, `8×` semi-charge tier `1`), `Fx00[8]` (`Spr 217 p1 a0`, `12f`, `16×` full-charge tier `2`). Horizontal flip follows `obj[+0x16]` (`side=0` right, `side=1` left; `Spr 0` pal `0`/`4`).
+- **Sprites & Flip**: `Spr 0` `a4` (`5f: [1, 1, 1@0x01, 1, 1@0x80]`, held until idle transition); no `Atk[0x00]` overlay. Hit sparks spawned via `Atk[0x12]` + `Fx[0x00]`: `Fx00[25]` (`Spr 248 p0 a0`, `6f`, uncharged tier `0`), `Fx00[7]` (`Spr 217 p0 a0`, `12f`, `8×` semi-charge tier `1`), `Fx00[8]` (`Spr 217 p0 a1`, `12f`, `16×` full-charge tier `2`). Horizontal flip follows `obj[+0x16]` (`side=0` right, `side=1` left; `Spr 0` pal `0`/`4`).
 - **SFX**: `110` (`0x6E`) on fire (`0x0805779A`).
 - **Frame Timing**:
   - Startup: **`2`f** (`obj[+0x1E]=2`), clears action flags `0x0F`, holds `Spr 0 a4`.
