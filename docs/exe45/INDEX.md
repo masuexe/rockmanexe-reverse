@@ -15,8 +15,12 @@ Target ROM:
    (generated: `37` recipes unchanged from EXE4, and `34` sequences of EXE4.5's own)
 5. **What EXE4.5 changed, record by record**: [diff-vs-exe4.md](diff-vs-exe4.md) (generated against Red Sun `B4WJ`:
    one code `A` on every chip, `52` library number changes, no damage or action change)
+6. **The navis and their commands**: [navis.md](navis.md) (generated: the 23 navis by name with their sprites, sounds
+   and waits; every navi's three commands with the action, the damage and the flag of each; the one idle, the buster
+   and the charged shot; `OperatedCommand` `0x080232A4`, `gCommandRoutinesKind1` `0x08023414`,
+   `gNaviNames` `0x08778A7A`)
 
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
-runs the assertions alone.
+runs the assertions alone. `python3 scripts/exe45_navis.py` does the same for navis.md.
