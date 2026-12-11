@@ -109,7 +109,12 @@ Observed hit-mask flags handled in `Act00_DamageIntake` (`0x08056E90` US / `0x08
    - `(obj[+0x6C] & 1) != 0`
 7. **Heal Flag, HP Subtraction & Hit Reaction (`0x08056DFA` US)**:
    - If `hit_mask & 0x00020000`, calls `HealActorHP(200)`.
-   - Adds `navi[+0x0E]` to `navi[+0x2A]`, calls `SubActorHP` (`0x08002F64` US), increments `navi[+0x03]` (damage hit counter), and dispatches `obj[+0x62]` through `0x08056E7C` (`0x08056F7F, 0x08057001, 0x0805702D, 0x0805703B`) to apply flinch, knockback, `78`-frame mercy invincibility (`0x4E`), and status flags (`0x01000000`, `0x00200000`, `0x00800000`, `0x00008000`).
+   - Adds `navi[+0x0E]` to `navi[+0x2A]`, calls `SubActorHP` (`0x08002F64` US), increments `navi[+0x03]` (damage hit counter), and dispatches `obj[+0x62]` through `0x08056E7C` (`0x08056F7F, 0x08057001, 0x0805702D, 0x0805703B`) to apply flinch (including uncharged MegaBuster, which uses `ColAttr[1]` with no non-flinching bit), knockback, `78`-frame mercy invincibility (`0x4E`), and status flags (`0x01000000`, `0x00200000`, `0x00800000`, `0x00008000`).
+   - **Flinch Animation & `MAX MODE` No-Flinch (`Act00` state `0x0C`, `0x080566E6..0x08056732` US / `0x080564A6..0x080564F2` JP)**:
+     - Always grants `78` frames (`0x4E`) mercy invincibility (`navi[+0x00]`) and plays `SFX 0x71`.
+     - If `navi[+0x0B] == 5` (only reached under `MAX MODE` flag `0x32` or story flag `0x26`, since normal PowerUP levels are `0..4`): skips flinch animation completely (`anim 1` idle, immediate return to state `4`), acting as SuperArmor while keeping `78`f mercy invincibility.
+     - Otherwise, if knockback (`obj[+0x17] & 2`) or Normal Armor (`obj[+0x1A] == 0`): plays `Sprite[0]` **`anim 5`** (`9` frames, **`23`f** total).
+     - Otherwise, if wearing Heat/Aqua/Wood Armor (`obj[+0x1A] != 0`) on a non-knockback hit: plays `Sprite[0]` **`anim 14` (`0x0E`)** (`7` frames, **`19`f** total, shorter armored flinch).
    - No `UnderShirt` check exists in EXE1.
 
 **Enemy & Summon Damage Intake**: Enemy actors and destructible summons/obstacles use `CheckCollisionWrapper(0x0A, col)` (`0x080010A4`) followed by `CalcEnemyElementDamage` (`0x08002E9C` US / `0x08002E8C` JP) and `SubActorHP` (`0x08002F64` US).
@@ -220,7 +225,7 @@ EXE1 separates placeable objects into two independent capacity managers:
 
 ## 9. MegaMan Movement, Stats & MegaBuster Timings
 
-- **Story Stat Boost (`0x08057164`)**: If story flag `0x26` or `0x32` is active, `Act00_MegaMan` forces MegaBuster `Attack`, `Rapid`, and `Charge` stats to `5`.
+- **`MAX MODE` / Story Stat Boost (`0x08057164` US)**: If story flag `0x26` or NetBattle Turn-16 `MAX MODE` flag `0x32` (set by `BattleTurn16MaxMode` `0x080061AC` US / `0x0800619C` JP, cleared by `BattleStateReset` `0x08005260` US) is active, `Act00_MegaMan` forces MegaBuster `Attack`, `Rapid`, and `Charge` stats (`navi[+0x09..+0x0B]`) to index **`5`** (`Atk = 6`, `Rapid = 2`f at all distances, `Charge = 655/f`, plus no-flinch at `0x080566EC` US / `0x080564AC` JP).
 - **Panel Step Timing (`Act00_BattleTick` `0x08056A94..0x08056B26` US & `Sprite[0]`)**:
   - `Sprite[0]` (`0x081E0020` US) stores `39` animations (`20` bytes/frame).
   - Initiating a panel step enters `0x08056A94` using `anim 3` (`3` active frames `[(1, 0), (1, 0), (1, 0), (1, 0x80)]`) until completion flag `0x80`, commits `(panel_x, panel_y)` and pixel position in `0x08056AA4`, switches to `anim 2` (`3` active frames `[(1, 0), (1, 0), (1, 0), (1, 0x80)]`) for **`6` total active movement frames (`3` out + `3` in)**, runs `0x08056AFC` -> `0x08056B0C` (applying `10` Drain damage if `obj[+0x6C] & 2`), and returns to `anim 1` idle.

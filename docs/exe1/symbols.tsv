@@ -170,8 +170,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08005F00	AREE	fn	BattleModeGaugeTick	(BattleState* bs)->u32	verified	docs/exe1/notes/custom-add-and-pa.md	Advances Custom gauge by [bs+0x12] (0x20/f) up to 0x4000, dispatches round checks
 0x08005F3C	AREJ	fn	BattleCheckWinLoss	(BattleState* bs)->u32	verified	docs/exe1/rom-map.md	Checks player_alive==0 before enemy_alive==0 (Double-Delete = Loss)
 0x08005F4C	AREE	fn	BattleCheckWinLoss	(BattleState* bs)->u32	verified	docs/exe1/rom-map.md	Checks player_alive==0 before enemy_alive==0 (Double-Delete = Loss)
-0x0800619C	AREJ	fn	BattleTurn16Draw	(BattleState* bs)->void	verified	docs/exe1/rom-map.md	Handles Turn 16 limit in NetBattle (banner 0x0C Draw; no HP damage judge)
-0x080061AC	AREE	fn	BattleTurn16Draw	(BattleState* bs)->void	verified	docs/exe1/rom-map.md	Handles Turn 16 limit in NetBattle (banner 0x0C Draw; no HP damage judge)
+0x0800619C	AREJ	fn	BattleTurn16MaxMode	(BattleState* bs)->void	verified	docs/exe1/rom-map.md	Activates Turn 16 MAX MODE in NetBattle (sets flag 0x32, banner 0x0C MAX MODE, returns to state 0x08 active battle)
+0x080061AC	AREE	fn	BattleTurn16MaxMode	(BattleState* bs)->void	verified	docs/exe1/rom-map.md	Activates Turn 16 MAX MODE in NetBattle (sets flag 0x32, banner 0x0C MAX MODE, returns to state 0x08 active battle)
 0x080062C4	AREJ	fn	InputReadBattle	(void)->void	verified	docs/exe1/notes/combat-and-armors.md	Reads battle inputs into navi stats and zeroes them while frozen
 0x080062D4	AREE	fn	InputReadBattle	(void)->void	verified	docs/exe1/notes/combat-and-armors.md	Reads battle inputs into navi stats and zeroes them while frozen
 0x080062F0	AREJ	fn	BattleCheckCustomOpenKeys	(BattleState* bs)->u32	verified	docs/exe1/notes/custom-add-and-pa.md	Tests (keys_pressed & 0x0300) for L or R (ORed in NetBattle)
