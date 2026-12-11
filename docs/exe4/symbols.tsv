@@ -13,6 +13,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801F3F2	B4WJ	fn	ProgramAdvanceSequenceTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	Called for a recipe of kind 1 by CheckProgramAdvance
 0x080211F0	B4WJ	table	gProgramAdvanceList	37 x ptr	verified	docs/exe45/rom-map.md	Recipe list: 8 sequences and 29 code runs, the same as the US list's
 0x080212B0	B4WE	table	gProgramAdvanceList	37 x ptr	verified	docs/exe45/rom-map.md	Recipe list: 8 sequences and 29 code runs
+0x080222B4	B4WE	fn	OperatedCommand	(u8 kind, r5=actor)->int	verified	docs/exe4/navis.md	Runs [gCommandRoutineKinds[kind] + navi*4], then reads the kind's damage and flag for the navi; EXE4.5's is 0x080232A4
+0x08022324	B4WE	table	gCommandRoutineKinds	3 x ptr	verified	docs/exe4/navis.md	The routine tables by command kind 0, 1 and 2: 0x08022350, 0x08022384, 0x080223B8
+0x08022334	B4WE	table	gCommandDamage	3 x 13 x u16	verified	docs/exe4/navis.md	Damage by kind and navi: 0x080223EC all 0; 0x08022406 1,1,3,2,1,2,2,0,1,3,2,1,3; 0x08022420 0,5,30,0,2,10,10,10,0,10,10,5,10
+0x08022344	B4WE	table	gCommandFlags	3 x 13 x u8	verified	docs/exe4/navis.md	Flag by kind and navi: 0x0802243A all 0; 0x08022447 2 but ProtoMan's 0x85; 0x08022454 0x85,0x0A,0x0A,0,0x0A,0x0A,0x0A,0x05,0x85,0x0A,0x0A,0x0A,0x0A
+0x08022350	B4WE	table	gCommandRoutinesKind0	13 x ptr	verified	docs/exe4/navis.md	Kind 0: the buster 0x08022468 for every navi but WindMan, 0x08022538
+0x08022384	B4WE	table	gCommandRoutinesKind1	13 x ptr	verified	docs/exe4/navis.md	Kind 1: the buster 0x08022468 for every navi but ProtoMan, whose is the guard 0x080224D0
+0x080223B8	B4WE	table	gCommandRoutinesKind2	13 x ptr	verified	docs/exe4/navis.md	Kind 2: each navi's special (section 1.3 of the note), a guard 0x080224A8 for navis 0 and 8
 0x0802F068	B4WJ	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name; ids from 0x137 take a save's archive
 0x0802F154	B4WE	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Entry of the US name getter; its ldr of the first archive is at 0x0802F180
 0x0803174C	B4WE	fn	MenuChipDamageClassify	r0=chip_id	verified	-	Menu chip damage helper: returns r1=1 (variable/???) when chip damage > 999; else r1=0 and r0=damage (or 5 if flags&2==0)
@@ -20,6 +27,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080E1964	B4WE	fn	Effect02_TournamentFlash	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Variant 0: enables panel draw (0x02037AB0=1), plays SFX 0x97, BLDY whiten 15->0 on BG2+OBJ, loads BG on tick 8, fades BG pal 0 from black (speed 6) on tick 17
 0x080E1AEA	B4WE	fn	Effect02_TournamentSequencer	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Variant 4: 4-phase tournament grid intro (fade 18t, HBlank scanline bars 59t via RNG1, vertical laser grid 30t, then intro_bits|=1 and spawn variant 0)
 0x080E1D98	B4WE	table	gTournamentGridSweepTable	10x4B	verified	docs/exe4/notes/tournament-intro.md	10 entries {col,row,variant,delay} for vertical green laser grid draw (cols 5,20,10,25,15) and trim outside rows 9..18
+0x080EB12C	B4WE	table	gNaviIdleDispatch	3 x ptr	verified	docs/exe4/navis.md	By controller (NaviStats +0x26): gNaviIdleController0, gNaviIdleController1, gNaviIdleController2; indexed by the navi (+0x23)
+0x080EB138	B4WE	table	gNaviIdleController0	13 x ptr	verified	docs/exe4/navis.md	Controller 0: 13 times the button idle 0x080EEB38
+0x080EB16C	B4WE	table	gNaviIdleController1	13 x ptr	verified	docs/exe4/navis.md	Controller 1: 0x080EED48 for navi 0, then each story navi's decoder (0x080EF624 Roll to 0x080F5125)
+0x080EB1A0	B4WE	table	gNaviIdleController2	13 x ptr	verified	docs/exe4/navis.md	Controller 2, the operated mode: 13 times OperatedIdle
+0x080EED7C	B4WE	fn	OperatedIdle	(r5=actor)->void	verified	docs/exe4/navis.md	The operated mode's idle, every navi's; calls OperatedCommand at 0x080EEEE8, 0x080EF000, 0x080EF23E, 0x080EF300 and 0x080EF462
 0x08106AF6	B4WE	fn	MenuDrawChipCardDamage	r0=chip_data,r9=is_formula	verified	-	Overworld/library chip card damage draw: flags&0x12==0 draws nothing; flags&0x10 or r9!=0 (damage>999) draws ??? (0xAAA); else BCD damage
 0x08745E98	B4WJ	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08746830	B4WJ	table	gChipNameArchive1	u16[0x85]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; 0x137 and 0x138 hold a text command, their names being a save's

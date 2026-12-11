@@ -81,8 +81,23 @@ without having been looked at in `BR4J` itself. What was not read is listed last
   `0x80 >> (number & 7)`, and the flags are the result. `r10` leads to the game's tables: `[r10+0x48]` is the flag
   array, and `[r10+0x18]` a state struct (`CheckProgramAdvance` reads its `+0xD` at `0x0801F864`). Where `r10`
   points was not read.
+- **The flag's setters (`0x0802871E`, `0x0802874E`, `0x080287AE`)**: each takes a bank and an index, joins them as
+  `TestEventFlag` numbers them, and falls into the routine that tests or changes the flag: `0x080287AE` into
+  `TestEventFlag`, `0x0802871E` and `0x0802874E` into the ones at `0x08028722` and `0x08028752`, which set and
+  clear it. A fourth, `0x080287A0`, tests the flag whose number is its argument plus the current side
+  (`[[r10+0x40] + 1]`, 0x08000CEC).
+- **The NaviStats arrays**: `0x0203A130` and `0x0203A330`, `0x40` bytes a side, reached through `0x0800E324` and
+  `0x0800E314` by the side at `[actor + 0x16]`. The battle's NaviStats is the second's copy of the first's: the
+  navi init (`0x080AF5CE`) copies `+0x0A` (the charged shot's weapon) from the first to the second, and `0x0800C6BC`
+  copies the second's `+0x09`, `+0x0A` and `+0x0C` into the AI data. What fills the first was not read.
 
-## 5. What this gives EXE4.5's battle
+## 5. The navis
+
+The battle's navi tables and the routines that run them are [navis.md](navis.md): the 23 navis by name, the one idle
+every navi runs under every controller, the command system and what each navi's three commands do, the buster and the
+charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and writes it.
+
+## 6. What this gives EXE4.5's battle
 
 - Every record with a code has the one code `A` (389 of the `0x186`); EXE4's have up to four. So a code run of
   three cannot be met, and EXE4's 29 code-run recipes are dead in EXE4.5.
@@ -93,17 +108,27 @@ without having been looked at in `BR4J` itself. What was not read is listed last
   names. No record's damage, action or family differs, and the art of the ten chips now in a library is new (with
   `0x137`'s and `0x138`'s, whose EXE4 art is a save's).
 
-## 6. Not read
+## 7. Not read
 
 - What `+0x16`, `+0x18` and `+0x1F` mean, and what EXE4.5's values of them do. `+0x1F` is `0` in every EXE4 record
   and `0` to `47` in EXE4.5's.
-- What flag `0x1E30` is. Clear, the screen tries list 2 before EXE4's list; set, EXE4's list first. Either way the
-  same 34 sequences can be met: list 1's eight sequences are list 2's, and a code run cannot be met.
+- What flag `0x1E30` is. It is set at `0x08044796` and cleared at `0x080446E0` and `0x0804472E`: three handlers
+  around `0x080446B8` to `0x080447E0`, two of them named by the table at `0x080446B0`. What those handlers are for
+  was not read. The flag is asked all over the game (142 `bl` encodings target `IsFlag0x1E30Clear`); four of the
+  askings were read: the Program Advance check, the command system (navis.md), the request starter `0x0800D31C`
+  (with the flag clear it zeroes `[actor + 0x4C]` first) and the battle state at `0x0800753A`. In the advance
+  check, clear, the screen tries list 2 before EXE4's list; set, EXE4's list first. Either way the same 34
+  sequences can be met: list 1's eight sequences are list 2's, and a code run cannot be met.
 - The table at `0x0801F954` holds two addresses and code follows it at `0x0801F95C`. The loop ends a start only
   on a zero word, so when the second list gives no advance it reads on past the table; where that reading stops,
   and what it reads, was not traced.
 - The records `0x160..0x16F` are the souls' (their EXE4 names are the sixteen souls', their art is the same in
   both ROMs); their names are empty in EXE4.5. Whether a soul can be met in EXE4.5 was not read.
 - The record `0x185` (`イワ1`), which EXE4 does not have.
-- The playable Navis and their busters, the folder rules, the custom screen beyond the advance check, the
-  manager table's address, and the rest of the battle core.
+- The folder rules. Only this was read of them: the chip record's `+0x1E` is 3 on a standard chip and 1 on a Mega,
+  Giga, dark or Navi chip, in EXE4.5 as in EXE4's US ROM. Whether three copies of a chip go into a folder when all
+  have the one code `A` was not found: none of the ten callers of the chip record getter (`0x0801AB20`) reads
+  `+0x1E` after it.
+- What each navi's own buster levels (`+0x05`, `+0x06`, `+0x07`) and NaviStats `+0x2B` are, and the rest of the
+  battle core (navis.md, section 4).
+- The custom screen beyond the advance check, and the manager table's address.

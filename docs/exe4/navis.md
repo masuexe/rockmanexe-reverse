@@ -120,6 +120,15 @@ by command kind and navi (0x08022324):
 Their damage comes from small tables by command and navi (0x08022334: B 1,1,3,2,1,2,2,0,1,3,2,1,3; special
 0,5,30,0,2,10,10,10,0,10,10,5,10), scaled by something not yet read (NaviStats +0x2B is involved). Unread.
 
+**Read since (2026-12-11).** The operated idle's module (0x080EED7C) reaches the command system at five sites,
+0x080EEEE8, 0x080EF000, 0x080EF23E, 0x080EF300 and 0x080EF462, with the kind in its first argument. Its three
+tables of routines are 0x08022350, 0x08022384 and 0x080223B8, 13 entries each, and **kind 0** (0x08022350) is the
+buster (0x08022468) for every navi but WindMan, whose is 0x08022538. Each table of damage (0x08022334's) is 13
+halfwords and each of flags (0x08022344's) 13 bytes: kind 0's damage and flags are all 0, and the B's flags are 2 for
+every navi but ProtoMan's 0x85. How the damage is scaled and what the flags do were read in EXE4.5's twin of this
+system, 0x080232A4 (docs/exe45/navis.md), not here: there the tables are of 23 navis and kind 0 is nothing, where
+here it is the buster.
+
 ## 2. The navis, one by one
 
 Damage is at level L; under HP 1000, L = 10. Ticks are frames. "Step" is the shared move pattern: animation 4 for 3
