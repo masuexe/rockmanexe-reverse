@@ -6,11 +6,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0203A130	BR4J	ram	NaviStatsSource	0x40 a side	verified	docs/exe45/navis.md	The first NaviStats array; what fills it was not read
 0x0203A330	BR4J	ram	NaviStats	0x40 a side	verified	docs/exe45/navis.md	The battle's NaviStats array
 0x03005800	BR4J	iwram	IwramOverlay	0x1874	verified	docs/exe45/rom-map.md	The IWRAM copy of 0x081EE700, 0x03005800..0x03007073
+0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
+0x080080F4	BR4J	fn	CopyBattleFolder	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 clear: copy [r10+0x74]+navi*0x3C to 0x0203DB40, then maybe shuffle
 0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
 0x08008C30	BR4J	table	gNaviSoundA	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C1E
 0x08008C5C	BR4J	table	gNaviSoundB	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C48
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
 0x0800C6BC	BR4J	fn	CopyWeaponsToAIData	(r5=actor)->void	verified	docs/exe45/navis.md	NaviStats +0x09 to AIData +0xD, +0x0A to +0xF, +0x0C to +0; or, in a soul, the four bytes at 0x08019C38 + soul*4
+0x0800C9A8	BR4J	fn	GetConfirmedHand	r0=side -> hand*	verified	docs/exe45/notes/folder.md	0x02033550 + side*0x50, the hand QueueConfirmedChip fills
 0x0800D31C	BR4J	fn	StartQueuedAttack	(r5=actor)->void	verified	docs/exe45/navis.md	Copies the queued attack into the attack block and requests action 0x38, 0x39 when the request has 0x200
 0x0800D624	BR4J	fn	StartChargedShot	(r5=actor)->int	verified	docs/exe45/navis.md	Jumps to the weapon routine AIData +0xF names
 0x0800D640	BR4J	table	gWeaponRoutines	ptr[]	verified	docs/exe45/navis.md	Weapon routines by id: 0 WeaponBuster, 1 WeaponChargedShot
@@ -21,7 +24,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E340	BR4J	fn	NaviStats_SetByte	(side, offset, value)->void	verified	docs/exe45/navis.md	Writes NaviStats at the offset for the side
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
+0x0801A818	BR4J	data	gStarterFolder	30 x u16	verified	docs/exe45/notes/folder.md	The folder InstallFolders is given at init: Cannon, AirShot, Vulcan1 and the rest, none empty
 0x0801A894	BR4J	fn	GetChipRecord	r0=id -> record	verified	docs/exe45/notes/folder.md	Chip record at gChipTable + id*0x2C
+0x0801A8A4	BR4J	fn	InstallFolders	r0=30 halfwords	verified	docs/exe45/notes/folder.md	Copies one folder onto every navi but 13 and 14, and adds those chips to the pack
 0x0801A908	BR4J	fn	SplitPackedChip	r0=packed -> id, code	verified	docs/exe45/notes/folder.md	Low 9 bits are the chip id, the rest the code
 0x0801A954	BR4J	fn	PackAdd	r0=id, r1=code, r2=n	verified	docs/exe45/notes/folder.md	Adds n, capped at 99, and sets event flag 0x28C0+id
 0x0801A9BA	BR4J	fn	PackTake	r0=id, r1=code, r2=n	verified	docs/exe45/notes/folder.md	Subtracts n from the pack byte; 0 taken, 1 none, 2 short
@@ -43,10 +48,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08023556	BR4J	table	gCommandFlags	3 x 23 x u8	verified	docs/exe45/navis.md	A flag byte by kind and navi: without 0x80 added to op-state +0x28 as itself times 0x100, with it subtracted
 0x08024544	BR4J	fn	ConfirmOperatedChip	r0=side	verified	docs/exe45/notes/folder.md	Pays the class cost from op-state +0x28 and counts uses against +0x1E
 0x080246FC	BR4J	data	gChipSelectCost	u16[5]	verified	docs/exe45/notes/folder.md	Confirm costs by class: 0x1500, 0x2A00, 0x4000, 0xFFFF, 0xFFFF
+0x0802475C	BR4J	fn	QueueConfirmedChip	r0=side, r1=id -> bool	verified	docs/exe45/notes/folder.md	Puts the chip in the 5-slot hand at 0x02033550+side*0x50, or at +0x4A for a dimming chip
 0x08024B42	BR4J	fn	GetOperationState	(side)->ptr	verified	docs/exe45/navis.md	Returns gOperationState + side*0x1D0
 0x08024B78	BR4J	fn	GetCommandPause	(void)->int	verified	docs/exe45/navis.md	Returns (0x08001392() & 7) plus the navi's gCommandPause byte
 0x08024B94	BR4J	table	gCommandPause	23 x u8	verified	docs/exe45/navis.md	Added to (0x08001392() & 7) for the wait after a navi's command
 0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
+0x080250B8	BR4J	fn	ClearChipUseCounts	void	verified	docs/exe45/notes/folder.md	Zeroes 0x170 bytes at 0x020001B0, one byte an id through 0x16F
 0x08025404	BR4J	fn	CountChipUse	r0=side, r1=id	verified	docs/exe45/notes/folder.md	Adds one use if under record +0x1E; else returns 0xFF
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag

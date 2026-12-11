@@ -507,8 +507,8 @@ def write(rom: Rom, out: Path) -> None:
         w.write("- NaviStats +0x2B's writers, and each navi's own +5, +6 and +7 (the buster's attack, rapid and charge).\n")
         w.write("- What flag 0x1E30 means. It is set at 0x08044796 and cleared at 0x080446E0 and 0x0804472E, three handlers\n"
                 " of a state machine at 0x080446B0; it also orders the Program Advance lists (docs/exe45/rom-map.md).\n")
-        w.write("- The folder editor's message text, and whether a battle starts with an empty folder slot\n"
-                " (docs/exe45/notes/folder.md has the limits themselves).\n")
+        w.write("- The folder editor's message text. A battle copies an empty folder slot along with the rest\n"
+                " (docs/exe45/notes/folder.md).\n")
 
 
 def main():
