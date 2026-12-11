@@ -1,0 +1,17 @@
+addr	rom	kind	name	args_ret	status	note_ref	summary
+0x02032000	BR4J	ram	gCustomScreenSelection	u16[]	verified	docs/exe45/rom-map.md	Chips chosen on the custom screen: the id in the low 9 bits, the code above, 0xFFFF-ended
+0x02032030	BR4J	ram	gCustomScreenCodes	u16[]	verified	docs/exe45/rom-map.md	The codes of gCustomScreenSelection, one a chip
+0x03005800	BR4J	iwram	IwramOverlay	0x1874	verified	docs/exe45/rom-map.md	The IWRAM copy of 0x081EE700, 0x03005800..0x03007073
+0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
+0x0801AF0C	BR4J	table	gChipTable	0x186 x 0x2C	verified	docs/exe45/rom-map.md	Chip records 0x000..0x185, 0x2C bytes each: EXE4's record under the same ids, one record more
+0x0801F7F8	BR4J	fn	CheckProgramAdvance	(r5=custom_screen)->int	verified	docs/exe45/rom-map.md	1 and the advance chip written when a recipe of the lists is met from a start of the selection, else 0
+0x0801F8DA	BR4J	fn	ProgramAdvanceCodeRunTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	count copies of the recipe's chip with codes rising by one from this start; one * among them is accepted
+0x0801F922	BR4J	fn	ProgramAdvanceSequenceTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	The recipe's chips in order from this start, whatever their codes
+0x0801F954	BR4J	table	gProgramAdvanceLists	2 x ptr	verified	docs/exe45/rom-map.md	The recipe lists CheckProgramAdvance walks, list 1 then list 2; code follows the second entry
+0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
+0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
+0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index
+0x0804E654	BR4J	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name from its archive through 0x0804E7F0
+0x081EE700	BR4J	data	IwramOverlaySource	0x1874	verified	docs/exe45/rom-map.md	Copied to IWRAM 0x03005800 by the boot code; EXE4's overlay with 0xA8 more bytes inside
+0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
+0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records

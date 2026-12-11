@@ -1,13 +1,27 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
+0x02033000	B4WJ	ram	gCustomScreenSelection	u16[]	verified	docs/exe45/rom-map.md	Chips chosen on the custom screen, split into ids and codes by CheckProgramAdvance
 0x02037AB0	B4WE	ram	gBattlePanelsDrawEnabled	u8	verified	docs/exe4/notes/tournament-intro.md	Non-zero enables BG2 battle panel drawing; kept 0 during tournament intro until Effect #2 variant 0 flash
 0x08007464	B4WE	fn	BattleModeIntro	r5=battle_state	verified	docs/exe4/notes/tournament-intro.md	Battle intro state; checks BattleSettings[+6]&0x20 to spawn Effect #2 variant 4 (tournament) vs 7 (normal) and defers HUD setup
 0x0800FCDE	B4WE	fn	TournamentNaviEntryDispatch	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Tournament battle Navi entry action 0 jump-table dispatcher (phases 0x0800FCFC, 0x0800FD80, 0x0800FDB0)
 0x0800FCFC	B4WE	fn	TournamentNaviSilhouetteInit	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Hides normal Navi sprite (flags&=~2) and snapshots static frame-0 OAM parts + tiles via 0x080019D0 into [r5+0x4C] for frozen green hologram display
 0x0800FD80	B4WE	fn	TournamentNaviSilhouetteUpdate	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Hides normal Navi sprite while intro_bits&1==0 and draws neon-green hologram silhouette OAM parts via 0x080078A8(r2=2)
 0x0800FDB0	B4WE	fn	TournamentNaviEntryWait	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Post-flash tournament entry wait: waits for intro_bits&2, restores HUD HP/control (action=1, phase=0)
+0x0801972C	B4WJ	table	gChipTable	0x185 x 0x2C	verified	docs/exe45/rom-map.md	Chip records 0x000..0x184; the same chips as the US table's under the same ids
+0x080197EC	B4WE	table	gChipTable	0x185 x 0x2C	verified	docs/exe45/rom-map.md	Chip records 0x000..0x184; the Japanese table reads the same but at +0x06, +0x16 and +0x18
+0x0801F2D0	B4WJ	fn	CheckProgramAdvance	(r5=custom_screen)->int	verified	docs/exe45/rom-map.md	Walks the one recipe list for each start of the selection at 0x02033000
+0x0801F3AA	B4WJ	fn	ProgramAdvanceCodeRunTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	Called for a recipe of kind 0 by CheckProgramAdvance
+0x0801F3F2	B4WJ	fn	ProgramAdvanceSequenceTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	Called for a recipe of kind 1 by CheckProgramAdvance
+0x080211F0	B4WJ	table	gProgramAdvanceList	37 x ptr	verified	docs/exe45/rom-map.md	Recipe list: 8 sequences and 29 code runs, the same as the US list's
+0x080212B0	B4WE	table	gProgramAdvanceList	37 x ptr	verified	docs/exe45/rom-map.md	Recipe list: 8 sequences and 29 code runs
+0x0802F068	B4WJ	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name; ids from 0x137 take a save's archive
+0x0802F154	B4WE	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Entry of the US name getter; its ldr of the first archive is at 0x0802F180
 0x0803174C	B4WE	fn	MenuChipDamageClassify	r0=chip_id	verified	-	Menu chip damage helper: returns r1=1 (variable/???) when chip damage > 999; else r1=0 and r0=damage (or 5 if flags&2==0)
 0x080E191C	B4WE	fn	Effect02_BattleIntro	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Effect #2 battle intro dispatcher (variants 0-6 tournament hologram grid intro, variant 7 normal intro)
 0x080E1964	B4WE	fn	Effect02_TournamentFlash	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Variant 0: enables panel draw (0x02037AB0=1), plays SFX 0x97, BLDY whiten 15->0 on BG2+OBJ, loads BG on tick 8, fades BG pal 0 from black (speed 6) on tick 17
 0x080E1AEA	B4WE	fn	Effect02_TournamentSequencer	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Variant 4: 4-phase tournament grid intro (fade 18t, HBlank scanline bars 59t via RNG1, vertical laser grid 30t, then intro_bits|=1 and spawn variant 0)
 0x080E1D98	B4WE	table	gTournamentGridSweepTable	10x4B	verified	docs/exe4/notes/tournament-intro.md	10 entries {col,row,variant,delay} for vertical green laser grid draw (cols 5,20,10,25,15) and trim outside rows 9..18
 0x08106AF6	B4WE	fn	MenuDrawChipCardDamage	r0=chip_data,r9=is_formula	verified	-	Overworld/library chip card damage draw: flags&0x12==0 draws nothing; flags&0x10 or r9!=0 (damage>999) draws ??? (0xAAA); else BCD damage
+0x08745E98	B4WJ	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
+0x08746830	B4WJ	table	gChipNameArchive1	u16[0x85]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; 0x137 and 0x138 hold a text command, their names being a save's
+0x087481D8	B4WE	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF in the US text page
+0x08748C14	B4WE	table	gChipNameArchive1	u16[0x85]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on
