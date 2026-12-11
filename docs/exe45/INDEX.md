@@ -19,8 +19,12 @@ Target ROM:
    and waits; every navi's three commands with the action, the damage and the flag of each; the one idle, the buster
    and the charged shot; `OperatedCommand` `0x080232A4`, `gCommandRoutinesKind1` `0x08023414`,
    `gNaviNames` `0x08778A7A`)
+7. **The folder and the operated chip confirm**: [notes/folder.md](notes/folder.md) (generated: 30 halfwords a
+   folder, class limits 3/1/1/0/0, the pack, and `+0x1E` as the confirm's per-id cap; `GetNaviFolder` `0x0803F058`,
+   `FolderCanPlace` `0x0803EEE0`, `CountChipUse` `0x08025404`)
 
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
-runs the assertions alone. `python3 scripts/exe45_navis.py` does the same for navis.md.
+runs the assertions alone. `python3 scripts/exe45_navis.py` does the same for navis.md. `python3 scripts/exe45_folder.py` does the same for
+notes/folder.md.
