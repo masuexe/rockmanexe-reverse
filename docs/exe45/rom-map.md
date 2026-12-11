@@ -125,10 +125,10 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
 - The records `0x160..0x16F` are the souls' (their EXE4 names are the sixteen souls', their art is the same in
   both ROMs); their names are empty in EXE4.5. Whether a soul can be met in EXE4.5 was not read.
 - The record `0x185` (`イワ1`), which EXE4 does not have.
-- The folder rules. Only this was read of them: the chip record's `+0x1E` is 3 on a standard chip and 1 on a Mega,
-  Giga, dark or Navi chip, in EXE4.5 as in EXE4's US ROM. Whether three copies of a chip go into a folder when all
-  have the one code `A` was not found: none of the ten callers of the chip record getter (`0x0801AB20`) reads
-  `+0x1E` after it.
+- The folder editor's message text, and whether a battle starts with an empty folder slot. The limits
+  themselves are read: [notes/folder.md](notes/folder.md). A folder is 30 halfwords at `[r10+0x74] + navi*0x3C`,
+  and how many copies it accepts is the class at record `+0x08` (3, then 1, 1, 0, 0), not `+0x1E`. `+0x1E` is the
+  cap on the operated confirm's per-id counter. Three copies of a class-0 chip do go in, code `A` and all.
 - What each navi's own buster levels (`+0x05`, `+0x06`, `+0x07`) and NaviStats `+0x2B` are, and the rest of the
   battle core (navis.md, section 4).
 - The custom screen beyond the advance check, and the manager table's address.

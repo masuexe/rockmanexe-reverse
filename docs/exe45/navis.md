@@ -115,9 +115,11 @@ op-state +0x30 let them. Kind 0 below is with flag 0x1E30 set; with it clear it 
 ## 4. Not read
 
 - What the kinds 0, 1 and 2 are to the player: who writes the kind to op-state +7.
-- The operation state (0x02034EF0, 0x1D0 bytes a side): what fills +0x28, and what a full or empty one does.
+- The operation state (0x02034EF0, 0x1D0 bytes a side): what adds to the gauge at +0x28. What spends it
+ is the chip confirm (docs/exe45/notes/folder.md).
 - The idle's other states, and the four routines at 0x08027BBC to 0x08027E98.
 - NaviStats +0x2B's writers, and each navi's own +5, +6 and +7 (the buster's attack, rapid and charge).
 - What flag 0x1E30 means. It is set at 0x08044796 and cleared at 0x080446E0 and 0x0804472E, three handlers
  of a state machine at 0x080446B0; it also orders the Program Advance lists (docs/exe45/rom-map.md).
-- The folder rules.
+- The folder editor's message text, and whether a battle starts with an empty folder slot
+ (docs/exe45/notes/folder.md has the limits themselves).

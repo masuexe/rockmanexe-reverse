@@ -21,6 +21,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E340	BR4J	fn	NaviStats_SetByte	(side, offset, value)->void	verified	docs/exe45/navis.md	Writes NaviStats at the offset for the side
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
+0x0801A894	BR4J	fn	GetChipRecord	r0=id -> record	verified	docs/exe45/notes/folder.md	Chip record at gChipTable + id*0x2C
+0x0801A908	BR4J	fn	SplitPackedChip	r0=packed -> id, code	verified	docs/exe45/notes/folder.md	Low 9 bits are the chip id, the rest the code
+0x0801A954	BR4J	fn	PackAdd	r0=id, r1=code, r2=n	verified	docs/exe45/notes/folder.md	Adds n, capped at 99, and sets event flag 0x28C0+id
+0x0801A9BA	BR4J	fn	PackTake	r0=id, r1=code, r2=n	verified	docs/exe45/notes/folder.md	Subtracts n from the pack byte; 0 taken, 1 none, 2 short
+0x0801AA94	BR4J	fn	PackSlot	r0=id, r1=code -> byte*	verified	docs/exe45/notes/folder.md	Pack byte at [r10+0x50] + id*0xC + code slot
+0x0801AAC0	BR4J	fn	PackSum	-> r0=total, r1=class2	verified	docs/exe45/notes/folder.md	Sums pack counts for ids below 0x140 when the mirror matches
 0x0801AF0C	BR4J	table	gChipTable	0x186 x 0x2C	verified	docs/exe45/rom-map.md	Chip records 0x000..0x185, 0x2C bytes each: EXE4's record under the same ids, one record more
 0x0801F7F8	BR4J	fn	CheckProgramAdvance	(r5=custom_screen)->int	verified	docs/exe45/rom-map.md	1 and the advance chip written when a recipe of the lists is met from a start of the selection, else 0
 0x0801F8DA	BR4J	fn	ProgramAdvanceCodeRunTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	count copies of the recipe's chip with codes rising by one from this start; one * among them is accepted
@@ -35,13 +41,22 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08023470	BR4J	table	gCommandRoutinesKind2	23 x ptr	verified	docs/exe45/navis.md	Kind 2: each of navis 1 to 12's own move, a guard for the rest
 0x080234CC	BR4J	table	gCommandDamage	3 x 23 x u16	verified	docs/exe45/navis.md	A damage halfword by kind and navi
 0x08023556	BR4J	table	gCommandFlags	3 x 23 x u8	verified	docs/exe45/navis.md	A flag byte by kind and navi: without 0x80 added to op-state +0x28 as itself times 0x100, with it subtracted
+0x08024544	BR4J	fn	ConfirmOperatedChip	r0=side	verified	docs/exe45/notes/folder.md	Pays the class cost from op-state +0x28 and counts uses against +0x1E
+0x080246FC	BR4J	data	gChipSelectCost	u16[5]	verified	docs/exe45/notes/folder.md	Confirm costs by class: 0x1500, 0x2A00, 0x4000, 0xFFFF, 0xFFFF
 0x08024B42	BR4J	fn	GetOperationState	(side)->ptr	verified	docs/exe45/navis.md	Returns gOperationState + side*0x1D0
 0x08024B78	BR4J	fn	GetCommandPause	(void)->int	verified	docs/exe45/navis.md	Returns (0x08001392() & 7) plus the navi's gCommandPause byte
 0x08024B94	BR4J	table	gCommandPause	23 x u8	verified	docs/exe45/navis.md	Added to (0x08001392() & 7) for the wait after a navi's command
+0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
+0x08025404	BR4J	fn	CountChipUse	r0=side, r1=id	verified	docs/exe45/notes/folder.md	Adds one use if under record +0x1E; else returns 0xFF
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index
+0x0803C944	BR4J	fn	FolderSpare	r0=n -> bool	verified	docs/exe45/notes/folder.md	1 unless the pack can spare n past 21 folders of 30
+0x0803E634	BR4J	fn	FolderOpenList	r5=screen	verified	docs/exe45/notes/folder.md	Loads the 30 folder slots into 0x02024000 and takes each from the pack
+0x0803EEE0	BR4J	fn	FolderCanPlace	r0=key, r1=id, r2=replaced	verified	docs/exe45/notes/folder.md	Class limits 3,1,1,0,0; class 1 group 5; class 2 group 1
+0x0803EF98	BR4J	data	gFolderCopyLimit	u8[5]	verified	docs/exe45/notes/folder.md	Per-class copy limits 3, 1, 1, 0, 0
+0x0803F058	BR4J	fn	GetNaviFolder	-> folder*	verified	docs/exe45/notes/folder.md	[r10+0x74] + current navi*0x3C, 30 packed halfwords
 0x0804E654	BR4J	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name from its archive through 0x0804E7F0
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
 0x080B47F0	BR4J	table	gNaviIdleDispatch	3 x ptr	verified	docs/exe45/navis.md	By controller (NaviStats +0x26): all three name gNaviIdleTable
