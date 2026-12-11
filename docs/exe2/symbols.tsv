@@ -240,6 +240,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08011A30	AE2E	fn	LoadLibraryMysteryPicture	r0=kind	verified	docs/exe2/extract-map.md	Loads Data Library uncollected-chip mystery silhouette & palette ([0x08011A34..0x08011A48])
 0x08014FE0	AE2J	table	ActorInfoTable	stride 8 B	verified	docs/exe2/extract-map.md	Battle actor metadata table (JP)
 0x08015154	AE2E	table	ActorInfoTable	stride 8 B	verified	docs/exe2/extract-map.md	Battle actor metadata table (entry[0].byte[+2] = 50 px MegaMan overhead HP dy)
+0x0801CE54	AE2E	fn	CameraShake	(r0: mag, r1: ticks) -> void	verified	docs/exe2/chips.md	Triggers primary battle camera shake with magnitude r0 for r1 frames
 0x0801E864	AE2J	table	SpritePointersList	9xptr	verified	docs/exe2/extract-map.md	9-category sprite archive root table (0x00..0x20, JP)
 0x0801E9D8	AE2E	table	SpritePointersList	9xptr	verified	docs/exe2/extract-map.md	9-category sprite archive root table (0x00..0x20)
 0x0801F900	AE2J	table	BgAreaF0Table	33x12 B	verified	docs/exe2/extract-map.md	33 Area 0xF0 battle background descriptors (0..32, JP)
@@ -468,6 +469,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080893D4	AE2E	data	BusterRapidDelayTable	u8[5][8]	verified	docs/exe2/notes/style-change-and-custom.md	Post-shot Buster cooldown frames by [rapid_lv][panel_dist]
 0x0808940C	AE2E	data	BusterAttackTable	u16[20]	verified	docs/exe2/notes/style-change-and-custom.md	Maps 0-based attack index to 1..20 base Buster damage
 0x08089417	AE2E	table	MegaManStylePalTable	16xu8	verified	docs/exe2/extract-map.md	16-byte Style/element base palette lookup for Battle MegaMan (HubStyle=51)
+0x0808C9A8	AE2E	table	gSatelliteConfigTable	16B[3]	verified	docs/exe2/chips.md	Satelit1..3 config (orbit_ticks=300, vx=-1.5/-2.2/-3.0 px/f, orbit_step, wave_step)
 0x08093044	AE2E	fn	Act1C_GutsMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x1C: GutsMan V1-V3 Navi summon (spawner at 0x08093278; spawns 3x Atk39 waves across rows 1..3)
 0x08093298	AE2E	fn	Act1D_CutMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x1D: CutMan V1-V3 Navi summon (spawner at 0x080934B8; 1-panel melee Sword snip via Atk07)
 0x080934D8	AE2E	fn	Act1E_QuickMan	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 1 Actor 0x1E: QuickMan V1-V3 Navi summon (spawner at 0x080936F4; throws Atk3B boomerang)
@@ -515,6 +517,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A64A0	AE2E	fn	Atk06_SwordSlash	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x06: melee sword slash arc hitbox (self_idx=0x22 Sword, hit_mod=3, table 0x080A6454)
 0x080A663E	AE2E	fn	SpawnAtk07_InstantHitbox	(r0: elem, r1: x, r2: y, r3: z, r4: packed_cfg, r6: dmg, r7: hit_mod) -> obj*	verified	docs/exe2/chips.md	Spawns Pool 3 Attack 0x07 (0x080A657C) with r4 = (self_idx<<24)|(vuln_idx<<16)|(spark<<8)|region
 0x080A6684	AE2E	fn	Atk08_GroundWave	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x08: creeping ground shockwave (10-00, SFX 0x7A, pierces actors/obstacles, stops on holes; sub 4..6 = 15/10/6f)
+0x080A69B4	AE2E	fn	Atk0A_Meteor	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x0A: Meteor9..18/Meteors falling Fire meteor (10-07, 30f Eff06 blink warn, SFX 0xE1 + 16f fall, CameraShake(1,15) + 14-06 blast on solid/occupied)
 0x080A6A44	AE2J	fn	Atk0C_Flamethrower	(r5: obj*) -> void	verified	docs/exe2/chips.md	Heat Style Flamethrower segment (JP): 6f startup with hitbox off, chains 3 panels ahead, calls PanelHighlight(x,y) while col_ptr[+0x01] != 0
 0x080A6D0C	AE2E	fn	Atk0C_Flamethrower	(r5: obj*) -> void	verified	docs/exe2/chips.md	Heat Style Flamethrower segment: 6f startup with hitbox off, chains 3 panels ahead, calls PanelHighlight(x,y) while col_ptr[+0x01] != 0
 0x080A7020	AE2E	fn	Atk0E_GateCannonBall	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x0E: Row-advancing cannonball (sub=1: 10-57 anim 1, 6f/panel, SFX 0x74, flies over holes)
@@ -533,6 +536,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AA138	AE2E	fn	Atk27_TreeBomSeed	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x27: TreeBom1..3 40f seed (10-27 via 0x080AA12C, 90f fuse; actor/Prism hit deals 1x Wood; Aqua/expiry spawns Atk25 0x080A9DF0 0c-0d WoodTower)
 0x080AA770	AE2E	fn	Atk29_TimeBomb	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x29: TimeBom1..3 and TimeBom+ (sub=0, 300 HP, 3x60f+30f countdown, 500 Null side-wide blast)
 0x080AB2BE	AE2E	fn	Atk2F_Geyser	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x2F: Geyser ball (10-05) and 3x3 Aqua column eruption (0c-0b) on hole panels
+0x080AB528	AE2E	table	gMeteorRodConfigTable	2B[4]	verified	docs/exe2/chips.md	Meteor9..18 config (shots u8, interval u8): (9,30), (12,25), (15,20), (18,20)
 0x080AB530	AE2E	fn	Atk30_MeteorRod	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x30: Meteor9..18 Class-1 rod obstacle (0c-26, 40/60/80/100 HP) dropping 9/12/15/18 Atk0A meteors
 0x080AB7C8	AE2E	fn	Atk31_SonicBoom	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x31: 1x3 wide Sword wave (0c-09 anim 0, 8px/f, hit_mod=3, stops on first hit; VarSwrd & AntiSwrd)
 0x080AB8F4	AE2E	fn	Atk32_LineOutBomber	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x32: LineOut Class-1 obstacle (04-16, 40 HP) hopping forward to deal 40 Heat dmg and break panels
@@ -553,6 +557,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080ADEC4	AE2E	fn	Atk44_YoYoBlade	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x44: Yo-Yo1..3 blade (10-36, 5px/f, 3-hit linger at 3 panels ahead, hit_mod=1)
 0x080AE6C4	AE2E	fn	Atk48_SnakeManHoleSnake	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x48: Wood snake emerging from broken/missing panel (10-23, SFX 0xB0, 16 px/f 2D homing)
 0x080AE8D8	AE2E	fn	Atk49_TornadoVortex	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x49: Tornado/Twister/Blower 8-hit vortex (0c-2e, 32f, 4f hit interval, hit_mod=1) 2 panels ahead
+0x080AE97C	AE2E	table	gVortexPaletteTable	u8[3]	verified	docs/exe2/chips.md	Atk49 Tornado/Twister/Blower 0c-2e palette table: {1=white, 3=green, 0=red}
 0x080AEA24	AE2E	fn	Atk4A_KnightBallIdle	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x4A: KnightMan attached idle mace overlay (10-38 anim 0, spawner at 0x080AEB3C)
 0x080AEB6C	AE2E	fn	Atk4B_BurnerCross	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x4B: Burner self-panel + 4-panel orthogonal cross Heat flames (10-18)
 0x080AEEAC	AE2E	fn	Atk4D_RoyalWreckingBall	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x4D: KnightMan 26f 3x3 orbiting Break+Confuse wrecking ball (10-38 anim 13, 2x behind user)
@@ -616,6 +621,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080BA020	AE2E	fn	Atk9C_SlasherAura	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x9C: Slasher 80f hold-A detection aura (10-46, polls 0x08086320 each frame)
 0x080BA1A2	AE2E	fn	SpawnAtk9D_BassCape	(r5: owner*) -> obj*	verified	docs/exe2/notes/battle-sprites-and-sfx.md	Spawns Atk9D (10-46 cape, SpriteNoShadow, flip=alliance^1) mirroring Bass anim (Act3F and Act59)
 0x080BA1CC	AE2E	table	gEffect00SpriteTable	0x04 B[]	verified	docs/exe2/chips.md	Pool 4 Effect 0x00 one-shot sprite descriptors {u8 group, u8 index, u8 anim, u8 pad} (4-byte stride)
+0x080BAC98	AE2E	fn	Eff06_PanelBlinkHighlight	(r5: Effect*) -> void	verified	docs/exe2/chips.md	Pool 4 Effect 0x06: blinking panel highlight warning used by Atk0A_Meteor (30f, 5f toggle)
 0x080BB544	AE2E	fn	Eff0C_ShatterDebris	(r5: Effect*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Pool 4 Effect 0x0C: Gravity-falling (-0x14000/f) shatter debris particle spawning puff on ground
 0x080BB630	AE2E	fn	Eff0D_StatusVisual	(r5: Effect*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Pool 4 Effect 0x0D: Status overlay visual (0=Ice 10-0e anim 4, 1=Blind 14-0b, 2=Confuse 14-15 z=40)
 0x080BB698	AE2E	table	gStatusVisualTable	3 x 8B	verified	docs/exe2/notes/combat-and-auras.md	Pool 4 Effect 0x0D (0x080BB630) status visual descriptors (0=Ice 10-0e anim 4, 1=Blind 14-0b, 2=Confuse 14-15 z=40; 0x0C is shatter debris)
