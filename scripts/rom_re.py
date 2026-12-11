@@ -38,6 +38,8 @@ ROM_CANDIDATES = {
     ("exe4", "B4BE"): ["bn4b.gba"],
     ("exe4", "B4WJ"): ["exe4.gba"],
     ("exe4", "B4BJ"): ["exe4b.gba"],
+    ("exe45", None): ["exe45.gba"],
+    ("exe45", "BR4J"): ["exe45.gba"],
     ("exe5", None): ["bn5.gba", "exe5.gba"],
     ("exe5", "BRBE"): ["bn5.gba"],
     ("exe5", "BRKE"): ["bn5k.gba"],
@@ -65,6 +67,7 @@ IWRAM_OVERLAYS = {
     "B4BE": (0x03005800, 0x08212700, 0x17D0),
     "B4WJ": (0x03005800, 0x08212700, 0x17CC),
     "B4BJ": (0x03005800, 0x08212700, 0x17CC),
+    "BR4J": (0x03005800, 0x081EE700, 0x1874),
 }
 
 TSV_FIELDS = ["addr", "rom", "kind", "name", "args_ret", "status", "note_ref", "summary"]
@@ -710,14 +713,14 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
 
     p_lu = sub.add_parser("lookup", help="Search symbols.tsv and docs before disassembling")
-    p_lu.add_argument("game", help="Game key: exe1..exe6, exe6f")
+    p_lu.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45")
     p_lu.add_argument("query", help="Hex address or keyword")
     p_lu.add_argument("--code", help="Optional 4-char ROM code filter (e.g. A6BE, A3XE)")
     p_lu.add_argument("--max-hits", type=int, default=20)
     p_lu.set_defaults(func=cmd_lookup)
 
     p_da = sub.add_parser("disasm", help="Disassemble Thumb-1 instructions with symbol annotation")
-    p_da.add_argument("game", help="Game key: exe1..exe6, exe6f")
+    p_da.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45")
     p_da.add_argument("addr", help="ROM or IWRAM address (e.g. 0x08007558 or 0x03007020)")
     p_da.add_argument("--count", type=int, default=50, help="Max instructions")
     p_da.add_argument("--until-ret", action="store_true", help="Stop at first pop {..., pc} or bx lr")
@@ -727,7 +730,7 @@ def main():
     p_da.set_defaults(func=cmd_disasm)
 
     p_tb = sub.add_parser("table", help="Dump pointer or fixed-stride ROM table")
-    p_tb.add_argument("game", help="Game key: exe1..exe6, exe6f")
+    p_tb.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45")
     p_tb.add_argument("addr", help="ROM table address")
     p_tb.add_argument("--entries", type=int, default=16)
     p_tb.add_argument("--stride", type=int, default=4)
@@ -737,7 +740,7 @@ def main():
     p_tb.set_defaults(func=cmd_table)
 
     p_as = sub.add_parser("add-symbol", help="Add or update a verified symbol in docs/<game>/symbols.tsv")
-    p_as.add_argument("game", help="Game key: exe1..exe6")
+    p_as.add_argument("game", help="Game key: exe1..exe6, exe45")
     p_as.add_argument("addr", help="Hex address (e.g. 0x08007558)")
     p_as.add_argument("rom", help="4-char ROM code or ALL (e.g. A6BE, A3XE, ALL)")
     p_as.add_argument("name", help="Symbol identifier")

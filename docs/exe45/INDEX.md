@@ -1,0 +1,22 @@
+# EXE4.5 (Rockman EXE 4.5) Reverse-Engineering Index
+
+Target ROM:
+- `BR4J` — Rockman EXE 4.5 (JP, header title `ROCKEXE4.5RO`, 8 MiB), built on EXE4's engine (docs/research/engine-lineage.md)
+
+## Quick Lookup Order
+
+1. **Machine-readable symbols**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exe45 <address or name>`)
+2. **The ROM against EXE4, its tables, its functions, and what is not read yet**: [rom-map.md](rom-map.md)
+   (IWRAM overlay `0x03005800` from `0x081EE700`, `chip table 0x0801AF0C`, `name archives 0x08765190 / 0x08765B18`,
+   `recipe lists 0x08021BC4 / 0x08021DB0`, `CheckProgramAdvance 0x0801F7F8`, `TestEventFlag 0x080287B2`)
+3. **Every chip record, named**: [chip-table.md](chip-table.md) (generated: `0x186` records `0..=0x185`, each field, the
+   Japanese and the EXE4 US name, and where the icon, the picture and the palette are)
+4. **Program Advance recipes, EXE4.5's two lists and EXE4's one**: [program-advances.md](program-advances.md)
+   (generated: `37` recipes unchanged from EXE4, and `34` sequences of EXE4.5's own)
+5. **What EXE4.5 changed, record by record**: [diff-vs-exe4.md](diff-vs-exe4.md) (generated against Red Sun `B4WJ`:
+   one code `A` on every chip, `52` library number changes, no damage or action change)
+
+## Regenerating the tables
+
+`python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
+runs the assertions alone.
