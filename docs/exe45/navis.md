@@ -121,5 +121,5 @@ op-state +0x30 let them. Kind 0 below is with flag 0x1E30 set; with it clear it 
 - NaviStats +0x2B's writers, and each navi's own +5, +6 and +7 (the buster's attack, rapid and charge).
 - What flag 0x1E30 means. It is set at 0x08044796 and cleared at 0x080446E0 and 0x0804472E, three handlers
  of a state machine at 0x080446B0; it also orders the Program Advance lists (docs/exe45/rom-map.md).
-- The folder editor's message text, and whether a battle starts with an empty folder slot
- (docs/exe45/notes/folder.md has the limits themselves).
+- The folder editor's message text. A battle copies an empty folder slot along with the rest
+ (docs/exe45/notes/folder.md).

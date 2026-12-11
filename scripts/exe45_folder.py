@@ -50,6 +50,16 @@ COST = 0x080246FC
 COST_CTRL3 = 0x08024F70
 DISPATCH = 0x08023264
 GAUGE_ADD = 0x08024B04
+QUEUE_CHIP = 0x0802475C
+HAND = 0x0800C9A8
+CLEAR_USES = 0x080250B8
+ZERO_BYTES = 0x080008E0
+INSTALL_FOLDERS = 0x0801A8A4
+STARTER_FOLDER = 0x0801A818
+COPY_FOLDER = 0x080080F4
+COPY_FOLDER_FLAG = 0x0800801C
+SHUFFLE = 0x08000B1E
+BATTLE_PICK = 0x08006FD0
 
 FOLDER_LIST = 0x02024000
 PACK_LIST = 0x02024780
@@ -188,6 +198,30 @@ def check(data, sites):
     require(sites.get(SPARE) == [0x080050D0], "spare check's one caller")
     require(0x140 * 0xC == 0xF00, "0x140 pack records are 0xF00 bytes")
 
+    require(u16(data, QUEUE_CHIP) == 0xB5F0 and bl_target(data, 0x08024764) == HAND, "queue reads the hand")
+    require(u16(data, HAND) == 0x2150 and u32(data, 0x0800CB30) == 0x02033550, "hand is 0x50 bytes at 0x02033550")
+    require(u16(data, 0x0802478C) == 0x2805 and u16(data, 0x080247DC) == 0x2000, "five chips, else 0")
+    require(u16(data, 0x0802477E) == 0x4208 and u16(data, 0x08024784) == 0x2120, "flag bit 0 and +0x16 bit 0x20")
+    require(bl_target(data, 0x0802461A) == QUEUE_CHIP, "the normal confirm queues the chip")
+    require(u16(data, CLEAR_USES) == 0xB500 and u32(data, 0x080250C8) == 0x020001B0, "clear the use counts")
+    require(u16(data, 0x080250BC) == 0x2171 and u16(data, 0x080250BE) == 0x31FF, "0x170 bytes")
+    require(bl_target(data, 0x080250C0) == ZERO_BYTES and u16(data, ZERO_BYTES + 2) == 0x2200, "zero fill")
+    require(sites.get(CLEAR_USES) == [0x080043D0, 0x0802CF2C, 0x08046736], "three clears")
+
+    require(u32(data, 0x08004400) == STARTER_FOLDER and bl_target(data, 0x080043A0) == INSTALL_FOLDERS, "init installs the starter")
+    starter = struct.unpack_from("<30H", data, STARTER_FOLDER - BASE)
+    require(starter[:6] == (1, 1, 1, 4, 4, 4) and starter[-1] == 0xF2 and 0 not in starter, "starter folder")
+    require(u16(data, INSTALL_FOLDERS) == 0xB5D0 and u16(data, 0x0801A8AC) == 0x2C0D, "install skips navi 13")
+    require(u16(data, 0x0801A8B0) == 0x2C0E and bl_target(data, 0x0801A8D2) == PACK_ADD, "and navi 14, then packs the chips")
+
+    require(bl_target(data, 0x08006FE4) == 0x080083FC and u16(data, 0x08006FEA) == 0xD109, "flag 0x1E30 picks the copy")
+    require(bl_target(data, 0x08007000) == COPY_FOLDER and bl_target(data, 0x08006FEC) == COPY_FOLDER_FLAG, "the two copies")
+    require(u32(data, 0x08008150) == 0x0203DB40 and u32(data, 0x080080A4) == 0x0203A2F0, "battle folder buffers")
+    require(u16(data, 0x0800813C) == 0x211E and bl_target(data, 0x08008140) == SHUFFLE, "shuffle 30")
+    require(u16(data, SHUFFLE + 0x32) == 0x3A01, "one swap a time")
+    presets = struct.unpack_from("<4I", data, 0x08019D58 - BASE + 64 * 4)
+    require(presets == (0x0801A854, 0x08019608, 0x08019644, 0x08019680), "scenes 0x40..0x43")
+
     yield "chip record, pack, folder, editor limits, confirm costs, spare check"
 
 
@@ -324,7 +358,52 @@ same way after `0x0802515C` returns nonzero, except when record `+0x16` has bit 
 which case it does not subtract. `0x0802475C` and `0x0802515C` were not read past the
 fact that the gauge moves only when they accept.
 
-## 5. Chips that have to stay
+The accept on the ordinary path is `QueueConfirmedChip` (`0x0802475C`). The hand is
+`0x02033550 + side*0x50` (`0x0800C9A8`). Its byte at `+1` is how many chips it holds, and
+5 is full: a full hand returns 0, and the confirm then does not spend the gauge. The use
+counter was already incremented, so a sixth chip still costs one of the `+0x1E` uses.
+While there is room, the chip id is stored in the halfword at `+2 + count*2`, its damage
+(`record +0x1A`) in the halfword `0xC` bytes after that, and two more halfwords `0x18`
+and `0x24` bytes after the id are cleared. If record `+0x09` has bit 1, the halfword at
+operation-state `+0x36` is added into the `+0x18` one; bit 2 adds `+0x38` as well; both
+of those operation-state halfwords are then cleared. The count goes up by one and the
+routine returns 1. A chip whose `+0x09` has bit 0, or whose `+0x16` has bit `0x20`, does
+not take a hand slot: its id is stored at hand `+0x4A` (the chip the idle reads, navis.md)
+and the routine still returns 1.
+
+`ClearChipUseCounts` (`0x080250B8`) zeroes `0x170` bytes at `0x020001B0`, which is one
+byte an id from `0x000` through `0x16F`. `0x080008E0` is the fill. It is called from
+`0x080043D0` (inside the init `0x08004278`), from `0x0802CF2C` (inside `0x0802CEBC`), and
+from `0x08046736` when `0x080054AA` does not return equal. The operation-state reset
+`0x08024B4E` does not touch the bytes at `+0x60`, so a count kept there is not cleared
+by that reset.
+
+## 5. Taking the folder into a battle
+
+`0x08006FD0` asks `IsFlag0x1E30Clear`. Clear, it calls `0x080080F4`. Set, it calls
+`0x0800801C`. Neither one looks for an empty slot.
+
+`0x080080F4` reads the byte `0x08008532` returns (the same `[[r10+0x18]+0xF]` as the use
+counter). The word at `0x08019D58 + byte*4` is a folder, or 0. Zero means the player's
+folder, `[r10+0x74] + navi*0x3C`, the navi from `0x08000CEC`. The four nonzero words are
+scenes `0x40` to `0x43`: `0x0801A854`, `0x08019608`, `0x08019644`, `0x08019680`. It
+copies 30 halfwords to `0x0203DB40`. When the byte at `0x08019E84 + scene` is not 0,
+`0x08000B1E` swaps two of those halfwords, chosen with `swi 6`, and repeats that 30
+times. A slot of 0 is copied and swapped like any other.
+
+`0x0800801C` is the same copy with the other bank: `[r10+0x4C] + [[r10+0x40]+2]*0x3C`,
+into `0x0203A2F0`. A scene whose word in the same table is not 0 replaces that pointer.
+
+The init `0x08004278` (from `0x08000484` and from `0x08028ECA`) calls `0x0801A8A4` with
+`0x0801A818`. That routine copies 30 halfwords onto every navi's folder except navis 13
+and 14, and adds each of those chips to the pack once per navi. The 30 are Cannon three
+times, AirShot three times, Vulcan1 three times, MiniBomb three times, EnergyBomb,
+Sword three times, WideSwrd twice, CrackOut twice, Recov10 three times, Recov50,
+AreaGrab, Barrier, Atk+10, Roll, GutsMan and NumberMan. None of them is 0.
+`0x08046160` does the same install from one of 16 blocks of 30 halfwords at `0x080193EC`;
+the block is the low 4 bits of r7.
+
+## 6. Chips that have to stay
 
 `FolderSpare` (`0x0803C944`) is called from `0x080050D0` only. It runs `PackSum`. When
 that total is 30 or less it returns 1. Otherwise it walks the 23 folders, skipping navis
@@ -335,14 +414,16 @@ read. The walk stops when its byte index reaches `[[r10+0x44]+6] * 30`. What the
 byte at `+6` holds was not read, so this is not by itself a proof that each folder is
 treated as 30 chips there.
 
-## 6. Not read
+## 7. Not read
 
 - The other eight bytes of a pack record, past the four code counts.
-- The text of messages `0x47+class` and `0x49+class`.
-- What else adds to the gauge, besides the command flag byte (navis.md), and what clears the use counter.
-- What `[[r10+0x18]+0xF]` is, and what the halfword bit `0x200` from `0x08007EB4` is.
-- `0x0802475C` and `0x0802515C`, past the branch that spends the gauge.
-- Whether a battle starts with a folder slot of 0. The editor does not refuse one.
+- The text of messages `0x47+class` and `0x49+class`. The archive they index is the one at
+  `0x0202BA7C` when the battle is running; which ROM block is copied there was not found.
+- What else adds to the gauge, besides the command flag byte (navis.md).
+- What `[[r10+0x18]+0xF]` is, past it choosing the use-counter base and the battle folder,
+  and what the halfword bit `0x200` from `0x08007EB4` is.
+- `0x0802515C`, past the branch that spends the gauge.
+- What clears the use counts kept at operation-state `+0x60`. `0x08024B4E` does not.
 """
     # The prose above is the note. check() is what keeps it honest; a fact added here
     # has to be asserted there in the same change.
