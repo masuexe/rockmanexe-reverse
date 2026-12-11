@@ -150,7 +150,7 @@ Pressing Right from `OK` (or Down when `selected_count == 0`, `0x08015BC0`) high
   - `ChipEscapeDim` checks `[[r10+0x18]+0x03] == 1` (at `0x08098D2A` and `0x08098D3E`):
     - If `!= 1` (standard virus battle): executes `0x08006BC0` and exits/ends the battle immediately (no random roll in `0x08098C00`..`0x08098D50`).
     - If `== 1` (bosses / forced fights / unrunnable encounters): skips the exit routine; chip has no flee effect.
-  - Note: in NetBattle (`[gPlayerState+0x0F] >= 8`), active battle exit relies on `BattleCheckWinLoss` (`0x08005F4C`) / `BattleTurn16Draw` (`0x080061AC`).
+  - Note: in NetBattle (`[gPlayerState+0x0F] >= 8`), active battle exit relies on `BattleCheckWinLoss` (`0x08005F4C`) (or link error `BattleCommError` `0x08005D62`).
 
 ---
 
@@ -289,7 +289,7 @@ Called from `PA_ActivateEffect` (`0x0807C330`) at the start of the round using q
 
 ---
 
-## 6. NetBattle Round Flow, SIO Handshakes & Turn-16 Draw
+## 6. NetBattle Round Flow, SIO Handshakes & Turn-16 MAX MODE
 
 ### SIO Multi Packet Formats (`SIOSyncStep` `0x08007828` / `0x08007814`)
 
@@ -305,17 +305,20 @@ Triggered when `[gPlayerState+0x0F] >= 8` (`BattleCheckRemoteBattle`, `0x08007C2
   - Header `[0]=0x04, [1]=0xFD, [2]=r0, [3]=r1, [4]=r2, [5]=r3` built by `0x08007A98` and exchanged across `0x0200C1F0 <-> 0x020037D0` (`0x08007ACC`, carrying mirrored pad state and frame sequence). Timeout limit: `60` frames (`0x08007B68`).
   - Remote player `1`'s button bits are horizontally mirrored via `0x08007A3C` (swaps D-pad Left `0x20` <-> Right `0x10` so left/right stay player-relative) and stored into `BattleNaviStats[0/1]+0x1E..+0x24`.
 
-### Win/Loss, Double-Delete & Turn-16 Draw (`0x08005F4C`, `0x080061AC`)
+### Win/Loss, Double-Delete & Turn-16 MAX MODE (`0x08005F4C`, `0x080061AC`)
 
 - **Double-Delete = Loss (`BattleCheckWinLoss`, `0x08005F4C` / `0x08005F3C`)**:
   - Checks `[gBattleState+0x04]` (`player_alive`) **before** `[gBattleState+0x05]` (`enemy_alive`).
   - If `player_alive == 0`: in NetBattle (`>= 8`), writes `[gPlayerState+0x10] = 2` (**Loss**) and `[gBattleState+0x03] = 4`, even if `enemy_alive` is also `0` on the same frame.
   - Otherwise, if `enemy_alive == 0`: writes `[gPlayerState+0x10] = 1` (**Win**), `[gBattleState+0x03] = 4`, plays BGM `17`.
-- **16-Turn Structure (`16` Custom Screens, `15` Active Rounds -> Turn-16 Draw)**:
-  1. `BattleStateReset` (`0x08005218`) sets `[gBattleState+0x0C] = 1`.
+- **Turn-16 `MAX MODE` (No Turn-16 Draw & No Damage Judge)**:
+  1. `BattleStateReset` (`0x08005218` / `0x0800525E`) sets `[gBattleState+0x0C] = 1` and clears event flag `0x32` (`0x08010350` US).
   2. Custom Screen #1 runs (`+0x0C == 1`). On exit, `0x08006150` checks `[gBattleState+0x0C] == 16` (false), starting **Active Round 1**.
   3. At the end of Active Rounds `1..15`, opening Custom Screen via `L|R` (`0x08005FBC`) increments `[gBattleState+0x0C]++`.
   4. When gauge fills at the end of **Active Round 15**, `[gBattleState+0x0C]` becomes **`16`** and **Custom Screen #16** opens and syncs Packet `0x02`.
-  5. Immediately after Custom Screen #16 closes and exchanges Packet `0x02` (`0x08006150`, **before** Round 16's active battle begins), `cmp [gBattleState+0x0C], #16` (`0x08006162`) succeeds and jumps to **`BattleTurn16Draw` (`0x080061AC` / `0x0800619C`)**, dimming the screen (`0x08004B00`), fading both MegaMen (`0x0807B5E8`), showing Draw banner `0x0C` (`0x08017884`), and ending with **no HP tiebreaker** (`[gPlayerState+0x10] = 3` in `0x08005D94`). Thus NetBattle allows **16 Custom Screens and 15 active battle rounds** before declaring a Draw.
+  5. Immediately after Custom Screen #16 closes and exchanges Packet `0x02` (`0x08006150` US / `0x08006140` JP, **before** Round 16's active battle begins), `cmp [gBattleState+0x0C], #16` (`0x08006162` US / `0x08006152` JP) succeeds and jumps to **`BattleTurn16MaxMode` (`0x080061AC` US / `0x0800619C` JP)**:
+     - Darkens screen (`ScreenFadeCmd(0x0C, 4)`), spawns `Fx00(0x2C)` on player `0` and `Fx00(0xAC)` on player `1`, sets event flag **`0x32`** (`0x08010324` US), waits `30` frames, displays Banner **`0x0C`** (`HudBanner[4] = "MAX MODE"`, `0x08635FB4` US / `0x08633FFC` JP), hides it on completion, restores screen (`ScreenFadeCmd(0x0B, 4)`), and **returns `gBattleState[+0x02]` to `0x08` (active battle)** (`0x0800628C` US / `0x0800627C` JP).
+     - There is **no** Turn-16 Draw and **no** HP Damage Judge in EXE1; Turn 17+ continues in `MAX MODE` until a MegaMan is deleted (`[gPlayerState+0x10] = 3` at `0x08005D94` is `BattleCommError`, not a turn-limit draw).
+     - While flag `0x32` is active, `Act00_MegaMan` (`0x08057164` US) forces both players' `Attack / Rapid / Charge` to index **`5`** every tick: `Atk = 6` (`6 / 48 / 96` Buster damage), `Rapid = 2` frames at all distances (`BusterRapidTable[5]`), `Charge = 655/f`, and `Charge == 5` suppresses flinch animation (`0x080566EC` US / `0x080564AC` JP, setting `anim 1` idle immediately while still granting `78`f mercy invincibility).
 
 ---
