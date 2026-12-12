@@ -140,8 +140,8 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 
 ### 2.5 Sprites & Portraits (`SpritePointersList`)
 - 9 categories (`0x00..=0x20`), same archive format as EXE4–6 (bit 31 = LZ77 compressed with 4-byte size header).
-- Category `0x00` (1 slot): overworld.
-- Categories `0x04..=0x1C` (41, 19, 58, 102, 28, 105, 104 slots): battle sprites. **Battle MegaMan is `"04-00"`** (styles `"04-01"`..`"04-07"`).
+- Category `0x00` (1 slot) contains battle MegaMan (`00-00`, archive `0x08237820` with 63 animations). Style changes select palettes in this archive.
+- Categories `0x04..=0x1C` (41, 19, 58, 102, 28, 105, 104 slots): battle sprites. Examples include Mettaur (`04-01`), Swordy (`04-04`) and Jelly (`04-07`).
 - Category `0x20`: dialogue portraits (MegaMan `"20-00"`, Lan `"20-01"`).
 
 ### 2.6 Save File & Battle Records (`crates/exe3-compat`)

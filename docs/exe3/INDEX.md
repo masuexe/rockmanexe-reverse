@@ -14,6 +14,7 @@ Target ROMs (Legacy Collection Vol. 1 & standalone GBA):
 4. **Cross-generation lineage vs EXE4**: [../exe4/against-exe3.md](../exe4/against-exe3.md)
 5. **All 344 Battle Chips ROM Reference**: [chips.md](chips.md) (verified ROM behavior, addresses, frame timings, collision rows, sprite/SFX IDs & counter-intuitive ROM truths)
 6. **Deep-dive topic notes**:
+   - [Virus Breeder battle selection](notes/virus-breeder.md) — saved tiers, battle copies, selection timer, tier-specific attacks
    - [Chip hit rules and timers](notes/chip-hit-and-timer-audit.md) — Needler, punch variants, ShotMetr, Zeta HUD, PA collision and attack patterns, Roll
    - [notes/bug-style-and-navicust.md](notes/bug-style-and-navicust.md) — Bug Style rolls & NaviCust HP/Custom drain masks
    - [notes/style-change-and-barriers.md](notes/style-change-and-barriers.md) — Shield/Shadow styles, `0c-04` barrier break, `0c-06` Invis FX
