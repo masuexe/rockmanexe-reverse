@@ -135,8 +135,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08003044	AREJ	fn	CollisionSyncPos	(void* col)->void	verified	docs/exe1/chips.md	Syncs collision panel coords from owner object
 0x0800304E	AREJ	fn	CollisionClearInvuln	(void* col)->void	verified	docs/exe1/chips.md	Clears panel-expansion disable bit 0x04 in col[+0x00]
 0x08003054	AREE	fn	CollisionSyncPos	(void* col)->void	verified	docs/exe1/chips.md	Syncs collision panel coords from owner object
+0x08003058	AREJ	fn	CollisionOrFlags	(void* col,u32 mask)->void	verified	docs/exe1/notes/program-advances.md	OR mask into collision +0x0C
 0x0800305E	AREE	fn	CollisionClearInvuln	(void* col)->void	verified	docs/exe1/chips.md	Clears panel-expansion disable bit 0x04 in col[+0x00]
+0x08003060	AREJ	fn	CollisionClearFlags	(void* col,u32 mask)->void	verified	docs/exe1/notes/program-advances.md	Clear mask from collision +0x0C
+0x08003068	AREE	fn	CollisionOrFlags	(void* col,u32 mask)->void	verified	docs/exe1/notes/program-advances.md	OR mask into collision +0x0C
 0x08003068	AREJ	fn	CollisionSet3x3	(void* col)->void	verified	docs/exe1/chips.md	Sets 3x3 hitbox expansion bit 0x08 in col[+0x00]
+0x08003070	AREE	fn	CollisionClearFlags	(void* col,u32 mask)->void	verified	docs/exe1/notes/program-advances.md	Clear mask from collision +0x0C
 0x08003074	AREJ	data	gOWPlayerJumpTable	void*[1]	verified	docs/exe1/rom-map.md	Pool 0 (OW Player, 0x80, 1x0xB0 @ 0x020063F0, mask 0x020063DC) kind jump table
 0x08003078	AREE	fn	CollisionSet3x3	(void* col)->void	verified	docs/exe1/chips.md	Sets 3x3 hitbox expansion bit 0x08 in col[+0x00]
 0x08003084	AREE	data	gOWPlayerJumpTable	void*[1]	verified	docs/exe1/rom-map.md	Pool 0 (OW Player, 0x80, 1x0xB0 @ 0x020063F0, mask 0x020063DC) kind jump table
@@ -352,6 +356,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080572D2	AREE	fn	HideMegaMan_Helper	(u8 side)->void	verified	docs/exe1/chips.md	Clears visibility bit 0x02 on MegaMan, child_ptr, and NaviStats[+0x40] weapon
 0x08057300	AREE	fn	RestoreMegaMan_Helper	(u8 side)->void	verified	docs/exe1/chips.md	Sets visibility bit 0x02 on MegaMan, child_ptr, and NaviStats[+0x40] weapon
 0x08057332	AREJ	fn	Act00_TurnReset	(void)->void	verified	docs/exe1/chips.md	Strips active barriers, auras, Dropdown and Popup between turns while keeping Invis
+0x080573D6	AREJ	fn	Act00_RefreshActorMask	(Object* obj)->void	verified	docs/exe1/notes/program-advances.md	OR side bit into body collision flags, signed byte comparison precludes clear path
 0x080573D8	AREE	fn	Act00_InvisTick	(Object* obj)->void	verified	docs/exe1/chips.md	Decrements Invis1..3 timer and plays SFX 146 when expired
 0x0805742C	AREJ	fn	Act00_DispatchChipAction	(Object* obj)->void	verified	docs/exe1/rom-map.md	Dispatches MegaMan obj[+0x66] through 30-entry gMegaManChipActionJumpTable (0x08057440)
 0x08057440	AREJ	data	gMegaManChipActionJumpTable	void*[30]	verified	docs/exe1/rom-map.md	em00atk 30-entry chip action jump table (indexed by pre-scaled ChipData[+0x06])
@@ -365,6 +370,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08057528	AREE	fn	Act00_SetLockout	(u8 frames)->void	verified	docs/exe1/chips.md	Sets MegaMan post-chip recovery lockout obj[+0x69] = max(obj[+0x69], frames)
 0x0805758A	AREE	fn	Act00_TurnReset	(void)->void	verified	docs/exe1/chips.md	Strips active barriers, auras, Dropdown and Popup between turns while keeping Invis
 0x080575AC	AREJ	fn	Act00_Chip02_Cannon	(Object* o)->void	verified	docs/exe1/chips.md	Family 2 handler for Cannon..M-Cannon (1..3)
+0x0805762E	AREE	fn	Act00_RefreshActorMask	(Object* obj)->void	verified	docs/exe1/notes/program-advances.md	OR side bit into body collision flags, signed byte comparison precludes clear path
 0x08057676	AREJ	fn	Act00_Chip03_Sword	(Object* o)->void	verified	docs/exe1/chips.md	Family 3 handler for Sword..HeroSwrd & Muramasa (4..6, 25..27, 30, 32, 33, 136)
 0x08057684	AREE	fn	Act00_DispatchChipAction	(Object* obj)->void	verified	docs/exe1/rom-map.md	Dispatches MegaMan obj[+0x66] through 30-entry gMegaManChipActionJumpTable (0x08057698)
 0x08057698	AREE	data	gMegaManChipActionJumpTable	void*[30]	verified	docs/exe1/rom-map.md	em00atk 30-entry chip action jump table (indexed by pre-scaled ChipData[+0x06])
@@ -556,21 +562,23 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0806E06C	AREJ	fn	Act_Bass_Spawn	(u8 side, u8 col, u8 row)->Actor*	verified	docs/exe1/chips.md	Spawns Bass summon actor (dmg=200 stored in +0x24)
 0x0806E086	AREJ	fn	Bass_MarkPanel	(u8 col, u8 row, Actor* bass)->void	verified	docs/exe1/chips.md	Sets bit (0x80>>col) inside bass[+0x6C+row] for each enemy-occupied tile struck
 0x0806E0A2	AREJ	fn	Bass_SweepAndHit	(Actor* bass)->void	verified	docs/exe1/chips.md	Iterates marked bits in bass[+0x6C+1..3] and deals one 200-dmg Atk[0x18] hit per tile
-0x0806E0F0	AREJ	fn	Act4D_LifeSavrRoll	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4D: Roll (spr=99) summon healing caster to max_hp with Fx2E/Fx2F/Fx00[0xE] and SFX 0x72
+0x0806E0F0	AREJ	fn	Act4D_LifeSavrRoll	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4D: Roll (spr=99) summon healing caster to max_hp with Fx00[0x2E/0x2F]/Fx00[0xE] and SFX 0x72
 0x0806E216	AREE	table	Bass_CadenceTable	u8[15]	verified	docs/exe1/chips.md	Inter-wave BassShot delay schedule repeating [8, 12, 16]f across 15 waves
 0x0806E230	AREE	table	Bass_WaveRows	u8[4][16]	verified	docs/exe1/chips.md	Four 16-byte records, first 15 entries are single row indices per volley
 0x0806E2F0	AREE	fn	Act_Bass_Spawn	(u8 side, u8 col, u8 row)->Actor*	verified	docs/exe1/chips.md	Spawns Bass summon actor (dmg=200 stored in +0x24)
 0x0806E30A	AREE	fn	Bass_MarkPanel	(u8 col, u8 row, Actor* bass)->void	verified	docs/exe1/chips.md	Sets bit (0x80>>col) inside bass[+0x6C+row] for each enemy-occupied tile struck
 0x0806E326	AREE	fn	Bass_SweepAndHit	(Actor* bass)->void	verified	docs/exe1/chips.md	Iterates marked bits in bass[+0x6C+1..3] and deals one 200-dmg Atk[0x18] hit per tile
-0x0806E374	AREE	fn	Act4D_LifeSavrRoll	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4D: Roll (spr=99) summon healing caster to max_hp with Fx2E/Fx2F/Fx00[0xE] and SFX 0x72
-0x0806E374	AREJ	fn	Act4E_2xHeroMegaMan	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4E: MegaMan side of 2xHero (96f Atk0B charge, 30f Fx30 barrage -> 2xHero_AllEnemyHit)
-0x0806E580	AREJ	fn	2xHero_AllEnemyHit	(Object* o)->void	verified	docs/exe1/chips.md	Spawns 400-dmg InstantHit(0x02010019) on all occupied opposing panels for 2xHero
-0x0806E5F8	AREE	fn	Act4E_2xHeroMegaMan	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4E: MegaMan side of 2xHero (96f Atk0B charge, 30f Fx30 barrage -> 2xHero_AllEnemyHit)
+0x0806E374	AREE	fn	Act4D_LifeSavrRoll	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4D: Roll (spr=99) summon healing caster to max_hp with Fx00[0x2E/0x2F]/Fx00[0xE] and SFX 0x72
+0x0806E374	AREJ	fn	Act4E_2xHeroMegaMan	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4E: 96f Atk0B charge, 35 five-frame firing cycles then 2xHero_AllEnemyHit
+0x0806E580	AREJ	fn	2xHero_ScatterShot	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Scatter one visual Fx00[1] using a single RNG draw, no damage
+0x0806E5DE	AREJ	fn	2xHero_AllEnemyHit	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Spawn one 400 Atk19 at each opposing actor after the 2xHero barrage
+0x0806E5F8	AREE	fn	Act4E_2xHeroMegaMan	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4E: 96f Atk0B charge, 35 five-frame firing cycles then 2xHero_AllEnemyHit
 0x0806E644	AREJ	fn	Act4F_2xHeroProtoMan	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4F: ProtoMan (spr=72) twin slash partner in 2xHero
-0x0806E804	AREE	fn	2xHero_AllEnemyHit	(Object* o)->void	verified	docs/exe1/chips.md	Spawns 400-dmg InstantHit(0x02010019) on all occupied opposing panels for 2xHero
-0x0806E8A8	AREJ	fn	Act50_HvyStamp	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x50: HvyStamp airborne slam (z=64, -8 px/f, CamShake(2,45), Fx31 ring, 400 dmg)
+0x0806E804	AREE	fn	2xHero_ScatterShot	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Scatter one visual Fx00[1] using a single RNG draw, no damage
+0x0806E862	AREE	fn	2xHero_AllEnemyHit	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Spawn one 400 Atk19 at each opposing actor after the 2xHero barrage
+0x0806E8A8	AREJ	fn	Act50_HvyStamp	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x50: HvyStamp airborne slam (z=64, -8 px/f, CamShake(2,45), Fx00[0x31] ring, 400 dmg)
 0x0806E8C8	AREE	fn	Act4F_2xHeroProtoMan	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4F: ProtoMan (spr=72) twin slash partner in 2xHero
-0x0806EB2C	AREE	fn	Act50_HvyStamp	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x50: HvyStamp airborne slam (z=64, -8 px/f, CamShake(2,45), Fx31 ring, 400 dmg)
+0x0806EB2C	AREE	fn	Act50_HvyStamp	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x50: HvyStamp airborne slam (z=64, -8 px/f, CamShake(2,45), Fx00[0x31] ring, 400 dmg)
 0x0806EB5C	AREJ	fn	HvyStamp_SelectTarget	(Object* o)->(u8 col,u8 row)	verified	docs/exe1/chips.md	Selects highest-HP opposing enemy panel (or RNG enemy col 2..5, row 1..3) for HvyStamp
 0x0806EBE8	AREJ	fn	Act51_BloodSuk	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x51: Spawns 3 row-sweeping Atk5A curtains (rows 1..3) with SFX 0x94 for BloodSuk
 0x0806EDE0	AREE	fn	HvyStamp_SelectTarget	(Object* o)->(u8 col,u8 row)	verified	docs/exe1/chips.md	Selects highest-HP opposing enemy panel (or RNG enemy col 2..5, row 1..3) for HvyStamp
@@ -756,11 +764,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08076F90	AREJ	fn	Atk3F_BodyBurnHazard	(Object* obj)->void	verified	docs/exe1/chips.md	BodyBurn tile fire hazard (30f burn, 100 Fire, ColAttr 3)
 0x08076FAC	AREE	fn	Atk3E_RemobitTower	(Object* obj)->void	verified	docs/exe1/chips.md	Remobit1..3 relay tower obstacle (10 HP, 3000f, deploys Atk 0x39)
 0x08077104	AREJ	fn	Atk3F_Spawn	(u8 x,u8 y,u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x3F BodyBurn tile fire hazard
-0x080771D8	AREJ	fn	Atk41_BgStraitPunch	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x41: BgStrait chained rocket fist (spr=0x95, 1 pan/5f, 14f linger, ColAttr=1)
+0x080771D8	AREJ	fn	Atk41_BgStraitPunch	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x41: BgStrait chained rocket fist (spr=0x95, 1 pan/4f, 18f total, ColAttr=1)
 0x08077214	AREE	fn	SpawnRemobitLoop	(void)->void*	verified	docs/exe1/notes/combat-and-armors.md	Allocates Pool 2 Attack kind 0x3E Remobit1..3 aerial summon
 0x08077234	AREE	fn	Atk3F_BodyBurnHazard	(Object* obj)->void	verified	docs/exe1/chips.md	BodyBurn tile fire hazard (30f burn, 100 Fire, ColAttr 3)
 0x080773A8	AREE	fn	Atk3F_Spawn	(u8 x,u8 y,u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x3F BodyBurn tile fire hazard
-0x0807747C	AREE	fn	Atk41_BgStraitPunch	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x41: BgStrait chained rocket fist (spr=0x95, 1 pan/5f, 14f linger, ColAttr=1)
+0x0807747C	AREE	fn	Atk41_BgStraitPunch	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x41: BgStrait chained rocket fist (spr=0x95, 1 pan/4f, 18f total, ColAttr=1)
 0x08077498	AREJ	table	Atk43_WindInterval	u8[3]	verified	docs/exe1/chips.md	Multi-hit spawn intervals [25, 12, 8] frames for Typhoon/Huricane/Cyclone
 0x0807749C	AREJ	fn	Atk43_WindVortex	(Object* o)->void	verified	docs/exe1/chips.md	Pool 2 Attack 0x43 60f vortex spawning ColAttr[3] Atk19 hits at interval
 0x08077594	AREJ	fn	SpawnAtk43_WindVortex	(u8 x, u8 y, u8 r2, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x43 Typhoon/Huricane/Cyclone vortex
@@ -820,10 +828,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0807AF70	AREJ	fn	Atk59_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x59 Lockon turret
 0x0807AF94	AREJ	fn	Atk5A_BloodSukRain	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x5A: BloodSuk rain curtain (spr=0xB8, 4 px/f across row, InstantHit 0x02010019, 30f flicker)
 0x0807B04C	AREE	fn	Atk59_FireBurst	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Fires at the previous sample and snapshots the cursor after each shot
+0x0807B08C	AREJ	table	BloodSuk_ActorMasks	u32[2]	verified	docs/exe1/notes/program-advances.md	Opposing actor masks by side for Atk5A, 0x100000 and 0x80000
 0x0807B1D0	AREJ	fn	Fx00	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 3 Kind 0 base Effect handler
 0x0807B214	AREE	fn	Atk59_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x59 Lockon turret
 0x0807B238	AREE	fn	Atk5A_BloodSukRain	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x5A: BloodSuk rain curtain (spr=0xB8, 4 px/f across row, InstantHit 0x02010019, 30f flicker)
 0x0807B240	AREJ	table	Fx00_Table	struct[]	verified	docs/exe1/chips.md	Pool 3 Effect 0x00 descriptor table {u16 spr, u16 anim} (palette comes from obj[+0x5]&0xF)
+0x0807B330	AREE	table	BloodSuk_ActorMasks	u32[2]	verified	docs/exe1/notes/program-advances.md	Opposing actor masks by side for Atk5A, 0x100000 and 0x80000
 0x0807B344	AREJ	fn	SpawnFx00_PanelVisual	(s32 px, s32 py, s32 pz, u8 id)->Object*	verified	docs/exe1/chips.md	Spawns Pool 3 Effect 0x00 visual spark/muzzle
 0x0807B474	AREE	fn	Fx00	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 3 Kind 0 base Effect handler
 0x0807B4E4	AREE	table	Fx00_Table	struct[]	verified	docs/exe1/chips.md	Pool 3 Effect 0x00 descriptor table {u16 spr, u16 anim} (palette comes from obj[+0x5]&0xF)
@@ -877,19 +887,19 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0807F7FC	AREJ	fn	Eff2C_AnubisMist	(Object* obj)->void	verified	docs/exe1/chips.md	Anubis rising poison mist effect (spr 245, +2 px/f z rise)
 0x0807F86C	AREE	fn	Eff2A_RemobitZap	(Object* obj)->void	verified	docs/exe1/chips.md	Remobit1..3 lightning strike (spr 75, DealTileDamage Elec, panel break SFX 123)
 0x0807F87C	AREJ	fn	Eff2C_Spawn	(u8 x,u8 y,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Effect 0x2C Anubis rising poison mist
-0x0807F924	AREJ	fn	Fx2E_LifeSavrHeart	(Object* o)->void	verified	docs/exe1/chips.md	Effect 0x2E: Roll heart projectile (spr=0x50, 14f travel) spawned by Act4D
+0x0807F924	AREJ	fn	Fx2E_Handler	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Effect dispatch entry 0x2E. The PA uses Fx00 variant 0x2E instead
 0x0807F99C	AREE	fn	Eff2A_Spawn	(u8 x,u8 y,u8 side,u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Effect 0x2A Remobit lightning strike
-0x0807FA78	AREJ	fn	Fx2F_LifeSavrGlow	(Object* o)->void	verified	docs/exe1/chips.md	Effect 0x2F: LifeSavr healing aura around MegaMan (spr=0x57) spawned by Act4D
+0x0807FA78	AREJ	fn	Fx2F_Handler	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Effect dispatch entry 0x2F. The PA uses Fx00 variant 0x2F instead
 0x0807FAA0	AREE	fn	Eff2C_AnubisMist	(Object* obj)->void	verified	docs/exe1/chips.md	Anubis rising poison mist effect (spr 245, +2 px/f z rise)
 0x0807FB20	AREE	fn	Eff2C_Spawn	(u8 x,u8 y,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Effect 0x2C Anubis rising poison mist
-0x0807FBC8	AREE	fn	Fx2E_LifeSavrHeart	(Object* o)->void	verified	docs/exe1/chips.md	Effect 0x2E: Roll heart projectile (spr=0x50, 14f travel) spawned by Act4D
-0x0807FC84	AREJ	fn	Fx30_2xHeroSlash	(Object* o)->void	verified	docs/exe1/chips.md	Effect 0x30: 2xHero afterimage/slash flash (spr=0x111) spawned during 30f barrage
-0x0807FD1C	AREE	fn	Fx2F_LifeSavrGlow	(Object* o)->void	verified	docs/exe1/chips.md	Effect 0x2F: LifeSavr healing aura around MegaMan (spr=0x57) spawned by Act4D
-0x0807FD44	AREJ	fn	Fx31_HvyStampRing	(Object* o)->void	verified	docs/exe1/chips.md	Effect 0x31: HvyStamp ground impact ring (spr=0x116) spawned on landing
+0x0807FBC8	AREE	fn	Fx2E_Handler	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Effect dispatch entry 0x2E. The PA uses Fx00 variant 0x2E instead
+0x0807FC84	AREJ	fn	Fx30_Handler	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Effect dispatch entry 0x30. The PA uses Fx00 variant 0x30 instead
+0x0807FD1C	AREE	fn	Fx2F_Handler	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Effect dispatch entry 0x2F. The PA uses Fx00 variant 0x2F instead
+0x0807FD44	AREJ	fn	Fx31_Handler	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Effect dispatch entry 0x31. The PA uses Fx00 variant 0x31 instead
 0x0807FDF0	AREJ	fn	Eff32_RollHeart	(Effect* eff)->void	verified	docs/exe1/chips.md	Falling heart visual rising/descending z=144..0 at 4px/f (36f) before Roll heal
 0x0807FE62	AREJ	fn	SpawnEff32_RollHeart	(...)->Effect*	verified	docs/exe1/chips.md	Spawn helper for Eff32_RollHeart
-0x0807FF28	AREE	fn	Fx30_2xHeroSlash	(Object* o)->void	verified	docs/exe1/chips.md	Effect 0x30: 2xHero afterimage/slash flash (spr=0x111) spawned during 30f barrage
-0x0807FFE8	AREE	fn	Fx31_HvyStampRing	(Object* o)->void	verified	docs/exe1/chips.md	Effect 0x31: HvyStamp ground impact ring (spr=0x116) spawned on landing
+0x0807FF28	AREE	fn	Fx30_Handler	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Effect dispatch entry 0x30. The PA uses Fx00 variant 0x30 instead
+0x0807FFE8	AREE	fn	Fx31_Handler	(Object* o)->void	verified	docs/exe1/notes/program-advances.md	Effect dispatch entry 0x31. The PA uses Fx00 variant 0x31 instead
 0x08080094	AREE	fn	Eff32_RollHeart	(Effect* eff)->void	verified	docs/exe1/chips.md	Falling heart visual rising/descending z=144..0 at 4px/f (36f) before Roll heal
 0x08080106	AREE	fn	SpawnEff32_RollHeart	(...)->Effect*	verified	docs/exe1/chips.md	Spawn helper for Eff32_RollHeart
 0x080807CC	AREJ	fn	Eff3B_MagicOrb	(Effect* eff)->void	verified	docs/exe1/chips.md	MagicMan dark aura/orb visual (MagicMan cast r4=1, Jackpot r4=2 Spr 166)

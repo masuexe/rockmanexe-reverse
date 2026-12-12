@@ -51,7 +51,7 @@ Direct ROM inspection of `AREE` and `AREJ` disproves several assumptions carried
 
 - If `(slot & prev_dedup_mask) != 0` and `(col[+0x0C] & 0x200) != 0`, `CheckCollision` skips the hitbox so single-hit attacks do not re-register across ticks.
 - Matching entries accumulate `col[+0x08]` per element bucket `0..4` into registers `r2` (Null), `r3` (Elec), `r4` (Fire), `r6` (Aqua), and `r7` (Wood), OR hit property flags into `r0`, OR struck slot bits into `r1`, and call `0x0800305E` (`col[+0x00] &= ~4`).
-- In MegaMan's body collision handler (`0x0805767C` US), while `navi[+0x00] != 0` (mercy invincibility), `navi[+0x0D] != 0` (stealth), or `(obj[+0x6C] & 1) != 0` without an active barrier/aura, `Act00_MegaMan` toggles `0x00080000` (side `0`) or `0x00100000` (side `1`) on the body collision `+0x0C` mask.
+- [Act00_RefreshActorMask](program-advances.md#actor-masks-and-bloodsuk) (`0x0805762E` US / `0x080573D6` JP) keeps the side bit set on the body collision `+0x0C`, even during Invis and mercy. The signed byte check cannot reach the clear path. `0x0805767C` US / `0x08057424` JP is the two-entry mask table.
 - **Mercy Invincibility**: `Act00_MegaMan` sets `navi[+0x00] = 0x4E` (`78` frames = `1.3` s) at `0x080566E8` / `0x08057034` US, decrements it in `Act00_TickAndIntake`, and blinks the sprite every `4` frames via `lsr r0, #2`.
 
 ### `ColAttr` Attribute Pairs (`0x080010F4` US / `0x080010E4` JP)
