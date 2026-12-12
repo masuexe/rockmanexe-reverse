@@ -330,12 +330,14 @@ Verified at `OV0 @ 0x0206FA30..0x0206FB0C`, `OV9 @ 0x021A8DD0..0x021A8EFA`, `0x0
 
 ### D. SS Lock-On (`X` Button, `OV0 @ 0x02070962..0x02070B74`, `0x0206F3E4..0x0206F59E`)
 
-- **Toggle Input (`0x02070962`)**: Pressing **`X` (`0x2000`)** flips `navi[+0x12] ^= 1` whenever `0x02070A08` confirms `navi[+0x10] != 0` and queued/active chip has `lock_on_cat > 0`.
+- **Toggle input (`0x02070962`)**. X (`0x2000` in the virtual input word) flips `navi[+0x12]`. For SS (`navi+0x10 != 0`), `0x02070A08` checks the current finite PA queue entry (`navi+0x60` indexed by `+7`), the timed PA's chip at `+5` if `+0x20` is nonzero, or the next selected chip (`0x020708CE`), in that order. It needs a nonzero category at `ChipTable+0x0C`. `0x020709D4` handles cancellation after chip use.
+- **Reticle (`OV9 0x021A7D54`)**. Sprite 319 uses animation 0 over the player while searching (`0x021A7DC0`, SFX 252 every 19 frames). Animation 1 tracks the selected target at `navi+0x7C` (`0x021A7E24`, SFX 253 on acquisition). The height offset is 12 pixels for the player target (`OV0 0x02085D80`).
 - **Target Acquisition (`0x02070A48..0x02070ABC`)**: Scans the `3` enemy slots (`0..2`) on the **same row (`[r5+0x19] == [r3+0x19]`)** strictly ahead of MegaMan (`1 <= (enemy_x - my_x) * facing <= 6`), selects the closest target `[navi+0x7C]`, and saves `(target_x, target_y)` at `navi[+0x80..+0x81]`.
 - **Warp Resolution (`0x02070AC8..0x02070B40`, `0x0206F3E4..0x0206F570`)**:
   - `Cat 1`: `[0x7F]` (`0x02085D6D`), never warps (`state 8`, fires in place).
-  - `Cat 2` (`dx = -1..-5`), `Cat 3` (`dx = -2..-5`), `Cat 4` (`dx = -3..-5`): tests candidate panels from closest to farthest against valid-panel bounds (`0x0205EFA0`) and `0x02085D50`/`0x02085D48` panel masks.
-  - If a destination panel distinct from MegaMan's current panel is valid (`0x0206F45E`), saves origin panel in `navi[+0x78]`, enters `anim 3` -> warps to `(dest_x, dest_y)`, executes chip with `20`f (`0x14`) warp lock (`0x0206F4D2`), then `0x02070B4C` warps MegaMan back to his saved `[navi+0x78]` coordinates (`0x0206F526..0x0206F59C`).
+  - `Cat 2` tests distances 1 to 4, `Cat 3` tests 2 to 5 and `Cat 4` tests 3 to 5. The loop at `0x02070B28` limits each list to four entries even if the list has more offsets. Each candidate must pass `0x0205EFA0`, exclude the side's bits at `0x02085D50` (`0x02000C20` / `0x02000C10`) and include bit 0 (`0x02085D48`).
+  - `0x0206F416` skips the warp while flag `0x40` (IronBody) is active. A different valid destination causes `0x0206F45E` to save the original panel through `navi+0x78`. Departure (animation 3) and arrival (animation 2) take four frames each in sprite 116. After the chip, `0x0206F526..0x0206F59C` repeats this pair for the return.
+- **Damage during warp**. At `0x0206F4D2`, `obj+0x62 = 0x14` selects the hit handler via `0x0206E9D0` and the byte-indexed function table at `0x0208587C`. The handler `0x0206EC0C` lets damage below 60 (`u16 navi+0x30`) continue the attack with 78 frames of mercy. At 60 or above it sets animation 20 and state `0x20` (`0x0206E380`). The state initializes a 120-frame countdown at `0x0206E3B4` and calls `0x02070B4C` to restore the original panel at expiry. During the stun `obj+0x62 = 0x10` dispatches `0x0206EBF0`, which grants 78 frames of mercy only on follow-up damage of at least 10 and leaves the countdown alone.
 
 ### E. Shooting Star MegaMan Boss (`Enemy[164]` / `Act[85]`) & Navi Chip `200` (`Act[86]`)
 

@@ -62,12 +62,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206CF7E	B6XJ	fn	CustomStartNaviReset	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears Invis, Shadow, IronBody, Barriers/Auras, and field summons on turn start
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
 0x0206DBC8	B6XJ	fn	Act00_MegaMan	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV0] Pool 1 Kind 0 MegaMan entry (0x020855B4[0]) dispatching state table 0x020857AC
+0x0206E380	B6XJ	fn	Act00_SSWarpStun	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Waits 120 frames on the destination panel and returns to the saved origin.
 0x0206E608	B6XJ	fn	Act00_AuraTimerTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Decrements 1800f Aura timer navi[+0x3A] and breaks Aura on 0
 0x0206E6D0	B6XJ	fn	Act00_DecodePlayerInput	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Convert held, pressed and released into the virtual input word at obj+0x70, including X and Y edges.
 0x0206E724	B6XJ	fn	Act00_ChargeInputMode	(Object* obj)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Selects SS Auto-Charge (0x0206E798) vs EXE1 manual hold (0x0206E750)
 0x0206E7B0	B6XJ	fn	Act00_ChargeTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Updates 10f delay, Lock-On suspend, and charge accumulator
 0x0206E878	B6XJ	fn	Act00_ChargeMultiplier	(u16 charge)->(u32,u32)	verified	docs/oss/diff-vs-exe1.md	[OV0] Returns 1x/8x/16x (EXE1) or 6x at >=0x8000 (SS MegaMan)
 0x0206EA18	B6XJ	fn	Act00_DamageIntake	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Intake pipeline with Shield block, Aura, Armor, and (dmg+3)>>2 IronBody
+0x0206EBF0	B6XJ	fn	Act00_SSWarpStunHit	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Hit mode +0x10. Damage >=10 grants 78f mercy during SS stun.
+0x0206EC0C	B6XJ	fn	Act00_SSWarpHit	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Hit mode +0x14. Damage >=60 interrupts the SS warp attack with state 0x20.
 0x0206ECC8	B6XJ	fn	Act00_InitPlayerElement	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Both forms set obj+0x1A to Null unconditionally.
 0x0206ED54	B6XJ	fn	Act00_ApplyStory555	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Forces Attack/Rapid/Charge = 5 when flag 0x26 or 0x32 is set
 0x0206EE86	B6XJ	fn	ClearSelfBarrierAura	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears active Barrier/Aura obj[+0x63] and spawns BblWrap pop FX
@@ -75,8 +78,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206F3E4	B6XJ	fn	Act00_LockOnUse	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Dispatches SS Lock-On warp for lock_on_cat 2..4 vs in-place Cat 1
 0x0206FA30	B6XJ	fn	Act00_Chip06_Guard	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Handles SS Y-Shield (8f/60f/15f/80f CD) and Chip Guard
 0x02070962	B6XJ	fn	Act00_LockOnToggleInput	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Toggles navi[+0x12] Lock-On reticle on X button (0x2000)
+0x02070A08	B6XJ	fn	Act00_CanLockOn	(Object* r5)->bool	verified	docs/oss/diff-vs-exe1.md	[OV0] Check SS and the active queue, timed PA or selected chip for a nonzero lock category.
 0x02070A48	B6XJ	fn	Act00_LockOnFindTarget	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Acquires closest front enemy on same row into navi[+0x7C]
 0x02070AC8	B6XJ	fn	Act00_LockOnPickPanel	(Object* obj)->(u8,u8)	verified	docs/oss/diff-vs-exe1.md	[OV0] Selects valid destination panel from LockOnCatOffsets
+0x02070B4C	B6XJ	fn	Act00_RestoreWarpOrigin	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Copy coordinates from the warp record if the saved panel flag is set.
 0x02071064	B6XJ	fn	GetChipFieldByte	(u16 chip_id, u8 off)->u8	verified	docs/oss/rom-map.md	[OV0] Calls GetChipData and returns byte at offset off
 0x02072238	B6XJ	table	SceneOverlayTable	SceneEntry[1113]	verified	docs/oss/rom-map.md	[OV0] 8-byte entries {u32 ov_id, u8 group, u8 slot, u16 flags} indexed by LoadSceneOverlay
 0x02074580	B6XJ	table	gMainModeJumpTable	void*[10]	verified	docs/oss/rom-map.md	[OV0] Top-level game mode dispatch table ([2]=BattleModeMain)
@@ -100,6 +105,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020854A8	B6XJ	table	MaxModeDispatch	fn*[5]	verified	docs/oss/notes/link-and-display.md	[OV0] MAX MODE substates at BattleSys +3 through the return to state 8
 0x02085548	B6XJ	table	MegaManArmorMatrix	u8[25]	verified	docs/oss/diff-vs-exe1.md	[OV0] 5x5 armor damage halving matrix identical to AREJ
 0x020855B4	B6XJ	table	gActorJumpTable	void*[173]	verified	docs/oss/rom-map.md	[OV0] Pool 1 actor handler table including Act[79,83,84,85,86,100,115]
+0x0208587C	B6XJ	table	Act00_HitHandlers	fn*[6]	verified	docs/oss/diff-vs-exe1.md	[OV0] Hit dispatch by byte offset obj+0x62.
 0x020858AC	B6XJ	table	FormBusterTablePtrs	void*[4]	verified	docs/oss/diff-vs-exe1.md	[OV0] EXE1 vs SS MegaMan ShotPow and Rapid table pointers
 0x020858BC	B6XJ	table	BusterChargeIncPtrs	u16*[2]	verified	docs/oss/diff-vs-exe1.md	[OV0] Pointers to 0x020859A8 (EXE1) and 0x020859B4 (SS) charge rate tables
 0x02085916	B6XJ	table	BusterRapidTable_EXE1	u8[48]	verified	docs/oss/diff-vs-exe1.md	[OV0] 6x8 EXE1 MegaMan shot cooldown frames
@@ -128,6 +134,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A77EC	B6XJ	fn	SpawnEff4F_ClockWarp	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan persistent clock gauge and tracking warp slash 0x4F
 0x021A7B80	B6XJ	fn	SpawnEff51_ClockSweep	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan 150-dmg 3-panel row sweep effect 0x51
 0x021A7C60	B6XJ	fn	ClockManTwoColumnHit	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Two adjacent columns and three rows, live or deferred according to the time freeze flag
+0x021A7D54	B6XJ	fn	SSLockOnReticle	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 319. Search and tracking animations, SFX 252 and 253.
 0x021A810C	B6XJ	fn	Eff57_ClockManClock	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] ClockMan Navi card clock with face and hands, spawns Eff53
 0x021A8DD0	B6XJ	fn	Atk07_Shield	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Shield actor including subtype 2 for SS, sprite 220 and SFX 258 on block.
 0x021A8EDC	B6XJ	fn	SpawnAtk07_Shield	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns Pool 2 Shield visual/guard object used by SS Shield and Boss
