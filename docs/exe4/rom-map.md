@@ -1094,7 +1094,7 @@ compat/actions.toml; each verified on its lab recordings (hit, adjacent, miss, s
   of its side's field objects) on the other side's solid, free panel of the user's row nearest that side's far edge
   (0x0800A1AE), with the chip's damage and no telop bonus, and 0xA0; then 60 ticks. The lab's chips/ (12) and
   stages/type5 replay every frame; MetlGer1's hit is pixel-exact.
-- **BoyBomb1 to BoyBomb3** (the dimming chips' variant 0x38, `chips/boybomb`): EXE5's BoyBomb with EXE4's numbers.
+- **BoyBomb1 to BoyBomb3** (the dimming chips' variant 0x38, `chips/boybomb`): See [placement and push requirements](notes/boybomb.md).
   The controller (effect #0x67, 0x080E94CC, the usual dimming phases, its spawn taking the user's side alone) sets
   the bomb on one of the user's side's front panels at random (0x080E956C: each row's front-most panel of the side,
   0x0800A244, kept when solid and free; none such, any of them), then 30 ticks. The bomb (attack #0x3E, 0x080D4F40)
