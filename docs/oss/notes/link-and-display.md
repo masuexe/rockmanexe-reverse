@@ -33,7 +33,7 @@ OV0 `0x0206C104` calls `PanelBlockForCell` at `0x0206C150` with a 16-byte panel 
 | 16 | OV246 | 5 | Rocket uses arena 7's tiles with arena 5's map table, unlike the GBA tile selection |
 | 17 | OV239 | 0 | Matches arena 0 |
 
-All 18 tile transfers begin at `0x06208020` (tile `0x201`). Block 25 points to a zero tile at `0x200`. Every other visible panel, crack, ledge and highlight references tiles within the selected DMA range. The palette byte counts are `0xE0` for arena 1 and `0x120` elsewhere. Including palette variants, ten distinct combinations are present.
+All 18 tile transfers begin at `0x06208020` (tile `0x201`). Block 25 points to a zero tile at `0x200`. Every other visible panel, crack, ledge and highlight references tiles within the selected DMA range. The palette byte counts are `0xE0` for arena 1, `0x1A0` for arena 17 and `0x120` elsewhere. Arena 17 includes four additional palettes after slot 8. Its panel maps use only slots 1 through 8, which match arena 0 byte for byte. Including palette variants, ten distinct combinations are present.
 
 ## Battle background animations
 
