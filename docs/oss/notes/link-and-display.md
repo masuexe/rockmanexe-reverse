@@ -15,8 +15,48 @@ The state transition determines the outcome.
 
 ## Battle graphics
 
-- The background descriptor base is **`0x0207C544`**, stored at `0x0207BF1C`. `0x0207C548` is its first palette word. There are **18** 12-byte records in the order tiles, palette, map. `0x0207C61C` holds 18 logical IDs `755..772` resolving to OV482..499 at `0x022B5300`. These are separate from the secondary-screen graphics selected through `0x0208532C`.
+- The background descriptor base is **`0x0207C544`**, stored at `0x0207BF1C`. `0x0207C548` is its first palette word. There are **18** 12-byte records in the order tiles, palette, map. `0x0207C61C` holds 18 logical IDs `755..772` resolving to OV482..499 at `0x022B5300`. The additional bank at `0x0208532C` supplies some of their animation scripts and frame data.
 - All 18 descriptor sets were checked against their own decompressed overlay. At the tiles pointer, word 0 counts output words and word 1 locates an LZ10 stream (`+0x24`). The palette word points to a byte count followed by BGR555 colors. Each map is 46 by 36 cells with an LZ10 payload at `+0x10`, decoding to `0x26D0` bytes in three planes. The first plane is a 16-bit tilemap. Background 1 selects palette 6.
 - `0x02082B1C` and `0x02082BF4` likewise contain 18 field DMA records and 18 logical IDs. Entry 17 returns to logical 747 (OV239), a transfer of `0x118` words. `0x02084F84` has 26 panel-block pointers for the first field, with 15 map cells per block. The empty panel at index 25 points to `0x02084E7C` in OV0.
-- The battle code at `0x0206C652` loads logical 248 (OV210) at `0x022B0340`. The transfer list at `0x0207CD60` includes the Custom tiles at `0x022B0DA0` and `0x022B0360`. The window map is at `0x022B18C0` (`0x02067870`). Icon reads at `0x02067B72`, `0x02067BAA` and `0x02067C66` refer to `0x022B23B4`, `0x022B2534` and `0x022B2434`. OV211 is a different image at the same address, selected by logical 249 at OV9 `0x021A51A2`.
+- The battle code at `0x0206C652` loads logical 248 (OV210) at `0x022B0340`. The transfer list at `0x0207CD60` includes the Custom tiles at `0x022B0DA0` and `0x022B0360`. The window map is at `0x022B18C0` (`0x02067870`). The slot transfer at `0x02067BAA` reads small code letters from `0x022B2534`. The two distinct empty icons are at `0x022B23B4` and `0x022B2434`. OV211 is a different image at the same address, selected by logical 249 at OV9 `0x021A51A2`.
 - `SpritePointersList[58]` loads OV759. The type-0x10 stream expands to `0x10898` bytes, including its four-byte prefix. Read all 24 size bits to reach the nine-animation StoneMan archive.
+
+## Battle background animations
+
+OV0 `0x0206B53A` uses byte `+0x0B` of `[r10 + 8]` to dispatch one of 18 handlers through `0x02082D38`. Rendering the tilemap alone exposes numbered placeholders. The handlers call `0x01FF8AE0` for each transfer script. `0x0206C65E` selects the companion image through a **different** byte (`+4`, subtract `120` when >=128) and the logical ID table `0x0208532C`. The origin for these BG tiles is `0x06204000`. The palette buffer begins at `0x020B8240`.
+
+Each entry below was checked by following the frame lists including their jumps, resolving sources across OV0, the corresponding OV482..499 and the companion overlay. Offsets prefixed by `+` are relative to the companion base `0x022E0E40`. Steps are in sixteenths of a pixel.
+
+| BG | Companion for script/data | Scripts in execution order | Scroll x,y |
+| --- | --- | --- | --- |
+| 0 | | `020769E4`, `02076DB4` | 0,0 |
+| 1 | | `02078750` | 0,0 |
+| 2 | | `02079108` for early state or area `85h` (otherwise `020792E8`, `02079330`) | 0,-4 |
+| 3 | | `0207A8D8` | 0,0 |
+| 4 | | `0207B67C` | 0,0 |
+| 5 | OV592 | `+A0` | -8,0 |
+| 6 | OV598 | `+50C`, `+5AC` | -8,-4 |
+| 7,12 | | `0207B9BC` | -8,-4 |
+| 8..11 | OV593 | `0207B820`, `0207B850`, `0207B890`, `0207B8C0` respectively | -8,-4 |
+| 13 | OV594 | `0207BA4C` | -8,0 |
+| 14 | OV595 | `+98` | -8,-4 |
+| 15 | OV596 | `+98` | 8,0 |
+| 16 | OV592 | `+158` | -32,0 |
+| 17 | OV599 | `+AC`, `+2CC`, `+31C`, `+36C`, `+3BC` | -8,-4 |
+
+- Command 4 resolves each map word of a frame against the tileset in word 0, with horizontal/vertical flips in bits 10 and 11. Word 1 is the VRAM destination. Byte 10 counts tiles.
+- Command 0 copies **word 1 × four bytes** per frame to the address in word 0. This can be a palette or VRAM. BG 17 uses four copies of 64 bytes per frame to animate the digits of the clocks.
+- `0x01FF8A48`, `0x01FF8A68`, `0x01FF8A7C` and `0x01FF8A90` update scroll accumulators before shifting by four. `0x01FF8AA4` subtracts two **whole** pixels.
+
+## Battle UI
+
+- `0x0207CD60` transfers a total of 89 frame tiles from `0x022B0DA0` and 82 auxiliary tiles from `0x022B0360` (OV210). `0x022B18C0` is the 15 × 23 tilemap. Its tiles begin at `0x280`, palette 12. `0x0207CF28` contains the three cursor corner list pointers.
+- The detail code at `0x020680C4` reads `0x02095AC4 + code * 64`. The smaller slot code at `0x02067BAA` uses `0x022B2534 + code * 64`. In both fonts `0x1A` duplicates Z, `0x1B` is the star. `0x1C` is the slot's empty label. The displayed element uses `0x020961C4 + element * 128` (`0x02068094`).
+- The HP palettes at `0x022A8374/8394/83B4` (normal, hurt, low) precede `0x022A83D4` (71 tiles). `0x0207D12C` and `0x0207D194` are the HP and gauge maps. Banner DMA records at `0x020828F8` use a stride of 16. Indices 0..3 and 12..14 have data.
+
+## Sound IDs
+
+OV0 `0x0205E5F8` preserves registers around `0x020586B8`. It dispatches 2..29 to the SSEQ path (`0x0205879C`), 50..51 to streams, 100..280 to SSAR effects (`0x02057644`) and 300..552 to the voice path (`0x02057658`). The SSAR entries use absolute offsets within the shared sequence-data area, including multi-track branches.
+
+- `250..259` cover the SS buster, lock-on, charge and shield. `260..267` include SS slash and ClockMan. `275/276` are the ClockMan chime and motion. `279/280` are MAX MODE effect and logo.
+- A zero gate on a one-shot sample such as 110, 167, 181 or 280 lets the PCM finish. Entry 272 (`SE_EV_BLACKOUT`) is a silent ten-tick rest with volume zero.

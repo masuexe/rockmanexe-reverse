@@ -171,7 +171,7 @@ Indexed by `GetChipEntry` (`OV0 0x0206BFD4`); overlay wrapper `LoadChipOverlay` 
   - `CustomIconPal`: **`OV9 @ 0x022AC214`** (`32` B BGR555, copied via `OV0 0x0207CD90`).
   - `ChipIcons`: **`OV9 @ 0x022AC234..0x022B0333`** (`130` × `128` B = `4` `4bpp` `8x8` tiles = `16x16`); copied by `OV0 0x02067BBC` into `0x020FFF14` (`10` slots = `0x500` B -> `0x06213600`). Standard Navi chips (`148..201`) share `0x022B0234`; PAs (`202..239`) share `0x022B02B4`.
   - `CustomPicOK` / `OK_Picked` / `ADD`: **`OV0 0x0207CDC8[0..2]`** -> palettes `0x022AA554, 0x022AAC74, 0x022AB394` (`32` B) and `56`-tile `64x56` artwork `0x022AA574, 0x022AAC94, 0x022AB3B4` (`0x700` B inside `OV9`).
-  - `ElementIcons` & `OK/ADD` mini-icons: `OV210 @ 0x022B23B4` & `0x022B2534` (`64`-B transfers in `OV0 0x02067BAA`).
+  - [Element icons and code glyphs](notes/link-and-display.md#battle-ui): `OV0 @ 0x020961C4` for elements, `OV0 @ 0x02095AC4` for large codes and `OV210 @ 0x022B2534` for small codes.
 - **Stage & Battle Backgrounds**:
   - `StageFieldTiles`: `OV0 @ 0x02082B1C` (`12`-B entries) paired with `0x02082BF4` (`18` logical IDs -> `OV239..246`, loaded by `0x0206B2F8`).
   - [`BgBattleTable`](notes/link-and-display.md#battle-graphics): `OV0 @ 0x0207C544` -> `OV482..499`; `OV0 @ 0x0208532C` -> `OV587..599` (loaded by `0x0206C670`).
@@ -201,7 +201,7 @@ Main scenario dialogue (`OV247..481`: `207/235` valid `u16`-offset text banks di
 
 ### `sound_data.sdat` (`278` SFAT files, `4,139,200` B)
 - **`SEQ` (`30`)**: `[0] BGM_BLANK`, `[1..23] s000..s022` (EXE1 area/event tracks), `[24] BGM_WAXA`, `[25] BGM_KANDO`, `[26] BGM_BOSSMAE`, `[27] BGM19KAKUSHI`, `[28] BGM_BATTLE`, `[29] BGM_BOSS`.
-- **`SEQARC` (`1`)**: `[0] SEQARC_SE` (`553` slots, `274` named across `[0] SE_DUMMY`, `[100..237] s100..s237`, `[250..280]` `V_NET_*` / field / PA voices, `[300..339]` `V_ROCK_*`, `[450..480]` / `[500..529]` `V_SSR_*`, `[550..552] V_DB_TITLE_1..3`).
+- **`SEQARC` (`1`)**: `[0] SEQARC_SE` (`553` slots, `274` named across `[0] SE_DUMMY`, `[100..237] s100..s237`, `[250..280]` [SS, ClockMan, event and MAX MODE effects](notes/link-and-display.md#sound-ids), `[300..339]` `V_NET_*`, `[450..480]` `V_ROCK_*`, `[500..529]` `V_SSR_*`, `[550..552] V_DB_TITLE_1..3`).
 - **`BANK` (`135`)**: `[0..2]` `BANK_SE*`, `[3..42]` `BANK_V_NET_*`, `[43..73]` `BANK_V_ROCK_*`, `[74..103]` `BANK_V_SSR_*` (Shooting Star Rockman voice banks), `[104..106]` `BANK_V_DB_TITLE_1..3` (dual title call), `[107..127]` `BANK_BGM01..BANK_BGM15`, `[128..134]` `BANK_BGM_KIKAI` / `BATTLE` / `BOSS` / `BOSSMAE` / `WAXA` / `KAKUSHI` / `KANDO`.
 - **`WAVEARC` (`111`)**: `WAVE_SE`, `WAVE_V_NET_*`, `WAVE_V_ROCK_*`, `WAVE_V_SSR_*`, `WAVE_V_DB_*`, `WAVE_BGM*`.
 - **`STRM` (`52` slots, `2` active)**: slots `0..49` are null pointers in `INFO`; `[50] STRM_BGM_OPENING` (`0xC4B24` B) and `[51] STRM_BGM01TITLE` (`0xE5564` B) are populated.
