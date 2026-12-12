@@ -5,6 +5,8 @@ Target ROM (Nintendo DS crossover release, Japanese, rev 0):
 
 See also [link battle MAX MODE, background descriptors and shared overlay addresses](notes/link-and-display.md).
 
+See also [main backup, bank CRCs, folder and character selection](notes/main-save.md).
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup oss <query>` or `python3 scripts/oss_re.py disasm <target> <addr>`)

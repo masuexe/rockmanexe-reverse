@@ -12,12 +12,19 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02000A1C	B6XJ	fn	do_autoload	(void)->void	verified	docs/oss/rom-map.md	[ARM9] Copies ITCM (0x01FF8000) and DTCM (0x027E0000) autoload payloads and zeroes their BSS via 0x02000B9C
 0x02000B9C	B6XJ	data	_start_ModuleParams	u32[8]	verified	docs/oss/rom-map.md	[ARM9] NitroSDK module parameter block (autoload range, static BSS, compressed end, SDK 0x04027539)
 0x02000BD8	B6XJ	fn	NitroMain	(void)->!	verified	docs/oss/rom-map.md	[ARM9] Thumb main entry: initializes SDK and loops loading/executing OV0 (main game) vs OV1 ([0x02027600]!=0)
+0x020016E4	B6XJ	fn	BackupCheckVolume	(Manager*,Header*)->bool	verified	docs/oss/notes/main-save.md	[ARM9] Checks signature, geometry and 44-byte CRC.
+0x02001778	B6XJ	fn	BackupCheckBank	(Manager*,Bank*)->bool	verified	docs/oss/notes/main-save.md	[ARM9] Checks BANK and the 28-byte header CRC.
+0x020017C0	B6XJ	fn	BackupBankCRC	(Manager*,Bank)->u32	verified	docs/oss/notes/main-save.md	[ARM9] Hashes the header with both CRC words cleared.
+0x02001A50	B6XJ	fn	BackupNewestBank	(Manager*)->s32	verified	docs/oss/notes/main-save.md	[ARM9] Highest valid unsigned generation, skipping empty banks.
+0x02001A98	B6XJ	fn	BackupOrderCandidates	(Manager*,...)->u32	verified	docs/oss/notes/main-save.md	[ARM9] Orders nonempty banks for the loader.
+0x02001D20	B6XJ	fn	BackupReadBanks	(Manager*,...)->int	verified	docs/oss/notes/main-save.md	[ARM9] Ordered reads, data CRC and fallback.
 0x0200549C	B6XJ	fn	OS_IrqDispatchTrampoline	(u32 idx)->void	verified	docs/oss/rom-map.md	[ARM9] ARM32 IRQ trampoline invoked from DTCM 0x027E0E94 callbacks; sets OS_IrqCheckFlag at 0x027E3FF8
 0x020081E4	B6XJ	fn	MI_CpuFill32	(u32 val, void* dst, u32 sz)->void	verified	docs/oss/rom-map.md	[ARM9] ARM32 32-byte burst memory fill routine used by OV0/OV1
 0x0200D2F8	B6XJ	fn	FS_LoadOverlay	(u32 proc, u32 ov_id)->bool	verified	docs/oss/rom-map.md	[ARM9] NitroSDK overlay loader wrapping 0x0200CEE4
 0x0200D34C	B6XJ	fn	FS_UnloadOverlay	(u32 proc, u32 ov_id)->bool	verified	docs/oss/rom-map.md	[ARM9] NitroSDK overlay unloader wrapping 0x0200CEE4
 0x02024B20	B6XJ	ram	gPlayerState	PlayerState	verified	docs/oss/rom-map.md	[ARM9] Save-backed player state struct ([r10+0x08]; Event Flags at 0x02025B78)
 0x02024B9C	B6XJ	ram	gSubmenuSaveState	void*	verified	docs/oss/rom-map.md	[ARM9] Secondary/submenu state struct ([r10+0x70]; swapped into [0x02102F74] by 0x0205E88C)
+0x02024C3C	B6XJ	ram	gActiveFolder	u8[30][2]	verified	docs/oss/notes/main-save.md	[ARM9] PlayerState +0x11C, ID/code pairs.
 0x02025B78	B6XJ	ram	gEventFlags	u8[]	verified	docs/oss/rom-map.md	[ARM9] Save event/story bitfield tested by TestEventFlag (0x0206715E)
 0x02027600	B6XJ	ram	gMainOverlaySwitch	u32[2]	verified	docs/oss/rom-map.md	[ARM9] Polled by NitroMain: 0 runs OV0, non-zero loads OV1 and invokes [0x02027604]
 0x0204E0A0	B6XJ	fn	OV0_MainEntry	(u32 arg)->void	verified	docs/oss/rom-map.md	[OV0] Main EXE engine entry at 0x0204E0A0 (shared load slot with OV1): clears 0x021033C8, initializes pools, dispatches mode loop
@@ -30,6 +37,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0205BA30	B6XJ	fn	ReadContainerEntry	(ctx, dst, idx)->void	verified	docs/oss/extract-map.md	[OV1] Parses 8-B {off, size|0x80000000} container entry and dispatches raw read or LZ11 decompress in OV1
 0x0205C92C	B6XJ	fn	OV0_MainTick	(void)->void	verified	docs/oss/rom-map.md	[OV0] Sets r10=0x020747DC and dispatches [0x020B42B4] via JT_main (0x02074580)
 0x0205CD80	B6XJ	fn	GetFormFlag	(u8 idx)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Reads Shooting Star / form switch event flags
+0x0205CE38	B6XJ	fn	IsSSSelected	(void)->u32	verified	docs/oss/notes/main-save.md	[OV0] Flag 9 or both flags 11 and 12 via TestEventFlag+0x400.
 0x0205E5F8	B6XJ	fn	RequestSound	(u16 id)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Register-preserving wrapper of 0x020586B8 used for battle cues.
 0x0205E720	B6XJ	fn	BindBattleStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x0C] (gBattleState 0x020B42BC) into [0x02102F74]
 0x0205E88C	B6XJ	fn	BindSubmenuStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x70] (0x02024B9C) into [0x02102F74]
@@ -96,6 +104,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02082BF4	B6XJ	table	StageOverlayTable	u32[18]	verified	docs/oss/notes/link-and-display.md	[OV0] Logical overlay IDs (747..754 -> OVT9 239..246) per battle stage
 0x02082D38	B6XJ	table	BattleBackgroundAnimHandlers	(fn*[18])	verified	docs/oss/notes/link-and-display.md	[OV0] Eighteen handlers installing tile, palette and scroll scripts via ITCM.
 0x02082E44	B6XJ	table	ChipTable	ChipEntry[240]	verified	docs/oss/rom-map.md	[OV0] 0x20-byte chip definitions (0..239; adds '*' code=27, +0x0C lock_on_cat, and +0x12 art_overlay_id)
+0x02084C44	B6XJ	table	NewGameFolder	u8[30][2]	verified	docs/oss/notes/main-save.md	[OV0] Initial folder copied to 0x02024C3C by 0x0206BA52.
 0x02084D34	B6XJ	table	gMapNpcJumpTable	void*[80]	verified	docs/oss/rom-map.md	[OV0] Map NPC / sub-object jump table ([0]=0x0206BBD9 in OV0)
 0x02084D88	B6XJ	table	DimSetupJumpTable	fn*[59]	verified	docs/oss/diff-vs-exe1.md	[OV0] 59-entry dimming setup jump table dispatched at 0x0206C294 (incl. [52..56] ClockMan/SS Rockman/Double PAs/Rogue)
 0x02084F84	B6XJ	table	CompPanelBlocks	u16*[26]	verified	docs/oss/notes/link-and-display.md	[OV0] First field panel blocks, 15 cells per block in OV239 or OV0
