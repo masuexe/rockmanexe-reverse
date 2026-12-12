@@ -43,9 +43,9 @@ Game loaders in `OV0`, `OV9`, and `ITCM` do **not** pass raw `OVT9` IDs to `FS_L
 | `3` | `0x02239960` | `7` | `212..218` | `208..214` | `(3, 0, 1)` | `0x20` | Zero-filled `32`-B stubs | Unused/reserved slot companion for `bank=3` (`OV10`) |
 | `4` | `0x02273980` | `199` | `11..209` | `8..206` | `(1, 0, 1)` | `0x80..0x22C0` | `184 code:thumb`, `15` data (`174..187, 207`) | Battle enemy/boss/chip-attack AI & map-entity scripts; dispatched via `186` trampolines at `OV0 0x02061D24..0x02063F88` and `OV0 0x020761E8..0x02076580` |
 | `5` | `0x02275C40` | `20` | `219..238` | `228..247` | `(1, 0, 2)` | `0x2F20..0x486A0` | `code:thumb` + inline data | Area/dungeon room logic, event scripts, and inline GBA-format sprites (`12` `ITCM` sprites in `OV220/226/230/237/238`, referenced by `OV0`/`OV9 0x021CFE28..`) |
-| `6` | `0x022B0340` | `2` | `210..211` | `248..249` | `(2, 0, 1)` | `0x2940..0x46A0` | `data` (4bpp tiles/palettes) | Battle HUD / Custom Screen palettes (`OV210`, loaded by `OV0 0x0206C652`) and element/OK/ADD tiles (`OV211`, loaded by `OV9 0x021A51A2`) |
-| `7` | `0x022B49E0` | `8` | `239..246` | `747..754` | `(2, 0, 2)` | `0x5A0..0x920` | `7 data`, `1` mixed | Stage field tilesets (`4bpp` panels/tiles); mapped via `OV0 0x02082BF4` (`17` entries) & `StageFieldTiles` (`OV0 0x02082B1C`), loaded by `OV0 0x0206B2F8` |
-| `8` | `0x022B5300` | `18` | `482..499` | `755..772` | `(2, 0, 3)` | `0x6C0..0xA00` | `data` (BG pal+tiles+LZ map) | Battle BG descriptor/asset bundles; mapped via `OV0 0x0207C548` (`BgBattleTable`) & `0x0208532C`, loaded by `OV0 0x0206C670` |
+| `6` | `0x022B0340` | `2` | `210..211` | `248..249` | `(2, 0, 1)` | `0x2940..0x46A0` | `data` (4bpp tiles/palettes) | Battle HUD and Custom (`OV210`, `OV0 0x0206C652`). A separate image `OV211` is loaded by `OV9 0x021A51A2` |
+| `7` | `0x022B49E0` | `8` | `239..246` | `747..754` | `(2, 0, 2)` | `0x5A0..0x920` | `7 data`, `1` mixed | Stage field tilesets (`4bpp` panels/tiles); mapped via `OV0 0x02082BF4` (`18` entries) & `StageFieldTiles` (`OV0 0x02082B1C`), loaded by `OV0 0x0206B2F8` |
+| `8` | `0x022B5300` | `18` | `482..499` | `755..772` | `(2, 0, 3)` | `0x6C0..0xA00` | `data` (BG pal+tiles+LZ map) | Battle BG descriptor/asset bundles; mapped via `OV0 0x0207C544` (`BgBattleTable`) and `0x0207C61C` |
 | `9` | `0x022B5D00` | `4` | `500..503` | `773..776` | `(2, 0, 4)` | `0x340..0x900` | `2 data`, `2 code/data` | Battle stage/HUD companion tables loaded directly by `OV0 0x02069534, 0x02069A0C, 0x02069D3C, 0x02069E8C` |
 | `10` | `0x022BE2E0` | `235` | `247..481` | `412..646` | `(1, 0, 3)` | `0x40..0x38A0` | `data` (`207` text archives + `28` padding/misc) | EXE1-style `u16` offset text archives for world/internet maps (`OV0 0x02075584..0x020755E0`, loader `0x02060360`); `OV481` (`lid=646`) holds ClockMan dungeon text (`area 0x44..0x4F`) |
 | `11` | `0x022C1B80` | `5` | `504..508` | `251..255` | `(0, 1, 0)` | `0x20..0x46A0` | `1` empty (`504`), `4 code:thumb` | DS dual-screen / PET / subscreen controllers (`OV505..508`, `bss!=0`); `OV506`/`OV507` embed `!jbO` (`0x22C39C8`, `0x22C4760`, `0x22C4DFC`), dispatched by `OV0 0x0205CCF4..0x0205CD3C` |
@@ -171,10 +171,10 @@ Indexed by `GetChipEntry` (`OV0 0x0206BFD4`); overlay wrapper `LoadChipOverlay` 
   - `CustomIconPal`: **`OV9 @ 0x022AC214`** (`32` B BGR555, copied via `OV0 0x0207CD90`).
   - `ChipIcons`: **`OV9 @ 0x022AC234..0x022B0333`** (`130` × `128` B = `4` `4bpp` `8x8` tiles = `16x16`); copied by `OV0 0x02067BBC` into `0x020FFF14` (`10` slots = `0x500` B -> `0x06213600`). Standard Navi chips (`148..201`) share `0x022B0234`; PAs (`202..239`) share `0x022B02B4`.
   - `CustomPicOK` / `OK_Picked` / `ADD`: **`OV0 0x0207CDC8[0..2]`** -> palettes `0x022AA554, 0x022AAC74, 0x022AB394` (`32` B) and `56`-tile `64x56` artwork `0x022AA574, 0x022AAC94, 0x022AB3B4` (`0x700` B inside `OV9`).
-  - `ElementIcons` & `OK/ADD` mini-icons: `OV211 @ 0x022B23B4` & `0x022B2534` (`64`-B transfers in `OV0 0x02067BAA`).
+  - `ElementIcons` & `OK/ADD` mini-icons: `OV210 @ 0x022B23B4` & `0x022B2534` (`64`-B transfers in `OV0 0x02067BAA`).
 - **Stage & Battle Backgrounds**:
-  - `StageFieldTiles`: `OV0 @ 0x02082B1C` (`12`-B entries) paired with `0x02082BF4` (`17` logical IDs -> `OV239..246`, loaded by `0x0206B2F8`).
-  - `BgBattleTable`: `OV0 @ 0x0207C548` -> `OV482..499`; `OV0 @ 0x0208532C` -> `OV587..599` (loaded by `0x0206C670`).
+  - `StageFieldTiles`: `OV0 @ 0x02082B1C` (`12`-B entries) paired with `0x02082BF4` (`18` logical IDs -> `OV239..246`, loaded by `0x0206B2F8`).
+  - [`BgBattleTable`](notes/link-and-display.md#battle-graphics): `OV0 @ 0x0207C544` -> `OV482..499`; `OV0 @ 0x0208532C` -> `OV587..599` (loaded by `0x0206C670`).
 
 ---
 

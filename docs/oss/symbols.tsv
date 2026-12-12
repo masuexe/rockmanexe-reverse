@@ -46,10 +46,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206B1C8	B6XJ	fn	TestChipSortBit8	(u16 chip_id)->u32	verified	docs/oss/rom-map.md	[OV0] Calls GetChipData and returns (ChipEntry[+0x0B] & 1)
 0x0206B2F8	B6XJ	fn	StageFieldTilesLoader	(u8 stage_id)->void	verified	docs/oss/extract-map.md	[OV0] Loads OV239..246 via 0x02082BF4 and applies 12-B transfers from StageFieldTiles (0x02082B1C)
 0x0206BFD4	B6XJ	fn	GetChipData	(u16 chip_id)->ChipEntry*	verified	docs/oss/rom-map.md	[OV0] Returns pointer into 240-entry 0x20-B ChipTable at OV0 0x02082E44
-0x0206BFDE	B6XJ	fn	BattleCheckTurn16Draw	(void)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Returns 1 when mode >= 9 and turn == 16
+0x0206BFDE	B6XJ	fn	BattleIsMaxModeTurn	(void)->u32	verified	docs/oss/notes/link-and-display.md	[OV0] Tests mode >= 9 and turn == 16 for Custom selection and gauge freeze
 0x0206C018	B6XJ	fn	GetChipArtOverlayID	(ChipEntry* c)->u16	verified	docs/oss/rom-map.md	[OV0] Reads [+0x12]; masks 0x03BB/0x03BD to 0x03BE unless flags 0x04B0/0x04B1 are set
 0x0206C594	B6XJ	fn	BattleModeMain	(void)->void	verified	docs/oss/rom-map.md	[OV0] Binds gBattleState, dispatches gBattleModeJumpTable (0x02085310), ticks Object Pools into OV9
 0x0206CC00	B6XJ	fn	CustomGaugeTick	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Ticks Custom Gauge up to 0x4000 by navi[+0x12] rate
+0x0206CE6E	B6XJ	fn	BattleSelectMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Selects state 0x1C on turn 16 in link battles, otherwise state 8
+0x0206CF00	B6XJ	fn	BattleMaxMode	(BattleSys* r5)->u32	verified	docs/oss/notes/link-and-display.md	[OV0] Runs MAX MODE through 0x020854A8 and returns to state 8
+0x0206CF28	B6XJ	fn	BattleActivateMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Sets flag 0x32 and resets both player objects before the MAX MODE banner
 0x0206CF7E	B6XJ	fn	CustomStartNaviReset	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears Invis, Shadow, IronBody, Barriers/Auras, and field summons on turn start
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
 0x0206DBC8	B6XJ	fn	Act00_MegaMan	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV0] Pool 1 Kind 0 MegaMan entry (0x020855B4[0]) dispatching state table 0x020857AC
@@ -71,17 +74,21 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02074580	B6XJ	table	gMainModeJumpTable	void*[10]	verified	docs/oss/rom-map.md	[OV0] Top-level game mode dispatch table ([2]=BattleModeMain)
 0x020747DC	B6XJ	table	gManagerTable	void*[32]	verified	docs/oss/rom-map.md	[OV0] Global subsystem pointer table kept in r10
 0x02075090	B6XJ	table	gEffectJumpTable	void*[101]	verified	docs/oss/rom-map.md	[OV0] Pool 3 Effect jump table ([0]=0x021A42E1 in OV9)
-0x0207C548	B6XJ	table	BgBattleTable	BgDesc[17]*12B	verified	docs/oss/extract-map.md	[OV0] Battle BG palette/tile/map descriptors referencing OV482..499 at 0x022B5300
+0x0207C544	B6XJ	table	BgBattleTable	BgDesc[18]*12B	verified	docs/oss/notes/link-and-display.md	[OV0] Battle BG tile/palette/map descriptors for OV482..499 at 0x022B5300
+0x0207C61C	B6XJ	table	BgBattleOverlayTable	u32[18]	verified	docs/oss/notes/link-and-display.md	[OV0] Logical IDs 755..772 paired with BgBattleTable
 0x0207CDC8	B6XJ	table	CustomOkAddDesc	Pair[3]*8B	verified	docs/oss/extract-map.md	[OV0] Pointers to CustomPicOK, OK_Picked, and ADD 64x56 tiles and palettes inside OV9 (0x022AA554..0x022AB3B4)
 0x0207CF94	B6XJ	table	CustomCanFleeThresh	u8[4]	verified	docs/oss/diff-vs-exe1.md	[OV0] Escape probability thresholds [255, 229, 153, 76] indexed by attempt/level tier
 0x0207D1FC	B6XJ	table	gAttackJumpTable	void*[98]	verified	docs/oss/rom-map.md	[OV0] Pool 2 Attack jump table ([0]=0x021A8521 in OV9/OV8)
-0x02082B1C	B6XJ	table	StageFieldTiles	DmaDesc[17]*12B	verified	docs/oss/extract-map.md	[OV0] Stage field tile DMA descriptors referencing OV239..246 at 0x022B49E0
-0x02082BF4	B6XJ	table	StageOverlayTable	u32[17]	verified	docs/oss/extract-map.md	[OV0] Logical overlay IDs (747..754 -> OVT9 239..246) per battle stage
+0x02082B1C	B6XJ	table	StageFieldTiles	DmaDesc[18]*12B	verified	docs/oss/notes/link-and-display.md	[OV0] Stage field tile DMA descriptors referencing OV239..246 at 0x022B49E0
+0x02082BF4	B6XJ	table	StageOverlayTable	u32[18]	verified	docs/oss/notes/link-and-display.md	[OV0] Logical overlay IDs (747..754 -> OVT9 239..246) per battle stage
 0x02082E44	B6XJ	table	ChipTable	ChipEntry[240]	verified	docs/oss/rom-map.md	[OV0] 0x20-byte chip definitions (0..239; adds '*' code=27, +0x0C lock_on_cat, and +0x12 art_overlay_id)
 0x02084D34	B6XJ	table	gMapNpcJumpTable	void*[80]	verified	docs/oss/rom-map.md	[OV0] Map NPC / sub-object jump table ([0]=0x0206BBD9 in OV0)
 0x02084D88	B6XJ	table	DimSetupJumpTable	fn*[59]	verified	docs/oss/diff-vs-exe1.md	[OV0] 59-entry dimming setup jump table dispatched at 0x0206C294 (incl. [52..56] ClockMan/SS Rockman/Double PAs/Rogue)
+0x02084F84	B6XJ	table	CompPanelBlocks	u16*[26]	verified	docs/oss/notes/link-and-display.md	[OV0] First field panel blocks, 15 cells per block in OV239 or OV0
 0x02085310	B6XJ	table	gBattleModeJumpTable	void*[]	verified	docs/oss/rom-map.md	[OV0] Battle mode state jump table dispatched by BattleModeMain
 0x0208532C	B6XJ	table	SubBgOverlayTable	u32[36]	verified	docs/oss/extract-map.md	[OV0] Logical overlay IDs for Sub-BG/area battle backgrounds (OV587..599 at 0x022E0E40)
+0x0208541C	B6XJ	table	BattleStateDispatch	fn*[8]	verified	docs/oss/notes/link-and-display.md	[OV0] State at BattleSys +2. Offset 0x1C dispatches MAX MODE
+0x020854A8	B6XJ	table	MaxModeDispatch	fn*[5]	verified	docs/oss/notes/link-and-display.md	[OV0] MAX MODE substates at BattleSys +3 through the return to state 8
 0x02085548	B6XJ	table	MegaManArmorMatrix	u8[25]	verified	docs/oss/diff-vs-exe1.md	[OV0] 5x5 armor damage halving matrix identical to AREJ
 0x020855B4	B6XJ	table	gActorJumpTable	void*[173]	verified	docs/oss/rom-map.md	[OV0] Pool 1 actor handler table including Act[79,83,84,85,86,100,115]
 0x020858AC	B6XJ	table	FormBusterTablePtrs	void*[4]	verified	docs/oss/diff-vs-exe1.md	[OV0] EXE1 vs SS MegaMan ShotPow and Rapid table pointers
