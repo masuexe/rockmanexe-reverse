@@ -304,6 +304,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08056248	AREE	fn	ObstacleSlots_Alloc	(Object* obs)->void	verified	docs/exe1/chips.md	Allocates and evicts 4-slot gObstacleSlots (0x02006ED0) obstacle registry
 0x08056300	AREE	fn	Act00_MegaMan	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 1 Kind 0 Battle MegaMan state machine handler
 0x0805643C	AREE	fn	Act00_BattleTick	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	MegaMan active battle frame update loop
+0x08056686	AREJ	fn	Act00_LockMash	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	During phase 8 subtracts 1 + 10 times the count of pressed keys masked with 0xF3
+0x080566D4	AREJ	fn	Act00_Lock	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Mashable lock inflicted by ColAttr 22, ten-frame entry then a 600-frame timer
+0x080568C6	AREE	fn	Act00_LockMash	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	During phase 8 subtracts 1 + 10 times the count of pressed keys masked with 0xF3
+0x08056914	AREE	fn	Act00_Lock	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Mashable lock inflicted by ColAttr 22, ten-frame entry then a 600-frame timer
 0x08056986	AREJ	fn	Act00_CheckBusterLine	(Object* o)->u32	verified	docs/exe1/chips.md	Scans panels ahead along row y returning open distance 0..7 before 0x0820/0x0810 or OOB
 0x080569CC	AREJ	fn	Act00_InputMap	(Object* o)->void	verified	docs/exe1/chips.md	Maps newly pressed A edge (navi[+0x20]&1) to obj[+0x70]|=0x80 chip launch latch
 0x080569D0	AREJ	fn	Act00_B_Check	(u32 mask)->u32	verified	docs/exe1/chips.md	Evaluates B button state and sets Bstr* override trigger when navi_data+0x08 != 0
@@ -327,6 +331,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08056F4E	AREJ	fn	Act00_SetActionFlags	(u16 mask)->void	verified	docs/exe1/chips.md	ORs action control bits into obj[+0x6E]
 0x08056F58	AREJ	fn	Act00_ClearActionFlags	(u16 mask)->void	verified	docs/exe1/chips.md	Clears action control bits in obj[+0x6E]
 0x0805700A	AREJ	fn	ClearSelfBarrierAura	(Object* obj)->void	verified	docs/exe1/chips.md	Clears active Barrier/Aura state, resets obj+0x63 to 0xFF, and spawns Eff00(39) for BblWrap
+0x0805703C	AREJ	fn	ClearSideFieldSummon	(u8 side)->void	verified	docs/exe1/notes/field-summons.md	Clears the side-owned +0x50 summon pointer and flags the previous summon for deletion
 0x0805707A	AREJ	fn	HideMegaMan_Helper	(u8 side)->void	verified	docs/exe1/chips.md	Clears visibility bit 0x02 on MegaMan, child_ptr, and NaviStats[+0x40] weapon
 0x080570A8	AREJ	fn	RestoreMegaMan_Helper	(u8 side)->void	verified	docs/exe1/chips.md	Sets visibility bit 0x02 on MegaMan, child_ptr, and NaviStats[+0x40] weapon
 0x080570E4	AREE	fn	Act00_BblWrapRegenTick	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Regenerates BblWrap1..3 after 240/180/120 frames
@@ -721,7 +726,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08076082	AREE	fn	SpawnAtk38_ThunderBall	(u8 x, u8 y, s32 spd, u8 sub, u8 pad, u16 dmg, u32 steps)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x38 Thunder ball
 0x080760F0	AREE	fn	Atk39_RemobitDrone	(Object* obj)->void	verified	docs/exe1/chips.md	Remobit1..3 patrol drone handler (spawns Eff 0x2A lightning)
 0x08076320	AREJ	fn	Atk39_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x39 Remobit drone
+0x08076340	AREJ	fn	Atk39_CheckColumn	(u8 x,u8 y)->void	verified	docs/exe1/notes/field-summons.md	Checks bounds and presence of enemy-owned panels in a patrol column
+0x0807638E	AREJ	fn	Atk39_CanStrike	(Object* obj)->u32	verified	docs/exe1/notes/field-summons.md	Remobit accepts solid enemy-owned ground without friendly units or obstacles
 0x080765C4	AREE	fn	Atk39_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x39 Remobit drone
+0x080765E4	AREE	fn	Atk39_CheckColumn	(u8 x,u8 y)->void	verified	docs/exe1/notes/field-summons.md	Checks bounds and presence of enemy-owned panels in a patrol column
+0x08076632	AREE	fn	Atk39_CanStrike	(Object* obj)->u32	verified	docs/exe1/notes/field-summons.md	Remobit accepts solid enemy-owned ground without friendly units or obstacles
 0x08076650	AREJ	fn	Atk3B_Anubis	(Object* obj)->void	verified	docs/exe1/chips.md	Anubis statue obstacle (100 HP, 3000f, poison drain, Eff 0x2C)
 0x080768AC	AREJ	fn	Atk3B_Spawn	(u8 side,u8 x,u8 y)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x3B Anubis obstacle
 0x080768D0	AREJ	data	CandleHpIntervalTable	u8[2][3]	verified	docs/exe1/chips.md	Candle1..3 (HP, heal_interval) pairs [(20,30),(50,12),(10,8)]
@@ -758,7 +767,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08078DE0	AREJ	fn	Atk4A_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x4A Dynamyt obstacle
 0x08079084	AREE	fn	Atk4A_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x4A Dynamyt obstacle
 0x080793E8	AREJ	fn	Atk4E_Snakegg	(Object* obj)->void	verified	docs/exe1/chips.md	Snakegg1..3 hopping egg handler (30 HP, 16x25f hops, Snakegg3 spawns Eff 0x05)
+0x080794AB	AREJ	data	Snakegg_ColAttrs	u8[3]	verified	docs/exe1/notes/field-summons.md	Collision attributes 25,48,25 (Snakegg2 applies Drain)
 0x0807968C	AREE	fn	Atk4E_Snakegg	(Object* obj)->void	verified	docs/exe1/chips.md	Snakegg1..3 hopping egg handler (30 HP, 16x25f hops, Snakegg3 spawns Eff 0x05)
+0x0807974F	AREE	data	Snakegg_ColAttrs	u8[3]	verified	docs/exe1/notes/field-summons.md	Collision attributes 25,48,25 (Snakegg2 applies Drain)
 0x080797A8	AREJ	fn	Atk4E_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x4E Snakegg obstacle
 0x08079924	AREJ	fn	Atk50_GaiaWave	(Object* o)->void	verified	docs/exe1/chips.md	Pool 2 Attack 0x50 22f/col ground shockwave for Gaia1..3
 0x08079A4C	AREE	fn	Atk4E_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x4E Snakegg obstacle
@@ -767,10 +778,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08079CF6	AREE	fn	SpawnAtk50_GaiaWave	(u8 r0, u8 x, u8 y, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x50 Gaia shockwave
 0x08079DDC	AREJ	data	LockonReticleStepTable	u8[6]	verified	docs/exe1/chips.md	Lockon1..3 reticle hop frame intervals {15, 15, 12, 12, 9, 10}
 0x08079DE2	AREJ	fn	Atk53_LockonReticle	(Object* obj)->void	verified	docs/exe1/chips.md	Lockon1..3 scanning targeting reticle (SFX 226/152)
+0x08079FA8	AREJ	fn	Atk53_TrackTarget	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Copies the locked actor panel to the cursor each tick
 0x0807A080	AREE	data	LockonReticleStepTable	u8[6]	verified	docs/exe1/chips.md	Lockon1..3 reticle hop frame intervals {15, 15, 12, 12, 9, 10}
 0x0807A086	AREE	fn	Atk53_LockonReticle	(Object* obj)->void	verified	docs/exe1/chips.md	Lockon1..3 scanning targeting reticle (SFX 226/152)
 0x0807A0F0	AREJ	fn	Atk53_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x53 Lockon reticle
 0x0807A114	AREJ	fn	Atk54_PharoLaser	(Attack* atk)->void	verified	docs/exe1/chips.md	PharoMan coffin-trap row laser sweeping enemy tiles ahead
+0x0807A24C	AREE	fn	Atk53_TrackTarget	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Copies the locked actor panel to the cursor each tick
 0x0807A2F2	AREJ	fn	SpawnAtk54_PharoLaser	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk54_PharoLaser
 0x0807A384	AREJ	fn	Atk55_ShadoShuriken	(Attack* atk)->void	verified	docs/exe1/chips.md	ShadoMan shuriken hitting target tile at 15f via Atk[0x18]
 0x0807A394	AREE	fn	Atk53_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x53 Lockon reticle
@@ -796,9 +809,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0807AC74	AREE	fn	Atk58_BassShot	(Attack* atk)->void	verified	docs/exe1/chips.md	Bass buster shot advancing 7f/panel and marking hit enemy panels
 0x0807AD92	AREE	table	BassShot_DirDeltas	s8[4][2]	verified	docs/exe1/chips.md	Cardinal (dx, dy) step offsets {(0,-1),(0,+1),(-1,0),(+1,0)} (idx 2=left, 3=right)
 0x0807ADA0	AREE	fn	SpawnAtk58_BassShot	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk58_BassShot
+0x0807ADA8	AREJ	fn	Atk59_FireBurst	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Fires at the previous sample and snapshots the cursor after each shot
 0x0807ADCC	AREE	fn	Atk59_LockonTurret	(Object* obj)->void	verified	docs/exe1/chips.md	Lockon1..3 turret obstacle (10 HP, 3000f, fires 10x Atk 0x19 q 10f)
 0x0807AF70	AREJ	fn	Atk59_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x59 Lockon turret
 0x0807AF94	AREJ	fn	Atk5A_BloodSukRain	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x5A: BloodSuk rain curtain (spr=0xB8, 4 px/f across row, InstantHit 0x02010019, 30f flicker)
+0x0807B04C	AREE	fn	Atk59_FireBurst	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Fires at the previous sample and snapshots the cursor after each shot
 0x0807B1D0	AREJ	fn	Fx00	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 3 Kind 0 base Effect handler
 0x0807B214	AREE	fn	Atk59_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x59 Lockon turret
 0x0807B238	AREE	fn	Atk5A_BloodSukRain	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x5A: BloodSuk rain curtain (spr=0xB8, 4 px/f across row, InstantHit 0x02010019, 30f flicker)
