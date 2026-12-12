@@ -200,10 +200,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080063E0	AREE	data	gDimmingChipJumpTable	void*[52]	verified	docs/exe1/rom-map.md	52-entry screen-dimming chip action jump table (0..51, dispatched by gDimController[+0x04])
 0x080064A0	AREJ	fn	BattlePanelUpdate	(void)->void	verified	docs/exe1/notes/combat-and-armors.md	Updates broken panel 900f regen timers and 120f blink warning
 0x080064B0	AREE	fn	BattlePanelUpdate	(void)->void	verified	docs/exe1/notes/combat-and-armors.md	Updates broken panel 900f regen timers and 120f blink warning
+0x080065A6	AREJ	fn	PanelBlockForCell	(Panel*,u8 row)->u16*	verified	docs/exe1/extract-map.md	Selects the field block by flags, row, preceding row visibility and stage ID.
+0x080065B6	AREE	fn	PanelBlockForCell	(Panel*,u8 row)->u16*	verified	docs/exe1/extract-map.md	Selects the field block by flags, row, preceding row visibility and stage ID.
 0x08006614	AREJ	data	PanelBlockOffsets	u8[64]	verified	docs/exe1/extract-map.md	8 x 8 tilemap index table for panel rendering
 0x08006624	AREE	data	PanelBlockOffsets	u8[64]	verified	docs/exe1/extract-map.md	8 x 8 tilemap index table for panel rendering
-0x0800665C	AREJ	data	PanelBlocks	u32*[17]	verified	docs/exe1/extract-map.md	17 stage tables x 26 ptrs x 32 B panel blocks (incl FrontEdges 19..24, empty 25)
-0x0800666C	AREE	data	PanelBlocks	u32*[17]	verified	docs/exe1/extract-map.md	17 stage tables x 26 ptrs x 32 B panel blocks (incl FrontEdges 19..24, empty 25)
+0x0800665C	AREJ	data	PanelBlocks	u32*[17]	verified	docs/exe1/extract-map.md	17 stage tables x 26 ptrs x 32 B panel blocks (ledge 6, cracked 19..24, empty 25)
+0x0800666C	AREE	data	PanelBlocks	u32*[17]	verified	docs/exe1/extract-map.md	17 stage tables x 26 ptrs x 32 B panel blocks (ledge 6, cracked 19..24, empty 25)
 0x08006A14	AREJ	fn	SetDimming	(u8 dim_id,u8 sub_id,u8 side,u16 dmg)->void	verified	docs/exe1/rom-map.md	Queues time-freeze / dimming chip sequence in gDimController 0x02007DE0
 0x08006A24	AREE	fn	SetDimming	(u8 dim_id,u8 sub_id,u8 side,u16 dmg)->void	verified	docs/exe1/rom-map.md	Queues time-freeze / dimming chip sequence in gDimController 0x02007DE0
 0x08006A38	AREJ	fn	SetDimmingEnd	(void)->void	verified	docs/exe1/chips.md	Clears gBattleState[+0x18] time-freeze flag when a dimming sequence finishes
