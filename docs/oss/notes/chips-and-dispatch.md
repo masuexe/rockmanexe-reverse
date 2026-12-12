@@ -1,0 +1,29 @@
+# B6XJ battle card checks
+
+Verified on the Japanese ARM9 image with OV0 and OV9 loaded. Addresses refer to those overlays' RAM views.
+
+## Card codes
+
+Read the first five bytes of each of 240 records at `0x02082E44 + 32 * id`. Among the 181 library records (`+9 != 0xFF`), 127 are Standard and 54 Navi. Dropping each `0xFF` code leaves **680** pairs. Exactly **39** records include `0x1B` (star), 38 Standard plus GutsMan at ID 163. ID 147 has only a star. The other ten changed codes of existing cards are 72–74, 80, 151–153 and 184–186. Five further Navi records acquired their first codes.
+
+The tables reached from OV9 `0x021D0088` have 42, 93 and 34 entries of lengths 3, 4 and 5, respectively. The eight four-pick Omega forms per tier are `1234`, `2345`, `1123`, `1233`, `2234`, `2344`, `3345` and `3455` in the corresponding card's five-code list. There is no middle repeat. The two-star Power Cannon entries end in `KK` and `LL`.
+
+## Rogue
+
+The OV0 pointer at `0x020694C4` is `0x0207D1FC`. Attack `0x61` therefore reads `0x0207D380` (word `0x021B46C5`), **not** the zero at `0x0207D384`. The entry runs in OV9.
+
+- `0x021CFDA8` scans columns ahead and rows 1 to 3, then saves the panel immediately before the first target. `0x021CFCEC` advances one column from there for the attack spawn at `0x021CFCFC`.
+- `0x021B4878` creates Attack `0x61`. The handler loads sprite 323 (`0x143`). The first two cut cues are 15 ticks apart (`0x021B475A`, `0x021B4776`).
+- `0x021B4796` computes three times the base damage for `0x021B4808`, which iterates the center row and the rows directly above and below. It restores base power at `0x021B47A6`. `0x021B47A8` sets the horizontal step to 8 pixels multiplied by facing. The next panel changes at `0x021B47DC` call the same three-row routine at single power. The center hit is 180 for an unmodified 60-power card.
+
+## ClockMan
+
+`0x0205FCD4` points at `0x02075090`, the base of the effects dispatch table. Effect `0x57` runs at `0x021A810C`. The clock and its two hands use sprite 314, animations 0, 1, 2. At `0x021A8182` the countdown begins at 120. When it expires, a further 30 ticks precede the spawn at `0x021A821C`. `0x021A7D10` creates effect `0x53` with a hold of 90. The parent waits 119 and 60 more ticks, then signals completion through byte `+0x7C` at `0x021A8250`.
+
+The effect uses sprite 315, waits six ticks and invokes `0x021A7C60`. The x positions are the selected column (`0x021D0690`) and 40 pixels to its right. Each gets the three y positions −4, 20 and 44. The dimming path passes all six positions to `0x0205F21E`. `0x021A8280` uses `0x0205F128` and the edge adjustments at `0x021D0708` to keep the pair inside the grid. This hits the first two enemy columns on a fresh field.
+
+## SS MegaMan and the two new PAs
+
+- `0x021CF730` starts from the opposing edge in row 2, scanning back for the front friendly panel. The six offsets read through `0x021D4AE4` are one and two spaces forward on each row. `0x021CF818` searches columns ahead with row priority 2, 1, 3. `0x021CF8E0` returns one panel before the target. The last sweep starts one panel ahead, up to three panels, at `0x021CF666`. `0x021CF85C` merges equal coordinates and `0x021CF898` submits each panel once at its accumulated multiplier.
+- The OV0 pointer at `0x0206DA1C` is `0x020855B4`. Double Hero 2 spawns actors 78 (`0x021CCB60`) and 79 (`0x021CCE04`). The first carries the damage. At `0x021CC9E6`, after the 96-tick charge, it calls `0x021CCB1C`. The other actor uses sprite 317 from `0x021D4418` and scatters the slash effects at `0x021CCD88`.
+- Double MegaMan spawns attacks `0x5E`, `0x5F`, `0x60` from `0x021CFAD4`. Attack `0x5E` loads sprite 0, `0x5F` loads sprite 116, and `0x60` loads sprite 222. The 500-power hit at `0x021B41A0` and the 450-power Double Hero 2 hit at `0x021CCB1C` use `0x0205F894`. It scans columns strictly ahead in the actor's facing direction. The masks at `0x02075088` are `0x8A0` and `0x850`. The scan includes all three battle rows.

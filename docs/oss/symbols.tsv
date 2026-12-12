@@ -32,6 +32,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0205E720	B6XJ	fn	BindBattleStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x0C] (gBattleState 0x020B42BC) into [0x02102F74]
 0x0205E88C	B6XJ	fn	BindSubmenuStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x70] (0x02024B9C) into [0x02102F74]
 0x0205EA84	B6XJ	fn	ShellSort	(void* arr, u32 n, ...)->void	verified	docs/oss/rom-map.md	[OV0] Knuth 3h+1 ShellSort preserving r10
+0x0205F894	B6XJ	fn	ListOccupiedPanelsAhead	(u8* out)->u32	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Scans forward by facing, emits one packed index per 4 bytes in descending row order
 0x0205FB38	B6XJ	fn	GetPositiveSignedRNG	(void)->u32	verified	docs/oss/rom-map.md	[OV0] Advances RNG via (((s<<1)|(s>>31))+1)^0x873CA9E5 and returns s>>1 (seed 0xA338244F at 0x0205FB4C)
 0x02060360	B6XJ	fn	LoadAreaTextOverlay	(u8 area, obj)->void	verified	docs/oss/extract-map.md	[OV0] Dispatches world/net area text overlays (OV247..481); redirects 0x44..0x4F to OV481
 0x0206715E	B6XJ	fn	TestEventFlag	(u16 flag_id)->u32	verified	docs/oss/rom-map.md	[OV0] Tests bit (0x80>>(flag&7)) in Save event bitfield 0x02025B78[flag>>3]
@@ -118,20 +119,28 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A7750	B6XJ	fn	PA_CalcBetaSigmaStep	(Object* r5)->u32	verified	docs/oss/rom-map.md	[OV9] Computes burst count/step ([obj+0x60]/[obj+0x62] * 3) for Beta/Sigma PAs
 0x021A77EC	B6XJ	fn	SpawnEff4F_ClockWarp	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan persistent clock gauge and tracking warp slash 0x4F
 0x021A7B80	B6XJ	fn	SpawnEff51_ClockSweep	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan 150-dmg 3-panel row sweep effect 0x51
+0x021A7C60	B6XJ	fn	ClockManTwoColumnHit	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Two adjacent columns and three rows, live or deferred according to the time freeze flag
+0x021A810C	B6XJ	fn	Eff57_ClockManClock	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] ClockMan Navi card clock with face and hands, spawns Eff53
 0x021A8EDC	B6XJ	fn	SpawnAtk07_Shield	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns Pool 2 Shield visual/guard object used by SS Shield and Boss
 0x021AA0A0	B6XJ	fn	SpawnAtk12_BusterShot	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns buster shots including SS sub>2 3x3 panel-cracking Charge Shot
 0x021B0200	B6XJ	fn	Atk43_WindTornado	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Typhoon/Huricane/Cyclone wind handler (does not strip Barriers)
+0x021B46C4	B6XJ	fn	Atk61_RogueSlash	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Rogue center hit at triple power and forward cuts at base power
 0x021B4740	B6XJ	fn	ChipPA238_Dim	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Dimming handler for OSS-new PA 238 (gDimmingChipJumpTable[57])
 0x021B4768	B6XJ	fn	ChipPA239_Dim	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Dimming handler for OSS-new PA 239 (gDimmingChipJumpTable[58])
+0x021B4808	B6XJ	fn	RogueStrikeColumn	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Three rows centered on the attack object
 0x021C543C	B6XJ	fn	CheckAuraBreak	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV9] Tests 100/10/40/80 Aura break thresholds and elemental weaknesses
 0x021C7290	B6XJ	fn	Dim33_Storm	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Storm PA handler spawning Actor 0x36 (does not strip Barriers)
+0x021CC89C	B6XJ	fn	Act78_DoubleHeroGunner	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Carries the PA damage and calls the forward occupancy scan after charging
 0x021CCB84	B6XJ	fn	Act79_DoubleHero2	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Double Hero 2 PA (ProtoMan + Rogue) 450-dmg field slash handler
 0x021CD78C	B6XJ	fn	Act83_ClockMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 boss AI with back-clock countdown and Atk_A..Atk_D
 0x021CE228	B6XJ	fn	Act84_ClockManChip	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 Navi chip handler (120/140/160 Null)
 0x021CE3B4	B6XJ	fn	Act85_SSMegaMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SS MegaMan boss AI (700 HP, 70 shot, 80f Shield, 200 Lock-On Sword, 100 blast)
 0x021CF3A0	B6XJ	fn	Act86_SSRockmanChip	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SS Rockman Navi chip handler (100x multi-hit 2x3 + 3-panel slash)
+0x021CF85C	B6XJ	fn	SSRockmanQueuePanel	(u8 x,u8 y)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Merges equal coordinates in the eight-entry hit list
+0x021CF898	B6XJ	fn	SSRockmanSubmitHits	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Multiplies base damage by overlap count once per panel
 0x021CF8F4	B6XJ	fn	Act100_DoubleRockman	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Double Rockman PA (SS + EXE MegaMan) 500-dmg assault handler
 0x021CFBB4	B6XJ	fn	Act115_Rogue	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Rogue Navi chip handler (60 Null, teleports to target and slashes)
+0x021CFDA8	B6XJ	fn	RogueSelectTarget	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Finds the nearest column ahead and saves the panel just before the target
 0x021D0088	B6XJ	table	ProgramAdvanceTable	void*[3]	verified	docs/oss/rom-map.md	[OV9] Pointer array [PA_3ChipTable, PA_4ChipTable, PA_5ChipTable]
 0x021D0568	B6XJ	table	em00atkJumpTable	void*[30]	verified	docs/oss/rom-map.md	[OV9] MegaMan chip action state table indexed by ChipTable[+0x06]
 0x021D05C8	B6XJ	table	PA_BetaSigmaStateJT	void*[6]	verified	docs/oss/rom-map.md	[OV9] Sub-state jump table for em00atk[20] Beta/Sigma PAs

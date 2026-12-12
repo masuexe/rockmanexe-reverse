@@ -131,7 +131,7 @@ Used throughout `com/common.bin` (`72`), `jpn/localize.bin[13]`, `com/parent_com
 
 ### B. GBA-Repacked Sprite Table (`ITCM @ 0x01FFC374`, `390` Entries)
 Verified from `LoadSprite` (`ITCM 0x01FF9F4C`) and `InitSprite` (`ITCM 0x01FF9458`): `0x01FFC374..0x01FFCF9C` holds `390` × `8`-byte records `{ u32 ptr_or_slot_base, u32 logical_ov_id }` terminated by `(0, 0)` at `0x01FFCFA4`:
-- **`225` resident sprites** (`logical_ov_id == 0`): `12` in `OV0`, `61` in `OV8` (`spr[0] = 0x021D4B98`), `140` in `OV9` (with `OV8`/`OV9` mutually exclusive at `0x021A42E0`), and `12` inline in `OV220`/`OV226`/`OV230`/`OV237`/`OV238` (`spr[19, 23, 107..110, 112, 113, 115, 297, 309, 310]`).
+- **`225` resident sprites** (`logical_ov_id == 0`): `12` in `OV0`, `61` in `OV8`, `140` in `OV9` (including `spr[0] = 0x021D4B98`, with `OV8`/`OV9` mutually exclusive at `0x021A42E0`), and `12` inline in `OV220`/`OV226`/`OV230`/`OV237`/`OV238` (`spr[19, 23, 107..110, 112, 113, 115, 297, 309, 310]`).
 - **`65` portrait slots (`64` unique `OV601..664`)**: `spr[325 + portrait_id]` (`OV0 @ 0x0205762E`, `OV646` shared at `spr[370,371]`), uncompressed `1`-anim `4bpp` sprites.
 - **`100` `LZ10` overlays (`OV671..770`)**: decompressed stream starts with a `4`-byte `(dec_len - 4) << 8` prefix skipped by `0x01FF9468: add r0, #4`.
 - **Internal GBA-EXE1 sprite layout (`base = hdr_ptr + 4`)**:
