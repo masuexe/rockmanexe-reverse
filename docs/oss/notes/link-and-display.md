@@ -60,3 +60,14 @@ OV0 `0x0205E5F8` preserves registers around `0x020586B8`. It dispatches 2..29 to
 
 - `250..259` cover the SS buster, lock-on, charge and shield. `260..267` include SS slash and ClockMan. `275/276` are the ClockMan chime and motion. `279/280` are MAX MODE effect and logo.
 - A zero gate on a one-shot sample such as 110, 167, 181 or 280 lets the PCM finish. Entry 272 (`SE_EV_BLACKOUT`) is a silent ten-tick rest with volume zero.
+
+### Title and opening streams (B6XJ)
+
+In `sound_data.sdat`, the corresponding `INFO` and `SYMB` records are in table 7, indexed by the sound ID. `SEQ[1]` (`s000`) has volume zero and is outside the dispatch range. Use `STRM[51]` for the menu title. `SEQ[2..29]` comprise `s001..s022` and the six extra sequences `BGM_WAXA`, `BGM_KANDO`, `BGM_BOSSMAE`, `BGM19KAKUSHI`, `BGM_BATTLE`, `BGM_BOSS` in that order.
+
+| Sound ID | Symbol | Channels | Hz | Loop start | Samples per channel | Volume |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 50 | `STRM_BGM_OPENING` | 2 | 22767 | 489712 | 799268 | 60 |
+| 51 | `STRM_BGM01TITLE` | 1 | 26182 | 173736 | 1863837 | 110 |
+
+Both streams loop. Data starts at `0x68`. Each full block holds 512 bytes per channel and decodes to 1016 samples per channel. Each channel's block starts with a fresh four-byte IMA state. Decode low nibble first and do not emit the initial predictor as a sample. The final per-channel block is 350 bytes (692 samples) in the opening and 251 bytes (493 samples) in the title. The title's last nibble is padding. A continuous 80-second decode of each track crosses its loop point.
