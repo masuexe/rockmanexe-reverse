@@ -164,10 +164,11 @@ Notice `(obj[+0x02] & 0xF0)` gives the embedded `0x30`-byte sprite/OAM block off
 
 | Offset | Type | Field | Notes |
 | :--- | :--- | :--- | :--- |
-| `+0x00` | `u8` | `flags` | `0x01` active/allocated, `0x02` visible, `0x04` pause/freezeable, `0x08` skip sprite reset |
-| `+0x01` | `u8` | `slot` | Pool slot index |
+| `+0x00` | `u8` | `flags` | `0x01` active/allocated, `0x02` visible, `0x04` update while paused/dimmed, `0x08` skip sprite reset |
+| `+0x01` | `u8` | `kind` | 0-based index into pool jump table (`0` = MegaMan in Pool 1) |
 | `+0x02` | `u8` | `pool_tag` | `(spr_offset_hi4 << 4) \| pool_index` (`0x80`, `0x91`, `0x82`, `0x83`, `0x94`) |
-| `+0x04` | `u8` | `kind` | 0-based index into pool jump table (`0` = MegaMan in Pool 1) |
+| `+0x03` | `u8` | `slot` | Pool slot index |
+| `+0x04` | `u8` | `subtype` | Per-kind parameter, e.g. the zero-based tier on a summoned Navi |
 | `+0x05` | `u8` | `variant` | Sub-variant / direction |
 | `+0x06`, `+0x07` | `u8[2]` | `param0`, `param1` | General spawn parameters (`+0x06` = panel timer/chip ID on attacks/effects) |
 | `+0x08` | `u8`/`u32` | `state` | Top-level lifecycle (`0x00` Init, `0x04` Active, `0x08` Destroy) |

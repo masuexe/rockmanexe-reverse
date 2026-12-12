@@ -74,6 +74,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080017BA	AREE	fn	Panel_GetEnemyFront	(Actor* a)->(u8 col, u8 row)	verified	docs/exe1/chips.md	Finds front-most column+row occupied by an opposing actor/entity for Roll/ProtoMan
 0x080017F4	AREJ	fn	Panel_FindEnemyInColumn	(Object* o)->(u8 col,u8 row)	verified	docs/exe1/chips.md	Scan current column from row 3 for opposing presence, return zero column on miss (Atk2D turn check)
 0x08001804	AREE	fn	Panel_FindEnemyInColumn	(Object* o)->(u8 col,u8 row)	verified	docs/exe1/chips.md	Scan current column from row 3 for opposing presence, return zero column on miss (Atk2D turn check)
+0x08001888	AREJ	fn	IsSpriteInViewX	(u8 half_width)->bool	verified	docs/exe1/notes/navi-attacks.md	Either horizontal endpoint of r5 within visible pixels -120..119
+0x08001898	AREE	fn	IsSpriteInViewX	(u8 half_width)->bool	verified	docs/exe1/notes/navi-attacks.md	Either horizontal endpoint of r5 within visible pixels -120..119
 0x080018A4	AREJ	fn	SeedRNG	(void)->void	verified	docs/exe1/rom-map.md	Writes 0xA338244F to global RNG state 0x02006CC0
 0x080018AC	AREJ	fn	GetRNG	(void)->u32	verified	docs/exe1/rom-map.md	Advances 0x02006CC0 via s=(((s<<1)|(s>>31))+1)^0x873CA9E5
 0x080018B4	AREE	fn	SeedRNG	(void)->void	verified	docs/exe1/rom-map.md	Writes 0xA338244F to global RNG state 0x02006CC0
@@ -146,6 +148,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08003504	AREE	data	gAttackJumpTable	void*[92]	verified	docs/exe1/rom-map.md	Pool 2 (Attacks, 0x82, 32x0xB0 @ 0x02008410, mask 0x02004890) 92-entry kind jump table
 0x08003664	AREJ	fn	SpawnAttack	(u8 kind,...)->void*	verified	docs/exe1/rom-map.md	Allocates and initializes Pool 2 Attack slot in 0x02008410
 0x08003674	AREE	fn	SpawnAttack	(u8 kind,...)->void*	verified	docs/exe1/rom-map.md	Allocates and initializes Pool 2 Attack slot in 0x02008410
+0x080036C4	AREJ	fn	UpdateAttackPool	(void)->void	verified	docs/exe1/notes/navi-attacks.md	Updates all active attacks, skips records lacking flag 0x04 while gDimController[7] is set
+0x080036D4	AREE	fn	UpdateAttackPool	(void)->void	verified	docs/exe1/notes/navi-attacks.md	Updates all active attacks, skips records lacking flag 0x04 while gDimController[7] is set
 0x0800381C	AREJ	data	gEffectJumpTable	void*[76]	verified	docs/exe1/rom-map.md	Pool 3 (Effects, 0x83, 32x0xB0 @ 0x02004CD0, mask 0x02004908) 76-entry kind jump table
 0x0800382C	AREE	data	gEffectJumpTable	void*[76]	verified	docs/exe1/rom-map.md	Pool 3 (Effects, 0x83, 32x0xB0 @ 0x02004CD0, mask 0x02004908) 76-entry kind jump table
 0x0800394C	AREJ	fn	SpawnEffect	(u8 kind,...)->void*	verified	docs/exe1/rom-map.md	Allocates and initializes Pool 3 Effect slot in 0x02004CD0
@@ -455,13 +459,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080605B0	AREE	fn	Act_GutsMan_Spawn	(u8 side, u8 col, u8 row, u16 dmg)->Actor*	verified	docs/exe1/chips.md	Spawns GutsMan summon actor
 0x0806180C	AREJ	fn	Act1D_IceManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned IceMan Navi actor (3-row IceSpikes wave)
 0x080619FC	AREJ	fn	Act_IceMan_Spawn	(u8 side, u8 col, u8 row, u16 dmg)->Actor*	verified	docs/exe1/chips.md	Spawns IceMan summon actor
-0x08061A18	AREJ	fn	Act1E_StoneManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned StoneMan Navi actor (4 jumps x 3/4/5 StoneRocks + final BurstHit)
+0x08061A18	AREJ	fn	Act1E_StoneManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned StoneMan Navi actor (3 jumps x 3/4/5 StoneRocks + final BurstHit)
 0x08061A64	AREE	fn	Act1D_IceManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned IceMan Navi actor (3-row IceSpikes wave)
 0x08061BF0	AREJ	table	StoneMan_EnemyMask	u32[4]	verified	docs/exe1/chips.md	{side0_req=3, side0_excl=0x800, side1_req=1, side1_excl=0x802} solid enemy tile masks
 0x08061C2C	AREJ	fn	Act_StoneMan_Spawn	(u8 sub, u8 col, u8 row)->Actor*	verified	docs/exe1/chips.md	Spawns StoneMan summon actor (sub=0..2 -> 3+sub rocks/jump)
 0x08061C44	AREJ	fn	StoneMan_ApplyHits	(Actor* a)->void	verified	docs/exe1/chips.md	Sweeps 6x3 grid and spawns Atk[0x18] (100*hit_count dmg) on struck enemy tiles
 0x08061C54	AREE	fn	Act_IceMan_Spawn	(u8 side, u8 col, u8 row, u16 dmg)->Actor*	verified	docs/exe1/chips.md	Spawns IceMan summon actor
-0x08061C70	AREE	fn	Act1E_StoneManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned StoneMan Navi actor (4 jumps x 3/4/5 StoneRocks + final BurstHit)
+0x08061C70	AREE	fn	Act1E_StoneManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned StoneMan Navi actor (3 jumps x 3/4/5 StoneRocks + final BurstHit)
 0x08061E48	AREE	table	StoneMan_EnemyMask	u32[4]	verified	docs/exe1/chips.md	{side0_req=3, side0_excl=0x800, side1_req=1, side1_excl=0x802} solid enemy tile masks
 0x08061E84	AREE	fn	Act_StoneMan_Spawn	(u8 sub, u8 col, u8 row)->Actor*	verified	docs/exe1/chips.md	Spawns StoneMan summon actor (sub=0..2 -> 3+sub rocks/jump)
 0x08061E9C	AREE	fn	StoneMan_ApplyHits	(Actor* a)->void	verified	docs/exe1/chips.md	Sweeps 6x3 grid and spawns Atk[0x18] (100*hit_count dmg) on struck enemy tiles
@@ -546,7 +550,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0806DE14	AREE	fn	Act_MagicMan_Spawn	(u8 sub, u8 side, u8 col, u8 row)->Actor*	verified	docs/exe1/chips.md	Spawns MagicMan summon actor
 0x0806DE2C	AREE	fn	Act4B_BombManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned BombMan Navi actor (throws Bomb 3 cols ahead)
 0x0806DF92	AREJ	table	Bass_CadenceTable	u8[15]	verified	docs/exe1/chips.md	Inter-wave BassShot delay schedule repeating [8, 12, 16]f across 15 waves
-0x0806DFAC	AREJ	table	Bass_RowMasks	u8[4][3]	verified	docs/exe1/chips.md	Four 3-wave 2-row bitmasks selecting top(1)/bottom(2)/both(3) firing rows
+0x0806DFAC	AREJ	table	Bass_WaveRows	u8[4][16]	verified	docs/exe1/chips.md	Four 16-byte records, first 15 entries are single row indices per volley
 0x0806DFC8	AREE	fn	Act_BombMan_Spawn	(u8 sub, u8 side, u8 col, u8 row)->Actor*	verified	docs/exe1/chips.md	Spawns BombMan summon actor (dmg loaded from ChipData[190+sub])
 0x0806DFE0	AREE	fn	Act4C_BassSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned Bass Navi actor (15-wave BassShot barrage + Bass_SweepAndHit)
 0x0806E06C	AREJ	fn	Act_Bass_Spawn	(u8 side, u8 col, u8 row)->Actor*	verified	docs/exe1/chips.md	Spawns Bass summon actor (dmg=200 stored in +0x24)
@@ -554,7 +558,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0806E0A2	AREJ	fn	Bass_SweepAndHit	(Actor* bass)->void	verified	docs/exe1/chips.md	Iterates marked bits in bass[+0x6C+1..3] and deals one 200-dmg Atk[0x18] hit per tile
 0x0806E0F0	AREJ	fn	Act4D_LifeSavrRoll	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x4D: Roll (spr=99) summon healing caster to max_hp with Fx2E/Fx2F/Fx00[0xE] and SFX 0x72
 0x0806E216	AREE	table	Bass_CadenceTable	u8[15]	verified	docs/exe1/chips.md	Inter-wave BassShot delay schedule repeating [8, 12, 16]f across 15 waves
-0x0806E230	AREE	table	Bass_RowMasks	u8[4][3]	verified	docs/exe1/chips.md	Four 3-wave 2-row bitmasks selecting top(1)/bottom(2)/both(3) firing rows
+0x0806E230	AREE	table	Bass_WaveRows	u8[4][16]	verified	docs/exe1/chips.md	Four 16-byte records, first 15 entries are single row indices per volley
 0x0806E2F0	AREE	fn	Act_Bass_Spawn	(u8 side, u8 col, u8 row)->Actor*	verified	docs/exe1/chips.md	Spawns Bass summon actor (dmg=200 stored in +0x24)
 0x0806E30A	AREE	fn	Bass_MarkPanel	(u8 col, u8 row, Actor* bass)->void	verified	docs/exe1/chips.md	Sets bit (0x80>>col) inside bass[+0x6C+row] for each enemy-occupied tile struck
 0x0806E326	AREE	fn	Bass_SweepAndHit	(Actor* bass)->void	verified	docs/exe1/chips.md	Iterates marked bits in bass[+0x6C+1..3] and deals one 200-dmg Atk[0x18] hit per tile
@@ -677,9 +681,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080735BC	AREE	table	Atk25VariantTable	8 bytes/entry	verified	docs/exe1/notes/netbattle-arenas.md	Rows 4 and 5 use sprite 139, idle 4 and 6, lifetime 6000 for NetBattle rocks
 0x080735F4	AREE	fn	Atk25_CubeLoop	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Pool 2 Attack kind 0x25 RockCube/IceCube obstacle handler
 0x08073650	AREJ	fn	Atk26_StoneRock	(Attack* atk)->void	verified	docs/exe1/chips.md	Falling StoneMan boulder tracking hit counts (r4=1) or 30 dmg
+0x08073758	AREJ	table	StoneRock_FragmentVelocity	s32[4][2]	verified	docs/exe1/notes/navi-attacks.md	Four signed 16.16 horizontal and vertical velocity pairs for Atk26 shatter debris
 0x08073778	AREJ	fn	SpawnAtk26_StoneRock	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk26_StoneRock
 0x08073842	AREE	fn	Atk25_Spawn	(u8 side,u8 x,u8 y,u8 kind)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x25 Cube obstacle
 0x080738F4	AREE	fn	Atk26_StoneRock	(Attack* atk)->void	verified	docs/exe1/chips.md	Falling StoneMan boulder tracking hit counts (r4=1) or 30 dmg
+0x080739FC	AREE	table	StoneRock_FragmentVelocity	s32[4][2]	verified	docs/exe1/notes/navi-attacks.md	Four signed 16.16 horizontal and vertical velocity pairs for Atk26 shatter debris
 0x08073A1C	AREE	fn	SpawnAtk26_StoneRock	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk26_StoneRock
 0x08073A34	AREJ	table	NumbrDie_RollTable	u8[16]	verified	docs/exe1/chips.md	Weighted 16-entry die outcome lookup [5..0] (2x6, 4x5, 4x4, 3x3, 2x2, 1x1)
 0x08073A44	AREJ	fn	Atk28_NumbrDie	(Attack* atk)->void	verified	docs/exe1/chips.md	Bouncing RNG die displaying DieBomb banner and spawning Eff[0x11] cross
@@ -799,14 +805,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0807A948	AREE	fn	SpawnAtk56_MagicCircle	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk56_MagicCircle
 0x0807A976	AREJ	fn	SpawnAtk57_Bomb	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk57_Bomb
 0x0807A9C2	AREJ	fn	BombMan_LaunchBomb	(u8 tx, u8 ty, Attack* bomb)->void	verified	docs/exe1/chips.md	Triggers Bomb parabolic launch toward (tx, ty)
-0x0807A9D0	AREJ	fn	Atk58_BassShot	(Attack* atk)->void	verified	docs/exe1/chips.md	Bass buster shot advancing 7f/panel and marking hit enemy panels
+0x0807A9D0	AREJ	fn	Atk58_BassShot	(Attack* atk)->void	verified	docs/exe1/chips.md	Bass buster shot advancing on update 7 and marking hit enemy panels
 0x0807A9F4	AREE	fn	Atk57_Bomb	(Attack* atk)->void	verified	docs/exe1/chips.md	BombMan thrown bomb (parabolic lob -> 60f fuse -> cross Eff[0x4A])
 0x0807AAEE	AREJ	table	BassShot_DirDeltas	s8[4][2]	verified	docs/exe1/chips.md	Cardinal (dx, dy) step offsets {(0,-1),(0,+1),(-1,0),(+1,0)} (idx 2=left, 3=right)
 0x0807AAFC	AREJ	fn	SpawnAtk58_BassShot	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk58_BassShot
 0x0807AB28	AREJ	fn	Atk59_LockonTurret	(Object* obj)->void	verified	docs/exe1/chips.md	Lockon1..3 turret obstacle (10 HP, 3000f, fires 10x Atk 0x19 q 10f)
 0x0807AC1A	AREE	fn	SpawnAtk57_Bomb	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk57_Bomb
 0x0807AC66	AREE	fn	BombMan_LaunchBomb	(u8 tx, u8 ty, Attack* bomb)->void	verified	docs/exe1/chips.md	Triggers Bomb parabolic launch toward (tx, ty)
-0x0807AC74	AREE	fn	Atk58_BassShot	(Attack* atk)->void	verified	docs/exe1/chips.md	Bass buster shot advancing 7f/panel and marking hit enemy panels
+0x0807AC74	AREE	fn	Atk58_BassShot	(Attack* atk)->void	verified	docs/exe1/chips.md	Bass buster shot advancing on update 7 and marking hit enemy panels
 0x0807AD92	AREE	table	BassShot_DirDeltas	s8[4][2]	verified	docs/exe1/chips.md	Cardinal (dx, dy) step offsets {(0,-1),(0,+1),(-1,0),(+1,0)} (idx 2=left, 3=right)
 0x0807ADA0	AREE	fn	SpawnAtk58_BassShot	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk58_BassShot
 0x0807ADA8	AREJ	fn	Atk59_FireBurst	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Fires at the previous sample and snapshots the cursor after each shot
@@ -854,11 +860,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0807CB58	AREE	fn	PA_MatchTable	(u16* pairs, u32 len)->(u32 ok, u8 pa_id)	verified	docs/exe1/notes/custom-add-and-pa.md	Exact ordered sequence matcher against ProgramAdvanceTable[len-3]
 0x0807CBB4	AREE	data	ProgramAdvanceTable	void*[3]	verified	docs/exe1/extract-map.md	PA root pointer table: [0]=3-chip (41x8B), [1]=4-chip (7x10B), [2]=5-chip (34x12B)
 0x0807CC46	AREE	fn	PA_ReplaceSelectedChips	(void)->void	verified	docs/exe1/notes/custom-add-and-pa.md	Replaces matched PA window in gBattleState+0x78 in-place and compacts IDs
-0x0807DA40	AREJ	fn	Eff11_TimeBomBlast	(Object* obj)->void	verified	docs/exe1/chips.md	TimeBom1..3 propagating explosion wave (spr 206, 8f/panel, SFX 118, ColAttr 21)
+0x0807DA40	AREJ	fn	Eff11_TimeBomBlast	(Object* obj)->void	verified	docs/exe1/chips.md	TimeBom1..3 propagating explosion wave (spr 206, propagates on animation end, SFX 118, ColAttr 21)
 0x0807DBBA	AREJ	fn	Eff11_Spawn	(u8 side,u8 x,u8 y,u8 sub,u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Effect 0x11 TimeBom explosion wave
 0x0807DBD8	AREJ	fn	Eff12_CloudRain	(Object* obj)->void	verified	docs/exe1/chips.md	Cloud/Cloudier/Cloudest raindrop effect (spr 145, SFX 155 q 15f)
 0x0807DC6C	AREJ	fn	Eff12_Spawn	(u32 x,u32 y,u32 z)->Object*	verified	docs/exe1/chips.md	Spawns Effect 0x12 Cloud raindrop
-0x0807DCE4	AREE	fn	Eff11_TimeBomBlast	(Object* obj)->void	verified	docs/exe1/chips.md	TimeBom1..3 propagating explosion wave (spr 206, 8f/panel, SFX 118, ColAttr 21)
+0x0807DCE4	AREE	fn	Eff11_TimeBomBlast	(Object* obj)->void	verified	docs/exe1/chips.md	TimeBom1..3 propagating explosion wave (spr 206, propagates on animation end, SFX 118, ColAttr 21)
 0x0807DE5E	AREE	fn	Eff11_Spawn	(u8 side,u8 x,u8 y,u8 sub,u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Effect 0x11 TimeBom explosion wave
 0x0807DE7C	AREE	fn	Eff12_CloudRain	(Object* obj)->void	verified	docs/exe1/chips.md	Cloud/Cloudier/Cloudest raindrop effect (spr 145, SFX 155 q 15f)
 0x0807DF10	AREE	fn	Eff12_Spawn	(u32 x,u32 y,u32 z)->Object*	verified	docs/exe1/chips.md	Spawns Effect 0x12 Cloud raindrop
@@ -904,12 +910,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0808176C	AREJ	fn	Eff49_PharoCoffin	(Effect* eff)->void	verified	docs/exe1/chips.md	PharoMan rising sarcophagus visual (+96px forward offset, 50f hold + blink)
 0x08081808	AREE	fn	SpawnEff46_BassAura	(...)->Effect*	verified	docs/exe1/chips.md	Spawn helper for Eff46_BassAura
 0x0808182E	AREJ	fn	SpawnEff49_PharoCoffin	(...)->Effect*	verified	docs/exe1/chips.md	Spawn helper for Eff49_PharoCoffin
-0x08081870	AREJ	fn	Eff4A_BombBlast	(Effect* eff)->void	verified	docs/exe1/chips.md	BombMan 4-way cross Fire explosion propagating 8f/panel across solid enemy tiles
+0x08081870	AREJ	fn	Eff4A_BombBlast	(Effect* eff)->void	verified	docs/exe1/chips.md	BombMan 4-way cross Fire explosion propagating on update 8 across solid enemy tiles
 0x080819B6	AREJ	table	BombBlast_DirDeltas	s8[4][2]	verified	docs/exe1/chips.md	4-way propagation deltas {(-1,0),(+1,0),(0,-1),(0,+1)} for Eff[0x4A]
 0x080819C4	AREJ	fn	SpawnEff4A_BombBlast	(...)->Effect*	verified	docs/exe1/chips.md	Spawn helper for Eff4A_BombBlast
 0x08081A10	AREE	fn	Eff49_PharoCoffin	(Effect* eff)->void	verified	docs/exe1/chips.md	PharoMan rising sarcophagus visual (+96px forward offset, 50f hold + blink)
 0x08081AD2	AREE	fn	SpawnEff49_PharoCoffin	(...)->Effect*	verified	docs/exe1/chips.md	Spawn helper for Eff49_PharoCoffin
-0x08081B14	AREE	fn	Eff4A_BombBlast	(Effect* eff)->void	verified	docs/exe1/chips.md	BombMan 4-way cross Fire explosion propagating 8f/panel across solid enemy tiles
+0x08081B14	AREE	fn	Eff4A_BombBlast	(Effect* eff)->void	verified	docs/exe1/chips.md	BombMan 4-way cross Fire explosion propagating on update 8 across solid enemy tiles
 0x08081C5A	AREE	table	BombBlast_DirDeltas	s8[4][2]	verified	docs/exe1/chips.md	4-way propagation deltas {(-1,0),(+1,0),(0,-1),(0,+1)} for Eff[0x4A]
 0x08081C68	AREE	fn	SpawnEff4A_BombBlast	(...)->Effect*	verified	docs/exe1/chips.md	Spawn helper for Eff4A_BombBlast
 0x08082350	AREJ	fn	ChipPA_PwrCanon	(Object* o)->void	verified	docs/exe1/chips.md	MegaMan family 14 handler triggering Dim03_PwrCanon (sub=0, 1f lockout)
