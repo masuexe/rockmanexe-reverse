@@ -254,10 +254,10 @@ Asterisk `*` corresponds to byte `0x1B` (`27`). All `44` chips gaining `*` (plus
      - Otherwise compares player level tier (`gPlayerState[+0x20] / 10`) vs encounter tier (`[gBattleState+0x86]`): `diff > 9` -> `r3 = 1` (`229`), `|diff| <= 9` -> `r3 = 2` (`153`), `diff < -9` -> `r3 = 3` (`76`).
      - Rolls `(rng & 0xFF) <= [0x0207CF94 + r3]` where `0x0207CF94 = [255, 229, 153, 76]` (`~100%`, `~89.8%`, `~60.2%`, `~30.1%`). Sets `[gBattleState+0x85]` on flee (`0x020677AE`).
 
-### C. Custom Gauge, Turn-16 Draw, Turn Reset & Icon Masking (`OV0`)
+### C. Custom Gauge, Turn-16 MAX MODE, Turn Reset & Icon Masking (`OV0`)
 
 - **Custom Gauge (`0x0206CC00`) & `SloGauge` / `FstGauge` (`Dim[26]` `0x021B5F84`)**: Cap remains `0x4000` (`16384`), incremented per active frame by `navi[+0x12]` (`32`/f base = `512`f, unchanged; `Dim26` speed table `0x021D21A0` = `[0x10 (16), 0x40 (64), ...]` for `SloGauge` `1024`f and `FstGauge` `256`f).
-- **Turn-16 Draw (`0x0206BFDE..0x0206C00C`)**: Triggers when battle `mode >= 9` and `[gBattleState+0x0C] == 16`, identical to `AREJ`.
+- **[Turn-16 MAX MODE](notes/link-and-display.md#turn-16-and-max-mode)**: `0x0206BFDE` tests mode and turn. At mode 9 or higher and turn 16, `0x0206CE90` selects state `0x1C`, flag `0x32` is set and the battle continues with the gauge frozen.
 - **Bass / Rogue Icon Masking (`0x0206C018..0x0206C058`)**: Masks chip icon `0x3BB` (`955` = `Bass`) until event flag `0x4B0` is set, and `0x3BD` (`957` = `Rogue`) until flag `0x4B1` is set, displaying `0x3BE` (`958`) instead.
 - **`CustomStartNaviReset` (`0x0206CF7E..0x0206D00E`, `0x0206F226..0x0206F336`)**: Still clears active `Invis` / `Shadow` (`navi[+0x0D]`, `navi[+0x36]`, `obj[+0x62]`), `IronBody` (`navi[+0x34]`, `obj[+0x6C] & 0x40`), active `Barrier` / `Aura` (`0x0206EE86`), and field summons (`0x0206EEC6`) on turn transition/reset.
 
