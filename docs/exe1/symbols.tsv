@@ -424,8 +424,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0805937C	AREJ	fn	Act01_WoodManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	WoodMan summon sub-handler (drops z=120, jumps once, sweeps WoodTowr columns)
 0x080593A6	AREE	fn	Act_WoodMan_Spawn	(u8 sub, u8 side)->Actor*	verified	docs/exe1/chips.md	Spawns WoodMan summon actor (variant=1, dmg from ChipData[169+sub])
 0x080595D4	AREE	fn	Act01_WoodManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	WoodMan summon sub-handler (drops z=120, jumps once, sweeps WoodTowr columns)
-0x0805BCE8	AREJ	fn	Act0B_PwrCanon	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x0B: PwrCanon giant buster pose (25f SFX 0xE4 -> SFX 0x74 + Atk16 beam)
-0x0805BF40	AREE	fn	Act0B_PwrCanon	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x0B: PwrCanon giant buster pose (25f SFX 0xE4 -> SFX 0x74 + Atk16 beam)
+0x0805BCE8	AREJ	fn	Act0B_PwrCanon	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x0B: PwrCanon anim 16 and sprite 0x80 overlay (134f), SFX 0xE4 after 25 ticks, SFX 0x74 + Atk16 beam on frame 81
+0x0805BF40	AREE	fn	Act0B_PwrCanon	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x0B: PwrCanon anim 16 and sprite 0x80 overlay (134f), SFX 0xE4 after 25 ticks, SFX 0x74 + Atk16 beam on frame 81
 0x0805F740	AREJ	fn	Act16_FireManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned FireMan Navi actor (full-row FireBeam hold 120f)
 0x0805F924	AREJ	fn	Act_FireMan_Spawn	(u8 sub, u8 col, u8 row, u16 dmg)->Actor*	verified	docs/exe1/chips.md	Spawns FireMan summon actor
 0x0805F940	AREJ	fn	Act17_NumbrManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned NumbrMan Navi actor (throws NumbrDie)
@@ -908,13 +908,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080982F2	AREE	fn	Dim_RestoreMegaMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Restores caster MegaMan/weapon visibility and spawns Eff00[0x17] warp-in effect
 0x0809832C	AREE	fn	Dim00_Recov	(DimObj* d)->void	verified	docs/exe1/chips.md	Recov10..300 sequencer (30f banner, Eff00(14), heal clamped, SFX 114, 60f hold)
 0x080983F4	AREE	data	RecovAmountTable	u16[8]	verified	docs/exe1/chips.md	Recov10..300 HP values {10, 30, 50, 80, 120, 150, 200, 300}
-0x08098404	AREJ	fn	Dim03_PwrCanon	(void)->void	verified	docs/exe1/chips.md	Dimming PA handler for PwrCanon (30f banner, spawns Act0B_PwrCanon, 192f max wait)
+0x08098404	AREJ	fn	Dim03_PwrCanon	(void)->void	verified	docs/exe1/chips.md	Dimming PA handler for PwrCanon (30f banner, spawns Act0B_PwrCanon, 192f hold)
 0x0809843C	AREE	fn	RecovHelper	(Object* obj,u8 sub)->void	verified	docs/exe1/chips.md	Queues dim[0] for Recov10..300 and records caster pointer
 0x08098454	AREE	fn	Dim01_WoodMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Dim handler for WoodMan / V2 / V3 (chips 169..171)
 0x080984CC	AREJ	fn	Dim04_BstrOverride	(DimObj* d)->void	verified	docs/exe1/chips.md	Shared Bstr* and repeat-use PA sequencer (banner, 12+8f wait, Fx00[44] at user position, 40f hold)
 0x0809857C	AREE	fn	Dim02_Steal	(void)->void	verified	docs/exe1/notes/combat-and-armors.md	Dimming chip 0x02 Steal permanently capturing enemy column panels
 0x080985C8	AREJ	fn	Dim05_FireMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Dim handler for FireMan / V2 / V3 (chips 172..174)
-0x080986A8	AREE	fn	Dim03_PwrCanon	(void)->void	verified	docs/exe1/chips.md	Dimming PA handler for PwrCanon (30f banner, spawns Act0B_PwrCanon, 192f max wait)
+0x080986A8	AREE	fn	Dim03_PwrCanon	(void)->void	verified	docs/exe1/chips.md	Dimming PA handler for PwrCanon (30f banner, spawns Act0B_PwrCanon, 192f hold)
 0x080986E4	AREJ	fn	Dim06_NumbrMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Dim handler for NumbrMan / V2 / V3 (chips 175..177)
 0x08098770	AREE	fn	Dim04_BstrOverride	(DimObj* d)->void	verified	docs/exe1/chips.md	Shared Bstr* and repeat-use PA sequencer (banner, 12+8f wait, Fx00[44] at user position, 40f hold)
 0x080987C8	AREJ	table	NumbrMan_DiceMultTable	u8[3]	verified	docs/exe1/chips.md	Die damage multiplier per chip version [10, 20, 30]
