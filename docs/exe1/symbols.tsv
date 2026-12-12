@@ -342,7 +342,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080572D0	AREJ	fn	Act00_SetLockout	(u8 frames)->void	verified	docs/exe1/chips.md	Sets MegaMan post-chip recovery lockout obj[+0x69] = max(obj[+0x69], frames)
 0x080572D2	AREE	fn	HideMegaMan_Helper	(u8 side)->void	verified	docs/exe1/chips.md	Clears visibility bit 0x02 on MegaMan, child_ptr, and NaviStats[+0x40] weapon
 0x08057300	AREE	fn	RestoreMegaMan_Helper	(u8 side)->void	verified	docs/exe1/chips.md	Sets visibility bit 0x02 on MegaMan, child_ptr, and NaviStats[+0x40] weapon
-0x08057332	AREJ	fn	Act00_TurnReset	(void)->void	verified	docs/exe1/chips.md	Strips active barriers, auras, and Popup between turns while keeping Invis
+0x08057332	AREJ	fn	Act00_TurnReset	(void)->void	verified	docs/exe1/chips.md	Strips active barriers, auras, Dropdown and Popup between turns while keeping Invis
 0x080573D8	AREE	fn	Act00_InvisTick	(Object* obj)->void	verified	docs/exe1/chips.md	Decrements Invis1..3 timer and plays SFX 146 when expired
 0x0805742C	AREJ	fn	Act00_DispatchChipAction	(Object* obj)->void	verified	docs/exe1/rom-map.md	Dispatches MegaMan obj[+0x66] through 30-entry gMegaManChipActionJumpTable (0x08057440)
 0x08057440	AREJ	data	gMegaManChipActionJumpTable	void*[30]	verified	docs/exe1/rom-map.md	em00atk 30-entry chip action jump table (indexed by pre-scaled ChipData[+0x06])
@@ -354,7 +354,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080574BA	AREJ	fn	Act00_Chip01_Buster	(Object* o)->void	verified	docs/exe1/chips.md	Family 1 handler for Buster (0)
 0x080574E0	AREE	fn	Act00_SetDrain	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Enables 600f Drain flag obj[+0x6C]|=2 dealing 10 dmg per step
 0x08057528	AREE	fn	Act00_SetLockout	(u8 frames)->void	verified	docs/exe1/chips.md	Sets MegaMan post-chip recovery lockout obj[+0x69] = max(obj[+0x69], frames)
-0x0805758A	AREE	fn	Act00_TurnReset	(void)->void	verified	docs/exe1/chips.md	Strips active barriers, auras, and Popup between turns while keeping Invis
+0x0805758A	AREE	fn	Act00_TurnReset	(void)->void	verified	docs/exe1/chips.md	Strips active barriers, auras, Dropdown and Popup between turns while keeping Invis
 0x080575AC	AREJ	fn	Act00_Chip02_Cannon	(Object* o)->void	verified	docs/exe1/chips.md	Family 2 handler for Cannon..M-Cannon (1..3)
 0x08057676	AREJ	fn	Act00_Chip03_Sword	(Object* o)->void	verified	docs/exe1/chips.md	Family 3 handler for Sword..HeroSwrd & Muramasa (4..6, 25..27, 30, 32, 33, 136)
 0x08057684	AREE	fn	Act00_DispatchChipAction	(Object* obj)->void	verified	docs/exe1/rom-map.md	Dispatches MegaMan obj[+0x66] through 30-entry gMegaManChipActionJumpTable (0x08057698)
@@ -398,16 +398,18 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080583EE	AREE	fn	Act00_Chip19_Dash	(Object* o)->void	verified	docs/exe1/chips.md	Family 19 handler for Dash (31)
 0x08058452	AREJ	fn	Act00_Chip25_Thunder	(Object* o)->void	verified	docs/exe1/chips.md	Family 25 handler for Thunder1..3 (44..46)
 0x080584E8	AREJ	fn	Act00_Chip26_RingZap	(Object* o)->void	verified	docs/exe1/chips.md	Family 26 handler for RingZap1..3 (112..114)
-0x0805853A	AREJ	fn	em00atk27_BodyBurn	(Object* obj)->void	verified	docs/exe1/chips.md	Executes BodyBurn dash spawning Atk 0x3F fire hazards
+0x0805853A	AREJ	fn	em00atk27_BodyBurn	(Object* obj)->void	verified	docs/exe1/chips.md	Stationary cast, spawns Atk 0x3F on intact center and four orthogonal neighbors
 0x08058564	AREE	fn	Act00_Chip23_RattonWave	(Object* o)->void	verified	docs/exe1/chips.md	Family 23 handler for Wave/RedWave/BigWave & Ratton1..3 (58..60, 133..135)
+0x080585C8	AREJ	table	BodyBurn_PanelOffsets	s8[5][2]	verified	docs/exe1/chips.md	Cross centered on the caster, read from byte offset 8 down to 0 by pairs
 0x080585F4	AREJ	fn	Act00_Chip28_Wind	(Object* o)->void	verified	docs/exe1/chips.md	Family 28 handler for Typhoon/Huricane/Cyclone (40..42)
 0x08058600	AREE	fn	em00atk24_IronShld	(Object* obj)->void	verified	docs/exe1/chips.md	Executes IronShld (8f startup, A-hold, spawns Atk 0x3D)
 0x080586AA	AREE	fn	Act00_Chip25_Thunder	(Object* o)->void	verified	docs/exe1/chips.md	Family 25 handler for Thunder1..3 (44..46)
 0x080586C8	AREJ	fn	Act00_Chip29_Gaia	(Object* o)->void	verified	docs/exe1/chips.md	Family 29 handler for Gaia1..3 (127..129)
 0x08058740	AREE	fn	Act00_Chip26_RingZap	(Object* o)->void	verified	docs/exe1/chips.md	Family 26 handler for RingZap1..3 (112..114)
-0x08058792	AREE	fn	em00atk27_BodyBurn	(Object* obj)->void	verified	docs/exe1/chips.md	Executes BodyBurn dash spawning Atk 0x3F fire hazards
+0x08058792	AREE	fn	em00atk27_BodyBurn	(Object* obj)->void	verified	docs/exe1/chips.md	Stationary cast, spawns Atk 0x3F on intact center and four orthogonal neighbors
 0x080587E8	AREJ	fn	Act00_ReturnIdle	(Object* o)->void	verified	docs/exe1/chips.md	Restores MegaMan idle/buster-ready pose and action flags 0x0F
 0x08058818	AREJ	fn	Act00_ChipLaunch	(Object* o)->void	verified	docs/exe1/chips.md	Pops queued (B*/S*), unlimited (Z*/O*), or deck chip and filters family_idx=63 (0xFF) before dispatch
+0x08058820	AREE	table	BodyBurn_PanelOffsets	s8[5][2]	verified	docs/exe1/chips.md	Cross centered on the caster, read from byte offset 8 down to 0 by pairs
 0x0805884C	AREE	fn	Act00_Chip28_Wind	(Object* o)->void	verified	docs/exe1/chips.md	Family 28 handler for Typhoon/Huricane/Cyclone (40..42)
 0x08058874	AREJ	fn	Bstr_Check	(Object* obj)->void	verified	docs/exe1/chips.md	Executes Bstr* chip ID override stored in navi_data+0x08 via GetChipData
 0x080588B2	AREJ	fn	SetPopupImm	(Object* obj)->void	verified	docs/exe1/chips.md	Clears Dropdown (navi_data+0xD==2) upon chip activation

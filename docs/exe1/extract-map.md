@@ -302,7 +302,8 @@ Each archive starts with `u16 rel_off[N]` relative to table base (`N = rel_off[0
 ### Character Encoding (`DialogueFont`)
 - **Shared prefix (`0x00..0x0A`)**: `0x00 = ' '`, `0x01..0x0A = '0'..'9'`.
 - **US (`AREE`)**: `0x0B..0x5D` = kana/Kanji residue from JP font, `0x5E = '-'`, `0x5F..0x78 = 'A'..'Z'`, `0x79..0x92 = 'a'..'z'`; extended glyphs via `0xE5 <arg>` = glyph `0xE5 + arg` (e.g., `<E5><14> = ','`, `<E5><16> = '.'`, `<E5><39> = '\''`) and `0xE6 <arg>` = glyph `0x1E5 + arg`.
-- **JP (`AREJ`)**: `0x0B..0x5D` = katakana (`ア..ン`), `0x5E = 'ー'`, `0x5F..0x92` = ASCII / alphanumerics & punctuation, `0x93..0xE4` = hiragana (`あ..ん`); `0xE5 <arg>` and `0xE6 <arg>` select dakuten/handakuten/kanji glyphs `0xE5 + arg` and `0x1E5 + arg` in the `512`-glyph font.
+- **JP (`AREJ`)**: `0x0B..0x5D` = katakana (`ア..ヴ`), `0x5E = 'ー'`, `0x5F..0x92` = ASCII / alphanumerics & punctuation, `0x93..0xE4` = hiragana (`あ..ょ`); `0xE5 <arg>` and `0xE6 <arg>` select dakuten/handakuten/kanji glyphs `0xE5 + arg` and `0x1E5 + arg` in the `512`-glyph font.
+  - The AREJ dialogue font includes old kana pairs at `0x37..38` and `0xBF..C0`. The next two glyphs are ヲ and ン at `0x39..3A` and を and ん at `0xC1..C2`. The voiced ranges start with ガ at `0x3B` and が at `0xC3`. Small kana start at `0x54` and `0xDC`. `0x5D` is ヴ and `0xE4` is ょ. Check the offsets against ChipNames entries 64 (パネルアウト1), 83 (インターラプト) and 103 (アイアンボディ). Verified 2026-12-12.
 
 ### Control Bytes (`0xE5..0xFF`)
 Handled at `0x080136EA..0x08013718` (`AREE`) / `0x0801366E..` (`AREJ`) and jump tables `TextOpcodeDrawTable` (`0x080139B0` / `0x08013934`) & `TextOpcodeFastTable` (`0x08013A10` / `0x08013994`):

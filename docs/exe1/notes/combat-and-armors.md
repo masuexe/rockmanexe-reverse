@@ -165,6 +165,7 @@ Observed hit-mask flags handled in `Act00_DamageIntake` (`0x08056E90` US / `0x08
   - `type = 1` (`Invis1` / `Invis2` / `Invis3`): **`360` / `480` / `600` frames** (`6` / `8` / `10` s) stored in `navi[+0x1C]`.
   - `type = 2` (`Dropdown`): ended permanently when starting a chip action (`0x08058B0A` US).
   - `type = 3` (`Popup`): grants stealth immunity except while executing an action (`obj[+0x66] != 0`).
+  - Turn reset checks both players at `0x080575DE` and `0x080575F0` (AREE), `0x08057386` and `0x08057398` (AREJ). Only type 1 bypasses the writes clearing `+0x0D` and `+0x1C`. Both Dropdown and Popup therefore end at Custom. Verified 2026-12-12.
 - **`Shadow`**: Timer `0x0258` (`600` frames = `10.0` s) managed in `Act00_MegaMan`.
 
 ---
