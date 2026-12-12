@@ -153,7 +153,7 @@ Observed hit-mask flags handled in `Act00_DamageIntake` (`0x08056E90` US / `0x08
 ## 5. Status Effects, Body-States & Timers
 
 - **Mash-Out Stun / Lock (`obj[+0x6C] & 0x20`, `0x080568C6` US)**:
-  - Inflicted by `hit_mask & 0x00200000`.
+  - Inflicted by `hit_mask & 0x00200000`. [Ten transition frames precede the 600-frame timer](field-summons.md#snakegg2-and-iceman).
   - Each frame subtracts **`10 * popcount(navi[+0x20] & 0xF3) + 1`** from `obj[+0x1C]`.
 - **Drain (`obj[+0x6C] & 2`, `Act00_SetDrain`, `0x080574E0` US / `0x08057288` JP)**:
   - Inflicted by `hit_mask & 0x00800000`.
@@ -211,7 +211,7 @@ EXE1 separates placeable objects into two independent capacity managers:
    - Managed by `Act00_ObstacleSlots` (`0x08056234` init, `0x08056248` alloc, `0x08056294` free US / `0x08055FF4` init JP) via `[r10 + 0x7C]` (`0x28`-byte struct: `u8 age[4]` + `void* slot_ptr[4]`).
    - Used exclusively by `RockCube` / `IceCube` (`Atk 0x25` = `37`, `0x0807386C` / `0x080738A6` US) and `Mine1..3` (`Atk 0x35` = `53`, `0x08075A24` US). Spawning a `5`th obstacle evicts the oldest active slot (`age == 4` -> `obj[+0x05] = 1`, `obj[+0x00] |= 4`).
 2. **1-Per-Side Field Summon Slot (`navi[+0x50]`)**:
-   - Enforced by `ClearSideFieldSummon` (`0x08057294` US), called by `Dim 12` (`TimeBom1..3`), `Dim 22` (`Anubis`), `Dim 25` (`Candle1..3`), and `Dim 27` (`Remobit1..3`) before spawning. Deploying a new field summon on the same side deletes any prior summon in `navi[+0x50]`.
+   - [Eight chip families](field-summons.md) call `ClearSideFieldSummon` (`0x08057294` US / `0x0805703C` JP) before placement. TimeBom, Cloud, Anubis, Candle, Remobit, Snakegg, Dynamyt and Lockon all replace the side’s previous summon in `navi[+0x50]`.
 
 | Object | Dispatch | HP | Duration / Cadence | Push / Shatter / Behavior |
 | :--- | :--- | :---: | :--- | :--- |
