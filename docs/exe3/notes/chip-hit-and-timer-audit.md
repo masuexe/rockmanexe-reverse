@@ -56,6 +56,22 @@ The controller starts with a 480-tick lifetime (`0x080FE048`). The first drop ti
 
 The spawn at `0x080ED280` passes `r4=0x100` to `0x080E202C`. Attack 0x5F shares DrillMan's falling rock path. The low variant byte is 0, selecting ordinary collision rows 1/2 at `0x080E1EFC`. At `0x080E1EB4` the rock starts at height 160 with zero vertical speed. Downward speed grows by `0x1000` per update in 16.16 units. Collision activates below height 30 (`0x080E1F74`) before the solid-panel debris path (`0x080E1FC8`).
 
+### MomQuake tremor duration
+
+The event at `0x080ED25E` has descriptor `0x0E0FFE83`, element 5, zero damage and status `0x4400`. Region 0x83 covers solid panels. Status dispatch at `0x080B4F2C` indexes halfwords at `0x080B5A20` with the low nibble of the status byte. The first five durations are 30, 60, 120, 14 and **26 ticks**. The fifth entry therefore spans the 25-tick interval to the next tremor on an eligible target.
+
+## Master Style actor timing
+
+The split phase at `0x080D56C0` lasts 70 ticks. The next phase starts with a 30-tick delay at `0x080D56EC`. `0x080D5730` calls the attack-clone spawn path eight times, 30 ticks apart. The wait at `0x080D5744` and the charge at `0x080D579C` take 60 ticks each before the finisher. Target placement at `0x080D5858` alternates between adjacent columns, starting at target x + 1 and trying the opposite side if the preferred position is out of bounds.
+
+The attack clones use the battle MegaMan archive `00-00` at `0x08237820`. The selector at `0x080ED8DE` multiplies the style byte by three for palette indices 6, 9, 3, 12, then repeats. Entry and departure animations 0x0A and 0x0B take four ticks each. Timing below is relative to the start of each attack animation.
+
+| Strikes | Animation | Duration | Contact tick | Frame flag |
+| --- | --- | ---: | ---: | --- |
+| 1, 4, 7 | 0x2B | 30 | 5 | 0x02 |
+| 2, 5, 8 | 0x1D | 22 | 8 | 0x01 |
+| 3, 6 | 0x39 | 7 | 7 | 0x80 |
+
 ## Roll and BigHeart
 
 The shared whip state at `0x080B6D3C` sets a 10-tick interval and three hits per group, with one group for Roll and three for BigHeart. The first attack is immediate. The ribbon effect lasts 30 or 90 ticks. Each hit uses `0x12130801` at `0x080B7020`. The falling heart heals 30, 50, 80 or 300 HP as described in [verified chip mechanics](verified-chip-mechanics.md).
