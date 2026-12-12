@@ -653,9 +653,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08072D44	AREJ	fn	Atk23_QuakeBoulder	(Object* o)->void	verified	docs/exe1/chips.md	Pool 2 Attack 0x23 Quake1..3 boulder drop, PanelCrackOrBreak, and Eff04 splash
 0x08072DAC	AREE	fn	Atk22_TriArrowShot	(Object* o)->void	verified	docs/exe1/chips.md	Pool 2 Attack 0x22 TriArrow/Spear/Lance 4f/panel straight projectile
 0x08072FAE	AREE	fn	SpawnAtk22_TriArrowShot	(u8 x, u8 y, u8 side, s32 z, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x22 Tri-projectile
+0x08072FB8	AREJ	table	QuakeSplashOffsets	s8[4][2]	verified	docs/exe1/notes/arrow-and-quake.md	Read pairs in reverse. Quake2 covers the two vertical neighbors.
+0x08072FC4	AREJ	table	QuakeSplashByteCount	u8[3]	verified	docs/exe1/notes/arrow-and-quake.md	0, 4 or 8 offset bytes for Atk23 variants 0 through 2
 0x08072FE8	AREE	fn	Atk23_QuakeBoulder	(Object* o)->void	verified	docs/exe1/chips.md	Pool 2 Attack 0x23 Quake1..3 boulder drop, PanelCrackOrBreak, and Eff04 splash
 0x08072FF0	AREJ	fn	SpawnAtk23_QuakeBoulder	(s32 px, s32 py, s32 pz, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x23 Quake boulder
 0x0807300C	AREJ	fn	Atk24_Cloud	(Object* obj)->void	verified	docs/exe1/chips.md	Cloud/Cloudier/Cloudest bouncing storm handler (255f, spawns Eff 0x12)
+0x0807325C	AREE	table	QuakeSplashOffsets	s8[4][2]	verified	docs/exe1/notes/arrow-and-quake.md	Read pairs in reverse. Quake2 covers the two vertical neighbors.
+0x08073268	AREE	table	QuakeSplashByteCount	u8[3]	verified	docs/exe1/notes/arrow-and-quake.md	0, 4 or 8 offset bytes for Atk23 variants 0 through 2
 0x08073294	AREE	fn	SpawnAtk23_QuakeBoulder	(s32 px, s32 py, s32 pz, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x23 Quake boulder
 0x080732AC	AREJ	fn	Atk24_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x24 Cloud projectile
 0x080732B0	AREE	fn	Atk24_Cloud	(Object* obj)->void	verified	docs/exe1/chips.md	Cloud/Cloudier/Cloudest bouncing storm handler (255f, spawns Eff 0x12)
