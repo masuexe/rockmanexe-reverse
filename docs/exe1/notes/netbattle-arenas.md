@@ -1,0 +1,34 @@
+# EXE1 NetBattle starting positions and rock lists
+
+Verified 2026-12-12 in AREE and AREJ, revision 0. The coordinates, rock order, variant IDs, HP parameters and lifetimes agree in the two releases.
+
+The host sends the arena index from `gBattleState+0x0D` in the initial link packet. See [battle flow](../rom-map.md#battle-flow-state-machine--netbattle-sio-rules) for selection. The same index selects both tables.
+
+| Entry | AREE | AREJ |
+| --- | --- | --- |
+| SpawnBattleSide | `0800504C` | `0800503C` |
+| 12 rows of four bytes, left x/y then right x/y | `080050F4` | `080050E4` |
+| 12 pointers to lists of Atk25 spawns | `08005128` | `08005118` |
+| Atk25 variant table, 8 bytes per row | `080735BC` | `08073318` |
+| Atk25 variant 4 and 5 records | `080735DC`, `080735E4` | `08073338`, `08073340` |
+| Atk25 update | `080735F4` | `08073350` |
+| Arena spawn helper | `080738B8` | `08073614` |
+
+Read each list in order. Each record is four bytes `x, y, variant, HP`. An x of `0xFF` ends the list. In the US loop at `080050A6..080050E2`, the final byte is a literal HP count unless zero, which expands to **500 HP**. The spawn uses Null and 200 damage. The table below uses one-based (column, row) coordinates. **B** means variant 4 (1 HP) and **H** means variant 5 (500 HP).
+
+| Index | Left | Right | Rocks in spawn order |
+| ---: | --- | --- | --- |
+| 0 | (1,2) | (6,2) | B(3,2) B(4,2) H(4,1) H(3,3) |
+| 1 | (1,2) | (6,2) | B(4,2) B(3,2) H(3,1) H(4,3) |
+| 2 | (2,2) | (5,2) | H(3,2) H(4,2) |
+| 3 | (2,2) | (5,2) | H(4,2) H(3,2) |
+| 4 | (2,3) | (5,1) | B(3,2) B(4,2) H(2,2) H(5,2) |
+| 5 | (2,3) | (5,1) | B(4,2) B(3,2) H(5,2) H(2,2) |
+| 6 | (1,2) | (6,2) | H(2,2) H(5,2) |
+| 7 | (1,2) | (6,2) | H(5,2) H(2,2) |
+| 8 | (2,3) | (5,1) | H(2,1) H(5,3) |
+| 9 | (2,1) | (5,3) | H(5,1) H(2,3) |
+| 10 | (2,2) | (5,2) | B(3,1) B(4,2) H(4,1) H(3,2) |
+| 11 | (2,2) | (5,2) | B(4,1) B(3,2) H(3,1) H(4,2) |
+
+Both variants use sprite `0x8B`. Animation 0 plays for 13 frames before the idle animation (4 for B, 6 for H). Both rows specify a lifetime of `0x1770` (6000 active updates). The entry sound is 147. Breakage plays sound 149 and emits two Eff17 pieces. Atk25 also handles chip cubes, which have their own variant records and shorter lifetimes.

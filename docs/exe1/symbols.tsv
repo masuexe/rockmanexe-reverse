@@ -158,6 +158,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08004F7C	AREE	data	StageFieldTiles	StageDma[17]	verified	docs/exe1/extract-map.md	17 x 12 B field tile descriptors -> 0x06004020 (followed inline by 0x120 B pal)
 0x0800503C	AREJ	fn	SpawnBattleSide	(BattleState* bs)->void	verified	docs/exe1/rom-map.md	Spawns local/NetBattle MegaMan(s); NetBattle calls SeedRNG, spawns from 0x080050E4 & obstacles 0x08005118
 0x0800504C	AREE	fn	SpawnBattleSide	(BattleState* bs)->void	verified	docs/exe1/rom-map.md	Spawns local/NetBattle MegaMan(s); NetBattle calls SeedRNG, spawns from 0x080050F4 & obstacles 0x08005128
+0x080050E4	AREJ	table	NetBattleNaviPositions	u8[12][4]	verified	docs/exe1/notes/netbattle-arenas.md	Starting x/y pairs for the left and right Navis by link arena index
+0x080050F4	AREE	table	NetBattleNaviPositions	u8[12][4]	verified	docs/exe1/notes/netbattle-arenas.md	Starting x/y pairs for the left and right Navis by link arena index
+0x08005118	AREJ	table	NetBattleRockLists	ptr[12]	verified	docs/exe1/notes/netbattle-arenas.md	Ordered lists of x, y, Atk25 variant and HP. Zero HP encodes 500. An x of FF ends each list.
+0x08005128	AREE	table	NetBattleRockLists	ptr[12]	verified	docs/exe1/notes/netbattle-arenas.md	Ordered lists of x, y, Atk25 variant and HP. Zero HP encodes 500. An x of FF ends each list.
 0x080051E4	AREJ	fn	BattleStateReset	(void)->void	verified	docs/exe1/rom-map.md	Clears gBattleState 0x02003710 and sets arena index [gBattleState+0x0D] = FrameCounter % 12
 0x080051F4	AREE	fn	BattleStateReset	(void)->void	verified	docs/exe1/rom-map.md	Clears gBattleState 0x02003710 and sets arena index [gBattleState+0x0D] = FrameCounter % 12
 0x08005310	AREJ	data	BgAnimJumpTable	u32[17]	verified	docs/exe1/extract-map.md	17 Thumb callbacks for battle BG scrolling and palette animation
@@ -655,9 +659,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08073294	AREE	fn	SpawnAtk23_QuakeBoulder	(s32 px, s32 py, s32 pz, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x23 Quake boulder
 0x080732AC	AREJ	fn	Atk24_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x24 Cloud projectile
 0x080732B0	AREE	fn	Atk24_Cloud	(Object* obj)->void	verified	docs/exe1/chips.md	Cloud/Cloudier/Cloudest bouncing storm handler (255f, spawns Eff 0x12)
+0x08073318	AREJ	table	Atk25VariantTable	8 bytes/entry	verified	docs/exe1/notes/netbattle-arenas.md	Rows 4 and 5 use sprite 139, idle 4 and 6, lifetime 6000 for NetBattle rocks
 0x08073350	AREJ	fn	Atk25_Cube	(Object* obj)->void	verified	docs/exe1/chips.md	RockCube/IceCube obstacle (100 HP, 900f, 200 Null slide, shatter)
 0x08073550	AREE	fn	Atk24_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x24 Cloud projectile
 0x0807359E	AREJ	fn	Atk25_Spawn	(u8 side,u8 x,u8 y,u8 kind)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x25 Cube obstacle
+0x080735BC	AREE	table	Atk25VariantTable	8 bytes/entry	verified	docs/exe1/notes/netbattle-arenas.md	Rows 4 and 5 use sprite 139, idle 4 and 6, lifetime 6000 for NetBattle rocks
 0x080735F4	AREE	fn	Atk25_CubeLoop	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Pool 2 Attack kind 0x25 RockCube/IceCube obstacle handler
 0x08073650	AREJ	fn	Atk26_StoneRock	(Attack* atk)->void	verified	docs/exe1/chips.md	Falling StoneMan boulder tracking hit counts (r4=1) or 30 dmg
 0x08073778	AREJ	fn	SpawnAtk26_StoneRock	(...)->Attack*	verified	docs/exe1/chips.md	Spawn helper for Atk26_StoneRock
