@@ -63,10 +63,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
 0x0206DBC8	B6XJ	fn	Act00_MegaMan	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV0] Pool 1 Kind 0 MegaMan entry (0x020855B4[0]) dispatching state table 0x020857AC
 0x0206E608	B6XJ	fn	Act00_AuraTimerTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Decrements 1800f Aura timer navi[+0x3A] and breaks Aura on 0
+0x0206E6D0	B6XJ	fn	Act00_DecodePlayerInput	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Convert held, pressed and released into the virtual input word at obj+0x70, including X and Y edges.
 0x0206E724	B6XJ	fn	Act00_ChargeInputMode	(Object* obj)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Selects SS Auto-Charge (0x0206E798) vs EXE1 manual hold (0x0206E750)
 0x0206E7B0	B6XJ	fn	Act00_ChargeTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Updates 10f delay, Lock-On suspend, and charge accumulator
 0x0206E878	B6XJ	fn	Act00_ChargeMultiplier	(u16 charge)->(u32,u32)	verified	docs/oss/diff-vs-exe1.md	[OV0] Returns 1x/8x/16x (EXE1) or 6x at >=0x8000 (SS MegaMan)
 0x0206EA18	B6XJ	fn	Act00_DamageIntake	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Intake pipeline with Shield block, Aura, Armor, and (dmg+3)>>2 IronBody
+0x0206ECC8	B6XJ	fn	Act00_InitPlayerElement	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Both forms set obj+0x1A to Null unconditionally.
 0x0206ED54	B6XJ	fn	Act00_ApplyStory555	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Forces Attack/Rapid/Charge = 5 when flag 0x26 or 0x32 is set
 0x0206EE86	B6XJ	fn	ClearSelfBarrierAura	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears active Barrier/Aura obj[+0x63] and spawns BblWrap pop FX
 0x0206F17C	B6XJ	fn	Act00_SetIronBody	(u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Activates 900f (0x0384) IronBody with (dmg+3)>>2 reduction
@@ -127,8 +129,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A7B80	B6XJ	fn	SpawnEff51_ClockSweep	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan 150-dmg 3-panel row sweep effect 0x51
 0x021A7C60	B6XJ	fn	ClockManTwoColumnHit	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Two adjacent columns and three rows, live or deferred according to the time freeze flag
 0x021A810C	B6XJ	fn	Eff57_ClockManClock	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] ClockMan Navi card clock with face and hands, spawns Eff53
+0x021A8DD0	B6XJ	fn	Atk07_Shield	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Shield actor including subtype 2 for SS, sprite 220 and SFX 258 on block.
 0x021A8EDC	B6XJ	fn	SpawnAtk07_Shield	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns Pool 2 Shield visual/guard object used by SS Shield and Boss
-0x021AA0A0	B6XJ	fn	SpawnAtk12_BusterShot	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns buster shots including SS sub>2 3x3 panel-cracking Charge Shot
+0x021A9FB4	B6XJ	fn	Atk12_BusterShot	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Linear buster collision and impact effects, states at 0x021D112C.
+0x021AA0A0	B6XJ	fn	SpawnAtk12_BusterShot	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns linear buster shots, sub 3 for SS 6x charge or EXE 16x charge.
 0x021B0200	B6XJ	fn	Atk43_WindTornado	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Typhoon/Huricane/Cyclone wind handler (does not strip Barriers)
 0x021B46C4	B6XJ	fn	Atk61_RogueSlash	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Rogue center hit at triple power and forward cuts at base power
 0x021B4740	B6XJ	fn	ChipPA238_Dim	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Dimming handler for OSS-new PA 238 (gDimmingChipJumpTable[57])
@@ -153,6 +157,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021D0730	B6XJ	table	PA_3ChipTable	PA3Entry[42]	verified	docs/oss/rom-map.md	[OV9] 8-byte entries (3 pairs + trailing u16 pa_id; 0xFF-terminated)
 0x021D0884	B6XJ	table	PA_4ChipTable	PA4Entry[93]	verified	docs/oss/rom-map.md	[OV9] 10-byte entries (4 pairs + trailing u16 pa_id; includes 80 O-* variants + PAs 238/239)
 0x021D0C28	B6XJ	table	PA_5ChipTable	PA5Entry[34]	verified	docs/oss/rom-map.md	[OV9] 12-byte entries (5 pairs + trailing u16 pa_id; matches EXE1 5-chip PAs)
+0x021D1124	B6XJ	table	BusterShotConfig	(u8 step,u8 effect)[4]	verified	docs/oss/diff-vs-exe1.md	[OV9] Interval and impact effect for projectile subtypes 0..3.
 0x021D1DC8	B6XJ	table	gDimmingChipJumpTable	void*[65]	verified	docs/oss/rom-map.md	[OV9] Dimming chip handler table (0..64; includes OSS PAs 238/239 at [57]/[58])
 0x021D1F28	B6XJ	table	PA_ZetaOmegaTimers	PATimer[20]	verified	docs/oss/rom-map.md	[OV9] 4-byte {u16 spawned_chip_id, u16 duration_frames} (300f for Z-*, 600f for O-*)
 0x021D24D4	B6XJ	table	PA_BetaSigmaQueues	u8[8][10]	verified	docs/oss/diff-vs-exe1.md	[OV9] 6-chip Beta and 9-chip Sigma burst queues

@@ -269,7 +269,7 @@ Asterisk `*` corresponds to byte `0x1B` (`27`). All [39 chips gaining `*`](notes
 | **`IronBody` Duration** | `1800` frames (`30.0` s) | **`900` frames (`15.0` s)** | `OV0 @ 0x0206F19C` (`0x0384 = 900` into `navi[+0x34]`; still grants `60`f `Invis` on expiry at `0x0206ED2E`) |
 | **`Aura` (`Life/Aqua/Fire/Wood`) Duration** | Unlimited (until broken) | **`1800` frames (`30.0` s)** | `OV0 @ 0x0206F144` writes `0x0708` (`1800`) to `navi[+0x3A]` for `obj[+0x63] <= 3`; `0x0206E608..0x0206E622` ticks down and calls `ClearSelfBarrierAura` (`0x0206EE86`) |
 | **Aura Thresholds (`CheckAuraBreak`)** | `100` / `10`+Elec / `40`+Aqua / `80`+Fire | Unchanged | `OV9 @ 0x021C543C..0x021C54BA` |
-| **MegaMan Armors** | `HeatArmr`/`AquaArmr`/`WoodArmr` (`(dmg+1)>>1` non-weak) | Unchanged | `CalcMegaManArmorDamage` (`0x0206D6D8`), `MegaManArmorMatrix` (`0x02085548`), `Shadow` (`600`f at `0x0206F1E0`) |
+| **Player armor** | AREJ `0x08056E74` maps the equipped armor byte (`navi+0x0F`) to an element | Both playable forms initialize to Null | OV0 `0x0206DCD2` calls `0x0206ECC8`. Its entire body writes zero to `obj+0x1A` and returns. The matrix at `0x02085548` remains in the binary, but at `0x0206EA46` the player passes column zero, which leaves every bucket at full power. |
 | **Wind vs Barriers/Auras** | Does NOT strip Barriers/Auras | **Does NOT strip Barriers/Auras** | Neither `Atk[0x43]` (`0x021B0200`) nor `Storm` Actor `0x36` (`0x021C7300`) nor `CheckCollision` calls `ClearSelfBarrierAura` (`0x0206EE86` has only `7` callers, all reset/damage/KO/BblWrap) |
 
 ---
@@ -278,10 +278,13 @@ Asterisk `*` corresponds to byte `0x1B` (`27`). All [39 chips gaining `*`](notes
 
 ### A. Form Switch & `5/5/5` Story Stat Override
 
+- The player constructor at OV0 `0x0206DC06..0x0206DC1E` loads sprite 0 or 116 according to `navi+0x10` and starts animation 1 for both. `0x0206F3C0` returns the same sprite pair.
+- `0x0206E6D6` reads held, pressed and released from `navi+0x24`, `+0x26` and `+0x2A`. `0x0206E798` checks held B, so holding it repeats fire and releasing it starts auto-charge. `0x0206E6FE` tests pressed Y (bit 11) and `0x0206E70C` tests pressed X (bit 10), producing virtual bits 12 and 13 respectively.
+
 - **Form Switch (`OV0 @ 0x0205CD80..0x0205CE52`)**: Reads story/form flags `0x09..0x0C` via `0x0206714C` / `0x020670F0`; in battle `navi[+0x10]` stores `0` (`EXE1 MegaMan`) vs `1` (`Shooting Star MegaMan`).
 - **`5/5/5` Override (`OV0 @ 0x0206ED54..0x0206ED70`)**: Preserved from `AREJ`; if flag `0x26` (`38`) or `0x32` (`50`) is active, forces Attack, Rapid, and Charge (`navi[+0x09..+0x0B]`) to `5`.
 
-### B. Mega Buster: Rapid Fire, Auto-Charge & `3x3` Charge Shot
+### B. Mega Buster: Rapid Fire, Auto-Charge & Charge Shot
 
 1. **Startup & Shot Power (`OV0 @ 0x0206F600..0x0206F694`, `0x0206ED74`, `0x02085978`, `0x02085990`)**:
    - Startup remains `2` frames (`0x0206F602`); base Shot Power tables (`0x02085978` EXE1, `0x02085990` SS) both store `(base, 1)` = `[(1,1), (2,1), (3,1), (4,1), (5,1), (6,1)]` for indices `0..=5`.
@@ -308,18 +311,19 @@ Asterisk `*` corresponds to byte `0x1B` (`27`). All [39 chips gaining `*`](notes
    - **`ChargeIncTable` (`0x020858BC` pointers)**:
      - **EXE1 (`0x020859A8`)**: `[0, 262, 327, 436, 655, 655]` (`126f..51f` to `0x8000`; `251f..101f` to `0xFFFF`).
      - **SS MegaMan (`0x020859B4`)**: **`[327, 409, 546, 819, 1638, 2184]`**. With `10`f startup, reaching **`0x8000`** takes `10 + ceil(32768 / inc)` = **`111 / 91 / 71 / 51 / 31 / 26` frames** for Charge `0..5`.
-4. **Charge Multiplier & `3x3` Panel-Cracking Charge Shot (`0x0206E878..0x0206E8BC`, `OV9 @ 0x021AA0A0`)**:
+4. **Charge Multiplier & linear Charge Shot (`0x0206E878..0x0206E8BC`, `OV9 @ 0x021AA0A0`)**:
    - **`0x0206E878`**: For EXE1 MegaMan (`navi[+0x10] == 0`), `0x8000..0xFFFE` yields `tier 1` (**`8x`**) and `0xFFFF` yields `tier 2` (**`16x`**).
-   - For **SS MegaMan (`navi[+0x10] != 0`)**, `>= 0x8000` immediately yields **`tier 2` with `0x00060000` (`6x`) multiplier** (`0x0206E892..0x0206E8A8`), spawning `Atk[0x12]` `sub = 3` (`0x021AA0A0`, `spr 234`).
-   - On impact (`0x021AA202`), `Atk[0x12]` `sub > 2` loops over all `9` panels in `0x021D116C` (`dx = -1..+1, dy = -1..+1` **`3x3` AoE**), dealing `6 x Attack` damage (`0x0206D9B0`) and calling `0x021A4384` to **crack panels** across the `3x3` zone.
+   - For **SS MegaMan (`navi[+0x10] != 0`)**, `>= 0x8000` immediately yields **`tier 2` with `0x00060000` (`6x`) multiplier** (`0x0206E892..0x0206E8A8`), spawning `Atk[0x12]` `sub = 3` (`0x021AA0A0`).
+   - Check the OV0 dispatch table `0x0207D1FC` by **attack ID**. `0x0206F650` calls OV9 `0x021AA0A0` with `r4 = tier + 1`. The spawner requests ID `0x12` at `0x021AA0A4`. Its entry at `0x0207D244` is `0x021A9FB5`, with states at `0x021D112C`. All four variants use a single linear collision. `0x021AA076` checks for a hit, requests the impact effect and ends the attack. `0x021D1124` stores pairs (step interval, effect) = (1,9), (1,25), (1,7), (1,8). The SS full charge uses effect 8 and does not crack panels.
+   - `0x021AA0C4` belongs to attack `0x13`. The nine offsets at `0x021D116C` are read at `0x021AA202`, the fourth state of attack `0x16` (entry `0x0207D254`, dispatcher `0x021AA194`, states `0x021D115C`). `0x021A4384` requests effect 0 through `0x0205FB68`. `0x0206D9B0` scans opposing actors by coordinates and writes a 40-tick timer. Those calls alone do not establish terrain damage.
 
 ### C. SS Shield (`Y` Button / `Chip[35]` `fam 6, sub 1`)
 
-Verified at `OV0 @ 0x0206FA30..0x0206FB0C`, `OV9 @ 0x021A8EDC..0x021A90B8`, `0x021D0F24`:
-- Sets `navi[+0x82] = 2` (`0x0206FA46`), spawns `Atk[0x07]` (`sub = 0`, `spr 125` or `198`, `col = 0`).
+Verified at `OV0 @ 0x0206FA30..0x0206FB0C`, `OV9 @ 0x021A8DD0..0x021A8EFA`, `0x021D0F08`:
+- `0x0206FA46` passes subtype 2 in `r4` and stores it to `navi+0x82`. `0x021A8EDC` requests ID 7. Entry `0x0207D218` dispatches to `0x021A8DD0`. The sprite lookup at `0x021A8DF0` uses bytes 124, 191, 220 at `0x021D0F08`, so the player Y shield uses 220. The next routine `0x021A8EFC` handles ID 8.
 - **Frame Timing (`[obj+0x61] == 1`)**:
   - **Startup**: **`8` frames** (`0x0206FA60`, plays SFX `0x101` = `257`).
-  - **Active**: **`60` frames** (`0x0206FAA2`, sets `obj[+0x68] = 1`, ignores `A`/`B` hold release checks). On hit intake (`0x0206EA3A..0x0206EA40 -> 0x0206EA96`), zeroes damage and sets `[shield+0x05] = 1` (plays block SFX `173` at `0x021D0F24[1..3]` or `206` at `[0]`; no counter shockwave projectile spawned in `0x021A8F90..0x021A9056`).
+  - **Active**: **`60` frames** (`0x0206FAA2`, sets `obj[+0x68] = 1`, ignores `A`/`B` hold release checks). On hit intake (`0x0206EA3A..0x0206EA40 -> 0x0206EA96`), zeroes damage and sets `[shield+0x05] = 1` (block SFX 258 at `0x021A8E3E` for subtype 2, throttled for 16 frames). The guard does not emit a shockwave.
   - **Endlag**: **`15` frames** (`0x0206FADE`).
   - **Cooldown**: **`80` frames** written to `navi[+0x38]` (`0x0206FB00`).
 - *(Contrast with standard Guard/Shield `[obj+0x61] != 1`: `8`f startup, up to `180`f holdable via `A|B`, `1`f endlag, SFX `140`.)*
