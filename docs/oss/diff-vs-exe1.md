@@ -61,7 +61,7 @@ Programmatic comparison of all `240` slots (`0..=239`) yields exact diff counts 
 
 ### A. All `54` Code Changes (`AREJ` -> `B6XJ`)
 
-Asterisk `*` corresponds to byte `0x1B` (`27`). All `44` chips gaining `*` (plus `5` code-rebalanced/repurposed entries and `5` new Navi chips) appear below.
+Asterisk `*` corresponds to byte `0x1B` (`27`). All [39 chips gaining `*`](notes/chips-and-dispatch.md#card-codes) (plus `10` code-rebalanced/repurposed entries and `5` new Navi chips) appear below.
 
 | ID | Chip Name | `AREJ` Codes | `B6XJ` Codes | Note |
 | :---: | :--- | :--- | :--- | :--- |
@@ -239,7 +239,7 @@ Asterisk `*` corresponds to byte `0x1B` (`27`). All `44` chips gaining `*` (plus
 | Max Copies per Standard Chip | `10` | **`5`** | `0x021A6AEC: cmp r3, #5; bge 0x021A6AFC` |
 | Max Copies per Navi Chip | `5` (shared with Standard/Navi cap) | **`1` per Navi ID** | `0x021A6AC6: cmp r7, #0x94 (148)` + `0x021A6ACC: cmp r7, r4; beq 0x021A6AFC` (`r1 = 6`) |
 | Max Total Navi Chips | `5` (`id >= 148`) | **`5`** (`id >= 148`) | `0x021A6AE0: cmp r0, #5; bge 0x021A6AFC` (`r1 = 5`) |
-| `*` Code Wildcard | Absent | **Present (`44` chips)** | `CustomCanSelectChip` (`0x020681E4`): `0x02068214/822E/8236` match code `0x1B` (`*`) |
+| `*` Code Wildcard | Absent | **Present (`39` chips)** | `CustomCanSelectChip` (`0x020681E4`): `0x02068214/822E/8236` match code `0x1B` (`*`) |
 
 *(Replacing an existing Navi chip already in the target slot skips incrementing the total Navi counter at `0x021A6AD8: cmp r5, #0x94`.)*
 
@@ -342,7 +342,7 @@ Verified at `OV0 @ 0x0206FA30..0x0206FB0C`, `OV9 @ 0x021A8EDC..0x021A90B8`, `0x0
   - **Mega Attack / `3x3` Blast (`Atk2`, `0x021CEA58` & `Atk3`, `0x021CEB78`)**: `Atk2` tracks player's `(x, y)` for `90`f max, aims `8`f, teleports to `(target_x + 1..2, target_y)`, and executes a `2x3` (`6`-panel) `Sword` slash (`0x021CECE4`, table `0x021D490C = [-1,-1, -2,-1, -1,0, -2,0, -1,1, -2,1]`) dealing `200` (`0xC8`) Null damage (`0x021CEDCE`) and cracking MegaMan's panel (`0x021CED7E`); `Atk3` (`0x021CEB78`) charges `20`f (`anim 39` + `spr 0x79` VFX), spawns `100`-dmg (`0x64`) multi-panel blasts (`0x021AA5B4` at `0x021CEBF6`) + cracks panels (`0x021A4814`).
   - **Shield (`0x021CEE40`)**: Activates `Atk[0x07]` Shield (`8`f startup, `SFX 140`, **`80`f (`0x50`) active** guard flag `obj[+0x04] |= 0x40` at `0x021CEE9C`, `1`f exit).
 - **`SS Rockman` Navi Chip `200` (`DimSetup[53] @ 0x021B7A88 -> Act[86] @ 0x021CF3A0`)**:
-  - `ATK = 100`, Code `S`, `Null`. Summons `spr 116` (`30`f), fires `0x021B3F18` (`spr 0`), plays charge/warp (`0x021CF56A -> 0x021CF818`), steps `30`f -> slashes across `2x3` (`0x021D4AE4 = [1,-1, 2,-1, 1,0, 2,0, 1,1, 2,1]`) + `3`-panel forward sweep (`0x021CF672`, `r2 = 3`). Overlapping panel queues accumulate hit count `r4` at `[r5+0x64..+0x7B]` (`0x021CF85C`), and `0x021CF898` spawns damage `obj[+0x24] * r4` (`100 * r4`, e.g., `200` or `300` across overlapping hits).
+  - `ATK = 100`, code `S`, Null. [SS MegaMan](notes/chips-and-dispatch.md#ss-megaman-and-the-two-new-pas) uses sprite 116. Overlapping panels in the opening two-column cut and final forward sweep accumulate damage.
 
 ---
 
@@ -361,13 +361,13 @@ Verified at `OV0 @ 0x0206FA30..0x0206FB0C`, `OV9 @ 0x021A8EDC..0x021A90B8`, `0x0
   - **`Atk_C` (`0x021CDF4C` -> `Effect 0x4E` `0x021A7530` & `Effect 0x50` `0x021A7A00`)**: `0x4E` launches bouncing/sweeping clock gear (`SFX 267/275`) cracking panels (`0x021A4384` flags `53`/`57`) and dealing `100` (`0x021D4710`) damage at `[20, 15, 10]`f (`0x021D470C`) cadence; `0x50` spawns `[3, 4, 5]` strikes (`0x021D4716`, `SFX 264/265`) across `3`-panel row segments (`-4, +20, +44` px via `0x021A7C60`) dealing `200` (`0x021D4722`) damage (`V1/V2/V3`).
   - **`Atk_D` (`0x021CE04C` -> `3x Effect 0x51` `0x021A7B80`)**: Summons `3` row sweeps (`0x021CE0B6..0x021CE0DC`), `10`f wait, `80`-param (`0x021D472E`) dealing **`150` damage** (`0x021D4732`).
 - **`ClockMan 1..3` Navi Chips `154..156` (`DimSetup[52] @ 0x021B799C -> Act[84] @ 0x021CE228`)**:
-  - `ATK = 120 / 140 / 160`, Code `C`, `Null`. Summons ClockMan (`spr 117`, `30`f + `24`f `anim 7`) -> `0x021A82E8` (`Effect 0x57`) -> spawns `Effect 0x53` (`0x021A821C` `90`f active) + sweep across enemy field (`0x021A83DE..0x021A845C`) until `[sub+0x7C] != 0`.
+  - `ATK = 120 / 140 / 160`, code `C`, Null. [Effects `0x57` and `0x53`](notes/chips-and-dispatch.md#clockman) attack two adjacent columns.
 
 ### B. Remaining New Playable Chips (`201`, `238`, `239`)
 
 - **`Rogue` (`201`, `ブライ`, Code `B`, `Null`, `ATK = 60`, `lib = 181`, `DimSetup[56] @ 0x021B7D94 -> Act[115] @ 0x021CFBB4`)**:
-  - Summons Rogue (`spr 317 = 0x13D`) for `30`f, warps directly to target panel (`SFX 168`), pauses `30`f, performs slash `anim 3` spawning `Atk[0x61]` (`0x021B4878`) with `obj[+0x24]` (`60` base ATK), holds `60`f + `30`f, and vanishes. *(Note `gAttackJumpTable[0x61]` at `0x0207D1FC + 0x184` is `0` in `OV0`; `0x021B4878` sets up its spawn fields directly via `0x021B4902`.)*
+  - [Attack `0x61`](notes/chips-and-dispatch.md#rogue) at `0x021B46C4` loads sprite 323, strikes three rows at triple power, then travels forward at single power.
 - **`Double Rockman` (`238`, `ダブルロックマン`, PA `ATK = 500`, `Dim[54] @ 0x021B7B94 -> Act[100] @ 0x021CF8F4`)**:
-  - `Barrier[*] + FtrSword[S] + BstrSwrd[S] + SS Rockman[S]`. Coordinates dual partners (`0x021B41E4` `Atk[0x5E]` for EXE MegaMan / `Act[100]` `spr 116` for SS MegaMan), runs `30`f -> `150`f (`0x96`) assault (`0x021CF958..0x021CFA02`) using `0x021B4214..0x021B4416` (`Atk[0x5F]` `0x021B43EC`), and triggers `5`f exit fade.
+  - `Barrier[*] + FtrSword[S] + BstrSwrd[S] + SS Rockman[S]`. [Attacks 0x5E to 0x60](notes/chips-and-dispatch.md#ss-megaman-and-the-two-new-pas) include the hit scan at `0x021B41A0`.
 - **`Double Hero 2` (`239`, `ダブルヒーロー2`, PA `ATK = 450`, `Dim[55] @ 0x021B7C90 -> Act[79] @ 0x021CCB84`)**:
-  - `FtrSword[B] + KngtSwrd[B] + HeroSwrd[B] + Rogue[B]`. `0x021D4418` loads `spr 72` (`ProtoMan`) and `spr 317` (`Rogue`). Charges `96`f (`0x021CCC8E`) cycling charge sprite anims, runs `10`f, then `0x021CCD88` + `0x021CCE04` (`Actor 0x4F`) teleport and slash across enemy columns (`col` `1..6`, rows `1..3`) with `Fx` `[48, 56]` (`0x021D4458`) and `30`f recovery.
+  - `FtrSword[B] + KngtSwrd[B] + HeroSwrd[B] + Rogue[B]`. [Actors 78 and 79](notes/chips-and-dispatch.md#ss-megaman-and-the-two-new-pas) handle damage and slash effects respectively.
