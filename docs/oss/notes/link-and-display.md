@@ -21,6 +21,20 @@ The state transition determines the outcome.
 - The battle code at `0x0206C652` loads logical 248 (OV210) at `0x022B0340`. The transfer list at `0x0207CD60` includes the Custom tiles at `0x022B0DA0` and `0x022B0360`. The window map is at `0x022B18C0` (`0x02067870`). The slot transfer at `0x02067BAA` reads small code letters from `0x022B2534`. The two distinct empty icons are at `0x022B23B4` and `0x022B2434`. OV211 is a different image at the same address, selected by logical 249 at OV9 `0x021A51A2`.
 - `SpritePointersList[58]` loads OV759. The type-0x10 stream expands to `0x10898` bytes, including its four-byte prefix. Read all 24 size bits to reach the nine-animation StoneMan archive.
 
+### Panel block selection (B6XJ)
+
+OV0 `0x0206C104` calls `PanelBlockForCell` at `0x0206C150` with a 16-byte panel and a zero-based row. The 64 bytes of `PanelBlockOffsets` at `0x02084EFC` match both GBA versions. See [the selector table](../../exe1/extract-map.md#panel-selector-and-visible-field-variants) for the block IDs. At `0x0206C1AE` the stage index at `r5+0x0F` selects the block table from `0x02084F3C`, independently of the tile transfer. The eight distinct tables start at `0x02084F84`, stride `0x68`.
+
+| Arena ID | Field overlay | Block table index | Palette notes |
+| --- | --- | --- | --- |
+| 0 through 6 | OV239 through OV245, in order | 0 through 6 | Arena 1 uses slots 0 through 5 for panels and 6 for the backdrop |
+| 7 | OV246 | 7 | A distinct front ledge color |
+| 8 through 15 | OV246 | 7 | Share one set of panel colors |
+| 16 | OV246 | 5 | Rocket uses arena 7's tiles with arena 5's map table, unlike the GBA tile selection |
+| 17 | OV239 | 0 | Matches arena 0 |
+
+All 18 tile transfers begin at `0x06208020` (tile `0x201`). Block 25 points to a zero tile at `0x200`. Every other visible panel, crack, ledge and highlight references tiles within the selected DMA range. The palette byte counts are `0xE0` for arena 1 and `0x120` elsewhere. Including palette variants, ten distinct combinations are present.
+
 ## Battle background animations
 
 OV0 `0x0206B53A` uses byte `+0x0B` of `[r10 + 8]` to dispatch one of 18 handlers through `0x02082D38`. Rendering the tilemap alone exposes numbered placeholders. The handlers call `0x01FF8AE0` for each transfer script. `0x0206C65E` selects the companion image through a **different** byte (`+4`, subtract `120` when >=128) and the logical ID table `0x0208532C`. The origin for these BG tiles is `0x06204000`. The palette buffer begins at `0x020B8240`.

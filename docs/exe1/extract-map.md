@@ -191,7 +191,7 @@ After skipping any LZ77 4-byte prefix, let `hdr_ptr` be the sprite start and **`
 ### Stage Field Tiles & Palettes (`17` stages `0..=16`)
 - **`StageFieldTiles`** (`17 × 12` B `{u32 src, u32 dst_vram, u32 word_count}` -> `0x06004020`):
   - **US (`AREE`)**: `0x08004F7C` (`[0x08005048]`) | **JP (`AREJ`)**: `0x08004F6C` (`[0x08005038]`)
-  - Unique stage payloads sit at `[0..7]` (`8` distinct tile/palette regions); `[8..15]` alias `[7]` and `[16]` aliases `[5]`:
+  - Unique stage payloads sit at `[0..7]` (`8` distinct tile regions); `[8..15]` alias `[7]` and `[16]` aliases `[5]`:
     - `[0]`: `0x0869849C` (`AREE`) / `0x086965F4` (`AREJ`), `0x118` w (`0x460` B)
     - `[1]`: `0x08698D3C` / `0x08696E94`, `0x1D0` w (`0x740` B)
     - `[2]`: `0x0869975C` / `0x086978B4`, `0x0F0` w (`0x3C0` B)
@@ -202,11 +202,26 @@ After skipping any LZ77 4-byte prefix, let `hdr_ptr` be the sprite start and **`
     - `[7..15]`: `0x0869BAFC` / `0x08699C54`, `0x120` w (`0x480` B)
 - **Field Palettes**: Unlike EXE2's standalone `FieldPalettes` table, each of `[0..7]` above is immediately followed in ROM by `0x120` B (`9 × 32` B) of BGR555 palette data right before `PanelBlocks[stage][0]`, and active battle BG/field palettes (`0x120` B -> `0x02006CD0`, BG palette slots `0..8`) are loaded from `BgBattleTable[bg_id].pal` (`0x08010F14` `AREE`).
 
+### Panel selector and visible field variants
+
+`PanelBlockForCell` at `0x080065B6` (AREE) / `0x080065A6` (AREJ) takes a panel in `r0` and a zero-based row in `r1`. After the blink override, bit 0 indicates a visible cell. For visible cells bit 3 selects the highlight, bit 2 selects a crack, and bit 1 selects the owner. The selector writes its visible flag at `+0x0C` and uses the same flag one row higher (`-0x80` bytes) to select the second half of `PanelBlockOffsets` when that cell is empty. The active stage index is at `r5+0x0F`.
+
+| Appearance | First side | Second side |
+| --- | --- | --- |
+| Normal, previous row solid | 0, 2, 4 | 1, 3, 5 |
+| Normal, previous row empty | 0, 7, 9 | 1, 8, 10 |
+| Cracked | 19, 20, 21 | 22, 23, 24 |
+| Highlight | 11 | 11 |
+| Empty with a solid panel behind it | 6 | 6 |
+| Empty with no such panel | 25 | 25 |
+
+All 17 field payloads, the palettes used by these blocks and the map entries agree between AREJ and AREE. There are ten distinct combinations of field tiles, maps and colors, represented by 0 through 8 and 16. Arena 1 uses palette 6 for the backdrop and 0 through 5 for its panels. Others use 0 for the backdrop. Arenas 8 through 15 share arena 7's tiles with a different palette 8 for the ledge. Arena 16 shares arena 5's tiles with a different palette 1. Use the palette named by the background descriptor even when two tile pointers match.
+
 ### Panel Blocks, Edges, Flags & Patterns
 - **`PanelBlockOffsets`** (`64` B): `0x08006624` (`AREE`) / `0x08006614` (`AREJ`) — `8 × 8` tilemap offset byte lookup for panel states/sides.
 - **`PanelBlocks`**: `0x0800666C` (`AREE`) / `0x0800665C` (`AREJ`) — `17` stage pointers; each stage holds **`26` `u32` block pointers (`0x00..=0x19`)**:
   - `[0..18]` (`0x00..0x12`): `32`-byte (`5 × 3` = `15` `u16` tilemap entries + `1` padding `0x0000`) stage panel blocks.
-  - `[19..24]` (`0x13..0x18`): `FrontEdges` (bottom row panel edge transitions across palettes `1..6`).
+  - `[19..24]` (`0x13..0x18`) hold the cracked panels by owner and row. The leading five map entries of block 6 form the front ledge.
   - `[25]` (`0x19`): Shared empty panel block filled with tile `0x0200` (`0x08006538` `AREE` / `0x08006528` `AREJ`).
 - **`FieldScanFlash`**: `0x0800652C` (`AREE`) / `0x0800651C` (`AREJ`) — `3` pointers to `[col, row]` sequences (`24` pairs) sweeping across the `6×3` arena.
 - **`PanelFlags`** (`40` B, `10 × 4` grid with outer border zeros, active battle cells `[col=1..6, row=1..3]`): `0x08006B8C` (`AREE`) / `0x08006B7C` (`AREJ`). Active `1` bits enable cracked/broken panel countdown (`0x384` = `900` frames -> restores panel, warning blink `< 120` frames). Exhaustive inspection of `PanelBlockOffsets`, `PanelBlocks` (`[0..18]`), and battle state code confirms EXE1 supports **only Normal, Cracked, and Broken/Hole** panels (no Ice, Grass, Lava, Poison, Holy, or Metal panels).
