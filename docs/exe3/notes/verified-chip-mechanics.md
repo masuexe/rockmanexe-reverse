@@ -15,7 +15,7 @@
 - **Sequence**:
   1. Nearest-ahead target search.
   2. **37-tick** invisible sky teleport with jittered `10-13` sparkles.
-  3. Whip flurry (`anim 3 / 4 / 5`): **24 frames** uninterrupted `anim 4`, `10-15` ribbon glow on Roll, `collision.attack`, `hit_mod = 3`, Roll hit sparks.
+  3. Whip flurry (`anim 3 / 4 / 5`): [3 or 9 strikes at 10-tick intervals](chip-hit-and-timer-audit.md#roll-and-bigheart) in `anim 4`, `10-15` ribbon glow on Roll, `collision.attack`, `hit_mod = 3`, Roll hit sparks.
   4. Sky-leap departure + early `WarpInPlayer`.
   5. **54-tick** falling heart (`10-16` / `10-17`) raw-healing **`30 / 50 / 80` HP** (Roll V1–V3) or **`300` HP** (BigHeart).
 - **ROM heal table (`0x080B6F0C`)**: Stores half-values `[15, 25, 40]` doubled at `0x080D8252` (NOT BN4–6's `60/100/140`).
