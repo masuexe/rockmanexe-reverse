@@ -786,10 +786,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0807B1D0	AREJ	fn	Fx00	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 3 Kind 0 base Effect handler
 0x0807B214	AREE	fn	Atk59_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x59 Lockon turret
 0x0807B238	AREE	fn	Atk5A_BloodSukRain	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x5A: BloodSuk rain curtain (spr=0xB8, 4 px/f across row, InstantHit 0x02010019, 30f flicker)
-0x0807B240	AREJ	table	Fx00_Table	struct[44]	verified	docs/exe1/chips.md	Pool 3 Effect 0x00 descriptor table {u16 spr, u16 anim} (palette comes from obj[+0x5]&0xF)
+0x0807B240	AREJ	table	Fx00_Table	struct[]	verified	docs/exe1/chips.md	Pool 3 Effect 0x00 descriptor table {u16 spr, u16 anim} (palette comes from obj[+0x5]&0xF)
 0x0807B344	AREJ	fn	SpawnFx00_PanelVisual	(s32 px, s32 py, s32 pz, u8 id)->Object*	verified	docs/exe1/chips.md	Spawns Pool 3 Effect 0x00 visual spark/muzzle
 0x0807B474	AREE	fn	Fx00	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 3 Kind 0 base Effect handler
-0x0807B4E4	AREE	table	Fx00_Table	struct[44]	verified	docs/exe1/chips.md	Pool 3 Effect 0x00 descriptor table {u16 spr, u16 anim} (palette comes from obj[+0x5]&0xF)
+0x0807B4E4	AREE	table	Fx00_Table	struct[]	verified	docs/exe1/chips.md	Pool 3 Effect 0x00 descriptor table {u16 spr, u16 anim} (palette comes from obj[+0x5]&0xF)
 0x0807B5E8	AREE	fn	SpawnFx00_PanelVisual	(s32 px, s32 py, s32 pz, u8 id)->Object*	verified	docs/exe1/chips.md	Spawns Pool 3 Effect 0x00 visual spark/muzzle
 0x0807B95C	AREJ	fn	Eff04_BombQuakeBlast	(Object* o)->void	verified	docs/exe1/chips.md	Pool 3 Effect 0x04 ColAttr[3] explosion pillar for Bombs and Quakes
 0x0807BA16	AREJ	fn	SpawnEff04_BombQuakeBlast	(u8 elem, s32 px, s32 py, s32 pz, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 3 Effect 0x04 explosion tile
@@ -883,9 +883,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08081C68	AREE	fn	SpawnEff4A_BombBlast	(...)->Effect*	verified	docs/exe1/chips.md	Spawn helper for Eff4A_BombBlast
 0x08082350	AREJ	fn	ChipPA_PwrCanon	(Object* o)->void	verified	docs/exe1/chips.md	MegaMan family 14 handler triggering Dim03_PwrCanon (sub=0, 1f lockout)
 0x08082398	AREJ	table	PA_ZetaOmegaTimers	ZetaEntry[20]	verified	docs/exe1/chips.md	20 x 4B {u8 spawn_chip_id, u8 pad, u16 duration} for Z-*(300f) and O-*(600f) PAs
-0x080823E8	AREJ	fn	ChipPA_Zeta	(Object* o)->void	verified	docs/exe1/chips.md	MegaMan family 15 handler installing unlimited-fire chip, Invis type 1, and Dim04_ZetaOmega
+0x080823E8	AREJ	fn	ChipPA_Zeta	(Object* o)->void	verified	docs/exe1/chips.md	MegaMan family 15 handler installing unlimited-fire chip, Invis type 1, and Dim04_BstrOverride
 0x0808246C	AREJ	table	PA_BetaSigmaQueues	u8[8][10]	verified	docs/exe1/chips.md	8 x 10B 0xFF-terminated chip ID queues (6-chip Beta, 9-chip Sigma)
-0x080824BC	AREJ	fn	ChipPA_Omega	(Object* o)->void	verified	docs/exe1/chips.md	MegaMan family 20 handler executing B-*(6-use) and S-*(9-use) chip queues via Dim04_ZetaOmega
+0x080824BC	AREJ	fn	ChipPA_Omega	(Object* o)->void	verified	docs/exe1/chips.md	MegaMan family 20 handler executing B-*(6-use) and S-*(9-use) chip queues via Dim04_BstrOverride
 0x08082538	AREJ	data	BstrOverrideChipTable	u8[4]	verified	docs/exe1/chips.md	Bstr* chip ID overrides {34 MetGuard, 13 MiniBomb, 4 Sword, 28 GutsPnch}
 0x0808253C	AREJ	fn	em00atk21_BstrOverride	(Object* obj)->void	verified	docs/exe1/chips.md	Dispatches BstrGard/Bomb/Swrd/Pnch into dim[4] and sets navi_data+0x08
 0x08082594	AREJ	fn	em00atk22_Geddon	(Object* obj)->void	verified	docs/exe1/chips.md	Dispatches Geddon1/2 into dim[18]
@@ -911,12 +911,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08098404	AREJ	fn	Dim03_PwrCanon	(void)->void	verified	docs/exe1/chips.md	Dimming PA handler for PwrCanon (30f banner, spawns Act0B_PwrCanon, 192f max wait)
 0x0809843C	AREE	fn	RecovHelper	(Object* obj,u8 sub)->void	verified	docs/exe1/chips.md	Queues dim[0] for Recov10..300 and records caster pointer
 0x08098454	AREE	fn	Dim01_WoodMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Dim handler for WoodMan / V2 / V3 (chips 169..171)
-0x080984CC	AREJ	fn	Dim04_BstrOverride	(DimObj* d)->void	verified	docs/exe1/chips.md	Bstr* dimming sequencer (12f startup, Eff00(44), 40f hold)
+0x080984CC	AREJ	fn	Dim04_BstrOverride	(DimObj* d)->void	verified	docs/exe1/chips.md	Shared Bstr* and repeat-use PA sequencer (banner, 12+8f wait, Fx00[44] at user position, 40f hold)
 0x0809857C	AREE	fn	Dim02_Steal	(void)->void	verified	docs/exe1/notes/combat-and-armors.md	Dimming chip 0x02 Steal permanently capturing enemy column panels
 0x080985C8	AREJ	fn	Dim05_FireMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Dim handler for FireMan / V2 / V3 (chips 172..174)
 0x080986A8	AREE	fn	Dim03_PwrCanon	(void)->void	verified	docs/exe1/chips.md	Dimming PA handler for PwrCanon (30f banner, spawns Act0B_PwrCanon, 192f max wait)
 0x080986E4	AREJ	fn	Dim06_NumbrMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Dim handler for NumbrMan / V2 / V3 (chips 175..177)
-0x08098770	AREE	fn	Dim04_BstrOverride	(DimObj* d)->void	verified	docs/exe1/chips.md	Bstr* dimming sequencer (12f startup, Eff00(44), 40f hold)
+0x08098770	AREE	fn	Dim04_BstrOverride	(DimObj* d)->void	verified	docs/exe1/chips.md	Shared Bstr* and repeat-use PA sequencer (banner, 12+8f wait, Fx00[44] at user position, 40f hold)
 0x080987C8	AREJ	table	NumbrMan_DiceMultTable	u8[3]	verified	docs/exe1/chips.md	Die damage multiplier per chip version [10, 20, 30]
 0x0809880C	AREJ	fn	Dim07_GutsMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Dim handler for GutsMan / V2 / V3 (chips 163..165)
 0x0809886C	AREE	fn	Dim05_FireMan	(DimController* dc)->void	verified	docs/exe1/chips.md	Dim handler for FireMan / V2 / V3 (chips 172..174)
