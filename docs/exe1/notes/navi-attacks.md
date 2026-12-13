@@ -39,3 +39,12 @@ The counter at offset `1Eh` starts at 4 (`08061CEC` / `08061A94`) and is decreme
 - MagicMan casts the orb at offset 22 and starts the circle at 52. In the sample, circles appear at offsets 52, 66 and 80. The timer includes the first update. The normal strike is queued 36 ticks after the last circle appears.
 - BombMan releases at offset 76. The parabolic step at `0807AAF0` / `0807A84C` returns 54 ticks for initial velocity `28000h` and gravity `-1800h`. The bomb lands at offset 131. The 60-tick fuse reaches zero at 191. The first four branches appear at 198 on update 8.
 - Bass picks one of four 16-byte records via `GetPositiveSignedRNG() & 3` at `0806E1A6` / `0806DF22`. Each of indices 0 through 14 supplies one literal row at `0806E1CE` / `0806DF4A`. A value of 3 selects the bottom row. The first wave starts at offset 108 and the last at 280, following 8, 12 and 16 tick waits five times. Segments propagate on update 7. The single 200-damage sweep is queued at offset 345.
+
+## Dimming Attacks vs Obstacles (`Atk25`)
+
+`ColAttr[9]` (actors) sets `0x00080010` / `0x00100020`, whereas `ColAttr[16]` (`Atk25` cubes/arena rocks) sets `0x00008800` on both sides (obstacle bit `0x0800`, no `0x00080000` / `0x00100000` actor bits). Before spawning `Atk18` / `Atk19`, EXE1 dimming attacks pre-filter panel flags with actor-only masks, so they never damage cubes or arena rocks:
+
+- `[0x00100000, 0x00080000]` (opposing actor only): `WoodMan` (`Atk02` `0x0806FA64`), `GutsMan` (`Atk0E` `0x080708D2`), `StoneMan` (`StoneMan_ApplyHits` `0x08061EF0`), `NumbrMan` (`Eff11` `0x0807DDE0`), `PharoMan` (`Atk54` `0x0807A618`), `BombMan` (`Eff4A` `0x08081C08`), `Bass` (`Atk58` `0x0807AD50`), `GtsShoot` (`Act33` `0x08068368`), `Storm` & `2xHero` (`0x08001840`), `BloodSuk` (`Atk5A` `0x0807B330`), and `MagicMan` (`Atk56`).
+- `0x00180000` (any actor, no obstacle): `FireMan` (`Atk11` `0x0807106C`), `ColorMan` (`Atk10` `0x08070E98`), `BgStrait` (`Act31` `0x0806807A`, `Atk41` `0x080774F8`).
+- `[0x00100020, 0x00080010]` (opposing actor only): `IceMan` (`Atk2B` `0x080742B8`).
+- `SharkMan` (`Act3D` `0x0806A57E` + `0x0806A5C4`) explicitly terminates a fin on obstacle bit `0x0800` (`bne 0x0806A5B0`) and tests `[0x00100000, 0x00080000]` before striking.

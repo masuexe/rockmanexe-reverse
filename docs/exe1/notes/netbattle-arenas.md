@@ -32,3 +32,22 @@ Read each list in order. Each record is four bytes `x, y, variant, HP`. An x of 
 | 11 | (2,2) | (5,2) | B(4,1) B(3,2) H(3,1) H(4,2) |
 
 Both variants use sprite `0x8B`. Animation 0 plays for 13 frames before the idle animation (4 for B, 6 for H). Both rows specify a lifetime of `0x1770` (6000 active updates). The entry sound is 147. Breakage plays sound 149 and emits two Eff17 pieces. Atk25 also handles chip cubes, which have their own variant records and shorter lifetimes.
+
+## Eff17 Shatter Debris Sprite & Palette Table
+
+`Eff17_CubeShatter` (`AREE 0x0807E41A`) reads a 2-byte `{sprite_id, palette}` pair indexed by `Atk25` variant `obj[+0x04]` from `AREE 0x0807E40C` (and `B6XJ OV9 0x021D0400`):
+
+| Variant | Object | `AREE` `(sprite, pal)` | `B6XJ` `(sprite, pal)` |
+| ---: | :--- | :---: | :---: |
+| `1` | `RockCube` | `(0x8B, 0)` | `(0x98, 0)` |
+| `2` | `IceCube` | `(0x89, 0)` | `(0x96, 0)` |
+| `3` | Variant 3 | `(0x8B, 2)` | `(0x98, 2)` |
+| `4` | Arena Earth Block (`1` HP) | `(0x8B, 3)` | `(0x98, 3)` |
+| `5` | Arena Steel Block (`500` HP) | `(0x8B, 4)` | `(0x98, 4)` |
+| `6` | Variant 6 | `(0x89, 0)` | `(0x96, 0)` |
+
+## Battle Banner OAM Coordinates
+
+`AREE 0x08017B80..0x08017BFC` emits double-size `32x16` affine OAM blocks (`attr0` wide + affine double-size, so unscaled top-left is `(OAM_X + 16, OAM_Y + 8)`):
+- Normal banners (`BATTLE START!`, `ENEMY DELETED!`, `MEGAMAN DELETED!`, `MAX MODE`, `BUSY`, `OK!`): `0x80284338`, `0x80484338`, `0x80684338`, `0x80884338` (`OAM_X = 0x28`, `OAM_Y = 0x38` -> unscaled `(56, 64)` = `(0x38, 0x40)`).
+- `ADVANCE!` (slot 3, `0x08017BDA..0x08017BFC`): `0x80044310`, `0x80244310`, `0x80444310` (`OAM_X = 0x04`, `OAM_Y = 0x10` -> unscaled `(20, 24)`).
