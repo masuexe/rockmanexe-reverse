@@ -10,7 +10,7 @@ The state transition determines the outcome.
 
 1. `0x0206CCD6` increments the turn (initialized to `1` at `0x0206B41E`). `0x0206CE6E` starts with the normal next state `8`, checks the same mode and turn at `0x0206CE84`, then writes `0x1C` to `+2` for turn 16.
 2. `0x0206CAE8` indexes `0x0208541C` by the byte at `+2`. Entry `+0x1C` is `0x0206CF01`. Its handler `0x0206CF00` dispatches on `+3` via `0x020854A8`. The five addresses are `0x0206CF14`, `0x0206CF28`, `0x0206D018`, `0x0206D03C` and `0x0206D068`.
-3. `0x0206CF28` waits on the dim fade (`0x0C`, speed `4`), requests sound `0x117` (279), spawns `Fx00[0x0E]` (`0x0E` for P1, `0x8E` H-flipped for P2, with `[fx+0] = 0x0D` to run while paused; `OV9 0x021CFE5C` = sprite `0x00F7` anim `0`) at each player, sets event flag `0x32` at `0x0206CF78`, and calls `0x0206CFA4` for both player objects.
+3. `0x0206CF28` waits on the dim fade (`0x0C`, speed `4`), requests sound `0x117` (279), spawns `Fx00[0x0E]` (`0x0E` for player 1, `0x8E` H-flipped for player 2, with `[fx+0] = 0x0D` to run while paused; `OV9 0x021CFE5C` = sprite `0x00F7` anim `0`) at each player, sets event flag `0x32` at `0x0206CF78`, and calls `0x0206CFA4` for both player objects.
 4. `0x0206CFA4` resets each player object for FINAL MATCH:
    - Sets both current HP (`obj+0x20`) and max HP (`obj+0x22`) to `400` (`0x0190`).
    - Calls `0x0206F304(side)` to zero mercy flash (`+0x00`), barrier/stealth types & timers (`+0x0C`, `+0x0D`, `+0x22`, `+0x32`, `+0x34`), clear active Barrier/Aura (`0x0206EE86`), clear IronBody (`0x0206F226`, `obj+0x6C & 0x40`, palette restored to `0`/`4`), clear Drain (`0x0206F254`, `+0x36`, `obj+0x6C & 0x02`, despawns `+0x58`), and restore visibility (`obj+0x0 |= 2`).
@@ -76,6 +76,12 @@ Each entry below was checked by following the frame lists including their jumps,
 - `0x0207CD60` transfers a total of 89 frame tiles from `0x022B0DA0` and 82 auxiliary tiles from `0x022B0360` (OV210). `0x022B18C0` is the 15 × 23 tilemap. Its tiles begin at `0x280`, palette 12. `0x0207CF28` contains the three cursor corner list pointers.
 - The detail code at `0x020680C4` reads `0x02095AC4 + code * 64`. The smaller slot code at `0x02067BAA` uses `0x022B2534 + code * 64`. In both fonts `0x1A` duplicates Z, `0x1B` is the star. `0x1C` is the slot's empty label. The displayed element uses `0x020961C4 + element * 128` (`0x02068094`).
 - The HP palettes at `0x022A8374/8394/83B4` (normal, hurt, low) precede `0x022A83D4` (71 tiles). `0x0207D12C` and `0x0207D194` are the HP and gauge maps. Banner DMA records at `0x020828F8` use a stride of 16. Indices 0..3 and 12..14 have data.
+
+### Custom Gauge display
+
+B6XJ OV0, verified 2026-12-13. `0x0206918C` draws zero pixels at zero, otherwise `(counter >> 7) + 1`. The full row appears at `0x3F80`, four normal increments before the counter reaches `0x4000`. An empty or partial draw sets HUD byte +7. A full draw with +7 set requests SFX `0xC8` once and clears +7.
+
+Each full draw increments HUD byte +6, then copies one 16-cell BG3 row to (8, 1). Low nibble 0–6 selects `0x0207D154` and 7–15 selects `0x0207D174`. The [EXE1 row entries](../../exe1/notes/custom-add-and-pa.md#custom-gauge-display) match exactly, including the four center cells for “L or R”.
 
 ### Custom window
 
