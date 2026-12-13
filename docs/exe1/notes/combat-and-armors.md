@@ -159,7 +159,8 @@ Observed hit-mask flags handled in `Act00_DamageIntake` (`0x08056E90` US / `0x08
   - Inflicted by `hit_mask & 0x00800000`.
   - Sets `navi[+0x30] = 600` frames (`0x0258` = `10.0` s), deals **`10` damage** (`navi[+0x0E] = 10`) upon step completion (`0x08056B0C` US), and spawns `Atk 0x00` (`0x01070080`).
 - **`IronBody` (`obj[+0x6C] & 0x40`, `Dim18_IronBody`, `0x08099BE0` US -> `Act00_SetIronBody`, `0x080574A4` US / `0x0805724C` JP)**:
-  - Duration **`1800` frames (`0x0708` = `30.0` s)**.
+  - Clears existing Barriers/Auras and Stealth via `0x080575FC` US before activating.
+  - Duration **`1800` frames (`0x0708` = `30.0` s)**; blocks panel movement (`Act00` `0x08056B5C` US tests `obj[+0x6C] & 0x58`).
   - Reduces incoming damage to `(dmg + 7) >> 3` and suppresses flinch. On expiration (`0x08057120` US), sets `Invis` (`type = 1`) for **`60` frames (`1.0` s)**.
 - **Stealth States (`navi[+0x0D]`, `Dim0F_Invis`, `0x08099114` US)**:
   - `type = 1` (`Invis1` / `Invis2` / `Invis3`): **`360` / `480` / `600` frames** (`6` / `8` / `10` s) stored in `navi[+0x1C]`.
@@ -215,7 +216,7 @@ EXE1 separates placeable objects into two independent capacity managers:
 
 | Object | Dispatch | HP | Duration / Cadence | Push / Shatter / Behavior |
 | :--- | :--- | :---: | :--- | :--- |
-| `RockCube` / `IceCube` | `Dim 10` (`0x08098E58`) -> `Atk 0x25` (`0x080735F4`) | `100` (`0x64`) | `900`f (`15` s) on `obs[0..3,6]`; `6000`f (`100` s) on `obs[4..5]` | `RockCube` spawns `1` cube ahead (`element = 0`, pushes `1` tile `4 px/f x 10f`); `IceCube` shuffles unoccupied panels for up to `3` cubes (`element = 3`, slides continuously on Knockback). Collision deals `200` (`0xC8`) Null (`ColAttr 17`), `0x4830` shatters immediately (`0x080737CC`). |
+| `RockCube` / `IceCube` | `Dim 10` (`0x08098E58`) -> `Atk 0x25` (`0x080735F4`) | `100` (`0x64`) | `900`f (`15` s) on `obs[0..3,6]`; `6000`f (`100` s) on `obs[4..5]` | `IceCube` (`dim_sub = 0`) spawns `1` cube ahead at `(x+dir, y)` (`element = 3`, slides continuously on Knockback); `RockCube` (`dim_sub = 1`) shuffles unoccupied panels for up to `3` cubes (`element = 0`, pushes `1` tile `4 px/f x 10f`). Collision deals `200` (`0xC8`) Null (`ColAttr 17`), `0x4830` shatters immediately (`0x080737CC`). |
 | `Mine1..3` | `Dim 21` (`0x08099888`) -> `Atk 0x35` (`0x08075798`) | Immune (step trigger) | `4`f/panel scan across `<= 15` enemy panels | Allocates from `gObstacleSlots` (`0x08056248`); deals `160 / 180 / 200` damage when triggered (`ColAttr 43`), SFX `173`/`177`. |
 | `TimeBom1..3` | `Dim 12` (`0x08098FF2`) -> `Atk 0x1E` (`0x080723DC`) | `10` (`0x0A`) | `190`f fuse (`60, 60, 60, 10` via `0x080723D0`) | Sprite `132`; slideable (`4 px/f x 10f`); early kill spawns single `Eff00(11)`; fuse `0` spawns `3` rows of `Eff 0x11` (`80 / 120 / 160` Null, `ColAttr 21`). |
 | `Anubis` | `Dim 22` (`0x080999B0`) -> `Atk 0x3B` (`0x080768F4`) | `100` | `3000`f (`0xBB8` = `50` s) | Drops from `z = 160`, `element = 0`; breaks on `HP == 0` or `table[+0x68]` mask (`SFX 112`). |
