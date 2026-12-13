@@ -68,6 +68,16 @@ Each entry below was checked by following the frame lists including their jumps,
 - The detail code at `0x020680C4` reads `0x02095AC4 + code * 64`. The smaller slot code at `0x02067BAA` uses `0x022B2534 + code * 64`. In both fonts `0x1A` duplicates Z, `0x1B` is the star. `0x1C` is the slot's empty label. The displayed element uses `0x020961C4 + element * 128` (`0x02068094`).
 - The HP palettes at `0x022A8374/8394/83B4` (normal, hurt, low) precede `0x022A83D4` (71 tiles). `0x0207D12C` and `0x0207D194` are the HP and gauge maps. Banner DMA records at `0x020828F8` use a stride of 16. Indices 0..3 and 12..14 have data.
 
+### Custom window
+
+B6XJ rev 0, verified 2026-12-12 using OV0, OV210 and the first tutorial battle in DeSmuME. Coordinates are zero-based cells of the 15 × 23 map, whose visible origin is (8, 0) pixels. The frame uses palette 12. The auxiliary transfer at `0x0207CD78` starts at BG tile `0x2F2`.
+
+- **Hand.** `0x02067B38` lays out ten 2 × 2 icons at (1 + 2 × column, 15 + 3 × row), with a 2 × 1 code below each. Buffers `0x020FFF14` and `0x02100414` feed tiles `0x3B0` and `0x3D8` respectively. A pick writes its one-based position to `CustomState + 0x40 + slot` at `0x0206735C`. A nonzero position, a missing card or a slot beyond the hand uses `0x022B23B4` and code `0x1C` in palette 12. The bitmask at +0x3E overrides the icon with `0x022B24B4`. Available and incompatible chips use palettes 13 and 14 respectively, with codes still in 12.
+- **Picked column.** `0x02067C54` places five 4 × 2 cells at (11, 4 + 2 × index). The empty icon is `0x022B2434` in palette 12. The filled icon uses palette 13. `0x02067AD8` patches the center of each template from `0x0207CF08` with four icon cells. The left edges start at tiles `0x316/318` and the right edges at `0x340/342`. Both sides have distinct shading.
+- **Buttons.** `0x02067A48` writes 3 × 2 maps at (11, 17) for OK and (11, 19) for ADD. OK starts at tile `0x31A`, ADD at `0x320` with zero picks or `0x326` otherwise. `0x020674C0` also checks the pick count at +0x0B before allowing DOWN from OK.
+- **Cursor.** `0x02067D58/7D7E/7D8C` supply pixel anchors (24 + 16 × column, 128 + 24 × row), (96, 136) and (96, 154). `0x02067D9C` indexes `0x0207CF28` for two lists of four signed x,y offsets and flip flags per target. Every eight ticks the offset list alternates and the OBJ tile cycles through `0x3A8..0x3AB` in palette 13.
+- **Emblem.** A pick sets byte +0x1B. While active, `0x02068284` increments +0x1C before indexing `0x0207CFAC`, wraps at 16 and clears +0x1B. The four pointers at `0x0207CFEC` select 2 × 3 maps at (12, 1) over tiles `0x32E..0x33F`. Map 2 reverses the columns of map 0 with horizontal flips. On the last tick step 0 restores the resting emblem.
+
 ## Sound IDs
 
 OV0 `0x0205E5F8` preserves registers around `0x020586B8`. It dispatches 2..29 to the SSEQ path (`0x0205879C`), 50..51 to streams, 100..280 to SSAR effects (`0x02057644`) and 300..552 to the voice path (`0x02057658`). The SSAR entries use absolute offsets within the shared sequence-data area, including multi-track branches.

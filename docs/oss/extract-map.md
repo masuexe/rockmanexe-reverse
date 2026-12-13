@@ -168,7 +168,8 @@ Indexed by `GetChipEntry` (`OV0 0x0206BFD4`); overlay wrapper `LoadChipOverlay` 
   - `+0x20..+0x71F` (`0x700` B): `56` × `4bpp` `8x8` tiles (`8x7` tile grid = `64x56` px, confirmed by `OV0 0x0206795E` `r3=8, r4=7`).
   - `+0x720..+0x73F` (`32` B): zero padding.
 - **Chip Icons & Element / Status Icons**:
-  - `CustomIconPal`: **`OV9 @ 0x022AC214`** (`32` B BGR555, copied via `OV0 0x0207CD90`).
+  - `CustomIconPal`: **`OV9 @ 0x022AC214`** (`32` B BGR555, OBJ transfer via `OV0 0x0207CD9C`).
+  - `OV0 0x0207CD84` transfers the two hand icon BG palettes from `OV9 0x022AC1D4/0x022AC1F4` to slots 13 and 14. Empty cells use the frame palette in slot 12. See [Custom window](notes/link-and-display.md#custom-window).
   - `ChipIcons`: **`OV9 @ 0x022AC234..0x022B0333`** (`130` × `128` B = `4` `4bpp` `8x8` tiles = `16x16`); copied by `OV0 0x02067BBC` into `0x020FFF14` (`10` slots = `0x500` B -> `0x06213600`). Standard Navi chips (`148..201`) share `0x022B0234`; PAs (`202..239`) share `0x022B02B4`.
   - `CustomPicOK` / `OK_Picked` / `ADD`: **`OV0 0x0207CDC8[0..2]`** -> palettes `0x022AA554, 0x022AAC74, 0x022AB394` (`32` B) and `56`-tile `64x56` artwork `0x022AA574, 0x022AAC94, 0x022AB3B4` (`0x700` B inside `OV9`).
   - [Element icons and code glyphs](notes/link-and-display.md#battle-ui): `OV0 @ 0x020961C4` for elements, `OV0 @ 0x02095AC4` for large codes and `OV210 @ 0x022B2534` for small codes.
