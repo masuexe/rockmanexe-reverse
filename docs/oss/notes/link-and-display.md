@@ -2,16 +2,25 @@
 
 Verified on B6XJ Japanese revision 0, 2026-12-13. Addresses below are Thumb code or data in OV0 unless specified. All overlay file numbers are physical OVT9 IDs. Resolve logical IDs through `gOverlayMap` first.
 
-## Turn 16 and MAX MODE
+## Turn 16 and FINAL MATCH (MAX MODE)
 
-`0x0206BFDE` tests mode (`+0x0F >= 9`) and turn (`+0x0C == 16`). Its three battle callers do not declare a draw. `0x0206723C` bypasses the next Custom selection, fills six bytes at `+0x78` with `0xFF` and calls `0x02067818`. `0x0206CB36` skips the normal gauge setup. `0x0206CC06` bypasses the addition to the gauge at `+0x3E`.
+`0x0206BFDE` tests mode (`+0x0F >= 9`) and turn (`+0x0C == 16`). Its three battle callers do not declare a draw. `0x0206723C` bypasses the next Custom selection without opening the Custom window, fills six bytes at `+0x78` with `0xFF` and calls `0x02067818`. `0x0206CB36` skips the normal Custom Gauge (`0x02069148`), chip-name HUD (`0x02069288`), and `+0x09 |= 2` (`0x0206C29C`) setup. `0x0206CC06` bypasses the addition to the gauge at `+0x3E`, keeping the gauge hidden and frozen at 0 for the rest of the match.
 
 The state transition determines the outcome.
 
-1. `0x0206CCD6` increments the turn. `0x0206CE6E` starts with the normal next state `8`, checks the same mode and turn at `0x0206CE84`, then writes `0x1C` to `+2` for turn 16.
+1. `0x0206CCD6` increments the turn (initialized to `1` at `0x0206B41E`). `0x0206CE6E` starts with the normal next state `8`, checks the same mode and turn at `0x0206CE84`, then writes `0x1C` to `+2` for turn 16.
 2. `0x0206CAE8` indexes `0x0208541C` by the byte at `+2`. Entry `+0x1C` is `0x0206CF01`. Its handler `0x0206CF00` dispatches on `+3` via `0x020854A8`. The five addresses are `0x0206CF14`, `0x0206CF28`, `0x0206D018`, `0x0206D03C` and `0x0206D068`.
-3. `0x0206CF28` waits on the fade, requests sound `0x117`, spawns an effect at each player, sets event flag `0x32` at `0x0206CF78`, and calls `0x0206CFA4` for both player objects. `0x0206ED54` forces Attack, Rapid and Charge to 5 under this flag or story flag `0x26`.
-4. After a 30-tick timer and the banner (`0x0206D026`, argument `0x0C`, sound `0x118`), the last handler writes `8` back to `+2` at `0x0206D082`. Combat resumes. No result code is set by the turn transition.
+3. `0x0206CF28` waits on the dim fade (`0x0C`, speed `4`), requests sound `0x117` (279), spawns `Fx00[0x0E]` (`0x0E` for P1, `0x8E` H-flipped for P2, with `[fx+0] = 0x0D` to run while paused; `OV9 0x021CFE5C` = sprite `0x00F7` anim `0`) at each player, sets event flag `0x32` at `0x0206CF78`, and calls `0x0206CFA4` for both player objects.
+4. `0x0206CFA4` resets each player object for FINAL MATCH:
+   - Sets both current HP (`obj+0x20`) and max HP (`obj+0x22`) to `400` (`0x0190`).
+   - Calls `0x0206F304(side)` to zero mercy flash (`+0x00`), barrier/stealth types & timers (`+0x0C`, `+0x0D`, `+0x22`, `+0x32`, `+0x34`), clear active Barrier/Aura (`0x0206EE86`), clear IronBody (`0x0206F226`, `obj+0x6C & 0x40`, palette restored to `0`/`4`), clear Drain (`0x0206F254`, `+0x36`, `obj+0x6C & 0x02`, despawns `+0x58`), and restore visibility (`obj+0x0 |= 2`).
+   - If `obj+0x6C & 0x20` (paralysis) is set, writes `1` to `obj+0x1C`.
+   - Clears `NaviData+0x08` (B-button chip override).
+   - Calls `0x0206F032(side)` to clear active PA/chip queues (`+0x20`, `+0x07`, `+0x60..+0x69`) and hide chip/PA banners.
+   - Calls `0x0206EEC6(side)` to despawn the per-side summon at `NaviData+0x50` and `0x02068EAC` to despawn all four placed-object slots at `[r10+0x74]` (RockCube, IceCube, Mine), marking each with `[obj+5]=1, [obj+0]|=4`.
+   - Fills six bytes at `gBattleState+0x78` and `NaviData+0x6A` with `0xFF` (empty chip hand). Panels and armor element (`obj+0x1A`) are left unchanged.
+5. `0x0206ED54` runs each tick in `Act00` and forces Attack (`+0x09`), Rapid (`+0x0A`) and Charge (`+0x0B`) to `5` under flag `0x32` or story flag `0x26` (EXE1 MegaMan: `ShotPow=6`, `Rapid=2f`, `Charge=655/f`; SS MegaMan: `ShotPow=6`, `Rapid=5f`, `Charge=2184/f`). In `Act00_HitHandlers[0]` (`0x0206EB08`), normal hits without status/knockback/IronBody check `final_damage < 10` at `0x0206EB74` (skipping both flinch and mercy flash when `< 10`); hits `>= 10` check `NaviData+0x0B == 5` at `0x0206EB78`, suppressing flinch while still granting 78-frame mercy flash (`0x4E`).
+6. After a 30-tick timer (`0x1E`), `0x0206D018` displays banner `0x0C` (`FINAL MATCH`, `0x022A9CB4`, 60-tick duration) and requests sound `0x118` (280). Once the banner finishes, `0x0206D03C` starts the undim fade (`0x0B`, speed `4`), and `0x0206D068` writes `8` back to `+2` at `0x0206D082` (entering `StartTurn` at `0x0206CB34`, which skips gauge/chip-HUD setup, waits 30 ticks, displays `BATTLE START!` banner `0x00`, and resumes fighting in state `0x0C`). No result code is set by the turn transition.
 
 ## Battle graphics
 
