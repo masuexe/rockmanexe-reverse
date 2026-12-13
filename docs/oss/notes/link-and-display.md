@@ -100,13 +100,39 @@ OV0 `0x0205E5F8` preserves registers around `0x020586B8`. It dispatches 2..29 to
 - `250..259` cover the SS buster, lock-on, charge and shield. `260..267` include SS slash and ClockMan. `275/276` are the ClockMan chime and motion. `279/280` are MAX MODE effect and logo.
 - A zero gate on a one-shot sample such as 110, 167, 181 or 280 lets the PCM finish. Entry 272 (`SE_EV_BLACKOUT`) is a silent ten-tick rest with volume zero.
 
-### Title and opening streams (B6XJ)
+### OSS title screen and Shooting Star streams (B6XJ)
 
-In `sound_data.sdat`, the corresponding `INFO` and `SYMB` records are in table 7, indexed by the sound ID. `SEQ[1]` (`s000`) has volume zero and is outside the dispatch range. Use `STRM[51]` for the menu title. `SEQ[2..29]` comprise `s001..s022` and the six extra sequences `BGM_WAXA`, `BGM_KANDO`, `BGM_BOSSMAE`, `BGM19KAKUSHI`, `BGM_BATTLE`, `BGM_BOSS` in that order.
+Verified 2026-12-13. The title screen plays **50**. OV3 `0x021A44D0` loads 50 into r0 and calls `0x021A4E8C`, which forwards to OV0 `0x0205E624`. This stores the BGM ID at `[r10+8]+0x19` and branches into RequestSound. The following call at `0x021A44D8` requests voice ID 550 separately. **51** retains the Star Force title symbol. Its rate, loop start and length match the first Star Force game's Shooting Star stream to within one sample (mono here, stereo there).
+
+In `sound_data.sdat`, the corresponding `INFO` and `SYMB` records are in table 7, indexed by the sound ID. `SEQ[1]` (`s000`) has volume zero and is outside the dispatch range. `SEQ[2..29]` comprise `s001..s022` and the six extra sequences `BGM_WAXA`, `BGM_KANDO`, `BGM_BOSSMAE`, `BGM19KAKUSHI`, `BGM_BATTLE`, `BGM_BOSS` in that order.
 
 | Sound ID | Symbol | Channels | Hz | Loop start | Samples per channel | Volume |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 50 | `STRM_BGM_OPENING` | 2 | 22767 | 489712 | 799268 | 60 |
 | 51 | `STRM_BGM01TITLE` | 1 | 26182 | 173736 | 1863837 | 110 |
 
-Both streams loop. Data starts at `0x68`. Each full block holds 512 bytes per channel and decodes to 1016 samples per channel. Each channel's block starts with a fresh four-byte IMA state. Decode low nibble first and do not emit the initial predictor as a sample. The final per-channel block is 350 bytes (692 samples) in the opening and 251 bytes (493 samples) in the title. The title's last nibble is padding. A continuous 80-second decode of each track crosses its loop point.
+Both streams loop. Data starts at `0x68`. Each full block holds 512 bytes per channel and decodes to 1016 samples per channel. Each channel's block starts with a fresh four-byte IMA state. Decode low nibble first and do not emit the initial predictor as a sample. The final per-channel block is 350 bytes (692 samples) in 50 and 251 bytes (493 samples) in 51. Stream 51's last nibble is padding. A continuous 80-second decode of each track crosses its loop point.
+
+### Music sequences in the two SDAT archives (B6XJ, verified 2026-12-13)
+
+In `sound_data.sdat`, SSEQ 23 (`s022`) uses `BANK_BGM_KIKAI`. It repeats one machine sample on note 60 with a finite repeat count of 64. The other audible main sequences are 2–22 and 24–29. Comparing the latter with the DS Star Force sequences identifies the following sources.
+
+| Main ID | Source game and SEQ ID | Music |
+| --- | --- | --- |
+| 24 | RR3 6 | Protectors of Peace |
+| 25 | RR3 31 (same composition as RR1 24) | Moving Scene |
+| 26 | RR3 27 | Battle Prelude |
+| 27 | RR1 19 | Space!? |
+| 28 | RR1 27 | Ride On |
+| 29 | RR2 28 | Wave Battle |
+
+OV1 uses its own local sequence IDs in `com/sound_data_dl.sdat`. The play routine at `0x0206877C` takes the ID in r1. The stage selector at `0x0206DBE8` requests 6 for the special match, otherwise 2 for stage values 0, 3 or 4 and 1 for the rest. The internal symbols can mislead here. The menu calls request 0 (e.g. `0x0206BB84`), while 1 is a battle track. Sequences 1 and 4 have identical SSEQ data and the same instrument bank, with INFO volumes 65 and 60 respectively.
+
+| Local ID | Symbol | Star Force source | Music |
+| --- | --- | --- | --- |
+| 0 | BGM_NEW01 | RR2 40 | Network |
+| 1, 4 | BGM_WIFI, BGM_CREDIT | RR2 38 | Sky-Hi Coliseum |
+| 2 | BGM_SKYWAV | RR2 35 | Sky Wave |
+| 3 | BGM_FANFARE | RR2 41 | Winner of Sky-Hi |
+| 5 | BGM02FMPLANET | RR1 2 | FM-ian Theme |
+| 6 | BGM_LASTBOSS | RR2 29 | Battle Against the Divine |

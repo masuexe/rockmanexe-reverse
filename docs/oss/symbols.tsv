@@ -39,6 +39,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0205CD80	B6XJ	fn	GetFormFlag	(u8 idx)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Reads Shooting Star / form switch event flags
 0x0205CE38	B6XJ	fn	IsSSSelected	(void)->u32	verified	docs/oss/notes/main-save.md	[OV0] Flag 9 or both flags 11 and 12 via TestEventFlag+0x400.
 0x0205E5F8	B6XJ	fn	RequestSound	(u16 id)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Register-preserving wrapper of 0x020586B8 used for battle cues.
+0x0205E624	B6XJ	fn	RequestAreaBgm	(u16 id)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Store the BGM byte at [r10+8]+0x19 and enter RequestSound at 0x0205E5FA. OV3 requests 50 for the title.
 0x0205E720	B6XJ	fn	BindBattleStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x0C] (gBattleState 0x020B42BC) into [0x02102F74]
 0x0205E88C	B6XJ	fn	BindSubmenuStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x70] (0x02024B9C) into [0x02102F74]
 0x0205EA84	B6XJ	fn	ShellSort	(void* arr, u32 n, ...)->void	verified	docs/oss/rom-map.md	[OV0] Knuth 3h+1 ShellSort preserving r10
@@ -60,6 +61,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020680C4	B6XJ	fn	CustomCopyCode	(u8 code)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Copy large code from 0x02095AC4 + 64*code.
 0x020681E4	B6XJ	fn	CustomCanSelectChip	(u8 slot)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Validates chip compatibility including wildcard code 0x1B (*)
 0x02068284	B6XJ	fn	CustomAnimateEmblem	r5=CustomState*	verified	docs/oss/notes/link-and-display.md	[OV0] Advances the emblem step before selecting one of four 2x3 maps.
+0x0206877C	B6XJ	fn	StarColosseumPlayBgm	(self, seq, arg2, force)	verified	docs/oss/notes/link-and-display.md	[OV1] Play a local sound_data_dl.sdat sequence in r1. Stage selection requests 6, 2 or 1.
 0x02068EAC	B6XJ	fn	DespawnAllPlacedFieldObjects	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Despawns all 4-slot placed field objects ([r10+0x74]: cubes/mines) with [obj+5]=1, [obj+0]|=4 and zeroes slots
 0x0206918C	B6XJ	fn	DrawCustomGauge	(r5=HUD)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws the full row from 0x3F80, incrementing HUD +6 before the 7/9 tick split
 0x0206B1C8	B6XJ	fn	TestChipSortBit8	(u16 chip_id)->u32	verified	docs/oss/rom-map.md	[OV0] Calls GetChipData and returns (ChipEntry[+0x0B] & 1)
