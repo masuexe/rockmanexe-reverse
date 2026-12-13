@@ -96,6 +96,17 @@ At battle start:
 - **Gauge-Modifying Chips**:
   - `FstGauge` (`ID 119`) and `SloGauge` (`ID 118`) route through `dim_jt[26]` (`0x08099DA4`), reading rate table `0x08099E54` (`AREE`): **`SloGauge` sets `[gBattleState+0x12] = 0x10` (`16`/f → `1024`f)** and **`FstGauge` sets `[gBattleState+0x12] = 0x40` (`64`/f → `256`f)** vs base `0x20` (`32`/f → `512`f). `FullCust` does not exist in EXE1.
 
+### Custom Gauge display
+
+Verified 2026-12-13 on AREE (`0x0801567C`) and AREJ (`0x08015600`). The HUD draws 0 pixels for a zero counter and `(counter >> 7) + 1` otherwise. At 128 pixels (`counter >= 0x3F80`) it switches to the full row and requests SFX `0xC8` once if HUD byte +7 was armed by a partial or empty draw. At normal speed this threshold precedes the input flag at `0x4000` by four increments.
+
+On each full draw, the HUD increments byte +6 before testing its low nibble. It writes all 16 cells together at (7, 1) on BG3. The six cells on each side and the four center cells of “L or R” always come from the same row.
+
+| Low nibble | AREE row | AREJ row | Side entry | Center entries |
+| --- | --- | --- | --- | --- |
+| 0–6 | `0x08015704` | `0x08015688` | `0xA22B` | `0xA22C..0xA22F` |
+| 7–15 | `0x08015724` | `0x080156A8` | `0xA223` | `0xA230..0xA233` |
+
 ---
 
 ## 3. Chip Selection Rules, Cursor & `ADD` State Machine

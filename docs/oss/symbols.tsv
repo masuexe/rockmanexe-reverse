@@ -61,6 +61,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020681E4	B6XJ	fn	CustomCanSelectChip	(u8 slot)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Validates chip compatibility including wildcard code 0x1B (*)
 0x02068284	B6XJ	fn	CustomAnimateEmblem	r5=CustomState*	verified	docs/oss/notes/link-and-display.md	[OV0] Advances the emblem step before selecting one of four 2x3 maps.
 0x02068EAC	B6XJ	fn	DespawnAllPlacedFieldObjects	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Despawns all 4-slot placed field objects ([r10+0x74]: cubes/mines) with [obj+5]=1, [obj+0]|=4 and zeroes slots
+0x0206918C	B6XJ	fn	DrawCustomGauge	(r5=HUD)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws the full row from 0x3F80, incrementing HUD +6 before the 7/9 tick split
 0x0206B1C8	B6XJ	fn	TestChipSortBit8	(u16 chip_id)->u32	verified	docs/oss/rom-map.md	[OV0] Calls GetChipData and returns (ChipEntry[+0x0B] & 1)
 0x0206B2F8	B6XJ	fn	StageFieldTilesLoader	(u8 stage_id)->void	verified	docs/oss/extract-map.md	[OV0] Loads OV239..246 via 0x02082BF4 and applies 12-B transfers from StageFieldTiles (0x02082B1C)
 0x0206B53A	B6XJ	fn	InstallBattleBackgroundAnimations	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Dispatch animation handlers for BG index at [r10+8]+0x0B.
@@ -116,6 +117,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0207CF94	B6XJ	table	CustomCanFleeThresh	u8[4]	verified	docs/oss/diff-vs-exe1.md	[OV0] Escape probability thresholds [255, 229, 153, 76] indexed by attempt/level tier
 0x0207CFAC	B6XJ	table	CustomEmblemSteps	u8[16]	verified	docs/oss/notes/link-and-display.md	[OV0] Step to map index for the emblem during selection.
 0x0207CFEC	B6XJ	table	CustomEmblemMaps	ptr[4]	verified	docs/oss/notes/link-and-display.md	[OV0] Pointers to four maps of the 18 emblem tiles. Map 2 mirrors map 0.
+0x0207D154	B6XJ	table	CustomGaugeFullRows	u16[2][16]	verified	docs/oss/notes/link-and-display.md	[OV0] Two complete gauge rows including the four center L or R cells
 0x0207D1FC	B6XJ	table	gAttackJumpTable	void*[98]	verified	docs/oss/rom-map.md	[OV0] Pool 2 Attack jump table ([0]=0x021A8521 in OV9/OV8)
 0x02082B1C	B6XJ	table	StageFieldTiles	DmaDesc[18]*12B	verified	docs/oss/notes/link-and-display.md	[OV0] Stage field tile DMA descriptors referencing OV239..246 at 0x022B49E0
 0x02082BF4	B6XJ	table	StageOverlayTable	u32[18]	verified	docs/oss/notes/link-and-display.md	[OV0] Logical overlay IDs (747..754 -> OVT9 239..246) per battle stage

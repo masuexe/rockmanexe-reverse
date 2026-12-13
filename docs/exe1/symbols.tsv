@@ -262,6 +262,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801323C	AREE	data	BgBattleTable	BgEntry[17]	verified	docs/exe1/extract-map.md	17 x 12 B battle BG descriptors {gfx_desc, pal, map_desc}
 0x08013934	AREJ	data	TextOpcodeDrawTable	u32[25]	verified	docs/exe1/extract-map.md	TextSys 0xE7..0xFF opcode handler table ([0x080138F4])
 0x080139B0	AREE	data	TextOpcodeDrawTable	u32[25]	verified	docs/exe1/extract-map.md	TextSys 0xE7..0xFF opcode handler table ([0x08013970])
+0x08015600	AREJ	fn	DrawCustomGauge	(r5=HUD)->void	verified	docs/exe1/notes/custom-add-and-pa.md	Draws the full row from 0x3F80, incrementing HUD +6 before the 7/9 tick split
+0x0801567C	AREE	fn	DrawCustomGauge	(r5=HUD)->void	verified	docs/exe1/notes/custom-add-and-pa.md	Draws the full row from 0x3F80, incrementing HUD +6 before the 7/9 tick split
+0x08015688	AREJ	table	CustomGaugeFullRows	u16[2][16]	verified	docs/exe1/notes/custom-add-and-pa.md	Two complete gauge rows including the four center L or R cells
+0x08015704	AREE	table	CustomGaugeFullRows	u16[2][16]	verified	docs/exe1/notes/custom-add-and-pa.md	Two complete gauge rows including the four center L or R cells
 0x08015784	AREJ	fn	DimRestoreBattleHUD	(void)->void	verified	docs/exe1/chips.md	Restores battle HUD/border palettes after a dimming sequence ends
 0x0801579C	AREJ	fn	DimDarkenBattleHUD	(void)->void	verified	docs/exe1/chips.md	Darkens battle HUD/border palettes at the start of a dimming sequence
 0x08015800	AREE	fn	DimRestoreBattleHUD	(void)->void	verified	docs/exe1/chips.md	Restores battle HUD/border palettes after a dimming sequence ends
