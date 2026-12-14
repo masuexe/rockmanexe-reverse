@@ -131,8 +131,9 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
   read: [notes/souls.md](notes/souls.md).
 - Record `0x185` (イワ1) matches `0x183` (ガッツマシンガン) except the picture and palette:
   [notes/iwa1.md](notes/iwa1.md). No instruction loads the id.
-- The folder editor's message text. The limits, the five-chip hand and the battle's copy of the folder
-  are read: [notes/folder.md](notes/folder.md). A folder is 30 halfwords. With flag `0x1E30` clear the battle
+- The folder editor's limit messages are read: [notes/folder-messages.md](notes/folder-messages.md).
+  The limits, the five-chip hand and the battle's copy of the folder are read:
+  [notes/folder.md](notes/folder.md). A folder is 30 halfwords. With flag `0x1E30` clear the battle
   copies `[r10+0x74] + navi*0x3C`; with it set, `[r10+0x4C] + [[r10+0x40]+2]*0x3C`. A slot of 0 is copied too.
   How many copies the editor accepts is the class at record `+0x08` (3, then 1, 1, 0, 0), not `+0x1E`.
 - The rest of the battle core (navis.md, section 4). The command kind at operation-state `+7` is copied

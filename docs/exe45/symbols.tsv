@@ -83,10 +83,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index
+0x0803C5A4	BR4J	fn	LoadFolderText	(void)	verified	docs/exe45/notes/folder-messages.md	LZ77-decompresses the current navi's folder-text archive to 0x0202BA7C
+0x0803C5BC	BR4J	table	gNaviFolderText	23 pointers	verified	docs/exe45/notes/folder-messages.md	Per-navi LZ77 archives of folder messages; navis 0, 13 and 14 share 0x086E1068
 0x0803C944	BR4J	fn	FolderSpare	r0=n -> bool	verified	docs/exe45/notes/folder.md	1 unless the pack can spare n past 21 folders of 30
 0x0803E634	BR4J	fn	FolderOpenList	r5=screen	verified	docs/exe45/notes/folder.md	Loads the 30 folder slots into 0x02024000 and takes each from the pack
 0x0803EEE0	BR4J	fn	FolderCanPlace	r0=key, r1=id, r2=replaced	verified	docs/exe45/notes/folder.md	Class limits 3,1,1,0,0; class 1 group 5; class 2 group 1
 0x0803EF98	BR4J	data	gFolderCopyLimit	u8[5]	verified	docs/exe45/notes/folder.md	Per-class copy limits 3, 1, 1, 0, 0
+0x0803EFA4	BR4J	fn	ShowFolderLimit	r0=which, r2=class	verified	docs/exe45/notes/folder-messages.md	Opens message 0x47, 0x46 or 0x49, plus the class when r0 is not 1
 0x0803F058	BR4J	fn	GetNaviFolder	-> folder*	verified	docs/exe45/notes/folder.md	[r10+0x74] + current navi*0x3C, 30 packed halfwords
 0x08043FF0	BR4J	fn	SetupScreen18	r5=screen	verified	docs/exe45/notes/flag-1e30.md	Scene byte 0x18: dispatches on [r5+1] through 0x08044004, and its states 0x0C, 0x10 and 0x14 write flag 0x1E30
 0x080446D0	BR4J	fn	LeaveScreenClear0x1E30	r5=screen	verified	docs/exe45/notes/flag-1e30.md	Clears flag 0x1E30, then branches on flag 0x1E1E
