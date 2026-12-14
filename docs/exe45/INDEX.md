@@ -49,6 +49,8 @@ Target ROM:
     giga 1; one archive a navi, decompressed to `0x0202BA7C`)
 19. **Operated mode behaviours**: [notes/mode-behaviours.md](notes/mode-behaviours.md) (`+0xB` 0 to 3 runs
     Cannon, Cannon Ball, Sword and Final Gun while that chip or an empty hand is pending)
+20. **Battle type**: [notes/battle-type.md](notes/battle-type.md) (`[[r10+0x18]+0xF]`, from the launch
+    record's `+4` when the actor's `+0xB` is `0xFF`; `0x46` on 96 records, `0x47` on 98 and 99)
 
 ## Regenerating the tables
 
