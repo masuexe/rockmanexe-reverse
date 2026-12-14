@@ -101,6 +101,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08026104	BR4J	fn	ChipUseCounter	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x06: counter and guard chips
 0x0802613C	BR4J	fn	ChipUseRecovery	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x07: sets the result when actor +0x24 is not above +0x26 divided by 10
 0x08026168	BR4J	fn	ChipUseMole	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x08: mole chips, steps forward from the object's column and row
+0x08026292	BR4J	fn	ChipUseFinish	r7=slot	verified	docs/exe45/notes/chip-use.md	Second routine of categories 0x09, 0x10, 0x14 and 0x28: sets the result to 1
 0x08026314	BR4J	fn	ChipUseWide	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0A: wide, circle and fang chips, placed against the actor's column and row
 0x08026C4A	BR4J	fn	CountSidePanels	r0=side -> count	verified	docs/exe45/notes/chip-use.md	Counts panels: side 0 those without bit 0x20, side 1 those with it
 0x08027B72	BR4J	fn	MagboltAim	r0=column, r1=row, r2,r3=words -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Searches the object's row for a column and returns that pair
