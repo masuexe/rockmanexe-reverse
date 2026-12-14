@@ -43,6 +43,8 @@ Target ROM:
     mode battles EXE4)
 16. **Gauge adds and command kind `+7`**: [notes/gauge-and-kind.md](notes/gauge-and-kind.md) (`0x08024B04`
     adds and stops at `0x4000`; the kind byte is copied from `0x0203C805` when a header word is `0x1A2B3C4D`)
+17. **The six bulletin boards**: [notes/bbs.md](notes/bbs.md) (LZ77 list and posts at `0x0804B380`; text command
+    `0xFB` subcommand 4 opens scene `0x20`)
 
 ## Regenerating the tables
 

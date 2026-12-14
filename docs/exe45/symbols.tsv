@@ -95,6 +95,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080448BC	BR4J	fn	ShowNaviText	r0 = message id	verified	docs/exe45/notes/link-messages.md	Shows message id from the archive at 0x02024000
 0x080448C8	BR4J	fn	DecompressNaviText	(void)	verified	docs/exe45/notes/link-messages.md	LZ77-decompresses gNaviTextArchives[current navi] to 0x02024000
 0x080448E0	BR4J	table	gNaviTextArchives	23 pointers	verified	docs/exe45/notes/link-messages.md	Per-navi LZ77 text archives; navis 0, 13 and 14 share 0x086F56B8
+0x0804B2A8	BR4J	table	gBoardRecords	6 x 0x24	verified	docs/exe45/notes/bbs.md	Per-board record: the two RAM destinations, a flag base at +0x0C
+0x0804B380	BR4J	table	gBoardArchives	6 x 8	verified	docs/exe45/notes/bbs.md	Six bulletin boards: LZ77 list, then LZ77 posts
+0x0804B3B0	BR4J	fn	OpenBoard	r0=index	verified	docs/exe45/notes/bbs.md	Stores the board index at 0x0200FCB0+4 and the record at +0x1C
+0x0804B7FC	BR4J	fn	LoadBoardText	(void)	verified	docs/exe45/notes/bbs.md	LZ77-decompresses the selected board's list to 0x0202E000 and its posts to 0x02032000
 0x0804E654	BR4J	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name from its archive through 0x0804E7F0
 0x0804FB4C	BR4J	fn	OpenTextString	r0 = archive, r1 = id	verified	docs/exe45/notes/link-messages.md	String is archive plus the halfword at archive + id*2
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
