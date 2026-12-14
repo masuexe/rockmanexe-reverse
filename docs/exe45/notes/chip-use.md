@@ -153,6 +153,14 @@ Category `0x29` (`0x08027608`) is ガッツマン, ガッツマンSP and ガッ�
 
 Category `0x2A` (`0x080276B4`) is ブルース, ブルースSP and ブルースDS, both category bytes. `0x0800A85C` counts a panel whose word has `0x04000000` on side 0 or `0x08000000` on side 1. One such panel, stepped one column back, makes `0x0800A708` nonzero with `0x10` and `0x0F800000`: the routine stores 4 at `+0x00` and returns. That offset is `ChipUseAdvance`. None stores 0 at both result bytes, calls `0x0800FF70`, then `0x0800CBE0` and `0x0800D57A`.
 
+Category `0x2B` (`0x08027758`) is ナンバーマン, ナンバーマンSP and ナンバーマンDS, both category bytes. An object word of 0 fails. Otherwise each of `(1,-1) (1,0) (1,1) (0,1) (-1,1) (-1,0) (-1,-1) (0,-1)` is added to the object's column and row with no side step. That cell must make `0x0800A708` nonzero with `0x10` and `0x0F800000`. The cell three columns back from it, the negated side step times 3, must make `0x0800A708` nonzero with the `0x0800CF28` words. One such backed-up cell is chosen with `0x08001392`.
+
+Category `0x2C` (`0x08027848`) is アクアマン, アクアマンSP and アクアマンDS, both category bytes. An object word of 0 fails. Otherwise the cell three columns back from the object must pass `0x0800A708` twice, first with the `0x0800CF28` words and then with `0x10` and `0x0F800000`. The cell two columns back must pass it with the `0x0800CF28` words. The returned cell is the one three columns back.
+
+Category `0x2D` (`0x080278F8`) is ケンドーマン, ケンドーマンSP and ケンドーマンDS, both category bytes. It walks backward from one column behind the object, the same way `0x0800FFBC` does with a count of 0. Side 0's mask is `0x05800000` and side 1's is `0x0A800000`. It chooses a cell from before the first panel whose word has that mask.
+
+A choice in these three stores 4 at `+0x00`. None stores 0 at `+0x02` and `+0x03`. ナンバーマン and アクアマン then call `0x0800F4CA` and `0x0800FF70`. ケンドーマン calls `0x0800F4CA` and `0x0800FF70` as well. All three then call `0x0800CBE0` and `0x0800D57A`.
+
 ### Cannon's two categories
 
 Category `0x01` is キャノン's `+0x0D`, so it runs while the flag is set. Its first routine (`0x08025F5C`) takes the pair `0x0800CF28` returns and bytes `+0x12` and `+0x13` of the object at slot `+0x08`, and calls `0x0800FFBC`. A zero result calls `0x0800F4CA`, stores 0 at both `+0x02` and `+0x03`, and calls `0x0800FF70`. A nonzero result stores 4 at slot `+0x00`. Either way the routine then calls `0x0800CBE0` and `0x0800D57A`.
