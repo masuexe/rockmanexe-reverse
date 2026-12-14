@@ -109,6 +109,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801F5FE	BR4J	fn	RecordStep10	r5=0x02035290	verified	docs/exe45/notes/chip-use.md	At word +0x44 value 0x18, stores 0x14 at byte +2
 0x0801F638	BR4J	fn	RecordStep14	r5=0x02035290	verified	docs/exe45/notes/chip-use.md	At word +0x44 value 0x60, stores 0x18 at byte +2
 0x0801F6E8	BR4J	fn	AdvanceRecord35290	r5=0x02035290	verified	docs/exe45/notes/chip-use.md	Stores the word 8 unless word +0x50 is 0x10, which stores 0x18 at byte +1 instead
+0x0801F7D4	BR4J	fn	RecordStringBase	r0=halfword -> base	verified	docs/exe45/notes/chip-use.md	Low 9 bits at or below 0xFF select 0x08765190; a larger value selects 0x08765B18 with the low 8 bits
 0x0801F7F8	BR4J	fn	CheckProgramAdvance	(r5=custom_screen)->int	verified	docs/exe45/rom-map.md	1 and the advance chip written when a recipe of the lists is met from a start of the selection, else 0
 0x0801F8DA	BR4J	fn	ProgramAdvanceCodeRunTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	count copies of the recipe's chip with codes rising by one from this start; one * among them is accepted
 0x0801F922	BR4J	fn	ProgramAdvanceSequenceTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	The recipe's chips in order from this start, whatever their codes
@@ -239,6 +240,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081EE700	BR4J	data	IwramOverlaySource	0x1874	verified	docs/exe45/rom-map.md	Copied to IWRAM 0x03005800 by the boot code; EXE4's overlay with 0xA8 more bytes inside
 0x081EE994	BR4J	fn	WriteTilePairs	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03005A94. Writes a rectangle of halfwords, skipping a column or row of 0x20 or more
 0x081EF2D8	BR4J	fn	ActorNextRoutine	r5=actor or actor plus a 16-byte multiple	verified	docs/exe45/notes/chip-use.md	Writes actor +1 and +2 from the block at +0x18, using +0 when +3 lacks bit 0x80
+0x081EF724	BR4J	fn	DrawRecordString	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03006824. Draws the string at r0 into 0x0203CA00 and copies it to the address saved in r3
 0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records
 0x08778A7A	BR4J	table	gNaviNames	23 strings	verified	docs/exe45/navis.md	The navis' names, one byte a glyph and ended by 0xE5: ids 0 to 22; 13 and 14 are XXXX
