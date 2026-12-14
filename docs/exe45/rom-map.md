@@ -80,8 +80,8 @@ without having been looked at in `BR4J` itself. What was not read is listed last
 - **`TestEventFlag` (`0x080287B2`)**: its flag's number is its first argument over its second
   (`0x1E << 8 | 0x30` is `0x1E30`). The byte at `[[r10+0x48] + (number >> 3)]` is tested against
   `0x80 >> (number & 7)`, and the flags are the result. `r10` leads to the game's tables: `[r10+0x48]` is the flag
-  array, and `[r10+0x18]` a state struct (`CheckProgramAdvance` reads its `+0xD` at `0x0801F864`). Where `r10`
-  points was not read.
+  array, and `[r10+0x18]` a state struct (`CheckProgramAdvance` reads its `+0xD` at `0x0801F864`). `r10`
+  is one of the 32 addresses at `0x08000628`: [notes/r10.md](notes/r10.md).
 - **The flag's setters (`0x0802871E`, `0x0802874E`, `0x080287AE`)**: each takes a bank and an index, joins them as
   `TestEventFlag` numbers them, and falls into the routine that tests or changes the flag: `0x080287AE` into
   `TestEventFlag`, `0x0802871E` and `0x0802874E` into the ones at `0x08028722` and `0x08028752`, which set and

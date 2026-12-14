@@ -65,6 +65,8 @@ Target ROM:
     one per code, taken from a counter at `0x0200C6E0` that starts at `0x7FFF`)
 26. **Hand slot bonus**: [notes/hand-bonus.md](notes/hand-bonus.md) (operation-state `+0x36` is the actor's
     `+5` added up, then copied into a new hand slot when the chip's `+0x09` has bit `0x02`)
+27. **Root pointer**: [notes/r10.md](notes/r10.md) (`r10` is one of 32 addresses at `0x08000628`; index `0x1F` is
+    `0x02017D00`)
 
 ## Regenerating the tables
 
