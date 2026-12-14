@@ -135,6 +135,12 @@ Category `0x1C` (`0x08026DD0`) is ホーリーパネル, both category bytes. It
 
 Category `0x1E` (`0x08026ED0`) is プロペラボム1–3, both category bytes. A row is kept when none of its six panel words has a bit of `0x0F880080`. On a kept row, `0x0800A96A` saves each column for which `0x0800A708` returns nonzero with the `0x0800CF28` words. A saved cell is chosen with `0x08001392` and stores 4 at `+0x00`. None takes the same fail calls, then `0x0800CBE0` and `0x0800D57A`.
 
+Category `0x20` (`0x08026FD8`) is メタルギア1–3, both category bytes. For each row, `0x0800AA0A` walks forward from column 1 on side 0 and column 6 on side 1. Side 0's words are `0x20` and `0`. Side 1's are `0` and `0x20`. A column it returns is kept when `0x0800A708` of that cell with `0x10` and `0x0F800000` is nonzero, and `0x0800A96A` then saves columns on that row with the `0x0800CF28` words. A saved cell stores 4 at `+0x00`. None stores 0 at `+0x02` and `+0x03` and calls `0x0800FF70`. The routine then calls `0x0800CBE0` and `0x0800D57A`.
+
+Category `0x21` (`0x080270A8`) is パネルシュート1–3, both category bytes. It counts panels with the `0x0800CF28` words and steps each column forward. The cell is kept when it is on the field, panel byte `+1` equals the side, the word at `+4` has bit `0x10` and lacks `0x0F800000`, and a further panel in that direction has `0x04000000` on side 0 or `0x08000000` on side 1. The kept cell is the counted panel. A choice stores 4 at `+0x00`. None takes the same fail calls, then `0x0800CBE0` and `0x0800D57A`.
+
+Category `0x22` (`0x080271C8`) is アクアアッパー1–3, both category bytes. `0x0800A85C` counts a panel that has every bit of the first word and no bit of the second. Side 0 uses `0x04000060` and `0`. Side 1 uses `0x08000040` and `0x20`. A nonzero count stores 4 at `+0x00` and returns. The routine at that offset is `ChipUseAdvance`. Zero stores 0 at `+0x02` and `+0x03`, calls `0x0800FF70`, then `0x0800CBE0` and `0x0800D57A`.
+
 ### Cannon's two categories
 
 Category `0x01` is キャノン's `+0x0D`, so it runs while the flag is set. Its first routine (`0x08025F5C`) takes the pair `0x0800CF28` returns and bytes `+0x12` and `+0x13` of the object at slot `+0x08`, and calls `0x0800FFBC`. A zero result calls `0x0800F4CA`, stores 0 at both `+0x02` and `+0x03`, and calls `0x0800FF70`. A nonzero result stores 4 at slot `+0x00`. Either way the routine then calls `0x0800CBE0` and `0x0800D57A`.

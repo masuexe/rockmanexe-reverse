@@ -121,6 +121,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08026C4A	BR4J	fn	CountSidePanels	r0=side -> count	verified	docs/exe45/notes/chip-use.md	Counts panels: side 0 those without bit 0x20, side 1 those with it
 0x08026DD0	BR4J	fn	ChipUseHolyPanel	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x1C: a counted panel whose forward cell is owned by the side and is not byte 9
 0x08026ED0	BR4J	fn	ChipUsePropeller	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x1E: a column on a row whose panels all lack 0x0F880080
+0x08026FD8	BR4J	fn	ChipUseMetalGear	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x20: a column on a row whose forward search from the back column passes both tests
+0x080270A8	BR4J	fn	ChipUsePanelShot	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x21: a counted panel whose forward cell is owned, has bit 0x10, and lacks 0x0F800000
+0x080271C8	BR4J	fn	ChipUseAquaUpper	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x22: a panel with 0x04000060 on side 0, or 0x08000040 and without 0x20 on side 1
 0x080274C8	BR4J	fn	ChipUseDarkLine	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x28: a column on a row with no byte 0x0B, else a row that is not all 0x0B
 0x08027B72	BR4J	fn	MagboltAim	r0=column, r1=row, r2,r3=words -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Searches the object's row for a column and returns that pair
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
