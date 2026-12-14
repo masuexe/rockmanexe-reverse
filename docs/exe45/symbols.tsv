@@ -48,6 +48,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800B50C	BR4J	fn	SumBlockHalfwordsHalved	r5=actor	verified	docs/exe45/notes/chip-use.md	Sums (value+1)>>1 of the five halfwords into +0x28
 0x0800B540	BR4J	fn	ActorSide	r5=actor -> side	verified	docs/exe45/notes/chip-use.md	Returns the byte at actor +0x16
 0x0800B8C6	BR4J	fn	BlockClearDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears block halfwords +0x28 through +0x36 and bits 0x1FE of +0x68
+0x0800BED0	BR4J	fn	CopyParentHalf	-	verified	docs/exe45/notes/chip-use.md	Copies RecordParent's halfword +0x24 to game-state halfword +0x34 when the actor is nonzero
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
