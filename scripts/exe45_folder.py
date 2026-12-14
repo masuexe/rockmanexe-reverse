@@ -342,7 +342,8 @@ do not pass this compare.
 `GetOperationState(side)+0x60+id`; otherwise it is the byte at `0x020001B0+id`. The
 routine adds one when the byte is below the cap and returns how many uses remain after
 that add. At the cap it returns `0xFF` and does not add. What `[[r10+0x18]+0xF]` is is
-docs/exe45/notes/battle-type.md. What clears the counter was not read. `0x08024DC0` calls `CountChipUse` at `0x08024E5C`
+docs/exe45/notes/battle-type.md. What clears the counter is docs/exe45/notes/use-counts.md.
+`0x08024DC0` calls `CountChipUse` at `0x08024E5C`
 and `0x08024EE4` and leaves the confirm when the result is `0xFF`.
 
 `0x08024544` does the same compare itself, at `0x080245F8` and again at `0x08024676`,
@@ -425,7 +426,7 @@ treated as 30 chips there.
   that side's key word: docs/exe45/notes/side-keys.md.
 - `0x0802515C` is the controller-3 accept: docs/exe45/notes/controller3-queue.md. What fills
   its three halfwords and the `0x1E` list was not read.
-- What clears the use counts kept at operation-state `+0x60`. `0x08024B4E` does not.
+- What clears the use counts is docs/exe45/notes/use-counts.md. `0x08024B4E` does not.
 """
     # The prose above is the note. check() is what keeps it honest; a fact added here
     # has to be asserted there in the same change.
