@@ -29,6 +29,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08009122	BR4J	fn	InstallController3Lists	(void)	verified	docs/exe45/notes/controller3-queue.md	Copies side 0 from 0x0203C804 and side 1 from 0x0203C904
 0x0800A708	BR4J	fn	PanelWordAccept	r0=column, r1=row, r2=require, r3=exclude -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when the panel word is nonzero, lacks every exclude bit, and has every require bit
 0x0800B3C0	BR4J	fn	ActorPlace	r5=actor	verified	docs/exe45/notes/chip-use.md	Stores column*0x28 and row*0x18, shifted and biased, at actor +0x34 and +0x38
+0x0800B3EE	BR4J	fn	ActorSubHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Subtracts r0 from actor +0x24 and clamps the result at 0
+0x0800B454	BR4J	fn	ActorAddHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to actor +0x24 and clamps the result at +0x26
 0x0800B540	BR4J	fn	ActorSide	r5=actor -> side	verified	docs/exe45/notes/chip-use.md	Returns the byte at actor +0x16
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
