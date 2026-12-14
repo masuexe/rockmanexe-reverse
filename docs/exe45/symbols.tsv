@@ -13,6 +13,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
 0x080080F4	BR4J	fn	CopyBattleFolder	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 clear: copy [r10+0x74]+navi*0x3C to 0x0203DB40, then maybe shuffle
 0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
+0x08008532	BR4J	fn	GetBattleType	(void)->u8	verified	docs/exe45/notes/battle-type.md	Returns [[r10+0x18]+0xF], the battle type written at 0x08008014
 0x08008C30	BR4J	table	gNaviSoundA	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C1E
 0x08008C5C	BR4J	table	gNaviSoundB	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C48
 0x080090D0	BR4J	fn	CopyCommandKind	(void)	verified	docs/exe45/notes/gauge-and-kind.md	Copies header bytes at 0x0203C804 into op-state +6 and +7

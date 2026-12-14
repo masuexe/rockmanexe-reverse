@@ -341,8 +341,8 @@ do not pass this compare.
 `[[r10+0x18]+0xF]` is `0x46` or more the counter is the byte at
 `GetOperationState(side)+0x60+id`; otherwise it is the byte at `0x020001B0+id`. The
 routine adds one when the byte is below the cap and returns how many uses remain after
-that add. At the cap it returns `0xFF` and does not add. What `[[r10+0x18]+0xF]` is, and
-what clears the counter, was not read. `0x08024DC0` calls `CountChipUse` at `0x08024E5C`
+that add. At the cap it returns `0xFF` and does not add. What `[[r10+0x18]+0xF]` is is
+docs/exe45/notes/battle-type.md. What clears the counter was not read. `0x08024DC0` calls `CountChipUse` at `0x08024E5C`
 and `0x08024EE4` and leaves the confirm when the result is `0xFF`.
 
 `0x08024544` does the same compare itself, at `0x080245F8` and again at `0x08024676`,
@@ -420,8 +420,9 @@ treated as 30 chips there.
 - The text of messages `0x47+class` and `0x49+class` is docs/exe45/notes/folder-messages.md.
   `0x0803C5A4` decompresses one archive a navi into `0x0202BA7C`.
 - The gauge's other adders are docs/exe45/notes/gauge-and-kind.md. The command flag byte is one of them.
-- What `[[r10+0x18]+0xF]` is, past it choosing the use-counter base and the battle folder,
-  and what the halfword bit `0x200` from `0x08007EB4` is.
+- `[[r10+0x18]+0xF]` is the battle type: docs/exe45/notes/battle-type.md. It chooses the
+  use-counter base and the battle folder. What the halfword bit `0x200` from `0x08007EB4` is
+  was not read.
 - `0x0802515C`, past the branch that spends the gauge.
 - What clears the use counts kept at operation-state `+0x60`. `0x08024B4E` does not.
 """
