@@ -39,7 +39,7 @@ Three `bl`s reach `DispatchChipUse`.
 
 **A list, 33 categories.** The routine is six instructions. The byte at slot `+0x00` is an offset into the category's own pointer list, and that word is called. The second routine is `ChipUseAdvance` (`0x08025F18`), except in five categories. `0x09`, `0x10`, `0x14` and `0x28` name `0x08026292`, `0x080268B4`, `0x08026B36` and `0x08027502` instead. Category `0x0E` has four routines (`0x080266FC`, `0x0802672E`, `0x0802679E`, `ChipUseAdvance`).
 
-`ChipUseAdvance` stores 0 at `+0x02`, calls `0x08025E3C` with the word at `+0x08`, and stores 1 at `+0x03` when that call returns nonzero. `0x08025E3C` calls `0x080139EE` and tests the result against `0x20A`; the rest of it was not read.
+`ChipUseAdvance` stores 0 at `+0x02` and calls `0x08025E3C` with the word at `+0x08`. That routine puts the word in `r5` and returns 1 when `[[r5 + 0x54] + 0x64]` (`0x080139EE`) has none of the bits `0x02`, `0x08` and `0x200` set. Any of those bits makes it return 0. A 1 stores 1 at slot `+0x03` and returns. A 0 calls `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`, and does not write `+0x03`.
 
 **Immediate, category `0x05` (`0x080260F8`).** It stores 0 at `+0x02` and 1 at `+0x03` and returns. 39 records whose two category bytes are equal name this category, among them ステルスマイン, パネルスチール, エリアスチール, ヘビーゲージ, クイックゲージ, the three デスマッチ, ブラインド, アタック+10, ナビ+20, the three サーチボム, サンクチュアリ and フルカスタム.
 
