@@ -35,6 +35,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08008D78	BR4J	fn	HandChipCheck	-	verified	docs/exe45/notes/chip-use.md	Returns 6 when the selected hand chip's NaviStats byte +0x13 or +0x14 is 6 and the byte at 0x02035658 is lower
 0x080090D0	BR4J	fn	CopyCommandKind	(void)	verified	docs/exe45/notes/gauge-and-kind.md	Copies header bytes at 0x0203C804 into op-state +6 and +7
 0x08009122	BR4J	fn	InstallController3Lists	(void)	verified	docs/exe45/notes/controller3-queue.md	Copies side 0 from 0x0203C804 and side 1 from 0x0203C904
+0x0800992E	BR4J	fn	StoreAttackResult	r0=side r2=actor	verified	docs/exe45/notes/chip-use.md	Writes r2 at 0x0203A400 + side*0x50 word +8
 0x0800A708	BR4J	fn	PanelWordAccept	r0=column, r1=row, r2=require, r3=exclude -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when the panel word is nonzero, lacks every exclude bit, and has every require bit
 0x0800B3C0	BR4J	fn	ActorPlace	r5=actor	verified	docs/exe45/notes/chip-use.md	Stores column*0x28 and row*0x18, shifted and biased, at actor +0x34 and +0x38
 0x0800B3EE	BR4J	fn	ActorSubHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Subtracts r0 from actor +0x24 and clamps the result at 0
@@ -228,6 +229,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0804DD28	BR4J	fn	BeginSpareShortage	r0=n	verified	docs/exe45/notes/folder-spare.md	Stores n at 0x02010780+0x30 and resets the 24 records at 0x0200E000
 0x0804E654	BR4J	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name from its archive through 0x0804E7F0
 0x0804FB4C	BR4J	fn	OpenTextString	r0 = archive, r1 = id	verified	docs/exe45/notes/link-messages.md	String is archive plus the halfword at archive + id*2
+0x080AB010	BR4J	fn	AttackAlloc0	-	verified	docs/exe45/notes/chip-use.md	Type 3 actor. Stores the damage word at +0x2C and the packed chip word at +0x30
 0x080ACC48	BR4J	fn	ActorRecordStart	r5=actor	verified	docs/exe45/notes/chip-use.md	Group 4 index 25. Initializes 0x02035290 from actor+0x60, then on a nonzero dispatch stores byte +9 as 4
 0x080ACCD6	BR4J	fn	ActorRecordEnd	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears bit 0x04 of game-state halfword +0x32 and unlinks the actor
 0x080ACCE4	BR4J	fn	SpawnRecordActor	-	verified	docs/exe45/notes/chip-use.md	AllocTyped type 0x19. Copies the caller words to +0x60 and halfwords to +0x6C, then sets bit 0x04
