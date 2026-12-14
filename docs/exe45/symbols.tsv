@@ -9,6 +9,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0203A330	BR4J	ram	NaviStats	0x40 a side	verified	docs/exe45/navis.md	The battle's NaviStats array
 0x0203A4A0	BR4J	ram	gChipUseSlot	0x10 a side	verified	docs/exe45/notes/chip-use.md	Chip-use slot: +0 state offset, +2 running, +3 result, +4 chip id, +8 the word BeginChipUse stored
 0x03005800	BR4J	iwram	IwramOverlay	0x1874	verified	docs/exe45/rom-map.md	The IWRAM copy of 0x081EE700, 0x03005800..0x03007073
+0x080033F4	BR4J	table	gNaviRoutines	23 x ptr	verified	docs/exe45/notes/buster-stats.md	One update routine a navi, roster order. Navi 7 is 0x08090F24, which sets +0x2B to 1
 0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
 0x080080F4	BR4J	fn	CopyBattleFolder	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 clear: copy [r10+0x74]+navi*0x3C to 0x0203DB40, then maybe shuffle
 0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
@@ -27,6 +28,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E314	BR4J	fn	NaviStatsBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStats + side*0x40
 0x0800E324	BR4J	fn	NaviStatsSourceBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStatsSource + side*0x40
 0x0800E340	BR4J	fn	NaviStats_SetByte	(side, offset, value)->void	verified	docs/exe45/navis.md	Writes NaviStats at the offset for the side
+0x0800E3BC	BR4J	fn	SetNaviStatsByte	r1=offset, r2=value, r5=actor	verified	docs/exe45/notes/buster-stats.md	Writes one byte of the actor's side's NaviStats
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
 0x0800F470	BR4J	fn	FindChipUseTarget	r5=actor -> r0=word, r1=index	verified	docs/exe45/notes/chip-use.md	Walks an index at [actor+0x58]+0x17 and returns the first nonzero word 0x0800F498 reads
 0x0800F498	BR4J	fn	ChipUseTargetWord	r0=index, r5=actor -> word	verified	docs/exe45/notes/chip-use.md	Reads one candidate word for a chip use from the state struct at [r10+0x18]
