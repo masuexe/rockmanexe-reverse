@@ -59,6 +59,8 @@ Target ROM:
     `0x08006A3E` zero both `+0x60` ranges; entry `0x08006A44` leaves them)
 24. **Folder spare**: [notes/folder-spare.md](notes/folder-spare.md) (a 0 return opens the shortage
     screen; `[[r10+0x44]+6]` starts at 1 and gains 1 when a new group is stored)
+25. **Pack stamps**: [notes/pack-stamp.md](notes/pack-stamp.md) (the other eight bytes are four halfwords,
+    one per code, taken from a counter at `0x0200C6E0` that starts at `0x7FFF`)
 
 ## Regenerating the tables
 

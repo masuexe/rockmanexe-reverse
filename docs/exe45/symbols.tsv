@@ -49,6 +49,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801A894	BR4J	fn	GetChipRecord	r0=id -> record	verified	docs/exe45/notes/folder.md	Chip record at gChipTable + id*0x2C
 0x0801A8A4	BR4J	fn	InstallFolders	r0=30 halfwords	verified	docs/exe45/notes/folder.md	Copies one folder onto every navi but 13 and 14, and adds those chips to the pack
 0x0801A908	BR4J	fn	SplitPackedChip	r0=packed -> id, code	verified	docs/exe45/notes/folder.md	Low 9 bits are the chip id, the rest the code
+0x0801A918	BR4J	fn	PackAddStamped	r0=id, r1=code, r2=n -> result	verified	docs/exe45/notes/pack-stamp.md	Adds like PackAdd, then stores the 0x0200C6E0 counter into that code's halfword and subtracts 1
 0x0801A954	BR4J	fn	PackAdd	r0=id, r1=code, r2=n	verified	docs/exe45/notes/folder.md	Adds n, capped at 99, and sets event flag 0x28C0+id
 0x0801A9BA	BR4J	fn	PackTake	r0=id, r1=code, r2=n	verified	docs/exe45/notes/folder.md	Subtracts n from the pack byte; 0 taken, 1 none, 2 short
 0x0801AA94	BR4J	fn	PackSlot	r0=id, r1=code -> byte*	verified	docs/exe45/notes/folder.md	Pack byte at [r10+0x50] + id*0xC + code slot
@@ -109,6 +110,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080448C8	BR4J	fn	DecompressNaviText	(void)	verified	docs/exe45/notes/link-messages.md	LZ77-decompresses gNaviTextArchives[current navi] to 0x02024000
 0x080448E0	BR4J	table	gNaviTextArchives	23 pointers	verified	docs/exe45/notes/link-messages.md	Per-navi LZ77 text archives; navis 0, 13 and 14 share 0x086F56B8
 0x080460B8	BR4J	fn	StoreFolderGroup	r0=value	verified	docs/exe45/notes/folder-spare.md	Writes the value into an empty byte of the three at 0x02004820 and adds 1 to [[r10+0x44]+6]
+0x080461BC	BR4J	fn	ReadPackStamp	r0=byte*, r1=slot -> u16	verified	docs/exe45/notes/pack-stamp.md	Reads the halfword at pack record +4 + slot*2
+0x080461F4	BR4J	fn	ResetPackStamp	(void)	verified	docs/exe45/notes/pack-stamp.md	Sets the pack stamp counter at 0x0200C6E0 to 0x7FFF
 0x0804B2A8	BR4J	table	gBoardRecords	6 x 0x24	verified	docs/exe45/notes/bbs.md	Per-board record: the two RAM destinations, a flag base at +0x0C
 0x0804B380	BR4J	table	gBoardArchives	6 x 8	verified	docs/exe45/notes/bbs.md	Six bulletin boards: LZ77 list, then LZ77 posts
 0x0804B3B0	BR4J	fn	OpenBoard	r0=index	verified	docs/exe45/notes/bbs.md	Stores the board index at 0x0200FCB0+4 and the record at +0x1C
