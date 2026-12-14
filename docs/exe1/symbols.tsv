@@ -317,6 +317,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080561FC	AREJ	fn	Act00_BattleTick	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	MegaMan active battle frame update loop
 0x08056234	AREE	fn	Act00_ObstacleSlots	(...)->void	verified	docs/exe1/notes/combat-and-armors.md	Manages 4-slot gObstacleSlots array at 0x02006ED0
 0x08056248	AREE	fn	ObstacleSlots_Alloc	(Object* obs)->void	verified	docs/exe1/chips.md	Allocates and evicts 4-slot gObstacleSlots (0x02006ED0) obstacle registry
+0x080562BC	AREE	fn	SignalAnubisPoison	(u8* counter,u8 side)->void	verified	docs/exe1/notes/field-summons.md	Raises the enemy poison bit on odd counts
 0x08056300	AREE	fn	Act00_MegaMan	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 1 Kind 0 Battle MegaMan state machine handler
 0x0805643C	AREE	fn	Act00_BattleTick	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	MegaMan active battle frame update loop
 0x0805664E	AREE	fn	Act00_HitReactionDispatch	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Dispatches dead flag 0x04 -> SFX 0x73 (115) + Act00_Deletion (0x08056820), else SFX 0x71 (113) + flinch/lock
@@ -735,6 +736,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080754F4	AREJ	fn	Atk35_Mine	(Object* obj)->void	verified	docs/exe1/chips.md	Mine1..3 hidden panel trap handler (160/180/200 Null, ColAttr 43)
 0x08075764	AREJ	fn	Atk35_Spawn	(u8 side,u8 x,u8 y,u16 dmg,u8 sub)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x35 Mine trap
 0x08075798	AREE	fn	Atk35_Mine	(Object* obj)->void	verified	docs/exe1/chips.md	Mine1..3 hidden panel trap handler (160/180/200 Null, ColAttr 43)
+0x08075874	AREE	fn	MineShufflePanels	(Object* r5)->void	verified	docs/exe1/notes/field-summons.md	Builds eligible panels and swaps 20 pairs
 0x080759E0	AREJ	fn	Atk37_RingZapOrbit	(Object* o)->void	verified	docs/exe1/chips.md	Pool 2 Attack 0x37 RingZap1..3 5f/hop Elec orbit spawning Atk18 boxes
 0x08075A08	AREE	fn	SpawnMineObstacle	(void)->void*	verified	docs/exe1/notes/combat-and-armors.md	Allocates Pool 2 Attack kind 0x35 Mine in 4-slot gObstacleSlots
 0x08075B20	AREJ	table	Atk37_OrbitOffsets	s8[2][10][2]	verified	docs/exe1/chips.md	Clockwise/CCW adjacent panel orbit offsets around caster
@@ -773,6 +775,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08076F90	AREJ	fn	Atk3F_BodyBurnHazard	(Object* obj)->void	verified	docs/exe1/chips.md	BodyBurn tile fire hazard (30f burn, 100 Fire, ColAttr 3)
 0x08076FAC	AREE	fn	Atk3E_RemobitTower	(Object* obj)->void	verified	docs/exe1/chips.md	Remobit1..3 relay tower obstacle (10 HP, 3000f, deploys Atk 0x39)
 0x08077104	AREJ	fn	Atk3F_Spawn	(u8 x,u8 y,u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Attack 0x3F BodyBurn tile fire hazard
+0x08077110	AREE	table	RemobitSpeed	u32[3]	verified	docs/exe1/notes/field-summons.md	16.16 steps 0x4CCC, 0x8000, 0xB333
 0x080771D8	AREJ	fn	Atk41_BgStraitPunch	(Object* o)->void	verified	docs/exe1/chips.md	Attack 0x41: BgStrait chained rocket fist (spr=0x95, 1 pan/4f, 18f total, ColAttr=1)
 0x08077214	AREE	fn	SpawnRemobitLoop	(void)->void*	verified	docs/exe1/notes/combat-and-armors.md	Allocates Pool 2 Attack kind 0x3E Remobit1..3 aerial summon
 0x08077234	AREE	fn	Atk3F_BodyBurnHazard	(Object* obj)->void	verified	docs/exe1/chips.md	BodyBurn tile fire hazard (30f burn, 100 Fire, ColAttr 3)

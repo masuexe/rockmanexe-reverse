@@ -32,3 +32,10 @@ Checked on AREE and AREJ on 2026-12-12. All addresses below are ROM addresses in
 The Snakegg attribute bytes at `0807974F` / `080794AB` are 25, 48 and 25 in decimal. `ColAttr[48]` is `00800050h` / `008000A0h` by side in both games. Bit `00800000h` calls `Act00_SetDrain` at `08056FD4` / `08056D7C`. Snakegg2 therefore inflicts the same 600-frame, 10-HP-per-step Drain as the electric orbs.
 
 IceMan uses `ColAttr[22]` with bit `00200000h`. This sets the mashable lock flag `obj[+6Ch] |= 20h`. The handler at `08056914` / `080566D4` sets a ten-frame transition, then writes `150 << 2` (600) to the halfword at `+1Ch` at `08056968` / `08056728`. In phase 8, `080568C6` / `08056686` decrements that signed timer by `1 + 10 * popcount(navi[+20h] & F3h)`. The mask includes A, B and all four directions.
+
+## Placement and drain counters (AREE)
+
+- TimeBom draws its row at `080014D8`. The generator at `080018D0` returns the updated state shifted right by one. The remainder indexes the rows collected from bottom to top.
+- Mine at `08075874` uses the row-major scanner `08000EE8` (rows 3, 2, 1 and columns 1 through 6 on either side). It swaps 20 pairs via `08000B2C`, including equal indices. The initial coordinate comes from entry zero. At `08075912` the low two counter bits give two visible ticks followed by two hidden ticks. After four ticks the next index is the stop count modulo the list size. Stop 15 arms the mine on the last tile. There is no extra visible placement during the controller's 30-tick hold.
+- Remobit loads the three 16.16 steps from `08077110`. The first drone update sets height 40, the next 40 subtract one each, and `0807654C` loads the 30-tick windup on a separate update. The controller retains the looping Eff00[40] handle at offset 68h and frees it at `08077174`.
+- Anubis calls `080562BC` at `08076A20`. Incrementing the counter and shifting it right sets carry on **odd** counts. The carry-clear branch skips the poison signal on even counts. At count 16 the mist routine shuffles enemy solid panels with one pair swap per candidate, then takes the first entry.

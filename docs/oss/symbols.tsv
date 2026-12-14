@@ -45,11 +45,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0205E720	B6XJ	fn	BindBattleStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x0C] (gBattleState 0x020B42BC) into [0x02102F74]
 0x0205E88C	B6XJ	fn	BindSubmenuStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x70] (0x02024B9C) into [0x02102F74]
 0x0205EA84	B6XJ	fn	ShellSort	(void* arr, u32 n, ...)->void	verified	docs/oss/rom-map.md	[OV0] Knuth 3h+1 ShellSort preserving r10
+0x0205EC00	B6XJ	fn	ShuffleBySwaps	(u8* list,u32 count,u32 rounds)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Exchanges two random indices per round
 0x0205EDF8	B6XJ	fn	PolarToXY	(u8 angle,s32 radius)->(s32 dx,s32 dy)	verified	docs/oss/diff-vs-exe1.md	[OV0] Computes ((sin[angle]*r)>>8, (-cos[angle]*r)>>8) from tables 0x02074B34/0x02074BB4
 0x0205F208	B6XJ	fn	Battle_SpawnPanelDmg_Dimmed	(u8 elem,s32 x,s32 y,s32 z,...)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Spawns dimmed Atk19 hitbox (obj+0x26=1, col+0x08=1) via 0x0205F21E and sets hit-shake via 0x0206D9B0
 0x0205F21E	B6XJ	fn	Battle_SpawnAtk19_Dimmed	(u8 elem,s32 x,s32 y,s32 z,...)->Attack*	verified	docs/oss/diff-vs-exe1.md	[OV0] Tail-calls OV9 0x021AA5D6 to spawn Atk19 with obj+0x26=1 (resolves live during dimming)
+0x0205F4A2	B6XJ	fn	PickFrontEnemyTile	(u8 side)->(u8 x,u8 y)	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Picks an enemy row in the first solid column
 0x0205F894	B6XJ	fn	ListOccupiedPanelsAhead	(u8* out)->u32	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Scans forward by facing, emits one packed index per 4 bytes in descending row order
-0x0205FB38	B6XJ	fn	GetPositiveSignedRNG	(void)->u32	verified	docs/oss/rom-map.md	[OV0] Advances RNG via (((s<<1)|(s>>31))+1)^0x873CA9E5 and returns s>>1 (seed 0xA338244F at 0x0205FB4C)
+0x0205FB34	B6XJ	fn	GetPositiveSignedRNG	(void)->u32	verified	docs/oss/rom-map.md	[OV0] Advances RNG via (((s<<1)|(s>>31))+1)^0x873CA9E5 and returns s>>1 (seed 0xA338244F at 0x0205FB4C)
 0x02060360	B6XJ	fn	LoadAreaTextOverlay	(u8 area, obj)->void	verified	docs/oss/extract-map.md	[OV0] Dispatches world/net area text overlays (OV247..481); redirects 0x44..0x4F to OV481
 0x0206715E	B6XJ	fn	TestEventFlag	(u16 flag_id)->u32	verified	docs/oss/rom-map.md	[OV0] Tests bit (0x80>>(flag&7)) in Save event bitfield 0x02025B78[flag>>3]
 0x02067538	B6XJ	fn	CustomAddConfirm	(CustomState* s)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Checks ADD hand_size < 10 cap and triggers SS dialogue +0x10
@@ -101,6 +103,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206D4E8	B6XJ	fn	CheckCollision	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Hitbox check; while IsDimmingActive (0x0206D590), allows match iff caller or target has col+0x08 != 0
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
 0x0206D9B0	B6XJ	fn	Battle_TriggerPanelFlinch	(u8 x,u8 y,u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Triggers visual hit reaction on opposing actor at (x,y) during multi-hit dim moves
+0x0206DA6C	B6XJ	fn	FindEnemyActorAt	(u8 x,u8 y,u8 side)->Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Checks living opposing actors at the requested coordinates
 0x0206DBC8	B6XJ	fn	Act00_MegaMan	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV0] Pool 1 Kind 0 MegaMan entry (0x020855B4[0]) dispatching state table 0x020857AC
 0x0206E120	B6XJ	fn	Act00_Deletion	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Player deletion sequence: static anim 0, 22f white flash with 15f Eff00[0x15] (spr 0xF3, r4=0x000F0015), hide + 8 spiraling Eff[0x0D] orbs (spr 0xEC) + 60f wait
 0x0206E380	B6XJ	fn	Act00_SSWarpStun	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Waits 120 frames on the destination panel and returns to the saved origin.
@@ -223,6 +226,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021AA5D6	B6XJ	fn	SpawnAtk19_PanelHitbox_Dimmed	(...)->Attack*	verified	docs/oss/diff-vs-exe1.md	[OV9] Calls SpawnAtk19_PanelHitbox (0x021AA5B4) and sets [atk+0x26]=1 (copied to col+0x08 at 0x021AA54E)
 0x021AC820	B6XJ	fn	Atk28_NumbrDie	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV9] NumberMan die bounce + 90f Banner_Display(6+side, mult, roll) + 3x3 detonation
 0x021ACCE0	B6XJ	fn	Atk2B_IceManWave	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 0xAA anim 1 (30f), uses ownership-agnostic panel mask 0x021D150C = [0x8A0, 0x850]
+0x021AE30C	B6XJ	fn	MineShufflePanels	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Shuffles one list for 15 stops
 0x021AFE30	B6XJ	fn	Atk41_BgStraitFist	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Extended fist (spr 0xA2 anim 1); timer=5 ticks immediately on init -> spawns next fist every 4f (18f total)
 0x021B0200	B6XJ	fn	Atk43_WindTornado	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Typhoon/Huricane/Cyclone wind handler (does not strip Barriers)
 0x021B2EA8	B6XJ	fn	Atk55_ShadowManShuriken	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 0xC0 anim 0, z=0, 8f impact timer (SFX 0x7B + flinch); 3rd shuriken submits combined damage*count
@@ -241,6 +245,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021B799C	B6XJ	fn	DimSetup52_ClockMan	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] ClockMan dim controller (wait=60, hold=10, SFX 0xDE)
 0x021B7A88	B6XJ	fn	DimSetup53_SSRockman	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] SS Rockman dim controller (wait=60, hold=10, SFX 0xDE)
 0x021B7D94	B6XJ	fn	DimSetup56_Rogue	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Rogue dim controller (wait=60, hold=10, SFX 0xDE)
+0x021B8090	B6XJ	fn	SignalAnubisPoison	(u8* counter,u8 side)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Raises the enemy poison bit when counter modulo 8 equals 7
 0x021C023C	B6XJ	fn	Act1D_IceMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns linked Atk00 (spr 0x96 anim 4) during 120f anim 4, holds anim 5 for 60f
 0x021C543C	B6XJ	fn	CheckAuraBreak	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV9] Tests 100/10/40/80 Aura break thresholds and elemental weaknesses
 0x021C7290	B6XJ	fn	Dim33_Storm	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Storm PA handler spawning Actor 0x36 (does not strip Barriers)
@@ -269,6 +274,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021D0C28	B6XJ	table	PA_5ChipTable	PA5Entry[34]	verified	docs/oss/rom-map.md	[OV9] 12-byte entries (5 pairs + trailing u16 pa_id; matches EXE1 5-chip PAs)
 0x021D1124	B6XJ	table	BusterShotConfig	(u8 step,u8 effect)[4]	verified	docs/oss/diff-vs-exe1.md	[OV9] Interval and impact effect for projectile subtypes 0..3.
 0x021D150C	B6XJ	table	IceMan_Atk2B_PanelMask	u32[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] {0x000008A0, 0x00000850} ownership-agnostic opposing actor/obstacle mask
+0x021D18E8	B6XJ	table	RemobitSpeed	u32[3]	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] 16.16 steps 0x4CCC, 0x8000, 0xB333
 0x021D1DC8	B6XJ	table	gDimmingChipJumpTable	void*[65]	verified	docs/oss/rom-map.md	[OV9] Dimming chip handler table (0..64; includes OSS PAs 238/239 at [57]/[58])
 0x021D1F28	B6XJ	table	PA_ZetaOmegaTimers	PATimer[20]	verified	docs/oss/rom-map.md	[OV9] 4-byte {u16 spawned_chip_id, u16 duration_frames} (300f for Z-*, 600f for O-*)
 0x021D24D4	B6XJ	table	PA_BetaSigmaQueues	u8[8][10]	verified	docs/oss/diff-vs-exe1.md	[OV9] 6-chip Beta and 9-chip Sigma burst queues
