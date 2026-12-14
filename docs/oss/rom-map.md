@@ -171,9 +171,9 @@ All loaded via `LoadSceneOverlay(scene_idx) @ 0x0204E388` (`SceneOverlayTable @ 
 | `+0x40` | `0x020B9B80` | `0x020074D8` | Overworld status/warning controller (`OV9`, `OV10`) |
 | `+0x44` | `0x020BAF48` | `0x02009A50` | Camera tileset/map controller (`OV6`) |
 | `+0x48` | `0x020B43BC` | `0x02006350` | Dialogue / text script controller (`OV0` frame-counter hook `0x0205C920`, `OV10`) |
-| `+0x4C` | `0x020B4350` | `0x02004BD0` | Battle banner / floating text (`OV9`) |
+| `+0x4C` | `0x020B4350` | `0x02004BD0` | `gDimController` (`DimController[2]`, active + suspended cut-in stack) |
 | `+0x50` | `0x020B8444` | `0x020064A0` | Palette/transfer animation slots (stride `24` B, ITCM `0x01FF8AE0`) |
-| `+0x54` | `0x020FBF14` | `0x02007DE0` | `gDimController` (`OV10` reads too) |
+| `+0x54` | `0x020FBF14` | `0x02007DE0` | `gBgTilemapBuffers` (`u16[4][0x800]` BG0..BG3 tilemap shadow buffers; indexed by `bg << 12`) |
 | `+0x58` / `+0x5C` | `0x020BB048` / `0x020BB050` | `0x02004710` / `0x03000000` | Palette animation / scratch (`OV8`) |
 | `+0x60` / `+0x64` | `0x020BB68C` / `0x020BB6A0` | `0x020074C8` / `0x02009A80` | Sub-UI sprite / screen transition controllers (`OV8`, `OV9`, `OV10`) |
 | `+0x68` | `0x020BB718` | `0x020065D0` | Font / glyph render state (`OV10`) |

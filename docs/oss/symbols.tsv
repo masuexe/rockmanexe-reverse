@@ -1,6 +1,8 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
 0x01FF806C	B6XJ	fn	ITCM_QueueVBlankTransfer	(void)->void	verified	docs/oss/rom-map.md	[ITCM] Enqueues up to 64 VBlank transfer descriptors into DTCM 0x027E0008 (count at 0x027E0408)
 0x01FF8AE0	B6XJ	fn	ITCM_UpdatePalAnimSlot	(void* src)->void	verified	docs/oss/rom-map.md	[ITCM] Updates 24-byte palette animation slot in [r10+0x50] (0x020B8444)
+0x01FF8F3C	B6XJ	fn	ITCM_CopyBgTilemapRect	(u8 col,u8 row,u8 bg,u16* src,u8 w,u8 h)->void	verified	docs/oss/notes/link-and-display.md	[ITCM] Copies w*h u16 tilemap entries into gBgTilemapBuffers[bg] (0x020FBF14 + bg*0x1000) at (col,row)
+0x01FF8F80	B6XJ	fn	ITCM_FillBgTilemapRect	(u8 col,u8 row,u8 bg,u8 w,u8 h,u16 fill)->void	verified	docs/oss/notes/link-and-display.md	[ITCM] Fills w*h rect in gBgTilemapBuffers[bg] (0x020FBF14) with fill tile; called at 0x02067648 to clear Custom turn strip
 0x01FF9418	B6XJ	fn	ITCM_SpriteInit	(u32 mode, u16 id)->void	verified	docs/oss/rom-map.md	[ITCM] Clears object bit 0x08 and initializes embedded sprite block via [r5+0x02]
 0x01FF9458	B6XJ	fn	InitGbaSprite	(void* raw_hdr, obj)->void	verified	docs/oss/extract-map.md	[ITCM] Skips 4-B prefix on GBA-repacked sprites and initializes [r5+0x18] for 0x06600000 OBJ VRAM DMA
 0x01FF9B8C	B6XJ	fn	ITCM_SpriteGetAnimFlags	(Object* r5)->u8	verified	docs/oss/rom-map.md	[ITCM] Returns sprite frame flags, masking 0xC0 while frame delay [spr+0x02] != 0
@@ -43,6 +45,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0205E720	B6XJ	fn	BindBattleStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x0C] (gBattleState 0x020B42BC) into [0x02102F74]
 0x0205E88C	B6XJ	fn	BindSubmenuStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x70] (0x02024B9C) into [0x02102F74]
 0x0205EA84	B6XJ	fn	ShellSort	(void* arr, u32 n, ...)->void	verified	docs/oss/rom-map.md	[OV0] Knuth 3h+1 ShellSort preserving r10
+0x0205F208	B6XJ	fn	Battle_SpawnPanelDmg_Dimmed	(u8 elem,s32 x,s32 y,s32 z,...)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Spawns dimmed Atk19 hitbox (obj+0x26=1, col+0x08=1) via 0x0205F21E and sets hit-shake via 0x0206D9B0
+0x0205F21E	B6XJ	fn	Battle_SpawnAtk19_Dimmed	(u8 elem,s32 x,s32 y,s32 z,...)->Attack*	verified	docs/oss/diff-vs-exe1.md	[OV0] Tail-calls OV9 0x021AA5D6 to spawn Atk19 with obj+0x26=1 (resolves live during dimming)
 0x0205F894	B6XJ	fn	ListOccupiedPanelsAhead	(u8* out)->u32	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Scans forward by facing, emits one packed index per 4 bytes in descending row order
 0x0205FB38	B6XJ	fn	GetPositiveSignedRNG	(void)->u32	verified	docs/oss/rom-map.md	[OV0] Advances RNG via (((s<<1)|(s>>31))+1)^0x873CA9E5 and returns s>>1 (seed 0xA338244F at 0x0205FB4C)
 0x02060360	B6XJ	fn	LoadAreaTextOverlay	(u8 area, obj)->void	verified	docs/oss/extract-map.md	[OV0] Dispatches world/net area text overlays (OV247..481); redirects 0x44..0x4F to OV481
@@ -61,16 +65,28 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020680C4	B6XJ	fn	CustomCopyCode	(u8 code)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Copy large code from 0x02095AC4 + 64*code.
 0x020681E4	B6XJ	fn	CustomCanSelectChip	(u8 slot)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Validates chip compatibility including wildcard code 0x1B (*)
 0x02068284	B6XJ	fn	CustomAnimateEmblem	r5=CustomState*	verified	docs/oss/notes/link-and-display.md	[OV0] Advances the emblem step before selecting one of four 2x3 maps.
+0x020682D8	B6XJ	fn	CustomDrawRemainingTurns	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] NetBattle (mode>=9): uploads OV210 0x022B2174 base+BCD(16-turn) tiles to 0x06213D80 and stamps 8x1 map 0x0207CFFC at BG3 (1,2)
 0x0206877C	B6XJ	fn	StarColosseumPlayBgm	(self, seq, arg2, force)	verified	docs/oss/notes/link-and-display.md	[OV1] Play a local sound_data_dl.sdat sequence in r1. Stage selection requests 6, 2 or 1.
 0x02068EAC	B6XJ	fn	DespawnAllPlacedFieldObjects	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Despawns all 4-slot placed field objects ([r10+0x74]: cubes/mines) with [obj+5]=1, [obj+0]|=4 and zeroes slots
 0x0206918C	B6XJ	fn	DrawCustomGauge	(r5=HUD)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws the full row from 0x3F80, incrementing HUD +6 before the 7/9 tick split
+0x0206A740	B6XJ	fn	Banner_Display	(u8 id,u8 arg0,u8 arg1)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Displays HUD banner; IDs 6/7 = NumberMan DieBomb banner for side 0/1
+0x0206A76C	B6XJ	fn	Banner_Poll	(u8 id)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Keeps active banner (including NumberMan DieBomb) displayed
+0x0206A7A0	B6XJ	fn	Banner_Hide	(u8 id)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Immediately clears banner active state ([slot+4]=0)
+0x0206AB38	B6XJ	fn	Banner_DieBombDraw	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Formats BattleMenuStrings[143] (DieBomb) and [140] (var0 x var1 = var2) via ObjTextFont
+0x0206AD48	B6XJ	fn	HudDrawTimedPaCountdown	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws Zeta/Omega PA name and SS:FF clock at OAM_Y=0x20 centered in caster's 120px half
+0x0206AEE4	B6XJ	fn	HudDrawQueuedPaUses	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws Beta/Sigma PA name and remaining-uses digit at OAM_Y=0x20 centered in caster's 120px half
+0x0206AFD0	B6XJ	fn	IsDimmingActive	(void)->u8	verified	docs/oss/diff-vs-exe1.md	[OV0] Returns gBattleState[+0x8E] (1 while either gDimController[0..1] slot is active)
+0x0206B004	B6XJ	fn	RefreshDimmingActiveFlag	(void)->u8	verified	docs/oss/diff-vs-exe1.md	[OV0] Computes (gDimController[0].active || gDimController[1].active) and caches in gBattleState[+0x8E]
 0x0206B1C8	B6XJ	fn	TestChipSortBit8	(u16 chip_id)->u32	verified	docs/oss/rom-map.md	[OV0] Calls GetChipData and returns (ChipEntry[+0x0B] & 1)
 0x0206B2F8	B6XJ	fn	StageFieldTilesLoader	(u8 stage_id)->void	verified	docs/oss/extract-map.md	[OV0] Loads OV239..246 via 0x02082BF4 and applies 12-B transfers from StageFieldTiles (0x02082B1C)
 0x0206B53A	B6XJ	fn	InstallBattleBackgroundAnimations	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Dispatch animation handlers for BG index at [r10+8]+0x0B.
+0x0206B760	B6XJ	fn	SpawnBattleMegaMan	(u8 x,u8 y,u8 side)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV0] Spawns Act00_MegaMan and sets obj+0x26=1 (0x0206B788) so damage intake runs live during dimming
+0x0206BF28	B6XJ	fn	ObjectShouldUpdate	(Object* r5)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Pool update predicate: runs while dimmed if (obj+0x00 & 4) != 0 OR obj+0x26 != 0
 0x0206BFD4	B6XJ	fn	GetChipData	(u16 chip_id)->ChipEntry*	verified	docs/oss/rom-map.md	[OV0] Returns pointer into 240-entry 0x20-B ChipTable at OV0 0x02082E44
 0x0206BFDE	B6XJ	fn	BattleIsMaxModeTurn	(void)->u32	verified	docs/oss/notes/link-and-display.md	[OV0] Tests mode >= 9 and turn == 16 for Custom selection and gauge freeze
 0x0206C018	B6XJ	fn	GetChipArtOverlayID	(ChipEntry* c)->u16	verified	docs/oss/rom-map.md	[OV0] Reads [+0x12]; masks 0x03BB/0x03BD to 0x03BE unless flags 0x04B0/0x04B1 are set
 0x0206C150	B6XJ	fn	PanelBlockForCell	(Panel*,u8 row)->u16*	verified	docs/oss/notes/link-and-display.md	[OV0] Selects a block using the visible bit, owner, crack, highlight and preceding row.
+0x0206C1F8	B6XJ	fn	SetDimming	(u8 dim_id,u8 sub,u8 side,u16 dmg)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Pushes active gDimController[0] to [+0x28] on cut-in and queues new dimming sequence at 0x020B4350
 0x0206C594	B6XJ	fn	BattleModeMain	(void)->void	verified	docs/oss/rom-map.md	[OV0] Binds gBattleState, dispatches gBattleModeJumpTable (0x02085310), ticks Object Pools into OV9
 0x0206CC00	B6XJ	fn	CustomGaugeTick	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Ticks Custom Gauge up to 0x4000 by navi[+0x12] rate
 0x0206CE6E	B6XJ	fn	BattleSelectMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Selects state 0x1C on turn 16 in link battles, otherwise state 8
@@ -78,14 +94,18 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206CF28	B6XJ	fn	BattleActivateMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Sets flag 0x32 and resets both player objects before the MAX MODE banner
 0x0206CF7E	B6XJ	fn	CustomStartNaviReset	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears Invis, Shadow, IronBody, Barriers/Auras, and field summons on turn start
 0x0206CFA4	B6XJ	fn	ResetPlayerMaxMode	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Resets player HP/MaxHP to 400 (0x190), clears buffs/statuses/PA/hands, despawns NaviData+0x50 summon & 4-slot field objects
+0x0206D4E8	B6XJ	fn	CheckCollision	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Hitbox check; while IsDimmingActive (0x0206D590), allows match iff caller or target has col+0x08 != 0
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
+0x0206D9B0	B6XJ	fn	Battle_TriggerPanelFlinch	(u8 x,u8 y,u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Triggers visual hit reaction on opposing actor at (x,y) during multi-hit dim moves
 0x0206DBC8	B6XJ	fn	Act00_MegaMan	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV0] Pool 1 Kind 0 MegaMan entry (0x020855B4[0]) dispatching state table 0x020857AC
+0x0206E120	B6XJ	fn	Act00_Deletion	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Player deletion sequence: static anim 0, 22f white flash with Eff00[0x15] (00-f3), hide + 8 radial Eff[0x0D] orbs + 60f wait
 0x0206E380	B6XJ	fn	Act00_SSWarpStun	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Waits 120 frames on the destination panel and returns to the saved origin.
 0x0206E608	B6XJ	fn	Act00_AuraTimerTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Decrements 1800f Aura timer navi[+0x3A] and breaks Aura on 0
 0x0206E6D0	B6XJ	fn	Act00_DecodePlayerInput	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Convert held, pressed and released into the virtual input word at obj+0x70, including X and Y edges.
 0x0206E724	B6XJ	fn	Act00_ChargeInputMode	(Object* obj)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Selects SS Auto-Charge (0x0206E798) vs EXE1 manual hold (0x0206E750)
 0x0206E7B0	B6XJ	fn	Act00_ChargeTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Updates 10f delay, Lock-On suspend, and charge accumulator
 0x0206E878	B6XJ	fn	Act00_ChargeMultiplier	(u16 charge)->(u32,u32)	verified	docs/oss/diff-vs-exe1.md	[OV0] Returns 1x/8x/16x (EXE1) or 6x at >=0x8000 (SS MegaMan)
+0x0206E92C	B6XJ	fn	Act00_TickAndIntake	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Runs before Act00 dim-skip (0x0206DD8C): freezes BblWrap/mercy timers while dimmed but executes Act00_DamageIntake and HP loss immediately
 0x0206EA18	B6XJ	fn	Act00_DamageIntake	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Intake pipeline with Shield block, Aura, Armor, and (dmg+3)>>2 IronBody
 0x0206EB08	B6XJ	fn	Act00_HitHandlerNormal	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Normal hit handler: <10 final damage skips flinch & mercy flash; >=10 with charge==5 skips flinch and sets 78f mercy
 0x0206EBF0	B6XJ	fn	Act00_SSWarpStunHit	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Hit mode +0x10. Damage >=10 grants 78f mercy during SS stun.
@@ -99,6 +119,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206F226	B6XJ	fn	ClearNaviIronBody	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Clears IronBody timer (+0x34), obj+0x6C bit 0x40, obj+0x62 hit handler, and restores normal palette 0/4
 0x0206F254	B6XJ	fn	ClearNaviDrain	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Clears Drain timer (+0x36), obj+0x6B, obj+0x6C bit 0x02, and frees overlay object at NaviData+0x58
 0x0206F304	B6XJ	fn	ResetNaviDefensiveState	(u8 side)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Clears mercy flash, barrier/stealth timers, Barrier/Aura (0x0206EE86), IronBody (0x0206F226), Drain (0x0206F254), restores visibility
+0x0206F3C0	B6XJ	fn	GetPlayerSpriteId	(u8 side)->u16	verified	docs/oss/diff-vs-exe1.md	[OV0] Returns 0 (EXE MegaMan) or 0x74 (SS MegaMan) from navi+0x10; used by 7 OV9 PA/chip actors
 0x0206F3E4	B6XJ	fn	Act00_LockOnUse	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Dispatches SS Lock-On warp for lock_on_cat 2..4 vs in-place Cat 1
 0x0206FA30	B6XJ	fn	Act00_Chip06_Guard	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Handles SS Y-Shield (8f/60f/15f/80f CD) and Chip Guard
 0x02070962	B6XJ	fn	Act00_LockOnToggleInput	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Toggles navi[+0x12] Lock-On reticle on X button (0x2000)
@@ -119,8 +140,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0207CF94	B6XJ	table	CustomCanFleeThresh	u8[4]	verified	docs/oss/diff-vs-exe1.md	[OV0] Escape probability thresholds [255, 229, 153, 76] indexed by attempt/level tier
 0x0207CFAC	B6XJ	table	CustomEmblemSteps	u8[16]	verified	docs/oss/notes/link-and-display.md	[OV0] Step to map index for the emblem during selection.
 0x0207CFEC	B6XJ	table	CustomEmblemMaps	ptr[4]	verified	docs/oss/notes/link-and-display.md	[OV0] Pointers to four maps of the 18 emblem tiles. Map 2 mirrors map 0.
+0x0207CFFC	B6XJ	table	CustomRemainingTurnsMap	u16[8]	verified	docs/oss/notes/link-and-display.md	[OV0] 8x1 BG3 tilemap 0xC3EC..0xC3F3 (pal 12) for NetBattle remaining turns strip
 0x0207D154	B6XJ	table	CustomGaugeFullRows	u16[2][16]	verified	docs/oss/notes/link-and-display.md	[OV0] Two complete gauge rows including the four center L or R cells
 0x0207D1FC	B6XJ	table	gAttackJumpTable	void*[98]	verified	docs/oss/rom-map.md	[OV0] Pool 2 Attack jump table ([0]=0x021A8521 in OV9/OV8)
+0x020829F8	B6XJ	table	BannerHoldDurations	u8[16]	verified	docs/oss/notes/link-and-display.md	[OV0] Per-banner hold ticks (60f for slots 0..5 and 12 FINAL MATCH; 0xFF indefinite)
+0x02082A08	B6XJ	table	BannerSlideInScales	u8[10]	verified	docs/oss/notes/link-and-display.md	[OV0] Banner zoom-in + bounce scale table [64,48,32,16,14,12,12,14,16,0xFF]
+0x02082A14	B6XJ	table	BannerSlideOutScales	u8[9]	verified	docs/oss/notes/link-and-display.md	[OV0] Banner bounce + zoom-out scale table [14,12,12,14,16,32,48,64,0xFF]
 0x02082B1C	B6XJ	table	StageFieldTiles	DmaDesc[18]*12B	verified	docs/oss/notes/link-and-display.md	[OV0] Stage field tile DMA descriptors referencing OV239..246 at 0x022B49E0
 0x02082BF4	B6XJ	table	StageOverlayTable	u32[18]	verified	docs/oss/notes/link-and-display.md	[OV0] Logical overlay IDs (747..754 -> OVT9 239..246) per battle stage
 0x02082D38	B6XJ	table	BattleBackgroundAnimHandlers	(fn*[18])	verified	docs/oss/notes/link-and-display.md	[OV0] Eighteen handlers installing tile, palette and scroll scripts via ITCM.
@@ -149,9 +174,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020B017C	B6XJ	table	ChipNames	u16[256]_off+0xE7	verified	docs/oss/extract-map.md	[OV0] EXE1-encoded chip/PA/item name table including ClockMan (154..156), SS Rockman (200), Burai (201)
 0x020B42B4	B6XJ	ram	gMainModeState	MainModeState	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Top-level game mode controller ([r10+0x00])
 0x020B42BC	B6XJ	ram	gBattleState	BattleState	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Battle controller state ([r10+0x0C]; pointed to by [0x02102F74])
+0x020B4350	B6XJ	ram	gDimController	DimController[2]	verified	docs/oss/rom-map.md	[OV0 BSS] Two 0x28-byte dimming controller slots (active + suspended cut-in stack, [r10+0x4C])
 0x020B43C0	B6XJ	ram	gInputState	InputState	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Pad input state ([r10+0x04])
 0x020B7A60	B6XJ	ram	gBattleNaviStats	BattleNaviStats[2]	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Per-side battle Navi stats ([r10+0x20])
-0x020FBF14	B6XJ	ram	gDimController	DimController	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Screen dimming sequence state ([r10+0x54])
+0x020FBF14	B6XJ	ram	gBgTilemapBuffers	u16[4][0x800]	verified	docs/oss/rom-map.md	[OV0 BSS] Four 0x1000-byte BG0..BG3 tilemap shadow buffers ([r10+0x54]; indexed by bg<<12)
 0x02102F74	B6XJ	ram	gActiveStatePtr	void*	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Active gBattleState / gSubmenuSaveState pointer switched by 0x0205E720/0x0205E88C
 0x02103320	B6XJ	ram	gLoadedOverlaySlots	u16[4][10]	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Tracks up to 10 active overlay IDs per slot (0..3) for LoadSceneOverlay
 0x021A42E0	B6XJ	fn	OV9_Fx00Entry	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Pool 3 Kind 0 effect dispatcher via 0x021CFE18 ([r5+0x08])
@@ -164,23 +190,48 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A75D4	B6XJ	fn	em00atk20_BetaSigma	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] MegaMan Beta/Sigma PA burst handler (0x021D0568[20], JT 0x021D05C8)
 0x021A7750	B6XJ	fn	PA_CalcBetaSigmaStep	(Object* r5)->u32	verified	docs/oss/rom-map.md	[OV9] Computes burst count/step ([obj+0x60]/[obj+0x62] * 3) for Beta/Sigma PAs
 0x021A77EC	B6XJ	fn	SpawnEff4F_ClockWarp	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan persistent clock gauge and tracking warp slash 0x4F
+0x021A7818	B6XJ	fn	ClockMan_CalcHourAngle	(Object* r5)->u8	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Computes ClockMan hour hand angle from Eff57[+0x64] (3->0) and [+0x1C] (120->0)
+0x021A782C	B6XJ	fn	ClockMan_CalcMinuteAngle	(Object* r5)->u8	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Computes ClockMan minute hand angle (3 full turns over 120f, 40f/turn via [+0x60])
 0x021A7B80	B6XJ	fn	SpawnEff51_ClockSweep	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan 150-dmg 3-panel row sweep effect 0x51
+0x021A7BA4	B6XJ	fn	Eff53_ClockManBeam	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Sprite 0x13B, y=Eff57.y+56, SFX 0x108, anim 0 (12f, hit at t=6) -> anim 1 (90f) -> anim 2 (12f)
 0x021A7C60	B6XJ	fn	ClockManTwoColumnHit	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Two adjacent columns and three rows, live or deferred according to the time freeze flag
 0x021A7D54	B6XJ	fn	SSLockOnReticle	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 319. Search and tracking animations, SFX 252 and 253.
+0x021A7FBC	B6XJ	fn	Eff55_ClockManHourHand	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Sprite 0x13A anim 2, follows Eff57 at (x,y+2,z+2) with affine rotation 0x01FF9A44
+0x021A8068	B6XJ	fn	Eff56_ClockManMinuteHand	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Sprite 0x13A anim 1, follows Eff57 at (x,y+2,z+2) with affine rotation 0x01FF9A44
 0x021A810C	B6XJ	fn	Eff57_ClockManClock	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] ClockMan Navi card clock with face and hands, spawns Eff53
+0x021A8460	B6XJ	fn	Effect5B_DoubleRockWave	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Linear forward Double Rockman sword wave (spr 0x142 anim 0, vx=8px/f) spawned by Atk5E
 0x021A8DD0	B6XJ	fn	Atk07_Shield	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Shield actor including subtype 2 for SS, sprite 220 and SFX 258 on block.
 0x021A8EDC	B6XJ	fn	SpawnAtk07_Shield	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns Pool 2 Shield visual/guard object used by SS Shield and Boss
 0x021A9FB4	B6XJ	fn	Atk12_BusterShot	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Linear buster collision and impact effects, states at 0x021D112C.
 0x021AA0A0	B6XJ	fn	SpawnAtk12_BusterShot	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns linear buster shots, sub 3 for SS 6x charge or EXE 16x charge.
+0x021AA5D6	B6XJ	fn	SpawnAtk19_PanelHitbox_Dimmed	(...)->Attack*	verified	docs/oss/diff-vs-exe1.md	[OV9] Calls SpawnAtk19_PanelHitbox (0x021AA5B4) and sets [atk+0x26]=1 (copied to col+0x08 at 0x021AA54E)
+0x021AC820	B6XJ	fn	Atk28_NumbrDie	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV9] NumberMan die bounce + 90f Banner_Display(6+side, mult, roll) + 3x3 detonation
+0x021ACCE0	B6XJ	fn	Atk2B_IceManWave	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 0xAA anim 1 (30f), uses ownership-agnostic panel mask 0x021D150C = [0x8A0, 0x850]
+0x021AFE30	B6XJ	fn	Atk41_BgStraitFist	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Extended fist (spr 0xA2 anim 1); timer=5 ticks immediately on init -> spawns next fist every 4f (18f total)
 0x021B0200	B6XJ	fn	Atk43_WindTornado	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Typhoon/Huricane/Cyclone wind handler (does not strip Barriers)
+0x021B2EA8	B6XJ	fn	Atk55_ShadowManShuriken	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 0xC0 anim 0, z=0, 8f impact timer (SFX 0x7B + flinch); 3rd shuriken submits combined damage*count
+0x021B3E88	B6XJ	fn	Atk5D_WarRock	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 0xDE (War-Rock), z=+20px, anim 1 (5f) -> 0 (30f) -> 3 (30f + Fx00[0x36] spr 0x13E) -> 2 (5f)
+0x021B3F2C	B6XJ	fn	Atk5E_DoubleRockExe	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] EXE MegaMan (spr 0) in Double Rockman: fires Fx00[0x37] (0x141), slashes with sword 0x79, spawns Effect 0x5B
+0x021B4214	B6XJ	fn	Atk5F_DoubleRockSS	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SS MegaMan (spr 0x74) in Double Rockman: synced with Atk5E, slashes anim 6 with sword 0x79 overlay
+0x021B4418	B6XJ	fn	Atk60_DoubleRockWarRock	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] War-Rock (spr 0xDE, z=+20) in Double Rockman: teleports ahead every 15f spawning 0x13E, final slash SFX 260
 0x021B46C4	B6XJ	fn	Atk61_RogueSlash	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Rogue center hit at triple power and forward cuts at base power
 0x021B4740	B6XJ	fn	ChipPA238_Dim	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Dimming handler for OSS-new PA 238 (gDimmingChipJumpTable[57])
 0x021B4768	B6XJ	fn	ChipPA239_Dim	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Dimming handler for OSS-new PA 239 (gDimmingChipJumpTable[58])
 0x021B4808	B6XJ	fn	RogueStrikeColumn	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Three rows centered on the attack object
+0x021B4EBC	B6XJ	fn	Dim06_NumberMan	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV9] NumberMan dim controller (wait=30, SFX 0xDE / 0x92)
+0x021B6A38	B6XJ	fn	Dim25_SharkMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SharkMan dim controller; checks (flags & 1) && !(flags & 0x800) for extra fins
+0x021B70A4	B6XJ	fn	Dim2B_ShadowMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ShadowMan dim controller
+0x021B7628	B6XJ	fn	Dim_LifeSavr	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] OSS LifeSavr dim handler: nerfed Invis to 480f (0x1E0) at 0x021B76B8 and plays SFX 145
+0x021B799C	B6XJ	fn	DimSetup52_ClockMan	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] ClockMan dim controller (wait=60, hold=10, SFX 0xDE)
+0x021B7A88	B6XJ	fn	DimSetup53_SSRockman	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] SS Rockman dim controller (wait=60, hold=10, SFX 0xDE)
+0x021B7D94	B6XJ	fn	DimSetup56_Rogue	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Rogue dim controller (wait=60, hold=10, SFX 0xDE)
+0x021C023C	B6XJ	fn	Act1D_IceMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns linked Atk00 (spr 0x96 anim 4) during 120f anim 4, holds anim 5 for 60f
 0x021C543C	B6XJ	fn	CheckAuraBreak	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV9] Tests 100/10/40/80 Aura break thresholds and elemental weaknesses
 0x021C7290	B6XJ	fn	Dim33_Storm	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Storm PA handler spawning Actor 0x36 (does not strip Barriers)
+0x021C881C	B6XJ	fn	Act3D_SharkMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Uses speed table 0x021D3D90=[3,5,7] px/f, anim 4 (5+60f) -> anim 6 (6f+splash) -> anim 9 (12f) -> anim 3 (SFX 148 + glide)
+0x021CBD6C	B6XJ	fn	Act49_ShadowMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ShadowMan clone actor spawning Atk55 shurikens with SFX 0xDE on entry
 0x021CC89C	B6XJ	fn	Act78_DoubleHeroGunner	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Carries the PA damage and calls the forward occupancy scan after charging
-0x021CCB84	B6XJ	fn	Act79_DoubleHero2	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Double Hero 2 PA (ProtoMan + Rogue) 450-dmg field slash handler
+0x021CCB84	B6XJ	fn	Act79_DoubleHero2	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Double Hero 2 PA (SS MegaMan + Rogue) 450-dmg field slash handler
 0x021CD78C	B6XJ	fn	Act83_ClockMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 boss AI with back-clock countdown and Atk_A..Atk_D
 0x021CE228	B6XJ	fn	Act84_ClockManChip	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 Navi chip handler (120/140/160 Null)
 0x021CE3B4	B6XJ	fn	Act85_SSMegaMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SS MegaMan boss AI (700 HP, 70 shot, 80f Shield, 200 Lock-On Sword, 100 blast)
@@ -197,9 +248,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021D0884	B6XJ	table	PA_4ChipTable	PA4Entry[93]	verified	docs/oss/rom-map.md	[OV9] 10-byte entries (4 pairs + trailing u16 pa_id; includes 80 O-* variants + PAs 238/239)
 0x021D0C28	B6XJ	table	PA_5ChipTable	PA5Entry[34]	verified	docs/oss/rom-map.md	[OV9] 12-byte entries (5 pairs + trailing u16 pa_id; matches EXE1 5-chip PAs)
 0x021D1124	B6XJ	table	BusterShotConfig	(u8 step,u8 effect)[4]	verified	docs/oss/diff-vs-exe1.md	[OV9] Interval and impact effect for projectile subtypes 0..3.
+0x021D150C	B6XJ	table	IceMan_Atk2B_PanelMask	u32[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] {0x000008A0, 0x00000850} ownership-agnostic opposing actor/obstacle mask
 0x021D1DC8	B6XJ	table	gDimmingChipJumpTable	void*[65]	verified	docs/oss/rom-map.md	[OV9] Dimming chip handler table (0..64; includes OSS PAs 238/239 at [57]/[58])
 0x021D1F28	B6XJ	table	PA_ZetaOmegaTimers	PATimer[20]	verified	docs/oss/rom-map.md	[OV9] 4-byte {u16 spawned_chip_id, u16 duration_frames} (300f for Z-*, 600f for O-*)
 0x021D24D4	B6XJ	table	PA_BetaSigmaQueues	u8[8][10]	verified	docs/oss/diff-vs-exe1.md	[OV9] 6-chip Beta and 9-chip Sigma burst queues
+0x021D3D90	B6XJ	table	SharkMan_SpeedTable	u8[3]	verified	docs/oss/diff-vs-exe1.md	[OV9] {3, 5, 7} px/f fin speed table (diff vs EXE1 {5, 7, 9})
+0x021D43D8	B6XJ	table	Act78_GunnerSprites	u32[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] [0x00, 0x74] (EXE MegaMan for 2xHero r4=0, SS MegaMan for Double Hero 2 r4=1)
+0x021D4408	B6XJ	table	Act78_GunnerSfx	u32[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] [0x6E (110), 0xFA (250)] (buster for 2xHero, ss-buster for Double Hero 2)
+0x021D4458	B6XJ	table	Act79_SlashFx00	u8[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] [0x30 (spr 0x86), 0x38 (spr 0x144)] (ProtoMan vs Rogue scatter slash VFX)
 0x022AC214	B6XJ	data	CustomIconPal	u16[16]	verified	docs/oss/extract-map.md	[OV9] Shared 16-color BGR555 palette inside OV9 for 128-B ChipIcons
 0x022AC234	B6XJ	table	ChipIcons	u8[130][0x80]	verified	docs/oss/extract-map.md	[OV9] 16x16 4bpp chip icons inside OV9 (ending at 0x022B0333; Navi shared at 0x022B0234, PA at 0x022B02B4)
 0x022C900C	B6XJ	fn	Slot12ArmUnpacker	(void* arg)->void	verified	docs/oss/extract-map.md	[OV583] ARM32 unpacker inside OV583 (0x022C84E0) invoked via Thumb veneer at 0x022C97F8 from OV584
