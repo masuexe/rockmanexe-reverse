@@ -28,6 +28,8 @@ Target ROM:
 9. **Where flag `0x1E30` is set and cleared**: [notes/flag-1e30.md](notes/flag-1e30.md) (screen byte `0x18` at
    `0x08043FF0`; leaving it and one link block clear the flag, and a block whose `+0x0A` has reached `0x10`
    sets it and installs launch record 99)
+10. **The soul records**: [notes/souls.md](notes/souls.md) (`0x160`..`0x16F` and `0x171`, family `0xF`; a soul chip
+    in the confirmed hand stores `id - 0x160` at AIData `+0x10`; a new NaviStats block leaves `+0x24` at 0)
 
 ## Regenerating the tables
 
