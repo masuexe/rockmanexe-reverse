@@ -29,6 +29,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08008532	BR4J	fn	GetBattleType	(void)->u8	verified	docs/exe45/notes/battle-type.md	Returns [[r10+0x18]+0xF], the battle type written at 0x08008014
 0x08008C30	BR4J	table	gNaviSoundA	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C1E
 0x08008C5C	BR4J	table	gNaviSoundB	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C48
+0x08008D78	BR4J	fn	HandChipCheck	-	verified	docs/exe45/notes/chip-use.md	Returns 6 when the selected hand chip's NaviStats byte +0x13 or +0x14 is 6 and the byte at 0x02035658 is lower
 0x080090D0	BR4J	fn	CopyCommandKind	(void)	verified	docs/exe45/notes/gauge-and-kind.md	Copies header bytes at 0x0203C804 into op-state +6 and +7
 0x08009122	BR4J	fn	InstallController3Lists	(void)	verified	docs/exe45/notes/controller3-queue.md	Copies side 0 from 0x0203C804 and side 1 from 0x0203C904
 0x0800A708	BR4J	fn	PanelWordAccept	r0=column, r1=row, r2=require, r3=exclude -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when the panel word is nonzero, lacks every exclude bit, and has every require bit
