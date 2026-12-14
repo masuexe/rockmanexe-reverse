@@ -9,6 +9,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0203A330	BR4J	ram	NaviStats	0x40 a side	verified	docs/exe45/navis.md	The battle's NaviStats array
 0x0203A4A0	BR4J	ram	gChipUseSlot	0x10 a side	verified	docs/exe45/notes/chip-use.md	Chip-use slot: +0 state offset, +2 running, +3 result, +4 chip id, +8 the word BeginChipUse stored
 0x03005800	BR4J	iwram	IwramOverlay	0x1874	verified	docs/exe45/rom-map.md	The IWRAM copy of 0x081EE700, 0x03005800..0x03007073
+0x0800090C	BR4J	fn	ZeroFill	r0=dest, r1=bytes	verified	docs/exe45/notes/use-counts.md	32-bit CpuSet fill of a zero word, length r1 bytes
 0x080033F4	BR4J	table	gNaviRoutines	23 x ptr	verified	docs/exe45/notes/buster-stats.md	One update routine a navi, roster order. Navi 7 is 0x08090F24, which sets +0x2B to 1
 0x08007E98	BR4J	fn	StoreSideKeys	r0=side, r1=halfword	verified	docs/exe45/notes/side-keys.md	Stores the halfword at the side record +2 and the newly set bits at +4
 0x08007EB4	BR4J	fn	GetSideKeys	r0=side -> ptr	verified	docs/exe45/notes/side-keys.md	Returns 0x020356C0 + side*8, the side's 8-byte key record
@@ -72,6 +73,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080246FC	BR4J	data	gChipSelectCost	u16[5]	verified	docs/exe45/notes/folder.md	Confirm costs by class: 0x1500, 0x2A00, 0x4000, 0xFFFF, 0xFFFF
 0x0802475C	BR4J	fn	QueueConfirmedChip	r0=side, r1=id -> bool	verified	docs/exe45/notes/folder.md	Puts the chip in the 5-slot hand at 0x02033550+side*0x50, or at +0x4A for a dimming chip
 0x080247E2	BR4J	fn	AppendConfirmedChip	r0=side, r1=chip -> bool	verified	docs/exe45/notes/custom-screen.md	Appends a chip to the operation state's five slots at +0x18 while the count at +0x03 is below 5
+0x08024A4A	BR4J	fn	ClearOneOperation	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes one side: the whole 0x1D0 when flag 0x1E30 is set, else the first 0x60
+0x08024AC2	BR4J	fn	ClearBothOperationStates	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes both operation states, including the use counts at +0x60
+0x08024AE0	BR4J	fn	ClearOperationHeaders	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes the first 0x60 bytes of each operation state and leaves the use counts
 0x08024B04	BR4J	fn	AddGauge	r0=side, r1=amount	verified	docs/exe45/notes/gauge-and-kind.md	Adds r1 to operation-state +0x28 and stores 0x4000 when the sum is greater
 0x08024B20	BR4J	fn	SubGauge	r0=side, r1=amount	verified	docs/exe45/notes/gauge-and-kind.md	Subtracts r1 from operation-state +0x28 and stores 0 when the result is negative
 0x08024B42	BR4J	fn	GetOperationState	(side)->ptr	verified	docs/exe45/navis.md	Returns gOperationState + side*0x1D0

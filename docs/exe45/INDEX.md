@@ -55,6 +55,8 @@ Target ROM:
     is L and selects the flat `0x1500` chip cost)
 22. **Controller-3 queue**: [notes/controller3-queue.md](notes/controller3-queue.md) (`0x0802515C` writes
     the hand, and selectors 1 to 3 refill a slot from the list at `+6`)
+23. **Chip use counts**: [notes/use-counts.md](notes/use-counts.md) (battle entries `0x08006A38` and
+    `0x08006A3E` zero both `+0x60` ranges; entry `0x08006A44` leaves them)
 
 ## Regenerating the tables
 
