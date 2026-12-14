@@ -1,4 +1,5 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
+0x02010F10	BR4J	ram	gLinkBlock	through +0xC	verified	docs/exe45/notes/flag-1e30.md	Link block: +0 is 0x4234574A, +4/+6/+8/+0xA halfwords, +0xC is 0 or 0x1234
 0x02032000	BR4J	ram	gCustomScreenSelection	u16[]	verified	docs/exe45/rom-map.md	Chips chosen on the custom screen: the id in the low 9 bits, the code above, 0xFFFF-ended
 0x02032030	BR4J	ram	gCustomScreenCodes	u16[]	verified	docs/exe45/rom-map.md	The codes of gCustomScreenSelection, one a chip
 0x02034EF0	BR4J	ram	gOperationState	0x1D0 a side	verified	docs/exe45/navis.md	The operation state: +7 the command kind, +0xA and +0xB states, +0x28 a gauge capped at 0x4000, +0x30 the wait counter
@@ -72,6 +73,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0803EEE0	BR4J	fn	FolderCanPlace	r0=key, r1=id, r2=replaced	verified	docs/exe45/notes/folder.md	Class limits 3,1,1,0,0; class 1 group 5; class 2 group 1
 0x0803EF98	BR4J	data	gFolderCopyLimit	u8[5]	verified	docs/exe45/notes/folder.md	Per-class copy limits 3, 1, 1, 0, 0
 0x0803F058	BR4J	fn	GetNaviFolder	-> folder*	verified	docs/exe45/notes/folder.md	[r10+0x74] + current navi*0x3C, 30 packed halfwords
+0x08043FF0	BR4J	fn	SetupScreen18	r5=screen	verified	docs/exe45/notes/flag-1e30.md	Scene byte 0x18: dispatches on [r5+1] through 0x08044004, and its states 0x0C, 0x10 and 0x14 write flag 0x1E30
+0x080446D0	BR4J	fn	LeaveScreenClear0x1E30	r5=screen	verified	docs/exe45/notes/flag-1e30.md	Clears flag 0x1E30, then branches on flag 0x1E1E
+0x080446FC	BR4J	fn	StartBattleClear0x1E30	r5=screen	verified	docs/exe45/notes/flag-1e30.md	When 0x0200FD10+3 is not 1, clears flag 0x1E30 and runs the battle-start calls
+0x08044764	BR4J	fn	StartBattleSet0x1E30	r5=screen	verified	docs/exe45/notes/flag-1e30.md	When 0x0200FD10+3 is not 1, sets flag 0x1E30, installs launch record 99, and runs the battle-start calls
 0x0804E654	BR4J	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name from its archive through 0x0804E7F0
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
 0x080B47F0	BR4J	table	gNaviIdleDispatch	3 x ptr	verified	docs/exe45/navis.md	By controller (NaviStats +0x26): all three name gNaviIdleTable
@@ -83,6 +88,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B8168	BR4J	fn	GetCommandWait	(navi, kind)->u8	verified	docs/exe45/navis.md	Reads gCommandWait by the navi and the kind at op-state +7
 0x080B8184	BR4J	table	gCommandWait	23 x 3 x u8	verified	docs/exe45/navis.md	The wait before a command, by navi and kind: all 3 but FireMan's kind 2, 5
 0x080B8240	BR4J	table	gCommandStates	23 x 3 x ptr	verified	docs/exe45/navis.md	A state table by navi and kind: 0x080B8354 (5 states) or, for ten navis' specials, 0x080B8360 (2)
+0x080C7598	BR4J	table	gLaunchRecords	100 x 0xC	verified	docs/exe45/notes/flag-1e30.md	Launch records 0 through 99; StartBattleSet0x1E30 installs record 99
 0x081EE700	BR4J	data	IwramOverlaySource	0x1874	verified	docs/exe45/rom-map.md	Copied to IWRAM 0x03005800 by the boot code; EXE4's overlay with 0xA8 more bytes inside
 0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records

@@ -114,14 +114,15 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
   `0x1E30` is clear, and `+0x0D` is the category while the flag is set: [notes/chip-use.md](notes/chip-use.md).
   That note also has the three bits of `+0x16` that are tested (`0x02`, `0x20`, `0x80`). `+0x18` is loaded as a
   halfword at `0x0803C774`, `0x0803E89C` and `0x0804EBB4`, and those loads were not followed.
-- What flag `0x1E30` is. It is set at `0x08044796` and cleared at `0x080446E0` and `0x0804472E`: three handlers
-  around `0x080446B8` to `0x080447E0`, two of them named by the table at `0x080446B0`. What those handlers are for
-  was not read. The flag is asked all over the game (142 `bl` encodings target `IsFlag0x1E30Clear`); five of the
-  askings were read: the Program Advance check, the command system (navis.md), the request starter `0x0800D31C`
-  (with the flag clear it zeroes `[actor + 0x4C]` first), the battle state at `0x0800753A`, and the chip-use
-  dispatcher (notes/chip-use.md). In the advance check, clear, the screen tries list 2 before EXE4's list; set,
-  EXE4's list first. Either way the same 34 sequences can be met: list 1's eight sequences are list 2's, and a
-  code run cannot be met.
+- The strings for messages `0x1E`, `0x1F` and `0x25` on the screen that writes flag `0x1E30`. The writes
+  themselves are read: [notes/flag-1e30.md](notes/flag-1e30.md). The screen is byte `0x18` of the manager at
+  `0x0803B918`. Leaving it, and one accepted link block, clear the flag. A received block whose halfword at
+  `+0x0A` has reached `0x10` sets the flag and installs launch record 99. The flag is asked all over the game
+  (142 `bl` encodings target `IsFlag0x1E30Clear`); five of the askings were read: the Program Advance check,
+  the command system (navis.md), the request starter `0x0800D31C` (with the flag clear it zeroes
+  `[actor + 0x4C]` first), the battle state at `0x0800753A`, and the chip-use dispatcher (notes/chip-use.md).
+  In the advance check, clear, the screen tries list 2 before EXE4's list; set, EXE4's list first. Either way
+  the same 34 sequences can be met: list 1's eight sequences are list 2's, and a code run cannot be met.
 - The table at `0x0801F954` holds two addresses and code follows it at `0x0801F95C`. The loop ends a start only
   on a zero word, so when the second list gives no advance it reads on past the table; where that reading stops,
   and what it reads, was not traced.
