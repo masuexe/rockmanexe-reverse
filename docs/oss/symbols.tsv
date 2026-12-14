@@ -45,6 +45,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0205E720	B6XJ	fn	BindBattleStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x0C] (gBattleState 0x020B42BC) into [0x02102F74]
 0x0205E88C	B6XJ	fn	BindSubmenuStatePtr	(void)->void	verified	docs/oss/rom-map.md	[OV0] Stores [r10+0x70] (0x02024B9C) into [0x02102F74]
 0x0205EA84	B6XJ	fn	ShellSort	(void* arr, u32 n, ...)->void	verified	docs/oss/rom-map.md	[OV0] Knuth 3h+1 ShellSort preserving r10
+0x0205EDF8	B6XJ	fn	PolarToXY	(u8 angle,s32 radius)->(s32 dx,s32 dy)	verified	docs/oss/diff-vs-exe1.md	[OV0] Computes ((sin[angle]*r)>>8, (-cos[angle]*r)>>8) from tables 0x02074B34/0x02074BB4
 0x0205F208	B6XJ	fn	Battle_SpawnPanelDmg_Dimmed	(u8 elem,s32 x,s32 y,s32 z,...)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Spawns dimmed Atk19 hitbox (obj+0x26=1, col+0x08=1) via 0x0205F21E and sets hit-shake via 0x0206D9B0
 0x0205F21E	B6XJ	fn	Battle_SpawnAtk19_Dimmed	(u8 elem,s32 x,s32 y,s32 z,...)->Attack*	verified	docs/oss/diff-vs-exe1.md	[OV0] Tail-calls OV9 0x021AA5D6 to spawn Atk19 with obj+0x26=1 (resolves live during dimming)
 0x0205F894	B6XJ	fn	ListOccupiedPanelsAhead	(u8* out)->u32	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Scans forward by facing, emits one packed index per 4 bytes in descending row order
@@ -98,8 +99,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
 0x0206D9B0	B6XJ	fn	Battle_TriggerPanelFlinch	(u8 x,u8 y,u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Triggers visual hit reaction on opposing actor at (x,y) during multi-hit dim moves
 0x0206DBC8	B6XJ	fn	Act00_MegaMan	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV0] Pool 1 Kind 0 MegaMan entry (0x020855B4[0]) dispatching state table 0x020857AC
-0x0206E120	B6XJ	fn	Act00_Deletion	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Player deletion sequence: static anim 0, 22f white flash with Eff00[0x15] (00-f3), hide + 8 radial Eff[0x0D] orbs + 60f wait
+0x0206E120	B6XJ	fn	Act00_Deletion	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Player deletion sequence: static anim 0, 22f white flash with 15f Eff00[0x15] (spr 0xF3, r4=0x000F0015), hide + 8 spiraling Eff[0x0D] orbs (spr 0xEC) + 60f wait
 0x0206E380	B6XJ	fn	Act00_SSWarpStun	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Waits 120 frames on the destination panel and returns to the saved origin.
+0x0206E524	B6XJ	fn	Act00_PlayDeathSfx	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Plays player deletion SFX 0x73 (115) + death voice 0x1D5 (EXE) / 0x20B (SS); called from 0x0206DF92
+0x0206E548	B6XJ	fn	Act00_PlayHurtSfx	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Plays player hurt SFX 0x71 (113) + 50% hurt voice from 0x02085868/0x0208586E
 0x0206E608	B6XJ	fn	Act00_AuraTimerTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Decrements 1800f Aura timer navi[+0x3A] and breaks Aura on 0
 0x0206E6D0	B6XJ	fn	Act00_DecodePlayerInput	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Convert held, pressed and released into the virtual input word at obj+0x70, including X and Y edges.
 0x0206E724	B6XJ	fn	Act00_ChargeInputMode	(Object* obj)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Selects SS Auto-Charge (0x0206E798) vs EXE1 manual hold (0x0206E750)
@@ -183,6 +186,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A42E0	B6XJ	fn	OV9_Fx00Entry	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Pool 3 Kind 0 effect dispatcher via 0x021CFE18 ([r5+0x08])
 0x021A4DF0	B6XJ	fn	PA_Matcher	(u16* seq, u32 len, ...)->u32	verified	docs/oss/rom-map.md	[OV9] Matches ordered (chip_id, code) window against ProgramAdvanceTable[len-3]
 0x021A4E50	B6XJ	fn	PA_ScanWindow	(BattleNaviStats* r5)->u32	verified	docs/oss/rom-map.md	[OV9] Copies queued chips from [0x02102F74]+0x78/+0x7E and scans len=5..3 via PA_Matcher
+0x021A5008	B6XJ	fn	Eff0D_DeletionOrb	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Pool 3 Eff[0x0D] player deletion orb (spr 0xEC): radius+=0x240, angle+=1/tick via PolarToXY 0x0205EDF8, alternating checkerboard blink, freed on IsSpriteInViewX(64)
+0x021A50C0	B6XJ	fn	Eff0D_Spawn	(s32 x,s32 y,s32 z,u32 angle_word)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns Pool 3 Effect 0x0D spiraling deletion orb
 0x021A6AB8	B6XJ	fn	FolderCheckChipLimits	(u8 id,u8 old)->u32	verified	docs/oss/diff-vs-exe1.md	[OV10] OV10 rule enforcing 30-chip folder, <=5 copies/chip, <=5 Navis, <=1 per Navi ID
 0x021A7398	B6XJ	fn	SpawnEff4D_ClockBeam	(u8 x,u8 y)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan 3..5-column horizontal beam effect 0x4D
 0x021A746C	B6XJ	fn	em00atk15_ZetaOmega	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] MegaMan Zeta/Omega PA chip action handler (0x021D0568[15])
@@ -241,6 +246,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021CF8F4	B6XJ	fn	Act100_DoubleRockman	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Double Rockman PA (SS + EXE MegaMan) 500-dmg assault handler
 0x021CFBB4	B6XJ	fn	Act115_Rogue	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Rogue Navi chip handler (60 Null, teleports to target and slashes)
 0x021CFDA8	B6XJ	fn	RogueSelectTarget	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Finds the nearest column ahead and saves the panel just before the target
+0x021CFE24	B6XJ	table	gEffect00SpriteTable	{u16 spr,u8 anim,u8 pal}[60]	verified	docs/oss/diff-vs-exe1.md	[OV9] Pool 3 Eff00 sprite table: [0]=0x00DF (object/enemy explosion 17f), [0x15]=0x00F3 (player deletion flash)
 0x021D0088	B6XJ	table	ProgramAdvanceTable	void*[3]	verified	docs/oss/rom-map.md	[OV9] Pointer array [PA_3ChipTable, PA_4ChipTable, PA_5ChipTable]
 0x021D0568	B6XJ	table	em00atkJumpTable	void*[30]	verified	docs/oss/rom-map.md	[OV9] MegaMan chip action state table indexed by ChipTable[+0x06]
 0x021D05C8	B6XJ	table	PA_BetaSigmaStateJT	void*[6]	verified	docs/oss/rom-map.md	[OV9] Sub-state jump table for em00atk[20] Beta/Sigma PAs

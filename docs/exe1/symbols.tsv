@@ -40,6 +40,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800072C	AREE	fn	FadeOutAllMusic	(u16 speed)->void	verified	docs/exe1/rom-map.md	Fades all music players via 0x0809CD60 and clears [gPlayerState+0x18]=0xFF
 0x08000B1C	AREJ	fn	BattleShuffleDeck_Loop	(u8* arr, u32 len, u32 swaps)->void	verified	docs/exe1/notes/custom-add-and-pa.md	Performs swaps random index pairs modulo len via GetPositiveSignedRNG
 0x08000B2C	AREE	fn	BattleShuffleDeck_Loop	(u8* arr, u32 len, u32 swaps)->void	verified	docs/exe1/notes/custom-add-and-pa.md	Performs swaps random index pairs modulo len via GetPositiveSignedRNG
+0x08000D44	AREE	fn	PolarToXY	(u8 angle,s32 radius)->(s32 dx,s32 dy)	verified	docs/exe1/notes/combat-and-armors.md	Computes ((sin[angle]*r)>>8, (-cos[angle]*r)>>8) from tables 0x08004C34/0x08004CB4
 0x08001058	AREJ	fn	CollisionInitWrapper	(u8 attr,void** out)->void	verified	docs/exe1/notes/combat-and-armors.md	Allocates gCollisionPool slot from object state and ColAttr
 0x08001068	AREE	fn	CollisionInitWrapper	(u8 attr,void** out)->void	verified	docs/exe1/notes/combat-and-armors.md	Allocates gCollisionPool slot from object state and ColAttr
 0x08001094	AREJ	fn	CheckCollisionWrapper	(u8 attr,void* col)->u32	verified	docs/exe1/notes/combat-and-armors.md	Invokes CheckCollision with ColAttr mask and updates col[+0x14]
@@ -318,8 +319,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08056248	AREE	fn	ObstacleSlots_Alloc	(Object* obs)->void	verified	docs/exe1/chips.md	Allocates and evicts 4-slot gObstacleSlots (0x02006ED0) obstacle registry
 0x08056300	AREE	fn	Act00_MegaMan	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 1 Kind 0 Battle MegaMan state machine handler
 0x0805643C	AREE	fn	Act00_BattleTick	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	MegaMan active battle frame update loop
+0x0805664E	AREE	fn	Act00_HitReactionDispatch	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Dispatches dead flag 0x04 -> SFX 0x73 (115) + Act00_Deletion (0x08056820), else SFX 0x71 (113) + flinch/lock
 0x08056686	AREJ	fn	Act00_LockMash	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	During phase 8 subtracts 1 + 10 times the count of pressed keys masked with 0xF3
 0x080566D4	AREJ	fn	Act00_Lock	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Mashable lock inflicted by ColAttr 22, ten-frame entry then a 600-frame timer
+0x08056820	AREE	fn	Act00_Deletion	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Player deletion: anim 0, Eff00[0x15] (spr 0xE2, r4=0x000F0015 -> 15f), 22f white flash, hide + 8 spiraling Eff[0x0D] orbs (spr 0xDB) + 60f wait
 0x080568C6	AREE	fn	Act00_LockMash	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	During phase 8 subtracts 1 + 10 times the count of pressed keys masked with 0xF3
 0x08056914	AREE	fn	Act00_Lock	(Object* obj)->void	verified	docs/exe1/notes/field-summons.md	Mashable lock inflicted by ColAttr 22, ten-frame entry then a 600-frame timer
 0x08056986	AREJ	fn	Act00_CheckBusterLine	(Object* o)->u32	verified	docs/exe1/chips.md	Scans panels ahead along row y returning open distance 0..7 before 0x0820/0x0810 or OOB
@@ -876,6 +879,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0807CB58	AREE	fn	PA_MatchTable	(u16* pairs, u32 len)->(u32 ok, u8 pa_id)	verified	docs/exe1/notes/custom-add-and-pa.md	Exact ordered sequence matcher against ProgramAdvanceTable[len-3]
 0x0807CBB4	AREE	data	ProgramAdvanceTable	void*[3]	verified	docs/exe1/extract-map.md	PA root pointer table: [0]=3-chip (41x8B), [1]=4-chip (7x10B), [2]=5-chip (34x12B)
 0x0807CC46	AREE	fn	PA_ReplaceSelectedChips	(void)->void	verified	docs/exe1/notes/custom-add-and-pa.md	Replaces matched PA window in gBattleState+0x78 in-place and compacts IDs
+0x0807CC8C	AREE	fn	Eff0D_DeletionOrb	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Pool 3 Eff[0x0D] player deletion orb (spr 0xDB): radius+=0x240, angle+=1/tick via PolarToXY 0x08000D44, alternating checkerboard blink, freed on IsSpriteInViewX(64)
+0x0807CD50	AREE	fn	Eff0D_Spawn	(s32 x,s32 y,s32 z,u32 angle_word)->Object*	verified	docs/exe1/notes/combat-and-armors.md	Spawns Pool 3 Effect 0x0D spiraling deletion orb
 0x0807DA40	AREJ	fn	Eff11_TimeBomBlast	(Object* obj)->void	verified	docs/exe1/chips.md	TimeBom1..3 propagating explosion wave (spr 206, propagates on animation end, SFX 118, ColAttr 21)
 0x0807DBBA	AREJ	fn	Eff11_Spawn	(u8 side,u8 x,u8 y,u8 sub,u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Effect 0x11 TimeBom explosion wave
 0x0807DBD8	AREJ	fn	Eff12_CloudRain	(Object* obj)->void	verified	docs/exe1/chips.md	Cloud/Cloudier/Cloudest raindrop effect (spr 145, SFX 155 q 15f)
