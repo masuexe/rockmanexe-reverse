@@ -24,7 +24,7 @@ Target ROM:
    `FolderCanPlace` `0x0803EEE0`, `CountChipUse` `0x08025404`)
 8. **Chip use, and what `+0x0D` and `+0x1F` select**: [notes/chip-use.md](notes/chip-use.md) (`gChipUseSlot`
    `0x0203A4A0`, `DispatchChipUse` `0x0800FBB8`: flag `0x1E30` clear reads `+0x1F`, set reads `+0x0D`; 45 records
-   change category, and Cannon's clear-flag routine is `0x2E`; of `+0x16`, only bits `0x02`, `0x20` and `0x80` are loaded)
+   change category, and Cannon's clear-flag routine is `0x2E`; of `+0x16`, only bits `0x02`, `0x20` and `0x80` are loaded. `0x08025E3C` returns 1 when bits `0x02`, `0x08` and `0x200` of `[[r5+0x54]+0x64]` are clear)
 9. **Where flag `0x1E30` is set and cleared**: [notes/flag-1e30.md](notes/flag-1e30.md) (screen byte `0x18` at
    `0x08043FF0`; leaving it and one link block clear the flag, and a block whose `+0x0A` has reached `0x10`
    sets it and installs launch record 99)
