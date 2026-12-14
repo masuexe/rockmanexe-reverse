@@ -97,6 +97,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206CF28	B6XJ	fn	BattleActivateMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Sets flag 0x32 and resets both player objects before the MAX MODE banner
 0x0206CF7E	B6XJ	fn	CustomStartNaviReset	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears Invis, Shadow, IronBody, Barriers/Auras, and field summons on turn start
 0x0206CFA4	B6XJ	fn	ResetPlayerMaxMode	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Resets player HP/MaxHP to 400 (0x190), clears buffs/statuses/PA/hands, despawns NaviData+0x50 summon & 4-slot field objects
+0x0206D400	B6XJ	fn	BattleStartVoice	(void)->void	verified	docs/oss/notes/battle-voices.md	[OV0] Turn-1 battle start voice (mode<9): picks rng&3 from 0x02085508 (EXE 0x1C8..0x1CB) or 0x02085510 (SS 0x1FE..0x201)
 0x0206D4E8	B6XJ	fn	CheckCollision	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Hitbox check; while IsDimmingActive (0x0206D590), allows match iff caller or target has col+0x08 != 0
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
 0x0206D9B0	B6XJ	fn	Battle_TriggerPanelFlinch	(u8 x,u8 y,u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Triggers visual hit reaction on opposing actor at (x,y) during multi-hit dim moves
@@ -128,6 +129,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206F3E4	B6XJ	fn	Act00_LockOnUse	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Dispatches SS Lock-On warp for lock_on_cat 2..4 vs in-place Cat 1
 0x0206FA30	B6XJ	fn	Act00_Chip06_Guard	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Handles SS Y-Shield (8f/60f/15f/80f CD) and Chip Guard
 0x02070962	B6XJ	fn	Act00_LockOnToggleInput	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Toggles navi[+0x12] Lock-On reticle on X button (0x2000)
+0x020709C0	B6XJ	fn	Act00_PlayChipVoice	(u16 exe_id,u16 ss_id,Object* r5)->void	verified	docs/oss/notes/battle-voices.md	[OV0] Selects r0 (EXE) or r1 (SS via [[r5+0x74]+0x10]) and calls RequestSound; 17 Act00 chip-action callers
 0x02070A08	B6XJ	fn	Act00_CanLockOn	(Object* r5)->bool	verified	docs/oss/diff-vs-exe1.md	[OV0] Check SS and the active queue, timed PA or selected chip for a nonzero lock category.
 0x02070A48	B6XJ	fn	Act00_LockOnFindTarget	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Acquires closest front enemy on same row into navi[+0x7C]
 0x02070AC8	B6XJ	fn	Act00_LockOnPickPanel	(Object* obj)->(u8,u8)	verified	docs/oss/diff-vs-exe1.md	[OV0] Selects valid destination panel from LockOnCatOffsets
@@ -166,8 +168,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0208532C	B6XJ	table	SubBgOverlayTable	u32[36]	verified	docs/oss/extract-map.md	[OV0] Logical overlay IDs for Sub-BG/area battle backgrounds (OV587..599 at 0x022E0E40)
 0x0208541C	B6XJ	table	BattleStateDispatch	fn*[8]	verified	docs/oss/notes/link-and-display.md	[OV0] State at BattleSys +2. Offset 0x1C dispatches MAX MODE
 0x020854A8	B6XJ	table	MaxModeDispatch	fn*[5]	verified	docs/oss/notes/link-and-display.md	[OV0] MAX MODE substates at BattleSys +3 through the return to state 8
+0x02085508	B6XJ	table	BattleStartVoiceTable_EXE	u16[4]	verified	docs/oss/notes/battle-voices.md	[OV0] EXE MegaMan battle-start voice IDs [0x1C8..0x1CB]
+0x02085510	B6XJ	table	BattleStartVoiceTable_SS	u16[4]	verified	docs/oss/notes/battle-voices.md	[OV0] SS MegaMan battle-start voice IDs [0x1FE..0x201]
 0x02085548	B6XJ	table	MegaManArmorMatrix	u8[25]	verified	docs/oss/diff-vs-exe1.md	[OV0] 5x5 armor damage halving matrix identical to AREJ
 0x020855B4	B6XJ	table	gActorJumpTable	void*[173]	verified	docs/oss/rom-map.md	[OV0] Pool 1 actor handler table including Act[79,83,84,85,86,100,115]
+0x02085868	B6XJ	table	HurtVoiceTable_EXE	u16[3]	verified	docs/oss/notes/battle-voices.md	[OV0] EXE MegaMan hurt voice IDs [0x1D2, 0x1D3, 0x1D4] for <70/<140/>=140
+0x0208586E	B6XJ	table	HurtVoiceTable_SS	u16[3]	verified	docs/oss/notes/battle-voices.md	[OV0] SS MegaMan hurt voice IDs [0x208, 0x209, 0x20A] for <70/<140/>=140
 0x0208587C	B6XJ	table	Act00_HitHandlers	fn*[6]	verified	docs/oss/diff-vs-exe1.md	[OV0] Hit dispatch by byte offset obj+0x62.
 0x020858AC	B6XJ	table	FormBusterTablePtrs	void*[4]	verified	docs/oss/diff-vs-exe1.md	[OV0] EXE1 vs SS MegaMan ShotPow and Rapid table pointers
 0x020858BC	B6XJ	table	BusterChargeIncPtrs	u16*[2]	verified	docs/oss/diff-vs-exe1.md	[OV0] Pointers to 0x020859A8 (EXE1) and 0x020859B4 (SS) charge rate tables
@@ -189,8 +195,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A42E0	B6XJ	fn	OV9_Fx00Entry	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Pool 3 Kind 0 effect dispatcher via 0x021CFE18 ([r5+0x08])
 0x021A4DF0	B6XJ	fn	PA_Matcher	(u16* seq, u32 len, ...)->u32	verified	docs/oss/rom-map.md	[OV9] Matches ordered (chip_id, code) window against ProgramAdvanceTable[len-3]
 0x021A4E50	B6XJ	fn	PA_ScanWindow	(BattleNaviStats* r5)->u32	verified	docs/oss/rom-map.md	[OV9] Copies queued chips from [0x02102F74]+0x78/+0x7E and scans len=5..3 via PA_Matcher
+0x021A4FF0	B6XJ	fn	PA_PlayNameVoice	(Object* r5)->void	verified	docs/oss/notes/battle-voices.md	[OV9] Plays Lan PA name voice from 0x021D00A8[chip_id-202] (0x133..0x150)
 0x021A5008	B6XJ	fn	Eff0D_DeletionOrb	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Pool 3 Eff[0x0D] player deletion orb (spr 0xEC): radius+=0x240, angle+=1/tick via PolarToXY 0x0205EDF8, alternating checkerboard blink, freed on IsSpriteInViewX(64)
 0x021A50C0	B6XJ	fn	Eff0D_Spawn	(s32 x,s32 y,s32 z,u32 angle_word)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns Pool 3 Effect 0x0D spiraling deletion orb
+0x021A5E68	B6XJ	fn	Result_PlayRankVoice	(Object* r5)->void	verified	docs/oss/notes/battle-voices.md	[OV9] Plays win rank voice (mode<9) from 0x021D0364 (EXE) or 0x021D0394 (SS)
 0x021A6AB8	B6XJ	fn	FolderCheckChipLimits	(u8 id,u8 old)->u32	verified	docs/oss/diff-vs-exe1.md	[OV10] OV10 rule enforcing 30-chip folder, <=5 copies/chip, <=5 Navis, <=1 per Navi ID
 0x021A7398	B6XJ	fn	SpawnEff4D_ClockBeam	(u8 x,u8 y)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan 3..5-column horizontal beam effect 0x4D
 0x021A746C	B6XJ	fn	em00atk15_ZetaOmega	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] MegaMan Zeta/Omega PA chip action handler (0x021D0568[15])
@@ -251,6 +259,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021CFDA8	B6XJ	fn	RogueSelectTarget	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Finds the nearest column ahead and saves the panel just before the target
 0x021CFE24	B6XJ	table	gEffect00SpriteTable	{u16 spr,u8 anim,u8 pal}[60]	verified	docs/oss/diff-vs-exe1.md	[OV9] Pool 3 Eff00 sprite table: [0]=0x00DF (object/enemy explosion 17f), [0x15]=0x00F3 (player deletion flash)
 0x021D0088	B6XJ	table	ProgramAdvanceTable	void*[3]	verified	docs/oss/rom-map.md	[OV9] Pointer array [PA_3ChipTable, PA_4ChipTable, PA_5ChipTable]
+0x021D00A8	B6XJ	table	PA_VoiceTable	u16[38]	verified	docs/oss/notes/battle-voices.md	[OV9] Lan V_NET_PA_001..030 voice IDs (0x133..0x150) for PA chips 202..239
+0x021D0364	B6XJ	table	ResultVoiceTable_EXE	u16[24]	verified	docs/oss/notes/battle-voices.md	[OV9] EXE MegaMan win rank voice IDs (12 ranks x 2: 0x1DA..0x1DB / 0x1D8..0x1D9 / 0x1D6..0x1D7)
+0x021D0394	B6XJ	table	ResultVoiceTable_SS	u16[24]	verified	docs/oss/notes/battle-voices.md	[OV9] SS MegaMan win rank voice IDs (12 ranks x 2: 0x210..0x211 / 0x20E..0x20F / 0x20C..0x20D)
 0x021D0568	B6XJ	table	em00atkJumpTable	void*[30]	verified	docs/oss/rom-map.md	[OV9] MegaMan chip action state table indexed by ChipTable[+0x06]
 0x021D05C8	B6XJ	table	PA_BetaSigmaStateJT	void*[6]	verified	docs/oss/rom-map.md	[OV9] Sub-state jump table for em00atk[20] Beta/Sigma PAs
 0x021D0730	B6XJ	table	PA_3ChipTable	PA3Entry[42]	verified	docs/oss/rom-map.md	[OV9] 8-byte entries (3 pairs + trailing u16 pa_id; 0xFF-terminated)
