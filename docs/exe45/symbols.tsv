@@ -32,6 +32,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800B3EE	BR4J	fn	ActorSubHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Subtracts r0 from actor +0x24 and clamps the result at 0
 0x0800B454	BR4J	fn	ActorAddHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to actor +0x24 and clamps the result at +0x26
 0x0800B464	BR4J	fn	ActorAddUnless	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to actor +0x24 unless the other side's queued action is 0x93
+0x0800B4BA	BR4J	fn	SumBlockHalfwords	r5=actor	verified	docs/exe45/notes/chip-use.md	Sums block halfwords +0x2A through +0x32 into +0x28
+0x0800B4D4	BR4J	fn	SumBlockHalfwordsOnPanel	r5=actor	verified	docs/exe45/notes/chip-use.md	Same sum, halving each value when the actor's panel byte is 9
+0x0800B50C	BR4J	fn	SumBlockHalfwordsHalved	r5=actor	verified	docs/exe45/notes/chip-use.md	Sums (value+1)>>1 of the five halfwords into +0x28
 0x0800B540	BR4J	fn	ActorSide	r5=actor -> side	verified	docs/exe45/notes/chip-use.md	Returns the byte at actor +0x16
 0x0800B8C6	BR4J	fn	BlockClearDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears block halfwords +0x28 through +0x36 and bits 0x1FE of +0x68
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
