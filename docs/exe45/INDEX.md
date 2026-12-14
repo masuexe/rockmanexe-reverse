@@ -38,6 +38,9 @@ Target ROM:
     folder or pack list entry's `+0x04`; 285 records differ from EXE4)
 14. **Chip `0x185`, イワ1**: [notes/iwa1.md](notes/iwa1.md) (the same record as ガッツマシンガン except the picture
     and palette; nothing loads the id)
+15. **Link-screen messages `0x1E`, `0x1F`, `0x25`**: [notes/link-messages.md](notes/link-messages.md) (one LZ77
+    archive a navi, decompressed to `0x02024000`; the other side is still preparing, the link failed, or this
+    mode battles EXE4)
 
 ## Regenerating the tables
 
