@@ -99,12 +99,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801AA94	BR4J	fn	PackSlot	r0=id, r1=code -> byte*	verified	docs/exe45/notes/folder.md	Pack byte at [r10+0x50] + id*0xC + code slot
 0x0801AAC0	BR4J	fn	PackSum	-> r0=total, r1=class2	verified	docs/exe45/notes/folder.md	Sums pack counts for ids below 0x140 when the mirror matches
 0x0801AF0C	BR4J	table	gChipTable	0x186 x 0x2C	verified	docs/exe45/rom-map.md	Chip records 0x000..0x185, 0x2C bytes each: EXE4's record under the same ids, one record more
+0x0801F3D0	BR4J	fn	RecordByteDispatch	-> u8	verified	docs/exe45/notes/chip-use.md	Byte +0 of 0x02035290: 0 returns r0 unchanged, 4 returns 0, 8 returns byte +0x16
 0x0801F7F8	BR4J	fn	CheckProgramAdvance	(r5=custom_screen)->int	verified	docs/exe45/rom-map.md	1 and the advance chip written when a recipe of the lists is met from a start of the selection, else 0
 0x0801F8DA	BR4J	fn	ProgramAdvanceCodeRunTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	count copies of the recipe's chip with codes rising by one from this start; one * among them is accepted
 0x0801F922	BR4J	fn	ProgramAdvanceSequenceTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	The recipe's chips in order from this start, whatever their codes
 0x0801F954	BR4J	table	gProgramAdvanceLists	2 x ptr	verified	docs/exe45/notes/custom-screen.md	One list is loaded: entry 1 while flag 0x1E30 is clear, entry 0 while it is set. Each list ends with a 0 word
 0x0801F95C	BR4J	fn	MarkProgramAdvanceSeen	r5=state	verified	docs/exe45/notes/custom-screen.md	Sets event flag 0x2A00 plus the result chip minus 0x140
 0x0801F9C0	BR4J	fn	TryProgramAdvance	r0=list, r4=side -> chip, start, count, list	verified	docs/exe45/notes/custom-screen.md	Copies a 0xFFFF-ended chip list into the selection buffer and runs CheckProgramAdvance
+0x0801FA40	BR4J	fn	RecordByteDispatchFlagSet	-	verified	docs/exe45/notes/chip-use.md	Byte +0 of 0x02035290: 0 and 4 return 0, 8 returns 1
+0x0801FC9E	BR4J	fn	RecordByteDispatchFlagClear	-	verified	docs/exe45/notes/chip-use.md	Byte +0 of 0x02035290: 0 and 4 return 0, 8 returns 1
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
 0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
 0x08022F1C	BR4J	fn	CompareSideHalves	r0=side1, r1=side0, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the two side halfwords and which side is larger
