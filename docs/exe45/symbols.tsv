@@ -18,6 +18,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080033F4	BR4J	table	gNaviRoutines	23 x ptr	verified	docs/exe45/notes/buster-stats.md	One update routine a navi, roster order. Navi 7 is 0x08090F24, which sets +0x2B to 1
 0x080050CC	BR4J	fn	OpenFolderSpare	r0=n -> 0 or 1	verified	docs/exe45/notes/folder-spare.md	Returns 1 when FolderSpare accepts n; a 0 opens the shortage and returns 0
 0x080074C8	BR4J	fn	ResultScreen	-	verified	docs/exe45/notes/chip-use.md	Calls the routine at 0x080074E4 selected by the byte at 0x0203A090
+0x08007658	BR4J	fn	ResultCount	r5=0x0203A090	verified	docs/exe45/notes/chip-use.md	Stores halfword 0x41 or 0x66 and counts it down; at 0 sets byte +4 and [r10+0x40]+0x10
 0x08007E98	BR4J	fn	StoreSideKeys	r0=side, r1=halfword	verified	docs/exe45/notes/side-keys.md	Stores the halfword at the side record +2 and the newly set bits at +4
 0x08007EB4	BR4J	fn	GetSideKeys	r0=side -> ptr	verified	docs/exe45/notes/side-keys.md	Returns 0x020356C0 + side*8, the side's 8-byte key record
 0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
