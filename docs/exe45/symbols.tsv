@@ -42,6 +42,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800FBB8	BR4J	fn	DispatchChipUse	r5=actor -> r0=running, r1=result, r2=chip	verified	docs/exe45/notes/chip-use.md	Runs the chip's use category and returns slot +2, +3 and the chip id
 0x0800FBFC	BR4J	table	gChipUseCategories	48 x ptr	verified	docs/exe45/notes/chip-use.md	Chip-use routines indexed by record +0x1F when flag 0x1E30 is clear, by +0x0D when set
 0x0800FCBC	BR4J	fn	BeginChipUse	r0=chip, r1=word, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the chip and the word in gChipUseSlot and zeroes the state offset and the result
+0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
 0x08019800	BR4J	table	gChargeHalfwords	row*10 + charge*2	verified	docs/exe45/notes/buster-stats.md	Halfwords 0x0800C65E stores at AIData +0x34 and +0x36 when flag 0x1E30 is set
 0x08019C38	BR4J	table	gSoulWeaponWords	16 x u32	verified	docs/exe45/notes/souls.md	Copied to AIData +0xC when NaviStats +0x24 is nonzero, one word a soul

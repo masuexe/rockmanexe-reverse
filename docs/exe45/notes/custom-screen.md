@@ -24,7 +24,7 @@ On a match, `TryProgramAdvance` calls `0x080085E6` with the side the caller left
 
 The confirm stores the result at operation-state `+0x2A`, the start at `+0x04` and the count at `+0x05`. A nonzero result calls `0x080ACCE4` and then queues the result chip.
 
-Before the append, the confirm calls `0x080085E6` with the side and, when that returns 0, calls `0x080172A2`. The body of `0x080172A2` was not read.
+Before the append, the confirm calls `0x080085E6` with the side and, when that returns 0, calls `0x080172A2` with the uses still remaining after the add. The block is `0x02033C90`. When the word at `+0x48` has bit `0x40` and the byte at `+0x1A` is 0, it returns. When that bit is set and the byte is not 0, it first calls `0x08016A06(0x40)`. It then stores `0x3C` at `+0x0F` and 2 at `+0x1A`, and stores the remaining count at `[[r10 + 0x38] + 4]`. A remaining count of 0 selects halfword index `0x10` of `0x08766060`; any other count selects `0x0F`. `0x080554A4` adds that halfword to the table and calls `0x03006825`, with `r2` = `0x02039B90`, `r3` = `0x06009380`, `r4` = `0x0A`, `r5` = 1, `r6` = `0x08601738` and `r7` = 0. It then calls `0x080167CC(0x40)` and `0x08016D6C(0x40)`.
 
 ## 3. The other use of the selection buffer
 
