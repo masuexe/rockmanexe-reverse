@@ -77,6 +77,10 @@ Category `0x07` (`0x0802613C`) is リカバリー10 through リカバリー300 a
 
 Category `0x08` (`0x08026168`) is モコラッシュ1–3, both category bytes. It stores 0 at `+0x02` and reads bytes `+0x12`, `+0x13` and `+0x16` of the object at slot `+0x08`. `0x080261B4` steps the first byte by `0x0800B3E6` of the third (1 when the side is 0, -1 when it is 1). A step whose column is outside 1 through 6, or whose row is outside 1 through 3, makes it return 0 (`0x0800A6F4`). A step still on that range returns 1 when the word from `0x0800A2E2` lacks bit `0x10`, and steps again when the bit is set. `0x080261E6` steps the same way and returns 1 when that word has a bit of `0x01800000` for side 0 or `0x02800000` for side 1. Either of those two calls returning nonzero makes category `0x08` call `0x0800F4CA`, `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`. Both returning 0 falls through to `ChipUseObjectClear`, and a 1 from that stores 1 at `+0x03`.
 
+### The panel test
+
+`0x0800A708(column, row, require, exclude)` reads the word `0x0800A2E2` returns. It returns 1 when that word is nonzero, has no bit of `exclude`, and has every bit of `require`. A word of 0 returns 0 even when `require` is 0. `0x0800A85C` uses the same two comparisons and does not reject a word of 0 first.
+
 ### Category 0x00
 
 Category `0x00` (`0x08025EB4`) reads byte `+0x17` of the chip record and passes it to `0x08025E52` with the object's column and row. A match and a 1 from `ChipUseObjectClear` store 0 at `+0x02` and 1 at `+0x03`, then return. A match and a 0 from that call store 0 at both and call `0x0800FF70`. No match calls `0x08010150` with the object's column, row and the actor's side. Nonzero stores 4 at slot `+0x00`. Zero calls `0x0800F4CA` and then the same two stores and `0x0800FF70`. Those paths call `0x0800CBE0` and `0x0800D57A`.
