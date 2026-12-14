@@ -101,6 +101,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801AF0C	BR4J	table	gChipTable	0x186 x 0x2C	verified	docs/exe45/rom-map.md	Chip records 0x000..0x185, 0x2C bytes each: EXE4's record under the same ids, one record more
 0x0801F364	BR4J	fn	InitRecord35290	-	verified	docs/exe45/notes/chip-use.md	Zero-fills 0x02035290, stores 1 at byte +0x16, then sets byte +0 to 4 and byte +1 to 0x10
 0x0801F3D0	BR4J	fn	RecordByteDispatch	-> u8	verified	docs/exe45/notes/chip-use.md	Byte +0 of 0x02035290: 0 returns r0 unchanged, 4 returns 0, 8 returns byte +0x16
+0x0801F48C	BR4J	fn	RecordStep0	r5=0x02035290	verified	docs/exe45/notes/chip-use.md	Copies 8 bytes to 0x03002B90 and stores 4 at byte +2
+0x0801F4D8	BR4J	fn	RecordStep4	r5=0x02035290	verified	docs/exe45/notes/chip-use.md	After 0x080054AA returns 0, calls 0x08017112 and stores 8 at byte +2
+0x0801F4FA	BR4J	fn	RecordStep8	r5=0x02035290	verified	docs/exe45/notes/chip-use.md	Counts word +0x44 to 0x14, then stores 0xC at byte +2
 0x0801F6E8	BR4J	fn	AdvanceRecord35290	r5=0x02035290	verified	docs/exe45/notes/chip-use.md	Stores the word 8 unless word +0x50 is 0x10, which stores 0x18 at byte +1 instead
 0x0801F7F8	BR4J	fn	CheckProgramAdvance	(r5=custom_screen)->int	verified	docs/exe45/rom-map.md	1 and the advance chip written when a recipe of the lists is met from a start of the selection, else 0
 0x0801F8DA	BR4J	fn	ProgramAdvanceCodeRunTest	(u16* selection, recipe)->int	verified	docs/exe45/rom-map.md	count copies of the recipe's chip with codes rising by one from this start; one * among them is accepted
