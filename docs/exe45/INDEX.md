@@ -32,6 +32,8 @@ Target ROM:
     in the confirmed hand stores `id - 0x160` at AIData `+0x10`; a new NaviStats block leaves `+0x24` at 0)
 11. **Buster attack, rapid and charge**: [notes/buster-stats.md](notes/buster-stats.md) (NaviStats `+0x05`, `+0x06`,
     `+0x07`; a new block leaves them 0, so the buster deals 1 and the charged shot deals 10)
+12. **The operated confirm's Program Advance**: [notes/custom-screen.md](notes/custom-screen.md) (up to five chips
+    at operation-state `+0x18`; flag `0x1E30` clear walks list 2 alone, set walks EXE4's list alone)
 
 ## Regenerating the tables
 
