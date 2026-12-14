@@ -96,10 +96,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206C594	B6XJ	fn	BattleModeMain	(void)->void	verified	docs/oss/rom-map.md	[OV0] Binds gBattleState, dispatches gBattleModeJumpTable (0x02085310), ticks Object Pools into OV9
 0x0206CC00	B6XJ	fn	CustomGaugeTick	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Ticks Custom Gauge up to 0x4000 by navi[+0x12] rate
 0x0206CE6E	B6XJ	fn	BattleSelectMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Selects state 0x1C on turn 16 in link battles, otherwise state 8
+0x0206CE96	B6XJ	fn	BattleReturnStolenArea	(BattleSys* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] State 0x18 checks the shared Steal counter at each turn change and flashes eligible cells for 64 ticks.
 0x0206CF00	B6XJ	fn	BattleMaxMode	(BattleSys* r5)->u32	verified	docs/oss/notes/link-and-display.md	[OV0] Runs MAX MODE through 0x020854A8 and returns to state 8
 0x0206CF28	B6XJ	fn	BattleActivateMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Sets flag 0x32 and resets both player objects before the MAX MODE banner
 0x0206CF7E	B6XJ	fn	CustomStartNaviReset	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears Invis, Shadow, IronBody, Barriers/Auras, and field summons on turn start
 0x0206CFA4	B6XJ	fn	ResetPlayerMaxMode	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Resets player HP/MaxHP to 400 (0x190), clears buffs/statuses/PA/hands, despawns NaviData+0x50 summon & 4-slot field objects
+0x0206D290	B6XJ	fn	ListReturningPanels	(BattleSys* r5)->u32	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Once +0x87 reaches zero, collect up to six cells at +0x88 by whole eligible columns, back to center.
+0x0206D34C	B6XJ	fn	FlashReturningPanels	(u8 remaining, BattleSys* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Alternates listed cells then restores solid home panels when remaining reaches zero.
 0x0206D400	B6XJ	fn	BattleStartVoice	(void)->void	verified	docs/oss/notes/battle-voices.md	[OV0] Turn-1 battle start voice (mode<9): picks rng&3 from 0x02085508 (EXE 0x1C8..0x1CB) or 0x02085510 (SS 0x1FE..0x201)
 0x0206D4E8	B6XJ	fn	CheckCollision	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Hitbox check; while IsDimmingActive (0x0206D590), allows match iff caller or target has col+0x08 != 0
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
@@ -243,6 +246,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021B4768	B6XJ	fn	ChipPA239_Dim	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Dimming handler for OSS-new PA 239 (gDimmingChipJumpTable[58])
 0x021B4808	B6XJ	fn	RogueStrikeColumn	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Three rows centered on the attack object
 0x021B4B14	B6XJ	fn	Dim02_Steal	(DimObj* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Chip 76 spawns three Atk17 pods with damage 10 and waits 60 ticks.
+0x021B4BE8	B6XJ	fn	Dim02_StealFinish	(DimObj* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Sets the shared gBattleState+0x87 to 3 before completing Steal.
 0x021B4EBC	B6XJ	fn	Dim06_NumberMan	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV9] NumberMan dim controller (wait=30, SFX 0xDE / 0x92)
 0x021B6A38	B6XJ	fn	Dim25_SharkMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SharkMan dim controller; checks (flags & 1) && !(flags & 0x800) for extra fins
 0x021B70A4	B6XJ	fn	Dim2B_ShadowMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ShadowMan dim controller
