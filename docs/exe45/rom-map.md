@@ -60,8 +60,9 @@ without having been looked at in `BR4J` itself. What was not read is listed last
 - **`CheckProgramAdvance` (`0x0801F7F8`)**: `r5` is the custom screen's state. It splits the selection buffer
   (`0x02032000`, a `u16` a chip: the id in its low 9 bits, the code above) into ids and codes (`0x02032030`), both
   `0xFFFF`-ended. It needs `[r5+0x12]`, the chips chosen, to be `3` or more, else returns `0`. Then for each start
-  in the selection, from the first, it takes a recipe list from the table at `0x0801F954`: entry `1` when
-  `IsFlag0x1E30Clear` returns `1`, entry `0` when `0`; and walks the table's entries from there until one is `0`.
+  in the selection, from the first, it loads one list from the table at `0x0801F954`: entry `1` when
+  `IsFlag0x1E30Clear` returns `1`, entry `0` when `0`. It walks that list's recipe pointers until a word of `0`.
+  Each list has that word immediately after its last recipe, so the other list is not entered.
   For each recipe it reads `count`, and goes on when more chips are needed than remain from this start; by `kind`
   it calls `ProgramAdvanceCodeRunTest` (`kind` 0) or `ProgramAdvanceSequenceTest` (`kind` 1). A `0` goes on to the
   next recipe; a `1` stores the start in `[r5+0x1B]` and `count` in `[r5+0x1C]`, writes the resulting chip's id
@@ -101,8 +102,8 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
 
 - Every record with a code has the one code `A` (389 of the `0x186`); EXE4's have up to four. So a code run of
   three cannot be met, and EXE4's 29 code-run recipes are dead in EXE4.5.
-- EXE4.5's second recipe list replaces them: 34 sequences reaching all 30 Program Advance chips. EXE4's own list
-  is still in the ROM, unchanged.
+- EXE4.5's second recipe list is the one used while flag `0x1E30` is clear: 34 sequences reaching all 30
+  Program Advance chips. While the flag is set, only EXE4's own list is walked. It is still in the ROM, unchanged.
 - What else differs record by record, and how many records, is diff-vs-exe4.md's: codes, library numbers (ten chips
   of EXE4's that were in no library are in EXE4.5's), `flags`, `+0x10`, `+0x16`, `+0x17`, `+0x18`, `+0x1F` and
   names. No record's damage, action or family differs, and the art of the ten chips now in a library is new (with
@@ -121,11 +122,9 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
   (142 `bl` encodings target `IsFlag0x1E30Clear`); five of the askings were read: the Program Advance check,
   the command system (navis.md), the request starter `0x0800D31C` (with the flag clear it zeroes
   `[actor + 0x4C]` first), the battle state at `0x0800753A`, and the chip-use dispatcher (notes/chip-use.md).
-  In the advance check, clear, the screen tries list 2 before EXE4's list; set, EXE4's list first. Either way
-  the same 34 sequences can be met: list 1's eight sequences are list 2's, and a code run cannot be met.
-- The table at `0x0801F954` holds two addresses and code follows it at `0x0801F95C`. The loop ends a start only
-  on a zero word, so when the second list gives no advance it reads on past the table; where that reading stops,
-  and what it reads, was not traced.
+  In the advance check, clear uses list 2 alone and set uses EXE4's list alone
+  ([notes/custom-screen.md](notes/custom-screen.md)). A code run cannot be met. List 1's eight sequences are
+  among list 2's, so those eight can be met with the flag set; the other sequences of list 2 cannot.
 - Whether a save image can carry a nonzero NaviStats `+0x24` into battle by some store other than
   `NaviStats_SetByte`. The soul records, the hand check, and the fact that a new block leaves `+0x24` at 0 are
   read: [notes/souls.md](notes/souls.md).
@@ -137,4 +136,5 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
 - NaviStats `+0x2B`'s writers, and the rest of the battle core (navis.md, section 4). `+0x05`, `+0x06` and
   `+0x07` are the buster's attack, rapid and charge: [notes/buster-stats.md](notes/buster-stats.md). A new block
   leaves all three 0.
-- The custom screen beyond the advance check, and the manager table's address.
+- What the two words at `0x0804B380` point at. The confirm's sequence and the advance check are read:
+  [notes/custom-screen.md](notes/custom-screen.md). The selection buffer has no separate screen manager.
