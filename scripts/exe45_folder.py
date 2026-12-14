@@ -359,7 +359,7 @@ subtracts the class cost from the gauge and stores 0 if the subtract went below 
 counter already at the cap skips that subtract. `0x08024DC0` subtracts the class cost the
 same way after `0x0802515C` returns nonzero, except when record `+0x16` has bit 0, in
 which case it does not subtract. `0x0802515C` is docs/exe45/notes/controller3-queue.md.
-`0x0802475C` was not read past the fact that the gauge moves only when it accepts.
+What fills operation-state `+0x36` before that add is docs/exe45/notes/hand-bonus.md.
 
 The accept on the ordinary path is `QueueConfirmedChip` (`0x0802475C`). The hand is
 `0x02033550 + side*0x50` (`0x0800C9A8`). Its byte at `+1` is how many chips it holds, and

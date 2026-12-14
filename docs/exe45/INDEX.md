@@ -62,6 +62,8 @@ Target ROM:
     screen; `[[r10+0x44]+6]` starts at 1 and gains 1 when a new group is stored)
 25. **Pack stamps**: [notes/pack-stamp.md](notes/pack-stamp.md) (the other eight bytes are four halfwords,
     one per code, taken from a counter at `0x0200C6E0` that starts at `0x7FFF`)
+26. **Hand slot bonus**: [notes/hand-bonus.md](notes/hand-bonus.md) (operation-state `+0x36` is the actor's
+    `+5` added up, then copied into a new hand slot when the chip's `+0x09` has bit `0x02`)
 
 ## Regenerating the tables
 
