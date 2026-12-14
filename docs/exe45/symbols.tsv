@@ -13,6 +13,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
 0x08008C30	BR4J	table	gNaviSoundA	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C1E
 0x08008C5C	BR4J	table	gNaviSoundB	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C48
+0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
+0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
 0x0800C6BC	BR4J	fn	CopyWeaponsToAIData	(r5=actor)->void	verified	docs/exe45/navis.md	NaviStats +0x09 to AIData +0xD, +0x0A to +0xF, +0x0C to +0; or, in a soul, the four bytes at 0x08019C38 + soul*4
 0x0800C9A8	BR4J	fn	GetConfirmedHand	r0=side -> hand*	verified	docs/exe45/notes/folder.md	0x02033550 + side*0x50, the hand QueueConfirmedChip fills
@@ -31,6 +33,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800FBFC	BR4J	table	gChipUseCategories	48 x ptr	verified	docs/exe45/notes/chip-use.md	Chip-use routines indexed by record +0x1F when flag 0x1E30 is clear, by +0x0D when set
 0x0800FCBC	BR4J	fn	BeginChipUse	r0=chip, r1=word, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the chip and the word in gChipUseSlot and zeroes the state offset and the result
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
+0x08019C38	BR4J	table	gSoulWeaponWords	16 x u32	verified	docs/exe45/notes/souls.md	Copied to AIData +0xC when NaviStats +0x24 is nonzero, one word a soul
 0x0801A818	BR4J	data	gStarterFolder	30 x u16	verified	docs/exe45/notes/folder.md	The folder InstallFolders is given at init: Cannon, AirShot, Vulcan1 and the rest, none empty
 0x0801A894	BR4J	fn	GetChipRecord	r0=id -> record	verified	docs/exe45/notes/folder.md	Chip record at gChipTable + id*0x2C
 0x0801A8A4	BR4J	fn	InstallFolders	r0=30 halfwords	verified	docs/exe45/notes/folder.md	Copies one folder onto every navi but 13 and 14, and adds those chips to the pack

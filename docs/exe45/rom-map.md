@@ -126,8 +126,9 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
 - The table at `0x0801F954` holds two addresses and code follows it at `0x0801F95C`. The loop ends a start only
   on a zero word, so when the second list gives no advance it reads on past the table; where that reading stops,
   and what it reads, was not traced.
-- The records `0x160..0x16F` are the souls' (their EXE4 names are the sixteen souls', their art is the same in
-  both ROMs); their names are empty in EXE4.5. Whether a soul can be met in EXE4.5 was not read.
+- Whether a save image can carry a nonzero NaviStats `+0x24` into battle by some store other than
+  `NaviStats_SetByte`. The soul records, the hand check, and the fact that a new block leaves `+0x24` at 0 are
+  read: [notes/souls.md](notes/souls.md).
 - The record `0x185` (`イワ1`), which EXE4 does not have.
 - The folder editor's message text. The limits, the five-chip hand and the battle's copy of the folder
   are read: [notes/folder.md](notes/folder.md). A folder is 30 halfwords. With flag `0x1E30` clear the battle
