@@ -61,6 +61,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080111B4	BR4J	fn	ActorState0	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 0: allocates the +0x54 block or unlinks the actor, then stores 4 at +8
 0x08011268	BR4J	fn	ActorDelay	r5=actor	verified	docs/exe45/notes/chip-use.md	Counts halfword +0x20 through the +0xA routines and then stores 8 at actor +8
 0x0801137C	BR4J	fn	ActorState8	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 8: frees the +0x54 block, unlinks the actor, and decrements a game-state byte
+0x08011674	BR4J	fn	HitEpilogue	r5=actor	verified	docs/exe45/notes/chip-use.md	After a hit when +9 is not indexed: may run a chip-flag routine, then copies actor halfwords and counts +0x19
 0x080137F2	BR4J	fn	ActorCopyPosition	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies the actor column and row onto [actor+0x54] and stores which way they moved
 0x080139DA	BR4J	fn	BlockOr64	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x64
 0x080139F4	BR4J	fn	BlockOrBits	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x68
