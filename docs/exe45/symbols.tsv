@@ -80,6 +80,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024D04	BR4J	fn	StartOperatedMode	r4=mode, r5=actor	verified	docs/exe45/notes/mode-behaviours.md	Stores r4 at op-state +0xB and 0x1E0 or 0x168 at +0x2E, by flag 0x1E30
 0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
 0x080250B8	BR4J	fn	ClearChipUseCounts	void	verified	docs/exe45/notes/folder.md	Zeroes 0x170 bytes at 0x020001B0, one byte an id through 0x16F
+0x0802515C	BR4J	fn	QueueController3Chip	r0=side, r1=chip, r2=selector -> 0 or 1	verified	docs/exe45/notes/controller3-queue.md	Queues a chip on the controller-3 hand; a full hand returns 0
 0x08025404	BR4J	fn	CountChipUse	r0=side, r1=id	verified	docs/exe45/notes/folder.md	Adds one use if under record +0x1E; else returns 0xFF
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
 0x08025F18	BR4J	fn	ChipUseAdvance	r7=slot	verified	docs/exe45/notes/chip-use.md	Clears the running byte and sets the result when 0x08025E3C returns nonzero
