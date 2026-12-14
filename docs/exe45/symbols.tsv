@@ -114,6 +114,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080266FC	BR4J	fn	ChipUseVariable	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0E first routine: picks the next routine from the remainder at operation-state +0x12
 0x0802680C	BR4J	fn	ChipUseIaido	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0F: succeeds when 0x0800A85C counts a panel for the side's two words
 0x0802688C	BR4J	fn	ChipUseDarkHole	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x10: a counted panel whose forward neighbor is not byte 0x0B
+0x0802694C	BR4J	fn	ChipUseBoyBomb	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x11: a row whose first owned panel passes 0x0800A708
+0x080269C4	BR4J	fn	ChipUseSnake	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x12: a panel lacking 0x30 on side 0, or having 0x20 and lacking 0x10 on side 1
+0x08026A3C	BR4J	fn	ChipUseCountBomb	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x13: a column walked from the side's near end whose row lacks the large mask
 0x08026B08	BR4J	fn	ChipUseDoll	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x14: a counted panel three columns ahead with bit 0x10 and without 0x0F880080
 0x08026C4A	BR4J	fn	CountSidePanels	r0=side -> count	verified	docs/exe45/notes/chip-use.md	Counts panels: side 0 those without bit 0x20, side 1 those with it
 0x080274C8	BR4J	fn	ChipUseDarkLine	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x28: a column on a row with no byte 0x0B, else a row that is not all 0x0B
