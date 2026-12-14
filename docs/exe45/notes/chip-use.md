@@ -1,0 +1,78 @@
+# EXE4.5 chip use (`BR4J`)
+
+Read 2026-12-14 from `BR4J`. The chip record is [chip-table.md](../chip-table.md). Flag `0x1E30` is [rom-map.md](../rom-map.md).
+
+`+0x1F` is the chip's use category while flag `0x1E30` is clear. `+0x0D` is the category while the flag is set. Both bytes index one table of 48 routines.
+
+## 1. The slot
+
+`gChipUseSlot` (`0x0203A4A0`) is `0x10` bytes a side. The side is the actor's `+0x16`.
+
+| Offset | What |
+|---|---|
+| `+0x00` u16 | Byte offset into the category's routine list. `BeginChipUse` stores 0. A routine stores 4 to take the next routine on the following call. |
+| `+0x02` u8 | Running. `DispatchChipUse` stores 1 before it calls the category. A routine stores 0 when this call is finished. |
+| `+0x03` u8 | Result, 0 or 1, stored by the routines below. |
+| `+0x04` u16 | The chip id. |
+| `+0x08` u32 | The word `BeginChipUse` was given. |
+
+`BeginChipUse` (`0x0800FCBC`) takes the chip id in `r0`, a word in `r1` and the actor in `r5`. It stores the id at `+0x04` and the word at `+0x08`, and zeroes `+0x00` and `+0x03`.
+
+`DispatchChipUse` (`0x0800FBB8`) takes the actor in `r5`. It points `r7` at that side's slot, stores 1 at `+0x02`, and reads the chip at `+0x04` through `GetChipRecord`. `IsFlag0x1E30Clear` picks the byte: `+0x1F` when it returns 1, `+0x0D` when it returns 0. The byte times 4 indexes `gChipUseCategories` (`0x0800FBFC`, 48 pointers, indexes `0x00` through `0x2F`). The routine is called with `r7` still the slot. `DispatchChipUse` then returns `+0x02` in `r0`, `+0x03` in `r1` and the chip id in `r2`.
+
+Across the `0x186` records, `+0x0D` runs from 0 to 45 and `+0x1F` from 0 to 47. Indexes `0x2E` and `0x2F` occur only in `+0x1F`.
+
+## 2. Who starts a use
+
+Three `bl`s reach `DispatchChipUse`.
+
+- `0x080B86C0`, in the operated idle. `0x08024806` reads the confirmed hand's halfword at `+2` (`GetConfirmedHand`), unless `[actor + 0x58] + 0x3A` is nonzero or `0x080139EE` returns a word with bit `0x1000`, when it returns `0xFFFF` and this path starts nothing. Otherwise `0x0800F470` walks the index kept at `[[r5 + 0x58] + 0x17]` and returns the first nonzero word `0x0800F498` reads from the state struct at `[r10 + 0x18]`. That word is `BeginChipUse`'s `r1`.
+- `0x08028466` and `0x080B89EC`. Each loads a chip and calls `0x080259AA`, and calls `BeginChipUse` only when record `+0x16` has bit `0x80` clear and `0x080259AA` returned nonzero.
+
+`0x0800F498` takes the index in `r0` and reads `[r10 + 0x18]`. The other side is the actor's `+0x16` xor 1.
+
+- Index 0 returns the word at `other_side * 0xC + 0x70`.
+- Index 1 returns the word at `0x44 + ((other_side xor [struct + 0xD]) << 2)`.
+- An index of 2 or more returns the word at `0x48 + (index - 2) * 4`.
+
+## 3. The 48 routines
+
+**A list, 33 categories.** The routine is six instructions. The byte at slot `+0x00` is an offset into the category's own pointer list, and that word is called. The second routine is `ChipUseAdvance` (`0x08025F18`), except in five categories. `0x09`, `0x10`, `0x14` and `0x28` name `0x08026292`, `0x080268B4`, `0x08026B36` and `0x08027502` instead. Category `0x0E` has four routines (`0x080266FC`, `0x0802672E`, `0x0802679E`, `ChipUseAdvance`).
+
+`ChipUseAdvance` stores 0 at `+0x02`, calls `0x08025E3C` with the word at `+0x08`, and stores 1 at `+0x03` when that call returns nonzero. `0x08025E3C` calls `0x080139EE` and tests the result against `0x20A`; the rest of it was not read.
+
+**Immediate, category `0x05` (`0x080260F8`).** It stores 0 at `+0x02` and 1 at `+0x03` and returns. 39 records whose two category bytes are equal name this category, among them ステルスマイン, パネルスチール, エリアスチール, ヘビーゲージ, クイックゲージ, the three デスマッチ, ブラインド, アタック+10, ナビ+20, the three サーチボム, サンクチュアリ and フルカスタム.
+
+**Their own bodies.** Categories `0x06`, `0x07`, `0x08`, `0x0A`, `0x15` through `0x1B`, `0x1D`, `0x1F` and `0x25` are separate routines. Each of them except `0x0A` stores 0 at `+0x02` and then goes on. Those bodies were not read past that store. `0x0A` begins by reading the chip id back from slot `+0x04`; it was not read further. Nine records with both bytes `0x0A` are the three ワイドショット, the three サークルガン and the three スーパーワイド.
+
+### Cannon's two categories
+
+Category `0x01` is キャノン's `+0x0D`, so it runs while the flag is set. Its first routine (`0x08025F5C`) takes the pair `0x0800CF28` returns and bytes `+0x12` and `+0x13` of the object at slot `+0x08`, and calls `0x0800FFBC`. A zero result calls `0x0800F4CA`, stores 0 at both `+0x02` and `+0x03`, and calls `0x0800FF70`. A nonzero result stores 4 at slot `+0x00`. Either way the routine then calls `0x0800CBE0` and `0x0800D57A`.
+
+`0x0800CF28` calls `0x080139EE`. Bit `0x10` of that result selects one of two tables, and the side times 8 selects the pair of words.
+
+Category `0x2E` is キャノン's `+0x1F`, so it runs while the flag is clear. Its first routine (`0x08027A14`) also starts from `0x0800CF28`'s pair, then calls `0x08025528`. It packs that call's two results into a halfword, the second shifted left 8, and compares the halfword with the actor's `+0x12`. When they match it calls `0x08025E3C` with slot `+0x08`, and a nonzero return stores 0 at `+0x02` and 1 at `+0x03`. When they differ it calls `0x0800A708` with the four words, and one branch stores 4 at slot `+0x00`. It then calls `0x0800CBE0` and `0x0800D57A`. `0x08025528` reads `GetOperationState`'s `+0x0E` and the block `0x080259AA` returns; it was not read through to the values it hands back.
+
+Category `0x2F` is マグボルト's `+0x1F`. Its first routine (`0x08027B10`) makes the same comparison with the actor's `+0x12`. The two bytes it packs are what `0x08027B72` returns from the object at slot `+0x08` (that object's `+0x12` and `+0x13` go in). `0x08027B72` itself was not read.
+
+## 4. The 45 records that change category
+
+On these records the clear flag and the set flag call different routines. On the other 345 records the two bytes are equal.
+
+| `+0x0D` | `+0x1F` | Records |
+|---|---|---|
+| `0x00` | `0x2F` | マグボルト1–3 (`0x023`–`0x025`), マグショック1–3 (`0x155`–`0x157`) |
+| `0x01` | `0x2E` | キャノン, ハイキャノン, メガキャノン (`0x001`–`0x003`); ヒートブイ, ヒートサイド (`0x014`, `0x015`); バブルブイ, バブルサイド (`0x017`, `0x018`); サンドリング (`0x02F`); コピーダメージ (`0x094`); ロールアロー1–3 (`0x097`–`0x099`); ナンバーボール1–3 (`0x0AC`–`0x0AE`); ダークソード (`0x0BC`); ホーリードリーム (`0x133`); バグチャージ (`0x136`) |
+| `0x02` | `0x2E` | バルカン1–3 (`0x00F`–`0x011`); スプレッドガン (`0x012`); ヒートショット (`0x013`); バブルショット (`0x016`); ダークバルカン (`0x0BE`); ダークスプレッド (`0x0C0`); スーパーバルカン (`0x0DC`); ヒートスプレッド (`0x141`); バブルスプレッド (`0x142`); ハイパーバースト (`0x15D`) |
+| `0x03` | `0x2E` | エアシュート (`0x004`) |
+| `0x0A` | `0x00` | ツインファング1–3 (`0x045`–`0x047`), マッドファング1–3 (`0x14F`–`0x151`) |
+| `0x0D` | `0x00` | カスタムソード (`0x036`) |
+| `0x24` | `0x00` | ムラマサブレード (`0x0CA`) |
+
+## 5. What `+0x16` is tested for
+
+Three bits of `+0x16` are tested. The other bits were not followed. `+0x18` is loaded as a halfword at `0x0803C774`, `0x0803E89C` and `0x0804EBB4`; those loads were not followed.
+
+- **Bit `0x02`**, at `0x0800D48A` in `0x0800D460`. The test runs when the state struct's `+0xF` (`0x08008532`) is `0x46` or more. It reads NaviStats `+0x18`. When that byte is not `0xFF` and its bit 0 is set, a chip with `+0x16` bit `0x02` clears the bit through `NaviStats_SetByte`. The three records are サイドバンブー3 (`0x050`), インビジブル (`0x085`) and ユカシタ (`0x086`).
+- **Bit `0x20`**, at `0x08024782` in `QueueConfirmedChip`. Record `+0x09` bit 0, or this bit, stores the chip at the hand's `+0x4A` and returns 1, which is the dimming slot in [folder.md](folder.md). The five records are マーキング (`0x119`), キャノンモード (`0x11A`), ホウガンモード (`0x11B`), ソードモード (`0x11C`) and ファイナルガン (`0x122`).
+- **Bit `0x80`**, at `0x0802844C` and `0x080B89D6`. When it is set, those two starters leave `BeginChipUse` uncalled. 195 records have the bit. The starter at `0x080B86C0` does not test it.

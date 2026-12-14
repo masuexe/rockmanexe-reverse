@@ -5,6 +5,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020354F0	BR4J	ram	gQueuedAttack	0x10 a side	verified	docs/exe45/navis.md	action (+0), +2, parameter (+4), +8: what StartQueuedAttack copies into the attack block
 0x0203A130	BR4J	ram	NaviStatsSource	0x40 a side	verified	docs/exe45/navis.md	The first NaviStats array; what fills it was not read
 0x0203A330	BR4J	ram	NaviStats	0x40 a side	verified	docs/exe45/navis.md	The battle's NaviStats array
+0x0203A4A0	BR4J	ram	gChipUseSlot	0x10 a side	verified	docs/exe45/notes/chip-use.md	Chip-use slot: +0 state offset, +2 running, +3 result, +4 chip id, +8 the word BeginChipUse stored
 0x03005800	BR4J	iwram	IwramOverlay	0x1874	verified	docs/exe45/rom-map.md	The IWRAM copy of 0x081EE700, 0x03005800..0x03007073
 0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
 0x080080F4	BR4J	fn	CopyBattleFolder	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 clear: copy [r10+0x74]+navi*0x3C to 0x0203DB40, then maybe shuffle
@@ -23,6 +24,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E324	BR4J	fn	NaviStatsSourceBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStatsSource + side*0x40
 0x0800E340	BR4J	fn	NaviStats_SetByte	(side, offset, value)->void	verified	docs/exe45/navis.md	Writes NaviStats at the offset for the side
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
+0x0800F470	BR4J	fn	FindChipUseTarget	r5=actor -> r0=word, r1=index	verified	docs/exe45/notes/chip-use.md	Walks an index at [actor+0x58]+0x17 and returns the first nonzero word 0x0800F498 reads
+0x0800F498	BR4J	fn	ChipUseTargetWord	r0=index, r5=actor -> word	verified	docs/exe45/notes/chip-use.md	Reads one candidate word for a chip use from the state struct at [r10+0x18]
+0x0800FBB8	BR4J	fn	DispatchChipUse	r5=actor -> r0=running, r1=result, r2=chip	verified	docs/exe45/notes/chip-use.md	Runs the chip's use category and returns slot +2, +3 and the chip id
+0x0800FBFC	BR4J	table	gChipUseCategories	48 x ptr	verified	docs/exe45/notes/chip-use.md	Chip-use routines indexed by record +0x1F when flag 0x1E30 is clear, by +0x0D when set
+0x0800FCBC	BR4J	fn	BeginChipUse	r0=chip, r1=word, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the chip and the word in gChipUseSlot and zeroes the state offset and the result
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
 0x0801A818	BR4J	data	gStarterFolder	30 x u16	verified	docs/exe45/notes/folder.md	The folder InstallFolders is given at init: Cannon, AirShot, Vulcan1 and the rest, none empty
 0x0801A894	BR4J	fn	GetChipRecord	r0=id -> record	verified	docs/exe45/notes/folder.md	Chip record at gChipTable + id*0x2C
@@ -56,6 +62,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080250B8	BR4J	fn	ClearChipUseCounts	void	verified	docs/exe45/notes/folder.md	Zeroes 0x170 bytes at 0x020001B0, one byte an id through 0x16F
 0x08025404	BR4J	fn	CountChipUse	r0=side, r1=id	verified	docs/exe45/notes/folder.md	Adds one use if under record +0x1E; else returns 0xFF
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
+0x08025F18	BR4J	fn	ChipUseAdvance	r7=slot	verified	docs/exe45/notes/chip-use.md	Clears the running byte and sets the result when 0x08025E3C returns nonzero
+0x080260F8	BR4J	fn	ChipUseImmediate	r7=slot	verified	docs/exe45/notes/chip-use.md	Category 0x05: clears the running byte, sets the result, and returns
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index

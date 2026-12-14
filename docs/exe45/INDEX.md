@@ -22,6 +22,9 @@ Target ROM:
 7. **The folder and the operated chip confirm**: [notes/folder.md](notes/folder.md) (generated: 30 halfwords a
    folder, class limits 3/1/1/0/0, the pack, and `+0x1E` as the confirm's per-id cap; `GetNaviFolder` `0x0803F058`,
    `FolderCanPlace` `0x0803EEE0`, `CountChipUse` `0x08025404`)
+8. **Chip use, and what `+0x0D` and `+0x1F` select**: [notes/chip-use.md](notes/chip-use.md) (`gChipUseSlot`
+   `0x0203A4A0`, `DispatchChipUse` `0x0800FBB8`: flag `0x1E30` clear reads `+0x1F`, set reads `+0x0D`; 45 records
+   change category, and Cannon's clear-flag routine is `0x2E`)
 
 ## Regenerating the tables
 
