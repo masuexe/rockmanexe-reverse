@@ -33,6 +33,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800B454	BR4J	fn	ActorAddHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to actor +0x24 and clamps the result at +0x26
 0x0800B464	BR4J	fn	ActorAddUnless	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to actor +0x24 unless the other side's queued action is 0x93
 0x0800B540	BR4J	fn	ActorSide	r5=actor -> side	verified	docs/exe45/notes/chip-use.md	Returns the byte at actor +0x16
+0x0800B8C6	BR4J	fn	BlockClearDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears block halfwords +0x28 through +0x36 and bits 0x1FE of +0x68
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
@@ -65,6 +66,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080137F2	BR4J	fn	ActorCopyPosition	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies the actor column and row onto [actor+0x54] and stores which way they moved
 0x080139DA	BR4J	fn	BlockOr64	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x64
 0x080139F4	BR4J	fn	BlockOrBits	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x68
+0x08013A4A	BR4J	fn	BlockCountDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	On panel byte 4, adds 1 to block halfword +0x34 every 6 counts
 0x08014EA8	BR4J	fn	ActorAnimGate	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies actor +0x10 to +0x11 and calls 0x0800217C unless a pause bit is set
 0x080150CC	BR4J	fn	JitterHighHalves	r0=mask, r1=word, r3=word -> r1, r3	verified	docs/exe45/notes/chip-use.md	Adds a value from -1 to 2 into the high half of r1 and of r3
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
