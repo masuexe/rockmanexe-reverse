@@ -59,6 +59,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D640	BR4J	table	gWeaponRoutines	ptr[]	verified	docs/exe45/navis.md	Weapon routines by id: 0 WeaponBuster, 1 WeaponChargedShot
 0x0800D7F2	BR4J	fn	WeaponBuster	(r5=actor, r7=attack block)->int	verified	docs/exe45/navis.md	Damage NaviStats +5 plus 1, the block zeroed, returns action 8
 0x0800D818	BR4J	fn	WeaponChargedShot	(r5=actor, r7=attack block)->int	verified	docs/exe45/navis.md	Damage (+5 plus 1) times 10, the block zeroed, returns action 0x24
+0x0800E074	BR4J	fn	ReadHandDamage	r0=which r5=actor r7=buffer	verified	docs/exe45/notes/chip-use.md	Copies the selected hand slot's record +0x1A into buffer halfword +8, with chip 0xBC replaced by 0x0801AB20
 0x0800E314	BR4J	fn	NaviStatsBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStats + side*0x40
 0x0800E324	BR4J	fn	NaviStatsSourceBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStatsSource + side*0x40
 0x0800E340	BR4J	fn	NaviStats_SetByte	(side, offset, value)->void	verified	docs/exe45/navis.md	Writes NaviStats at the offset for the side
