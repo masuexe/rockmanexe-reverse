@@ -410,10 +410,8 @@ the block is the low 4 bits of r7.
 that total is 30 or less it returns 1. Otherwise it walks the 23 folders, skipping navis
 13 and 14, and for each class-2 slot it sees it takes one off the class-2 sum. It then
 returns 0 when its argument is less than or equal to `pack total - 21*30 - that sum`,
-and 1 when the argument is greater. The caller's use of the 0, at `0x0804DD28`, was not
-read. The walk stops when its byte index reaches `[[r10+0x44]+6] * 30`. What the
-byte at `+6` holds was not read, so this is not by itself a proof that each folder is
-treated as 30 chips there.
+and 1 when the argument is greater. The caller's use of the 0, and what
+`[[r10+0x44]+6]` holds, are docs/exe45/notes/folder-spare.md.
 
 ## 7. Not read
 
