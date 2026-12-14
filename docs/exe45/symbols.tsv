@@ -96,6 +96,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08025528	BR4J	fn	CannonAim	r5=actor -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Column and row from the object at operation-state +0x44, shifted by +0x0E
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
 0x08025E3C	BR4J	fn	ChipUseObjectClear	r0=object -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when [[object+0x54]+0x64] has none of bits 0x02, 0x08 and 0x200 set
+0x08025EB4	BR4J	fn	ChipUseShape	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x00: match the object against the chip record's +0x17 shape
 0x08025F18	BR4J	fn	ChipUseAdvance	r7=slot	verified	docs/exe45/notes/chip-use.md	Clears the running byte and sets the result when 0x08025E3C returns nonzero
 0x080260F8	BR4J	fn	ChipUseImmediate	r7=slot	verified	docs/exe45/notes/chip-use.md	Category 0x05: clears the running byte, sets the result, and returns
 0x08026104	BR4J	fn	ChipUseCounter	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x06: counter and guard chips

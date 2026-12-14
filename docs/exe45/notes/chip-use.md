@@ -77,6 +77,34 @@ Category `0x07` (`0x0802613C`) is リカバリー10 through リカバリー300 a
 
 Category `0x08` (`0x08026168`) is モコラッシュ1–3, both category bytes. It stores 0 at `+0x02` and reads bytes `+0x12`, `+0x13` and `+0x16` of the object at slot `+0x08`. `0x080261B4` steps the first byte by `0x0800B3E6` of the third (1 when the side is 0, -1 when it is 1). A step whose column is outside 1 through 6, or whose row is outside 1 through 3, makes it return 0 (`0x0800A6F4`). A step still on that range returns 1 when the word from `0x0800A2E2` lacks bit `0x10`, and steps again when the bit is set. `0x080261E6` steps the same way and returns 1 when that word has a bit of `0x01800000` for side 0 or `0x02800000` for side 1. Either of those two calls returning nonzero makes category `0x08` call `0x0800F4CA`, `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`. Both returning 0 falls through to `ChipUseObjectClear`, and a 1 from that stores 1 at `+0x03`.
 
+### Category 0x00
+
+Category `0x00` (`0x08025EB4`) reads byte `+0x17` of the chip record and passes it to `0x08025E52` with the object's column and row. A match and a 1 from `ChipUseObjectClear` store 0 at `+0x02` and 1 at `+0x03`, then return. A match and a 0 from that call store 0 at both and call `0x0800FF70`. No match calls `0x08010150` with the object's column, row and the actor's side. Nonzero stores 4 at slot `+0x00`. Zero calls `0x0800F4CA` and then the same two stores and `0x0800FF70`. Those paths call `0x0800CBE0` and `0x0800D57A`.
+
+`0x0801F214` indexes `0x0801F21C`. Each entry is signed `(column, row)` pairs and ends at byte `0x7F`. The column is multiplied by the side step. Indexes `0x13` through `0x20` point at the pairs of index `0x00`.
+
+| `+0x17` | pairs | chips |
+| --- | --- | --- |
+| `0x00` | `(1,0) (2,-1) (2,0) (2,1)` | ブリザード, ヒートブレス, エレキショック, ウッディパウダー, ホワイトウェブ1–3, ブーメラン1–3, バンブーランス, マグナム, スチールゼリー, ハヤブサギリ1–3, ダークキャノン, ダークランス, ブラックウイング, シェードマン, マーキング, ファイアプラス, サンダープラス, アクアパワー, ウッドパワー, ブラックウエポン, フォルテ, デルタレイエッジ, フォルテアナザー, ダークメシアネオ, ヘルブーメラン1–3, ダークレーザー, ソニックブーム, ノロイ, バチアタリ, クロスソード, スーパーソニック, ダブルドリーム, ハヤオクリ, マキモドシ, カカリゲイコ, ギアチェンジ, ポルターガイスト, アイスキューブ, ラッシュサポート, ビートサポート, タンゴサポート, ファイナルガン, ガッツマシンガン, イワ1 |
+| `0x01` | `(2,0)` | トルネード, バウンドノート1–3, バーナーマン, ノイズストーム, ライフシンクロ |
+| `0x02` | `(2,-1) (2,0) (2,1)` | フレイムライン1–3, ガンデルソル1–3 |
+| `0x03` | `(1,0) (2,0) (3,0)` | エレメントフレア, エレメントアイス, エレメントリーフ, エレメントサンド, エレメントダーク, ファイターソード |
+| `0x05` | `(3,0)` | ミニボム, エナジーボム, メガエナジーボム, バグボム, ホウガン, タップマン, メテオレッドサン, ブルームーンレイ |
+| `0x06` | `(1,0) (2,-1) (2,0) (2,1) (3,0)` | フレイムクロス1–3 |
+| `0x07` | `(1,0)` | ソード, ガッツパンチ1–3, メタルマン |
+| `0x08` | `(1,-1) (1,0) (1,1)` | ワイドソード, ワイドブレード, フウジンラケット |
+| `0x09` | `(1,0) (2,0)` | ロングソード, ロングブレード, Zセイバー. ムラマサブレード uses it while the flag is clear: its `+0x0D` is `0x24` and its `+0x1F` is `0x00` |
+| `0x0A` | `(3,-1) (3,0) (3,1)` | サイドバンブー1–3, サンダーマン |
+| `0x0B` | `(1,-1) (1,0) (1,1) (2,-1) (2,0) (2,1)` | ドリームソード. カスタムソード uses it while the flag is clear: its `+0x0D` is `0x0D` and its `+0x1F` is `0x00` |
+| `0x0C` | `(2,-1) (2,0) (2,1) (3,-1) (3,0) (3,1) (4,-1) (4,0) (4,1)` | ダークボム |
+| `0x0E` | `(2,-1) (2,0) (2,1) (3,-1) (3,0) (3,1)` | ガンデルソルEX |
+| `0x0F` | `(1,-1) (1,0) (1,1) (2,-1) (2,1) (3,-1) (3,0) (3,1)` | ウインドマン |
+| `0x11` | `(1,0) (2,0) (3,0) (4,0) (5,0)` | メテオレイン1–3, ファイアマン, コールドマン, レーザーマン, ギガキャノン1–3, パイルドライバー. マグボルト1–3 and マグショック1–3 use it while the flag is set: their `+0x0D` is `0x00` and their `+0x1F` is `0x2F` |
+| `0x12` | `(2,0) (3,0)` | ビデオマン |
+| `0x21` | `(0,-1) (1,-1) (2,-1) (3,-1) (4,-1) (5,-1) (0,1) (1,1)` | ツインファング1–3 and マッドファング1–3 while the flag is clear: their `+0x1F` is `0x00` and their `+0x0D` is `0x0A` |
+
+Indexes `0x04`, `0x0D` and `0x10` are `(2,0)`, `(1,-1) (1,0) (1,1) (2,0)` and `(0,-1) (0,1) (1,0) (2,-1) (2,1)`. No chip's `+0x17` is one of those three. Record `0x171` decodes as question marks and uses index `0x00`. Unnamed records with a category byte of `0x00` use whatever `+0x17` that record holds.
+
 ### Cannon's two categories
 
 Category `0x01` is キャノン's `+0x0D`, so it runs while the flag is set. Its first routine (`0x08025F5C`) takes the pair `0x0800CF28` returns and bytes `+0x12` and `+0x13` of the object at slot `+0x08`, and calls `0x0800FFBC`. A zero result calls `0x0800F4CA`, stores 0 at both `+0x02` and `+0x03`, and calls `0x0800FF70`. A nonzero result stores 4 at slot `+0x00`. Either way the routine then calls `0x0800CBE0` and `0x0800D57A`.
