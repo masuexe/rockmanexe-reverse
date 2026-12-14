@@ -53,6 +53,8 @@ Target ROM:
     record's `+4` when the actor's `+0xB` is `0xFF`; `0x46` on 96 records, `0x47` on 98 and 99)
 21. **Per-side keys**: [notes/side-keys.md](notes/side-keys.md) (`0x020356C0 + side*8`; bit `0x200` of `+2`
     is L and selects the flat `0x1500` chip cost)
+22. **Controller-3 queue**: [notes/controller3-queue.md](notes/controller3-queue.md) (`0x0802515C` writes
+    the hand, and selectors 1 to 3 refill a slot from the list at `+6`)
 
 ## Regenerating the tables
 

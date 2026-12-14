@@ -126,8 +126,8 @@ When the counter had room and `0x0802475C(side, id)` returns nonzero, `0x0802454
 subtracts the class cost from the gauge and stores 0 if the subtract went below 0. A
 counter already at the cap skips that subtract. `0x08024DC0` subtracts the class cost the
 same way after `0x0802515C` returns nonzero, except when record `+0x16` has bit 0, in
-which case it does not subtract. `0x0802475C` and `0x0802515C` were not read past the
-fact that the gauge moves only when they accept.
+which case it does not subtract. `0x0802515C` is docs/exe45/notes/controller3-queue.md.
+`0x0802475C` was not read past the fact that the gauge moves only when it accepts.
 
 The accept on the ordinary path is `QueueConfirmedChip` (`0x0802475C`). The hand is
 `0x02033550 + side*0x50` (`0x0800C9A8`). Its byte at `+1` is how many chips it holds, and
@@ -194,5 +194,6 @@ treated as 30 chips there.
 - `[[r10+0x18]+0xF]` is the battle type: docs/exe45/notes/battle-type.md. It chooses the
   use-counter base and the battle folder. The halfword bit `0x200` from `0x08007EB4` is L on
   that side's key word: docs/exe45/notes/side-keys.md.
-- `0x0802515C`, past the branch that spends the gauge.
+- `0x0802515C` is the controller-3 accept: docs/exe45/notes/controller3-queue.md. What fills
+  its three halfwords and the `0x1E` list was not read.
 - What clears the use counts kept at operation-state `+0x60`. `0x08024B4E` does not.
