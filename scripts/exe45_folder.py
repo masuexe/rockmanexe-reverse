@@ -424,8 +424,8 @@ and 1 when the argument is greater. The caller's use of the 0, and what
 - `[[r10+0x18]+0xF]` is the battle type: docs/exe45/notes/battle-type.md. It chooses the
   use-counter base and the battle folder. The halfword bit `0x200` from `0x08007EB4` is L on
   that side's key word: docs/exe45/notes/side-keys.md.
-- `0x0802515C` is the controller-3 accept: docs/exe45/notes/controller3-queue.md. What fills
-  its three halfwords and the `0x1E` list was not read.
+- `0x0802515C` is the controller-3 accept, and the three halfwords plus the `0x1E` list
+  are copied from `0x0203C804` and `0x0203C904`: docs/exe45/notes/controller3-queue.md.
 - What clears the use counts is docs/exe45/notes/use-counts.md. `0x08024B4E` does not.
 """
     # The prose above is the note. check() is what keeps it honest; a fact added here
