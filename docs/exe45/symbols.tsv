@@ -117,6 +117,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080448BC	BR4J	fn	ShowNaviText	r0 = message id	verified	docs/exe45/notes/link-messages.md	Shows message id from the archive at 0x02024000
 0x080448C8	BR4J	fn	DecompressNaviText	(void)	verified	docs/exe45/notes/link-messages.md	LZ77-decompresses gNaviTextArchives[current navi] to 0x02024000
 0x080448E0	BR4J	table	gNaviTextArchives	23 pointers	verified	docs/exe45/notes/link-messages.md	Per-navi LZ77 text archives; navis 0, 13 and 14 share 0x086F56B8
+0x0804586C	BR4J	fn	CountBugBytes	r0=side -> count	verified	docs/exe45/notes/chip-use.md	Counts how many of nine side-0 NaviStats bytes match their list; category 0x25 passes on a nonzero count
 0x080460B8	BR4J	fn	StoreFolderGroup	r0=value	verified	docs/exe45/notes/folder-spare.md	Writes the value into an empty byte of the three at 0x02004820 and adds 1 to [[r10+0x44]+6]
 0x080461BC	BR4J	fn	ReadPackStamp	r0=byte*, r1=slot -> u16	verified	docs/exe45/notes/pack-stamp.md	Reads the halfword at pack record +4 + slot*2
 0x080461F4	BR4J	fn	ResetPackStamp	(void)	verified	docs/exe45/notes/pack-stamp.md	Sets the pack stamp counter at 0x0200C6E0 to 0x7FFF

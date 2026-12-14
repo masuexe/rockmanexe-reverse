@@ -43,7 +43,11 @@ Three `bl`s reach `DispatchChipUse`.
 
 **Immediate, category `0x05` (`0x080260F8`).** It stores 0 at `+0x02` and 1 at `+0x03` and returns. 39 records whose two category bytes are equal name this category, among them ステルスマイン, パネルスチール, エリアスチール, ヘビーゲージ, クイックゲージ, the three デスマッチ, ブラインド, アタック+10, ナビ+20, the three サーチボム, サンクチュアリ and フルカスタム.
 
-**Their own bodies.** Categories `0x1D`, `0x1F` and `0x25` are separate routines. Each stores 0 at `+0x02` and then goes on. Those bodies were not read past that store.
+Categories `0x1D`, `0x1F` and `0x25` use the same pass and fail as `0x15`: a pass stores 1 at `+0x03`, and a fail stores 0 there and calls `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`. Each stores 0 at `+0x02` first.
+
+- `0x1D` (`0x08026E74`) is カキゲンキン, ダイコウズイ, ヒライシン, マヨイノモリ, ナビスカウト, カワリミ, シラハドリ and バッドメディスン. The queued attack's action halfword (`GetQueuedAttack`) passes when it is 0 or one of `0x8C` through `0x8F`.
+- `0x1F` (`0x08026F60`) is ライトニング1–3 and the three ジャンクマン. It walks columns 1 through 6 and rows 1 through 3. A panel word from `0x0800A2E2` with bit `0x03800000` set passes.
+- `0x25` (`0x08027334`) is バグシュウセイ and バグチェーン. `0x0804586C` reads nine bytes of side 0's NaviStats. A byte that equals one value in its list adds one to the count, and a count other than 0 passes. The offset and the values, with a 0 ending each list, are `0x0D` = `0x20`, `0x10`, `0xFF`; `0x0E` = `0x0A`, `0x06`, `0x03`; `0x0F` = `0x06`, `0x04`, `0x03`; `0x1B` = `0x03`, `0x04`; `0x15` = `0x01`; `0x08` = `0x04`, `0x08`, `0x0A`; `0x18` = `0xFF`; `0x0A` = `0x1F`, `0x20`, `0x21`; `0x19` = `0x01`.
 
 Categories `0x15` through `0x1B` each store 0 at `+0x02`. A passing check stores 1 at `+0x03` and returns. A failing check stores 0 at `+0x03` and calls `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`.
 
