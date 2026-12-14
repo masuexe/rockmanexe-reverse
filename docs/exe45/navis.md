@@ -107,7 +107,7 @@ op-state +0x30 let them. Kind 0 below is with flag 0x1E30 set; with it clear it 
 - **The buster and the charged shot** are weapon routines 0 and 1 of the table at 0800D640, EXE4's:
  damage is NaviStats +5 plus 1, ten times that for the charged shot. Which routine is the charged shot is
  NaviStats +0x0A, copied to AIData +0xF by 0x0800C6BC; the navi init 0x080AF5CE copies +0x0A from the
- NaviStats array at 0x0203A130 to the battle's at 0x0203A330. What fills the first was not read.
+ NaviStats array at 0x0203A130 to the battle's at 0x0203A330. What fills the first is docs/exe45/notes/souls.md.
 - **The buster level.** A byte a navi at 0800C3BC (a 24th byte, 1, follows the 23): 3 for MegaMan,
  1 or 2 for the others, times 3 under controller 1 and times 0 otherwise (0x0800C36C); 0x0800C9BC returns it
  for a navi other than 0.

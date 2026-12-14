@@ -126,9 +126,8 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
   In the advance check, clear uses list 2 alone and set uses EXE4's list alone
   ([notes/custom-screen.md](notes/custom-screen.md)). A code run cannot be met. List 1's eight sequences are
   among list 2's, so those eight can be met with the flag set; the other sequences of list 2 cannot.
-- Whether a save image can carry a nonzero NaviStats `+0x24` into battle by some store other than
-  `NaviStats_SetByte`. The soul records, the hand check, and the fact that a new block leaves `+0x24` at 0 are
-  read: [notes/souls.md](notes/souls.md).
+- A save image does not carry a distinct NaviStats `+0x24` into battle. Battle entry zeroes the
+  block, and the only bulk write is a one-word fill: [notes/souls.md](notes/souls.md).
 - Record `0x185` (イワ1) matches `0x183` (ガッツマシンガン) except the picture and palette:
   [notes/iwa1.md](notes/iwa1.md). No instruction loads the id.
 - The folder editor's limit messages are read: [notes/folder-messages.md](notes/folder-messages.md).
