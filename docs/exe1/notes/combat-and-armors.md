@@ -247,3 +247,18 @@ EXE1 separates placeable objects into two independent capacity managers:
     - `navi[+0x12] < 0x8000`: **`1x`**
     - `0x8000 <= navi[+0x12] <= 0xFFFE`: **`8x`**
     - `navi[+0x12] == 0xFFFF`: **`16x`**
+
+---
+
+## 10. Deletion VFX, SFX & Spiraling Orbs (`Act00_Deletion`, `Eff00`, `Eff[0x0D]`)
+
+- **Hit Reaction & Deletion SFX (`Act00_HitReactionDispatch`, `0x0805664E` US)**:
+  - On fatal flag `0x04` (`0x080566A2`): plays **`SFX 0x73` (`115`)** and transitions to `Act00_Deletion` (`0x08056820`).
+  - On non-fatal hit (`0x080566AA`): plays **`SFX 0x71` (`113`)** and enters flinch/lock.
+  - Enemy / destructible obstacle deletion uses **`SFX 0x70` (`112`)** and **`Eff00[0x00]`** (`gEffect00SpriteTable` `0x0807B4E4` entry `0` = sprite **`0x00CE`**, `17`-frame explosion; also used by `Eff11` TimeBom waves and Ratton).
+- **Player Deletion Sequence (`Act00_Deletion`, `0x08056820..0x080568C4` US)**:
+  - Switches MegaMan to static **`anim 0`**, spawns **`Eff00[0x15]`** (`gEffect00SpriteTable[0x15]` = sprite **`0x00E2`**, passed `r4 = 0x000F_0015` so the effect is capped to **`15` frames** rather than its full `22`-frame animation), and flashes MegaMan white for **`22` frames**.
+  - At frame `22`, hides MegaMan's sprite, spawns **`8` `Eff[0x0D]`** orbs (`0x0807CD42`) at initial 8-bit angles `0x00, 0x20, 0x40, ..., 0xE0`, and waits **`60` frames** before deleting the actor.
+- **Spiraling Deletion Orbs (`Eff0D_DeletionOrb`, `0x0807CC8C..0x0807CD40` US)**:
+  - Sprite **`0x00DB`** (32f looping orb). Each tick adds **`0x240`** (`2.25` px/f in `8.8` fixed-point) to radius and increments **`angle = (angle + 1) & 0xFF`** (`1` / `256` turn per tick), computing screen offset from the spawn origin via `PolarToXY` (`0x08000D44`: `dx = (sin[angle] * r) >> 8`, `dy = (-cos[angle] * r) >> 8` using tables `0x08004C34` / `0x08004CB4`).
+  - Uses alternating checkerboard visibility between even and odd orb indices each tick, and frees itself when `IsSpriteInViewX(64)` fails (`-184 <= px <= 183`).
