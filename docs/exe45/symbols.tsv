@@ -74,6 +74,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024B42	BR4J	fn	GetOperationState	(side)->ptr	verified	docs/exe45/navis.md	Returns gOperationState + side*0x1D0
 0x08024B78	BR4J	fn	GetCommandPause	(void)->int	verified	docs/exe45/navis.md	Returns (0x08001392() & 7) plus the navi's gCommandPause byte
 0x08024B94	BR4J	table	gCommandPause	23 x u8	verified	docs/exe45/navis.md	Added to (0x08001392() & 7) for the wait after a navi's command
+0x08024D04	BR4J	fn	StartOperatedMode	r4=mode, r5=actor	verified	docs/exe45/notes/mode-behaviours.md	Stores r4 at op-state +0xB and 0x1E0 or 0x168 at +0x2E, by flag 0x1E30
 0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
 0x080250B8	BR4J	fn	ClearChipUseCounts	void	verified	docs/exe45/notes/folder.md	Zeroes 0x170 bytes at 0x020001B0, one byte an id through 0x16F
 0x08025404	BR4J	fn	CountChipUse	r0=side, r1=id	verified	docs/exe45/notes/folder.md	Adds one use if under record +0x1E; else returns 0xFF

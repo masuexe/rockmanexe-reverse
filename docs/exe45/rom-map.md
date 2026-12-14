@@ -136,7 +136,9 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
   [notes/folder.md](notes/folder.md). A folder is 30 halfwords. With flag `0x1E30` clear the battle
   copies `[r10+0x74] + navi*0x3C`; with it set, `[r10+0x4C] + [[r10+0x40]+2]*0x3C`. A slot of 0 is copied too.
   How many copies the editor accepts is the class at record `+0x08` (3, then 1, 1, 0, 0), not `+0x1E`.
-- The rest of the battle core (navis.md, section 4). The command kind at operation-state `+7` is copied
+- The rest of the battle core (navis.md, section 4). Operation-state `+0xB` values 0 to 3 are the
+  Cannon, Cannon Ball, Sword and Final Gun behaviours: [notes/mode-behaviours.md](notes/mode-behaviours.md).
+  The command kind at operation-state `+7` is copied
   from the header bytes at `0x0203C805` and `0x0203C905`, and the gauge adds besides the command flag are
   read: [notes/gauge-and-kind.md](notes/gauge-and-kind.md). `+0x05`, `+0x06`, `+0x07` and `+0x2B` are read:
   [notes/buster-stats.md](notes/buster-stats.md). A new block leaves them 0. Navi 7's routine writes `+0x2B` = 1

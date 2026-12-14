@@ -1,0 +1,18 @@
+# EXE4.5 operated mode behaviours (`BR4J`)
+
+Read 2026-12-14 from `BR4J`. The idle's first state adds 3 to operation-state `+0xB` and shifts that left by 2 before indexing `0x080B8044`. Values 0, 1, 2 and 3 of `+0xB` are therefore the four routines at `0x08027BBC`, `0x08027CAC`, `0x08027DA8` and `0x08027E98`. A value of `0xFF` does not add 3: the idle uses `+6` instead, unless the halfword at `+0x16` is not 0, in which case the index is 0.
+
+`0x08024806` reads the halfword at the confirmed hand's `+2`. It returns `0xFFFF` when the halfword at AIData `+0x3A` is not 0, and when `0x080139EE` has bit `0x1000` set. Each of the four routines leaves the mode when that result is neither `0xFFFF` nor its own chip: it stores 4 at `+0xA`, 0 at `+0xC` and `0xFF` at `+0xB`, then calls `0x0800C71E`.
+
+`0x08024D04` is what starts one. It stores `r4` at `+0xB` and a halfword at `+0x2E`: `0x1E0` when flag `0x1E30` is set, `0x168` when the flag is clear. The caller is index 14 of the table at `0x080B5D94`, used when the byte at AIData `+0x70` is 0. `r4` there is the word at that object's `+0xC`. The routine returns as soon as `+0x2E` is 0, and then writes 0 there and `0xFF` at `+0xB`.
+
+While the flag is set the target comes from `0x0800CF82` on the other side. While it is clear the target comes from `0x080259AA` on this side. No target, and the routine returns. The same row, the byte at `+0x13`, is a shot. A different row asks `0x08027C86` and `0x0800FF70` for a step, and `0x08024BAC` requests it: action 7 for a navi other than 12 and 17, action `0x6A` for navi 12, action `0x7D` for navi 17. The step's pause is `GetCommandPause`.
+
+| `+0xB` | Continues for chip | The shot |
+|---|---|---|
+| 0 | `0x11A` キャノンモード | chip 1, キャノン, through `0x0800DFBE` and `0x0800D56C` |
+| 1 | `0x11B` ホウガンモード | chip `0x2C`, ホウガン, then damage 100 and the high half of that word 30 |
+| 2 | `0x11C` ソードモード | chip `0x32`, ロングソード, then the high half of that word 20 |
+| 3 | `0x122` ファイナルガン | `0x080249B6(0x182, 50, 0)` when AIData `+0xB` is 3. The routine also sets AIData `+9` to 2 and AIData `+0x36` to `0x78`, and ORs `0x80` into AIData `+0x44`. `0x08024D3E` clears this mode when `+0xB` is already 3. |
+
+Chip `0x182` is the other ファイナルガン. `0x0800DFBE` fills the attack block at AIData `+0x70` from the chip record and returns the action byte. The word it writes at the block's `+8` is the counter shifted left 16, plus the damage. The two overrides above replace the low half, the high half, or only the high half of that word.

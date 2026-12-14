@@ -490,7 +490,7 @@ def write(rom: Rom, out: Path) -> None:
                 " 0x080B7FEC, two states.\n"
                 "- **The first state** (0x080B7FF4) runs 0x080248E0, which uses a chip waiting at [0x0800C9A8 + 0x4A],\n"
                 " then jumps by op-state +0xB (+6 when that is 0xFF) into 0x080B8044, seven words: three of this module and\n"
-                " four of another, 0x08027BBC to 0x08027E98, not read.\n"
+                " four of another, 0x08027BBC to 0x08027E98: docs/exe45/notes/mode-behaviours.md.\n"
                 f"- **The buster and the charged shot** are weapon routines 0 and 1 of the table at {WEAPONS:08X}, EXE4's:\n"
                 " damage is NaviStats +5 plus 1, ten times that for the charged shot. Which routine is the charged shot is\n"
                 " NaviStats +0x0A, copied to AIData +0xF by 0x0800C6BC; the navi init 0x080AF5CE copies +0x0A from the\n"
@@ -502,7 +502,7 @@ def write(rom: Rom, out: Path) -> None:
         w.write("## 4. Not read\n\n")
         w.write("- Who writes the command kind at op-state +7, and what adds to the gauge at +0x28, are\n"
                 " docs/exe45/notes/gauge-and-kind.md. What spends the gauge is the chip confirm (docs/exe45/notes/folder.md).\n")
-        w.write("- The idle's other states, and the four routines at 0x08027BBC to 0x08027E98.\n")
+        w.write("- The four routines at 0x08027BBC to 0x08027E98 are docs/exe45/notes/mode-behaviours.md.\n")
         w.write("- NaviStats +5, +6, +7 and +0x2B are docs/exe45/notes/buster-stats.md. Navi 7's routine writes +0x2B = 1.\n")
         w.write("- What flag 0x1E30 means. It is set at 0x08044796 and cleared at 0x080446E0 and 0x0804472E, three handlers\n"
                 " of a state machine at 0x080446B0; it also orders the Program Advance lists (docs/exe45/rom-map.md).\n")

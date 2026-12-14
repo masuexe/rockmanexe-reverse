@@ -47,6 +47,8 @@ Target ROM:
     `0xFB` subcommand 4 opens scene `0x20`)
 18. **Folder-limit messages**: [notes/folder-messages.md](notes/folder-messages.md) (same chip 3, mega 1 and 5,
     giga 1; one archive a navi, decompressed to `0x0202BA7C`)
+19. **Operated mode behaviours**: [notes/mode-behaviours.md](notes/mode-behaviours.md) (`+0xB` 0 to 3 runs
+    Cannon, Cannon Ball, Sword and Final Gun while that chip or an empty hand is pending)
 
 ## Regenerating the tables
 
