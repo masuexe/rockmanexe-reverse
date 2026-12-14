@@ -201,7 +201,7 @@ All loaded via `LoadSceneOverlay(scene_idx) @ 0x0204E388` (`SceneOverlayTable @ 
   - `0x02102F74`: active `gBattleState*` / `SubmenuState*` slot pointer switched between `[r10+0x0C]` (`0x020B42BC`) and `[r10+0x70]` (`0x02024B9C`) via `0x0205E720` and `0x0205E88C`.
   - `0x021A410C`: byte flag cleared at `0x0205C6F8`.
   - `0x02074EEC` (`OV0`): `ColAttr[10]` masks (`0x000288A0`, `0x00028850`), mirrored in `OV9` enemy/hit checks (`0x021B8240`, `0x021B8DA4`, `0x021B9930`, `0x021B9E54`, `0x021BA714`, `0x021BB7A0`).
-  - `GetPositiveSignedRNG @ 0x0205FB38` (`OV0`): preserves EXE1's exact PRNG step `s = (((s << 1) | (s >> 31)) + 1) ^ 0x873CA9E5` and seed `0xA338244F` (`0x0205FB4C`).
+  - `GetPositiveSignedRNG @ 0x0205FB34` (`OV0`): preserves EXE1's exact PRNG step `s = (((s << 1) | (s >> 31)) + 1) ^ 0x873CA9E5` and seed `0xA338244F` (`0x0205FB4C`).
 
 ---
 

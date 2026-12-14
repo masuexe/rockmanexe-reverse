@@ -27,3 +27,16 @@ The effect uses sprite 315, waits six ticks and invokes `0x021A7C60`. The x posi
 - `0x021CF730` starts from the opposing edge in row 2, scanning back for the front friendly panel. The six offsets read through `0x021D4AE4` are one and two spaces forward on each row. `0x021CF818` searches columns ahead with row priority 2, 1, 3. `0x021CF8E0` returns one panel before the target. The last sweep starts one panel ahead, up to three panels, at `0x021CF666`. `0x021CF85C` merges equal coordinates and `0x021CF898` submits each panel once at its accumulated multiplier.
 - The OV0 pointer at `0x0206DA1C` is `0x020855B4`. Double Hero 2 spawns actors 78 (`0x021CCB60`) and 79 (`0x021CCE04`). The first carries the damage. At `0x021CC9E6`, after the 96-tick charge, it calls `0x021CCB1C`. The other actor uses sprite 317 from `0x021D4418` and scatters the slash effects at `0x021CCD88`.
 - Double MegaMan spawns attacks `0x5E`, `0x5F`, `0x60` from `0x021CFAD4`. Attack `0x5E` loads sprite 0, `0x5F` loads sprite 116, and `0x60` loads sprite 222. The 500-power hit at `0x021B41A0` and the 450-power Double Hero 2 hit at `0x021CCB1C` use `0x0205F894`. It scans columns strictly ahead in the actor's facing direction. The masks at `0x02075088` are `0x8A0` and `0x850`. The scan includes all three battle rows.
+
+## Crossover targeting and sword timing (B6XJ)
+
+Both Rogue (`0x021CFDC0`) and SS MegaMan (`0x021CF830`) call OV0 `0x0206DA6C`. It enumerates actor slots via `0x0206DA38`, checking opposite side, nonzero HP and exact panel coordinates. Attack-pool earth and steel blocks cannot attract the lock. The area damage routines still process their panels.
+
+War-Rock is an attack object (Atk5D) at height 20 with a ground shadow. Act86 at `0x021CF59C` skips the two four-tick warp animations if there is no target or the destination equals the current panel. Animation 39 holds for 15 ticks. Body animation 6 and sword sprite 121 start together at `0x021CF612`. The hit flag follows six ticks of startup. After the 22-tick swing, `0x021CF6B4` releases the sword and leaves the body on its final frame for 30 ticks before switching to animation 3.
+
+## Field chip timing (B6XJ)
+
+- TimeBom calls `0x0205F4A2` at `0x021B547E`. It selects the first solid enemy column and tries free panels first, then all solid enemy panels in that column. The row index is the upper 31 bits of the updated RNG state modulo the number of candidates.
+- Mine at `0x021AE30C` builds one bottom-to-top, left-to-right list. The call at `0x021AE336` swaps 20 pairs. At `0x021AE3AE` each of 15 stops flashes for two ticks and hides for two. The index wraps modulo the list length.
+- Anubis calls `0x021B8090` from `0x021AF428`. The incremented counter signals poison when its low three bits equal seven (7 and 15). At 16 the counter resets and the mist draws from a list shuffled once per candidate. The receiver at `0x021B80AE` decrements HP by one.
+- Remobit uses the same steps as EXE1 at `0x021D18E8`. The drone sets height 40 at `0x021AEC06`, then descends one pixel per tick. The separate windup setup at `0x021AEF48` loads 30. The tower retains the looping signal sprite (Eff00[40], animation 5) at `0x021AFB64` and frees it at `0x021AFBF6`.
