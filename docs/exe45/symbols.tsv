@@ -12,6 +12,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080005C6	BR4J	fn	SetRoot	r2=index	verified	docs/exe45/notes/r10.md	Stores gRootPointers[r2] in r10
 0x08000628	BR4J	table	gRootPointers	32 x ptr	verified	docs/exe45/notes/r10.md	The 32 addresses 0x080005C6 can store in r10
 0x0800090C	BR4J	fn	ZeroFill	r0=dest, r1=bytes	verified	docs/exe45/notes/use-counts.md	32-bit CpuSet fill of a zero word, length r1 bytes
+0x08002D1C	BR4J	fn	AllocTyped	r0=type, r1..r4=words -> block or 0	verified	docs/exe45/notes/chip-use.md	Type 4 takes a 0xC8 slot from 0x02035780 and stores the five words on the block
 0x080033F4	BR4J	table	gNaviRoutines	23 x ptr	verified	docs/exe45/notes/buster-stats.md	One update routine a navi, roster order. Navi 7 is 0x08090F24, which sets +0x2B to 1
 0x080050CC	BR4J	fn	OpenFolderSpare	r0=n -> 0 or 1	verified	docs/exe45/notes/folder-spare.md	Returns 1 when FolderSpare accepts n; a 0 opens the shortage and returns 0
 0x08007E98	BR4J	fn	StoreSideKeys	r0=side, r1=halfword	verified	docs/exe45/notes/side-keys.md	Stores the halfword at the side record +2 and the newly set bits at +4
