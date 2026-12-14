@@ -108,7 +108,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08026244	BR4J	fn	ChipUseAhead	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x09 first routine: the panel ahead, or a random counted panel whose forward neighbor qualifies
 0x08026292	BR4J	fn	ChipUseFinish	r7=slot	verified	docs/exe45/notes/chip-use.md	Second routine of categories 0x09, 0x10, 0x14 and 0x28: sets the result to 1
 0x08026314	BR4J	fn	ChipUseWide	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0A: wide, circle and fang chips, placed against the actor's column and row
+0x080263F8	BR4J	fn	ChipUseJoint	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0B: a counted panel whose cell three ahead has a neighbor 0x0800A708 accepts
+0x080264DC	BR4J	fn	ChipUseBlackBomb	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0C: a panel three ahead of byte 8, else an object three columns back
+0x08026694	BR4J	fn	ChipUseCustomSword	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0D: shape 0x0B on the other side's step when operation-state +0x28 is 0x3100 through 0x3FFF
 0x080266FC	BR4J	fn	ChipUseVariable	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0E first routine: picks the next routine from the remainder at operation-state +0x12
+0x0802680C	BR4J	fn	ChipUseIaido	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0F: succeeds when 0x0800A85C counts a panel for the side's two words
 0x0802688C	BR4J	fn	ChipUseDarkHole	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x10: a counted panel whose forward neighbor is not byte 0x0B
 0x08026B08	BR4J	fn	ChipUseDoll	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x14: a counted panel three columns ahead with bit 0x10 and without 0x0F880080
 0x08026C4A	BR4J	fn	CountSidePanels	r0=side -> count	verified	docs/exe45/notes/chip-use.md	Counts panels: side 0 those without bit 0x20, side 1 those with it
