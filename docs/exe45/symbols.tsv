@@ -71,6 +71,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080139DA	BR4J	fn	BlockOr64	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x64
 0x080139F4	BR4J	fn	BlockOrBits	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x68
 0x08013A4A	BR4J	fn	BlockCountDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	On panel byte 4, adds 1 to block halfword +0x34 every 6 counts
+0x08013B10	BR4J	fn	AddBlockOnPanel8	r5=actor	verified	docs/exe45/notes/chip-use.md	On panel byte 8, adds 0x32 shifted by a table byte to block halfwords +0x2C and +0x3E
+0x08013B94	BR4J	fn	AddBlockOnPanel8Navi	r5=actor	verified	docs/exe45/notes/chip-use.md	Same add when NaviStats +0x24 is not 5 and the block bytes allow it
 0x08014EA8	BR4J	fn	ActorAnimGate	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies actor +0x10 to +0x11 and calls 0x0800217C unless a pause bit is set
 0x080150CC	BR4J	fn	JitterHighHalves	r0=mask, r1=word, r3=word -> r1, r3	verified	docs/exe45/notes/chip-use.md	Adds a value from -1 to 2 into the high half of r1 and of r3
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
