@@ -81,6 +81,12 @@ Category `0x08` (`0x08026168`) is モコラッシュ1–3, both category bytes. 
 
 `0x0800A708(column, row, require, exclude)` reads the word `0x0800A2E2` returns. It returns 1 when that word is nonzero, has no bit of `exclude`, and has every bit of `require`. A word of 0 returns 0 even when `require` is 0. `0x0800A85C` uses the same two comparisons and does not reject a word of 0 first.
 
+`0x0800F4CA` adds 1 to the byte at `[AIData + 0x17]`. The sum is stored while it is at most 4 when the battle type is below `0x46` and the actor's side is 0, and while it is at most 1 otherwise. A larger sum is stored as 0.
+
+`0x0800FF70` counts with `0x0800A820`. That walk matches `0x0800A85C` and skips the actor's own column and row. Side 0's words are `0x10` and `0x0F8800A0`. Side 1's are `0x30` and `0x0F880080`. A counted cell is chosen with `0x08001392` and returned as the column and the row. No cell returns the actor's `+0x12` and `+0x13`.
+
+`0x0800CBE0` reads the byte at NaviStats `+0x23` and returns the byte at `0x0800CF0F` plus that index. The first 23 bytes are 4 and the next 3 are 0. `0x0800D57A` stores the column at `[AIData + 0x70] + 0x16`, the row at `+0x17`, and this byte as the halfword at `+0x18`.
+
 ### Category 0x00
 
 Category `0x00` (`0x08025EB4`) reads byte `+0x17` of the chip record and passes it to `0x08025E52` with the object's column and row. A match and a 1 from `ChipUseObjectClear` store 0 at `+0x02` and 1 at `+0x03`, then return. A match and a 0 from that call store 0 at both and call `0x0800FF70`. No match calls `0x08010150` with the object's column, row and the actor's side. Nonzero stores 4 at slot `+0x00`. Zero calls `0x0800F4CA` and then the same two stores and `0x0800FF70`. Those paths call `0x0800CBE0` and `0x0800D57A`.

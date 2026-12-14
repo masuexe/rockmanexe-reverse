@@ -30,6 +30,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
 0x0800C6BC	BR4J	fn	CopyWeaponsToAIData	(r5=actor)->void	verified	docs/exe45/navis.md	NaviStats +0x09 to AIData +0xD, +0x0A to +0xF, +0x0C to +0; or, in a soul, the four bytes at 0x08019C38 + soul*4
 0x0800C9A8	BR4J	fn	GetConfirmedHand	r0=side -> hand*	verified	docs/exe45/notes/folder.md	0x02033550 + side*0x50, the hand QueueConfirmedChip fills
+0x0800CBE0	BR4J	fn	ChipUseAttackByte	r5=actor -> byte	verified	docs/exe45/notes/chip-use.md	The byte at 0x0800CF0F indexed by NaviStats +0x23
 0x0800D31C	BR4J	fn	StartQueuedAttack	(r5=actor)->void	verified	docs/exe45/navis.md	Copies the queued attack into the attack block and requests action 0x38, 0x39 when the request has 0x200
 0x0800D624	BR4J	fn	StartChargedShot	(r5=actor)->int	verified	docs/exe45/navis.md	Jumps to the weapon routine AIData +0xF names
 0x0800D640	BR4J	table	gWeaponRoutines	ptr[]	verified	docs/exe45/navis.md	Weapon routines by id: 0 WeaponBuster, 1 WeaponChargedShot
@@ -42,9 +43,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
 0x0800F470	BR4J	fn	FindChipUseTarget	r5=actor -> r0=word, r1=index	verified	docs/exe45/notes/chip-use.md	Walks an index at [actor+0x58]+0x17 and returns the first nonzero word 0x0800F498 reads
 0x0800F498	BR4J	fn	ChipUseTargetWord	r0=index, r5=actor -> word	verified	docs/exe45/notes/chip-use.md	Reads one candidate word for a chip use from the state struct at [r10+0x18]
+0x0800F4CA	BR4J	fn	ChipUseCycle	r5=actor	verified	docs/exe45/notes/chip-use.md	Adds 1 to AIData +0x17, wrapping past 4 for side 0 below battle type 0x46 and past 1 otherwise
 0x0800FBB8	BR4J	fn	DispatchChipUse	r5=actor -> r0=running, r1=result, r2=chip	verified	docs/exe45/notes/chip-use.md	Runs the chip's use category and returns slot +2, +3 and the chip id
 0x0800FBFC	BR4J	table	gChipUseCategories	48 x ptr	verified	docs/exe45/notes/chip-use.md	Chip-use routines indexed by record +0x1F when flag 0x1E30 is clear, by +0x0D when set
 0x0800FCBC	BR4J	fn	BeginChipUse	r0=chip, r1=word, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the chip and the word in gChipUseSlot and zeroes the state offset and the result
+0x0800FF70	BR4J	fn	ChipUseFallbackCell	r5=actor -> column, row	verified	docs/exe45/notes/chip-use.md	A counted panel other than the actor's cell, or the actor's own column and row
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
 0x08019800	BR4J	table	gChargeHalfwords	row*10 + charge*2	verified	docs/exe45/notes/buster-stats.md	Halfwords 0x0800C65E stores at AIData +0x34 and +0x36 when flag 0x1E30 is set
