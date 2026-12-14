@@ -26,11 +26,11 @@ The sprite routine adds this byte to MegaMan's sprite index unless the byte is `
 
 `0x0800C34A` would store a halfword from `0x080197D0`, indexed by `+0x24`, at `[AIData + 0x2C]`. Entries `0x01` through `0x0E` are `0x0258`; entry `0x0F` is `0x03C0`; entry `0` is 0. Nothing calls `0x0800C34A`, and no word in the ROM points at it.
 
-## 3. Nothing copies a soul byte in
+## 3. The bulk copy
 
 Battle entry `0x08006A38`, `0x08006A3E` and `0x08006A44` each call `0x0800E250` for side 0 and side 1. That runs `0x0800E27E` on `0x0203A330 + side * 0x40`. The clear leaves `+0x24` at 0, and no later `NaviStats_SetByte` is passed offset `0x24`. The uses of offset `0x24` next to the NaviStats helpers are reads through `NaviStats_GetByte`.
 
-`0x08008EEC` is the bulk write that names both arrays. It is `0x08000968`: CpuSet fill, bit 26 set, of the word at `0x0203C80C` across `0x40` bytes of `0x0203A330` and again of `0x0203A130`. When `0x08008532` returns `0x46` or more it does the same from `0x0203C90C` into `0x0203A370` and `0x0203A170`. The caller is `0x08006FBC`, and only when the words at `0x0203C800` and `0x0203C900` are both `0x12345678`. The fill repeats that one word. It does not take the byte `0x24` past `0x0203C80C` and put it at NaviStats `+0x24`.
+`0x08008EEC` then copies `0x40` bytes from `0x0203C80C` onto `0x0203A330` and again onto `0x0203A130`. When `0x08008532` returns `0x46` or more it copies `0x0203C90C` onto `0x0203A370` and `0x0203A170`. The caller is `0x08006FBC`, and only when the words at `0x0203C800` and `0x0203C900` are both `0x12345678`. `0x08000968` sets CpuSet bit 26 and shifts the byte count right by 2. Bit 26 is the 32-bit size. The fixed-source bit is bit 24, and this call does not set it, so the `0x40` bytes are copied, not one word repeated. Offset `0x24` of that block, `0x0203C830`, is what lands at NaviStats `+0x24`. The only literals of `0x0203C80C` are this copy. `0x08009216` fills the `0x200` bytes at `0x0203C800` with `0xAAAAAAAA` before a transfer (`0x080009B8`, bits 24 and 26, a 32-bit fill).
 
 The source array is read at two offsets. `0x080AF608` copies `+0x0A` into the battle block, and `0x080237C2` copies `+0x06`. Nothing reads the source's `+0x24`.
 

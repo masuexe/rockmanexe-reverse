@@ -6,4 +6,4 @@ A 0 return calls `0x0804DD28` with the same byte. That zeroes `0x58` bytes at `0
 
 `[[r10 + 0x44] + 6]` is stored as 1 at `0x08004296`. `0x080460B8`, called from `0x08051B70` with the same `[r4 + 2]`, adds 1 when it writes that value into an empty byte of the three at `0x02004820`. A value whose high nibble already matches one of those bytes does not add.
 
-`FolderSpare` stops a folder's chip walk when the byte index reaches this byte times 30. The index steps by 2, so one unit is 15 chips. `0x080C169E` uses the same byte times 30 as a chip count: that many halfwords from `[r10 + 0x4C]` go through `PackTake`, then `0x08000968` fills `0xF00` bytes at `[r10 + 0x50]` with the word at `0x0203CC40`, then the same count goes through `PackAdd`.
+`FolderSpare` stops a folder's chip walk when the byte index reaches this byte times 30. The index steps by 2, so one unit is 15 chips. `0x080C169E` uses the same byte times 30 as a chip count: that many halfwords from `[r10 + 0x4C]` go through `PackTake`, then `0x08000968` copies `0xF00` bytes from `[r10 + 0x50]` to `0x0203CC40`, then the same count goes through `PackAdd`.

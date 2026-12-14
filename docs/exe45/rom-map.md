@@ -90,7 +90,8 @@ without having been looked at in `BR4J` itself. What was not read is listed last
 - **The NaviStats arrays**: `0x0203A130` and `0x0203A330`, `0x40` bytes a side, reached through `0x0800E324` and
   `0x0800E314` by the side at `[actor + 0x16]`. The battle's NaviStats is the second's copy of the first's: the
   navi init (`0x080AF5CE`) copies `+0x0A` (the charged shot's weapon) from the first to the second, and `0x0800C6BC`
-  copies the second's `+0x09`, `+0x0A` and `+0x0C` into the AI data. What fills the first was not read.
+  copies the second's `+0x09`, `+0x0A` and `+0x0C` into the AI data. `0x08008EEC` copies `0x40` bytes
+  from `0x0203C80C` onto both arrays: [notes/souls.md](notes/souls.md).
 
 ## 5. The navis
 
@@ -128,7 +129,7 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
   ([notes/custom-screen.md](notes/custom-screen.md)). A code run cannot be met. List 1's eight sequences are
   among list 2's, so those eight can be met with the flag set; the other sequences of list 2 cannot.
 - A save image does not carry a distinct NaviStats `+0x24` into battle. Battle entry zeroes the
-  block, and the only bulk write is a one-word fill: [notes/souls.md](notes/souls.md).
+  block. A later copy of `0x40` bytes from `0x0203C80C` does write `+0x24`: [notes/souls.md](notes/souls.md).
 - Record `0x185` (イワ1) matches `0x183` (ガッツマシンガン) except the picture and palette:
   [notes/iwa1.md](notes/iwa1.md). No instruction loads the id.
 - The folder editor's limit messages are read: [notes/folder-messages.md](notes/folder-messages.md).
