@@ -51,6 +51,8 @@ Target ROM:
     Cannon, Cannon Ball, Sword and Final Gun while that chip or an empty hand is pending)
 20. **Battle type**: [notes/battle-type.md](notes/battle-type.md) (`[[r10+0x18]+0xF]`, from the launch
     record's `+4` when the actor's `+0xB` is `0xFF`; `0x46` on 96 records, `0x47` on 98 and 99)
+21. **Per-side keys**: [notes/side-keys.md](notes/side-keys.md) (`0x020356C0 + side*8`; bit `0x200` of `+2`
+    is L and selects the flat `0x1500` chip cost)
 
 ## Regenerating the tables
 
