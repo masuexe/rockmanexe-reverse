@@ -123,6 +123,7 @@ def check(data, sites):
 
     require(u16(data, PACK_ADD_BYTES) == 0x2301 and u16(data, PACK_ADD_BYTES + 4) == 0x2963, "pack byte cap 99")
     require(u16(data, PACK_TAKE) == 0xB510 and bl_target(data, PACK_TAKE + 4) == PACK_SLOT, "PackTake uses PackSlot")
+    require(bl_target(data, 0x0801A9E2) == 0x080461CC and u16(data, 0x080461D2) == 0x2200 and u16(data, 0x080461D4) == 0x8082, "empty count clears the stamp halfword")
     require(u16(data, PACK_ADD) == 0xB500 and u32(data, 0x0801A99C) == 0x28C0, "PackAdd flag base")
     require(bl_target(data, 0x0801A96E) == 0x08028722, "PackAdd sets the flag")
     require(u16(data, PACK_SLOT + 0x20) == 0x6D3F and u16(data, PACK_SLOT + 0x22) == 0x210C, "pack stride 0xC at [r10+0x50]")
@@ -245,7 +246,8 @@ The pack is `[r10+0x50] + id*0xC`. `PackSlot` (`0x0801AA94`) picks the byte of t
 four whose value equals the code (the first byte, when none does). `PackTake`
 (`0x0801A9BA`) subtracts `n` from that byte and returns 0. It returns 1 when the byte was
 already 0, and 2 when the byte is less than `n`; neither of those changes the byte. A
-subtract that lands on 0 also calls `0x080461CC`. `PackAdd` (`0x0801A954`) adds `n`, not
+subtract that lands on 0 also calls `0x080461CC`, which clears that code's stamp halfword
+(docs/exe45/notes/pack-stamp.md). `PackAdd` (`0x0801A954`) adds `n`, not
 past 99, and sets event flag `0x28C0+id` (`0x08028722`). The add's own result is the
 helper at `0x0801A984`: 1 when the byte was already 99, 2 when the add was cut down to 99,
 0 otherwise.
@@ -415,7 +417,7 @@ and 1 when the argument is greater. The caller's use of the 0, and what
 
 ## 7. Not read
 
-- The other eight bytes of a pack record, past the four code counts.
+- The other eight bytes of a pack record are the four code stamps: docs/exe45/notes/pack-stamp.md.
 - The text of messages `0x47+class` and `0x49+class` is docs/exe45/notes/folder-messages.md.
   `0x0803C5A4` decompresses one archive a navi into `0x0202BA7C`.
 - The gauge's other adders are docs/exe45/notes/gauge-and-kind.md. The command flag byte is one of them.
