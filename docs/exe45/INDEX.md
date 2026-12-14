@@ -54,7 +54,8 @@ Target ROM:
 21. **Per-side keys**: [notes/side-keys.md](notes/side-keys.md) (`0x020356C0 + side*8`; bit `0x200` of `+2`
     is L and selects the flat `0x1500` chip cost)
 22. **Controller-3 queue**: [notes/controller3-queue.md](notes/controller3-queue.md) (`0x0802515C` writes
-    the hand, and selectors 1 to 3 refill a slot from the list at `+6`)
+    the hand; the three slots and the list are copied from `0x0203C804` and `0x0203C904` when both
+    header words are `0xF1F1F1F1`)
 23. **Chip use counts**: [notes/use-counts.md](notes/use-counts.md) (battle entries `0x08006A38` and
     `0x08006A3E` zero both `+0x60` ranges; entry `0x08006A44` leaves them)
 24. **Folder spare**: [notes/folder-spare.md](notes/folder-spare.md) (a 0 return opens the shortage

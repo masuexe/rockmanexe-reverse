@@ -21,6 +21,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08008C30	BR4J	table	gNaviSoundA	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C1E
 0x08008C5C	BR4J	table	gNaviSoundB	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C48
 0x080090D0	BR4J	fn	CopyCommandKind	(void)	verified	docs/exe45/notes/gauge-and-kind.md	Copies header bytes at 0x0203C804 into op-state +6 and +7
+0x08009122	BR4J	fn	InstallController3Lists	(void)	verified	docs/exe45/notes/controller3-queue.md	Copies side 0 from 0x0203C804 and side 1 from 0x0203C904
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
@@ -85,6 +86,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024B94	BR4J	table	gCommandPause	23 x u8	verified	docs/exe45/navis.md	Added to (0x08001392() & 7) for the wait after a navi's command
 0x08024D04	BR4J	fn	StartOperatedMode	r4=mode, r5=actor	verified	docs/exe45/notes/mode-behaviours.md	Stores r4 at op-state +0xB and 0x1E0 or 0x168 at +0x2E, by flag 0x1E30
 0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
+0x08024F9E	BR4J	fn	CopyController3List	r0=side, r1=src	verified	docs/exe45/notes/controller3-queue.md	Fills the 0x1E list with 0xFFFF, then copies three halfwords and 0x36 bytes from src
 0x080250B8	BR4J	fn	ClearChipUseCounts	void	verified	docs/exe45/notes/folder.md	Zeroes 0x170 bytes at 0x020001B0, one byte an id through 0x16F
 0x0802515C	BR4J	fn	QueueController3Chip	r0=side, r1=chip, r2=selector -> 0 or 1	verified	docs/exe45/notes/controller3-queue.md	Queues a chip on the controller-3 hand; a full hand returns 0
 0x08025404	BR4J	fn	CountChipUse	r0=side, r1=id	verified	docs/exe45/notes/folder.md	Adds one use if under record +0x1E; else returns 0xFF
