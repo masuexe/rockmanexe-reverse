@@ -55,6 +55,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800FCBC	BR4J	fn	BeginChipUse	r0=chip, r1=word, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the chip and the word in gChipUseSlot and zeroes the state offset and the result
 0x0800FF70	BR4J	fn	ChipUseFallbackCell	r5=actor -> column, row	verified	docs/exe45/notes/chip-use.md	A counted panel other than the actor's cell, or the actor's own column and row
 0x080137F2	BR4J	fn	ActorCopyPosition	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies the actor column and row onto [actor+0x54] and stores which way they moved
+0x08014EA8	BR4J	fn	ActorAnimGate	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies actor +0x10 to +0x11 and calls 0x0800217C unless a pause bit is set
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
 0x08019800	BR4J	table	gChargeHalfwords	row*10 + charge*2	verified	docs/exe45/notes/buster-stats.md	Halfwords 0x0800C65E stores at AIData +0x34 and +0x36 when flag 0x1E30 is set
@@ -190,6 +191,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B8240	BR4J	table	gCommandStates	23 x 3 x ptr	verified	docs/exe45/navis.md	A state table by navi and kind: 0x080B8354 (5 states) or, for ten navis' specials, 0x080B8360 (2)
 0x080C7598	BR4J	table	gLaunchRecords	100 x 0xC	verified	docs/exe45/notes/flag-1e30.md	Launch records 0 through 99; StartBattleSet0x1E30 installs record 99
 0x081EE700	BR4J	data	IwramOverlaySource	0x1874	verified	docs/exe45/rom-map.md	Copied to IWRAM 0x03005800 by the boot code; EXE4's overlay with 0xA8 more bytes inside
+0x081EF2D8	BR4J	fn	ActorNextRoutine	r5=actor or actor plus a 16-byte multiple	verified	docs/exe45/notes/chip-use.md	Writes actor +1 and +2 from the block at +0x18, using +0 when +3 lacks bit 0x80
 0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records
 0x08778A7A	BR4J	table	gNaviNames	23 strings	verified	docs/exe45/navis.md	The navis' names, one byte a glyph and ended by 0xE5: ids 0 to 22; 13 and 14 are XXXX
