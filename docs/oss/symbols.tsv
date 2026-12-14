@@ -69,6 +69,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020682D8	B6XJ	fn	CustomDrawRemainingTurns	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] NetBattle (mode>=9): uploads OV210 0x022B2174 base+BCD(16-turn) tiles to 0x06213D80 and stamps 8x1 map 0x0207CFFC at BG3 (1,2)
 0x0206877C	B6XJ	fn	StarColosseumPlayBgm	(self, seq, arg2, force)	verified	docs/oss/notes/link-and-display.md	[OV1] Play a local sound_data_dl.sdat sequence in r1. Stage selection requests 6, 2 or 1.
 0x02068EAC	B6XJ	fn	DespawnAllPlacedFieldObjects	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Despawns all 4-slot placed field objects ([r10+0x74]: cubes/mines) with [obj+5]=1, [obj+0]|=4 and zeroes slots
+0x02069064	B6XJ	fn	HudDrawHpBox	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Stamps 6x2 HP box map 0x0207D12C onto BG3 at (1,0)
+0x020690D0	B6XJ	fn	HudClearHpBox	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Disables HUD bit 0x80 and clears 6x2 HP box at BG3 (1,0)
 0x0206918C	B6XJ	fn	DrawCustomGauge	(r5=HUD)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws the full row from 0x3F80, incrementing HUD +6 before the 7/9 tick split
 0x0206A740	B6XJ	fn	Banner_Display	(u8 id,u8 arg0,u8 arg1)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Displays HUD banner; IDs 6/7 = NumberMan DieBomb banner for side 0/1
 0x0206A76C	B6XJ	fn	Banner_Poll	(u8 id)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Keeps active banner (including NumberMan DieBomb) displayed
@@ -144,6 +146,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0207CFAC	B6XJ	table	CustomEmblemSteps	u8[16]	verified	docs/oss/notes/link-and-display.md	[OV0] Step to map index for the emblem during selection.
 0x0207CFEC	B6XJ	table	CustomEmblemMaps	ptr[4]	verified	docs/oss/notes/link-and-display.md	[OV0] Pointers to four maps of the 18 emblem tiles. Map 2 mirrors map 0.
 0x0207CFFC	B6XJ	table	CustomRemainingTurnsMap	u16[8]	verified	docs/oss/notes/link-and-display.md	[OV0] 8x1 BG3 tilemap 0xC3EC..0xC3F3 (pal 12) for NetBattle remaining turns strip
+0x0207D12C	B6XJ	table	HudHpBoxMap	u16[12]	verified	docs/oss/notes/link-and-display.md	[OV0] 6x2 BG3 tilemap for player HP box stamped at (1,0)
 0x0207D154	B6XJ	table	CustomGaugeFullRows	u16[2][16]	verified	docs/oss/notes/link-and-display.md	[OV0] Two complete gauge rows including the four center L or R cells
 0x0207D1FC	B6XJ	table	gAttackJumpTable	void*[98]	verified	docs/oss/rom-map.md	[OV0] Pool 2 Attack jump table ([0]=0x021A8521 in OV9/OV8)
 0x020829F8	B6XJ	table	BannerHoldDurations	u8[16]	verified	docs/oss/notes/link-and-display.md	[OV0] Per-banner hold ticks (60f for slots 0..5 and 12 FINAL MATCH; 0xFF indefinite)
