@@ -102,6 +102,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08022F1C	BR4J	fn	CompareSideHalves	r0=side1, r1=side0, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the two side halfwords and which side is larger
 0x08022F5C	BR4J	fn	ReadSideResult	-> byte +4, byte +7	verified	docs/exe45/notes/chip-use.md	Stores 1 at 0x0203C0E0+4, runs the routine for byte +0, and returns bytes +4 and +7
 0x08022FC0	BR4J	fn	ShowSideTotals	r5=0x0203C0E0	verified	docs/exe45/notes/chip-use.md	Passes the two side halfwords to 0x0801738C, then stores 4 at byte +1
+0x0802300E	BR4J	fn	SideTotalCountdown	r5=0x0203C0E0	verified	docs/exe45/notes/chip-use.md	Counts byte +5 down from 0x3C, storing two remainders, then sets byte +2 to 8
 0x080232A4	BR4J	fn	OperatedCommand	(u8 kind, r5=actor)->int	verified	docs/exe45/navis.md	Runs the kind's routine for the navi, then stores the kind's damage and adds or subtracts the kind's flag
 0x0802335C	BR4J	table	gCommandRoutinesKind0FlagSet	23 x ptr	verified	docs/exe45/navis.md	Kind 0 with flag 0x1E30 set: nothing for every navi but WindMan (0x08023670)
 0x080233B8	BR4J	table	gCommandRoutinesKind0	23 x ptr	verified	docs/exe45/navis.md	Kind 0 with flag 0x1E30 clear: nothing for every navi
