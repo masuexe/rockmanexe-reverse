@@ -43,7 +43,13 @@ Three `bl`s reach `DispatchChipUse`.
 
 **Immediate, category `0x05` (`0x080260F8`).** It stores 0 at `+0x02` and 1 at `+0x03` and returns. 39 records whose two category bytes are equal name this category, among them ステルスマイン, パネルスチール, エリアスチール, ヘビーゲージ, クイックゲージ, the three デスマッチ, ブラインド, アタック+10, ナビ+20, the three サーチボム, サンクチュアリ and フルカスタム.
 
-**Their own bodies.** Categories `0x06`, `0x07`, `0x08`, `0x0A`, `0x15` through `0x1B`, `0x1D`, `0x1F` and `0x25` are separate routines. Each of them except `0x0A` stores 0 at `+0x02` and then goes on. Those bodies were not read past that store. `0x0A` begins by reading the chip id back from slot `+0x04`; it was not read further. Nine records with both bytes `0x0A` are the three ワイドショット, the three サークルガン and the three スーパーワイド.
+**Their own bodies.** Categories `0x0A`, `0x15` through `0x1B`, `0x1D`, `0x1F` and `0x25` are separate routines. Each of them except `0x0A` stores 0 at `+0x02` and then goes on. Those bodies were not read past that store. `0x0A` begins by reading the chip id back from slot `+0x04`; it was not read further. Nine records with both bytes `0x0A` are the three ワイドショット, the three サークルガン and the three スーパーワイド.
+
+Category `0x06` (`0x08026104`) is カウンター1–3 and メットガード1–3, both category bytes. It stores 0 at `+0x02`. The byte at `[[slot + 0x08] + 0x54] + 0xB` is 0: it calls `0x0800F4CA`, `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`. The byte is nonzero and `ChipUseObjectClear` returns 1: it stores 1 at `+0x03`. The byte is nonzero and that call returns 0: it returns without writing `+0x03`.
+
+Category `0x07` (`0x0802613C`) is リカバリー10 through リカバリー300 and ダークリカバリー, both category bytes. It stores 0 at `+0x02`. It divides the actor's halfword `+0x26` by 10 (SWI `0x06`). When the actor's halfword `+0x24` is greater than that quotient it calls `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`. Otherwise it stores 1 at `+0x03`.
+
+Category `0x08` (`0x08026168`) is モコラッシュ1–3, both category bytes. It stores 0 at `+0x02` and reads bytes `+0x12`, `+0x13` and `+0x16` of the object at slot `+0x08`. `0x080261B4` steps the first byte by `0x0800B3E6` of the third (1 when the side is 0, -1 when it is 1). A step whose column is outside 1 through 6, or whose row is outside 1 through 3, makes it return 0 (`0x0800A6F4`). A step still on that range returns 1 when the word from `0x0800A2E2` lacks bit `0x10`, and steps again when the bit is set. `0x080261E6` steps the same way and returns 1 when that word has a bit of `0x01800000` for side 0 or `0x02800000` for side 1. Either of those two calls returning nonzero makes category `0x08` call `0x0800F4CA`, `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`. Both returning 0 falls through to `ChipUseObjectClear`, and a 1 from that stores 1 at `+0x03`.
 
 ### Cannon's two categories
 
