@@ -32,6 +32,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C9A8	BR4J	fn	GetConfirmedHand	r0=side -> hand*	verified	docs/exe45/notes/folder.md	0x02033550 + side*0x50, the hand QueueConfirmedChip fills
 0x0800CBE0	BR4J	fn	ChipUseAttackByte	r5=actor -> byte	verified	docs/exe45/notes/chip-use.md	The byte at 0x0800CF0F indexed by NaviStats +0x23
 0x0800D31C	BR4J	fn	StartQueuedAttack	(r5=actor)->void	verified	docs/exe45/navis.md	Copies the queued attack into the attack block and requests action 0x38, 0x39 when the request has 0x200
+0x0800D56C	BR4J	fn	ChipUseMark	r0=byte, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores r0 at actor +9, 0 at +0xA, and 0 at AIData +0x70
 0x0800D624	BR4J	fn	StartChargedShot	(r5=actor)->int	verified	docs/exe45/navis.md	Jumps to the weapon routine AIData +0xF names
 0x0800D640	BR4J	table	gWeaponRoutines	ptr[]	verified	docs/exe45/navis.md	Weapon routines by id: 0 WeaponBuster, 1 WeaponChargedShot
 0x0800D7F2	BR4J	fn	WeaponBuster	(r5=actor, r7=attack block)->int	verified	docs/exe45/navis.md	Damage NaviStats +5 plus 1, the block zeroed, returns action 8
@@ -172,6 +173,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
 0x080B47F0	BR4J	table	gNaviIdleDispatch	3 x ptr	verified	docs/exe45/navis.md	By controller (NaviStats +0x26): all three name gNaviIdleTable
 0x080B4800	BR4J	table	gNaviIdleTable	23 x ptr	verified	docs/exe45/navis.md	The idle by navi (+0x23): 23 times OperatedIdle; EXE4.5 has no button idle
+0x080B4C3C	BR4J	fn	ChipUseStep	r7=AIData+0x70, r5=actor	verified	docs/exe45/notes/chip-use.md	After a placed cell: may move the actor two side steps when that panel passes 0x0800A708
 0x080B7F90	BR4J	fn	OperatedIdle	(r5=actor)->void	verified	docs/exe45/navis.md	The one idle: r7 the operation state; a request with 0x600 starts the queued weapon, AIData +0x1C with 0x200 runs 0x080B8678, else the state at op-state +0xA
 0x080B7FEC	BR4J	table	gOperatedIdleStates	2 x ptr	verified	docs/exe45/navis.md	By op-state +0xA: 0x080B7FF4 and 0x080B867A
 0x080B7FF4	BR4J	fn	OperatedIdleState0	(r5=actor, r7=op-state)->void	verified	docs/exe45/navis.md	Runs 0x080248E0 (a chip waiting); else jumps by op-state +0xB (+6 when 0xFF) into gOperatedBehaviours
