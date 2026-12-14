@@ -47,6 +47,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E340	BR4J	fn	NaviStats_SetByte	(side, offset, value)->void	verified	docs/exe45/navis.md	Writes NaviStats at the offset for the side
 0x0800E3BC	BR4J	fn	SetNaviStatsByte	r1=offset, r2=value, r5=actor	verified	docs/exe45/notes/buster-stats.md	Writes one byte of the actor's side's NaviStats
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
+0x0800EE7A	BR4J	fn	ActorSetHalfwords	r5=actor	verified	docs/exe45/notes/chip-use.md	Sets actor +0x24 and +0x26 from NaviStats halfword +0x32, or from a table selected by byte +0x23
 0x0800F470	BR4J	fn	FindChipUseTarget	r5=actor -> r0=word, r1=index	verified	docs/exe45/notes/chip-use.md	Walks an index at [actor+0x58]+0x17 and returns the first nonzero word 0x0800F498 reads
 0x0800F498	BR4J	fn	ChipUseTargetWord	r0=index, r5=actor -> word	verified	docs/exe45/notes/chip-use.md	Reads one candidate word for a chip use from the state struct at [r10+0x18]
 0x0800F4CA	BR4J	fn	ChipUseCycle	r5=actor	verified	docs/exe45/notes/chip-use.md	Adds 1 to AIData +0x17, wrapping past 4 for side 0 below battle type 0x46 and past 1 otherwise
