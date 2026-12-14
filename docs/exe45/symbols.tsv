@@ -26,6 +26,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08009122	BR4J	fn	InstallController3Lists	(void)	verified	docs/exe45/notes/controller3-queue.md	Copies side 0 from 0x0203C804 and side 1 from 0x0203C904
 0x0800A708	BR4J	fn	PanelWordAccept	r0=column, r1=row, r2=require, r3=exclude -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when the panel word is nonzero, lacks every exclude bit, and has every require bit
 0x0800B3C0	BR4J	fn	ActorPlace	r5=actor	verified	docs/exe45/notes/chip-use.md	Stores column*0x28 and row*0x18, shifted and biased, at actor +0x34 and +0x38
+0x0800B540	BR4J	fn	ActorSide	r5=actor -> side	verified	docs/exe45/notes/chip-use.md	Returns the byte at actor +0x16
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
@@ -172,6 +173,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0804DD28	BR4J	fn	BeginSpareShortage	r0=n	verified	docs/exe45/notes/folder-spare.md	Stores n at 0x02010780+0x30 and resets the 24 records at 0x0200E000
 0x0804E654	BR4J	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name from its archive through 0x0804E7F0
 0x0804FB4C	BR4J	fn	OpenTextString	r0 = archive, r1 = id	verified	docs/exe45/notes/link-messages.md	String is archive plus the halfword at archive + id*2
+0x080AE0F8	BR4J	fn	ChipUseSpawn	r5=actor, r1..r3=actor+0x34, r4=packed sprite	verified	docs/exe45/notes/chip-use.md	Passes the step's words to 0x08002D1C and stores 0xFFE0 and 0x01010014 on the actor
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
 0x080B47F0	BR4J	table	gNaviIdleDispatch	3 x ptr	verified	docs/exe45/navis.md	By controller (NaviStats +0x26): all three name gNaviIdleTable
 0x080B4800	BR4J	table	gNaviIdleTable	23 x ptr	verified	docs/exe45/navis.md	The idle by navi (+0x23): 23 times OperatedIdle; EXE4.5 has no button idle
