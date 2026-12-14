@@ -131,6 +131,10 @@ Category `0x12` (`0x080269C4`) is カモンスネーク, both category bytes. `0
 
 Category `0x13` (`0x08026A3C`) is カウントボム and ギガカウントボム, both category bytes. `0x080ADE6C` walks columns from 1 toward 6 on side 0 and from 6 toward 1 on side 1. Side 0 stops at the first column with a row whose panel word has bits `0x30`. Side 1 stops at a word that has bit `0x10` and lacks bit `0x20`. That column is then checked on rows 1 through 3. Side 0 accepts a word that has bits `0x30` and lacks `0x0F880080`. Side 1 accepts a word that has bit `0x10` and lacks `0x0F8800A0`. One such row stores 1 at `+0x03` and returns. No column, or no such row, takes the same fail calls as category `0x11`.
 
+Category `0x1C` (`0x08026DD0`) is ホーリーパネル, both category bytes. It counts panels with the `0x0800CF28` words and steps each column by the side step. The cell is kept when it is on the field, its panel byte `+1` equals the actor's side, and its byte `+0` is not 9. One kept panel is chosen with `0x08001392` and stored as 4 at slot `+0x00`. None stores 0 at `+0x02` and `+0x03` and calls `0x0800FF70`. The routine then calls `0x0800CBE0` and `0x0800D57A`.
+
+Category `0x1E` (`0x08026ED0`) is プロペラボム1–3, both category bytes. A row is kept when none of its six panel words has a bit of `0x0F880080`. On a kept row, `0x0800A96A` saves each column for which `0x0800A708` returns nonzero with the `0x0800CF28` words. A saved cell is chosen with `0x08001392` and stores 4 at `+0x00`. None takes the same fail calls, then `0x0800CBE0` and `0x0800D57A`.
+
 ### Cannon's two categories
 
 Category `0x01` is キャノン's `+0x0D`, so it runs while the flag is set. Its first routine (`0x08025F5C`) takes the pair `0x0800CF28` returns and bytes `+0x12` and `+0x13` of the object at slot `+0x08`, and calls `0x0800FFBC`. A zero result calls `0x0800F4CA`, stores 0 at both `+0x02` and `+0x03`, and calls `0x0800FF70`. A nonzero result stores 4 at slot `+0x00`. Either way the routine then calls `0x0800CBE0` and `0x0800D57A`.
