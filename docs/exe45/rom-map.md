@@ -140,5 +140,6 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
   read: [notes/gauge-and-kind.md](notes/gauge-and-kind.md). `+0x05`, `+0x06`, `+0x07` and `+0x2B` are read:
   [notes/buster-stats.md](notes/buster-stats.md). A new block leaves them 0. Navi 7's routine writes `+0x2B` = 1
   together with rapid 4 and charge 4.
-- What the two words at `0x0804B380` point at. The confirm's sequence and the advance check are read:
+- The two words at `0x0804B380` are a bulletin board's list and its posts:
+  [notes/bbs.md](notes/bbs.md). The confirm's sequence and the advance check are read:
   [notes/custom-screen.md](notes/custom-screen.md). The selection buffer has no separate screen manager.

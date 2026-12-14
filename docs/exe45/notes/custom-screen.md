@@ -28,4 +28,4 @@ Before the append, the confirm calls `0x080085E6` with the side and, when that r
 
 ## 3. The other use of the selection buffer
 
-`0x0804B814` is the only other load of `0x02032000`. `0x0804B7FC` takes the byte at `[r5 + 4]`, reads two words from `0x0804B380 + byte * 8`, and passes each to `0x080EC158`: the first with destination `0x0202E000`, the second with `0x02032000`. What those words point at was not read.
+`0x0804B814` is the only other load of `0x02032000`. `0x0804B7FC` decompresses a bulletin board into it. The two words and the six boards are [bbs.md](bbs.md).
