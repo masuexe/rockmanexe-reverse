@@ -43,6 +43,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C6BC	BR4J	fn	CopyWeaponsToAIData	(r5=actor)->void	verified	docs/exe45/navis.md	NaviStats +0x09 to AIData +0xD, +0x0A to +0xF, +0x0C to +0; or, in a soul, the four bytes at 0x08019C38 + soul*4
 0x0800C9A8	BR4J	fn	GetConfirmedHand	r0=side -> hand*	verified	docs/exe45/notes/folder.md	0x02033550 + side*0x50, the hand QueueConfirmedChip fills
 0x0800CBE0	BR4J	fn	ChipUseAttackByte	r5=actor -> byte	verified	docs/exe45/notes/chip-use.md	The byte at 0x0800CF0F indexed by NaviStats +0x23
+0x0800D2F8	BR4J	fn	AddSideHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to the halfword at 0x020333C0 + side*0xC0 + 6, capped at 0xFFFF
 0x0800D31C	BR4J	fn	StartQueuedAttack	(r5=actor)->void	verified	docs/exe45/navis.md	Copies the queued attack into the attack block and requests action 0x38, 0x39 when the request has 0x200
 0x0800D56C	BR4J	fn	ChipUseMark	r0=byte, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores r0 at actor +9, 0 at +0xA, and 0 at AIData +0x70
 0x0800D624	BR4J	fn	StartChargedShot	(r5=actor)->int	verified	docs/exe45/navis.md	Jumps to the weapon routine AIData +0xF names
@@ -98,6 +99,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801F9C0	BR4J	fn	TryProgramAdvance	r0=list, r4=side -> chip, start, count, list	verified	docs/exe45/notes/custom-screen.md	Copies a 0xFFFF-ended chip list into the selection buffer and runs CheckProgramAdvance
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
 0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
+0x08022F1C	BR4J	fn	CompareSideHalves	r0=side1, r1=side0, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the two side halfwords and which side is larger
 0x080232A4	BR4J	fn	OperatedCommand	(u8 kind, r5=actor)->int	verified	docs/exe45/navis.md	Runs the kind's routine for the navi, then stores the kind's damage and adds or subtracts the kind's flag
 0x0802335C	BR4J	table	gCommandRoutinesKind0FlagSet	23 x ptr	verified	docs/exe45/navis.md	Kind 0 with flag 0x1E30 set: nothing for every navi but WindMan (0x08023670)
 0x080233B8	BR4J	table	gCommandRoutinesKind0	23 x ptr	verified	docs/exe45/navis.md	Kind 0 with flag 0x1E30 clear: nothing for every navi
