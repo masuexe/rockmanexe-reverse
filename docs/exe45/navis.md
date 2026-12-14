@@ -118,7 +118,7 @@ op-state +0x30 let them. Kind 0 below is with flag 0x1E30 set; with it clear it 
 - The operation state (0x02034EF0, 0x1D0 bytes a side): what adds to the gauge at +0x28. What spends it
  is the chip confirm (docs/exe45/notes/folder.md).
 - The idle's other states, and the four routines at 0x08027BBC to 0x08027E98.
-- NaviStats +0x2B's writers. +5, +6 and +7 are docs/exe45/notes/buster-stats.md.
+- NaviStats +5, +6, +7 and +0x2B are docs/exe45/notes/buster-stats.md. Navi 7's routine writes +0x2B = 1.
 - What flag 0x1E30 means. It is set at 0x08044796 and cleared at 0x080446E0 and 0x0804472E, three handlers
  of a state machine at 0x080446B0; it also orders the Program Advance lists (docs/exe45/rom-map.md).
 - The folder editor's message text. A battle copies an empty folder slot along with the rest

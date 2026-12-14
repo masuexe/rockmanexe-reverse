@@ -28,6 +28,16 @@ A new block's rapid is 0, so the row is the first.
 
 Rows 0 to 6, five columns. A charge of 0 is the left column. Rows 7 through 19 are five copies of one number each, so the column does not change them: 120, 50, 60, 100, 40, 40, 70, 90, 30, 80, 120, 120, 80.
 
+## 4. `+0x2B`
+
+A new block leaves `+0x2B` at 0, with `+0x05`, `+0x06` and `+0x07`. The one store of the constant `0x2B` as a NaviStats offset is `0x08091064`, which writes 1. The same call also writes `+0x06` = 4, `+0x07` = 4 and `+0x0E` = 6.
+
+That store is the second state of the routine at `0x08090F24`. A table of 23 such routines begins at `0x080033F4`, a zero word before it, one a navi in the roster order of navis.md. Navi 7, ブルース, is this one. Its first state counts `+0x20` down from `0x3C` and then sets `[r5 + 0x0A]` to 4. The second state finds that halfword already below 0 and writes the four bytes at once. It does not write them back to 0.
+
+`0x0800E62C` is a general store: the byte at `[r5 + 0x54] + 0x48`, when it is neither 0 nor `0xFF`, is the offset, and the byte at `+0x49` is the value. Nothing in that routine forces the offset to `0x2B`.
+
+While `+0x2B` is 0, a command keeps its damage halfword, and the buster fill `0x08023936` keeps `+0x05 + 1`. `OperatedCommand` (`0x080232A4`) reads `+0x2B` after the command routine returns. When that return is 2 and `+0x2B` is not 0, the damage halfword becomes 10. When the return is not 2, the halfword is shifted left by `+0x2B`. `0x08024270` returns 8 when `+0x2B` is not 0 and its first argument is 0, and returns its second argument otherwise.
+
 | Row | col 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
 | 0 | 0 | 0 | 0 | 0 | 0 |
