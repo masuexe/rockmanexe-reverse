@@ -5,7 +5,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02032060	BR4J	ram	gProgramAdvanceState		verified	docs/exe45/notes/custom-screen.md	State for CheckProgramAdvance: +0x12 the chip count, +0x1B the start, +0x1C the count, +0x3E the result
 0x02034EF0	BR4J	ram	gOperationState	0x1D0 a side	verified	docs/exe45/navis.md	The operation state: +7 the command kind, +0xA and +0xB states, +0x28 a gauge capped at 0x4000, +0x30 the wait counter
 0x020354F0	BR4J	ram	gQueuedAttack	0x10 a side	verified	docs/exe45/navis.md	action (+0), +2, parameter (+4), +8: what StartQueuedAttack copies into the attack block
-0x0203A130	BR4J	ram	NaviStatsSource	0x40 a side	verified	docs/exe45/notes/souls.md	First NaviStats array. Battle entry zeroes the battle copy; this one is a one-word fill, and only +0x06 and +0x0A are read back
+0x0203A130	BR4J	ram	NaviStatsSource	0x40 a side	verified	docs/exe45/notes/souls.md	First NaviStats array. 0x08008EEC copies 0x40 bytes from 0x0203C80C onto it and onto the battle array
 0x0203A330	BR4J	ram	NaviStats	0x40 a side	verified	docs/exe45/navis.md	The battle's NaviStats array
 0x0203A4A0	BR4J	ram	gChipUseSlot	0x10 a side	verified	docs/exe45/notes/chip-use.md	Chip-use slot: +0 state offset, +2 running, +3 result, +4 chip id, +8 the word BeginChipUse stored
 0x03005800	BR4J	iwram	IwramOverlay	0x1874	verified	docs/exe45/rom-map.md	The IWRAM copy of 0x081EE700, 0x03005800..0x03007073
