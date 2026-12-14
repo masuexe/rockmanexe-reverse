@@ -128,7 +128,8 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
 - Whether a save image can carry a nonzero NaviStats `+0x24` into battle by some store other than
   `NaviStats_SetByte`. The soul records, the hand check, and the fact that a new block leaves `+0x24` at 0 are
   read: [notes/souls.md](notes/souls.md).
-- The record `0x185` (`イワ1`), which EXE4 does not have.
+- Record `0x185` (イワ1) matches `0x183` (ガッツマシンガン) except the picture and palette:
+  [notes/iwa1.md](notes/iwa1.md). No instruction loads the id.
 - The folder editor's message text. The limits, the five-chip hand and the battle's copy of the folder
   are read: [notes/folder.md](notes/folder.md). A folder is 30 halfwords. With flag `0x1E30` clear the battle
   copies `[r10+0x74] + navi*0x3C`; with it set, `[r10+0x4C] + [[r10+0x40]+2]*0x3C`. A slot of 0 is copied too.
