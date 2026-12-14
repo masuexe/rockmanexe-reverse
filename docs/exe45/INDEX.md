@@ -25,6 +25,9 @@ Target ROM:
 8. **Chip use, and what `+0x0D` and `+0x1F` select**: [notes/chip-use.md](notes/chip-use.md) (`gChipUseSlot`
    `0x0203A4A0`, `DispatchChipUse` `0x0800FBB8`: flag `0x1E30` clear reads `+0x1F`, set reads `+0x0D`; 45 records
    change category, and Cannon's clear-flag routine is `0x2E`)
+9. **Where flag `0x1E30` is set and cleared**: [notes/flag-1e30.md](notes/flag-1e30.md) (screen byte `0x18` at
+   `0x08043FF0`; leaving it and one link block clear the flag, and a block whose `+0x0A` has reached `0x10`
+   sets it and installs launch record 99)
 
 ## Regenerating the tables
 
