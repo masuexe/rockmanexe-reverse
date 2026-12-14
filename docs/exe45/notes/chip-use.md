@@ -141,6 +141,12 @@ Category `0x21` (`0x080270A8`) is パネルシュート1–3, both category byte
 
 Category `0x22` (`0x080271C8`) is アクアアッパー1–3, both category bytes. `0x0800A85C` counts a panel that has every bit of the first word and no bit of the second. Side 0 uses `0x04000060` and `0`. Side 1 uses `0x08000040` and `0x20`. A nonzero count stores 4 at `+0x00` and returns. The routine at that offset is `ChipUseAdvance`. Zero stores 0 at `+0x02` and `+0x03`, calls `0x0800FF70`, then `0x0800CBE0` and `0x0800D57A`.
 
+Category `0x23` (`0x08027240`) is グリーンウッド1–3, both category bytes. `0x0800A85C` uses `0x04000420` and `0` on side 0, and `0x08000400` and `0x20` on side 1. A nonzero count stores 4 at `+0x00` and returns. That offset is `ChipUseAdvance`. Zero takes the same fail calls as category `0x22`.
+
+Category `0x24` (`0x080272B8`) is ムラマサブレード's `+0x0D`, so it runs while the flag is set. It passes when the byte at NaviStats `+0x26` is 2, or when the actor's halfword `+0x26` minus halfword `+0x24` is at least `0x12C`. Otherwise it stores 0 at `+0x02` and `+0x03` and returns. On a pass, shape `+0x17` (`0x09`) matching the object stores 4 at `+0x00` and returns. A miss calls `0x08010150` with that same shape and the other side's step. Nonzero stores 4 and then calls `0x0800CBE0` and `0x0800D57A`. Zero calls `0x0800F4CA`, stores 0 at both result bytes, calls `0x0800FF70`, and then those two calls.
+
+Category `0x26` (`0x0802737C`) is リュウセイグン, both category bytes. `0x0800A85C` uses `0x04000020` and `0` on side 0, and `0x08000000` and `0x20` on side 1. A nonzero count stores 4 at `+0x00` and returns into `ChipUseAdvance`. Zero takes the same fail calls as category `0x22`.
+
 ### Cannon's two categories
 
 Category `0x01` is キャノン's `+0x0D`, so it runs while the flag is set. Its first routine (`0x08025F5C`) takes the pair `0x0800CF28` returns and bytes `+0x12` and `+0x13` of the object at slot `+0x08`, and calls `0x0800FFBC`. A zero result calls `0x0800F4CA`, stores 0 at both `+0x02` and `+0x03`, and calls `0x0800FF70`. A nonzero result stores 4 at slot `+0x00`. Either way the routine then calls `0x0800CBE0` and `0x0800D57A`.
