@@ -66,6 +66,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080139DA	BR4J	fn	BlockOr64	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x64
 0x080139F4	BR4J	fn	BlockOrBits	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x68
 0x08014EA8	BR4J	fn	ActorAnimGate	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies actor +0x10 to +0x11 and calls 0x0800217C unless a pause bit is set
+0x080150CC	BR4J	fn	JitterHighHalves	r0=mask, r1=word, r3=word -> r1, r3	verified	docs/exe45/notes/chip-use.md	Adds a value from -1 to 2 into the high half of r1 and of r3
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
 0x08019800	BR4J	table	gChargeHalfwords	row*10 + charge*2	verified	docs/exe45/notes/buster-stats.md	Halfwords 0x0800C65E stores at AIData +0x34 and +0x36 when flag 0x1E30 is set
