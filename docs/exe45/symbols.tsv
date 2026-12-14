@@ -52,6 +52,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C9A8	BR4J	fn	GetConfirmedHand	r0=side -> hand*	verified	docs/exe45/notes/folder.md	0x02033550 + side*0x50, the hand QueueConfirmedChip fills
 0x0800CBE0	BR4J	fn	ChipUseAttackByte	r5=actor -> byte	verified	docs/exe45/notes/chip-use.md	The byte at 0x0800CF0F indexed by NaviStats +0x23
 0x0800CF82	BR4J	fn	RecordParent	r0=side -> actor	verified	docs/exe45/notes/chip-use.md	Side 0 below battle type 0x46 returns [game-state+0x44]. Otherwise the first filled word at +0x48
+0x0800D016	BR4J	fn	DamageAdd8000	r0=chip r1=naviByte -> u16	verified	docs/exe45/notes/chip-use.md	Returns 0x8000 for three NaviStats +0x24 and record +0x07 pairs, otherwise 0
+0x0800D060	BR4J	fn	DamageAdd4000	r0=chip r1=naviByte -> u16	verified	docs/exe45/notes/chip-use.md	Returns 0x4000 when NaviStats +0x24 is 6 and the record matches, otherwise 0
 0x0800D2F8	BR4J	fn	AddSideHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to the halfword at 0x020333C0 + side*0xC0 + 6, capped at 0xFFFF
 0x0800D31C	BR4J	fn	StartQueuedAttack	(r5=actor)->void	verified	docs/exe45/navis.md	Copies the queued attack into the attack block and requests action 0x38, 0x39 when the request has 0x200
 0x0800D56C	BR4J	fn	ChipUseMark	r0=byte, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores r0 at actor +9, 0 at +0xA, and 0 at AIData +0x70
