@@ -131,6 +131,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080274C8	BR4J	fn	ChipUseDarkLine	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x28: a column on a row with no byte 0x0B, else a row that is not all 0x0B
 0x08027608	BR4J	fn	ChipUseGuts	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x29: an owned panel whose forward neighbor has bit 0x10
 0x080276B4	BR4J	fn	ChipUseBlues	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x2A: a panel with 0x04000000 or 0x08000000 whose cell one column back passes 0x0800A708
+0x08027758	BR4J	fn	ChipUseNumberMan	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x2B: a neighbor of the object, then the cell three columns back from that neighbor
+0x08027848	BR4J	fn	ChipUseAquaMan	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x2C: the cell three columns back, after the cell two back also passes
+0x080278F8	BR4J	fn	ChipUseKendoMan	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x2D: a cell behind the object before the first panel masked by 0x05800000 or 0x0A800000
 0x08027B72	BR4J	fn	MagboltAim	r0=column, r1=row, r2,r3=words -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Searches the object's row for a column and returns that pair
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
