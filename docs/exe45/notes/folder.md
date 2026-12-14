@@ -192,7 +192,7 @@ treated as 30 chips there.
   `0x0803C5A4` decompresses one archive a navi into `0x0202BA7C`.
 - The gauge's other adders are docs/exe45/notes/gauge-and-kind.md. The command flag byte is one of them.
 - `[[r10+0x18]+0xF]` is the battle type: docs/exe45/notes/battle-type.md. It chooses the
-  use-counter base and the battle folder. What the halfword bit `0x200` from `0x08007EB4` is
-  was not read.
+  use-counter base and the battle folder. The halfword bit `0x200` from `0x08007EB4` is L on
+  that side's key word: docs/exe45/notes/side-keys.md.
 - `0x0802515C`, past the branch that spends the gauge.
 - What clears the use counts kept at operation-state `+0x60`. `0x08024B4E` does not.
