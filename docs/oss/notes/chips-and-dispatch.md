@@ -8,6 +8,15 @@ Read the first five bytes of each of 240 records at `0x02082E44 + 32 * id`. Amon
 
 The tables reached from OV9 `0x021D0088` have 42, 93 and 34 entries of lengths 3, 4 and 5, respectively. The eight four-pick Omega forms per tier are `1234`, `2345`, `1123`, `1233`, `2234`, `2344`, `3345` and `3455` in the corresponding card's five-code list. There is no middle repeat. The two-star Power Cannon entries end in `KK` and `LL`.
 
+## Sprite shake during dimming
+
+Verified on B6XJ rev 0, 2026-12-14. **A panel contact can start 40 ticks of sprite shake before any HP is lost.** Each new contact restarts the timer. Damage settlement and sprite shake have separate entry points.
+
+- OV0 `0x0206D9B0` checks the dimming byte at `[r10+0x4C]+7` and the allocation mask at `0x020B4B40`. Of the eight actors at `0x020B44E0` (stride `0xCC`), each allocated opponent matching panel bytes `+0x18/+0x19` gets 40 at `actor+0x90+0x34`. The test uses the side at `+0x16` and does not consult damage or HP.
+- OV0 `0x0205F208` combines a dimmed panel hit with that call. `0x0205F21E` submits the hit alone. Bass (OV9 Atk58) checks a per-shot latch at `+0x0C` and calls `0x021CC5A2` at `0x021B359C` to trigger shake and record the panel. The later submission at `0x021CC5F2` uses the damage-only entry. Roll also separates the calls at `0x021C63C2` and `0x021C63EE`.
+- OV0 `0x0205F914` clears the signed pixel offsets at `sprite+0x30/+0x32`. If `sprite+0x38` points to another sprite, it copies that sprite's offsets. Otherwise a positive timer decrements once and `0x0205F94C` draws X then Y from `0x0205FB20` as `(next & 7) - 4` each. This continues after dimming ends. ITCM `0x01FF972C` applies X after horizontal mirroring and applies Y to the ground and sprite positions while retaining the unshifted depth.
+- Executing the two OV0 routines with one allocated opponent confirmed the side, panel and dimming checks, restart from 39 to 40, and all 40 draws per axis after clearing dimming. Seed `0xA338244F` gives `(1, -3)`, `(2, -1)` on ticks 1 and 2 and `(3, 1)` on tick 40. Tick 41 clears both offsets and leaves the RNG at `0xC5844EE5`.
+
 ## Steal and panel ownership
 
 Verified on B6XJ rev 0, 2026-12-14. **Steal lasts until the third turn change after the most recent cast, subject to occupancy.** A cast on turn 1 normally returns the territory before turn 4. Waiting within a turn or regenerating a broken panel leaves ownership unchanged. The two back columns (x = 1 and 6) cannot change sides through Steal.

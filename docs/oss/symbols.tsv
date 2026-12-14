@@ -51,6 +51,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0205F21E	B6XJ	fn	Battle_SpawnAtk19_Dimmed	(u8 elem,s32 x,s32 y,s32 z,...)->Attack*	verified	docs/oss/diff-vs-exe1.md	[OV0] Tail-calls OV9 0x021AA5D6 to spawn Atk19 with obj+0x26=1 (resolves live during dimming)
 0x0205F4A2	B6XJ	fn	PickFrontEnemyTile	(u8 side)->(u8 x,u8 y)	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Picks an enemy row in the first solid column
 0x0205F894	B6XJ	fn	ListOccupiedPanelsAhead	(u8* out)->u32	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Scans forward by facing, emits one packed index per 4 bytes in descending row order
+0x0205F914	B6XJ	fn	TickSpriteHitShake	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Clears or copies linked sprite offsets, otherwise consumes two RNG draws per active shake tick for X and Y.
 0x0205FB34	B6XJ	fn	GetPositiveSignedRNG	(void)->u32	verified	docs/oss/rom-map.md	[OV0] Advances RNG via (((s<<1)|(s>>31))+1)^0x873CA9E5 and returns s>>1 (seed 0xA338244F at 0x0205FB4C)
 0x02060360	B6XJ	fn	LoadAreaTextOverlay	(u8 area, obj)->void	verified	docs/oss/extract-map.md	[OV0] Dispatches world/net area text overlays (OV247..481); redirects 0x44..0x4F to OV481
 0x0206715E	B6XJ	fn	TestEventFlag	(u16 flag_id)->u32	verified	docs/oss/rom-map.md	[OV0] Tests bit (0x80>>(flag&7)) in Save event bitfield 0x02025B78[flag>>3]
