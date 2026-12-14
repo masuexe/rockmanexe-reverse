@@ -43,7 +43,17 @@ Three `bl`s reach `DispatchChipUse`.
 
 **Immediate, category `0x05` (`0x080260F8`).** It stores 0 at `+0x02` and 1 at `+0x03` and returns. 39 records whose two category bytes are equal name this category, among them ステルスマイン, パネルスチール, エリアスチール, ヘビーゲージ, クイックゲージ, the three デスマッチ, ブラインド, アタック+10, ナビ+20, the three サーチボム, サンクチュアリ and フルカスタム.
 
-**Their own bodies.** Categories `0x15` through `0x1B`, `0x1D`, `0x1F` and `0x25` are separate routines. Each stores 0 at `+0x02` and then goes on. Those bodies were not read past that store.
+**Their own bodies.** Categories `0x1D`, `0x1F` and `0x25` are separate routines. Each stores 0 at `+0x02` and then goes on. Those bodies were not read past that store.
+
+Categories `0x15` through `0x1B` each store 0 at `+0x02`. A passing check stores 1 at `+0x03` and returns. A failing check stores 0 at `+0x03` and calls `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`.
+
+- `0x15` (`0x08026BC0`), リペア. It walks the three words at `[[r10 + 0x18] + 0x68 + side*0xC]`. Passing is any nonzero word whose object's halfword `+0x24` is below its `+0x26`.
+- `0x16` (`0x08026C1C`), スチールリベンジ and スチールパニシュ. `0x08026C4A(side)` counts panels. Side 0 counts a panel whose word from `0x0800A2E2` lacks bit `0x20`. Side 1 counts a panel whose word has that bit. Passing is a count of 8 or less.
+- `0x17` (`0x08026C78`), パネルリターン. It walks columns 1 through 6 and rows 1 through 3. `0x0800A318` returns the panel. Passing is a panel whose byte `+1` equals the side and whose byte `+0` is neither 2 nor 9.
+- `0x18` (`0x08026CD8`), カラーポイント and ダブルポイント. The same count as `0x16`. Passing is a count of 9 or more.
+- `0x19` (`0x08026D08`), インビジブル and ユカシタ. Passing is `0x080139EE` having neither bit `0x02` nor bit `0x04`.
+- `0x1A` (`0x08026D38`), バリア, バリア100, バリア200, ドリームオーラ and ブラックバリア. Passing is the byte at `[[r5 + 0x54] + 4]` being 0.
+- `0x1B` (`0x08026D64`), スーパーキタカゼ. The word is at game-state `+0x44 + 4*((byte +0xD) xor (side xor 1))`. Passing is that word nonzero and the byte at `[[that word] + 0x54] + 4` nonzero. The loop count is 1 or 3 from the same index, and the address does not advance, so the count repeats that one word. Flag `0x1E30` set uses the count from `0x08026640`; clear uses `0x0802665C`. Those two swap which index gets 1 and which gets 3.
 
 Category `0x0A` (`0x08026314`) reads the chip id at slot `+0x04` and the object's bytes `+0x12` and `+0x13`. Record `+0x17` selects the check. `0x20` is ワイドショット1–3 and スーパーワイド1–3: the object is strictly ahead of the actor (`(object column - actor column)` times the side step from `0x0800B3E4`, which is 1 for side 0 and -1 for side 1), and the rows differ by at most 1. `0x22` is サークルガン1–3: the object's row is 1 or 3, or its column is 4 or 6 on side 0 and 1 or 3 on side 1. `0x21` is ツインファング1–3 and マッドファング1–3, and only their `+0x0D`: the object is not behind the actor, and the rows differ by exactly 1. Their `+0x1F` is `0x00`. A byte below `0x20` branches to itself at `0x0802636A`. The check returning 0 calls `0x0800F4CA` and stores 0 at `+0x02` and `+0x03`. Returning nonzero calls `ChipUseObjectClear`: a 1 stores 0 at `+0x02` and 1 at `+0x03`, and a 0 stores 0 at both.
 
