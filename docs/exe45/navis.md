@@ -103,7 +103,7 @@ op-state +0x30 let them. Kind 0 below is with flag 0x1E30 set; with it clear it 
  0x080B7FEC, two states.
 - **The first state** (0x080B7FF4) runs 0x080248E0, which uses a chip waiting at [0x0800C9A8 + 0x4A],
  then jumps by op-state +0xB (+6 when that is 0xFF) into 0x080B8044, seven words: three of this module and
- four of another, 0x08027BBC to 0x08027E98, not read.
+ four of another, 0x08027BBC to 0x08027E98: docs/exe45/notes/mode-behaviours.md.
 - **The buster and the charged shot** are weapon routines 0 and 1 of the table at 0800D640, EXE4's:
  damage is NaviStats +5 plus 1, ten times that for the charged shot. Which routine is the charged shot is
  NaviStats +0x0A, copied to AIData +0xF by 0x0800C6BC; the navi init 0x080AF5CE copies +0x0A from the
@@ -116,7 +116,7 @@ op-state +0x30 let them. Kind 0 below is with flag 0x1E30 set; with it clear it 
 
 - Who writes the command kind at op-state +7, and what adds to the gauge at +0x28, are
  docs/exe45/notes/gauge-and-kind.md. What spends the gauge is the chip confirm (docs/exe45/notes/folder.md).
-- The idle's other states, and the four routines at 0x08027BBC to 0x08027E98.
+- The four routines at 0x08027BBC to 0x08027E98 are docs/exe45/notes/mode-behaviours.md.
 - NaviStats +5, +6, +7 and +0x2B are docs/exe45/notes/buster-stats.md. Navi 7's routine writes +0x2B = 1.
 - What flag 0x1E30 means. It is set at 0x08044796 and cleared at 0x080446E0 and 0x0804472E, three handlers
  of a state machine at 0x080446B0; it also orders the Program Advance lists (docs/exe45/rom-map.md).
