@@ -92,6 +92,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206C018	B6XJ	fn	GetChipArtOverlayID	(ChipEntry* c)->u16	verified	docs/oss/rom-map.md	[OV0] Reads [+0x12]; masks 0x03BB/0x03BD to 0x03BE unless flags 0x04B0/0x04B1 are set
 0x0206C150	B6XJ	fn	PanelBlockForCell	(Panel*,u8 row)->u16*	verified	docs/oss/notes/link-and-display.md	[OV0] Selects a block using the visible bit, owner, crack, highlight and preceding row.
 0x0206C1F8	B6XJ	fn	SetDimming	(u8 dim_id,u8 sub,u8 side,u16 dmg)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Pushes active gDimController[0] to [+0x28] on cut-in and queues new dimming sequence at 0x020B4350
+0x0206C39C	B6XJ	fn	TickPanelHoles	(void)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Counts down only while bit 0 is clear, then restores solidity without changing owner bit 1.
 0x0206C594	B6XJ	fn	BattleModeMain	(void)->void	verified	docs/oss/rom-map.md	[OV0] Binds gBattleState, dispatches gBattleModeJumpTable (0x02085310), ticks Object Pools into OV9
 0x0206CC00	B6XJ	fn	CustomGaugeTick	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Ticks Custom Gauge up to 0x4000 by navi[+0x12] rate
 0x0206CE6E	B6XJ	fn	BattleSelectMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Selects state 0x1C on turn 16 in link battles, otherwise state 8
@@ -102,6 +103,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206D400	B6XJ	fn	BattleStartVoice	(void)->void	verified	docs/oss/notes/battle-voices.md	[OV0] Turn-1 battle start voice (mode<9): picks rng&3 from 0x02085508 (EXE 0x1C8..0x1CB) or 0x02085510 (SS 0x1FE..0x201)
 0x0206D4E8	B6XJ	fn	CheckCollision	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Hitbox check; while IsDimmingActive (0x0206D590), allows match iff caller or target has col+0x08 != 0
 0x0206D6D8	B6XJ	fn	CalcMegaManArmorDamage	(u8 elem)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Sums armored elemental buckets with (dmg+1)>>1 halving
+0x0206D7E4	B6XJ	fn	SetPanelState	(u8 x,u8 y,u8 state)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Writes gPanelState[y*8+x]. Solid tiles reset the hole timer to 900 and clear the warning flag.
 0x0206D9B0	B6XJ	fn	Battle_TriggerPanelFlinch	(u8 x,u8 y,u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Triggers visual hit reaction on opposing actor at (x,y) during multi-hit dim moves
 0x0206DA6C	B6XJ	fn	FindEnemyActorAt	(u8 x,u8 y,u8 side)->Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Checks living opposing actors at the requested coordinates
 0x0206DBC8	B6XJ	fn	Act00_MegaMan	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV0] Pool 1 Kind 0 MegaMan entry (0x020855B4[0]) dispatching state table 0x020857AC
@@ -192,6 +194,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020B4350	B6XJ	ram	gDimController	DimController[2]	verified	docs/oss/rom-map.md	[OV0 BSS] Two 0x28-byte dimming controller slots (active + suspended cut-in stack, [r10+0x4C])
 0x020B43C0	B6XJ	ram	gInputState	InputState	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Pad input state ([r10+0x04])
 0x020B7A60	B6XJ	ram	gBattleNaviStats	BattleNaviStats[2]	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Per-side battle Navi stats ([r10+0x20])
+0x020BB61C	B6XJ	ram	gPanelState	u8[5][8]	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Panel bits 0 (solid), 1 (owner), 2 (cracked). Steal writes 1 or 3.
 0x020FBF14	B6XJ	ram	gBgTilemapBuffers	u16[4][0x800]	verified	docs/oss/rom-map.md	[OV0 BSS] Four 0x1000-byte BG0..BG3 tilemap shadow buffers ([r10+0x54]; indexed by bg<<12)
 0x02102F74	B6XJ	ram	gActiveStatePtr	void*	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Active gBattleState / gSubmenuSaveState pointer switched by 0x0205E720/0x0205E88C
 0x02103320	B6XJ	ram	gLoadedOverlaySlots	u16[4][10]	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Tracks up to 10 active overlay IDs per slot (0..3) for LoadSceneOverlay
@@ -223,6 +226,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A8EDC	B6XJ	fn	SpawnAtk07_Shield	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns Pool 2 Shield visual/guard object used by SS Shield and Boss
 0x021A9FB4	B6XJ	fn	Atk12_BusterShot	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Linear buster collision and impact effects, states at 0x021D112C.
 0x021AA0A0	B6XJ	fn	SpawnAtk12_BusterShot	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns linear buster shots, sub 3 for SS 6x charge or EXE 16x charge.
+0x021AA2B0	B6XJ	fn	Atk17_StealPod	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Drops for 32 steps. After the hit check, columns 1 and 6 are protected from capture.
 0x021AA5D6	B6XJ	fn	SpawnAtk19_PanelHitbox_Dimmed	(...)->Attack*	verified	docs/oss/diff-vs-exe1.md	[OV9] Calls SpawnAtk19_PanelHitbox (0x021AA5B4) and sets [atk+0x26]=1 (copied to col+0x08 at 0x021AA54E)
 0x021AC820	B6XJ	fn	Atk28_NumbrDie	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV9] NumberMan die bounce + 90f Banner_Display(6+side, mult, roll) + 3x3 detonation
 0x021ACCE0	B6XJ	fn	Atk2B_IceManWave	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 0xAA anim 1 (30f), uses ownership-agnostic panel mask 0x021D150C = [0x8A0, 0x850]
@@ -238,6 +242,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021B4740	B6XJ	fn	ChipPA238_Dim	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Dimming handler for OSS-new PA 238 (gDimmingChipJumpTable[57])
 0x021B4768	B6XJ	fn	ChipPA239_Dim	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Dimming handler for OSS-new PA 239 (gDimmingChipJumpTable[58])
 0x021B4808	B6XJ	fn	RogueStrikeColumn	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Three rows centered on the attack object
+0x021B4B14	B6XJ	fn	Dim02_Steal	(DimObj* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Chip 76 spawns three Atk17 pods with damage 10 and waits 60 ticks.
 0x021B4EBC	B6XJ	fn	Dim06_NumberMan	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV9] NumberMan dim controller (wait=30, SFX 0xDE / 0x92)
 0x021B6A38	B6XJ	fn	Dim25_SharkMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SharkMan dim controller; checks (flags & 1) && !(flags & 0x800) for extra fins
 0x021B70A4	B6XJ	fn	Dim2B_ShadowMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ShadowMan dim controller

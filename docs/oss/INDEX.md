@@ -9,6 +9,8 @@ See also [main backup, bank CRCs, folder and character selection](notes/main-sav
 
 See also [battle voices (`sound_data.sdat` layout, chip/PA/hurt/result call sites)](notes/battle-voices.md).
 
+See also [battle cards, permanent Steal and back-column protection](notes/chips-and-dispatch.md#steal-and-panel-ownership).
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup oss <query>` or `python3 scripts/oss_re.py disasm <target> <addr>`)
