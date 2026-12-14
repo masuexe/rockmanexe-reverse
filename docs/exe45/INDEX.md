@@ -52,7 +52,7 @@ Target ROM:
 20. **Battle type**: [notes/battle-type.md](notes/battle-type.md) (`[[r10+0x18]+0xF]`, from the launch
     record's `+4` when the actor's `+0xB` is `0xFF`; `0x46` on 96 records, `0x47` on 98 and 99)
 21. **Per-side keys**: [notes/side-keys.md](notes/side-keys.md) (`0x020356C0 + side*8`; bit `0x200` of `+2`
-    is L and selects the flat `0x1500` chip cost)
+    is L and selects the flat `0x1500` chip cost; the halfword is copied from `0x0200F360`)
 22. **Controller-3 queue**: [notes/controller3-queue.md](notes/controller3-queue.md) (`0x0802515C` writes
     the hand; the three slots and the list are copied from `0x0203C804` and `0x0203C904` when both
     header words are `0xF1F1F1F1`)

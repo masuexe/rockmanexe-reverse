@@ -114,6 +114,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080460B8	BR4J	fn	StoreFolderGroup	r0=value	verified	docs/exe45/notes/folder-spare.md	Writes the value into an empty byte of the three at 0x02004820 and adds 1 to [[r10+0x44]+6]
 0x080461BC	BR4J	fn	ReadPackStamp	r0=byte*, r1=slot -> u16	verified	docs/exe45/notes/pack-stamp.md	Reads the halfword at pack record +4 + slot*2
 0x080461F4	BR4J	fn	ResetPackStamp	(void)	verified	docs/exe45/notes/pack-stamp.md	Sets the pack stamp counter at 0x0200C6E0 to 0x7FFF
+0x0804A770	BR4J	fn	CopyLinkKeyHalfwords	r5=src, r6=link	verified	docs/exe45/notes/side-keys.md	Copies halfwords from 0x0200F360 into the two buffers at link +0x38 and +0x3C
 0x0804B2A8	BR4J	table	gBoardRecords	6 x 0x24	verified	docs/exe45/notes/bbs.md	Per-board record: the two RAM destinations, a flag base at +0x0C
 0x0804B380	BR4J	table	gBoardArchives	6 x 8	verified	docs/exe45/notes/bbs.md	Six bulletin boards: LZ77 list, then LZ77 posts
 0x0804B3B0	BR4J	fn	OpenBoard	r0=index	verified	docs/exe45/notes/bbs.md	Stores the board index at 0x0200FCB0+4 and the record at +0x1C
