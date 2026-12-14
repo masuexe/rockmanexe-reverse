@@ -37,7 +37,7 @@ Three `bl`s reach `DispatchChipUse`.
 
 ## 3. The 48 routines
 
-**A list, 33 categories.** The routine is six instructions. The byte at slot `+0x00` is an offset into the category's own pointer list, and that word is called. The second routine is `ChipUseAdvance` (`0x08025F18`), except in five categories. `0x09`, `0x10`, `0x14` and `0x28` name `0x08026292`, `0x080268B4`, `0x08026B36` and `0x08027502` instead. Category `0x0E` has four routines (`0x080266FC`, `0x0802672E`, `0x0802679E`, `ChipUseAdvance`).
+**A list, 33 categories.** The routine is six instructions. The byte at slot `+0x00` is an offset into the category's own pointer list, and that word is called. The second routine is `ChipUseAdvance` (`0x08025F18`), except in five categories. `0x09`, `0x10`, `0x14` and `0x28` name `0x08026292`, `0x080268B4`, `0x08026B36` and `0x08027502`. Those four are the same five instructions: store 0 at `+0x02`, store 1 at `+0x03`, and return. They do not call `ChipUseObjectClear`. `0x09` is サイレンス, トップウ, スイコミ, ストーンキューブ, オウエンカ, ディスコード, ティンパニー, ビッグハンマー1–3, オジゾウサン, ポイズンアヌビス, シグナルレッド and ポイズンファラオ. `0x10` is ダークホール, `0x14` is ワラニンギョウ, and `0x28` is ダークライン. Category `0x0E` has four routines (`0x080266FC`, `0x0802672E`, `0x0802679E`, `ChipUseAdvance`).
 
 `ChipUseAdvance` stores 0 at `+0x02` and calls `0x08025E3C` with the word at `+0x08`. That routine puts the word in `r5` and returns 1 when `[[r5 + 0x54] + 0x64]` (`0x080139EE`) has none of the bits `0x02`, `0x08` and `0x200` set. Any of those bits makes it return 0. A 1 stores 1 at slot `+0x03` and returns. A 0 calls `0x0800FF70`, `0x0800CBE0` and `0x0800D57A`, and does not write `+0x03`.
 
