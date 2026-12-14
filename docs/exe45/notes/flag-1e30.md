@@ -49,7 +49,7 @@ The caller at `0x080443E2` then:
 - `r0` 2: waits on `0x08055408(8)` and bit 0 or bit 1 of `[[r10 + 4] + 2]`, then stores `0x14` at `[r5 + 2]`.
 - `r0` 1: bit 1 of that halfword stores `0x10` at `[r5 + 2]`.
 
-Messages `0x1E`, `0x1F` and `0x25` are ids stored at `[r5 + 0x13]`. The strings were not read.
+Messages `0x1E`, `0x1F` and `0x25` are ids stored at `[r5 + 0x13]`. What they say is [link-messages.md](link-messages.md).
 
 ## 4. Starting the battle
 
@@ -64,4 +64,4 @@ After the flag write, both states call `0x08006A38`, store 8 at `[[r10 + 0] + 0]
 
 ## 5. What that leaves
 
-Clear, battle uses record `+0x1F`, the navi folder at `[r10 + 0x74]`, and list 2 of the Program Advances first. Set, it uses `+0x0D`, the folder at `[r10 + 0x4C]`, and EXE4's list first. The back-out in section 2 and the matching block in `0x08044B40` are the clears. The block whose `+0x0A` has reached `0x10` is the set, and that start installs record 99. The text of messages `0x1E`, `0x1F` and `0x25` was not read, so the names on the screen were not read from the ROM.
+Clear, battle uses record `+0x1F`, the navi folder at `[r10 + 0x74]`, and list 2 of the Program Advances first. Set, it uses `+0x0D`, the folder at `[r10 + 0x4C]`, and EXE4's list first. The back-out in section 2 and the matching block in `0x08044B40` are the clears. The block whose `+0x0A` has reached `0x10` is the set, and that start installs record 99. What messages `0x1E`, `0x1F` and `0x25` say is [link-messages.md](link-messages.md).
