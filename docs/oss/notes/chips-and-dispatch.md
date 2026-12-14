@@ -10,12 +10,19 @@ The tables reached from OV9 `0x021D0088` have 42, 93 and 34 entries of lengths 3
 
 ## Steal and panel ownership
 
-Verified on B6XJ rev 0, 2026-12-14. **Steal has no automatic expiry.** A captured panel keeps its new owner even after it breaks and regenerates. The two back columns (x = 1 and 6) cannot change sides through Steal.
+Verified on B6XJ rev 0, 2026-12-14. **Steal lasts until the third turn change after the most recent cast, subject to occupancy.** A cast on turn 1 normally returns the territory before turn 4. Waiting within a turn or regenerating a broken panel leaves ownership unchanged. The two back columns (x = 1 and 6) cannot change sides through Steal.
 
 - Chip 76 uses OV0 `DimSetupJumpTable[2]` at `0x02084D90`. Its OV9 handler `0x021B4B14` sets a 30-tick counter, scans for the first opposing column via `0x0205F128`, calls `0x021AA41C` once per row with damage 10, and waits 60 ticks.
 - Attack `0x17` at `0x021AA2B0` uses sprite 139 and sounds 120/121. Its height drops from `0x01000000` by `0x80000` per step. On impact, `0x021AA3CA` checks collision attribute 52 and mask `0x02000400`. A blocked pod takes the damage branch at `0x021AA358` before the column check. The capture branch at `0x021AA374` skips both x values in `0x021D119C` (6, 1). Otherwise it indexes `0x021D1198` by side and passes 1 or 3 to `0x0206D7E4`.
 - OV0 `0x0206D7E4` writes the state byte at `0x020BB61C + i`, where `i = 8*y + x`. Bit 0 denotes solid ground and bit 1 selects the owner. For solid panels it sets the halfword at `0x020BB39C + 16*i + 8` to 900. The hole update at `0x0206C39C` reloads 900 on solid ground and decrements only on a hole. At zero, `0x0206C3C4` sets bit 0 and preserves bit 1.
-- In isolated Thumb execution, both sides retained the captured column's center panel through 3,600 calls to the hole update. Clearing bit 0 then running 900 more calls restored solidity on the 900th call with the same owner. Running the capture branch at each opposing back column left its state byte unchanged.
+### Turn change and blocked returns
+
+1. At the end of the chip, OV9 `0x021B4BF6..0x021B4C0A` binds the battle state through `0x0205E72E` and writes 3 at `gBattleState + 0x87`. Both players reset this same byte. There is no check for how many pods changed ownership.
+2. OV0 `0x0206CCD6..0x0206CCEE` increments the turn, decrements that byte if positive and enters state `0x18`. The entry at `0x02085434` dispatches `0x0206CE96`. Its first phase calls `0x0206D290`, which skips the return if the counter is still positive or if side 0 already owns nine panels.
+3. The scan order at `0x020854BC` is 2, 3, 5, 4 or its mirror. The masks at `0x020854C4` exclude `0x02000C20` for side 1 on side 0's home half and `0x02000C12` for the reverse direction. A column qualifies only if every cell is already home or can return. One blocked stolen cell holds the column and any column closer to center on that half. With the counter at zero, the next turn change tries again.
+4. Up to six packed cells (`8*y+x`) go into `gBattleState + 0x88`. A nonempty list triggers a 64-tick flash. `0x0206CECC` calls `0x0206D34C` with the remaining count. At zero the routine writes solid home tiles from `0x020854E4` through `0x0206D7E4`. The following wait is 30 ticks, or 10 if the list was empty.
+
+In isolated ARM9 execution, a center column captured from either side persisted through 3,600 hole updates. Executing the chip's final counter write and the turn transitions produced counts 2, 1, 0 and restored the column on the third transition. A second cast on turn 3 postponed both columns until turn 6. With columns 4 and 5 stolen, a side 0 body on column 5 held both. A body on column 4 allowed only column 5 to return. Removing the body allowed the remainder to return at the next transition.
 
 ## Rogue
 
