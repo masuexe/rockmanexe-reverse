@@ -223,6 +223,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0804DD28	BR4J	fn	BeginSpareShortage	r0=n	verified	docs/exe45/notes/folder-spare.md	Stores n at 0x02010780+0x30 and resets the 24 records at 0x0200E000
 0x0804E654	BR4J	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name from its archive through 0x0804E7F0
 0x0804FB4C	BR4J	fn	OpenTextString	r0 = archive, r1 = id	verified	docs/exe45/notes/link-messages.md	String is archive plus the halfword at archive + id*2
+0x080ACC48	BR4J	fn	ActorRecordStart	r5=actor	verified	docs/exe45/notes/chip-use.md	Group 4 index 25. Initializes 0x02035290 from actor+0x60, then on a nonzero dispatch stores byte +9 as 4
 0x080AE0F8	BR4J	fn	ChipUseSpawn	r5=actor, r1..r3=actor+0x34, r4=packed sprite	verified	docs/exe45/notes/chip-use.md	Passes the step's words to 0x08002D1C and stores 0xFFE0 and 0x01010014 on the actor
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
 0x080B4520	BR4J	fn	ActorState4	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 4: counts down AIData and operation halfwords, then updates the block at +0x54
