@@ -33,7 +33,8 @@ Target ROM:
 11. **Buster attack, rapid and charge**: [notes/buster-stats.md](notes/buster-stats.md) (NaviStats `+0x05`, `+0x06`,
     `+0x07`; a new block leaves them 0, so the buster deals 1 and the charged shot deals 10)
 12. **The operated confirm's Program Advance**: [notes/custom-screen.md](notes/custom-screen.md) (up to five chips
-    at operation-state `+0x18`; flag `0x1E30` clear walks list 2 alone, set walks EXE4's list alone)
+    at operation-state `+0x18`; flag `0x1E30` clear walks list 2 alone, set walks EXE4's list alone.
+    `0x080172A2` shows the remaining-use script, index `0x10` when none remain)
 13. **Chip record `+0x18`**: [notes/chip-sort.md](notes/chip-sort.md) (a halfword stored in the high half of a
     folder or pack list entry's `+0x04`; 285 records differ from EXE4)
 14. **Chip `0x185`, イワ1**: [notes/iwa1.md](notes/iwa1.md) (the same record as ガッツマシンガン except the picture
