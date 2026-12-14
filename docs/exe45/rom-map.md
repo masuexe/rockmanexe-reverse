@@ -111,10 +111,11 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
 
 ## 7. Not read
 
-- What the rest of `+0x16` means. `+0x1F` is the chip-use category while flag `0x1E30` is clear, and `+0x0D`
-  is the category while the flag is set: [notes/chip-use.md](notes/chip-use.md). That note also has the three
-  bits of `+0x16` that are tested (`0x02`, `0x20`, `0x80`). `+0x18` is the halfword the folder and pack lists
-  store in an entry's `+0x04`: [notes/chip-sort.md](notes/chip-sort.md).
+- The chip-record byte `+0x16` is loaded only for bits `0x02`, `0x20` and `0x80`. Bits `0x01`, `0x04`,
+  `0x08`, `0x10` and `0x40` are set on records and are not read there: [notes/chip-use.md](notes/chip-use.md).
+  `+0x1F` is the chip-use category while flag `0x1E30` is clear, and `+0x0D` is the category while the flag
+  is set. `+0x18` is the halfword the folder and pack lists store in an entry's `+0x04`:
+  [notes/chip-sort.md](notes/chip-sort.md).
 - Messages `0x1E`, `0x1F` and `0x25` on the screen that writes flag `0x1E30` are read:
   [notes/link-messages.md](notes/link-messages.md). The writes are
   [notes/flag-1e30.md](notes/flag-1e30.md). The screen is byte `0x18` of the manager at

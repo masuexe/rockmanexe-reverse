@@ -71,8 +71,16 @@ On these records the clear flag and the set flag call different routines. On the
 
 ## 5. What `+0x16` is tested for
 
-Three bits of `+0x16` are tested. The other bits were not followed. `+0x18` is loaded as a halfword at `0x0803C774`, `0x0803E89C` and `0x0804EBB4`; those loads were not followed.
+Three bits of `+0x16` are tested. The only loads of that byte from the record `GetChipRecord` returns are the four below. `+0x18` is the halfword the folder and pack lists store: [chip-sort.md](chip-sort.md).
 
 - **Bit `0x02`**, at `0x0800D48A` in `0x0800D460`. The test runs when the state struct's `+0xF` (`0x08008532`) is `0x46` or more. It reads NaviStats `+0x18`. When that byte is not `0xFF` and its bit 0 is set, a chip with `+0x16` bit `0x02` clears the bit through `NaviStats_SetByte`. The three records are サイドバンブー3 (`0x050`), インビジブル (`0x085`) and ユカシタ (`0x086`).
 - **Bit `0x20`**, at `0x08024782` in `QueueConfirmedChip`. Record `+0x09` bit 0, or this bit, stores the chip at the hand's `+0x4A` and returns 1, which is the dimming slot in [folder.md](folder.md). The five records are マーキング (`0x119`), キャノンモード (`0x11A`), ホウガンモード (`0x11B`), ソードモード (`0x11C`) and ファイナルガン (`0x122`).
 - **Bit `0x80`**, at `0x0802844C` and `0x080B89D6`. When it is set, those two starters leave `BeginChipUse` uncalled. 195 records have the bit. The starter at `0x080B86C0` does not test it.
+
+The other bits are set on records and are not read by those loads.
+
+- **Bit `0x01`** alone: エアシュート (`0x004`), ライフシンクロ (`0x01C`), サンドリング (`0x02F`), コピーダメージ (`0x094`), ファイアプラス (`0x11D`), サンダープラス (`0x11E`), アクアパワー (`0x11F`), ウッドパワー (`0x120`). It is also set on マーキング (`0x119`, with `0x20`), インビジブル and ユカシタ (with `0x02` and `0x80`), アタック+10, ナビ+20 and アタック+30 (`0x095`, `0x096`, `0x0CD`, with `0x40` and `0x80`), and on 32 records whose byte is `0x81`: カスタムソード, カウンター1–3, ダークホール, トップウ, スイコミ, メットガード1–3, クラックアウト, ダブルクラック, トリプルクラック, ストーンキューブ, ワラニンギョウ, リペア-, パネルスチール, エリアスチール, ヘビーゲージ, クイックゲージ, パネルリターン, カラーポイント, ブラインド, バリア, スーパーキタカゼ, ホーリーパネル, バグシュウセイ, ダブルポイント, フルカスタム, ジェラシー, ダークライン, レーザーマン.
+- **Bit `0x04`** is set only together with `0x10` and `0x80`: フォルテ (`0x12D`), メテオレッドサン (`0x130`), ホーリードリーム (`0x133`), ブラックバリア (`0x134`), バグチャージ (`0x136`).
+- **Bit `0x08`** is set only together with `0x10` and `0x80`: デルタレイエッジ (`0x12E`), カースオブバグ (`0x12F`), シグナルレッド (`0x131`), フォルテアナザー (`0x132`), ブルームーンレイ (`0x135`).
+- **Bit `0x10`** is also set alone on `0x137` and `0x138`, whose name archive has no text, and with `0x20` on ファイナルガン (`0x122`).
+- **Bit `0x40`** is set on アタック+10, ナビ+20 and アタック+30, and alone on `0x184`, whose name archive has no text.
