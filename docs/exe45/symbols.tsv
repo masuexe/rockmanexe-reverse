@@ -97,6 +97,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08026104	BR4J	fn	ChipUseCounter	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x06: counter and guard chips
 0x0802613C	BR4J	fn	ChipUseRecovery	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x07: sets the result when actor +0x24 is not above +0x26 divided by 10
 0x08026168	BR4J	fn	ChipUseMole	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x08: mole chips, steps forward from the object's column and row
+0x08026314	BR4J	fn	ChipUseWide	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x0A: wide, circle and fang chips, placed against the actor's column and row
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index
