@@ -41,6 +41,8 @@ Target ROM:
 15. **Link-screen messages `0x1E`, `0x1F`, `0x25`**: [notes/link-messages.md](notes/link-messages.md) (one LZ77
     archive a navi, decompressed to `0x02024000`; the other side is still preparing, the link failed, or this
     mode battles EXE4)
+16. **Gauge adds and command kind `+7`**: [notes/gauge-and-kind.md](notes/gauge-and-kind.md) (`0x08024B04`
+    adds and stops at `0x4000`; the kind byte is copied from `0x0203C805` when a header word is `0x1A2B3C4D`)
 
 ## Regenerating the tables
 
