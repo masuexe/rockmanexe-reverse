@@ -134,6 +134,7 @@ charged shot. `scripts/exe45_navis.py` asserts that document against the ROM and
   are read: [notes/folder.md](notes/folder.md). A folder is 30 halfwords. With flag `0x1E30` clear the battle
   copies `[r10+0x74] + navi*0x3C`; with it set, `[r10+0x4C] + [[r10+0x40]+2]*0x3C`. A slot of 0 is copied too.
   How many copies the editor accepts is the class at record `+0x08` (3, then 1, 1, 0, 0), not `+0x1E`.
-- What each navi's own buster levels (`+0x05`, `+0x06`, `+0x07`) and NaviStats `+0x2B` are, and the rest of the
-  battle core (navis.md, section 4).
+- NaviStats `+0x2B`'s writers, and the rest of the battle core (navis.md, section 4). `+0x05`, `+0x06` and
+  `+0x07` are the buster's attack, rapid and charge: [notes/buster-stats.md](notes/buster-stats.md). A new block
+  leaves all three 0.
 - The custom screen beyond the advance check, and the manager table's address.
