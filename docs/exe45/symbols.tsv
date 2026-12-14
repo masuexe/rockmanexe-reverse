@@ -127,7 +127,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08027240	BR4J	fn	ChipUseGreenWood	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x23: a panel with 0x04000420 on side 0, or 0x08000400 and without 0x20 on side 1
 0x080272B8	BR4J	fn	ChipUseMuramasa	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x24: shape 0x09 when NaviStats +0x26 is 2 or the two actor halfwords differ by at least 0x12C
 0x0802737C	BR4J	fn	ChipUseMeteor	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x26: a panel with 0x04000020 on side 0, or 0x08000000 and without 0x20 on side 1
+0x080273F0	BR4J	fn	ChipUseGodHammer	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x27: a counted panel whose next cell passes 0x0800A708 and whose cell two ahead has bit 0x10
 0x080274C8	BR4J	fn	ChipUseDarkLine	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x28: a column on a row with no byte 0x0B, else a row that is not all 0x0B
+0x08027608	BR4J	fn	ChipUseGuts	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x29: an owned panel whose forward neighbor has bit 0x10
+0x080276B4	BR4J	fn	ChipUseBlues	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x2A: a panel with 0x04000000 or 0x08000000 whose cell one column back passes 0x0800A708
 0x08027B72	BR4J	fn	MagboltAim	r0=column, r1=row, r2,r3=words -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Searches the object's row for a column and returns that pair
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
