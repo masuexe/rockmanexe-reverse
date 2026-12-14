@@ -67,6 +67,7 @@ Target ROM:
     `+5` added up, then copied into a new hand slot when the chip's `+0x09` has bit `0x02`)
 27. **Root pointer**: [notes/r10.md](notes/r10.md) (`r10` is one of 32 addresses at `0x08000628`; index `0x1F` is
     `0x02017D00`)
+28. **Battle backgrounds and music**: [notes/battle-backgrounds.md](notes/battle-backgrounds.md) (35 background IDs and player 31 song ranges)
 
 ## Regenerating the tables
 

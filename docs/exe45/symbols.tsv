@@ -233,6 +233,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0804DD28	BR4J	fn	BeginSpareShortage	r0=n	verified	docs/exe45/notes/folder-spare.md	Stores n at 0x02010780+0x30 and resets the 24 records at 0x0200E000
 0x0804E654	BR4J	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name from its archive through 0x0804E7F0
 0x0804FB4C	BR4J	fn	OpenTextString	r0 = archive, r1 = id	verified	docs/exe45/notes/link-messages.md	String is archive plus the halfword at archive + id*2
+0x08064AE0	BR4J	fn	LoadBattleBackground	r10=roots	verified	docs/exe45/notes/battle-backgrounds.md	Resolve the background ID using two 0xFF fallbacks and install scroll and graphics
+0x08064B48	BR4J	table	BattleBgScrollRows	16 bytes per ID	verified	docs/exe45/notes/battle-backgrounds.md	Scroll setup arguments at +0, +4, +8 and display flags at +12
+0x08064D7C	BR4J	table	BattleBgLoadDescriptors	u32[35]	verified	docs/exe45/notes/battle-backgrounds.md	Pointers to load descriptors for battle tiles, maps and palettes
+0x080652D0	BR4J	table	BattleBgAnimationLists	u32[35]	verified	docs/exe45/notes/battle-backgrounds.md	Background ID to graphics animation list
 0x080AB010	BR4J	fn	AttackAlloc0	-	verified	docs/exe45/notes/chip-use.md	Type 3 actor. Stores the damage word at +0x2C and the packed chip word at +0x30
 0x080ACC48	BR4J	fn	ActorRecordStart	r5=actor	verified	docs/exe45/notes/chip-use.md	Group 4 index 25. Initializes 0x02035290 from actor+0x60, then on a nonzero dispatch stores byte +9 as 4
 0x080ACCD6	BR4J	fn	ActorRecordEnd	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears bit 0x04 of game-state halfword +0x32 and unlinks the actor
@@ -251,6 +255,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B8184	BR4J	table	gCommandWait	23 x 3 x u8	verified	docs/exe45/navis.md	The wait before a command, by navi and kind: all 3 but FireMan's kind 2, 5
 0x080B8240	BR4J	table	gCommandStates	23 x 3 x ptr	verified	docs/exe45/navis.md	A state table by navi and kind: 0x080B8354 (5 states) or, for ten navis' specials, 0x080B8360 (2)
 0x080C7598	BR4J	table	gLaunchRecords	100 x 0xC	verified	docs/exe45/notes/flag-1e30.md	Launch records 0 through 99; StartBattleSet0x1E30 installs record 99
+0x08135214	BR4J	table	M4ASongTable	8 bytes x 499	verified	docs/exe45/notes/battle-backgrounds.md	Player 31 includes the looping battle songs 89, 98 and 99
 0x081EE700	BR4J	data	IwramOverlaySource	0x1874	verified	docs/exe45/rom-map.md	Copied to IWRAM 0x03005800 by the boot code; EXE4's overlay with 0xA8 more bytes inside
 0x081EE994	BR4J	fn	WriteTilePairs	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03005A94. Writes a rectangle of halfwords, skipping a column or row of 0x20 or more
 0x081EF2D8	BR4J	fn	ActorNextRoutine	r5=actor or actor plus a 16-byte multiple	verified	docs/exe45/notes/chip-use.md	Writes actor +1 and +2 from the block at +0x18, using +0 when +3 lacks bit 0x80
