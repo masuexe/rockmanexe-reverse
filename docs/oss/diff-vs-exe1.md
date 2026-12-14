@@ -377,5 +377,22 @@ Verified at `OV0 @ 0x0206FA30..0x0206FB0C`, `OV9 @ 0x021A8DD0..0x021A8EFA`, `0x0
   - [Attack `0x61`](notes/chips-and-dispatch.md#rogue) at `0x021B46C4` loads sprite 323, strikes three rows at triple power, then travels forward at single power.
 - **`Double Rockman` (`238`, `ダブルロックマン`, PA `ATK = 500`, `Dim[54] @ 0x021B7B94 -> Act[100] @ 0x021CF8F4`)**:
   - `Barrier[*] + FtrSword[S] + BstrSwrd[S] + SS Rockman[S]`. [Attacks 0x5E to 0x60](notes/chips-and-dispatch.md#ss-megaman-and-the-two-new-pas) include the hit scan at `0x021B41A0`.
-- **`Double Hero 2` (`239`, `ダブルヒーロー2`, PA `ATK = 450`, `Dim[55] @ 0x021B7C90 -> Act[79] @ 0x021CCB84`)**:
-  - `FtrSword[B] + KngtSwrd[B] + HeroSwrd[B] + Rogue[B]`. [Actors 78 and 79](notes/chips-and-dispatch.md#ss-megaman-and-the-two-new-pas) handle damage and slash effects respectively.
+- **`Double Hero 2` (`239`, `ダブルヒーロー2`, PA `ATK = 450`, `Dim[55] @ 0x021B7C90 -> Act[78]/Act[79] @ 0x021CC89C/0x021CCB84`)**:
+  - `FtrSword[B] + KngtSwrd[B] + HeroSwrd[B] + Rogue[B]`. `Dim[55]` passes `r4 = 1` to `Act[78]` (`0x021D43D8[1] = spr 0x74` SS MegaMan + `0x021D4408[1] = SFX 250` `ss-buster`) and `Act[79]` (`0x021D4418[1] = spr 0x13D` Rogue + `0x021D4458[1] = Fx00[0x38]` `spr 0x144`), both scanning strictly ahead via `0x0205F894`.
+
+---
+
+## 7. Additional Verified Battle Mechanic & Timing Diffs (`AREJ` vs `B6XJ`)
+
+| Mechanic | `AREJ` (`exe1.gba`) | `B6XJ` (`exe1oss.nds`) | Verified Anchors |
+| :--- | :--- | :--- | :--- |
+| **Dimming Attack Settlement** | `UpdateActorPool`/`UpdateAttackPool` freeze objects lacking `obj+0x00 & 0x04`; dimming hits (`Atk18`/`Atk19`) settle after undim fade (`SetDimmingEnd @ 0x08006A38`). | `ObjectShouldUpdate` (`OV0 0x0206BF28`) also updates active objects with `obj+0x26 != 0` (`SpawnBattleMegaMan` `0x0206B788`, `Atk25` `0x021AC26C`, `SpawnAtk19_PanelHitbox_Dimmed` `0x021AA5D6`). `CheckCollision` (`0x0206D582`) matches while dimmed if `col+0x08 != 0`, and `Act00_TickAndIntake` (`0x0206E92C`) applies HP loss and deletion live during dimming while pausing BblWrap/mercy timers. | `OV0 0x0206BF28`, `0x0206D582`, `0x0206E92C`, `OV9 0x021AA5D6` |
+| **Invis1..3 & LifeSavr Invis** | `Invis1..3`: `300 / 480 / 600`f (`0x080991D8`). `LifeSavr`: `1800`f (`30`s), silent. | `Invis1..3`: **`180 / 300 / 420`f** (`OV9 0x021D2074`). `LifeSavr`: **`480`f (`0x1E0`, `8`s) + `SFX 145`** (`OV9 0x021B76B8..0x021B76C4`). | `OV9 0x021D2074`, `0x021B76B8` |
+| **TimeBom1..3 HP** | `50 / 100 / 200` HP (`0x080723AC`). | **`40 / 75 / 150` HP** (`OV9 0x021D1268`). | `OV9 0x021D1268` |
+| **SharkMan1..3 Fin Speed** | `[5, 7, 9]` px/f (`AREJ 0x0806A140`). | **`[3, 5, 7]` px/f** (`OV9 0x021D3D90`). | `OV9 0x021C8892`, `0x021D3D90` |
+| **IceMan1..3 Ownership Gate** | `Atk2B` requires opposing actor AND enemy-owned panel. | `Atk2B` mask `0x021D150C = [0x8A0, 0x850]` hits any opposing actor or obstacle on a solid panel regardless of panel ownership; `ColAttr[22]` carries freeze bit `0x00200000`. | `OV9 0x021ACD88`, `0x021D150C` |
+| **ShadowMan1..3 Shuriken** | `Atk55` 15f impact timer (`AREJ 0x0807A3EC`), `z = 0`. | `Atk55` **8f** impact timer (`OV9 0x021B2F1A`), `z = 0`; shuriken 3 submits combined `damage * count` at `0x021B2FB8`. | `OV9 0x021B2F1A`, `0x021B2FB8` |
+| **Snakegg1..3 Drop Timing** | Egg falls while dimmed (`run_while_dimmed` kept). | `Atk4E` clears `run_while_dimmed` on init (`OV9 0x021B203A`) so the egg drops after dimming ends. | `OV9 0x021B203A` |
+| **PA Countdown OAM Y** | `Y = 0x18` (`24` px) (`AREE 0x08018094` / `0x0801820C`). | **`Y = 0x20` (`32` px)** (`OV0 0x0206AD48` / `0x0206AEE4`), matching OSS telop's `+8` px shift. | `OV0 0x0206AD6C`, `0x0206AF08` |
+| **Player Sprite Swap in PAs/Chips** | Fixed MegaMan (`spr 0`). | `GetPlayerSpriteId` (`OV0 0x0206F3C0`) returns `0` (EXE) or `0x74` (SS) across 7 `OV9` actors (`PwrCanon`, `BgStrait`, `GtsShoot`, `Storm`, `Drain`/`Mosquito`, `HvyStamp`, `BloodSuk`), plus Escape `Eff00[0x33/0x34]`. | `OV0 0x0206F3C0` |
+| **Double Rockman (`238`)** | N/A | `Act[100]` spawns `Atk5E` (EXE MegaMan, `spr 0`), `Atk5F` (SS MegaMan, `spr 0x74`), and `Atk60` (War-Rock, `spr 0xDE`, `z=+20`). Both MegaMans attach `sword` (`0x79`) on `anim 6`, `Atk5E` fires `Fx00[0x37]` (`0x141`) + `Effect 0x5B` (`0x142`, `vx=8`), and `Atk60` scatters `Fx00[0x36]` (`0x13E`) + `SFX 260` (`0x104`). | `OV9 0x021B3F2C`, `0x021B4214`, `0x021B4418`, `0x021A8460` |
