@@ -8,6 +8,15 @@ Read the first five bytes of each of 240 records at `0x02082E44 + 32 * id`. Amon
 
 The tables reached from OV9 `0x021D0088` have 42, 93 and 34 entries of lengths 3, 4 and 5, respectively. The eight four-pick Omega forms per tier are `1234`, `2345`, `1123`, `1233`, `2234`, `2344`, `3345` and `3455` in the corresponding card's five-code list. There is no middle repeat. The two-star Power Cannon entries end in `KK` and `LL`.
 
+## Steal and panel ownership
+
+Verified on B6XJ rev 0, 2026-12-14. **Steal has no automatic expiry.** A captured panel keeps its new owner even after it breaks and regenerates. The two back columns (x = 1 and 6) cannot change sides through Steal.
+
+- Chip 76 uses OV0 `DimSetupJumpTable[2]` at `0x02084D90`. Its OV9 handler `0x021B4B14` sets a 30-tick counter, scans for the first opposing column via `0x0205F128`, calls `0x021AA41C` once per row with damage 10, and waits 60 ticks.
+- Attack `0x17` at `0x021AA2B0` uses sprite 139 and sounds 120/121. Its height drops from `0x01000000` by `0x80000` per step. On impact, `0x021AA3CA` checks collision attribute 52 and mask `0x02000400`. A blocked pod takes the damage branch at `0x021AA358` before the column check. The capture branch at `0x021AA374` skips both x values in `0x021D119C` (6, 1). Otherwise it indexes `0x021D1198` by side and passes 1 or 3 to `0x0206D7E4`.
+- OV0 `0x0206D7E4` writes the state byte at `0x020BB61C + i`, where `i = 8*y + x`. Bit 0 denotes solid ground and bit 1 selects the owner. For solid panels it sets the halfword at `0x020BB39C + 16*i + 8` to 900. The hole update at `0x0206C39C` reloads 900 on solid ground and decrements only on a hole. At zero, `0x0206C3C4` sets bit 0 and preserves bit 1.
+- In isolated Thumb execution, both sides retained the captured column's center panel through 3,600 calls to the hole update. Clearing bit 0 then running 900 more calls restored solidity on the 900th call with the same owner. Running the capture branch at each opposing back column left its state byte unchanged.
+
 ## Rogue
 
 The OV0 pointer at `0x020694C4` is `0x0207D1FC`. Attack `0x61` therefore reads `0x0207D380` (word `0x021B46C5`), **not** the zero at `0x0207D384`. The entry runs in OV9.
