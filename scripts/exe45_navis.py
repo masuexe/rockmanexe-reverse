@@ -500,9 +500,8 @@ def write(rom: Rom, out: Path) -> None:
                 " for a navi other than 0.\n\n")
 
         w.write("## 4. Not read\n\n")
-        w.write("- What the kinds 0, 1 and 2 are to the player: who writes the kind to op-state +7.\n")
-        w.write("- The operation state (0x02034EF0, 0x1D0 bytes a side): what adds to the gauge at +0x28. What spends it\n"
-                " is the chip confirm (docs/exe45/notes/folder.md).\n")
+        w.write("- Who writes the command kind at op-state +7, and what adds to the gauge at +0x28, are\n"
+                " docs/exe45/notes/gauge-and-kind.md. What spends the gauge is the chip confirm (docs/exe45/notes/folder.md).\n")
         w.write("- The idle's other states, and the four routines at 0x08027BBC to 0x08027E98.\n")
         w.write("- NaviStats +5, +6, +7 and +0x2B are docs/exe45/notes/buster-stats.md. Navi 7's routine writes +0x2B = 1.\n")
         w.write("- What flag 0x1E30 means. It is set at 0x08044796 and cleared at 0x080446E0 and 0x0804472E, three handlers\n"

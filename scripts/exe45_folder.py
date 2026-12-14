@@ -333,8 +333,8 @@ side 1. Controller 3 runs `0x08024DC0`. Any other controller runs `0x08024544`.
 Both compare the gauge at operation-state `+0x28` with a cost taken from the class.
 The two tables (`0x080246FC` and `0x08024F70`) are the same five halfwords:
 `0x1500`, `0x2A00`, `0x4000`, `0xFFFF`, `0xFFFF`. `0x08024B04` adds into that gauge and
-stops at `0x4000`. The command system is one adder: a flag byte without `0x80` goes in as
-itself times `0x100` (navis.md). A cost of `0xFFFF` is never met, so class 3 and class 4
+stops at `0x4000`. The command system is one caller of that add: a flag byte without `0x80` goes in as
+itself times `0x100` (navis.md). The other callers are docs/exe45/notes/gauge-and-kind.md. A cost of `0xFFFF` is never met, so class 3 and class 4
 do not pass this compare.
 
 `+0x1E` is the cap on a per-id counter. `CountChipUse` (`0x08025404`) reads it. When
@@ -419,7 +419,7 @@ treated as 30 chips there.
 - The other eight bytes of a pack record, past the four code counts.
 - The text of messages `0x47+class` and `0x49+class`. The archive they index is the one at
   `0x0202BA7C` when the battle is running; which ROM block is copied there was not found.
-- What else adds to the gauge, besides the command flag byte (navis.md).
+- The gauge's other adders are docs/exe45/notes/gauge-and-kind.md. The command flag byte is one of them.
 - What `[[r10+0x18]+0xF]` is, past it choosing the use-counter base and the battle folder,
   and what the halfword bit `0x200` from `0x08007EB4` is.
 - `0x0802515C`, past the branch that spends the gauge.

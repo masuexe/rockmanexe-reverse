@@ -15,6 +15,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
 0x08008C30	BR4J	table	gNaviSoundA	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C1E
 0x08008C5C	BR4J	table	gNaviSoundB	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C48
+0x080090D0	BR4J	fn	CopyCommandKind	(void)	verified	docs/exe45/notes/gauge-and-kind.md	Copies header bytes at 0x0203C804 into op-state +6 and +7
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
@@ -63,10 +64,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08023470	BR4J	table	gCommandRoutinesKind2	23 x ptr	verified	docs/exe45/navis.md	Kind 2: each of navis 1 to 12's own move, a guard for the rest
 0x080234CC	BR4J	table	gCommandDamage	3 x 23 x u16	verified	docs/exe45/navis.md	A damage halfword by kind and navi
 0x08023556	BR4J	table	gCommandFlags	3 x 23 x u8	verified	docs/exe45/navis.md	A flag byte by kind and navi: without 0x80 added to op-state +0x28 as itself times 0x100, with it subtracted
+0x0802428A	BR4J	fn	ApplyGaugeByte	r0=byte, r5=actor	verified	docs/exe45/notes/gauge-and-kind.md	Adds the byte times 0x100, or subtracts the low 7 bits times 0x100 when bit 0x80 is set
 0x08024544	BR4J	fn	ConfirmOperatedChip	r0=side	verified	docs/exe45/notes/folder.md	Pays the class cost from op-state +0x28 and counts uses against +0x1E
 0x080246FC	BR4J	data	gChipSelectCost	u16[5]	verified	docs/exe45/notes/folder.md	Confirm costs by class: 0x1500, 0x2A00, 0x4000, 0xFFFF, 0xFFFF
 0x0802475C	BR4J	fn	QueueConfirmedChip	r0=side, r1=id -> bool	verified	docs/exe45/notes/folder.md	Puts the chip in the 5-slot hand at 0x02033550+side*0x50, or at +0x4A for a dimming chip
 0x080247E2	BR4J	fn	AppendConfirmedChip	r0=side, r1=chip -> bool	verified	docs/exe45/notes/custom-screen.md	Appends a chip to the operation state's five slots at +0x18 while the count at +0x03 is below 5
+0x08024B04	BR4J	fn	AddGauge	r0=side, r1=amount	verified	docs/exe45/notes/gauge-and-kind.md	Adds r1 to operation-state +0x28 and stores 0x4000 when the sum is greater
+0x08024B20	BR4J	fn	SubGauge	r0=side, r1=amount	verified	docs/exe45/notes/gauge-and-kind.md	Subtracts r1 from operation-state +0x28 and stores 0 when the result is negative
 0x08024B42	BR4J	fn	GetOperationState	(side)->ptr	verified	docs/exe45/navis.md	Returns gOperationState + side*0x1D0
 0x08024B78	BR4J	fn	GetCommandPause	(void)->int	verified	docs/exe45/navis.md	Returns (0x08001392() & 7) plus the navi's gCommandPause byte
 0x08024B94	BR4J	table	gCommandPause	23 x u8	verified	docs/exe45/navis.md	Added to (0x08001392() & 7) for the wait after a navi's command
