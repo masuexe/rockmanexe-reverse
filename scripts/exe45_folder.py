@@ -293,7 +293,7 @@ and the high halfword stays the count.
 The message routine (`0x0803EFA4`) indexes `47, 46, 49` by the value the caller left in
 `r0`, then adds the class when that value is not 1. The move and the place pass 0 for a
 per-chip refusal and 2 for a group refusal, so a per-chip refusal asks for message
-`0x47+class` and a group refusal asks for `0x49+class`. The strings were not read.
+`0x47+class` and a group refusal asks for `0x49+class`. The strings are docs/exe45/notes/folder-messages.md.
 
 The editor's one `cmp` against 30 is at `0x0803DB44`. It follows an add of 2 to the
 halfword at `[r5+0x18]`, and the draws under it subtract that halfword from 30. It is a
@@ -417,8 +417,8 @@ treated as 30 chips there.
 ## 7. Not read
 
 - The other eight bytes of a pack record, past the four code counts.
-- The text of messages `0x47+class` and `0x49+class`. The archive they index is the one at
-  `0x0202BA7C` when the battle is running; which ROM block is copied there was not found.
+- The text of messages `0x47+class` and `0x49+class` is docs/exe45/notes/folder-messages.md.
+  `0x0803C5A4` decompresses one archive a navi into `0x0202BA7C`.
 - The gauge's other adders are docs/exe45/notes/gauge-and-kind.md. The command flag byte is one of them.
 - What `[[r10+0x18]+0xF]` is, past it choosing the use-counter base and the battle folder,
   and what the halfword bit `0x200` from `0x08007EB4` is.
