@@ -11,6 +11,8 @@ See also [battle voices (`sound_data.sdat` layout, chip/PA/hurt/result call site
 
 See also [battle cards, three-turn Steal and back-column protection](notes/chips-and-dispatch.md#steal-and-panel-ownership).
 
+See also [Quake landing, splash and despawn timing](notes/chips-and-dispatch.md#quake-impact).
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup oss <query>` or `python3 scripts/oss_re.py disasm <target> <addr>`)

@@ -203,6 +203,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02102F74	B6XJ	ram	gActiveStatePtr	void*	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Active gBattleState / gSubmenuSaveState pointer switched by 0x0205E720/0x0205E88C
 0x02103320	B6XJ	ram	gLoadedOverlaySlots	u16[4][10]	verified	docs/oss/rom-map.md	[OV0] [OV0 BSS] Tracks up to 10 active overlay IDs per slot (0..3) for LoadSceneOverlay
 0x021A42E0	B6XJ	fn	OV9_Fx00Entry	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] Pool 3 Kind 0 effect dispatcher via 0x021CFE18 ([r5+0x08])
+0x021A4384	B6XJ	fn	SpawnFx00_PanelVisual	(s32 px,s32 py,s32 pz,u32 cfg)->Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Effect 0 visual selected by the low six bits of the configuration
+0x021A45F6	B6XJ	fn	SpawnEff04_BombQuakeBlast	(u8 elem,s32 px,s32 py,s32 pz,u8 sub,u16 dmg)->Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Effect 4 blast on each solid Quake splash panel
 0x021A4DF0	B6XJ	fn	PA_Matcher	(u16* seq, u32 len, ...)->u32	verified	docs/oss/rom-map.md	[OV9] Matches ordered (chip_id, code) window against ProgramAdvanceTable[len-3]
 0x021A4E50	B6XJ	fn	PA_ScanWindow	(BattleNaviStats* r5)->u32	verified	docs/oss/rom-map.md	[OV9] Copies queued chips from [0x02102F74]+0x78/+0x7E and scans len=5..3 via PA_Matcher
 0x021A4FF0	B6XJ	fn	PA_PlayNameVoice	(Object* r5)->void	verified	docs/oss/notes/battle-voices.md	[OV9] Plays Lan PA name voice from 0x021D00A8[chip_id-202] (0x133..0x150)
@@ -231,7 +233,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A9FB4	B6XJ	fn	Atk12_BusterShot	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Linear buster collision and impact effects, states at 0x021D112C.
 0x021AA0A0	B6XJ	fn	SpawnAtk12_BusterShot	(...)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns linear buster shots, sub 3 for SS 6x charge or EXE 16x charge.
 0x021AA2B0	B6XJ	fn	Atk17_StealPod	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Drops for 32 steps. After the hit check, columns 1 and 6 are protected from capture.
+0x021AA5B4	B6XJ	fn	SpawnAtk19_PanelHitbox	(u8 elem,s32 px,s32 py,s32 pz,u32 cfg,u16 dmg,u16 dur)->Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Attack 0x19 with damage at +0x24 and duration at +0x1C
 0x021AA5D6	B6XJ	fn	SpawnAtk19_PanelHitbox_Dimmed	(...)->Attack*	verified	docs/oss/diff-vs-exe1.md	[OV9] Calls SpawnAtk19_PanelHitbox (0x021AA5B4) and sets [atk+0x26]=1 (copied to col+0x08 at 0x021AA54E)
+0x021ABB74	B6XJ	fn	Atk23_QuakeBoulder	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Quake1..3 center hit, neighbor blasts and next-tick despawn flash
 0x021AC820	B6XJ	fn	Atk28_NumbrDie	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV9] NumberMan die bounce + 90f Banner_Display(6+side, mult, roll) + 3x3 detonation
 0x021ACCE0	B6XJ	fn	Atk2B_IceManWave	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Sprite 0xAA anim 1 (30f), uses ownership-agnostic panel mask 0x021D150C = [0x8A0, 0x850]
 0x021AE30C	B6XJ	fn	MineShufflePanels	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Shuffles one list for 15 stops
@@ -283,6 +287,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021D0884	B6XJ	table	PA_4ChipTable	PA4Entry[93]	verified	docs/oss/rom-map.md	[OV9] 10-byte entries (4 pairs + trailing u16 pa_id; includes 80 O-* variants + PAs 238/239)
 0x021D0C28	B6XJ	table	PA_5ChipTable	PA5Entry[34]	verified	docs/oss/rom-map.md	[OV9] 12-byte entries (5 pairs + trailing u16 pa_id; matches EXE1 5-chip PAs)
 0x021D1124	B6XJ	table	BusterShotConfig	(u8 step,u8 effect)[4]	verified	docs/oss/diff-vs-exe1.md	[OV9] Interval and impact effect for projectile subtypes 0..3.
+0x021D137C	B6XJ	table	QuakeSplashOffsets	s8[4][2]	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Signed x,y pairs read backwards for Quake2 and Quake3
+0x021D1384	B6XJ	table	QuakeSplashByteCount	u8[3]	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Quake1..3 read 0, 4 or 8 bytes of splash offsets
 0x021D150C	B6XJ	table	IceMan_Atk2B_PanelMask	u32[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] {0x000008A0, 0x00000850} ownership-agnostic opposing actor/obstacle mask
 0x021D18E8	B6XJ	table	RemobitSpeed	u32[3]	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] 16.16 steps 0x4CCC, 0x8000, 0xB333
 0x021D1DC8	B6XJ	table	gDimmingChipJumpTable	void*[65]	verified	docs/oss/rom-map.md	[OV9] Dimming chip handler table (0..64; includes OSS PAs 238/239 at [57]/[58])

@@ -19,3 +19,9 @@ Both versions use the signed coordinate bytes `00 FF 00 01 FF 00 01 00` at `0807
 | Quake3 | (+1,0), (−1,0), (0,+1), (0,−1) |
 
 Only the center receives Atk19 and the crack operation. The solid check after the center hit skips shaking, cracking and all splash on a hole. Each neighbor separately needs a solid panel for Eff04. The projectile goes through sprite 107 animations 2, 3 and 1 (9 frames, 4-frame loop, 6 frames), then sprite 33 animation 4 (28 frames) before the 6-frame drop from 48 px.
+
+### Center effects and timing
+
+Checked AREE and AREJ rev 0 on 2026-12-15. The center hit uses Atk19 with configuration `0x02030019` and duration 1. On contact its default spark is Fx00[0x19] (sprite 248, animation 0, six frames). Fx00 starts the animation and immediately steps it at `0807B4C8` / `0807B224` before calling its update routine at `0807B4DC` / `0807B238`. The Eff04 loop never visits the center.
+
+Even on a miss or a hole, the next update spawns Fx00[0x0F] at the landing point (sprite 231, animation 0, four frames). The value 90 written to +0x1C at `0807324E` / `08072FAA` can be misleading. At `08073274` / `08072FD0`, the unsigned lower-or-same branch after subtracting 1 is **untaken** for 90 → 89. The code immediately calls the effect spawner at `08073280` / `08072FDC` and switches to destruction state 8. [B6XJ uses the same sequence](../../oss/notes/chips-and-dispatch.md#quake-impact).
