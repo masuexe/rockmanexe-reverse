@@ -1,0 +1,63 @@
+# EXE4.5 Controller-3 Battle Loop, Inputs & Idle (`BR4J`)
+
+Read 2026-12-15 from `BR4J`. Covers the link/no-gate Controller-3 (`NaviStats +0x26 == 3`) battle idle, player button bindings, shuffle animation, PA input mode, L/R attack commands, and strategy menu dispatch.
+
+## 1. Controller Selection at Link Battle Setup
+
+- `PackLinkNaviStats` (`0x08008E24`): when `0x08045280` returns nonzero, sets `NaviStats +0x26` to **`3`** when `IsFlag0x1E30Clear()` is `1` (EXE4.5 vs EXE4.5), or **`2`** when `0` (EXE4.5 vs EXE4).
+- `gControllerIdleTables` (`0x080B47F0`, 4 pointers indexed by `NaviStats +0x26`):
+  - Controllers `0`, `1`, `2` point to `0x080B4800` (`23 × OperatedIdle` `0x080B7F91`).
+  - Controller `3` points to `0x080B485C` (`23 × Controller3Idle` `0x080B87A5`).
+- Link battle startup (`0x08006FAC`..`0x0800703C`):
+  1. `0x12345678` packet: exchanges `0x40`-byte `NaviStats` (`0x08008E24` -> `0x08008EEC`).
+  2. `0x23456789` packet: when flag `0x1E30` is clear, runs `CopyBattleFolder` (`0x080080F4`, copies 30 halfwords to `0x0203DB40` and shuffles with 30 random swaps) and sends it via `0x080090FC` (`0xF1F1F1F1`).
+  3. `0xF1F1F1F1` packet: runs `InstallController3Lists` (`0x08009122`), filling `0x0203A0A0 + side * 0x42` (first 3 halfwords = visible 3 chip slots `+0/+2/+4`, remaining 27 halfwords = deck at `+6..`).
+
+## 2. Player Button Bindings (Controller 3)
+
+Buttons are read from `GetSideKeys(side)` (`0x020356C0 + side*8`, rising edges at `+4`, mirrored into `[AIData + 0x1E]`):
+
+- **LEFT (`0x20`) / RIGHT (`0x10`)** — `Controller3PadUpdate` (`0x0800C7F2`):
+  - Skipped while shuffling (`op-state +0x4C != 0`).
+  - `RIGHT` calls `0x0800C8C8`, `LEFT` calls `0x0800C904`, cycling `op-state +0x3E` (`0..=2`) to the next non-empty (`!= 0xFFFF`) bottom chip slot.
+  - If the current cursor slot becomes empty, automatically advances right; if all 3 slots are empty, hides the slot HUD.
+- **A (`0x01`)** — `ReadController3ChipInput` (`0x080250CC`) -> `ConfirmOperatedChipController3` (`0x08024DC0`):
+  - Returns `(slot_chip_id, selector = cursor + 1)` when `op-state +0x4C == 0`.
+  - Because `selector != 0`, skips `CountChipUse` (`0x08024E54`).
+  - **Normal mode (`op-state +0x50 == 0`)**: requires gauge `op-state +0x28 >= class_cost` (`0x1500` / `0x2A00` / `0x4000` for classes 0/1/2), queues chip into the 5-slot confirmed hand via `QueueController3Chip` (`0x0802515C`), refills the used slot from `+6` and compacts `+6..`, and deducts `class_cost` (unless record `+0x16 & 0x01`). Plays SFX `0x1C2` on success, `0x69` + gauge flash (`0x08017870`) on failure.
+  - **PA input mode (`op-state +0x50 != 0`)**: requires gauge `>= 0x1500` (`0x08024ED2`), appends chip to `op-state +0x18` (up to 5 chips) and runs `TryProgramAdvance` (`0x0801F9C0`). On PA match, spawns PA sequence (`0x080ACCE4`), queues the resulting PA chip, calls `ClearOperationSlots` (`0x08024B4E`), and zeroes gauge `+0x28`. On no match, resets PA timeout `op-state +0x02 = 0xB4` (180 frames).
+- **B (`0x02`)** — `StartController3Shuffle` (`0x080253AE`, called from `0x0802514E` when unpaused):
+  - Requires at least one non-empty slot (`0x08025446`), unpaused (`0x08007E20 == 0`), total remaining chips `> 2` (`0x080254DA`, else SFX `0x69`), and gauge `>= 0x1500`.
+  - Deducts `0x1500` from gauge and sets `op-state +0x4C = 1`, `+0x4D = 0`.
+  - `UpdateController3Shuffle` (`0x08025314`, called at the end of `ConfirmOperatedChipController3`) runs a 50-frame (`0x32`) countdown in `+0x4E`, calling the deck shuffle `0x08025270` + SFX `0x1D2` whenever `+0x4E % 10 == 9` (5 times), then clears `+0x4C`.
+- **SELECT (`0x04`)** — `0x0800C806` -> `0x0802508E`:
+  - Requires gauge `>= 0x1500` (else SFX `0x69` + gauge flash).
+  - Sets `AIData +0x44 |= 0x0100`; `UpdateController3Requests` (`0x08025044`) consumes it, sets `op-state +0x50 = 1` (PA input mode, gauge tick rate becomes `1`), and clears L/R stance (`0x080284BC`).
+  - While `+0x50 != 0`, `0x08028650` counts `op-state +0x02` down; at `0`, `0x08028664` zeroes gauge if any chip was appended (`+0x03 != 0`) and calls `ClearOperationSlots`.
+- **R (`0x0100`) & L (`0x0200`)** — `0x0800C834`..`0x0800C86A` -> `0x08025044`:
+  - `R` sets `AIData +0x44 |= 0x0000C000` (or `0x00020000` if already in state `2`), toggling `op-state +0x40 = 1, +0x41 = 0`.
+  - `L` sets `AIData +0x44 |= 0x0000A000` (or `0x00010000` if already in state `0xA`), toggling `op-state +0x41 = 1, +0x40 = 0`.
+  - Pressing the active shoulder button again cancels it via `0x080284BC` (clears `+0x40`, `+0x41`, and `AIData +0x44 & 0x0003E000`).
+- **UP (`0x40`) / DOWN (`0x80`)** — `0x08007624`:
+  - With flag `0x1E30` clear (4.5 vs 4.5), `0x08008304` checks `UP`/`DOWN` (ignored while `LEFT`/`RIGHT` held or either side has `+0x50 != 0`) and opens the 4.5 formation/tactics screen (`0x0801FC8C`, editing target/distance `op-state +0x0E` and `+0x44`).
+  - With flag `0x1E30` set (4.5 vs EXE4), `0x080082AC` opens the EXE4-link advice dialogue (`0x0801FA0C`, editing `op-state +6` and `+7`, synced via `0x1A2B3C4D`).
+
+## 3. `Controller3Idle` (`0x080B87A4`) & Attack Tables
+
+`Controller3Idle` calls `UpdateController3Requests` (`0x08025044`), starts queued attacks if `AIData +0x44 & 0x600`, then dispatches on `op-state +0x0A` (`0x080B87F8`):
+- `+0x0A == 0`: `0x080B8804` calls `GetController3BehaviourIndex` (`0x08024FF4`, returns `0..=10`) and jumps into `gController3Behaviours` (`0x080B8838`):
+  - `0`: `0x080B8571` (`op-state +0x16 != 0`)
+  - `1`: `0x08027F6D` (default positioning & hazard-avoidance AI; checks `CannonAim` `0x08025528` and panel threat helpers)
+  - `2`: `0x080280A9` (R-button attack state, `op-state +0x40 != 0`, reads weapon slot `op-state +0x42`)
+  - `3..=6`: `0x08027BBD`, `0x08027CAD`, `0x08027DA9`, `0x08027E99` (Cannon / CannonBall / Sword / FinalGun modes when `+0x0B != 0xFF`)
+  - `7..=8`: `0x080B8865` (status-impaired movement when `0x080139EE & 0xA000`)
+  - `9`: `0x08028651` (PA input countdown when `+0x50 != 0`)
+  - `10`: `0x080280A9` (L-button attack state, `op-state +0x41 != 0`, reads weapon slot `op-state +0x43`)
+- `+0x0A == 4`: `0x080B8991` (chip positioning & execution via `DispatchChipUse`).
+- `+0x0A == 8`: `0x080B8909` (reposition fallback before returning to `+0x0A = 0`).
+
+### Controller-3 Navi Attack Tables (`0x080237E8` -> `0x08023814`)
+`0x080237E8(slot)` indexes 3 per-navi tables (`0x08023820`, `0x0802387C`, `0x080238D8`, 23 pointers each). For MegaMan (navi `0`):
+- Slot `0` (`0x08023936`): Buster — action `0x08`, damage `NaviStats[+5] + 1` (or `8` if `+0x2B != 0`), gauge `+0x0200`.
+- Slot `1` (`0x08023994`): Guard — action `0x25` (`+0x03 = 3`, `+0x0C = 0x23C`), damage `0`, gauge `-0x0B00` (`0x8B`).
+- Slot `2` (`0x080239C4`): Charged Shot — action `0x24`, damage `(NaviStats[+5] + 1) * 10`, gauge `+0x0A00`.
