@@ -22,8 +22,8 @@ RETURN = 0x080003e4
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--rom', type=Path, default=Path(os.environ.get(
-        'EXE_REVERSE_LOCAL_DIR', '/home/harp/projects/exe-reverse')) / 'roms/exe6f.gba')
+    default_local_dir = Path(os.environ.get('EXE_REVERSE_LOCAL_DIR') or (Path.home() / 'projects/exe-reverse'))
+    parser.add_argument('--rom', type=Path, default=default_local_dir / 'roms/exe6f.gba')
     parser.add_argument('--work-dir', type=Path, required=True)
     args = parser.parse_args()
     data = args.rom.read_bytes()

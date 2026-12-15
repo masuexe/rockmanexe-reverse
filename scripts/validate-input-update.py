@@ -96,8 +96,8 @@ class Debugger:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--rom', type=Path, default=Path(os.environ.get(
-        'EXE_REVERSE_LOCAL_DIR', '/home/harp/projects/exe-reverse')) / 'roms/exe6f.gba')
+    default_local_dir = Path(os.environ.get('EXE_REVERSE_LOCAL_DIR') or (Path.home() / 'projects/exe-reverse'))
+    parser.add_argument('--rom', type=Path, default=default_local_dir / 'roms/exe6f.gba')
     parser.add_argument('--work-dir', type=Path, required=True, help='New disposable output directory')
     parser.add_argument('--mgba', default='/usr/games/mgba')
     args = parser.parse_args()

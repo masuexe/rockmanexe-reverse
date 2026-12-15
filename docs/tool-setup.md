@@ -1,6 +1,6 @@
 # 本机工具配置
 
-Ghidra：/home/harp/tools/ghidra_12.1.4_PUBLIC。
+Ghidra：`$HOME/tools/ghidra_12.1.4_PUBLIC`（可通过 `GHIDRA_INSTALL_DIR` 覆盖）。
 完整 JDK：/usr/lib/jvm/java-21-openjdk-amd64。
 mGBA：/usr/games/mgba，版本 0.10.2。
 初始 REA 版本固定为 5.0.0，后续升级需重新核实 provider 支持。
@@ -10,7 +10,7 @@ mGBA：/usr/games/mgba，版本 0.10.2。
 在普通 WSL 终端执行：
 
 ```bash
-cd /home/harp/projects/rockmanexe-reverse
+cd ~/projects/rockmanexe-reverse
 bash scripts/setup-tools.sh
 ```
 
