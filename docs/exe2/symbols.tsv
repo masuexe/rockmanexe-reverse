@@ -283,7 +283,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08082F90	AE2E	fn	ActorHitReactionAndMercyApply	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies non-MegaMan actor flinch and 60f/120f mercy invincibility from gActorHitModReactionTable
 0x0808301E	AE2E	fn	ActorDamageAuraAndStatusIntake	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Processes Guard break, panel modifiers, Barriers/Auras, Jealosy, Paralyze, Freeze, Step-Shock, and Blind
 0x0808311C	AE2E	fn	ActorConveyorIceAndWindPushUpdate	(r5: obj*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Initiates 8-frame forced panel slides for Ice, Conveyor, and Wind push (0x2000/0x4000)
-0x08083180	AE2E	fn	ActorCheckMagnetAndConveyorSlide	(r5: Actor*) -> int	verified	docs/exe2/notes/combat-and-collision.md	Checks GetPanelFlags(x, y-1/y+1) & 0x0200 vertical magnet pull when cooldown == 0 (20f)
+0x08083180	AE2E	fn	ActorCheckMagnetAndConveyorSlide	(r5: Actor*) -> int	verified	docs/exe2/notes/combat-and-auras.md	Checks GetPanelFlags(x, y-1/y+1) & 0x0200 vertical magnet pull when cooldown == 0 (20f)
 0x080831DC	AE2J	fn	ActorBonusBreakAndStatusWeaknessDamage	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Adds +200 Null dmg on Break-vs-IceFreeze or 0x100000, and +300 Null dmg on elemental status weakness
 0x08083258	AE2J	fn	ActorElementWeaknessAndStoneBodyCalc	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Applies +10 Step-Shock step dmg, 2x body weakness (Heat>Wood>Elec>Aqua>Heat), and StoneBody 1-HP clamp
 0x080832E8	AE2E	fn	ActorStepShockAndParalyzeFlashUpdate	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Ticks obj+0x30 Step-Shock (180f) / Blind (300f) countdown outside dim, forces yellow palette when (timer & 2) == 0, clears 0x1008 at 0
@@ -296,7 +296,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080834D8	AE2E	table	gElementWeaknessBucketOffsetTable	u8[5]	verified	docs/exe2/notes/combat-and-auras.md	Maps target element (0..4) to 2x weakness bucket byte offset [0, 8, 6, 2, 4]
 0x080834FE	AE2E	fn	BarrierDamageCheck	void -> void	verified	docs/exe2/notes/style-change-and-custom.md	Resolves Barrier/Aura damage absorption (state 4 = 1-hit Barrier used by Shield/HubStyle FirstBarrier)
 0x08083510	AE2E	table	gBarrierAndAuraHandlerTable	u32[11]	verified	docs/exe2/notes/combat-and-auras.md	Jump table for Barrier, BblWrap, LeafShld, Aqua/Fire/Wood/ElecAura, and LifeAur1..3
-0x080836F0	AE2E	fn	ActorCanMoveCheck	(r5: Actor*) -> bool	verified	docs/exe2/notes/combat-and-collision.md	Returns 0 when status_flags & 0x420A != 0 (including 0x4000 StoneBod)
+0x080836F0	AE2E	fn	ActorCanMoveCheck	(r5: Actor*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Returns 0 when status_flags & 0x420A != 0 (including 0x4000 StoneBod)
 0x08083788	AE2E	fn	ActorSpawnStatusVisual	(r4: idx, r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Spawns Pool 4 Effect 0x0D (0x080BB630) status visual (0=Ice 10-0e anim 4, 1=Blind 14-0b, 2=Confuse 14-15) from 0x080BB698 (0x0C is shatter debris)
 0x080837CA	AE2E	fn	HealOrTriggerAntiRecv	r0=amount,r5=mm*	verified	docs/exe2/notes/combat-and-auras.md	Used by Recov10..300: heals r0 (+0c-05 FX + SFX 0x72) or triggers opponent AntiRecv in real-time for 2*r0 HP damage (+SFX 0x127)
 0x08083C2C	AE2J	fn	CollisionAllocSlot	(r5: obj*) -> bool	verified	docs/exe2/notes/combat-and-auras.md	Allocates a 0x40-byte slot in gCollisionPool (0x02007F20) and links obj+0x50
@@ -460,11 +460,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08088C5C	AE2E	fn	ChipAct51_VarSwrd	(r5: Actor*) -> void	verified	docs/exe2/chips.md	VarSwrd (Chip 121): 48f hold-A command window matching 5 sequences (Long/Hero/Wide/Life/3x SonicBoom) or 1x1 Sword
 0x08088CE8	AE2E	table	gVarSwrdCommandSequences	u16[]	verified	docs/exe2/chips.md	VarSwrd Side-0 (0x08088CE8) and Side-1 Left/Right-mirrored (0x08088D1A) zero-terminated key chord arrays
 0x08088E52	AE2E	fn	ChipAct52_Punch	((r5: obj*) -> void)	verified	docs/exe2/chips.md	ChipJumpTable[52]: Punch PA handler firing 6 rocket-fist projectiles (Atk 0x8D sub=3) every 10f
-0x08088F2E	AE2E	fn	ChipAct53_AntiDmgCounter	(r5: Actor*) -> void	verified	docs/exe2/notes/combat-and-collision.md	8f flinch (SFX 0xB6) -> 8f hidden -> z=48px ninja shuriken throw (00-00 anims 0x29..0x2B)
+0x08088F2E	AE2E	fn	ChipAct53_AntiDmgCounter	(r5: Actor*) -> void	verified	docs/exe2/notes/combat-and-auras.md	8f flinch (SFX 0xB6) -> 8f hidden -> z=48px ninja shuriken throw (00-00 anims 0x29..0x2B)
 0x08088F60	AE2J	fn	MegaManActionInputAndRapidTrigger	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Processes B-release charge fire, rapid-fire cooldown, A-chip trigger, and Shield B+Left Guard
 0x08088FA4	AE2J	fn	CheckShieldStyleGuardInput	Actor* self -> bool	verified	docs/exe2/notes/style-change-and-custom.md	Raises Guard request (0x08) when style_type in {4, 5}, newly pressed Back (+0x10), and 8f B-press buffer (+0x11) > 0
 0x08088FC8	AE2J	fn	MegaManFireWeaponDispatch	Actor* self -> void	verified	docs/exe2/notes/style-change-and-custom.md	Dispatches queued chips, Charge Shots (incl. Shadow->StepSwrd 80 override), Shield Guard, or MegaBstr
-0x080890DE	AE2E	fn	ChipAct54_AntiSwrdCounter	(r5: Actor*) -> void	verified	docs/exe2/notes/combat-and-collision.md	Fires 3 sequential SonicBoom (Attack 0x31) sword shockwaves
+0x080890DE	AE2E	fn	ChipAct54_AntiSwrdCounter	(r5: Actor*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Fires 3 sequential SonicBoom (Attack 0x31) sword shockwaves
 0x080890E0	AE2J	data	ChargeShotChipIdTable	u16[5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-element Charge Shot chip IDs: [0 MegaBstr, 65 ZapRing1, 266 Flamethrower, 8 Bubbler, 62 Twister]
 0x080890F4	AE2J	data	ChargeSpeedTable	u16[5][5]	verified	docs/exe2/notes/style-change-and-custom.md	Per-frame Buster charge accumulator increments by [element][charge_lv]
 0x08089148	AE2J	data	BusterRapidDelayTable	u8[5][8]	verified	docs/exe2/notes/style-change-and-custom.md	Post-shot Buster cooldown frames by [rapid_lv][panel_dist]
