@@ -66,3 +66,11 @@ War-Rock is an attack object (Atk5D) at height 20 with a ground shadow. Act86 at
 - Mine at `0x021AE30C` builds one bottom-to-top, left-to-right list. The call at `0x021AE336` swaps 20 pairs. At `0x021AE3AE` each of 15 stops flashes for two ticks and hides for two. The index wraps modulo the list length.
 - Anubis calls `0x021B8090` from `0x021AF428`. The incremented counter signals poison when its low three bits equal seven (7 and 15). At 16 the counter resets and the mist draws from a list shuffled once per candidate. The receiver at `0x021B80AE` decrements HP by one.
 - Remobit uses the same steps as EXE1 at `0x021D18E8`. The drone sets height 40 at `0x021AEC06`, then descends one pixel per tick. The separate windup setup at `0x021AEF48` loads 30. The tower retains the looping signal sprite (Eff00[40], animation 5) at `0x021AFB64` and frees it at `0x021AFBF6`.
+
+## Quake impact
+
+Verified B6XJ rev 0 on 2026-12-15. OV0 attack entry 0x23 at `0x0207D288` points to OV9 `0x021ABB74`. The landing state starts at `0x021ABD1C`.
+
+- Center. After sound 126, `0x021ABD4C` calls Atk19 with configuration `0x02030019` and duration 1. On contact the default spark is Fx00[0x19] (sprite 265, animation 0, six frames). Fx00 steps the sprite at `0x021A432C` during initialization before calling the update routine at `0x021A4340`. A hole skips the shake, crack and splash.
+- Neighbors. The loop at `0x021ABD84` walks signed pairs at `0x021D137C` backwards using byte counts 0, 4 and 8 at `0x021D1384`. Quake1 has no extra tiles. Quake2 visits down then up. Quake3 visits right, left, down and up. Only solid neighbors receive Eff04 via `0x021ABDBA`.
+- Despawn. All three tiers set +0x1C to 90 and enter state 0x14. On the next update the subtraction yields 89, so `bls` at `0x021ABDDC` falls through. The call at `0x021ABDE8` creates Fx00[0x0F] at the center even on a miss or a hole (sprite 248, animation 0, four frames). The boulder then enters destruction state 8.

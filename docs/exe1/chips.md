@@ -178,7 +178,7 @@ All `8` chips use `Act00_Chip04_BombQuake` (`0x080579BA` AREE / `0x08057762` ARE
      - `23 Quake2` (`120` Null): **`[(0, -1), (0, 1)]`** (three panels in the landing column)
      - `24 Quake3` (`150` Null): **`[(-1, 0), (1, 0), (0, -1), (0, 1)]`** (`5`-tile `+` cross)
    - [The splash table is read backwards in pairs](notes/arrow-and-quake.md#quake-splash). The first pair visited by Quake2 is (0, 1).
-   - Boulder remains visible for **`90`f** before `Fx00[15]` (`Spr 231 p0 a0`) despawn puff.
+   - The [despawn flash](notes/arrow-and-quake.md#quake-splash) starts on the next update after landing (`Fx00[15]`, sprite 231, animation 0, four frames).
 
 #### Family 5 — Spreaders (`10: Spreader`, `11: Bubbler`, `12: Heater`, `14: Shotgun`, `15: CrossGun`)
 
@@ -963,11 +963,11 @@ Two dimming templates govern all `17` Navis:
 | `222` | `B-Bomb` / `ベータボム` | `6` uses: `LilBomb`×2, `CrosBomb`×2, `BigBomb`×2 | `50 / 70 / 90` Null | `82`f/throw (`anim 10` `22`f + `60`f recov; `40`f arc to `x+3`) | `492`f min | `Atk0A` (`spr=0x6E`) -> `Eff04` (`ColAttr[3]`, vertical column / five-panel cross / `3×3` square). Throw SFX `0x77`, impact SFX `0x76`. |
 | `223` | `B-Sword` / `ベータソード` | `6` uses: `Sword`×2, `WideSwrd`×2, `LongSwrd`×2 | `80 / 80 / 80` Null | `29`f/swing (`anim 6` `22`f + `anim 7` `7`f + `0`f recov) | `174`f min | `Atk03` (`spr=0x6C`, `Fx07`, `Atk19(0x02010019)` `1×1` / `1×3` / `2×1` at frame `7`; `SFX 0x75`) |
 | `224` | `B-Wave` / `ベータウェーブ` | `6` uses: `ShokWave`×2, `SoniWave`×2, `DynaWave`×2 | `60 / 80 / 100` Null | `97`f/wave (`anim 12` `32`f + `anim 13` `5`f + `60`f recov) | `582`f min | `Atk0E` (`spr=0x73`, `15`f / `10`f / `6`f per pan, `ColAttr=3`, stops on holes; `SFX 0x7A`) |
-| `225` | `B-Quake` / `ベータクェイク` | `6` uses: `Quake1`×2, `Quake2`×2, `Quake3`×2 | `90 / 120 / 150` Null | `82`f/throw (`anim 10` `22`f + `60`f recov) | `492`f min | `Atk23` (`spr=0x6B`->`0x21`, falls `z=48` at `-8` px/f onto `x+3`, cracks pan + `0` / vert / `+` `Fx04`, `CamShake(2,35)`, `InstantHit(0x02030019)`, `90`f linger; `SFX 0x77`, `0x7E`) |
+| `225` | `B-Quake` / `ベータクェイク` | `6` uses: `Quake1`×2, `Quake2`×2, `Quake3`×2 | `90 / 120 / 150` Null | `82`f/throw (`anim 10` `22`f + `60`f recov) | `492`f min | `Atk23` (`spr=0x6B`->`0x21`, falls `z=48` at `-8` px/f onto `x+3`, cracks pan + `0` / vert / `+` `Fx04`, `CamShake(2,35)`, `InstantHit(0x02030019)`, next-tick despawn flash; `SFX 0x77`, `0x7E`) |
 | `226` | `S-Bomb` / `シグマボム` | `9` uses: `LilBomb`×3, `CrosBomb`×3, `BigBomb`×3 | `50 / 70 / 90` Null | `82`f/throw (`anim 10` `22`f + `60`f recov; `40`f arc to `x+3`) | `738`f min | `Atk0A` (`spr=0x6E`) -> `Eff04` (`ColAttr[3]`, vertical column / five-panel cross / `3×3` square). Throw SFX `0x77`, impact SFX `0x76`. |
 | `227` | `S-Sword` / `シグマソード` | `9` uses: `Sword`×3, `WideSwrd`×3, `LongSwrd`×3 | `80 / 80 / 80` Null | `29`f/swing (`anim 6` `22`f + `anim 7` `7`f + `0`f recov) | `261`f min | `Atk03` (`spr=0x6C`, `Fx07`, `Atk19(0x02010019)` `1×1` / `1×3` / `2×1`; `SFX 0x75`) |
 | `228` | `S-Wave` / `シグマウェーブ` | `9` uses: `ShokWave`×3, `SoniWave`×3, `DynaWave`×3 | `60 / 80 / 100` Null | `97`f/wave (`anim 12` `32`f + `anim 13` `5`f + `60`f recov) | `873`f min | `Atk0E` (`spr=0x73`, `15`f / `10`f / `6`f per pan, `ColAttr=3`, stops on holes; `SFX 0x7A`) |
-| `229` | `S-Quake` / `シグマクェイク` | `9` uses: `Quake1`×3, `Quake2`×3, `Quake3`×3 | `90 / 120 / 150` Null | `82`f/throw (`anim 10` `22`f + `60`f recov) | `738`f min | `Atk23` (drops onto `x+3`, cracks pan + `0` / vert / `+` `Fx04`, `CamShake(2,35)`, `InstantHit(0x02030019)`, `90`f linger; `SFX 0x77`, `0x7E`) |
+| `229` | `S-Quake` / `シグマクェイク` | `9` uses: `Quake1`×3, `Quake2`×3, `Quake3`×3 | `90 / 120 / 150` Null | `82`f/throw (`anim 10` `22`f + `60`f recov) | `738`f min | `Atk23` (drops onto `x+3`, cracks pan + `0` / vert / `+` `Fx04`, `CamShake(2,35)`, `InstantHit(0x02030019)`, next-tick despawn flash; `SFX 0x77`, `0x7E`) |
 
 ##### Exact Beta (`4` entries in `PA_3ChipTable`) & Sigma (`24` entries in `PA_5ChipTable`) Recipes
 
