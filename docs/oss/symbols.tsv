@@ -113,6 +113,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206DBC8	B6XJ	fn	Act00_MegaMan	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV0] Pool 1 Kind 0 MegaMan entry (0x020855B4[0]) dispatching state table 0x020857AC
 0x0206E120	B6XJ	fn	Act00_Deletion	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Player deletion sequence: static anim 0, 22f white flash with 15f Eff00[0x15] (spr 0xF3, r4=0x000F0015), hide + 8 spiraling Eff[0x0D] orbs (spr 0xEC) + 60f wait
 0x0206E380	B6XJ	fn	Act00_SSWarpStun	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Waits 120 frames on the destination panel and returns to the saved origin.
+0x0206E498	B6XJ	fn	Act00_FinishStep	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] On movement animation end, active Drain queues 10 damage every third completed step and resets obj+0x6B.
 0x0206E524	B6XJ	fn	Act00_PlayDeathSfx	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Plays player deletion SFX 0x73 (115) + death voice 0x1D5 (EXE) / 0x20B (SS); called from 0x0206DF92
 0x0206E548	B6XJ	fn	Act00_PlayHurtSfx	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Plays player hurt SFX 0x71 (113) + 50% hurt voice from 0x02085868/0x0208586E
 0x0206E608	B6XJ	fn	Act00_AuraTimerTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Decrements 1800f Aura timer navi[+0x3A] and breaks Aura on 0
@@ -131,6 +132,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206EEC6	B6XJ	fn	DespawnNaviFieldSummon	(u8 side)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Despawns per-side field summon at NaviData+0x50 with [obj+5]=1, [obj+0]|=4
 0x0206F032	B6XJ	fn	ClearNaviChipQueueAndHud	(u8 side)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Clears NaviData+0x20/+0x07/+0x60..+0x69 chip/PA queues and hides chip/PA banners
 0x0206F17C	B6XJ	fn	Act00_SetIronBody	(u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Activates 900f (0x0384) IronBody with (dmg+3)>>2 reduction
+0x0206F1C0	B6XJ	fn	Act00_SetDrain	(u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Sets the 600-tick Drain timer at navi+0x36, resets the step counter at obj+0x6B and sets obj+0x6C bit 0x02.
 0x0206F226	B6XJ	fn	ClearNaviIronBody	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Clears IronBody timer (+0x34), obj+0x6C bit 0x40, obj+0x62 hit handler, and restores normal palette 0/4
 0x0206F254	B6XJ	fn	ClearNaviDrain	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Clears Drain timer (+0x36), obj+0x6B, obj+0x6C bit 0x02, and frees overlay object at NaviData+0x58
 0x0206F304	B6XJ	fn	ResetNaviDefensiveState	(u8 side)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Clears mercy flash, barrier/stealth timers, Barrier/Aura (0x0206EE86), IronBody (0x0206F226), Drain (0x0206F254), restores visibility
