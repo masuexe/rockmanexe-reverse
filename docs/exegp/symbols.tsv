@@ -5,7 +5,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020031E4	A89J	ram	gVramBankSelect	u16	verified	docs/exegp/rom-map.md	Its low two bits select one of four VRAM banks at 0x06007800
 0x02003250	A89J	ram	gFrameState	offset table at +0x414	verified	docs/exegp/rom-map.md	The frame state record; +0x414 holds the u16 offset list 0x081C7B9C
 0x02003670	A89J	ram	gBattleObjectState	+0x11AE a flag byte	verified	docs/exegp/notes/objects.md	The battle object state record; 0x0800C264 tests bit 0x04 of +0x11AE
-0x02004E40	A89J	ram	gSceneFlags	+0x04 the gate byte	verified	docs/exegp/notes/gate.md	Its byte +4 must have a zero low nibble for state 6 step 2 to pass; the writer is unidentified
+0x02004E40	A89J	ram	gSceneFlags	+0x04 the gate byte	verified	docs/exegp/notes/gate.md	Its byte +4 is tested for a zero low nibble by two routines; a polling drive read it as 0x00 (open)
 0x020070F0	A89J	ram	gSceneState	state at +0x00	verified	docs/exegp/notes/tasks.md	The scene record: +0x00 state, +0x10..+0x13 the four counters
 0x0200B7A8	A89J	ram	gState6Step	u8	verified	docs/exegp/notes/transitions.md	The step counter state 6 sub 1 advances from 0; it reached 2 in the drive
 0x03000400	A89J	ram	gIwramState	callbacks at +0x165 and +0x1AE	verified	docs/exegp/rom-map.md	The IWRAM state block the entry writes the two frame callbacks into
