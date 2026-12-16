@@ -49,10 +49,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801D700	A89J	fn	AssetTableReader	r4=record	verified	docs/exegp/extract-map.md	Reads the table first halfword, scales 0x020031E4, and fills the record +0x12, +0x13 and +0x60
 0x080264A4	A89J	fn	SceneEntry	r0=scene	verified	docs/exegp/notes/tasks.md	A 20-state machine on the record at 0x020070F0, dispatched through the table 0x082A7E94
 0x0804D9D8	A89J	fn	SceneDispatch	r0=record, r1=handler	verified	docs/exegp/notes/scene.md	The one tail call every scene sub-dispatch uses
+0x08140000	A89J	data	gRegionA	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
+0x08160000	A89J	data	gRegionB	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
 0x08160604	A89J	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/notes/battle-backgrounds.md	Player zero is the music player
 0x08160658	A89J	table	M4ASongTable	8 bytes x 170	verified	docs/exegp/notes/battle-backgrounds.md	Player zero songs 1 and 3 through 17
+0x081C0000	A89J	data	gRegionC	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names
 0x081C7B9C	A89J	table	gFrameStateOffsets	u16 list	verified	docs/exegp/rom-map.md	A list of u16 offsets the frame state holds at +0x414; it starts 0x00FF, 0, 0, 2, 10, 17
 0x081C9E38	A89J	table	gAssetTable	header + 200 x ptr	verified	docs/exegp/extract-map.md	Header 0x12, 0x24, 0x38, 0 then 200 even pointers into 0x08050000-0x08060000
+0x081CC334	A89J	table	gResourceDescriptors	38 x ptr	verified	docs/exegp/notes/resources.md	14 code pointers and 24 data bases across four regions; the Thumb bit tells which
 0x081CC438	A89J	table	gBattleObjectKindTable	s8 per kind	verified	docs/exegp/notes/objects.md	Kinds above 0x3B are remapped through this signed-byte table
 0x081CC47C	A89J	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/notes/objects.md	8 methods by 3 variants; method 2 holds the background setup, method 4 the step and method 7 the offset write
 0x081CC4DC	A89J	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/notes/battle-backgrounds.md	Map and graphics bank, sequence, delay, auxiliary ID, height and signed steps
@@ -60,6 +64,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081CC844	A89J	table	gTextMaster	201 x ptr	verified	docs/exegp/notes/text-tables.md	The master text table: one pointer a group, each at a list of string pointers
 0x081CD2A8	A89J	table	gRecords4	4-byte records	verified	docs/exegp/notes/objects.md	The 4-byte record table 0x08011A5C indexes; it holds records, not pointers
 0x081D3CC0	A89J	table	gRecords20	0x20-byte records	verified	docs/exegp/notes/objects.md	The 0x20-byte record table 0x08011A40 indexes
+0x081E0000	A89J	data	gRegionD	(resource)	verified	docs/exegp/notes/resources.md	The region holding the 0x20-stride record tables, named once as a base
 0x08265280	A89J	table	gTopTwoBitPointers	4 x ptr	verified	docs/exegp/notes/objects.md	The 4-entry pointer table 0x08011A74 indexes; the words are 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0
 0x082A0DE0	A89J	table	gTextIdMap	bytes	verified	docs/exegp/notes/dispatch.md	A byte map the dispatch routine 0 indexes by the record +0x11
 0x082A0E84	A89J	table	gObjectDispatch	29 x ptr	verified	docs/exegp/notes/dispatch.md	29 distinct Thumb routines: a text-and-message dispatcher, not chip effects
