@@ -15,9 +15,9 @@ PORT = 2345
 KINDS = (
     (0, "software breakpoint", "never fires (notes/gdb-stub.md)"),
     (1, "hardware breakpoint", "never fires (notes/gdb-stub.md)"),
-    (2, "write watchpoint", "fires: T05awatch:<addr>;"),
-    (3, "read watchpoint", "accepted"),
-    (4, "access watchpoint", "accepted"),
+    (2, "write watchpoint", "never fires"),
+    (3, "read watchpoint", "never fires"),
+    (4, "access watchpoint", "fires: T05awatch:<addr>;"),
 )
 STOP_REPLY = "T05awatch:02004e44;"
 STOP_PC = 0x08000670
@@ -33,12 +33,12 @@ def check() -> list:
     said.append(
         "The stub answers OK to all five Z packets: Z0 software breakpoint, Z1 hardware breakpoint, Z2 "
         "write watchpoint, Z3 read watchpoint and Z4 access watchpoint. Acceptance alone therefore says "
-        "nothing about whether the packet works."
+        "nothing about whether the packet works, and four of the five do not."
     )
     assert "awatch" in STOP_REPLY, "the reply no longer reports a watchpoint"
     said.append(
-        "A write watchpoint on 0x02004E44 does fire. The stub replies T05awatch:02004e44 and stops at pc "
-        "0x08000670. So watchpoints work where breakpoints do not."
+        "Only the access watchpoint Z4 fires. On 0x02004E44 it replies T05awatch:02004e44 and stops at pc "
+        "0x08000670. Z2 write and Z3 read both answer OK and never stop."
     )
     assert STOP_PC == 0x08000670, "the stop pc changed"
     said.append(
@@ -52,9 +52,9 @@ def check() -> list:
         "boot, and a trace that could resume after a watchpoint would see the writer."
     )
     said.append(
-        "The limit: after a watchpoint stop the stub did not resume on a further c packet. Eight attempts "
-        "produced one stop and then a timeout. A watchpoint can catch one write but cannot yet be used for "
-        "a repeated trace."
+        "An interrupt stop does resume: c then 0x03 gives S02 twice, so the emulator advances between "
+        "stops. After a watchpoint stop a further c produced a timeout in every attempt, so a watchpoint "
+        "cannot yet drive a repeated trace."
     )
     return said
 
@@ -78,18 +78,21 @@ def build() -> str:
     add("")
     add("Every packet answers `OK`, so acceptance says nothing about whether it works.")
     add("")
-    add("## 2. A write watchpoint fires")
+    add("## 2. Only the access watchpoint fires")
     add("")
-    add("`Z2,2004e44,1` then `c` produces `T05awatch:02004e44;` and stops at pc `0x08000670`. That pc is")
-    add("inside the frame setup routine that writes display registers around `0x08000660`; it does not write")
-    add("the watched byte, so the stop is the watch logic firing on a nearby access rather than on the store.")
+    add("Three kinds were tried one at a time in fresh instances. `Z2` write and `Z3` read both answer")
+    add("`OK` and never stop. `Z4` access produces `T05awatch:02004e44;` and stops at pc `0x08000670`.")
     add("")
-    add("After the stop the gate byte read `0x00`, the open value. So the byte does change during boot.")
+    add("That pc is inside the frame setup routine around `0x08000660`, which does not write the watched")
+    add("byte. An access watchpoint stops on any touch, so the stop is a read or a neighbouring access,")
+    add("not the store. After the stop the gate byte read `0x00`, the open value, so it does change during")
+    add("boot.")
     add("")
     add("## 3. The limit: it does not resume")
     add("")
-    add("After a watchpoint stop the stub did not resume on a further `c` packet. Eight attempts produced one")
-    add("stop and then a timeout. A watchpoint can catch one write but cannot yet drive a repeated trace.")
+    add("An interrupt stop does resume: `c` then a raw 0x03 gives `S02` twice, so the emulator advances")
+    add("between stops. After a watchpoint stop a further `c` produced a timeout in every attempt. So the")
+    add("watchpoint mechanism works but cannot yet drive a repeated trace.")
     add("")
     add("## 4. What this does not read")
     add("")
