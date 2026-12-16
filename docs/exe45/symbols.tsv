@@ -27,6 +27,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08007B08	BR4J	fn	ResultFollow	-	verified	docs/exe45/notes/chip-use.md	Battle type 0x44 stores byte +1 as 0xC; otherwise 0x0801F3D0 return 2 calls 0x080086A0 and other nonzero returns store 0xC
 0x08007D2E	BR4J	fn	ResultFollowFlagSet	-	verified	docs/exe45/notes/chip-use.md	A nonzero 0x0801FA40 calls four routines, then stores byte +1 as 0xC
 0x08007D52	BR4J	fn	ResultFollowFlagClear	-	verified	docs/exe45/notes/chip-use.md	A nonzero 0x0801FC9E calls two routines, then stores byte +1 as 0xC
+0x08007E0C	BR4J	fn	SetBattlePaused	void	verified	docs/exe45/notes/tactics-menu.md	Sets [r10+0x40]+9 = 1 to pause battle actors, timers, and gauge
+0x08007E16	BR4J	fn	ClearBattlePaused	void	verified	docs/exe45/notes/tactics-menu.md	Clears [r10+0x40]+9 = 0 to resume battle ticks
 0x08007E98	BR4J	fn	StoreSideKeys	r0=side, r1=halfword	verified	docs/exe45/notes/side-keys.md	Stores the halfword at the side record +2 and the newly set bits at +4
 0x08007EB4	BR4J	fn	GetSideKeys	r0=side -> ptr	verified	docs/exe45/notes/side-keys.md	Returns 0x020356C0 + side*8, the side's 8-byte key record
 0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
@@ -42,6 +44,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08008E24	BR4J	fn	PackLinkNaviStats	-	verified	docs/exe45/notes/controller3-battle.md	Packs local NaviStats for link battle; sets +0x26=3 when flag 0x1E30 clear else 2
 0x080090D0	BR4J	fn	CopyCommandKind	(void)	verified	docs/exe45/notes/gauge-and-kind.md	Copies header bytes at 0x0203C804 into op-state +6 and +7
 0x08009122	BR4J	fn	InstallController3Lists	(void)	verified	docs/exe45/notes/controller3-queue.md	Copies side 0 from 0x0203C804 and side 1 from 0x0203C904
+0x0800915E	BR4J	fn	SendTacticsPacket	r0=target, r1=distance	verified	docs/exe45/notes/tactics-menu.md	Packs 0xA9B8C7D6 link packet (encoded target offset + distance 1..5) into 0x0203A1B0 and sends
+0x080091B8	BR4J	fn	ApplyTacticsPackets	void	verified	docs/exe45/notes/tactics-menu.md	Applies received 0xA9B8C7D6 target ptr (op-state +0x44) and distance (op-state +0x0E) for side 0 and link side 1
 0x08009486	BR4J	fn	PassAttackDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	Passes halfword +0x2C when record +0x09 bit 0x04 is set, otherwise passes 0
 0x0800963C	BR4J	fn	PassAttackDamage171	r5=actor	verified	docs/exe45/notes/chip-use.md	Same pass as 0x08009486, but chip 0x171 and zero halfwords when byte +7 is 1 or 0x080085E6 is nonzero
 0x0800992E	BR4J	fn	StoreAttackResult	r0=side r2=actor	verified	docs/exe45/notes/chip-use.md	Writes r2 at 0x0203A400 + side*0x50 word +8
@@ -163,6 +167,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801FCB8	BR4J	table	gTacticsMenuStates	3 x ptr	verified	docs/exe45/notes/tactics-menu.md	The tactics menu's three top-level states
 0x0801FE3C	BR4J	table	gTacticsMenuSubStates	8 x ptr	verified	docs/exe45/notes/tactics-menu.md	The eight sub-states the option state picks by record byte +1
 0x0801FE76	BR4J	fn	ApplyTacticsGaugeCost	r0=side	verified	docs/exe45/notes/tactics-menu.md	Subtracts 0x0A from the side's gauge once, when its per-side state byte has bit 1
+0x08021230	BR4J	fn	TacticsDistanceLeft	r5=record	verified	docs/exe45/notes/tactics-menu.md	Increments distance [r5+0x11] 1..5 wrapping 5->1 (further back) and plays SFX 0x7D
+0x08021246	BR4J	fn	TacticsDistanceRight	r5=record	verified	docs/exe45/notes/tactics-menu.md	Decrements distance [r5+0x11] 5..1 wrapping 1->5 (closer) and plays SFX 0x7D
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
 0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
 0x08022F1C	BR4J	fn	CompareSideHalves	r0=side1, r1=side0, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the two side halfwords and which side is larger
@@ -224,6 +230,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080256DC	BR4J	fn	StepAdjacentUpDownBack	r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks a safe 1-panel orthogonal step in {Up, Down, Back} (0x08025710)
 0x08025718	BR4J	fn	StepAdjacent4Dir	r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks a safe 1-panel orthogonal step in {Up, Down, Left, Right} (0x08025758)
 0x08025764	BR4J	fn	StepTowardPanel	r0=tx, r1=ty, r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks 1 orthogonal step (sign(dx) or sign(dy)) toward (tx, ty) avoiding threats and lava
+0x080259AA	BR4J	fn	GetOpTarget	r0=side -> ptr	verified	docs/exe45/notes/tactics-menu.md	Returns op-state +0x44 target actor pointer for side
+0x080259C2	BR4J	fn	ValidateOpTargets	void	verified	docs/exe45/notes/tactics-menu.md	Reassigns op-state +0x44 for both sides when the current target actor is deleted
 0x08025AAC	BR4J	fn	ApplyLavaStepExclude	r3=forbid, r5=actor -> r3	verified	docs/exe45/notes/controller3-battle.md	ORs 0x1000 (lava) into step forbid mask unless FloatShoes (f1 & 0x20) or Fire element
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
 0x08025E3C	BR4J	fn	ChipUseObjectClear	r0=object -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when [[object+0x54]+0x64] has none of bits 0x02, 0x08 and 0x200 set

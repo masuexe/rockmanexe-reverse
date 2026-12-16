@@ -18,9 +18,14 @@ The player update calls `0x08008304` for UP and DOWN. It opens the menu only whe
 | side 1 is not in PA input | op-state +0x50 | is 0 |
 
 It then ORs `0x0800834C` for both sides. That routine reads the side's 8-byte key record at
-`0x020356C0 + side*8` and returns 0 when bit 0x30 of the halfword at +4 is set, so holding both UP and DOWN
-cancels the menu. Otherwise it returns `1 << (side*2 + 3)` for DOWN (0x80) and `1 << (side*2 + 2)` for UP
-(0x40).
+`0x020356C0 + side*8` (rising edges at `+4`) and returns 0 when bit `0x30` (LEFT `0x20` or RIGHT `0x10`)
+is set. Otherwise it returns a 4-bit request mask:
+
+| Button | Mask | Meaning |
+|---|---|---|
+| UP (`0x40`) | `2 << (side*2)` (`0x02` / `0x08`) | Open **Target Selection** (sub-state 1) for `side` |
+| DOWN (`0x80`) | `1 << (side*2)` (`0x01` / `0x04`) | Open **Distance Selection** (sub-state 2) for `side` |
+| Battle start (`0x08007A66`, `0x08007AE2`) | `0x0F` | Open **Target then Distance** for both sides (when `[[r10+0x18]+0x32] & 0x10`) |
 
 ## 2. The record
 
@@ -57,36 +62,63 @@ list that belongs to the local side.
 State 1 jumps to `[0x0801FE3C + record byte +1]`. That table holds eight words. Seven of the eight run a
 nested machine of their own on record byte +2, and the eighth, `0x0801FEA2`, is a plain handler.
 
-| Sub-state | Routine | Nested table | Nested states |
-|---|---|---|---|
-| 0 | `0x0801FEA2` | none | - |
-| 1 | `0x0801FFE4` | `0x0801FFF8` | 8 |
-| 2 | `0x0802028A` | `0x0802029C` | 7 |
-| 3 | `0x0802046E` | `0x08020480` | 2 |
-| 4 | `0x0802050C` | `0x08020520` | 5 |
-| 5 | `0x0802065C` | `0x08020670` | 2 |
-| 6 | `0x0802069C` | `0x080206B0` | 13 |
-| 7 | `0x080208A4` | `0x080208B8` | 2 |
+| Sub-state | Index | Routine | Nested table | Nested states | Role |
+|---|---|---|---|---|---|
+| 0 | `0x00` | `0x0801FEA2` | none | - | Opponent opened tactics: prompts local side (`0x08766134[navi*4+4]`) Yes -> sub-state 1 (`mask = 3<<(side*2)`), No -> sub-state 3 |
+| 1 | `0x04` | `0x0801FFE4` | `0x0801FFF8` | 8 | Target selection (`どのてきを ねらう?`): lists enemies/objects (4/page), flashes selected actor + reticle, A confirms into `+0x74`, B cancels (refused if bit 0 set) |
+| 2 | `0x08` | `0x0802028A` | `0x0802029C` | 7 | Distance selection (`てきとの まあいは?`): selects distance `1..=5` (`+0x11`, default 3; LEFT increments 1->5, RIGHT decrements 5->1), A confirms into `+0x78`, B cancels or returns to sub-state 1 on first open |
+| 3 | `0x0C` | `0x0802046E` | `0x08020480` | 2 | Link sync & apply: sends `0xA9B8C7D6` via `0x0800915E`, waits via `0x08009226`, applies both sides' target (`op-state +0x44`) and distance (`op-state +0x0E`) via `0x080091B8`, then enters top-level state 2 |
+| 4 | `0x10` | `0x0802050C` | `0x08020520` | 5 | Escape / Run (`L` button from sub-state 1 or 2): battle-flag `0x20` refuses (`0x0876C944[navi*6+5]`); otherwise Yes/No (`+2`) with escape formula and `0x080086A0` |
+| 5 | `0x14` | `0x0802065C` | `0x08020670` | 2 | Tutorial intro (battle type `0x40`, first open only) |
+| 6 | `0x18` | `0x0802069C` | `0x080206B0` | 13 | Tutorial walkthrough (battle type `0x40`, first open only) |
+| 7 | `0x1C` | `0x080208A4` | `0x080208B8` | 2 | Chip info viewer (`R` button from sub-state 1 or 2 when any of the 3 visible slots is non-empty): shows full chip art/element/damage/description; LEFT/RIGHT cycles occupied slots, B/R returns |
 
-Sub-state 0 is the first one the menu enters. It sets record +2 to 1 on its first frame and calls
-`0x0802131C` with 4, then reads the key state through `0x08055408` and `0x08055418` and stores the next
-sub-state in record +1 from the byte table `0x0801FEEC`.
+Before opening sub-state 1 or 2, `0x08021356` snapshots the local side's current `op-state +0x44` into
+`record +0x74` and `op-state +0x0E` into `record +0x78` and `+0x11`, so cancelling preserves existing settings.
+The window expands over 8 frames (`0x0801FF44`, height 2..16 in steps of 2, SFX `0x7A`) and collapses over
+8 frames (`0x0801FFC2`). Cursor moves play SFX `0x7D`, confirm `0x80`, cancel `0x7F`, refused `0x69`, chip info `0x11B`.
 
-## 5. The gauge cost
+## 5. Battle pause and unpause
 
-`0x0801FE76` applies the cost. For each side it reads the per-side byte at `[[r10+0x18]+0x14+side]`
-(`0x080085CE`) and, when bit 1 of that byte is set, it increments the record's byte at `+6+side`. Once that
-byte has reached 1, it subtracts 0x0A from the side's gauge through `0x08024B20`.
+The tactics menu **pauses the battle** while open:
 
-So each option costs 10 gauge units and the cost is taken once per side.
+- When `0x0800762C` (`TacticsMenuTest`) returns nonzero during active combat, `0x08007632` calls `OpenTacticsMenu`,
+  then `0x0800764A` calls `SetBattlePaused(1)` (`0x08007E0C`, setting `[r10+0x40]+0x9 = 1`, which freezes actor/timer/gauge
+  ticks in `0x080070C4`) and stores `6` at `[r5+4]`. `0x08007B56` transitions the battle state to `0x24` (`0x08007D52`),
+  which ticks `0x0801FC9E` every frame until State 2 (`0x0801FD98`) returns `1`.
+- On close, `0x08007D52` transitions back to battle state `0x0C` (`0x08007598`), where `0x080075A6` calls
+  `SetBattlePaused(0)` (`0x08007E16`) to resume combat.
+- Note: `0x0801FE5C` / `0x0801FE76` (`SubGauge(side, 0x0A)`) exists in ROM right after the sub-state table, but has
+  **no callers or pointer references** anywhere in `BR4J`; opening or using the tactics menu costs 0 gauge.
 
-## 6. Does the menu pause the battle?
+## 6. Link synchronization (`0xA9B8C7D6`) and AI semantics
 
-It does not. The menu has no pause of its own: the gate refuses to open while `0x08007E7C` reports a
-pause, and nothing in the menu sets one. The battle keeps running while the menu is up, which is why the
-gate also refuses to open while a hand is active or either side is in Program Advance input.
+- **Packet (`0x0800915E`)**: 3 words at `0x0203A1B0`: magic `0xA9B8C7D6`, encoded target slot offset (`0x0800917A`:
+  `0` for opponent navi in link battles `battle_type >= 0x46`, or `[r10+0x18]` offset `0x48..0x54` / `0x68..0x84`),
+  and chosen distance `1..=5`.
+- **Apply (`0x080091B8`)**: decodes target pointer (`0x080091F0`) into `op-state +0x44` and stores distance byte
+  into `op-state +0x0E` for side 0 (and side 1 when `battle_type >= 0x46`).
+- **AI consumption**:
+  - `CannonAim` (`0x08025528`): reads `target = GetOpTarget(side)` (`0x080259AA`, `op-state +0x44`) and
+    `distance = op-state +0x0E`. Desired cell is `(target.col - dir * distance, target.row)`, clamped onto the
+    actor's own back column (`1` or `6`) when off-board behind or front-most owned column (`0x0800AA0A`) when
+    too close. Used by `Controller3DefaultAI` (`0x08027F6C`) and `Controller3AttackAI` (`0x08028254`).
+  - `Controller3ChipUse` (`0x080B89C8`) and `0x0802843E` pass `GetOpTarget(side)` to `BeginChipUse` (`0x0800FCBC`).
+  - `ValidateOpTargets` (`0x080259C2` / `0x080259DA`) reassigns `op-state +0x44` when the targeted entity is deleted.
 
-## 7. The 4.5-vs-4 advice menu
+## 7. Graphics, palettes, and text archives
+
+| Asset | ROM address | Format / notes |
+|---|---|---|
+| State 0 DMA list | `0x0801FD64` | 3 entries: BG window tiles `0x08724F30` (`0x9C0` B -> `0x06008020`, tile base 1), chip-info card tiles `0x08724AFC` (`0x280` B -> `0x06009800`), arrow/UI sprites `0x08723B7C` (`0x100` B -> `0x06015E80`) |
+| Window tilemaps (`0x08020A1C`) | `0x087258F0` / `0x08725914` / `0x08725B78` | 18-tile-wide maps: top cap (`0x087258F0`, 1 row), Target window (`0x08725914`, 15 rows + bottom `0x08725B30`), Distance window (`0x08725B78`, 15 rows with `5 4 3 2 1` panel ruler + bottom `0x08725D94`) |
+| Chip-info card tilemap | `0x08724DDC` | 10x17 tilemap (`0x080216B6`), palette table by chip element at `0x08724D7C` (`0x080214EC`) |
+| Per-navi palettes & emblems | `0x08021998` / `0x080219F4` / `0x08021A50` / `0x08021AAC` | 23-entry tables: window BG palette, OBJ cursor palette, 16x16 emblem tiles (`0x80` B -> `0x06015D00`, drawn at `(48, 16)`), and mugshot sprite ID (drawn at `(28, 46)`) |
+| Cursors & reticle sprites | `0x087236FC` / `0x0872387C` / `0x08723AFC` / `0x08723C7C` | Distance down-arrow (3x 16x16 frames, `x = 0x58 - dist*0x10, y = 0x62`), target right-arrow (3x 16x16 frames, `x = 8, y = 0x49 + row*0x10`), battlefield reticle (16x16), target list scroll arrow (2x 8x8 frames) |
+| Navi tactics text | `0x0876C944` | 6 strings per navi: `+0` target prompt (`どのてきを ねらう?`), `+1` distance prompt (`てきとの まあいは?`), `+2` escape confirm, `+3` escaped, `+4` failed, `+5` cannot escape |
+| Link tactics text | `0x08766134` | Per-navi link prompts: `+4` opponent changing tactics Yes/No, `+5` 4.5-vs-4 advice menu |
+
+## 8. The 4.5-vs-4 advice menu
 
 `0x0801FA0C` is the screen a 4.5-vs-4 link gets instead. It uses the same record, `0x02035290`, but zeroes
 only its first 0x10 bytes and stores the side at +4.
@@ -96,14 +128,6 @@ only its first 0x10 bytes and stores the side at +4.
 | 4.5 vs 4.5 | `0x0801FC8C` | 0xE8 | the whole record |
 | 4.5 vs 4 | `0x0801FA0C` | 0x10 | the first 0x10 bytes only |
 
-The advice menu therefore has the target and distance fields and none of the formation options beyond
-them. Its own sub-machine runs at `0x0801FA1C`.
-
-## 8. What this does not read
-
-- **What each option means.** The sub-states are named by where they sit in the flow; the option texts
-  are not read here, and no text archive was followed for them.
-- **Whether the menu syncs over the link.** The record lives in EWRAM and the gate is local, so the menu
-  is at least drawn from local state; whether an option travels to the other console was not found.
-- **The drawing of the menu.** Its display bits are read; its tiles and OAM are not.
+The advice menu runs at `0x0801FA1C` and presents the two advice choices from `0x08766134[navi*4+5]`
+(`てきを おいかけろ!` / `てきと れつをあわせるな!`), synced via `0x1A2B3C4D`.
 
