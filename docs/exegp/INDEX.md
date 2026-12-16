@@ -5,6 +5,14 @@ Target ROM:
 
 ## Quick Lookup Order
 
-1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv)
-2. **Deep-dive topic notes**:
+1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exegp <address or name>`)
+2. **The ROM against itself, from the boot down**: [rom-map.md](rom-map.md) (the ARM boot `0x080000C0`, the
+   Thumb entry `0x0800033C`, the IWRAM and EWRAM anchors, the frame state `0x02003250`, the two frame callbacks
+   `0x08000624` and `0x08000630`, and the random mixer `0x08002910`)
+3. **Deep-dive topic notes**:
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
+
+## Regenerating the tables
+
+`python3 scripts/exegp_rommap.py` asserts what rom-map.md says of the ROM and writes it; `--check` runs the
+assertions alone.

@@ -51,6 +51,9 @@ ROM_CANDIDATES = {
     ("exe6", "BR6J"): ["exe6f.gba"],
     ("exe6", "BR5J"): ["exe6g.gba", "exe6.gba"],
     ("exe6f", None): ["exe6f.gba", "bn6f.gba"],
+    ("exegp", None): ["exegp.gba", "exegp_e.gba"],
+    ("exegp", "A89J"): ["exegp.gba"],
+    ("exegp", "A89E"): ["exegp_e.gba"],
 }
 
 # Known IWRAM code copy overlays: rom_code -> (iwram_dst, rom_src, length)
@@ -713,14 +716,14 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
 
     p_lu = sub.add_parser("lookup", help="Search symbols.tsv and docs before disassembling")
-    p_lu.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45")
+    p_lu.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45, exegp")
     p_lu.add_argument("query", help="Hex address or keyword")
     p_lu.add_argument("--code", help="Optional 4-char ROM code filter (e.g. A6BE, A3XE)")
     p_lu.add_argument("--max-hits", type=int, default=20)
     p_lu.set_defaults(func=cmd_lookup)
 
     p_da = sub.add_parser("disasm", help="Disassemble Thumb-1 instructions with symbol annotation")
-    p_da.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45")
+    p_da.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45, exegp")
     p_da.add_argument("addr", help="ROM or IWRAM address (e.g. 0x08007558 or 0x03007020)")
     p_da.add_argument("--count", type=int, default=50, help="Max instructions")
     p_da.add_argument("--until-ret", action="store_true", help="Stop at first pop {..., pc} or bx lr")
@@ -730,7 +733,7 @@ def main():
     p_da.set_defaults(func=cmd_disasm)
 
     p_tb = sub.add_parser("table", help="Dump pointer or fixed-stride ROM table")
-    p_tb.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45")
+    p_tb.add_argument("game", help="Game key: exe1..exe6, exe6f, exe45, exegp")
     p_tb.add_argument("addr", help="ROM table address")
     p_tb.add_argument("--entries", type=int, default=16)
     p_tb.add_argument("--stride", type=int, default=4)
