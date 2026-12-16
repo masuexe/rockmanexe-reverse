@@ -48,6 +48,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801B6CC	A89J	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/notes/dispatch.md	Reads the record byte +0x10, indexes 0x082A0EB4 and calls 0x0804D9D8; no bounds check
 0x0801D700	A89J	fn	AssetTableReader	r4=record	verified	docs/exegp/extract-map.md	Reads the table first halfword, scales 0x020031E4, and fills the record +0x12, +0x13 and +0x60
 0x080264A4	A89J	fn	SceneEntry	r0=scene	verified	docs/exegp/notes/tasks.md	A 20-state machine on the record at 0x020070F0, dispatched through the table 0x082A7E94
+0x080268C4	A89J	table	gState3Sub1Jump	6 x addr	verified	docs/exegp/notes/drive-log.md	State 3 substate 1 jump table on +0x02; six even addresses used with mov pc,r0 so no Thumb bit
 0x0804D9D8	A89J	fn	SceneDispatch	r0=record, r1=handler	verified	docs/exegp/notes/scene.md	The one tail call every scene sub-dispatch uses
 0x08140000	A89J	data	gRegionA	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
 0x08160000	A89J	data	gRegionB	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
