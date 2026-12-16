@@ -141,6 +141,27 @@ def check(rom: Rom) -> list:
         "state record's flag byte, so 0x02003670 is the battle object's state and +0x11AE one of its flags."
     )
 
+    # Three indexed accessors beside the vtable: a 0x20-byte record table, a pointer table and a 0x400-byte
+    # record table. Each takes a 16-bit index and returns 0 when the index is out of range.
+    assert rom.halfwords(0x08011A30, 8) == (0xB510, 0x0400, 0x0C00, 0x1C04, 0x2C00, 0xD00B, 0xF7FF, 0xFFE0), \
+        "0x08011A30 changed"
+    assert rom.halfwords(0x08011A40, 8) == (0x0400, 0x0C00, 0x4284, 0xD205, 0x0160, 0x4901, 0x1840, 0xE002), \
+        "the 0x20-byte record accessor changed"
+    assert rom.u32(0x08011A50) == 0x081D3CC0, "the 0x20-byte record table moved"
+    assert rom.halfwords(0x08011A5C, 12) == (0x0400, 0x0C00, 0x2800, 0xD005, 0x0080, 0x4901, 0x1840, 0xE002,
+                                              0xD2A8, 0x081C, 0x2000, 0x4770), "the pointer accessor changed"
+    assert rom.u32(0x08011A6C) == 0x081CD2A8, "the pointer table moved"
+    assert rom.halfwords(0x08011A74, 6) == (0x0400, 0x4902, 0x0B80, 0x1840, 0x6800, 0x4770), \
+        "the 0x400-byte record accessor changed"
+    assert rom.u32(0x08011A80) == 0x08265280, "the 0x400-byte record table moved"
+    said.append(
+        "Three indexed accessors sit beside the vtable and share its shape: each takes a 16-bit index, returns 0 "
+        "when the index is out of range, and otherwise returns a record from a ROM table. 0x08011A40 scales the "
+        "index by 0x20 into 0x081D3CC0, 0x08011A5C scales it by 4 into the pointer table 0x081CD2A8, and "
+        "0x08011A74 shifts it left by 2 from a 16-bit value into 0x08265280, which is a 0x400-byte stride. So "
+        "the ROM keeps three record sizes for its game data: 0x20 bytes, a pointer, and 0x400 bytes."
+    )
+
     # The background routines already recorded are vtable entries, which is how the battle reaches them.
     bg = [0x0800C714, 0x0800C7C0, 0x0800C848]
     assert [rom.u32(VTABLE + 4 * (v * METHODS + 6)) & ~1 for v in range(VARIANTS)] == bg, \
@@ -226,7 +247,22 @@ def build(rom: Rom) -> str:
     add("| `0x081CC438` | the kind remap table |")
     add("")
 
-    add("## 5. What this does not read")
+    add("## 5. The three record tables")
+    add("")
+    add("Three indexed accessors sit beside the vtable and share its shape: each takes a 16-bit index, returns 0")
+    add("when the index is out of range, and otherwise returns a record from a ROM table.")
+    add("")
+    add("| Accessor | Stride | Table | How the index scales |")
+    add("|---|---|---|---|")
+    add("| `0x08011A40` | 0x20 | `0x081D3CC0` | index times 0x20 |")
+    add("| `0x08011A5C` | 4 | `0x081CD2A8` | index times 4, a pointer table |")
+    add("| `0x08011A74` | 0x400 | `0x08265280` | the index shifted left by 2 from a 16-bit value |")
+    add("")
+    add("So the ROM keeps three record sizes for its game data: 0x20 bytes, a pointer, and 0x400 bytes. Which of")
+    add("them holds chips, navis or decks was not determined; the accessors are recorded because they are the three")
+    add("places a table read from code would land.")
+    add("")
+    add("## 6. What this does not read")
     add("")
     add("- **Which variant an object picks.** The three variants per method are read as a group; how an object's")
     add("  kind chooses one was not traced.")

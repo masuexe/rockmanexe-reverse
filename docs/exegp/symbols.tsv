@@ -23,6 +23,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C7C0	A89J	fn	StepBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Subtract half-pixel steps and advance the sequence on a zero countdown
 0x0800C848	A89J	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/notes/battle-backgrounds.md	Write scanline offsets and apply pending graphics frame
 0x0800C920	A89J	fn	UploadBattleBgFrame	r0=obj, r1=frame	verified	docs/exegp/notes/battle-backgrounds.md	Select the 20-byte frame record from the BG2 bank
+0x08011A40	A89J	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081D3CC0 + index*0x20, or 0 when the index is out of range
+0x08011A5C	A89J	fn	GetRecordPointer	r0=index -> ptr	verified	docs/exegp/notes/objects.md	Returns the word at 0x081CD2A8 + index*4, or 0 when the index is 0
+0x08011A74	A89J	fn	GetRecord400	r0=index -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x08265280 + index*0x400
 0x08160604	A89J	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/notes/battle-backgrounds.md	Player zero is the music player
 0x08160658	A89J	table	M4ASongTable	8 bytes x 170	verified	docs/exegp/notes/battle-backgrounds.md	Player zero songs 1 and 3 through 17
 0x081C7B9C	A89J	table	gFrameStateOffsets	u16 list	verified	docs/exegp/rom-map.md	A list of u16 offsets the frame state holds at +0x414; it starts 0x00FF, 0, 0, 2, 10, 17
@@ -30,5 +33,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081CC47C	A89J	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/notes/objects.md	8 methods by 3 variants; method 2 holds the background setup, method 4 the step and method 7 the offset write
 0x081CC4DC	A89J	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/notes/battle-backgrounds.md	Map and graphics bank, sequence, delay, auxiliary ID, height and signed steps
 0x081CC748	A89J	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/battle-backgrounds.md	Pointer to frame indices and u32 sequence length
+0x081CD2A8	A89J	table	gRecordPointers	4-byte entries	verified	docs/exegp/notes/objects.md	The pointer table 0x08011A5C indexes
+0x081D3CC0	A89J	table	gRecords20	0x20-byte records	verified	docs/exegp/notes/objects.md	The 0x20-byte record table 0x08011A40 indexes
+0x08265280	A89J	table	gRecords400	0x400-byte records	verified	docs/exegp/notes/objects.md	The 0x400-byte record table 0x08011A74 indexes
 0x087566EC	A89J	table	BattleBgMaps	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to map headers with width and height at +4 and +6
 0x0875E318	A89J	table	BattleBgGraphics	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to banks of 20-byte graphics frame records

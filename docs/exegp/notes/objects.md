@@ -72,7 +72,22 @@ and tests bit `0x04` of it, so `+0x11AE` is one of the record's flag bytes.
 | `0x081CC47C` | the vtable the object's kind selects |
 | `0x081CC438` | the kind remap table |
 
-## 5. What this does not read
+## 5. The three record tables
+
+Three indexed accessors sit beside the vtable and share its shape: each takes a 16-bit index, returns 0
+when the index is out of range, and otherwise returns a record from a ROM table.
+
+| Accessor | Stride | Table | How the index scales |
+|---|---|---|---|
+| `0x08011A40` | 0x20 | `0x081D3CC0` | index times 0x20 |
+| `0x08011A5C` | 4 | `0x081CD2A8` | index times 4, a pointer table |
+| `0x08011A74` | 0x400 | `0x08265280` | the index shifted left by 2 from a 16-bit value |
+
+So the ROM keeps three record sizes for its game data: 0x20 bytes, a pointer, and 0x400 bytes. Which of
+them holds chips, navis or decks was not determined; the accessors are recorded because they are the three
+places a table read from code would land.
+
+## 6. What this does not read
 
 - **Which variant an object picks.** The three variants per method are read as a group; how an object's
   kind chooses one was not traced.
