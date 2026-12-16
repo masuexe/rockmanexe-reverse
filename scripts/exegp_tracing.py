@@ -30,7 +30,7 @@ OPENINGS = (
     ("mgba -d with a command file", "works", "reaches the opening screen and no further"),
     ("mgba -d with the SDL input preload", "the preload loads and SDL_PollEvent is called over 10,000 times",
      "the game still does not advance, because the debugger owns stdin"),
-    ("gdb over the -g stub", "not attempted", "no gdb or gdb-multiarch is installed"),
+    ("gdb over the -g stub", "a hand-written client speaks the stub (notes/gdb-stub.md)", "the stub accepts breakpoints but they never fire; a trace must poll"),
     ("mgba -t with a savestate", "the option exists", "the debugger has no command to write one"),
     ("libmgba with Lua", "the library exports 51 Lua symbols", "the CLI frontend has no script option"),
 )

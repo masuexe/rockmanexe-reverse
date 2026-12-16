@@ -33,6 +33,8 @@ Target ROM:
      excluded, and the two emulator routes that remain. **The chip table is not found.**
    - [notes/tracing.md](notes/tracing.md) — What the mGBA trace can reach: the harness is sound, but it cannot
      leave the opening screen, and four of five openings fail for a stated reason
+   - [notes/gdb-stub.md](notes/gdb-stub.md) — The mGBA GDB stub on port 2345: the protocol, breakpoints that
+     answer OK and never fire, and the drive-and-poll harness that the stub plus the SDL input preload enable
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -45,5 +47,5 @@ assertions alone. `python3 scripts/exegp_objects.py` does the same for notes/obj
 notes/dispatch.md, `python3 scripts/exegp_text.py` for notes/text.md, `python3 scripts/exegp_texttables.py` for
 notes/text-tables.md, `python3 scripts/exegp_groups.py` for notes/text-groups.md, `python3 scripts/exegp_resources.py` for
 notes/resources.md, `python3 scripts/exegp_textids.py` for notes/text-ids.md, `python3 scripts/exegp_chipsearch.py` for
-notes/chip-search.md, `python3 scripts/exegp_tracing.py` for notes/tracing.md, and
-`python3 scripts/exegp_extract.py` for extract-map.md.
+notes/chip-search.md, `python3 scripts/exegp_tracing.py` for notes/tracing.md, `python3 scripts/exegp_gdb.py` for
+notes/gdb-stub.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
