@@ -53,6 +53,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
+0x0800C3D4	BR4J	fn	GetNaviElementPair	(void)->r0, r1	verified	docs/exe45/notes/controller3-navis.md	Returns the side's element pair from 0x0800C3F4
+0x0800C3F4	BR4J	table	gNaviElementPairs	23 x (s8, s8)	verified	docs/exe45/notes/controller3-navis.md	A signed byte pair a navi; 0x0801698C stores it at 0x02033C90 +0x1B and reloads the palette
 0x0800C49C	BR4J	fn	UpdateActorPads	(r0=side)	verified	docs/exe45/notes/controller3-battle.md	Updates AIData pad (+0x1C/+0x1E/+0x20/+0x22) and dimmed_pad (+0x24/+0x26/+0x28/+0x2A) from GetSideKeys(side) even under Controller 3
 0x0800C51C	BR4J	fn	ApplyController3StancePulse	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Blue pulse for behaviour 2 or 10 with flag 0x1E30 clear
 0x0800C554	BR4J	table	gController3BluePulse	u8[16]	verified	docs/exe45/notes/controller3-battle.md	Blue channel intensity indexed by battle time modulo 16
@@ -72,12 +74,20 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D7F2	BR4J	fn	WeaponBuster	(r5=actor, r7=attack block)->int	verified	docs/exe45/navis.md	Damage NaviStats +5 plus 1, the block zeroed, returns action 8
 0x0800D818	BR4J	fn	WeaponChargedShot	(r5=actor, r7=attack block)->int	verified	docs/exe45/navis.md	Damage (+5 plus 1) times 10, the block zeroed, returns action 0x24
 0x0800E074	BR4J	fn	ReadHandDamage	r0=which r5=actor r7=buffer	verified	docs/exe45/notes/chip-use.md	Copies the selected hand slot's record +0x1A into buffer halfword +8, with chip 0xBC replaced by 0x0801AB20
+0x0800E280	BR4J	fn	InitDefaultNaviStats	r0=block	verified	docs/exe45/notes/controller3-navis.md	Zeroes 0x40 bytes and sets +0x30..+0x34 = 100, +0x26 = 3, +0x39 = 1, +0x38 = 0 and +0x36 = 500
 0x0800E314	BR4J	fn	NaviStatsBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStats + side*0x40
 0x0800E324	BR4J	fn	NaviStatsSourceBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStatsSource + side*0x40
 0x0800E340	BR4J	fn	NaviStats_SetByte	(side, offset, value)->void	verified	docs/exe45/navis.md	Writes NaviStats at the offset for the side
 0x0800E3BC	BR4J	fn	SetNaviStatsByte	r1=offset, r2=value, r5=actor	verified	docs/exe45/notes/buster-stats.md	Writes one byte of the actor's side's NaviStats
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
+0x0800E63E	BR4J	fn	RunNaviInitHook	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Runs [0x0800E668 + navi*4] after 0x0800E264
+0x0800E668	BR4J	table	gNaviInitHooks	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	A navi's init hook; only navis 1, 2, 3 and 9 do anything
+0x0800E6C4	BR4J	fn	NaviInitNone	r5=actor	verified	docs/exe45/notes/controller3-navis.md	The empty init hook: a bare mov pc, lr
 0x0800EE7A	BR4J	fn	ActorSetHalfwords	r5=actor	verified	docs/exe45/notes/chip-use.md	Sets actor +0x24 and +0x26 from NaviStats halfword +0x32, or from a table selected by byte +0x23
+0x0800EEE4	BR4J	table	gActorHpReaders	4 x ptr	verified	docs/exe45/notes/controller3-navis.md	Picks an operated-mode HP reader by the actor's +0x04
+0x0800EEF0	BR4J	table	gNaviBaseHp	23 u16	verified	docs/exe45/notes/controller3-navis.md	The navi base HP 0x0800EE7A reads when NaviStats +0x26 is neither 0, 1 nor 3
+0x0800EF60	BR4J	table	gNaviOperatedHp	23 u16	verified	docs/exe45/notes/controller3-navis.md	Operated-mode HP: 0x0800EF2C adds NaviStats +0x25 times 100 when the halfword is non-zero
+0x0800EFC0	BR4J	table	gNaviOperatedHpThird	23 u16	verified	docs/exe45/notes/controller3-navis.md	Third HP table: 0x0800EF8E adds NaviStats +0x25 times 100 when the halfword is non-zero
 0x0800F470	BR4J	fn	FindChipUseTarget	r5=actor -> r0=word, r1=index	verified	docs/exe45/notes/chip-use.md	Walks an index at [actor+0x58]+0x17 and returns the first nonzero word 0x0800F498 reads
 0x0800F498	BR4J	fn	ChipUseTargetWord	r0=index, r5=actor -> word	verified	docs/exe45/notes/chip-use.md	Reads one candidate word for a chip use from the state struct at [r10+0x18]
 0x0800F4CA	BR4J	fn	ChipUseCycle	r5=actor	verified	docs/exe45/notes/chip-use.md	Adds 1 to AIData +0x17, wrapping past 4 for side 0 below battle type 0x46 and past 1 otherwise
@@ -156,14 +166,22 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08023556	BR4J	table	gCommandFlags	3 x 23 x u8	verified	docs/exe45/navis.md	A flag byte by kind and navi: without 0x80 added to op-state +0x28 as itself times 0x100, with it subtracted
 0x080237E8	BR4J	fn	RunController3Attack	r0=slot, r5=actor	verified	docs/exe45/notes/controller3-battle.md	Dispatches per-navi Controller-3 attack from gController3AttackTables (0x08023814)
 0x08023814	BR4J	table	gController3AttackTables	3 x ptr -> 23 x ptr	verified	docs/exe45/notes/controller3-battle.md	Three per-navi attack tables (0x08023820, 0x0802387C, 0x080238D8) used by Controller-3 L/R commands
+0x08023820	BR4J	table	gController3AttackTableR	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Slot 0: the default R attack of each navi
+0x0802387C	BR4J	table	gController3AttackTableL	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Slot 1: the default L attack of each navi
+0x080238D8	BR4J	table	gController3AttackTableCharged	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Slot 2: the charged attack of each navi
+0x0802397C	BR4J	table	gController3BusterGauge	23 u8	verified	docs/exe45/notes/controller3-navis.md	The gauge byte of the buster slot: 2 for navi 0 and 1 for the rest
 0x080241D8	BR4J	fn	GetController3MovePause	r5=actor -> u8	verified	docs/exe45/notes/controller3-battle.md	Returns table[navi_id] + (rng & 7) post-step wait ticks (0x080241F4 is 0 for all 23 navis -> 0..=7)
+0x080241F4	BR4J	table	gController3MovePause	24 u8	verified	docs/exe45/notes/controller3-navis.md	Every entry is 0, so a Controller-3 step pauses 0 to 7 ticks for every navi
 0x0802420C	BR4J	fn	GetController3AttackCharge	r0=slot, r5=actor -> u8	verified	docs/exe45/notes/controller3-battle.md	Returns charge ticks from 0x08024228[navi_id*3 + slot] (RockMan: 0, 0, 60)
+0x08024228	BR4J	table	gController3AttackCharge	23 x 3 u8	verified	docs/exe45/notes/controller3-navis.md	Charge ticks of the R, L and charged slots; slot 0 is 0 for every navi
+0x08024270	BR4J	fn	AttackDamage	r0=zero_damage, r1=damage, r5=actor -> u16	verified	docs/exe45/notes/controller3-navis.md	Returns the damage, or 8 when the damage is 0 and NaviStats +0x2B is non-zero
 0x0802428A	BR4J	fn	ApplyGaugeByte	r0=byte, r5=actor	verified	docs/exe45/notes/gauge-and-kind.md	Adds the byte times 0x100, or subtracts the low 7 bits times 0x100 when bit 0x80 is set
 0x08024544	BR4J	fn	ConfirmOperatedChip	r0=side	verified	docs/exe45/notes/folder.md	Pays the class cost from op-state +0x28 and counts uses against +0x1E
 0x080246FC	BR4J	data	gChipSelectCost	u16[5]	verified	docs/exe45/notes/folder.md	Confirm costs by class: 0x1500, 0x2A00, 0x4000, 0xFFFF, 0xFFFF
 0x0802475C	BR4J	fn	QueueConfirmedChip	r0=side, r1=id -> bool	verified	docs/exe45/notes/folder.md	Puts the chip in the 5-slot hand at 0x02033550+side*0x50, or at +0x4A for a dimming chip
 0x080247E2	BR4J	fn	AppendConfirmedChip	r0=side, r1=chip -> bool	verified	docs/exe45/notes/custom-screen.md	Appends a chip to the operation state's five slots at +0x18 while the count at +0x03 is below 5
 0x08024A4A	BR4J	fn	ClearOneOperation	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes one side: the whole 0x1D0 when flag 0x1E30 is set, else the first 0x60
+0x08024A8E	BR4J	fn	InitController3Slots	r4=op-state, r5=actor	verified	docs/exe45/notes/controller3-navis.md	Copies NaviStats +0x38 into op-state +0x42 and +0x39 into +0x43
 0x08024AC2	BR4J	fn	ClearBothOperationStates	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes both operation states, including the use counts at +0x60
 0x08024AE0	BR4J	fn	ClearOperationHeaders	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes the first 0x60 bytes of each operation state and leaves the use counts
 0x08024B04	BR4J	fn	AddGauge	r0=side, r1=amount	verified	docs/exe45/notes/gauge-and-kind.md	Adds r1 to operation-state +0x28 and stores 0x4000 when the sum is greater
@@ -236,7 +254,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08027B72	BR4J	fn	MagboltAim	r0=column, r1=row, r2,r3=words -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Searches the object's row for a column and returns that pair
 0x08027F6C	BR4J	fn	Controller3DefaultAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Default Controller-3 movement and hazard-avoidance AI (index 1 of gController3Behaviours)
 0x080280A8	BR4J	fn	Controller3AttackAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 L/R active attack stance AI (indexes 2 and 10 of gController3Behaviours)
+0x08028140	BR4J	table	gController3AttackActions	23 x 3 ptr	verified	docs/exe45/notes/controller3-navis.md	The action 0x080280A8 runs for each navi and slot; 0x080284A8 charges and clears the stance
 0x080284D6	BR4J	fn	ScheduleController3Burst	r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Steps burst mode op-state +1 via 0x0802851C (0..2 -> attack after 1 tick; 3 -> pause 8 ticks)
+0x08028528	BR4J	fn	Controller3SlotReady	r5=actor -> int	verified	docs/exe45/notes/controller3-navis.md	Returns 0 when the slot's charge is non-zero and the actor's mode +0x0B is not 3
+0x08028546	BR4J	fn	GetController3AttackSlot	r5=actor, r7=op-state -> u8	verified	docs/exe45/notes/controller3-navis.md	Returns op-state +0x42 for behaviour 2 (R), +0x43 for behaviour 10 (L), else 0
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index

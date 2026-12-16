@@ -118,6 +118,9 @@ op-state +0x30 let them. Kind 0 below is with flag 0x1E30 set; with it clear it 
  docs/exe45/notes/gauge-and-kind.md. What spends the gauge is the chip confirm (docs/exe45/notes/folder.md).
 - The four routines at 0x08027BBC to 0x08027E98 are docs/exe45/notes/mode-behaviours.md.
 - NaviStats +5, +6, +7 and +0x2B are docs/exe45/notes/buster-stats.md. Navi 7's routine writes +0x2B = 1.
+- The Controller-3 attack tables, the R and L slots and every attack routine are
+ [notes/controller3-navis.md](notes/controller3-navis.md). Its slot bytes come from NaviStats +0x38 and +0x39,
+ which a loadout sets; the default block writes +0x38 = 0 and +0x39 = 1.
 - What flag 0x1E30 means. It is set at 0x08044796 and cleared at 0x080446E0 and 0x0804472E, three handlers
  of a state machine at 0x080446B0; it also orders the Program Advance lists (docs/exe45/rom-map.md).
 - The folder editor's message text. A battle copies an empty folder slot along with the rest

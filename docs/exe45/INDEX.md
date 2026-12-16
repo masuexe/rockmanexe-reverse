@@ -69,9 +69,15 @@ Target ROM:
     `0x02017D00`)
 28. **Battle backgrounds and music**: [notes/battle-backgrounds.md](notes/battle-backgrounds.md) (35 background IDs and player 31 song ranges)
 29. **Controller-3 battle loop, inputs & idle**: [notes/controller3-battle.md](notes/controller3-battle.md) (`Controller3Idle` `0x080B87A4`, `gController3Behaviours` `0x080B8838`, L/R/A/B/SELECT/D-pad bindings, shuffle countdown, PA mode `+0x50`, and per-navi attack tables `0x08023814`)
+30. **Controller-3 navi attacks, stats & assets**: [notes/controller3-navis.md](notes/controller3-navis.md) (generated:
+    the three attack tables `0x08023820`/`0x0802387C`/`0x080238D8`, all 36 distinct routines decoded with their
+    action, attack block, damage, gauge, chip-use mark and returns; the R/L slot loadout from NaviStats
+    `+0x38`/`+0x39`; the charge table `0x08024228`; the three HP tables `0x0800EEF0`/`0x0800EF60`/`0x0800EFC0`;
+    the buster levels `0x0800C3BC`; the movement pause `0x080241F4`; the 23 battle callbacks `0x080033F4`; and the
+    sprite, sound, element and init-hook tables)
 
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
 runs the assertions alone. `python3 scripts/exe45_navis.py` does the same for navis.md. `python3 scripts/exe45_folder.py` does the same for
-notes/folder.md.
+notes/folder.md. `python3 scripts/exe45_controller3.py` does the same for notes/controller3-navis.md.
