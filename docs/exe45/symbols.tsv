@@ -3,8 +3,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02032000	BR4J	ram	gCustomScreenSelection	u16[]	verified	docs/exe45/rom-map.md	Chips chosen on the custom screen: the id in the low 9 bits, the code above, 0xFFFF-ended
 0x02032030	BR4J	ram	gCustomScreenCodes	u16[]	verified	docs/exe45/rom-map.md	The codes of gCustomScreenSelection, one a chip
 0x02032060	BR4J	ram	gProgramAdvanceState		verified	docs/exe45/notes/custom-screen.md	State for CheckProgramAdvance: +0x12 the chip count, +0x1B the start, +0x1C the count, +0x3E the result
+0x02033550	BR4J	ram	gConfirmedHands	0x50 bytes a side	verified	docs/exe45/notes/real-op-hud.md	The confirmed hand: byte +1 the count, up to 5 entries of a chip id and the record's +0x1A
 0x02034EF0	BR4J	ram	gOperationState	0x1D0 a side	verified	docs/exe45/navis.md	The operation state: +7 the command kind, +0xA and +0xB states, +0x28 a gauge capped at 0x4000, +0x30 the wait counter
+0x02035290	BR4J	ram	gTacticsRecord	0xE8 bytes	verified	docs/exe45/notes/tactics-menu.md	The tactics menu's record: state +0, sub-state +1, nested state +2, side +4, option flags +9
 0x020354F0	BR4J	ram	gQueuedAttack	0x10 a side	verified	docs/exe45/navis.md	action (+0), +2, parameter (+4), +8: what StartQueuedAttack copies into the attack block
+0x0203A0A0	BR4J	ram	gController3Hands	0x42 bytes a side	verified	docs/exe45/notes/real-op-hud.md	A side's three visible chip slots then its 27 deck slots
 0x0203A130	BR4J	ram	NaviStatsSource	0x40 a side	verified	docs/exe45/notes/souls.md	First NaviStats array. 0x08008EEC copies 0x40 bytes from 0x0203C80C onto it and onto the battle array
 0x0203A330	BR4J	ram	NaviStats	0x40 a side	verified	docs/exe45/navis.md	The battle's NaviStats array
 0x0203A4A0	BR4J	ram	gChipUseSlot	0x10 a side	verified	docs/exe45/notes/chip-use.md	Chip-use slot: +0 state offset, +2 running, +3 result, +4 chip id, +8 the word BeginChipUse stored
@@ -28,8 +31,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08007EB4	BR4J	fn	GetSideKeys	r0=side -> ptr	verified	docs/exe45/notes/side-keys.md	Returns 0x020356C0 + side*8, the side's 8-byte key record
 0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
 0x080080F4	BR4J	fn	CopyBattleFolder	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 clear: copy [r10+0x74]+navi*0x3C to 0x0203DB40, then maybe shuffle
+0x08008304	BR4J	fn	TacticsMenuTest	(void)->word	verified	docs/exe45/notes/tactics-menu.md	The UP/DOWN test: flag 0x1E30 clear, unpaused, no hand, neither side in PA mode
+0x0800834C	BR4J	fn	TacticsMenuSideKeys	r0=side -> bit	verified	docs/exe45/notes/tactics-menu.md	Returns 1<<(side*2+3) for DOWN and 1<<(side*2+2) for UP, 0 when bit 0x30 is set
 0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
 0x08008532	BR4J	fn	GetBattleType	(void)->u8	verified	docs/exe45/notes/battle-type.md	Returns [[r10+0x18]+0xF], the battle type written at 0x08008014
+0x080085CE	BR4J	fn	GetSideStateByte	r0=index -> u8	verified	docs/exe45/notes/tactics-menu.md	Returns [[r10+0x18]+0x14+index], the per-side state byte
 0x08008C30	BR4J	table	gNaviSoundA	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C1E
 0x08008C5C	BR4J	table	gNaviSoundB	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C48
 0x08008D78	BR4J	fn	HandChipCheck	-	verified	docs/exe45/notes/chip-use.md	Returns 6 when the selected hand chip's NaviStats byte +0x13 or +0x14 is 6 and the byte at 0x02035658 is lower
@@ -117,6 +123,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08016EAA	BR4J	fn	ShowEmotionWindowBit	(void)	verified	docs/exe45/notes/controller3-battle.md	Skips setting HUD bit 0x10 (Emotion Window) whenever IsFlag0x1E30Clear() returns 1 (native EXE4.5 battles)
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x080174D0	BR4J	fn	ShowDamageNumber	r0=chip r1=damage r2=half	verified	docs/exe45/notes/chip-use.md	Clears bits 0x8000 and 0x4000, converts the rest, and copies the nibbles
+0x08017870	BR4J	fn	GaugeRefusedFlash	(void)->void	verified	docs/exe45/notes/real-op-hud.md	Copies 0xC0 bytes of tiles and 0x20 of palette, sets display bit 0x20000 and stores 0x3C at 0x02033C90 +0x0E
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
 0x08019800	BR4J	table	gChargeHalfwords	row*10 + charge*2	verified	docs/exe45/notes/buster-stats.md	Halfwords 0x0800C65E stores at AIData +0x34 and +0x36 when flag 0x1E30 is set
 0x08019C38	BR4J	table	gSoulWeaponWords	16 x u32	verified	docs/exe45/notes/souls.md	Copied to AIData +0xC when NaviStats +0x24 is nonzero, one word a soul
@@ -148,8 +155,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801F954	BR4J	table	gProgramAdvanceLists	2 x ptr	verified	docs/exe45/notes/custom-screen.md	One list is loaded: entry 1 while flag 0x1E30 is clear, entry 0 while it is set. Each list ends with a 0 word
 0x0801F95C	BR4J	fn	MarkProgramAdvanceSeen	r5=state	verified	docs/exe45/notes/custom-screen.md	Sets event flag 0x2A00 plus the result chip minus 0x140
 0x0801F9C0	BR4J	fn	TryProgramAdvance	r0=list, r4=side -> chip, start, count, list	verified	docs/exe45/notes/custom-screen.md	Copies a 0xFFFF-ended chip list into the selection buffer and runs CheckProgramAdvance
+0x0801FA0C	BR4J	fn	OpenAdviceMenu	r0=side	verified	docs/exe45/notes/tactics-menu.md	The 4.5-vs-4 advice menu: zeroes 0x10 bytes of 0x02035290 and stores the side at +4
 0x0801FA40	BR4J	fn	RecordByteDispatchFlagSet	-	verified	docs/exe45/notes/chip-use.md	Byte +0 of 0x02035290: 0 and 4 return 0, 8 returns 1
+0x0801FC8C	BR4J	fn	OpenTacticsMenu	r0=side	verified	docs/exe45/notes/tactics-menu.md	Zeroes 0xE8 bytes at 0x02035290 and stores the side at record +4
 0x0801FC9E	BR4J	fn	RecordByteDispatchFlagClear	-	verified	docs/exe45/notes/chip-use.md	Byte +0 of 0x02035290: 0 and 4 return 0, 8 returns 1
+0x0801FCB8	BR4J	table	gTacticsMenuStates	3 x ptr	verified	docs/exe45/notes/tactics-menu.md	The tactics menu's three top-level states
+0x0801FE3C	BR4J	table	gTacticsMenuSubStates	8 x ptr	verified	docs/exe45/notes/tactics-menu.md	The eight sub-states the option state picks by record byte +1
+0x0801FE76	BR4J	fn	ApplyTacticsGaugeCost	r0=side	verified	docs/exe45/notes/tactics-menu.md	Subtracts 0x0A from the side's gauge once, when its per-side state byte has bit 1
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
 0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
 0x08022F1C	BR4J	fn	CompareSideHalves	r0=side1, r1=side0, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the two side halfwords and which side is larger
@@ -186,6 +198,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024AE0	BR4J	fn	ClearOperationHeaders	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes the first 0x60 bytes of each operation state and leaves the use counts
 0x08024B04	BR4J	fn	AddGauge	r0=side, r1=amount	verified	docs/exe45/notes/gauge-and-kind.md	Adds r1 to operation-state +0x28 and stores 0x4000 when the sum is greater
 0x08024B20	BR4J	fn	SubGauge	r0=side, r1=amount	verified	docs/exe45/notes/gauge-and-kind.md	Subtracts r1 from operation-state +0x28 and stores 0 when the result is negative
+0x08024B38	BR4J	fn	GetGauge	r0=side -> u16	verified	docs/exe45/notes/real-op-hud.md	Returns op-state +0x28, the operation gauge
 0x08024B42	BR4J	fn	GetOperationState	(side)->ptr	verified	docs/exe45/navis.md	Returns gOperationState + side*0x1D0
 0x08024B4E	BR4J	fn	ClearOperationSlots	r0=side	verified	docs/exe45/notes/chip-use.md	Zeros byte +3, halfword +0x2A and byte +0x50, fills three words with 0xFFFFFFFF, and stores 0xB4 at byte +2
 0x08024B78	BR4J	fn	GetCommandPause	(void)->int	verified	docs/exe45/navis.md	Returns (0x08001392() & 7) plus the navi's gCommandPause byte
@@ -194,6 +207,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024D04	BR4J	fn	StartOperatedMode	r4=mode, r5=actor	verified	docs/exe45/notes/mode-behaviours.md	Stores r4 at op-state +0xB and 0x1E0 or 0x168 at +0x2E, by flag 0x1E30
 0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
 0x08024F9E	BR4J	fn	CopyController3List	r0=side, r1=src	verified	docs/exe45/notes/controller3-queue.md	Fills the 0x1E list with 0xFFFF, then copies three halfwords and 0x36 bytes from src
+0x08024FD0	BR4J	fn	GetController3Hand	r0=side -> ptr	verified	docs/exe45/notes/real-op-hud.md	Returns 0x0203A0A0 + side*0x42: three visible slots then 27 deck slots
 0x08024FF4	BR4J	fn	GetController3BehaviourIndex	r5=actor, r7=op-state -> u8	verified	docs/exe45/notes/controller3-battle.md	Returns 0..=10 index into gController3Behaviours by mode +0xB, +0x16, status, PA +0x50, and L/R +0x40/+0x41
 0x08025044	BR4J	fn	UpdateController3Requests	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Consumes AIData+0x44 bits 0x4000(R), 0x2000(L), and 0x100(SELECT PA mode) into op-state +0x40/+0x41/+0x50
 0x080250B8	BR4J	fn	ClearChipUseCounts	void	verified	docs/exe45/notes/folder.md	Zeroes 0x170 bytes at 0x020001B0, one byte an id through 0x16F

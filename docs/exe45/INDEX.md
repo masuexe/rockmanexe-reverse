@@ -76,8 +76,18 @@ Target ROM:
     the buster levels `0x0800C3BC`; the movement pause `0x080241F4`; the 23 battle callbacks `0x080033F4`; and the
     sprite, sound, element and init-hook tables)
 
+31. **Real Operation HUD**: [notes/real-op-hud.md](notes/real-op-hud.md) (generated: the operation gauge
+    `0x08024B38` and its 0x4000 cap, the 60-frame refused-action flash `0x08017870`, the three-chip bar
+    `0x0203A0A0 + side*0x42`, the cursor at op-state `+0x3E`, the confirmed hand `0x02033550 + side*0x50`, the
+    Program Advance input at `+0x50`, the shuffle, the R/L indicators and the deck count)
+32. **The UP/DOWN tactics menu**: [notes/tactics-menu.md](notes/tactics-menu.md) (generated: the gate
+    `0x08008304`, the record `0x02035290`, the three top-level states `0x0801FCB8` and the eight sub-states
+    `0x0801FE3C` with their nested tables, the 10-gauge cost `0x0801FE76`, and the 4.5-vs-4 advice menu
+    `0x0801FA0C`)
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
 runs the assertions alone. `python3 scripts/exe45_navis.py` does the same for navis.md. `python3 scripts/exe45_folder.py` does the same for
 notes/folder.md. `python3 scripts/exe45_controller3.py` does the same for notes/controller3-navis.md.
+`python3 scripts/exe45_realop.py` does the same for notes/real-op-hud.md and notes/tactics-menu.md.
