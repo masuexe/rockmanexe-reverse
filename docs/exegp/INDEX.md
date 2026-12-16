@@ -29,6 +29,8 @@ Target ROM:
      pointers and 24 data bases across four regions, which is why the region tables have no literal reference
    - [notes/text-ids.md](notes/text-ids.md) — The text id format from a live mGBA trace: a halfword of group and
      index, verified by breaking at the reader `0x0800D5B0`
+   - [notes/chip-search.md](notes/chip-search.md) — The six tests that excluded chip-table candidates, what each
+     excluded, and the two emulator routes that remain. **The chip table is not found.**
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -40,5 +42,5 @@ assertions alone. `python3 scripts/exegp_objects.py` does the same for notes/obj
 `python3 scripts/exegp_tasks.py` for notes/tasks.md, and `python3 scripts/exegp_scene.py` for notes/scene.md, and `python3 scripts/exegp_dispatch.py` for
 notes/dispatch.md, `python3 scripts/exegp_text.py` for notes/text.md, `python3 scripts/exegp_texttables.py` for
 notes/text-tables.md, `python3 scripts/exegp_groups.py` for notes/text-groups.md, `python3 scripts/exegp_resources.py` for
-notes/resources.md, `python3 scripts/exegp_textids.py` for notes/text-ids.md, and
-`python3 scripts/exegp_extract.py` for extract-map.md.
+notes/resources.md, `python3 scripts/exegp_textids.py` for notes/text-ids.md, `python3 scripts/exegp_chipsearch.py` for
+notes/chip-search.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
