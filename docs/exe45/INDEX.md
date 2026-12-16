@@ -98,6 +98,9 @@ Target ROM:
 36. **Real Operation opening banners** — [Round announcement, tactics and combat](notes/opening-banners.md)
     covers the two calls to `0x08017112`, their number arguments and the blue bars.
 
+37. **Controller 3 chip bar and cursor** — [Slot frames, names and cursor animation](notes/real-op-chip-bar.md)
+    covers the two background layers, six gauge-dependent frames and three cursor objects.
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
