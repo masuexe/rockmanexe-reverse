@@ -47,6 +47,8 @@ Target ROM:
      watchpoint fires; `Z2` write and `Z3` read never stop, and a watch stop does not resume
    - [notes/sfx.md](notes/sfx.md) — The M4A song table carries a player index per record: 100 songs on player 0
      and 70 on players 1 to 6, which are the SFX channels
+   - [notes/text-use.md](notes/text-use.md) — Two negative results: the text master table has no code reference,
+     and an access watchpoint on it does not fire on the driven screens
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -62,5 +64,5 @@ notes/resources.md, `python3 scripts/exegp_textids.py` for notes/text-ids.md, `p
 notes/chip-search.md, `python3 scripts/exegp_tracing.py` for notes/tracing.md, `python3 scripts/exegp_gdb.py` for
 notes/gdb-stub.md, `python3 scripts/exegp_drive.py` for notes/drive-log.md, `python3 scripts/exegp_state4.py` for
 notes/state4.md, `python3 scripts/exegp_transitions.py` for notes/transitions.md, `python3 scripts/exegp_gate.py` for
-notes/gate.md, `python3 scripts/exegp_watch.py` for notes/watchpoints.md, `python3 scripts/exegp_sfx.py` for notes/sfx.md, and
-`python3 scripts/exegp_extract.py` for extract-map.md.
+notes/gate.md, `python3 scripts/exegp_watch.py` for notes/watchpoints.md, `python3 scripts/exegp_sfx.py` for notes/sfx.md, `python3 scripts/exegp_textuse.py` for notes/text-use.md,
+and `python3 scripts/exegp_extract.py` for extract-map.md.
