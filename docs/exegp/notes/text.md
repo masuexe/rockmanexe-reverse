@@ -11,8 +11,12 @@ extractor needs to read a chip name, a navi name or a battle message.
 address, so a glyph's bitmap is at `0x08708280 + 4*index + offset`.
 
 The first record is at `0x0870834C` and starts `06 2F 2F 00`. The records are therefore **not raw
-bitmaps**: each carries a small header first. The renderer reads the record's second byte, which is
-consistent with a length or a row count.
+bitmaps**: each carries a small header first.
+
+The glyph records are **proportional**. The renderer reads the record's byte `+1` and byte `+2` and computes
+`+2 - +1 + 1`, which is the glyph's column span. The first record's bytes are `0x2F` and `0x2F`, so that
+glyph is one column wide. A record is therefore a small header, a bitmap and a per-column table, and the
+header carries the glyph's width in columns.
 
 ## 2. The encoding table
 
