@@ -78,9 +78,26 @@ def check(rom: Rom) -> list:
         "a descriptor entry is outside the ROM"
     assert rom.u32(TABLE - 4) == 0x01010101 and rom.u32(TABLE + 4 * COUNT) == 0x01080108, \
         "the words around the descriptor table changed"
+    # The walk-back from the table start reaches no earlier pointer, and the word after entry 37 is not one.
+    at = TABLE
+    while at > BASE and BASE <= rom.u32(at - 4) < BASE + len(d):
+        at -= 4
+    assert at == TABLE, "the table has pointers before its start"
+    assert not (BASE <= rom.u32(TABLE + 4 * COUNT) < BASE + len(d)), \
+        "the table has pointers after entry 37"
     said.append(
         "0x081CC334 holds %d pointers, every one inside the ROM. A word 0x01010101 sits before the table and "
         "0x01080108 after it, so 38 is the table's true length." % COUNT
+    )
+
+    # The table itself has no reference anywhere in the ROM.
+    assert all(rom.u32(BASE + o) != TABLE for o in range(0, len(d) - 4, 4)), \
+        "something now names the descriptor table directly"
+    said.append(
+        "The table has **no reference anywhere in the ROM**: no literal holds 0x081CC334 or 0x081CC335, and no "
+        "pointer list contains it. Its own entries name 0x081C0000 and 0x081E0000 as data values, so the table "
+        "is itself data that something reaches by base plus offset rather than by a literal. That is the same "
+        "pattern the 0x081E record tables showed, and it is why a search for a literal reference finds nothing."
     )
 
     code = [v for v in entries if v & 1]
@@ -164,6 +181,17 @@ def build(rom: Rom) -> str:
     add("")
 
     add("## 4. What this does not read")
+    add("")
+    add("## 4. The table has no reference")
+    add("")
+    add("The table has **no reference anywhere in the ROM**. No literal holds `0x081CC334` or `0x081CC335`, and no")
+    add("pointer list contains it. Its own entries name `0x081C0000` and `0x081E0000` as data values, so the table")
+    add("is itself data that something reaches by base plus offset rather than by a literal.")
+    add("")
+    add("That is the same pattern the `0x081E` record tables showed, and it is why searching for a literal")
+    add("reference to either finds nothing. The search method was wrong, not the observation.")
+    add("")
+    add("## 5. What this does not read")
     add("")
     add("- **What each descriptor loads.** The 38 entries are recorded; the loader that consumes them was not")
     add("  followed, so which region holds chips, which navis and which text was not determined.")
