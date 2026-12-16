@@ -23,6 +23,8 @@ Target ROM:
    - [notes/text-tables.md](notes/text-tables.md) — The three-level string table: 201 master entries at
      `0x081CC844`, a pointer list per group, and a string of a pointer word, two header bytes, u16 codes and a
      `0xFF00` terminator
+   - [notes/text-groups.md](notes/text-groups.md) — The 201 entries are three identical 67-group bands, each with
+     the same seven shared lists at the same relative positions
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -33,4 +35,5 @@ Target ROM:
 assertions alone. `python3 scripts/exegp_objects.py` does the same for notes/objects.md, and
 `python3 scripts/exegp_tasks.py` for notes/tasks.md, and `python3 scripts/exegp_scene.py` for notes/scene.md, and `python3 scripts/exegp_dispatch.py` for
 notes/dispatch.md, `python3 scripts/exegp_text.py` for notes/text.md, `python3 scripts/exegp_texttables.py` for
-notes/text-tables.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
+notes/text-tables.md, `python3 scripts/exegp_groups.py` for notes/text-groups.md, and
+`python3 scripts/exegp_extract.py` for extract-map.md.

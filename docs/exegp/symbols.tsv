@@ -73,7 +73,16 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082AB474	A89J	table	gSceneSubState16	5 x word	verified	docs/exegp/notes/scene.md	State 16 sub-table: 5 routines and no records
 0x082AC6D0	A89J	table	gSceneSubState18	13 x word	verified	docs/exegp/notes/scene.md	State 18 sub-table: 13 routines and no records
 0x082ADDA4	A89J	table	gSceneSubState6	6 x word	verified	docs/exegp/notes/scene.md	State 6 sub-table: 3 routines then 3 records
+0x08433C44	A89J	table	gTextListBand0Nine	9 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 9 groups
+0x08440644	A89J	table	gTextListBand0Pair1	2 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 2 groups
+0x08572BB8	A89J	table	gTextListBand0Eight	8 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 8 groups
 0x08708280	A89J	table	gGlyphOffsets	51 x u32	verified	docs/exegp/notes/text.md	Word-relative offsets ascending from 204 to 3738; a glyph is at base + 4*index + offset
 0x08709A80	A89J	table	gEncodingTable	51 x ptr	verified	docs/exegp/notes/text.md	Absolute pointers to records of one pointer word, u16 codes and a 0xFE00 terminator
+0x08709F80	A89J	table	gTextListBand2TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	Band 2 list shared by 29 groups
+0x08720F80	A89J	table	gTextListBand1TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	Band 1 list shared by 29 groups
+0x08723F80	A89J	table	gTextListBand0TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 29 groups
+0x0873AB98	A89J	table	gTextListBand2Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 2 list shared by 11 groups
+0x08753A28	A89J	table	gTextListBand1Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 1 list shared by 11 groups
+0x08754490	A89J	table	gTextListBand0Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 11 groups
 0x087566EC	A89J	table	BattleBgMaps	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to map headers with width and height at +4 and +6
 0x0875E318	A89J	table	BattleBgGraphics	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to banks of 20-byte graphics frame records
