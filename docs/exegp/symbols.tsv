@@ -1,10 +1,27 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
+0x020031E4	A89J	ram	gVramBankSelect	u16	verified	docs/exegp/rom-map.md	Its low two bits select one of four VRAM banks at 0x06007800
+0x02003250	A89J	ram	gFrameState	handler at +0x414	verified	docs/exegp/rom-map.md	The frame state record; 0x081C7B9C is its handler
+0x03000400	A89J	ram	gIwramState	callbacks at +0x165 and +0x1AE	verified	docs/exegp/rom-map.md	The IWRAM state block the entry writes the two frame callbacks into
+0x03002420	A89J	ram	gSceneRecord	8 bytes	verified	docs/exegp/rom-map.md	An 8-byte IWRAM record the scene setup writes from 0x0804E024
+0x080000C0	A89J	fn	ArmBoot	(void)	verified	docs/exegp/rom-map.md	Sets the IRQ stack 0x03007FA0 and the supervisor stack 0x03007DA0, installs 0x080000FC at 0x03007FFC and branches to Thumb 0x0800033C
+0x080000FC	A89J	fn	IrqHandler	(void)	verified	docs/exegp/rom-map.md	Reads 0x04000200, waits on bit 0x2000 and dispatches on the set flag bit
+0x0800033C	A89J	fn	ThumbEntry	(void)	verified	docs/exegp/rom-map.md	Runs 15 subsystem initialisers, clears 0x800 bytes at 0x02000000 and calls 0x0800453C
+0x08000624	A89J	fn	VBlankCallback	(void)	verified	docs/exegp/rom-map.md	Calls 0x08002F34 and returns through r0
+0x08000630	A89J	fn	HBlankCallback	(void)	verified	docs/exegp/rom-map.md	Calls 0x08002F40 and returns through r0
+0x0800063C	A89J	fn	InitInterrupts	(void)	verified	docs/exegp/rom-map.md	Writes 0x45B7 to the interrupt enable register 0x04000204
+0x08002910	A89J	fn	RandomMix	r2=multiplier, r3=state	verified	docs/exegp/rom-map.md	Mixes four state words: AND with the input, multiply, shift right by 5, OR
+0x08002F34	A89J	fn	VBlankBody	(void)	verified	docs/exegp/rom-map.md	The VBlank work 0x08000624 calls
+0x08002F40	A89J	fn	HBlankBody	(void)	verified	docs/exegp/rom-map.md	The HBlank work 0x08000630 calls
+0x0800453C	A89J	fn	FrameInit	r0=scene	verified	docs/exegp/rom-map.md	Stores the scene at 0x02003250 and 0x081C7B9C at +0x414
+0x08004560	A89J	fn	FrameSceneSetup	(void)	verified	docs/exegp/rom-map.md	Copies 0x200 bytes from 0x08055844 to 0x06007800+bank*0x1000 and 8 bytes to 0x03002420
+0x080045A0	A89J	fn	FrameTimerList	(void)	verified	docs/exegp/rom-map.md	Builds an 80-entry list at 0x02003250+0x410 from countdown 0x37E, stepping down by 2
 0x0800C714	A89J	fn	InitBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Load the map and initialize the sequence for the ID at +0x14
 0x0800C7C0	A89J	fn	StepBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Subtract half-pixel steps and advance the sequence on a zero countdown
 0x0800C848	A89J	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/notes/battle-backgrounds.md	Write scanline offsets and apply pending graphics frame
 0x0800C920	A89J	fn	UploadBattleBgFrame	r0=obj, r1=frame	verified	docs/exegp/notes/battle-backgrounds.md	Select the 20-byte frame record from the BG2 bank
 0x08160604	A89J	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/notes/battle-backgrounds.md	Player zero is the music player
 0x08160658	A89J	table	M4ASongTable	8 bytes x 170	verified	docs/exegp/notes/battle-backgrounds.md	Player zero songs 1 and 3 through 17
+0x081C7B9C	A89J	fn	FrameStateHandler	(void)	verified	docs/exegp/rom-map.md	The state handler the frame loop calls
 0x081CC4DC	A89J	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/notes/battle-backgrounds.md	Map and graphics bank, sequence, delay, auxiliary ID, height and signed steps
 0x081CC748	A89J	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/battle-backgrounds.md	Pointer to frame indices and u32 sequence length
 0x087566EC	A89J	table	BattleBgMaps	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to map headers with width and height at +4 and +6
