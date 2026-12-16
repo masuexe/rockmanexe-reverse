@@ -112,12 +112,13 @@ The battle background code already recorded starts at `0x0800C714`
 `0x08000000`, the frame loop at `0x0800033C` and the random source at `0x08002910`.
 
 The battle itself was not located. `0x0800C714` is reached from the scene code, and the scene code is
-reached from `0x081C7B9C` through the frame state, so the chain to follow next is the frame state's
-handler and then the scene it selects.
+reached through the frame state, so the chain to follow next is the offset list `0x081C7B9C` and the
+scene it selects.
 
 ## 7. What this does not read
 
-- **The scene state machine.** `0x081C7B9C` is the handler the frame calls; its states were not read.
+- **What the offset list indexes.** `0x081C7B9C` is a u16 offset list the frame state holds; what the
+  offsets point into was not read.
 - **The battle core.** No battle root structure was found.
 - **The fourteen subsystem initialisers past their first instruction.** Only `0x0800063C` was read.
 - **The random state's location and seeding.** The mixer is read; its state is not.

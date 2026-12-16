@@ -1,6 +1,6 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020031E4	A89J	ram	gVramBankSelect	u16	verified	docs/exegp/rom-map.md	Its low two bits select one of four VRAM banks at 0x06007800
-0x02003250	A89J	ram	gFrameState	handler at +0x414	verified	docs/exegp/rom-map.md	The frame state record; 0x081C7B9C is its handler
+0x02003250	A89J	ram	gFrameState	offset table at +0x414	verified	docs/exegp/rom-map.md	The frame state record; +0x414 holds the u16 offset list 0x081C7B9C
 0x03000400	A89J	ram	gIwramState	callbacks at +0x165 and +0x1AE	verified	docs/exegp/rom-map.md	The IWRAM state block the entry writes the two frame callbacks into
 0x03002420	A89J	ram	gSceneRecord	8 bytes	verified	docs/exegp/rom-map.md	An 8-byte IWRAM record the scene setup writes from 0x0804E024
 0x080000C0	A89J	fn	ArmBoot	(void)	verified	docs/exegp/rom-map.md	Sets the IRQ stack 0x03007FA0 and the supervisor stack 0x03007DA0, installs 0x080000FC at 0x03007FFC and branches to Thumb 0x0800033C
@@ -21,7 +21,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C920	A89J	fn	UploadBattleBgFrame	r0=obj, r1=frame	verified	docs/exegp/notes/battle-backgrounds.md	Select the 20-byte frame record from the BG2 bank
 0x08160604	A89J	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/notes/battle-backgrounds.md	Player zero is the music player
 0x08160658	A89J	table	M4ASongTable	8 bytes x 170	verified	docs/exegp/notes/battle-backgrounds.md	Player zero songs 1 and 3 through 17
-0x081C7B9C	A89J	fn	FrameStateHandler	(void)	verified	docs/exegp/rom-map.md	The state handler the frame loop calls
+0x081C7B9C	A89J	table	gFrameStateOffsets	u16 list	verified	docs/exegp/rom-map.md	A list of u16 offsets the frame state holds at +0x414; it starts 0x00FF, 0, 0, 2, 10, 17
 0x081CC4DC	A89J	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/notes/battle-backgrounds.md	Map and graphics bank, sequence, delay, auxiliary ID, height and signed steps
 0x081CC748	A89J	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/battle-backgrounds.md	Pointer to frame indices and u32 sequence length
 0x087566EC	A89J	table	BattleBgMaps	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to map headers with width and height at +4 and +6
