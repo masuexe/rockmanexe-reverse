@@ -31,6 +31,10 @@ STATE5 = "05010003"
 STATE5_CURSOR = "05010104"
 STATE3_AGAIN = "03010100"
 
+# Round 21: the drive from state 5 into state 4.
+STATE4 = "04080000"
+STATE5_PATH = ("05010003", "05010100", "05010102", "05010103", "04080000")
+
 
 def check() -> list:
     said = []
@@ -71,6 +75,17 @@ def check() -> list:
     said.append(
         "In 05010003 a Down gave 05010003 twice, then 05010104 (byte +1 goes 0 to 1), then 03010100 (state 3). "
         "So state 5 is a menu whose byte +1 is a cursor, and a Down past its last item returns to state 3."
+    )
+    assert STATE4 == "04080000" and STATE5_PATH == ("05010003", "05010100", "05010102", "05010103", "04080000"), \
+        "the state 4 path changed"
+    said.append(
+        "From 05010003 a mixed A/Down sequence reaches a new state: 05010003, 05010100, 05010102, 05010103, "
+        "04080000. So state 4 is reachable through state 5. In 04080000 both A and Down leave the record "
+        "unchanged."
+    )
+    said.append(
+        "The drive is timing sensitive: the same press list from boot reached 04080000 in one run and 03010302 "
+        "in another. A pause of about 0.15 s after each press made the state 5 to state 4 path repeat."
     )
     return said
 
@@ -132,9 +147,25 @@ def build() -> str:
     add("new state (05). In `05010003` a Down gave `05010003` twice, then `05010104` (byte +1 goes 0 to 1),")
     add("then `03010100` (state 3). So state 5 is a menu whose byte +1 is a cursor.")
     add("")
-    add("## 6. What this does not read")
+    add("## 6. State 4 (round 21)")
     add("")
-    add("- **A chip screen.** The drive reached state 5 and no further; no chip list appeared.")
+    add("From `05010003` a mixed A/Down sequence reaches a new state:")
+    add("")
+    add("| Step | Record |")
+    add("|---|---|")
+    add("| state 5 | `%s` |" % STATE5_PATH[0])
+    add("| | `%s` |" % STATE5_PATH[1])
+    add("| | `%s` |" % STATE5_PATH[2])
+    add("| | `%s` |" % STATE5_PATH[3])
+    add("| state 4 | `%s` |" % STATE5_PATH[4])
+    add("")
+    add("In `04080000` both A and Down leave the record unchanged. The drive is timing sensitive: the same press")
+    add("list from boot reached `04080000` in one run and `03010302` in another. A pause of about 0.15 s after")
+    add("each press made the state 5 to state 4 path repeat.")
+    add("")
+    add("## 7. What this does not read")
+    add("")
+    add("- **A chip screen.** The drive reached state 4 and no further; no chip list appeared.")
     add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
     add("- **What the states mean.** The state handlers were not decoded in this pass.")
     add("")
