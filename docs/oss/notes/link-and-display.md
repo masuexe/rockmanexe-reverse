@@ -22,6 +22,10 @@ The state transition determines the outcome.
 5. `0x0206ED54` runs each tick in `Act00` and forces Attack (`+0x09`), Rapid (`+0x0A`) and Charge (`+0x0B`) to `5` under flag `0x32` or story flag `0x26` (EXE1 MegaMan: `ShotPow=6`, `Rapid=2f`, `Charge=655/f`; SS MegaMan: `ShotPow=6`, `Rapid=5f`, `Charge=2184/f`). In `Act00_HitHandlers[0]` (`0x0206EB08`), normal hits without status/knockback/IronBody check `final_damage < 10` at `0x0206EB74` (skipping both flinch and mercy flash when `< 10`); hits `>= 10` check `NaviData+0x0B == 5` at `0x0206EB78`, suppressing flinch while still granting 78-frame mercy flash (`0x4E`).
 6. After a 30-tick timer (`0x1E`), `0x0206D018` displays banner `0x0C` (`FINAL MATCH`, `0x022A9CB4`, 60-tick duration) and requests sound `0x118` (280). Once the banner finishes, `0x0206D03C` starts the undim fade (`0x0B`, speed `4`), and `0x0206D068` writes `8` back to `+2` at `0x0206D082` (entering `StartTurn` at `0x0206CB34`, which skips gauge/chip-HUD setup, waits 30 ticks, displays `BATTLE START!` banner `0x00`, and resumes fighting in state `0x0C`). No result code is set by the turn transition.
 
+### START in link battles
+
+Verified on B6XJ revision 0, 2026-12-16. At `0x0206CCF4` the fight loop calls `BattlePauseRequest` and enters state `0x10` only on a nonzero result. The check at `0x0206D1C6` returns zero for battle modes `[gBattleState+0x0F] >= 9` on every turn, including FINAL MATCH. The branch for lower modes reads the local START edge (mask `8`) at `0x0206D1FA`. Neither branch falls through to the two-pad code at `0x0206D1D0`.
+
 ## Battle graphics
 
 - The background descriptor base is **`0x0207C544`**, stored at `0x0207BF1C`. `0x0207C548` is its first palette word. There are **18** 12-byte records in the order tiles, palette, map. `0x0207C61C` holds 18 logical IDs `755..772` resolving to OV482..499 at `0x022B5300`. The additional bank at `0x0208532C` supplies some of their animation scripts and frame data.

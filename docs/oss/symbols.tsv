@@ -103,6 +103,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206CF28	B6XJ	fn	BattleActivateMaxMode	(BattleSys* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Sets flag 0x32 and resets both player objects before the MAX MODE banner
 0x0206CF7E	B6XJ	fn	CustomStartNaviReset	(BattleSys* b)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears Invis, Shadow, IronBody, Barriers/Auras, and field summons on turn start
 0x0206CFA4	B6XJ	fn	ResetPlayerMaxMode	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Resets player HP/MaxHP to 400 (0x190), clears buffs/statuses/PA/hands, despawns NaviData+0x50 summon & 4-slot field objects
+0x0206D1AA	B6XJ	fn	BattlePauseRequest	(void)->u32	verified	docs/oss/notes/link-and-display.md	[OV0] Returns zero for link modes >= 9, including FINAL MATCH. Lower modes can return the local START edge.
 0x0206D290	B6XJ	fn	ListReturningPanels	(BattleSys* r5)->u32	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Once +0x87 reaches zero, collect up to six cells at +0x88 by whole eligible columns, back to center.
 0x0206D34C	B6XJ	fn	FlashReturningPanels	(u8 remaining, BattleSys* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] Alternates listed cells then restores solid home panels when remaining reaches zero.
 0x0206D400	B6XJ	fn	BattleStartVoice	(void)->void	verified	docs/oss/notes/battle-voices.md	[OV0] Turn-1 battle start voice (mode<9): picks rng&3 from 0x02085508 (EXE 0x1C8..0x1CB) or 0x02085510 (SS 0x1FE..0x201)
