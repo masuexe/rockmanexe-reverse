@@ -52,9 +52,25 @@ From `03010400` no button changes the record; after a quiet continue a Start pre
 new state (05). In `05010003` a Down gave `05010003` twice, then `05010104` (byte +1 goes 0 to 1),
 then `03010100` (state 3). So state 5 is a menu whose byte +1 is a cursor.
 
-## 6. What this does not read
+## 6. State 4 (round 21)
 
-- **A chip screen.** The drive reached state 5 and no further; no chip list appeared.
+From `05010003` a mixed A/Down sequence reaches a new state:
+
+| Step | Record |
+|---|---|
+| state 5 | `05010003` |
+| | `05010100` |
+| | `05010102` |
+| | `05010103` |
+| state 4 | `04080000` |
+
+In `04080000` both A and Down leave the record unchanged. The drive is timing sensitive: the same press
+list from boot reached `04080000` in one run and `03010302` in another. A pause of about 0.15 s after
+each press made the state 5 to state 4 path repeat.
+
+## 7. What this does not read
+
+- **A chip screen.** The drive reached state 4 and no further; no chip list appeared.
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 - **What the states mean.** The state handlers were not decoded in this pass.
 
