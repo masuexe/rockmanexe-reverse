@@ -57,6 +57,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08026E20	A89J	table	gState4Jump	13 x ptr	verified	docs/exegp/notes/scene.md	State 4 jump table on its own byte +0x01, 13 entries
 0x08026F48	A89J	fn	State4Sub8	r4=record, r5=0x02002F50 halfword	verified	docs/exegp/notes/scene.md	State 4 substate 8: tests bit 8 of the halfword at 0x02002F50
 0x0804663C	A89J	fn	State6Sub1	r0=scene record	verified	docs/exegp/notes/transitions.md	State 6 sub 1: a four-step machine on the byte at 0x0200B7A8
+0x0804C3BC	A89J	fn	M4APlaySong	r0=song id	verified	docs/exegp/notes/sfx.md	Indexes the song table by id, reads the player at +0x04 and scales it by 12 into the player table
 0x0804D9D8	A89J	fn	SceneDispatch	r0=record, r1=handler	verified	docs/exegp/notes/scene.md	The one tail call every scene sub-dispatch uses
 0x08140000	A89J	data	gRegionA	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
 0x08160000	A89J	data	gRegionB	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
