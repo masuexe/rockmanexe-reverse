@@ -34,18 +34,18 @@ KIND_READER = 0x0800C000
 OBJECT_STATE = 0x02003670
 OBJECT_STATE_OFFSET = 0x11AE
 
-# What is known of each method. Only three of the eight are named, because only three hold a routine whose
-# behaviour notes/battle-backgrounds.md already records. The other five are named by their place in the table
-# and nothing more.
+# The table is variant-major: table[variant * 8 + method]. Only method 6 is named, because its three variants
+# hold the three routines notes/battle-backgrounds.md already records. The other seven methods are named by
+# their place in the table and nothing more.
 METHOD_NOTES = {
     0: "not read",
     1: "not read",
-    2: "**the background setup**: holds 0x0800C714",
+    2: "not read",
     3: "not read",
-    4: "**the background step**: holds 0x0800C7C0",
+    4: "not read",
     5: "not read",
-    6: "not read",
-    7: "**the background offset write**: holds 0x0800C848",
+    6: "**the background**: 0x0800C714 setup, 0x0800C7C0 step, 0x0800C848 offset write",
+    7: "not read",
 }
 
 
@@ -91,15 +91,24 @@ def check(rom: Rom) -> list:
     assert len(set(table)) == 24, "the vtable's 24 words are not all distinct"
     assert all(v & 1 and BASE <= (v & ~1) < BASE + len(d) for v in table), \
         "a vtable entry is not a Thumb address in the ROM"
+    # The layout is variant-major: table[variant * 8 + method]. Within a method the three variant addresses
+    # ascend, which is what proves the layout: method-major grouping does not ascend for methods 2 and 5.
+    by_method = [[rom.u32(VTABLE + 4 * (v * METHODS + m)) & ~1 for v in range(VARIANTS)]
+                 for m in range(METHODS)]
+    assert all(g == sorted(g) for g in by_method), "a method's three variants do not ascend"
+    by_group = [[rom.u32(VTABLE + 4 * (m * VARIANTS + v)) & ~1 for v in range(VARIANTS)]
+                for m in range(METHODS)]
+    assert not all(g == sorted(g) for g in by_group), \
+        "method-major grouping also ascends, so the layout is not proven"
     # Every entry's target is a real instruction word, not filler.
     for v in table:
         head = rom.u16(v & ~1)
         assert head not in (0x0000, 0xFFFF), "the vtable entry 0x%08X points at filler 0x%04X" % (v, head)
     said.append(
         "0x081CC47C is a 24-word table, and every one of its 24 words is a distinct Thumb address in the ROM. "
-        "The 24 fall into eight groups of three, and the three members of a group are three variants of the same "
-        "method: a group's routines all take the object in the same register and return the same way. So the table "
-        "is an 8-method by 3-variant dispatch table for the battle's objects."
+        "It is variant-major: entry `variant * 8 + method`. The proof is that within a method the three variant "
+        "addresses ascend for all eight methods, which is not true of method-major grouping. So the table is an "
+        "8-method by 3-variant dispatch table for the battle's objects."
     )
 
     assert rom.halfwords(DISPATCH, 4) == (0x4F40, 0x0200, 0xC47C, 0x081C), "0x0800C230 changed"
@@ -134,14 +143,13 @@ def check(rom: Rom) -> list:
 
     # The background routines already recorded are vtable entries, which is how the battle reaches them.
     bg = [0x0800C714, 0x0800C7C0, 0x0800C848]
-    assert all((v & ~1) in bg for v in (rom.u32(VTABLE + 4 * 6), rom.u32(VTABLE + 4 * 14),
-                                       rom.u32(VTABLE + 4 * 22))), \
-        "the background routines are no longer vtable entries 6, 14 and 22"
+    assert [rom.u32(VTABLE + 4 * (v * METHODS + 6)) & ~1 for v in range(VARIANTS)] == bg, \
+        "the background routines are no longer method 6's three variants"
     said.append(
         "The three battle background routines already recorded are vtable entries: 0x0800C714 is word 6, "
-        "0x0800C7C0 word 14 and 0x0800C848 word 22. So the background is one of the eight methods, and the "
-        "battle reaches it through the vtable rather than by a direct call. That is why a search for BL "
-        "encodings to those three addresses finds none."
+        "0x0800C7C0 is entry 14 and 0x0800C848 entry 22, and with the variant-major layout all three are method "
+        "6's variants 0, 1 and 2. So the background is method 6, and the battle reaches it through the vtable "
+        "rather than by a direct call. That is why a search for BL encodings to those three addresses finds none."
     )
 
     return said
@@ -161,20 +169,22 @@ def build(rom: Rom) -> str:
     add("## 1. The vtable")
     add("")
     add("`0x081CC47C` holds 24 words. Every one is a distinct Thumb address in the ROM, and they fall into eight")
-    add("groups of three. The three members of a group are three variants of the same method: each group's routines")
-    add("take the object in the same register and return the same way. So the table is **8 methods by 3 variants**.")
+    add("methods by three variants. The layout is **variant-major**: the entry for a method and a variant is at")
+    add("`variant * 8 + method`. Within a method the three variant addresses ascend for all eight methods, which")
+    add("method-major grouping does not do, so that ordering is what proves the layout.")
     add("")
     add("| Method | Variant 0 | Variant 1 | Variant 2 | Role |")
     add("|---|---|---|---|---|")
     for m in range(METHODS):
-        row = [rom.u32(VTABLE + 4 * (m * VARIANTS + v)) for v in range(VARIANTS)]
+        row = [rom.u32(VTABLE + 4 * (v * METHODS + m)) for v in range(VARIANTS)]
         add("| %d | `0x%08X` | `0x%08X` | `0x%08X` | %s |" % (m, row[0] & ~1, row[1] & ~1, row[2] & ~1,
                                                                 METHOD_NOTES[m]))
     add("")
     add("Only three of the eight methods are named, because only three hold a routine that")
-    add("`notes/battle-backgrounds.md` already records: `0x0800C714` is word 6, `0x0800C7C0` word 14 and")
-    add("`0x0800C848` word 22, so methods 2, 4 and 7 are the background's. The other five are named by their")
-    add("place in the table and nothing more.")
+    add("Only one of the eight methods is named, because only one holds a routine that")
+    add("`notes/battle-backgrounds.md` already records: `0x0800C714`, `0x0800C7C0` and `0x0800C848` are entries")
+    add("6, 14 and 22, which is method 6's three variants. So method 6 is the background's. The other seven are")
+    add("named by their place in the table and nothing more.")
     add("")
 
     add("## 2. Why a direct call search finds nothing")
