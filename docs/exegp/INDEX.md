@@ -35,6 +35,8 @@ Target ROM:
      leave the opening screen, and four of five openings fail for a stated reason
    - [notes/gdb-stub.md](notes/gdb-stub.md) — The mGBA GDB stub on port 2345: the protocol, breakpoints that
      answer OK and never fire, and the drive-and-poll harness that the stub plus the SDL input preload enable
+   - [notes/drive-log.md](notes/drive-log.md) — The scene record 0x020070F0 read after a scripted drive: the
+     record changes with input, and the states seen are 01 and 03 only
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -48,4 +50,5 @@ notes/dispatch.md, `python3 scripts/exegp_text.py` for notes/text.md, `python3 s
 notes/text-tables.md, `python3 scripts/exegp_groups.py` for notes/text-groups.md, `python3 scripts/exegp_resources.py` for
 notes/resources.md, `python3 scripts/exegp_textids.py` for notes/text-ids.md, `python3 scripts/exegp_chipsearch.py` for
 notes/chip-search.md, `python3 scripts/exegp_tracing.py` for notes/tracing.md, `python3 scripts/exegp_gdb.py` for
-notes/gdb-stub.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
+notes/gdb-stub.md, `python3 scripts/exegp_drive.py` for notes/drive-log.md, and `python3 scripts/exegp_extract.py` for
+extract-map.md.
