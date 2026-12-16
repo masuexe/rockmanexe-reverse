@@ -6,6 +6,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02003250	A89J	ram	gFrameState	offset table at +0x414	verified	docs/exegp/rom-map.md	The frame state record; +0x414 holds the u16 offset list 0x081C7B9C
 0x02003670	A89J	ram	gBattleObjectState	+0x11AE a flag byte	verified	docs/exegp/notes/objects.md	The battle object state record; 0x0800C264 tests bit 0x04 of +0x11AE
 0x020070F0	A89J	ram	gSceneState	state at +0x00	verified	docs/exegp/notes/tasks.md	The scene record: +0x00 state, +0x10..+0x13 the four counters
+0x0200B7A8	A89J	ram	gState6Step	u8	verified	docs/exegp/notes/transitions.md	The step counter state 6 sub 1 advances from 0; it reached 2 in the drive
 0x03000400	A89J	ram	gIwramState	callbacks at +0x165 and +0x1AE	verified	docs/exegp/rom-map.md	The IWRAM state block the entry writes the two frame callbacks into
 0x03000FA0	A89J	ram	gTaskStacks	0xA00 bytes a task	verified	docs/exegp/notes/tasks.md	The first task stack; task n starts at 0x03000FA0 + n*0xA00
 0x030023C8	A89J	ram	gTaskTable	24 bytes a task	verified	docs/exegp/notes/tasks.md	The task control blocks: +0x00 state, +0x02 priority, +0x04 entry, +0x08 stack
@@ -32,6 +33,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08004560	A89J	fn	FrameSceneSetup	(void)	verified	docs/exegp/rom-map.md	Copies 0x200 bytes from 0x08055844 to 0x06007800+bank*0x1000 and 8 bytes to 0x03002420
 0x080045A0	A89J	fn	FrameTimerList	(void)	verified	docs/exegp/rom-map.md	Builds an 80-entry list at 0x02003250+0x410 from countdown 0x37E, stepping down by 2
 0x08005294	A89J	fn	RandomHalfword	(void)->u16	verified	docs/exegp/extract-map.md	Reads the signed halfword at 0x02004828, multiplies by 0xB, adds the result of the signed divide 0x0804DA10 and returns the absolute value
+0x0800B0E0	A89J	fn	State6Gate	(void)->bool	verified	docs/exegp/notes/transitions.md	Returns 1 only when the low nibble of 0x02004E44 is zero; state 6 step 2 waits on it
 0x0800C000	A89J	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/notes/objects.md	Returns the kind unchanged at or below 0x3B, else the signed byte at 0x081CC438 + kind
 0x0800C230	A89J	data	gBattleObjectTables	2 x ptr	verified	docs/exegp/notes/objects.md	Names the vtable 0x081CC47C and the kind table 0x081CC438
 0x0800C264	A89J	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/notes/objects.md	Tests bit 0x04 of the byte at 0x02003670 + 0x11AE
@@ -52,6 +54,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080268C4	A89J	table	gState3Sub1Jump	6 x addr	verified	docs/exegp/notes/drive-log.md	State 3 substate 1 jump table on +0x02; six even addresses used with mov pc,r0 so no Thumb bit
 0x08026E20	A89J	table	gState4Jump	13 x ptr	verified	docs/exegp/notes/scene.md	State 4 jump table on its own byte +0x01, 13 entries
 0x08026F48	A89J	fn	State4Sub8	r4=record, r5=0x02002F50 halfword	verified	docs/exegp/notes/scene.md	State 4 substate 8: tests bit 8 of the halfword at 0x02002F50
+0x0804663C	A89J	fn	State6Sub1	r0=scene record	verified	docs/exegp/notes/transitions.md	State 6 sub 1: a four-step machine on the byte at 0x0200B7A8
 0x0804D9D8	A89J	fn	SceneDispatch	r0=record, r1=handler	verified	docs/exegp/notes/scene.md	The one tail call every scene sub-dispatch uses
 0x08140000	A89J	data	gRegionA	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
 0x08160000	A89J	data	gRegionB	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
