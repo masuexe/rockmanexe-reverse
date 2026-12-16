@@ -265,6 +265,7 @@ Asterisk `*` corresponds to byte `0x1B` (`27`). All [39 chips gaining `*`](notes
 
 | Mechanic | `AREJ` (EXE1) | `B6XJ` (OSS) | Address Proof |
 | :--- | :--- | :--- | :--- |
+| **Drain on movement** | 10 HP every completed step (`AREJ 0x080568CC`, `AREE 0x08056B0C`) | **10 HP every third completed step** (3, 6, 9, …) | OV0 `0x0206EB3E..0x0206EB48` tests hit bit `0x00800000`. Each application at `0x0206F1C0` loads 600 ticks into `navi+0x36` and zeros `obj+0x6B`. On step completion, `0x0206E498` checks `obj+0x6C & 2`, increments `obj+0x6B` and skips damage below 3. At 3 it resets the counter and writes 10 to `navi+0x0E` for intake at `0x0206E9A0`. |
 | **`IronBody` Reduction** | `(dmg + 7) >> 3` (`1/8` up) | **`(dmg + 3) >> 2` (`1/4` up)** | `OV0 @ 0x0206EA52..0x0206EA5E` (`add r0, #3; lsr r0, r0, #2`) |
 | **`IronBody` Duration** | `1800` frames (`30.0` s) | **`900` frames (`15.0` s)** | `OV0 @ 0x0206F19C` (`0x0384 = 900` into `navi[+0x34]`; still grants `60`f `Invis` on expiry at `0x0206ED2E`) |
 | **`Aura` (`Life/Aqua/Fire/Wood`) Duration** | Unlimited (until broken) | **`1800` frames (`30.0` s)** | `OV0 @ 0x0206F144` writes `0x0708` (`1800`) to `navi[+0x3A]` for `obj[+0x63] <= 3`; `0x0206E608..0x0206E622` ticks down and calls `ClearSelfBarrierAura` (`0x0206EE86`) |
