@@ -50,6 +50,9 @@ A toggler that writes 8 (Start) and 0 alternately, plus the stub reading the sce
 |---|---|
 | `01 01 06 00` | `03 01 03 02` |
 
+A drive with the A button instead of Start shows the record cycle through four values: `01 01 02 00`,
+`01 01 05 00`, `03 01 02 00` and `03 01 03 02`. So the record is readable and the drive changes it.
+
 ## 4. The harness
 
 A drive-and-poll harness exists: the SDL preload supplies input, and the stub reads pc and memory by
