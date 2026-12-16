@@ -95,6 +95,9 @@ Target ROM:
     (generated: all 158 call sites counted, the fourteen battle routines listed with what each changes, and the
     six that change a mechanic outright)
 
+36. **Real Operation opening banners** — [Round announcement, tactics and combat](notes/opening-banners.md)
+    covers the two calls to `0x08017112`, their number arguments and the blue bars.
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
