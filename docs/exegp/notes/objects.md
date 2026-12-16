@@ -9,24 +9,26 @@ to hang from, so it comes before those tables.
 ## 1. The vtable
 
 `0x081CC47C` holds 24 words. Every one is a distinct Thumb address in the ROM, and they fall into eight
-groups of three. The three members of a group are three variants of the same method: each group's routines
-take the object in the same register and return the same way. So the table is **8 methods by 3 variants**.
+methods by three variants. The layout is **variant-major**: the entry for a method and a variant is at
+`variant * 8 + method`. Within a method the three variant addresses ascend for all eight methods, which
+method-major grouping does not do, so that ordering is what proves the layout.
 
 | Method | Variant 0 | Variant 1 | Variant 2 | Role |
 |---|---|---|---|---|
-| 0 | `0x0800C338` | `0x0800C39C` | `0x0800C44C` | not read |
-| 1 | `0x0800C4F8` | `0x0800C598` | `0x0800C6A0` | not read |
-| 2 | `0x0800C714` | `0x0800C970` | `0x0800C354` | **the background setup**: holds 0x0800C714 |
-| 3 | `0x0800C3AC` | `0x0800C45C` | `0x0800C530` | not read |
-| 4 | `0x0800C628` | `0x0800C6D8` | `0x0800C7C0` | **the background step**: holds 0x0800C7C0 |
-| 5 | `0x0800C98C` | `0x0800C368` | `0x0800C3B0` | not read |
-| 6 | `0x0800C460` | `0x0800C534` | `0x0800C66C` | not read |
-| 7 | `0x0800C6DC` | `0x0800C848` | `0x0800C9A0` | **the background offset write**: holds 0x0800C848 |
+| 0 | `0x0800C338` | `0x0800C354` | `0x0800C368` | not read |
+| 1 | `0x0800C39C` | `0x0800C3AC` | `0x0800C3B0` | not read |
+| 2 | `0x0800C44C` | `0x0800C45C` | `0x0800C460` | not read |
+| 3 | `0x0800C4F8` | `0x0800C530` | `0x0800C534` | not read |
+| 4 | `0x0800C598` | `0x0800C628` | `0x0800C66C` | not read |
+| 5 | `0x0800C6A0` | `0x0800C6D8` | `0x0800C6DC` | not read |
+| 6 | `0x0800C714` | `0x0800C7C0` | `0x0800C848` | **the background**: 0x0800C714 setup, 0x0800C7C0 step, 0x0800C848 offset write |
+| 7 | `0x0800C970` | `0x0800C98C` | `0x0800C9A0` | not read |
 
 Only three of the eight methods are named, because only three hold a routine that
-`notes/battle-backgrounds.md` already records: `0x0800C714` is word 6, `0x0800C7C0` word 14 and
-`0x0800C848` word 22, so methods 2, 4 and 7 are the background's. The other five are named by their
-place in the table and nothing more.
+Only one of the eight methods is named, because only one holds a routine that
+`notes/battle-backgrounds.md` already records: `0x0800C714`, `0x0800C7C0` and `0x0800C848` are entries
+6, 14 and 22, which is method 6's three variants. So method 6 is the background's. The other seven are
+named by their place in the table and nothing more.
 
 ## 2. Why a direct call search finds nothing
 
