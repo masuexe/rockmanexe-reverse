@@ -1,0 +1,39 @@
+# EXEGP (A89J): the asset tables
+
+Generated from the ROM by `scripts/exegp_extract.py`. Do not edit by hand.
+
+This document records the asset tables a downstream extractor needs, apart from the battle backgrounds
+and music that `notes/battle-backgrounds.md` already covers.
+
+## 1. The 0x0805 asset block
+
+`0x081C9E38` starts with four halfwords: `0x12`, `0x24`, `0x38` and `0`. The first three ascend, so they
+are offsets into the table rather than counts.
+
+From `0x081C9E40` on the table holds 200 words, every one a distinct address in `0x08050000` to
+`0x08060000`. Every one is **even**, so none carries the Thumb bit: the targets are data, not code. The
+region spans `0x08056844` to `0x0805C390`, one contiguous block of asset records.
+
+| Address | Meaning |
+|---|---|
+| `0x081C9E38` | the table's header: three ascending offsets and a zero |
+| `0x081C9E40` | 200 pointers, all even, into `0x08050000` to `0x08060000` |
+| `0x08056844` to `0x0805C390` | the asset block the pointers cover |
+
+## 2. The reader
+
+`0x0801D700` reads the table's first halfword, shifts it right by 4 and left by 1, and adds the result to
+`0x020031E4`. So the first halfword scales the VRAM bank selection at `0x020031E4`, which the frame setup
+also uses. The reader takes two values from `0x08005294` and stores them at the record's `+0x12` and
+`+0x13`, and stores `0x1000` at `+0x60`.
+
+## 3. What this does not read
+
+- **What the asset records hold.** The pointers are into one block, but the record layout inside
+  `0x0805xxxx` was not decoded. Whether the records are sprites, tilemaps or palettes is not recorded.
+- **The three header offsets.** They ascend, but what each one points at was not followed.
+- **The text and font tables.** No text or font archive was located for this ROM, so the character
+  encoding and the name tables are still open.
+- **The battle SFX table.** The M4A players and songs are recorded in `notes/battle-backgrounds.md`; the
+  effect ids the battle uses were not mapped.
+
