@@ -43,6 +43,17 @@ event records, not chips.
 
 ## 4. What this does not read
 
+## 4. The table has no reference
+
+The table has **no reference anywhere in the ROM**. No literal holds `0x081CC334` or `0x081CC335`, and no
+pointer list contains it. Its own entries name `0x081C0000` and `0x081E0000` as data values, so the table
+is itself data that something reaches by base plus offset rather than by a literal.
+
+That is the same pattern the `0x081E` record tables showed, and it is why searching for a literal
+reference to either finds nothing. The search method was wrong, not the observation.
+
+## 5. What this does not read
+
 - **What each descriptor loads.** The 38 entries are recorded; the loader that consumes them was not
   followed, so which region holds chips, which navis and which text was not determined.
 - **The 14 code entries.** They are routines the descriptor list names; their bodies were not read.
