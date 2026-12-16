@@ -74,7 +74,43 @@ It clears `0x02003220`, `0x02003230` and `0x02003240`, stores 0xFF at `0x0200323
 the display halfword at `0x020031E0`. The last call hands the word `0x080264A5` to `0x08000E80`, so that
 word is the scene's own entry point.
 
-## 5. What this does not read
+## 5. The scene state machine
+
+The scene entry `0x080264A4` is the word the tick hands to `0x08000E80`. It is a state machine on the
+record at `0x020070F0`: it reads the state at `+0x00`, indexes the table `0x082A7E94`, and calls the
+routine it finds through `0x0804D9D8`.
+
+| State | Routine |
+|---|---|
+| 0 | `0x0802655C` |
+| 1 | `0x08026524` |
+| 2 | `0x080267E8` |
+| 3 | `0x08026864` |
+| 4 | `0x08026DFC` |
+| 5 | `0x08027040` |
+| 6 | `0x080465C8` |
+| 7 | `0x08027350` |
+| 8 | `0x08027470` |
+| 9 | `0x08027F48` |
+| 10 | `0x08027F9C` |
+| 11 | `0x08027FE4` |
+| 12 | `0x08035B44` |
+| 13 | `0x08036344` |
+| 14 | `0x08036368` |
+| 15 | `0x0803638C` |
+| 16 | `0x08038BC8` |
+| 17 | `0x080376AC` |
+| 18 | `0x0803AB84` |
+| 19 | `0x08028494` |
+
+The table is **20 states**. The two words after them are `0x0814D6F4` and `0x0814DBA4`; both are even, so
+neither carries the Thumb bit, and neither points at code: `0x0814D6F4` is zeros and `0x0814DBA4` is
+`0x00800080` repeated. So those two words belong to whatever follows the table.
+
+The entry also keeps four counters on the same record: `+0x10` steps to `0x3B`, `+0x11` and `+0x12` step
+to `0x3A`, and `+0x13` steps to `0x63`. They look like a timeout ladder, but what they gate was not read.
+
+## 6. What this does not read
 
 - **The scheduler.** `0x08000300` is the context switch; its body was not read, so how it picks the next
   task is not recorded.
