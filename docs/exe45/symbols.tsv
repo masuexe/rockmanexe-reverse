@@ -54,6 +54,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
 0x0800C49C	BR4J	fn	UpdateActorPads	(r0=side)	verified	docs/exe45/notes/controller3-battle.md	Updates AIData pad (+0x1C/+0x1E/+0x20/+0x22) and dimmed_pad (+0x24/+0x26/+0x28/+0x2A) from GetSideKeys(side) even under Controller 3
+0x0800C51C	BR4J	fn	ApplyController3StancePulse	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Blue pulse for behaviour 2 or 10 with flag 0x1E30 clear
+0x0800C554	BR4J	table	gController3BluePulse	u8[16]	verified	docs/exe45/notes/controller3-battle.md	Blue channel intensity indexed by battle time modulo 16
 0x0800C6BC	BR4J	fn	CopyWeaponsToAIData	(r5=actor)->void	verified	docs/exe45/navis.md	NaviStats +0x09 to AIData +0xD, +0x0A to +0xF, +0x0C to +0; or, in a soul, the four bytes at 0x08019C38 + soul*4
 0x0800C7F2	BR4J	fn	Controller3PadUpdate	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Reads AIData+0x1E rising keys for Controller 3: SELECT(PA), L/R(attack stance), LEFT/RIGHT(cursor +0x3E)
 0x0800C9A8	BR4J	fn	GetConfirmedHand	r0=side -> hand*	verified	docs/exe45/notes/folder.md	0x02033550 + side*0x50, the hand QueueConfirmedChip fills
