@@ -7,6 +7,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02034EF0	BR4J	ram	gOperationState	0x1D0 a side	verified	docs/exe45/navis.md	The operation state: +7 the command kind, +0xA and +0xB states, +0x28 a gauge capped at 0x4000, +0x30 the wait counter
 0x02035290	BR4J	ram	gTacticsRecord	0xE8 bytes	verified	docs/exe45/notes/tactics-menu.md	The tactics menu's record: state +0, sub-state +1, nested state +2, side +4, option flags +9
 0x020354F0	BR4J	ram	gQueuedAttack	0x10 a side	verified	docs/exe45/navis.md	action (+0), +2, parameter (+4), +8: what StartQueuedAttack copies into the attack block
+0x02035760	BR4J	ram	gBattleBanner	through +9	verified	docs/exe45/notes/opening-banners.md	Banner state with ID at +1, type at +8 and number at +9
 0x0203A0A0	BR4J	ram	gController3Hands	0x42 bytes a side	verified	docs/exe45/notes/real-op-hud.md	A side's three visible chip slots then its 27 deck slots
 0x0203A130	BR4J	ram	NaviStatsSource	0x40 a side	verified	docs/exe45/notes/souls.md	First NaviStats array. 0x08008EEC copies 0x40 bytes from 0x0203C80C onto it and onto the battle array
 0x0203A330	BR4J	ram	NaviStats	0x40 a side	verified	docs/exe45/navis.md	The battle's NaviStats array
@@ -21,9 +22,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080033F4	BR4J	table	gNaviRoutines	23 x ptr	verified	docs/exe45/notes/buster-stats.md	One update routine a navi, roster order. Navi 7 is 0x08090F24, which sets +0x2B to 1
 0x080050CC	BR4J	fn	OpenFolderSpare	r0=n -> 0 or 1	verified	docs/exe45/notes/folder-spare.md	Returns 1 when FolderSpare accepts n; a 0 opens the shortage and returns 0
 0x080074C8	BR4J	fn	ResultScreen	-	verified	docs/exe45/notes/chip-use.md	Calls the routine at 0x080074E4 selected by the byte at 0x0203A090
+0x08007504	BR4J	fn	BattleOpeningBanner	r5=fight state	verified	docs/exe45/notes/opening-banners.md	Real Operation checks the first tactics exchange and displays BATTLE START!
 0x08007658	BR4J	fn	ResultCount	r5=0x0203A090	verified	docs/exe45/notes/chip-use.md	Stores halfword 0x41 or 0x66 and counts it down; at 0 sets byte +4 and [r10+0x40]+0x10
 0x080076F8	BR4J	fn	ResultCountOther	r5=0x0203A090	verified	docs/exe45/notes/chip-use.md	Counts halfword +8 down; at 0 stores 2 at byte +4 and at [r10+0x40]+0x10
 0x08007796	BR4J	fn	ResultCountEqual	r5=0x0203A090	verified	docs/exe45/notes/chip-use.md	Counts halfword 0x66 down; a matching battle type can store word 8 or 0xC, otherwise byte +4 becomes 3
+0x08007A8C	BR4J	fn	ShowRoundBanner	r5=battle state	verified	docs/exe45/notes/opening-banners.md	Calls 0x08017112(0, round) and waits for the banner before tactics
 0x08007B08	BR4J	fn	ResultFollow	-	verified	docs/exe45/notes/chip-use.md	Battle type 0x44 stores byte +1 as 0xC; otherwise 0x0801F3D0 return 2 calls 0x080086A0 and other nonzero returns store 0xC
 0x08007D2E	BR4J	fn	ResultFollowFlagSet	-	verified	docs/exe45/notes/chip-use.md	A nonzero 0x0801FA40 calls four routines, then stores byte +1 as 0xC
 0x08007D52	BR4J	fn	ResultFollowFlagClear	-	verified	docs/exe45/notes/chip-use.md	A nonzero 0x0801FC9E calls two routines, then stores byte +1 as 0xC
@@ -126,9 +129,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08014EA8	BR4J	fn	ActorAnimGate	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies actor +0x10 to +0x11 and calls 0x0800217C unless a pause bit is set
 0x080150CC	BR4J	fn	JitterHighHalves	r0=mask, r1=word, r3=word -> r1, r3	verified	docs/exe45/notes/chip-use.md	Adds a value from -1 to 2 into the high half of r1 and of r3
 0x08016EAA	BR4J	fn	ShowEmotionWindowBit	(void)	verified	docs/exe45/notes/controller3-battle.md	Skips setting HUD bit 0x10 (Emotion Window) whenever IsFlag0x1E30Clear() returns 1 (native EXE4.5 battles)
+0x08017112	BR4J	fn	StartBattleBanner	r0=id,r1=number	verified	docs/exe45/notes/opening-banners.md	For ID zero and a nonzero number, selects 0x30 before indexing the banner table
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x080174D0	BR4J	fn	ShowDamageNumber	r0=chip r1=damage r2=half	verified	docs/exe45/notes/chip-use.md	Clears bits 0x8000 and 0x4000, converts the rest, and copies the nibbles
 0x08017870	BR4J	fn	GaugeRefusedFlash	(void)->void	verified	docs/exe45/notes/real-op-hud.md	Copies 0xC0 bytes of tiles and 0x20 of palette, sets display bit 0x20000 and stores 0x3C at 0x02033C90 +0x0E
+0x08017D2C	BR4J	table	gBattleBannerLayouts	u32[]	verified	docs/exe45/notes/opening-banners.md	Banner layout pointers indexed by ID as a byte offset
+0x080190D0	BR4J	table	gBattleBannerDigits	u32[]	verified	docs/exe45/notes/opening-banners.md	Digit pointers for type 1 banners including blank tens at index 10
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
 0x08019800	BR4J	table	gChargeHalfwords	row*10 + charge*2	verified	docs/exe45/notes/buster-stats.md	Halfwords 0x0800C65E stores at AIData +0x34 and +0x36 when flag 0x1E30 is set
 0x08019C38	BR4J	table	gSoulWeaponWords	16 x u32	verified	docs/exe45/notes/souls.md	Copied to AIData +0xC when NaviStats +0x24 is nonzero, one word a soul
