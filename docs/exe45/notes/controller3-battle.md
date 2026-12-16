@@ -92,3 +92,20 @@ Verified 2026-12-16 from `BR4J`:
   - Counter Hit paralysis (`0x08013658` ORing hit flag `0x40` -> 150-frame paralysis) remains active; only the mood/Full Synchro step (`0x08013C4A`) is bypassed.
 - **Actor Pad & Dimmed Pad Always Updated (`UpdateActorPads` `0x0800C49C`)**:
   - Even under Controller 3 (`0x0800C730` -> `Controller3PadUpdate` `0x0800C7F2`), `0x0800C49C` unconditionally copies `GetSideKeys(side)` (`0x020356C0 + side*8 + 2`) into `AIData +0x1C/+0x1E/+0x20/+0x22` (`pad`) and, while dimmed (`0x08007E7C != 0`), into `AIData +0x24/+0x26/+0x28/+0x2A` (`dimmed_pad`, zeroed when undimmed). This allows interactive chips (SearchMan, MetalMan, FireMan, WoodMan, LaserMan, ShadeMan, Magnum, CircGun, DeltaRay, VarSwrd, GunSol, Slasher, ZSaver) to read player A/B/D-pad presses during Controller-3 battles.
+
+## 6. R and L stance pulse (BR4J)
+
+Verified 2026-12-16. The player update calls `ApplyController3StancePulse` at
+`0x0801469C`, after the green glow and before the paralysis blink. The routine
+at `0x0800C51C` requires `IsFlag0x1E30Clear()` and reads the actor's own
+operation state via `0x08024B42`. It accepts only behaviour 2 or 10 from
+`0x08024FF4`. Those correspond to R and L respectively. The earlier tests
+for a mode, a nonzero halfword at `+0x16`, status mask `0xA000`, and PA
+take precedence over either button. The routine does not inspect the chip ID,
+weapon slot, local side or counter timer.
+
+The low four bits of the battle clock returned by `0x08008180` select a byte
+at `0x0800C554`. Intensity rises from 4 through 28 in steps of 4, holds at 31
+for two frames and falls symmetrically. The routine shifts that intensity
+left by 10 and calls the sprite color shader at `0x08002862`. Entering a
+stance does not restart the pulse.
