@@ -34,9 +34,27 @@ address is not where a drawn text id can be sampled from; a poll must go through
 only. `+1` was always 01. The later bytes moved (`03` to `05`, `01` to `02` to `03`). Which byte is the
 state and what the later bytes mean was not determined.
 
-## 5. What this does not read
+## 5. The extended drive (round 20)
 
-- **A chip screen.** The drive never reached one; the deepest record was `03010302`.
+| Step | Record |
+|---|---|
+| state 3 step 3 | `03010302` |
+| Start | `03010400` |
+| quiet, then Start | `05010003` |
+| Down, Down, Down | `05010104` |
+| Down | `03010100` |
+
+Past `03010302` only Start moves the record: it gives `03010400`, step 4 of state 3's six-step
+sub-table `0x080268C4` indexed by `+0x02`. Every other button (A, B, Select, R, L, Up, Down, Right,
+Left) leaves it at `03010302`.
+
+From `03010400` no button changes the record; after a quiet continue a Start press gives `05010003`, a
+new state (05). In `05010003` a Down gave `05010003` twice, then `05010104` (byte +1 goes 0 to 1),
+then `03010100` (state 3). So state 5 is a menu whose byte +1 is a cursor.
+
+## 6. What this does not read
+
+- **A chip screen.** The drive reached state 5 and no further; no chip list appeared.
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 - **What the states mean.** The state handlers were not decoded in this pass.
 

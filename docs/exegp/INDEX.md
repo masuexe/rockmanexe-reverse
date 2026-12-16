@@ -36,7 +36,7 @@ Target ROM:
    - [notes/gdb-stub.md](notes/gdb-stub.md) — The mGBA GDB stub on port 2345: the protocol, breakpoints that
      answer OK and never fire, and the drive-and-poll harness that the stub plus the SDL input preload enable
    - [notes/drive-log.md](notes/drive-log.md) — The scene record 0x020070F0 read after a scripted drive: the
-     record changes with input, and the states seen are 01 and 03 only
+     record changes with input, and the drive reached states 1, 3 and 5
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)

@@ -24,6 +24,13 @@ A_TOGGLE_STATES = ("01010200", "01010500", "03010200", "03010302")
 # The text render state at 0x020030A0 read back all zero after driving.
 RENDER_STATE = "0000000000000000"
 
+# Round 20: the drive past state 3's step 3.
+ST3_STEP3 = "03010302"
+ST3_STEP4 = "03010400"
+STATE5 = "05010003"
+STATE5_CURSOR = "05010104"
+STATE3_AGAIN = "03010100"
+
 
 def check() -> list:
     said = []
@@ -49,6 +56,21 @@ def check() -> list:
         "The record bytes: 01 01 03 00 -> the state at +0 and a sub-state at +1. Which byte is the state and "
         "what the later bytes mean was not determined. notes/scene.md lists the 20 states as unsigned byte "
         "values at +0; the values seen here are 01 and 03 only."
+    )
+    assert (ST3_STEP3, ST3_STEP4, STATE5, STATE5_CURSOR, STATE3_AGAIN) == (
+        "03010302", "03010400", "05010003", "05010104", "03010100"), "the round 20 transitions changed"
+    said.append(
+        "Past 03010302 only Start moves the record: it gives 03010400, step 4 of state 3's six-step sub-table "
+        "0x080268C4 indexed by +0x02. Every other button (A, B, Select, R, L, Up, Down, Right, Left) leaves "
+        "it at 03010302."
+    )
+    said.append(
+        "From 03010400 no button changes the record; after a quiet continue a Start press gives 05010003, a new "
+        "state (05). So state 5 is reached from state 3's step 4 by Start."
+    )
+    said.append(
+        "In 05010003 a Down gave 05010003 twice, then 05010104 (byte +1 goes 0 to 1), then 03010100 (state 3). "
+        "So state 5 is a menu whose byte +1 is a cursor, and a Down past its last item returns to state 3."
     )
     return said
 
@@ -92,9 +114,27 @@ def build() -> str:
     add("only. `+1` was always 01. The later bytes moved (`03` to `05`, `01` to `02` to `03`). Which byte is the")
     add("state and what the later bytes mean was not determined.")
     add("")
-    add("## 5. What this does not read")
+    add("## 5. The extended drive (round 20)")
     add("")
-    add("- **A chip screen.** The drive never reached one; the deepest record was `03010302`.")
+    add("| Step | Record |")
+    add("|---|---|")
+    add("| state 3 step 3 | `%s` |" % ST3_STEP3)
+    add("| Start | `%s` |" % ST3_STEP4)
+    add("| quiet, then Start | `%s` |" % STATE5)
+    add("| Down, Down, Down | `%s` |" % STATE5_CURSOR)
+    add("| Down | `%s` |" % STATE3_AGAIN)
+    add("")
+    add("Past `03010302` only Start moves the record: it gives `03010400`, step 4 of state 3's six-step")
+    add("sub-table `0x080268C4` indexed by `+0x02`. Every other button (A, B, Select, R, L, Up, Down, Right,")
+    add("Left) leaves it at `03010302`.")
+    add("")
+    add("From `03010400` no button changes the record; after a quiet continue a Start press gives `05010003`, a")
+    add("new state (05). In `05010003` a Down gave `05010003` twice, then `05010104` (byte +1 goes 0 to 1),")
+    add("then `03010100` (state 3). So state 5 is a menu whose byte +1 is a cursor.")
+    add("")
+    add("## 6. What this does not read")
+    add("")
+    add("- **A chip screen.** The drive reached state 5 and no further; no chip list appeared.")
     add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
     add("- **What the states mean.** The state handlers were not decoded in this pass.")
     add("")
