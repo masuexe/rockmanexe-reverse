@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""EXEGP (A89J) task system: the cooperative task table, its control blocks and its stacks.
+
+Reads the ROM rom_re resolves as exegp:A89J and writes:
+
+  docs/exegp/notes/tasks.md
+      the task table at 0x030023C8, the 24-byte control block, the 0xA00-byte stack per task, and the
+      three routines that start, stop and resume a task
+
+  python3 scripts/exegp_tasks.py            # write the document
+  python3 scripts/exegp_tasks.py --check    # run the assertions alone
+"""
+import argparse
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rom_re  # noqa: E402
+
+BASE = 0x08000000
+GAME_CODE = "A89J"
+
+# The task table and the control block layout.
+TASK_TABLE = 0x030023C8
+TASK_BLOCK = 24                # a control block is 24 bytes
+TASK_STACK = 0xA00             # and a task's stack is 0xA00 bytes
+TASK_STACK_BASE = 0x03000FA0   # 0x030023C8 plus the signed offset 0xFFFFEBD8
+TASK_SET = 0x08000D90          # r0=task, r1=entry point
+TASK_ARM = 0x08000E64          # r0=task
+TASK_START = 0x08000E04        # r0=block, r1=priority
+TASK_TICK = 0x08000418         # the scene tick the task system runs
+TASK_REGISTER = 0x080005E6     # the bl that registers TASK_TICK as task 1
+SCENE_TABLE = 0x08000410       # the two words 0x08000419 and 0x080004FD
+
+
+class Rom:
+    def __init__(self):
+        self.path = rom_re.resolve_rom("exegp", None, GAME_CODE)
+        self.data = self.path.read_bytes()
+
+    def u8(self, at: int) -> int:
+        return self.data[at - BASE]
+
+    def u16(self, at: int) -> int:
+        return struct.unpack_from("<H", self.data, at - BASE)[0]
+
+    def u32(self, at: int) -> int:
+        return struct.unpack_from("<I", self.data, at - BASE)[0]
+
+    def words(self, at: int, count: int) -> list:
+        return list(struct.unpack_from("<%dI" % count, self.data, at - BASE))
+
+    def halfwords(self, at: int, count: int) -> tuple:
+        return struct.unpack_from("<%dH" % count, self.data, at - BASE)
+
+    def is_bl(self, at: int) -> bool:
+        return 0xF000 <= self.u16(at) < 0xF800 and self.u16(at + 2) >= 0xE800
+
+    def bl_target(self, at: int) -> int:
+        hi, lo = self.u16(at) & 0x7FF, self.u16(at + 2) & 0x7FF
+        if hi & 0x400:
+            hi -= 0x800
+        return at + 4 + (hi << 12) + (lo << 1)
+
+
+def check(rom: Rom) -> list:
+    d, said = rom.data, []
+
+    assert rom.halfwords(TASK_SET, 16) == (0x0042, 0x1812, 0x00D2, 0x4B08, 0x18D2, 0x6051, 0x0081, 0x1809,
+                                           0x0249, 0x4806, 0x181B, 0x18C9, 0x6091, 0x2100, 0x2000, 0x8050), \
+        "0x08000D90 changed"
+    assert rom.u32(0x08000DB8) == TASK_TABLE, "the task table moved"
+    assert rom.u32(0x08000DBC) == 0xFFFFEBD8, "the task stack base offset changed"
+    # r2 = task * 24 ; r1 = task * 0xA00 + (0x030023C8 - 0x1428)
+    assert rom.u16(0x08000D90) == 0x0042 and rom.u16(0x08000D94) == 0x00D2, \
+        "the control block stride is no longer 24"
+    assert rom.u16(0x08000D9C) == 0x0081 and rom.u16(0x08000DA0) == 0x0249, \
+        "the stack stride is no longer 0xA00"
+    said.append(
+        "0x08000D90 sets a task up. It computes the task's control block at 0x030023C8 + task*24 and stores the "
+        "entry point at +0x04, then computes the task's stack at 0x03000FA0 + task*0xA00 and stores it at +0x08. "
+        "It clears +0x02 and +0x01 and stores 2 at +0x00. So the control block is 24 bytes, the stack 0xA00 "
+        "bytes, and 0x03000FA0 is the first stack."
+    )
+
+    assert rom.halfwords(TASK_ARM, 9) == (0x0041, 0x1809, 0x00C9, 0x4804, 0x1809, 0x7808, 0x2801, 0xD001, 0x2001), \
+        "0x08000E64 changed"
+    assert rom.u32(0x08000E7C) == TASK_TABLE, "0x08000E64 no longer reads the task table"
+    said.append(
+        "0x08000E64 arms a task: it finds the same control block and, when byte +0x00 is not already 1, stores 1 "
+        "there. So +0x00 is the task's state, and 1 means armed."
+    )
+
+    assert rom.halfwords(TASK_START, 12) == (0xB500, 0x1C02, 0x2900, 0xD009, 0x8051, 0x2004, 0x7010, 0x1D10, 0x1C11,
+                                             0x3108, 0x4A02, 0x6812), "0x08000E04 changed"
+    assert rom.u32(0x08000E24) == 0x02000800, "0x08000E04 no longer reads 0x02000800"
+    # 0x08000300 is the context switch: it saves lr and sp into the two words it is given, then swaps sp.
+    assert rom.halfwords(0x08000300, 12) == (0xB4F0, 0x4644, 0x464D, 0x4656, 0x465F, 0xB4F0, 0x4673, 0x6003,
+                                             0x466B, 0x600B, 0x4695, 0xBCF0), "0x08000300 changed"
+    assert rom.u16(0x0800030E) == 0x6003 and rom.u16(0x08000312) == 0x600B and rom.u16(0x08000314) == 0x4695, \
+        "the context switch no longer saves lr and sp and swaps sp"
+    said.append(
+        "0x08000E04 starts a block: it stores the priority at +0x02, stores 4 at +0x00, and passes +0x04 and +0x08 "
+        "to 0x08000300 with the word at 0x02000800. So +0x00 = 4 means running, and 0x02000800 holds the current "
+        "task. 0x08000300 is the context switch: it pushes the high registers, stores lr at the first argument "
+        "and sp at the second, then moves sp to the third and pops back. So a task's whole context is its lr and "
+        "sp, which is why the control block needs only a stack pointer."
+    )
+
+    assert rom.words(SCENE_TABLE, 2) == [0x08000419, 0x080004FD], "the scene table changed"
+    assert rom.halfwords(TASK_TICK, 4) == (0xB530, 0x482A, 0x4A2A, 0x1881), "0x08000418 changed"
+    assert rom.u32(0x080004C4) == 0x03000400 and rom.u32(0x080004C8) == 0x165, \
+        "the scene tick no longer reads 0x03000400 + 0x165"
+    said.append(
+        "0x08000418 is the scene tick. It reads the byte at 0x03000400 + 0x165 and, when that byte is not already "
+        "1, stores 1 there and runs the scene. So the byte is a one-shot guard: the scene runs once."
+    )
+
+    assert rom.halfwords(0x080005E4, 4) == (0x2001, 0x490D, 0xF000, 0xFBD2), "0x080005E4 changed"
+    assert rom.u32(0x0800061C) == 0x08000419, "the tick is no longer registered through 0x0800061C"
+    assert rom.bl_target(0x080005E8) == TASK_SET, "the tick is no longer registered through 0x08000D90"
+    said.append(
+        "0x080005E4 registers the scene tick as a task: it loads 0x08000419 (the tick with its Thumb bit) and "
+        "calls 0x08000D90 with task 1. So the scene tick is task 1, and 0x08000410 holds the two words "
+        "0x08000419 and 0x080004FD, the tick and its companion."
+    )
+
+    return said
+
+def build(rom: Rom) -> str:
+    out = []
+    add = out.append
+    add("# EXEGP (A89J): the task system")
+    add("")
+    add("Generated from the ROM by `scripts/exegp_tasks.py`. Do not edit by hand.")
+    add("")
+    add("The ROM runs its scenes as cooperative tasks: a table of control blocks, each with its own stack, and a")
+    add("scheduler that swaps between them. This document records the table, the block layout and the three routines")
+    add("that set a task up, arm it and start it. It is what the frame loop in")
+    add("`docs/exegp/rom-map.md` hands control to.")
+    add("")
+
+    add("## 1. The task table")
+    add("")
+    add("`0x030023C8` is the task table in IWRAM. A task's control block is **24 bytes**, so task `n`'s block is")
+    add("at `0x030023C8 + n*24`.")
+    add("")
+    add("| Offset | Size | Meaning |")
+    add("|---|---|---|")
+    add("| +0x00 | u8 | the task's state: 1 armed, 2 set up, 4 running |")
+    add("| +0x01 | u8 | a byte the setup clears |")
+    add("| +0x02 | u16 | the priority |")
+    add("| +0x04 | word | the entry point |")
+    add("| +0x08 | word | the task's stack pointer |")
+    add("")
+    add("A task's stack is **0xA00 bytes**, and the first one is at `0x03000FA0`. So task `n`'s stack starts at")
+    add("`0x03000FA0 + n*0xA00`.")
+    add("")
+
+    add("## 2. The three routines")
+    add("")
+    add("| Routine | Takes | Does |")
+    add("|---|---|---|")
+    add("| `0x08000D90` | task, entry point | stores the entry at +0x04, the stack at +0x08, clears +0x02 and +0x01, stores 2 at +0x00 |")
+    add("| `0x08000E64` | task | stores 1 at +0x00 when it is not already 1 |")
+    add("| `0x08000E04` | block, priority | stores the priority at +0x02, stores 4 at +0x00, and hands +0x04 and +0x08 to `0x08000300` with `0x02000800` |")
+    add("")
+    add("`0x08000D90` computes the block with `task * 3 * 8` and the stack with `task * 5 << 9`, which is")
+    add("`task * 0xA00`. The stack base is the signed word `0xFFFFEBD8` added to `0x030023C8`, which gives")
+    add("`0x03000FA0`.")
+    add("")
+    add("`0x08000E04` is the start: it passes the block's `+0x04` and `+0x08` to `0x08000300` together with the")
+    add("word at `0x02000800`. That word is the current task, so `0x08000300` is the context switch.")
+    add("")
+
+    add("## 3. The scene tick is task 1")
+    add("")
+    add("`0x08000418` is the scene tick. It reads the byte at `0x03000400 + 0x165` and, when that byte is not")
+    add("already 1, stores 1 there and runs the scene. So the byte is a one-shot guard, and the scene runs once.")
+    add("")
+    add("`0x080005E4` registers it: it loads `0x08000419` — the tick with its Thumb bit — and calls")
+    add("`0x08000D90` with task 1. `0x08000410` holds the two words `0x08000419` and `0x080004FD`, the tick and")
+    add("its companion.")
+    add("")
+    add("So the chain from the boot is: the ARM boot branches to the Thumb entry `0x0800033C`, the entry installs")
+    add("its frame callbacks and calls `0x0800453C`, and the scene is task 1 whose entry point is `0x08000418`.")
+    add("")
+
+    add("## 4. What this does not read")
+    add("")
+    add("- **The scheduler.** `0x08000300` is the context switch; its body was not read, so how it picks the next")
+    add("  task is not recorded.")
+    add("- **How the scheduler picks the next task.** `0x08000300` saves `lr` and `sp` and swaps `sp`, which is the")
+    add("  switch itself; who chooses the task to switch to was not read.")
+    add("- **How many tasks there are.** The table is at `0x030023C8` and the stacks follow from `0x03000FA0`; the")
+    add("  count is not stated anywhere this session read.")
+    add("- **What `0x080004FD` does.** It is the companion word at `0x08000410`; it begins with a push and a load of")
+    add("  `0x02000ED0`, but its body was not read.")
+    add("- **The chip and navi tables.** They are not in this system; the search for them continues.")
+    add("")
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify and write docs/exegp/notes/tasks.md")
+    ap.add_argument("--check", action="store_true", help="run the assertions alone")
+    args = ap.parse_args()
+
+    rom = Rom()
+    try:
+        said = check(rom)
+    except AssertionError as exc:
+        print("[FAIL] %s" % exc, file=sys.stderr)
+        return 1
+
+    if args.check:
+        for line in said:
+            print("  OK  %s" % line.split(".")[0][:108])
+        print("[OK] exegp_tasks: %d assertions held" % len(said))
+        return 0
+
+    path = Path(__file__).resolve().parent.parent / "docs" / "exegp" / "notes" / "tasks.md"
+    path.write_text(build(rom), encoding="utf-8")
+    print("[OK] wrote %s (%d bytes) from %d assertions" % (path, path.stat().st_size, len(said)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

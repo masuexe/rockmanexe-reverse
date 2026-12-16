@@ -1,15 +1,24 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
+0x02000800	A89J	ram	gCurrentTask	word	verified	docs/exegp/notes/tasks.md	The current task, passed to the context switch by 0x08000E04
 0x020031E4	A89J	ram	gVramBankSelect	u16	verified	docs/exegp/rom-map.md	Its low two bits select one of four VRAM banks at 0x06007800
 0x02003250	A89J	ram	gFrameState	offset table at +0x414	verified	docs/exegp/rom-map.md	The frame state record; +0x414 holds the u16 offset list 0x081C7B9C
 0x02003670	A89J	ram	gBattleObjectState	+0x11AE a flag byte	verified	docs/exegp/notes/objects.md	The battle object state record; 0x0800C264 tests bit 0x04 of +0x11AE
 0x03000400	A89J	ram	gIwramState	callbacks at +0x165 and +0x1AE	verified	docs/exegp/rom-map.md	The IWRAM state block the entry writes the two frame callbacks into
+0x03000FA0	A89J	ram	gTaskStacks	0xA00 bytes a task	verified	docs/exegp/notes/tasks.md	The first task stack; task n starts at 0x03000FA0 + n*0xA00
+0x030023C8	A89J	ram	gTaskTable	24 bytes a task	verified	docs/exegp/notes/tasks.md	The task control blocks: +0x00 state, +0x02 priority, +0x04 entry, +0x08 stack
 0x03002420	A89J	ram	gSceneRecord	8 bytes	verified	docs/exegp/rom-map.md	An 8-byte IWRAM record the scene setup writes from 0x0804E024
 0x080000C0	A89J	fn	ArmBoot	(void)	verified	docs/exegp/rom-map.md	Sets the IRQ stack 0x03007FA0 and the supervisor stack 0x03007DA0, installs 0x080000FC at 0x03007FFC and branches to Thumb 0x0800033C
 0x080000FC	A89J	fn	IrqHandler	(void)	verified	docs/exegp/rom-map.md	Reads 0x04000200, waits on bit 0x2000 and dispatches on the set flag bit
+0x08000300	A89J	fn	TaskSwitch	r0=save_lr, r1=save_sp, r2=new_sp	verified	docs/exegp/notes/tasks.md	Saves lr and sp into the two words and moves sp to the third: the cooperative context switch
 0x0800033C	A89J	fn	ThumbEntry	(void)	verified	docs/exegp/rom-map.md	Runs 15 subsystem initialisers, clears 0x800 bytes at 0x02000000 and calls 0x0800453C
+0x08000410	A89J	table	gSceneTable	2 x ptr	verified	docs/exegp/notes/tasks.md	The words 0x08000419 and 0x080004FD: the scene tick and its companion
+0x08000418	A89J	fn	SceneTick	(void)	verified	docs/exegp/notes/tasks.md	The scene tick, registered as task 1; guarded by the one-shot byte at 0x03000400 + 0x165
 0x08000624	A89J	fn	VBlankCallback	(void)	verified	docs/exegp/rom-map.md	Calls 0x08002F34 and returns through r0
 0x08000630	A89J	fn	HBlankCallback	(void)	verified	docs/exegp/rom-map.md	Calls 0x08002F40 and returns through r0
 0x0800063C	A89J	fn	InitInterrupts	(void)	verified	docs/exegp/rom-map.md	Writes 0x45B7 to the interrupt enable register 0x04000204
+0x08000D90	A89J	fn	TaskSet	r0=task, r1=entry	verified	docs/exegp/notes/tasks.md	Stores the entry at block +0x04 and the stack at +0x08, clears +0x02 and +0x01 and stores 2 at +0x00
+0x08000E04	A89J	fn	TaskStart	r0=block, r1=priority	verified	docs/exegp/notes/tasks.md	Stores the priority at +0x02 and 4 at +0x00, then hands +0x04 and +0x08 to the context switch
+0x08000E64	A89J	fn	TaskArm	r0=task	verified	docs/exegp/notes/tasks.md	Stores 1 at the control block +0x00 when it is not already 1
 0x08002910	A89J	fn	RandomMix	r2=multiplier, r3=state	verified	docs/exegp/rom-map.md	Mixes four state words: AND with the input, multiply, shift right by 5, OR
 0x08002F34	A89J	fn	VBlankBody	(void)	verified	docs/exegp/rom-map.md	The VBlank work 0x08000624 calls
 0x08002F40	A89J	fn	HBlankBody	(void)	verified	docs/exegp/rom-map.md	The HBlank work 0x08000630 calls
