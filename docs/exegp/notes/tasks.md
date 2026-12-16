@@ -50,7 +50,31 @@ its companion.
 So the chain from the boot is: the ARM boot branches to the Thumb entry `0x0800033C`, the entry installs
 its frame callbacks and calls `0x0800453C`, and the scene is task 1 whose entry point is `0x08000418`.
 
-## 4. What this does not read
+## 4. The scene tick's own body
+
+The tick is not a stub: it runs eleven calls before it hands the scene on.
+
+| Step | What it does |
+|---|---|
+| `0x08000F28` | the first initialiser |
+| `0x080029F8` | an initialiser |
+| `0x08002F18` | an initialiser |
+| `0x08049FD4` | an initialiser |
+| `0x0800C9D4` | an initialiser |
+| `0x0800D1D0` | called with 0 |
+| `0x0800D150` | called with 0 |
+| `0x08004560` | the frame scene setup: `0x200` bytes to VRAM and 8 to IWRAM |
+| `0x080045EC` | the frame's second setup |
+| `0x08000DC0` | called with 1 |
+| `0x08000E80` | called with the word `0x080264A5` |
+
+Before the first call it fills two state records. It stores 0x18 at `0x02002F50 + 0x14` and 4 at `+0x15`,
+then the same pair at `+0x2C` and `+0x2D`. It stores 0x20 at `0x03002420 + 0x402`, `+0x401` and `+0x400`.
+It clears `0x02003220`, `0x02003230` and `0x02003240`, stores 0xFF at `0x02003230 + 0x0E`, and rewrites
+the display halfword at `0x020031E0`. The last call hands the word `0x080264A5` to `0x08000E80`, so that
+word is the scene's own entry point.
+
+## 5. What this does not read
 
 - **The scheduler.** `0x08000300` is the context switch; its body was not read, so how it picks the next
   task is not recorded.

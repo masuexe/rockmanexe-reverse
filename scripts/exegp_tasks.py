@@ -32,6 +32,17 @@ TASK_START = 0x08000E04        # r0=block, r1=priority
 TASK_TICK = 0x08000418         # the scene tick the task system runs
 TASK_REGISTER = 0x080005E6     # the bl that registers TASK_TICK as task 1
 SCENE_TABLE = 0x08000410       # the two words 0x08000419 and 0x080004FD
+# The scene tick's own body: the initialisation chain it runs before it starts the scene proper.
+SCENE_INIT_CALLS = [
+    0x08000F28, 0x080029F8, 0x08002F18, 0x08049FD4, 0x0800C9D4, 0x0800D1D0, 0x0800D150,
+    0x08004560, 0x080045EC, 0x08000DC0, 0x08000E80,
+]
+SCENE_STATE_02002F50 = 0x02002F50   # a 0x2C-byte record the tick fills at +0x14 and +0x15
+SCENE_STATE_02003220 = 0x02003220
+SCENE_STATE_02003230 = 0x02003230
+SCENE_STATE_02003240 = 0x02003240
+SCENE_STATE_020031E0 = 0x020031E0   # the display control halfword the tick rewrites
+SCENE_ENTRY_080264A5 = 0x080264A5   # the word the tick hands to 0x08000E80
 
 
 class Rom:
@@ -120,10 +131,30 @@ def check(rom: Rom) -> list:
     assert rom.halfwords(0x080005E4, 4) == (0x2001, 0x490D, 0xF000, 0xFBD2), "0x080005E4 changed"
     assert rom.u32(0x0800061C) == 0x08000419, "the tick is no longer registered through 0x0800061C"
     assert rom.bl_target(0x080005E8) == TASK_SET, "the tick is no longer registered through 0x08000D90"
+    # The tick's own body: eleven calls, and the record it fills before it starts the scene proper.
+    calls = []
+    for a in range(0x08000428, 0x080004BC, 2):
+        if rom.is_bl(a):
+            calls.append(rom.bl_target(a))
+    assert calls == SCENE_INIT_CALLS, "the scene tick's call chain changed: %r" % calls
+    assert rom.u32(0x080004C4) == 0x03000400 and rom.u32(0x080004CC) == SCENE_STATE_02002F50, \
+        "the scene tick's state records moved"
+    assert rom.u32(0x080004F8) == SCENE_ENTRY_080264A5, "the scene entry word changed"
+    assert rom.u16(0x08000430) == 0x750A and rom.u16(0x08000434) == 0x754B, \
+        "the scene tick no longer stores 0x18 and 4 into the 0x02002F50 record"
     said.append(
         "0x080005E4 registers the scene tick as a task: it loads 0x08000419 (the tick with its Thumb bit) and "
         "calls 0x08000D90 with task 1. So the scene tick is task 1, and 0x08000410 holds the two words "
         "0x08000419 and 0x080004FD, the tick and its companion."
+    )
+
+    said.append(
+        "The tick's own body is eleven calls: %s. Before the first of them it sets 0x18 and 4 at the record "
+        "0x02002F50's +0x14 and +0x15 and the same pair at +0x2C and +0x2D, and it stores 0x20 at 0x03002420 + "
+        "0x402, +0x401 and +0x400. It then clears 0x02003220, 0x02003230 and 0x02003240, stores 0xFF at "
+        "0x02003230 + 0x0E, and rewrites the display halfword at 0x020031E0. The last two calls hand 1 to "
+        "0x08000DC0 and the word 0x080264A5 to 0x08000E80, so 0x080264A5 is the scene's own entry." % (
+            ", ".join("0x%08X" % c for c in SCENE_INIT_CALLS))
     )
 
     return said
@@ -187,7 +218,31 @@ def build(rom: Rom) -> str:
     add("its frame callbacks and calls `0x0800453C`, and the scene is task 1 whose entry point is `0x08000418`.")
     add("")
 
-    add("## 4. What this does not read")
+    add("## 4. The scene tick's own body")
+    add("")
+    add("The tick is not a stub: it runs eleven calls before it hands the scene on.")
+    add("")
+    add("| Step | What it does |")
+    add("|---|---|")
+    add("| `0x08000F28` | the first initialiser |")
+    add("| `0x080029F8` | an initialiser |")
+    add("| `0x08002F18` | an initialiser |")
+    add("| `0x08049FD4` | an initialiser |")
+    add("| `0x0800C9D4` | an initialiser |")
+    add("| `0x0800D1D0` | called with 0 |")
+    add("| `0x0800D150` | called with 0 |")
+    add("| `0x08004560` | the frame scene setup: `0x200` bytes to VRAM and 8 to IWRAM |")
+    add("| `0x080045EC` | the frame's second setup |")
+    add("| `0x08000DC0` | called with 1 |")
+    add("| `0x08000E80` | called with the word `0x080264A5` |")
+    add("")
+    add("Before the first call it fills two state records. It stores 0x18 at `0x02002F50 + 0x14` and 4 at `+0x15`,")
+    add("then the same pair at `+0x2C` and `+0x2D`. It stores 0x20 at `0x03002420 + 0x402`, `+0x401` and `+0x400`.")
+    add("It clears `0x02003220`, `0x02003230` and `0x02003240`, stores 0xFF at `0x02003230 + 0x0E`, and rewrites")
+    add("the display halfword at `0x020031E0`. The last call hands the word `0x080264A5` to `0x08000E80`, so that")
+    add("word is the scene's own entry point.")
+    add("")
+    add("## 5. What this does not read")
     add("")
     add("- **The scheduler.** `0x08000300` is the context switch; its body was not read, so how it picks the next")
     add("  task is not recorded.")
