@@ -20,6 +20,9 @@ Target ROM:
      window `0x082A0EB4` that is entry 12 of it, and the two readers; the routines are text draws
    - [notes/text.md](notes/text.md) — The glyph bitmap table `0x08708280`, the parallel encoding table
      `0x08709A80` whose records are a pointer word, u16 codes and a `0xFE00` terminator, and the renderer
+   - [notes/text-tables.md](notes/text-tables.md) — The three-level string table: 201 master entries at
+     `0x081CC844`, a pointer list per group, and a string of a pointer word, two header bytes, u16 codes and a
+     `0xFF00` terminator
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -29,5 +32,5 @@ Target ROM:
 `python3 scripts/exegp_rommap.py` asserts what rom-map.md says of the ROM and writes it; `--check` runs the
 assertions alone. `python3 scripts/exegp_objects.py` does the same for notes/objects.md, and
 `python3 scripts/exegp_tasks.py` for notes/tasks.md, and `python3 scripts/exegp_scene.py` for notes/scene.md, and `python3 scripts/exegp_dispatch.py` for
-notes/dispatch.md, `python3 scripts/exegp_text.py` for notes/text.md, and `python3 scripts/exegp_extract.py`
-for extract-map.md.
+notes/dispatch.md, `python3 scripts/exegp_text.py` for notes/text.md, `python3 scripts/exegp_texttables.py` for
+notes/text-tables.md, and `python3 scripts/exegp_extract.py` for extract-map.md.

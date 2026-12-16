@@ -24,7 +24,7 @@ GAME_CODE = "A89J"
 GLYPHS = 0x08708280          # word-relative offsets to glyph bitmaps
 ENCODING = 0x08709A80        # absolute pointers to u16 code lists
 ENTRIES = 51
-CODE_END = 0xFE00
+CODE_END = 0xFE00            # ends an encoding list; the strings use 0xFF00
 RENDERER = 0x08002B20
 RENDER_STATE = 0x020030A0
 
@@ -177,6 +177,9 @@ def build(rom: Rom) -> str:
     add("")
     add("The high byte of a code selects a list and the low byte an entry within it. The `0xFE00` word ends each")
     add("list, so a reader stops there rather than at a fixed length.")
+    add("")
+    add("`0xFE00` ends an **encoding list**. A text string uses a different terminator: `0xFF00`, as")
+    add("`notes/text-tables.md` records. The two must not be confused when walking either structure.")
     add("")
 
     add("## 3. The renderer")

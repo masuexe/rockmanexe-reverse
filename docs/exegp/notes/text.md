@@ -31,6 +31,9 @@ record of the form **one pointer word, then u16 glyph codes, ended by `0xFE00`**
 The high byte of a code selects a list and the low byte an entry within it. The `0xFE00` word ends each
 list, so a reader stops there rather than at a fixed length.
 
+`0xFE00` ends an **encoding list**. A text string uses a different terminator: `0xFF00`, as
+`notes/text-tables.md` records. The two must not be confused when walking either structure.
+
 ## 3. The renderer
 
 `0x08002B20` takes an index in r8, scales it by 4, and resolves two things from the same slot: the glyph
