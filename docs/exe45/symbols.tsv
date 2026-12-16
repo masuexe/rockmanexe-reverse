@@ -145,6 +145,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08023556	BR4J	table	gCommandFlags	3 x 23 x u8	verified	docs/exe45/navis.md	A flag byte by kind and navi: without 0x80 added to op-state +0x28 as itself times 0x100, with it subtracted
 0x080237E8	BR4J	fn	RunController3Attack	r0=slot, r5=actor	verified	docs/exe45/notes/controller3-battle.md	Dispatches per-navi Controller-3 attack from gController3AttackTables (0x08023814)
 0x08023814	BR4J	table	gController3AttackTables	3 x ptr -> 23 x ptr	verified	docs/exe45/notes/controller3-battle.md	Three per-navi attack tables (0x08023820, 0x0802387C, 0x080238D8) used by Controller-3 L/R commands
+0x080241D8	BR4J	fn	GetController3MovePause	r5=actor -> u8	verified	docs/exe45/notes/controller3-battle.md	Returns table[navi_id] + (rng & 7) post-step wait ticks (0x080241F4 is 0 for all 23 navis -> 0..=7)
+0x0802420C	BR4J	fn	GetController3AttackCharge	r0=slot, r5=actor -> u8	verified	docs/exe45/notes/controller3-battle.md	Returns charge ticks from 0x08024228[navi_id*3 + slot] (RockMan: 0, 0, 60)
 0x0802428A	BR4J	fn	ApplyGaugeByte	r0=byte, r5=actor	verified	docs/exe45/notes/gauge-and-kind.md	Adds the byte times 0x100, or subtracts the low 7 bits times 0x100 when bit 0x80 is set
 0x08024544	BR4J	fn	ConfirmOperatedChip	r0=side	verified	docs/exe45/notes/folder.md	Pays the class cost from op-state +0x28 and counts uses against +0x1E
 0x080246FC	BR4J	data	gChipSelectCost	u16[5]	verified	docs/exe45/notes/folder.md	Confirm costs by class: 0x1500, 0x2A00, 0x4000, 0xFFFF, 0xFFFF
@@ -159,6 +161,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024B4E	BR4J	fn	ClearOperationSlots	r0=side	verified	docs/exe45/notes/chip-use.md	Zeros byte +3, halfword +0x2A and byte +0x50, fills three words with 0xFFFFFFFF, and stores 0xB4 at byte +2
 0x08024B78	BR4J	fn	GetCommandPause	(void)->int	verified	docs/exe45/navis.md	Returns (0x08001392() & 7) plus the navi's gCommandPause byte
 0x08024B94	BR4J	table	gCommandPause	23 x u8	verified	docs/exe45/navis.md	Added to (0x08001392() & 7) for the wait after a navi's command
+0x08024BAC	BR4J	fn	StartController3Move	r0=col, r1=row, r2=lag, r5=actor	verified	docs/exe45/notes/controller3-battle.md	Starts Controller-3 movement action 7 (0x080B48BC) to (col, row) with end_lag r2 (special actions 0x6A/0x7D for WoodMan/KnightMan)
 0x08024D04	BR4J	fn	StartOperatedMode	r4=mode, r5=actor	verified	docs/exe45/notes/mode-behaviours.md	Stores r4 at op-state +0xB and 0x1E0 or 0x168 at +0x2E, by flag 0x1E30
 0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
 0x08024F9E	BR4J	fn	CopyController3List	r0=side, r1=src	verified	docs/exe45/notes/controller3-queue.md	Fills the 0x1E list with 0xFFFF, then copies three halfwords and 0x36 bytes from src
@@ -171,6 +174,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080253AE	BR4J	fn	StartController3Shuffle	r0=side	verified	docs/exe45/notes/controller3-battle.md	Starts Controller-3 shuffle (costs 0x1500 gauge, requires >2 chips left, sets +0x4C=1)
 0x08025404	BR4J	fn	CountChipUse	r0=side, r1=id	verified	docs/exe45/notes/folder.md	Adds one use if under record +0x1E; else returns 0xFF
 0x08025528	BR4J	fn	CannonAim	r5=actor -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Column and row from the object at operation-state +0x44, shifted by +0x0E
+0x080255C0	BR4J	fn	IsPanelAttackThreat	r0=col, r1=row, r5=actor -> bool	verified	docs/exe45/notes/controller3-battle.md	Tests panel flags against 0x50000000 (side 0) or 0xA0000000 (side 1)
+0x080255E8	BR4J	fn	IsPanelThreatened	r0=col, r1=row, r5=actor -> bool	verified	docs/exe45/notes/controller3-battle.md	Tests panel flags against 0x54000000/0xA8000000 and warning grid 0x02039FE0 against 0x40000000/0x80000000
+0x080256A0	BR4J	fn	StepAdjacentVertical	r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks a safe 1-panel orthogonal step in {Up, Down} (0x080256D4)
+0x080256DC	BR4J	fn	StepAdjacentUpDownBack	r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks a safe 1-panel orthogonal step in {Up, Down, Back} (0x08025710)
+0x08025718	BR4J	fn	StepAdjacent4Dir	r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks a safe 1-panel orthogonal step in {Up, Down, Left, Right} (0x08025758)
+0x08025764	BR4J	fn	StepTowardPanel	r0=tx, r1=ty, r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks 1 orthogonal step (sign(dx) or sign(dy)) toward (tx, ty) avoiding threats and lava
+0x08025AAC	BR4J	fn	ApplyLavaStepExclude	r3=forbid, r5=actor -> r3	verified	docs/exe45/notes/controller3-battle.md	ORs 0x1000 (lava) into step forbid mask unless FloatShoes (f1 & 0x20) or Fire element
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
 0x08025E3C	BR4J	fn	ChipUseObjectClear	r0=object -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when [[object+0x54]+0x64] has none of bits 0x02, 0x08 and 0x200 set
 0x08025EB4	BR4J	fn	ChipUseShape	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x00: match the object against the chip record's +0x17 shape
@@ -200,6 +210,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08026ED0	BR4J	fn	ChipUsePropeller	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x1E: a column on a row whose panels all lack 0x0F880080
 0x08026FD8	BR4J	fn	ChipUseMetalGear	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x20: a column on a row whose forward search from the back column passes both tests
 0x080270A8	BR4J	fn	ChipUsePanelShot	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x21: a counted panel whose forward cell is owned, has bit 0x10, and lacks 0x0F800000
+0x08027164	BR4J	fn	HasEnemyAheadInRow	r0=col, r1=row, r2=side -> bool	verified	docs/exe45/notes/controller3-battle.md	Scans forward along row for enemy body flag (0x04000000 side 0 / 0x08000000 side 1)
 0x080271C8	BR4J	fn	ChipUseAquaUpper	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x22: a panel with 0x04000060 on side 0, or 0x08000040 and without 0x20 on side 1
 0x08027240	BR4J	fn	ChipUseGreenWood	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x23: a panel with 0x04000420 on side 0, or 0x08000400 and without 0x20 on side 1
 0x080272B8	BR4J	fn	ChipUseMuramasa	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x24: shape 0x09 when NaviStats +0x26 is 2 or the two actor halfwords differ by at least 0x12C
@@ -214,6 +225,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08027B72	BR4J	fn	MagboltAim	r0=column, r1=row, r2,r3=words -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Searches the object's row for a column and returns that pair
 0x08027F6C	BR4J	fn	Controller3DefaultAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Default Controller-3 movement and hazard-avoidance AI (index 1 of gController3Behaviours)
 0x080280A8	BR4J	fn	Controller3AttackAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 L/R active attack stance AI (indexes 2 and 10 of gController3Behaviours)
+0x080284D6	BR4J	fn	ScheduleController3Burst	r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Steps burst mode op-state +1 via 0x0802851C (0..2 -> attack after 1 tick; 3 -> pause 8 ticks)
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index
@@ -268,6 +280,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B8240	BR4J	table	gCommandStates	23 x 3 x ptr	verified	docs/exe45/navis.md	A state table by navi and kind: 0x080B8354 (5 states) or, for ten navis' specials, 0x080B8360 (2)
 0x080B87A4	BR4J	fn	Controller3Idle	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Controller-3 battle idle; updates requests, dispatches op-state +0xA (0=behaviours, 4=chip use, 8=fallback)
 0x080B8838	BR4J	table	gController3Behaviours	11 x ptr	verified	docs/exe45/notes/controller3-battle.md	11 Controller-3 idle behaviour routines indexed by GetController3BehaviourIndex (0..=10)
+0x080B8990	BR4J	fn	Controller3ChipUse	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 chip positioning/use (+0xA==4); after 5 failed retries (+0x13>=5) sets phase 4 (0x080B8A3A) to fire on next idle tick
 0x080C7598	BR4J	table	gLaunchRecords	100 x 0xC	verified	docs/exe45/notes/flag-1e30.md	Launch records 0 through 99; StartBattleSet0x1E30 installs record 99
 0x08135214	BR4J	table	M4ASongTable	8 bytes x 499	verified	docs/exe45/notes/battle-backgrounds.md	Player 31 includes the looping battle songs 89, 98 and 99
 0x081EE700	BR4J	data	IwramOverlaySource	0x1874	verified	docs/exe45/rom-map.md	Copied to IWRAM 0x03005800 by the boot code; EXE4's overlay with 0xA8 more bytes inside
