@@ -83,9 +83,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08572BB8	A89J	table	gTextListBand0Eight	8 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 8 groups
 0x08708280	A89J	table	gGlyphOffsets	51 x u32	verified	docs/exegp/notes/text.md	Word-relative offsets ascending from 204 to 3738; a glyph is at base + 4*index + offset
 0x08709A80	A89J	table	gEncodingTable	51 x ptr	verified	docs/exegp/notes/text.md	Absolute pointers to records of one pointer word, u16 codes and a 0xFE00 terminator
-0x08709F80	A89J	table	gTextListBand2TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	Band 2 list shared by 29 groups
-0x08720F80	A89J	table	gTextListBand1TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	Band 1 list shared by 29 groups
-0x08723F80	A89J	table	gTextListBand0TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 29 groups
+0x08709F80	A89J	table	gTextListBand2TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
+0x08720F80	A89J	table	gTextListBand1TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
+0x08723F80	A89J	table	gTextListBand0TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
 0x0873AB98	A89J	table	gTextListBand2Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 2 list shared by 11 groups
 0x08753A28	A89J	table	gTextListBand1Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 1 list shared by 11 groups
 0x08754490	A89J	table	gTextListBand0Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 11 groups
