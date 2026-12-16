@@ -221,8 +221,8 @@ def check(rom: Rom) -> list:
     said.append(
         "State 4 is the only plain handler with a jump table of its own: it reads the halfword at 0x02002F50 "
         "into r5, swaps on its own byte +0x01 through a 13-entry table at 0x08026E20, and does not read a "
-        "sub-table. Its entry 8 is 0x08026F48, which tests bit 8 of that halfword. In the drive the halfword "
-        "read 0xFC00 and byte +0x01 was 0x08, so the bit 8 test was false."
+        "sub-table. Its entry 8 is 0x08026F48, which tests bit 3 of that halfword. The halfword is the "
+        "pressed-button mask, so entry 8 waits for Start; notes/state4.md records the measurement."
     )
 
     return said
@@ -294,8 +294,8 @@ def build(rom: Rom) -> str:
     add("")
     add("State 4 reads the halfword at `0x02002F50` into r5 and swaps on its own byte `+0x01` through a")
     add("13-entry table at `0x08026E20`. It does not read a sub-table. Entry 8 is `0x08026F48`, which tests")
-    add("bit 8 of that halfword. In the drive the halfword read `0xFC00` and byte `+0x01` was `0x08`, so the")
-    add("bit 8 test was false.")
+    add("bit 3 of that halfword. The halfword is the pressed-button mask, so entry 8 waits for Start;")
+    add("notes/state4.md records the measurement.")
     add("")
     add("## 6. What this does not read")
     add("")
