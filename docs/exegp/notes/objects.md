@@ -80,12 +80,17 @@ when the index is out of range, and otherwise returns a record from a ROM table.
 | Accessor | Stride | Table | How the index scales |
 |---|---|---|---|
 | `0x08011A40` | 0x20 | `0x081D3CC0` | index times 0x20 |
-| `0x08011A5C` | 4 | `0x081CD2A8` | index times 4, a pointer table |
+| `0x08011A5C` | 4 | `0x081CD2A8` | index times 4 |
 | `0x08011A74` | 0x400 | `0x08265280` | the index shifted left by 2 from a 16-bit value |
 
-So the ROM keeps three record sizes for its game data: 0x20 bytes, a pointer, and 0x400 bytes. Which of
-them holds chips, navis or decks was not determined; the accessors are recorded because they are the three
-places a table read from code would land.
+None of the three loads through its result: each returns the record address, so the caller reads the record
+itself. 0x081CD2A8 holds 4-byte records rather than pointers, and its first eight read as the halfword pairs
+0x3104 0x0000, 0x8600 0x0203, 0x8648 0x0104, 0x8690 0x0005, 0x86D8 0xFF06, 0x8620 0xFE07, 0x8668 0xFD08
+and 0x86B0 0xFC09.
+
+So the ROM keeps three record strides for its game data: 0x20 bytes, 4 bytes and 0x400 bytes. Which of them
+holds chips, navis or decks was not determined; the accessors are recorded because they are the three places
+a table read from code would land.
 
 ## 6. What this does not read
 

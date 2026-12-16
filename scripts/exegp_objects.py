@@ -156,10 +156,10 @@ def check(rom: Rom) -> list:
     assert rom.u32(0x08011A80) == 0x08265280, "the 0x400-byte record table moved"
     said.append(
         "Three indexed accessors sit beside the vtable and share its shape: each takes a 16-bit index, returns 0 "
-        "when the index is out of range, and otherwise returns a record from a ROM table. 0x08011A40 scales the "
-        "index by 0x20 into 0x081D3CC0, 0x08011A5C scales it by 4 into the pointer table 0x081CD2A8, and "
-        "0x08011A74 shifts it left by 2 from a 16-bit value into 0x08265280, which is a 0x400-byte stride. So "
-        "the ROM keeps three record sizes for its game data: 0x20 bytes, a pointer, and 0x400 bytes."
+        "when the index is out of range, and otherwise returns the address of a record in a ROM table. "
+        "0x08011A40 scales the index by 0x20 into 0x081D3CC0, 0x08011A5C scales it by 4 into 0x081CD2A8, and "
+        "0x08011A74 shifts it left by 2 from a 16-bit value into 0x08265280. So the ROM keeps three record "
+        "strides for its game data: 0x20 bytes, 4 bytes and 0x400 bytes."
     )
 
     # The background routines already recorded are vtable entries, which is how the battle reaches them.
@@ -255,12 +255,17 @@ def build(rom: Rom) -> str:
     add("| Accessor | Stride | Table | How the index scales |")
     add("|---|---|---|---|")
     add("| `0x08011A40` | 0x20 | `0x081D3CC0` | index times 0x20 |")
-    add("| `0x08011A5C` | 4 | `0x081CD2A8` | index times 4, a pointer table |")
+    add("| `0x08011A5C` | 4 | `0x081CD2A8` | index times 4 |")
     add("| `0x08011A74` | 0x400 | `0x08265280` | the index shifted left by 2 from a 16-bit value |")
     add("")
-    add("So the ROM keeps three record sizes for its game data: 0x20 bytes, a pointer, and 0x400 bytes. Which of")
-    add("them holds chips, navis or decks was not determined; the accessors are recorded because they are the three")
-    add("places a table read from code would land.")
+    add("None of the three loads through its result: each returns the record address, so the caller reads the record")
+    add("itself. 0x081CD2A8 holds 4-byte records rather than pointers, and its first eight read as the halfword pairs")
+    add("0x3104 0x0000, 0x8600 0x0203, 0x8648 0x0104, 0x8690 0x0005, 0x86D8 0xFF06, 0x8620 0xFE07, 0x8668 0xFD08")
+    add("and 0x86B0 0xFC09.")
+    add("")
+    add("So the ROM keeps three record strides for its game data: 0x20 bytes, 4 bytes and 0x400 bytes. Which of them")
+    add("holds chips, navis or decks was not determined; the accessors are recorded because they are the three places")
+    add("a table read from code would land.")
     add("")
     add("## 6. What this does not read")
     add("")
