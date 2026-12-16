@@ -153,11 +153,19 @@ def check(rom: Rom) -> list:
     assert rom.u32(0x08004554) == FRAME_STATE, "the frame state address changed"
     assert rom.u32(0x08004558) == FRAME_STATE_STRIDE, "the frame state stride changed"
     assert rom.u32(0x0800455C) == FRAME_STATE_HANDLER, "the frame handler pointer changed"
+    # 0x081C7B9C is not code: it is a list of u16 offsets, so the word the frame state holds is a table
+    # address, not a routine.
+    offsets = rom.halfwords(FRAME_STATE_HANDLER, 40)
+    assert offsets[0] == 0x00FF and offsets[1] == 0 and offsets[2] == 0, \
+        "0x081C7B9C no longer starts with 0x00FF, 0, 0"
+    assert offsets[11] == 0x40 and offsets[12] == 0x57, "the offset list changed shape"
     assert rom.bl_target(0x0800454A) == FRAME_SETUP, "0x0800453C no longer calls 0x08004560"
     said.append(
-        "0x0800453C stores its argument at 0x02003250 and stores 0x081C7B9C at 0x02003250 + 0x414. That second "
-        "word is the state handler the frame loop calls, so 0x02003250 is the frame state record and 0x414 its "
-        "handler's offset."
+        "0x0800453C stores its argument at 0x02003250 and stores 0x081C7B9C at 0x02003250 + 0x414. The word at "
+        "0x081C7B9C is not code: it is a list of u16 offsets that starts 0x00FF, 0, 0, 2, 10, 17, 20, 23, 26, 29, "
+        "31, 64, 87, 93, 105, 119, 134, 151, 165, 179, 194, 210, 223, 239, 256, 273, 290, 301, 313, 330 and "
+        "then repeats 332. So 0x02003250 is the frame state record and +0x414 holds an offset table for it, not "
+        "a routine pointer."
     )
 
     assert rom.halfwords(FRAME_SETUP, 10) == (0xB500, 0x480A, 0x4A0A, 0x210C, 0x8812, 0x4011, 0x0309, 0x4A09,
@@ -336,13 +344,14 @@ def build(rom: Rom) -> str:
     add("`0x08000000`, the frame loop at `0x0800033C` and the random source at `0x08002910`.")
     add("")
     add("The battle itself was not located. `0x0800C714` is reached from the scene code, and the scene code is")
-    add("reached from `0x081C7B9C` through the frame state, so the chain to follow next is the frame state's")
-    add("handler and then the scene it selects.")
+    add("reached through the frame state, so the chain to follow next is the offset list `0x081C7B9C` and the")
+    add("scene it selects.")
     add("")
 
     add("## 7. What this does not read")
     add("")
-    add("- **The scene state machine.** `0x081C7B9C` is the handler the frame calls; its states were not read.")
+    add("- **What the offset list indexes.** `0x081C7B9C` is a u16 offset list the frame state holds; what the")
+    add("  offsets point into was not read.")
     add("- **The battle core.** No battle root structure was found.")
     add("- **The fourteen subsystem initialisers past their first instruction.** Only `0x0800063C` was read.")
     add("- **The random state's location and seeding.** The mixer is read; its state is not.")
