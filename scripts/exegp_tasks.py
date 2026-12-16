@@ -43,6 +43,12 @@ SCENE_STATE_02003230 = 0x02003230
 SCENE_STATE_02003240 = 0x02003240
 SCENE_STATE_020031E0 = 0x020031E0   # the display control halfword the tick rewrites
 SCENE_ENTRY_080264A5 = 0x080264A5   # the word the tick hands to 0x08000E80
+# The scene entry runs a 22-state machine.
+SCENE_ENTRY = 0x080264A4
+SCENE_STATE_TABLE = 0x082A7E94
+SCENE_STATE_COUNT = 20            # the last two words of the run point at zeros, so they are not states
+SCENE_RECORD = 0x020070F0          # the record whose byte +0 is the state
+SCENE_STATE_LAST = 0x15            # 21, the last state the table holds
 
 
 class Rom:
@@ -142,10 +148,43 @@ def check(rom: Rom) -> list:
     assert rom.u32(0x080004F8) == SCENE_ENTRY_080264A5, "the scene entry word changed"
     assert rom.u16(0x08000430) == 0x750A and rom.u16(0x08000434) == 0x754B, \
         "the scene tick no longer stores 0x18 and 4 into the 0x02002F50 record"
+    # The scene entry is a 22-state machine on the record at 0x020070F0.
+    assert rom.halfwords(SCENE_ENTRY, 6) == (0xB530, 0xF7DA, 0xFD27, 0x4C0A, 0x4D0A, 0x7820), \
+        "0x080264A4 changed"
+    assert rom.u32(0x080264D4) == SCENE_RECORD and rom.u32(0x08026514) == SCENE_STATE_TABLE, \
+        "the scene entry no longer uses 0x020070F0 and 0x082A7E94"
+    assert rom.u16(0x080264B0) == 0x280B and rom.u16(0x080264B8) == 0x7420 and rom.u16(0x080264F2) == 0x2863, \
+        "the scene entry's state counters changed"
+    states = rom.words(SCENE_STATE_TABLE, SCENE_STATE_COUNT)
+    assert all(v & 1 and BASE <= (v & ~1) < BASE + len(d) for v in states), \
+        "a scene state is not a Thumb address in the ROM"
+    assert len(set(states)) == SCENE_STATE_COUNT, "the scene states are not all distinct"
+    # The two words after the run are 0x0814D6F4 and 0x0814DBA4: both even, and both land on zeros. They are
+    # therefore not Thumb states, and the table is 20 entries.
+    assert rom.words(SCENE_STATE_TABLE + 4 * SCENE_STATE_COUNT, 2) == [0x0814D6F4, 0x0814DBA4], \
+        "the two words after the scene states changed"
+    assert rom.words(0x0814D6F4, 2) == [0, 0], "0x0814D6F4 no longer lands on zeros"
+    assert rom.words(0x0814DBA4, 2) == [0x00800080, 0x00800080], \
+        "0x0814DBA4 no longer lands on 0x00800080"
+    assert rom.bl_target(0x08026508) == 0x0804D9D8, "the scene entry no longer calls 0x0804D9D8"
     said.append(
         "0x080005E4 registers the scene tick as a task: it loads 0x08000419 (the tick with its Thumb bit) and "
         "calls 0x08000D90 with task 1. So the scene tick is task 1, and 0x08000410 holds the two words "
         "0x08000419 and 0x080004FD, the tick and its companion."
+    )
+
+    said.append(
+        "The scene's own entry is 0x080264A4, the word the tick hands on. It is a 20-state machine: it "
+        "reads the state at 0x020070F0 + 0x00, indexes the table 0x082A7E94 and calls the routine it "
+        "finds through 0x0804D9D8. The states are %s. It also keeps three counters at +0x10, +0x11 and "
+        "+0x12 that step to 0x3B, 0x3A and 0x3A, and a fourth at +0x13 that steps to 0x63." % (
+            ", ".join("0x%08X" % (v & ~1) for v in states))
+    )
+
+    said.append(
+        "The two words after the twenty states are 0x0814D6F4 and 0x0814DBA4. Both are even, so neither carries "
+        "the Thumb bit, and what they point at is not code: 0x0814D6F4 is zeros and 0x0814DBA4 is 0x00800080 "
+        "repeated. So the table ends at twenty entries and those two words belong to whatever follows it."
     )
 
     said.append(
@@ -242,7 +281,25 @@ def build(rom: Rom) -> str:
     add("the display halfword at `0x020031E0`. The last call hands the word `0x080264A5` to `0x08000E80`, so that")
     add("word is the scene's own entry point.")
     add("")
-    add("## 5. What this does not read")
+    add("## 5. The scene state machine")
+    add("")
+    add("The scene entry `0x080264A4` is the word the tick hands to `0x08000E80`. It is a state machine on the")
+    add("record at `0x020070F0`: it reads the state at `+0x00`, indexes the table `0x082A7E94`, and calls the")
+    add("routine it finds through `0x0804D9D8`.")
+    add("")
+    add("| State | Routine |")
+    add("|---|---|")
+    for i in range(20):
+        add("| %d | `0x%08X` |" % (i, rom.words(SCENE_STATE_TABLE, 20)[i] & ~1))
+    add("")
+    add("The table is **20 states**. The two words after them are `0x0814D6F4` and `0x0814DBA4`; both are even, so")
+    add("neither carries the Thumb bit, and neither points at code: `0x0814D6F4` is zeros and `0x0814DBA4` is")
+    add("`0x00800080` repeated. So those two words belong to whatever follows the table.")
+    add("")
+    add("The entry also keeps four counters on the same record: `+0x10` steps to `0x3B`, `+0x11` and `+0x12` step")
+    add("to `0x3A`, and `+0x13` steps to `0x63`. They look like a timeout ladder, but what they gate was not read.")
+    add("")
+    add("## 6. What this does not read")
     add("")
     add("- **The scheduler.** `0x08000300` is the context switch; its body was not read, so how it picks the next")
     add("  task is not recorded.")
