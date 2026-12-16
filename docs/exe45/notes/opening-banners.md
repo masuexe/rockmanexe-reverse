@@ -42,3 +42,19 @@ and 5 form the bar inside these cells. Its top edge is on row 3 and its bottom
 edge on row 12. The palette comes from `0x0876ED80` (`0x080171CA`).
 For type 1 records, `+0x54` gives the digit position. A single digit selects
 blank tens (index 10) and shifts the pair four pixels left at `0x08017192`.
+
+## Waiting for the other player
+
+During the tactics exchange at `0x08020488`, the link path (battle type at
+least `0x46`) calls `0x08017AF8` at `0x080204A4`. The copy list at `0x08017B18`
+loads 20 tiles from `0x0876E940` to `0x06009380` and the palette from
+`0x0876ED80` to `0x03002B90`. These tiles spell サクセンヘンコウ中…
+The ordinary Custom label uses a separate copy list at `0x080176D4`.
+
+The initializer enables HUD bit 23 and sets the byte at `0x02033C90+0x18`
+to 63. The update handler at `0x0801557C` increments it modulo 64. At zero
+the draw handler at `0x080163BC` writes the 10×2 map at `0x080163F4`
+(entries `0xA09C` through `0xA0AF`) to BG3 column 19, row 4. This puts
+the 80×16 label at (152, 32), eight pixels from the right edge.
+At 32 the handler clears the same rectangle. When both sides have confirmed,
+`0x080204F2` through `0x080204FA` disable the label and clear it.

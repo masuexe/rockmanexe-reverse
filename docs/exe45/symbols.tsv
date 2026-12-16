@@ -128,11 +128,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08013C4A	BR4J	fn	ApplyHitMood	(r5=actor)	verified	docs/exe45/notes/controller3-battle.md	Early-returns no-op when IsRealOperation (0x08045280) is nonzero; otherwise applies hit block +0x38/+0x36 counter/mood deltas
 0x08014EA8	BR4J	fn	ActorAnimGate	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies actor +0x10 to +0x11 and calls 0x0800217C unless a pause bit is set
 0x080150CC	BR4J	fn	JitterHighHalves	r0=mask, r1=word, r3=word -> r1, r3	verified	docs/exe45/notes/chip-use.md	Adds a value from -1 to 2 into the high half of r1 and of r3
+0x0801557C	BR4J	fn	TickWaitLabelBlink	-	verified	docs/exe45/notes/opening-banners.md	Increments the HUD blink counter at 0x02033C90+0x18 modulo 64
+0x080163BC	BR4J	fn	DrawTacticsWaitLabel	-	verified	docs/exe45/notes/opening-banners.md	Displays the tactics wait label at (152, 32) at tick 0 and clears it at tick 32
+0x080163F4	BR4J	table	gTacticsWaitMap	u16[2][10]	verified	docs/exe45/notes/opening-banners.md	BG3 tile map for the Real Operation link wait label
 0x08016EAA	BR4J	fn	ShowEmotionWindowBit	(void)	verified	docs/exe45/notes/controller3-battle.md	Skips setting HUD bit 0x10 (Emotion Window) whenever IsFlag0x1E30Clear() returns 1 (native EXE4.5 battles)
 0x08017112	BR4J	fn	StartBattleBanner	r0=id,r1=number	verified	docs/exe45/notes/opening-banners.md	For ID zero and a nonzero number, selects 0x30 before indexing the banner table
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x080174D0	BR4J	fn	ShowDamageNumber	r0=chip r1=damage r2=half	verified	docs/exe45/notes/chip-use.md	Clears bits 0x8000 and 0x4000, converts the rest, and copies the nibbles
 0x08017870	BR4J	fn	GaugeRefusedFlash	(void)->void	verified	docs/exe45/notes/real-op-hud.md	Copies 0xC0 bytes of tiles and 0x20 of palette, sets display bit 0x20000 and stores 0x3C at 0x02033C90 +0x0E
+0x08017AF8	BR4J	fn	StartTacticsWaitLabel	-	verified	docs/exe45/notes/opening-banners.md	Loads the tactics wait graphics, seeds the blink counter and enables HUD bit 23
 0x08017D2C	BR4J	table	gBattleBannerLayouts	u32[]	verified	docs/exe45/notes/opening-banners.md	Banner layout pointers indexed by ID as a byte offset
 0x080190D0	BR4J	table	gBattleBannerDigits	u32[]	verified	docs/exe45/notes/opening-banners.md	Digit pointers for type 1 banners including blank tens at index 10
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
@@ -353,4 +357,5 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081EF724	BR4J	fn	DrawRecordString	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03006824. Draws the string at r0 into 0x0203CA00 and copies it to the address saved in r3
 0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records
+0x0876E940	BR4J	data	gTacticsWaitTiles	0x280 bytes	verified	docs/exe45/notes/opening-banners.md	Twenty 4bpp tiles for サクセンヘンコウ中…
 0x08778A7A	BR4J	table	gNaviNames	23 strings	verified	docs/exe45/navis.md	The navis' names, one byte a glyph and ended by 0xE5: ids 0 to 22; 13 and 14 are XXXX
