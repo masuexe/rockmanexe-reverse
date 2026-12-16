@@ -93,6 +93,17 @@ def check(rom: Rom) -> list:
     assert rom.u32(0x0801D754) == SPRITE_TABLE, "the reader no longer reads 0x081C9E38"
     assert rom.bl_target(0x0801D700) == 0x08005294 and rom.bl_target(0x0801D70C) == 0x08005294, \
         "the reader no longer calls 0x08005294"
+    # 0x08005294 is the ROM random halfword: state, times 0xB, plus a signed divide, absolute value.
+    assert rom.halfwords(0x08005294, 9) == (0xB530, 0x4D0C, 0x2100, 0x5E68, 0x210B, 0x1C04, 0x434C, 0xF048,
+                                           0xFBB5), "0x08005294 changed"
+    assert rom.u32(0x080052C8) == 0x02004828, "the random state moved"
+    said.append(
+        "0x08005294 is the ROM random halfword. It reads the signed halfword at 0x02004828, multiplies it "
+        "by 0xB, calls the signed divide 0x0804DA10, adds the result, and returns the absolute value of "
+        "the sum as a 16-bit number. The exact dividend and divisor of that divide are not stated here: "
+        "the registers at the call are r0 = the state and r1 = 0xB, and what the helper returns for that "
+        "pair was not confirmed."
+    )
     said.append(
         "0x0801D700 reads the table's first halfword, shifts it right by 4 and left by 1, and adds the result to "
         "0x020031E4. So the table's first halfword is a count or a size that scales the VRAM bank selection at "
@@ -141,6 +152,11 @@ def build(rom: Rom) -> str:
     add("`0x020031E4`. So the first halfword scales the VRAM bank selection at `0x020031E4`, which the frame setup")
     add("also uses. The reader takes two values from `0x08005294` and stores them at the record's `+0x12` and")
     add("`+0x13`, and stores `0x1000` at `+0x60`.")
+    add("")
+    add("`0x08005294` is the ROM's random halfword. It reads the signed halfword at `0x02004828`, multiplies it by")
+    add("`0xB`, calls the signed divide `0x0804DA10`, adds the result, and returns the absolute value of the sum as")
+    add("a 16-bit number. The exact dividend and divisor of that divide are not stated here: the registers at the")
+    add("call are r0 = the state and r1 = `0xB`, and what the helper returns for that pair was not confirmed.")
     add("")
 
     add("## 3. What this does not read")

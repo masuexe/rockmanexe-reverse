@@ -27,6 +27,11 @@ region spans `0x08056844` to `0x0805C390`, one contiguous block of asset records
 also uses. The reader takes two values from `0x08005294` and stores them at the record's `+0x12` and
 `+0x13`, and stores `0x1000` at `+0x60`.
 
+`0x08005294` is the ROM's random halfword. It reads the signed halfword at `0x02004828`, multiplies it by
+`0xB`, calls the signed divide `0x0804DA10`, adds the result, and returns the absolute value of the sum as
+a 16-bit number. The exact dividend and divisor of that divide are not stated here: the registers at the
+call are r0 = the state and r1 = `0xB`, and what the helper returns for that pair was not confirmed.
+
 ## 3. What this does not read
 
 - **What the asset records hold.** The pointers are into one block, but the record layout inside
