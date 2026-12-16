@@ -8,6 +8,16 @@ Read the first five bytes of each of 240 records at `0x02082E44 + 32 * id`. Amon
 
 The tables reached from OV9 `0x021D0088` have 42, 93 and 34 entries of lengths 3, 4 and 5, respectively. The eight four-pick Omega forms per tier are `1234`, `2345`, `1123`, `1233`, `2234`, `2344`, `3345` and `3455` in the corresponding card's five-code list. There is no middle repeat. The two-star Power Cannon entries end in `KK` and `LL`.
 
+## Custom keys and chip effects
+
+Verified on B6XJ rev 0, 2026-12-16.
+
+- Custom reads the description shortcut at OV0 `0x020672FE` before Select, L, movement and the A/B checks. `0x02067EEC` tests newly pressed buttons at CustomState + 0x38 against `0x0900` (R or Y), saves the previous state at +0x13 and enters state 0x14. The return check at `0x02067F04` accepts `0x09F3`.
+- Interupt (83) displays banner 0x53 through OV9 `0x021B6158`. After the 30-tick counter, `0x021B61CA` calls `0x021B6218`, requests sound 207 and holds for 90 ticks. Side 0 targets the cursor at battle state +0x85. Side 1 increments the local cursor at +0x19 and its mirror at +1. Each increment is conditional on the byte being below 5. This skips just **one** pending chip. The cursor copies for the same hand do not represent separate chips.
+- LifeSavr uses Act[77] (OV0 `0x020856E8` to OV9 `0x021CC610`). `0x021CC7CA` loads 500 from `0x021CC7FC` for the heal call to `0x0206D724`. After the animation, `0x021B76B8` reads 480 from `0x021B76D0` for `0x0206F160` and requests sound 145. The invisibility period is eight seconds at 60 ticks per second.
+- Timed PAs use Dim[4]. After waits of 12 and 8 ticks, OV9 `0x021B4D1C` starts the 40-tick hold. The same update spawns Fx00[44] with side-dependent flip at `0x021B4D42`, writes the chip and 300/600 timer from `0x021D1F28`, grants invisibility and requests sound 145 once. Fx00[44] at `0x021CFED4` uses sprite 201, animation 0 (12 ticks). Recovery Fx00[14] at `0x021CFE5C` uses sprite 247, animation 0 (16 ticks).
+- Bass uses Act[76] at OV9 `0x021CC2E0`. Sprite 106 animations 2, 3, 5 and 1 last 4, 9, 15 and 4 ticks respectively. The charge hold at `0x021CC3F8` is 60 ticks. The 15 delays at `0x021D4344` repeat 8, 12, 16 five times. The row selector at `0x021CC48A` chooses one of four 16-byte records at `0x021D4354`. The post-volley wait at `0x021CC4F2` lasts 60 ticks.
+
 ## Sprite shake during dimming
 
 Verified on B6XJ rev 0, 2026-12-14. **A panel contact can start 40 ticks of sprite shake before any HP is lost.** Each new contact restarts the timer. Damage settlement and sprite shake have separate entry points.
@@ -23,7 +33,7 @@ Verified on B6XJ rev 0, 2026-12-14. **A panel contact can start 40 ticks of spri
 Verified on B6XJ rev 0, 2026-12-14. **Steal lasts until the third turn change after the most recent cast, subject to occupancy.** A cast on turn 1 normally returns the territory before turn 4. Waiting within a turn or regenerating a broken panel leaves ownership unchanged. The two back columns (x = 1 and 6) cannot change sides through Steal.
 
 - Chip 76 uses OV0 `DimSetupJumpTable[2]` at `0x02084D90`. Its OV9 handler `0x021B4B14` sets a 30-tick counter, scans for the first opposing column via `0x0205F128`, calls `0x021AA41C` once per row with damage 10, and waits 60 ticks.
-- Attack `0x17` at `0x021AA2B0` uses sprite 139 and sounds 120/121. Its height drops from `0x01000000` by `0x80000` per step. On impact, `0x021AA3CA` checks collision attribute 52 and mask `0x02000400`. A blocked pod takes the damage branch at `0x021AA358` before the column check. The capture branch at `0x021AA374` skips both x values in `0x021D119C` (6, 1). Otherwise it indexes `0x021D1198` by side and passes 1 or 3 to `0x0206D7E4`.
+- Attack `0x17` at `0x021AA2B0` uses sprite 139 and sounds 120/121. Its height drops from `0x01000000` by `0x80000` per step. On impact, `0x021AA3CA` checks collision attribute 52 and mask `0x02000400`. A blocked pod takes the damage branch at `0x021AA358` before the column check. The capture branch at `0x021AA374` skips both x values in `0x021D119C` (6, 1). Otherwise it indexes `0x021D1198` by side and passes 1 or 3 to `0x0206D7E4`. This also repairs empty holes already owned by the caster in a partially captured column. The write has no previous-owner check.
 - OV0 `0x0206D7E4` writes the state byte at `0x020BB61C + i`, where `i = 8*y + x`. Bit 0 denotes solid ground and bit 1 selects the owner. For solid panels it sets the halfword at `0x020BB39C + 16*i + 8` to 900. The hole update at `0x0206C39C` reloads 900 on solid ground and decrements only on a hole. At zero, `0x0206C3C4` sets bit 0 and preserves bit 1.
 ### Turn change and blocked returns
 
