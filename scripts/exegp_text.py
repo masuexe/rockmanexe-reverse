@@ -84,6 +84,18 @@ def check(rom: Rom) -> list:
         "is consistent with a length or a row count."
     )
 
+    # The renderer reads bytes +1 and +2 of the glyph record and computes +2 - +1 + 1: a column span.
+    assert rom.halfwords(0x08002B50, 8) == (0x682A, 0x7856, 0x7891, 0x1B88, 0x3001, 0x0400, 0x0C03, 0x692C), \
+        "the renderer no longer reads the glyph record's width bytes"
+    assert rom.u16(0x08002B56) == 0x1B88 and rom.u16(0x08002B58) == 0x3001, \
+        "the renderer no longer computes +2 - +1 + 1"
+    said.append(
+        "The glyph records are proportional: the renderer reads the record's byte +1 and byte +2 and computes "
+        "`+2 - +1 + 1`, which is the glyph's column span. The first record's bytes are 0x2F and 0x2F, so that "
+        "glyph is one column wide. A record is therefore a small header, a bitmap and a per-column table, and the "
+        "header carries the glyph's width in columns."
+    )
+
     # The encoding table: absolute pointers to u16 code lists ended by 0xFE00.
     ptrs = rom.words(ENCODING, ENTRIES)
     assert all(ptrs[i] <= ptrs[i + 1] for i in range(ENTRIES - 1)), \
@@ -145,8 +157,12 @@ def build(rom: Rom) -> str:
     add("address, so a glyph's bitmap is at `0x08708280 + 4*index + offset`.")
     add("")
     add("The first record is at `0x0870834C` and starts `06 2F 2F 00`. The records are therefore **not raw")
-    add("bitmaps**: each carries a small header first. The renderer reads the record's second byte, which is")
-    add("consistent with a length or a row count.")
+    add("bitmaps**: each carries a small header first.")
+    add("")
+    add("The glyph records are **proportional**. The renderer reads the record's byte `+1` and byte `+2` and computes")
+    add("`+2 - +1 + 1`, which is the glyph's column span. The first record's bytes are `0x2F` and `0x2F`, so that")
+    add("glyph is one column wide. A record is therefore a small header, a bitmap and a per-column table, and the")
+    add("header carries the glyph's width in columns.")
     add("")
 
     add("## 2. The encoding table")
