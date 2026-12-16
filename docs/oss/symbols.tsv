@@ -268,14 +268,20 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021B7D94	B6XJ	fn	DimSetup56_Rogue	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Rogue dim controller (wait=60, hold=10, SFX 0xDE)
 0x021B8090	B6XJ	fn	SignalAnubisPoison	(u8* counter,u8 side)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Raises the enemy poison bit when counter modulo 8 equals 7
 0x021C023C	B6XJ	fn	Act1D_IceMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns linked Atk00 (spr 0x96 anim 4) during 120f anim 4, holds anim 5 for 60f
+0x021C0430	B6XJ	fn	Act1E_StoneMan	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Three 161-tick rock volleys followed by a combined hit and a 30-tick hold.
+0x021C0668	B6XJ	fn	StoneManSubmitHits	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Uses per-panel counts at +0x60 plus column and row stride 8 to scale the damage.
 0x021C543C	B6XJ	fn	CheckAuraBreak	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV9] Tests 100/10/40/80 Aura break thresholds and elemental weaknesses
+0x021C724C	B6XJ	fn	StormSubmitHits	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Sweeps occupied panels ahead at the beginning of the spin.
 0x021C7290	B6XJ	fn	Dim33_Storm	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Storm PA handler spawning Actor 0x36 (does not strip Barriers)
 0x021C881C	B6XJ	fn	Act3D_SharkMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Uses speed table 0x021D3D90=[3,5,7] px/f, anim 4 (5+60f) -> anim 6 (6f+splash) -> anim 9 (12f) -> anim 3 (SFX 148 + glide)
 0x021CBD6C	B6XJ	fn	Act49_ShadowMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ShadowMan clone actor spawning Atk55 shurikens with SFX 0xDE on entry
 0x021CC2E0	B6XJ	fn	Act76_Bass	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Fires 15 waves using the cadence and row tables at 0x021D4344 and 0x021D4354.
+0x021CC5C8	B6XJ	fn	BassSubmitHits	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Submits each recorded panel once when wave 15 launches.
 0x021CC610	B6XJ	fn	Act77_LifeSavr	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Heals 500 at 0x021CC7CA before the controller grants 480 ticks of invisibility.
 0x021CC89C	B6XJ	fn	Act78_DoubleHeroGunner	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Carries the PA damage and calls the forward occupancy scan after charging
+0x021CCB1C	B6XJ	fn	DoubleHeroSubmitHits	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Both versions sweep occupied panels ahead at the start of the volley.
 0x021CCB84	B6XJ	fn	Act79_DoubleHero2	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Double Hero 2 PA (SS MegaMan + Rogue) 450-dmg field slash handler
+0x021CCF9C	B6XJ	fn	HvyStampLand	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Checks descent, triggers the landing effects and submits the hit in the same update.
 0x021CD78C	B6XJ	fn	Act83_ClockMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 boss AI with back-clock countdown and Atk_A..Atk_D
 0x021CE228	B6XJ	fn	Act84_ClockManChip	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 Navi chip handler (120/140/160 Null)
 0x021CE3B4	B6XJ	fn	Act85_SSMegaMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SS MegaMan boss AI (700 HP, 70 shot, 80f Shield, 200 Lock-On Sword, 100 blast)
