@@ -24,6 +24,20 @@ numbers of groups:
 So the master table is one 67-group structure repeated three times, not 201 independent groups. The bands
 differ only in which list addresses they name.
 
+### The bands do not hold the same kind of entry
+
+The bands are parallel in shape but **not in entry kind**:
+
+| Band | Entry kind | Example |
+|---|---|---|
+| 0 | absolute pointers | group 0 starts `0x084406E4` |
+| 1 | absolute pointers | group 67 starts `0x084436E4` |
+| 2 | u32 offsets from the list own base | group 134 starts `0xA0`, so its target is `0x08457644 + 0xA0 = 0x084576E4` |
+
+Band 2 offsets ascend and stay below `0x400000`. So the three bands are three parallel tables of the
+same shape that use different addressing: two absolute and one relative. A reader must know which
+band it is in before it can resolve an entry.
+
 ## 2. The size families
 
 The group sizes cluster rather than spread:
@@ -55,8 +69,9 @@ on. That is why the families come in the same numbers as the shares.
 
 ## 3. What the bands are
 
-Three bands with identical shape strongly suggest three parallel text sets. The most likely reading is one
-band per language or per version, but that was not confirmed: the strings in a band were not decoded.
+Three bands with the same shape suggest three parallel sets. The most likely reading is one band per
+language or per version, but that was not confirmed, and band 2 using relative addressing rather than
+pointers means the three are not interchangeable.
 
 | Band | Groups | Shared lists |
 |---|---|---|

@@ -37,6 +37,8 @@ BAND_LISTS = (
 )
 # How many groups share each list, the same in every band.
 BAND_SHARES = (2, 2, 2, 9, 8, 29, 11)
+# The three bands are structurally parallel but do not hold the same kind of entry.
+BAND_ENTRY_KIND = ("absolute pointers", "absolute pointers", "u32 offsets from the list's own base")
 
 
 class Rom:
@@ -105,6 +107,27 @@ def check(rom: Rom) -> list:
             BAND_SIZE, ", ".join(str(n) for n in BAND_SHARES))
     )
 
+    # The bands are parallel in shape but not in entry kind.
+    for b in range(BANDS):
+        first = shared[BAND_LISTS[b][0]][0]
+        t = master[first]
+        vals = rom.words(t, 6)
+        if b < 2:
+            assert all(BASE <= v < BASE + len(d) for v in vals), \
+                "band %d's entries are no longer absolute pointers" % b
+        else:
+            assert all(v < 0x400000 for v in vals), \
+                "band %d's entries are no longer offsets" % b
+            assert all(vals[i] <= vals[i + 1] for i in range(len(vals) - 1)), \
+                "band %d's offsets no longer ascend" % b
+    said.append(
+        "The bands are parallel in shape but **not in entry kind**. Bands 0 and 1 hold absolute pointers: band "
+        "0 group 0's list starts 0x084406E4 and band 1 group 67's starts 0x084436E4. Band 2 holds u32 offsets "
+        "from the list's own base: group 134's list starts 0xA0, 0xA61C, 0xFFC0 and 0x1741C, all ascending and "
+        "all below 0x400000, so 0x08457644 + 0xA0 = 0x084576E4 is its first target. The three bands are "
+        "therefore three parallel tables of the same shape that use different addressing."
+    )
+
     return said
 
 def build(rom: Rom) -> str:
@@ -135,6 +158,20 @@ def build(rom: Rom) -> str:
     add("So the master table is one 67-group structure repeated three times, not 201 independent groups. The bands")
     add("differ only in which list addresses they name.")
     add("")
+    add("### The bands do not hold the same kind of entry")
+    add("")
+    add("The bands are parallel in shape but **not in entry kind**:")
+    add("")
+    add("| Band | Entry kind | Example |")
+    add("|---|---|---|")
+    add("| 0 | absolute pointers | group 0 starts `0x084406E4` |")
+    add("| 1 | absolute pointers | group 67 starts `0x084436E4` |")
+    add("| 2 | u32 offsets from the list own base | group 134 starts `0xA0`, so its target is `0x08457644 + 0xA0 = 0x084576E4` |")
+    add("")
+    add("Band 2 offsets ascend and stay below `0x400000`. So the three bands are three parallel tables of the")
+    add("same shape that use different addressing: two absolute and one relative. A reader must know which")
+    add("band it is in before it can resolve an entry.")
+    add("")
 
     add("## 2. The size families")
     add("")
@@ -151,8 +188,9 @@ def build(rom: Rom) -> str:
 
     add("## 3. What the bands are")
     add("")
-    add("Three bands with identical shape strongly suggest three parallel text sets. The most likely reading is one")
-    add("band per language or per version, but that was not confirmed: the strings in a band were not decoded.")
+    add("Three bands with the same shape suggest three parallel sets. The most likely reading is one band per")
+    add("language or per version, but that was not confirmed, and band 2 using relative addressing rather than")
+    add("pointers means the three are not interchangeable.")
     add("")
     add("| Band | Groups | Shared lists |")
     add("|---|---|---|")
