@@ -207,6 +207,24 @@ def check(rom: Rom) -> list:
         "same four that 0x080264A4 steps toward 0x3B, 0x3A, 0x3A and 0x63."
     )
 
+    # State 4 has a jump table of its own, indexed by its substate byte.
+    assert rom.halfwords(0x08026DFC, 14) == (0xB530, 0x1C04, 0x4805, 0x8805, 0x7860, 0x280C, 0xD900, 0xE113,
+                                             0x0080, 0x4903, 0x1840, 0x6800, 0x4687, 0x0000), "state 4 changed"
+    assert rom.u32(0x08026E18) == 0x02002F50 and rom.u32(0x08026E1C) == 0x08026E20, \
+        "state 4 no longer reads 0x02002F50 or its jump table"
+    s4 = rom.words(0x08026E20, 13)
+    assert s4 == [0x08026E54, 0x08026E68, 0x08026E80, 0x08026EB4, 0x08026EC4, 0x08026EDC, 0x08026F0E,
+                  0x08026F1E, 0x08026F48, 0x08026F84, 0x08026F90, 0x08026FA4, 0x08026FDC], \
+        "the state 4 jump table changed"
+    assert rom.halfwords(0x08026F48, 12) == (0x2008, 0x4005, 0x0428, 0x0C01, 0x2900, 0xD007, 0x4802, 0x1821,
+                                             0x7808, 0x3001, 0x7008, 0xE004), "state 4 substate 8 changed"
+    said.append(
+        "State 4 is the only plain handler with a jump table of its own: it reads the halfword at 0x02002F50 "
+        "into r5, swaps on its own byte +0x01 through a 13-entry table at 0x08026E20, and does not read a "
+        "sub-table. Its entry 8 is 0x08026F48, which tests bit 8 of that halfword. In the drive the halfword "
+        "read 0xFC00 and byte +0x01 was 0x08, so the bit 8 test was false."
+    )
+
     return said
 
 def build(rom: Rom) -> str:
@@ -272,7 +290,14 @@ def build(rom: Rom) -> str:
     add("that has a sub-table. So that one routine is the whole scene machine's tail call.")
     add("")
 
-    add("## 5. What this does not read")
+    add("## 5. State 4's own jump table")
+    add("")
+    add("State 4 reads the halfword at `0x02002F50` into r5 and swaps on its own byte `+0x01` through a")
+    add("13-entry table at `0x08026E20`. It does not read a sub-table. Entry 8 is `0x08026F48`, which tests")
+    add("bit 8 of that halfword. In the drive the halfword read `0xFC00` and byte `+0x01` was `0x08`, so the")
+    add("bit 8 test was false.")
+    add("")
+    add("## 6. What this does not read")
     add("")
     add("- **What each state means.** The states are named by their address and by the fields they read. Their")
     add("  behaviour is not recorded beyond that.")

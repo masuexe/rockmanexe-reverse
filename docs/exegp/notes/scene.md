@@ -68,7 +68,14 @@ The states read three fields of `0x020070F0`:
 Every sub-dispatch in the scene calls `0x0804D9D8`. The scene entry calls it, and so does every state
 that has a sub-table. So that one routine is the whole scene machine's tail call.
 
-## 5. What this does not read
+## 5. State 4's own jump table
+
+State 4 reads the halfword at `0x02002F50` into r5 and swaps on its own byte `+0x01` through a
+13-entry table at `0x08026E20`. It does not read a sub-table. Entry 8 is `0x08026F48`, which tests
+bit 8 of that halfword. In the drive the halfword read `0xFC00` and byte `+0x01` was `0x08`, so the
+bit 8 test was false.
+
+## 6. What this does not read
 
 - **What each state means.** The states are named by their address and by the fields they read. Their
   behaviour is not recorded beyond that.
