@@ -28,6 +28,19 @@ Verified on B6XJ rev 0, 2026-12-14. **A panel contact can start 40 ticks of spri
 - OV0 `0x0205F914` clears the signed pixel offsets at `sprite+0x30/+0x32`. If `sprite+0x38` points to another sprite, it copies that sprite's offsets. Otherwise a positive timer decrements once and `0x0205F94C` draws X then Y from `0x0205FB20` as `(next & 7) - 4` each. This continues after dimming ends. ITCM `0x01FF972C` applies X after horizontal mirroring and applies Y to the ground and sprite positions while retaining the unshifted depth.
 - Executing the two OV0 routines with one allocated opponent confirmed the side, panel and dimming checks, restart from 39 to 40, and all 40 draws per axis after clearing dimming. Seed `0xA338244F` gives `(1, -3)`, `(2, -1)` on ticks 1 and 2 and `(3, 1)` on tick 40. Tick 41 clears both offsets and leaves the RNG at `0xC5844EE5`.
 
+## Damage timing during dimming
+
+Verified on B6XJ rev 0, 2026-12-16. OV9 submits a hit to OV0 `0x0205F208` (shake and damage) or `0x0205F21E` (damage only). The times below describe the attacker's submission. The target processes that hit on its next update.
+
+| Attack | Submission in OV9 |
+| --- | --- |
+| Bass | At `0x021CC4CE` the actor spawns a wave and increments the count. When it reaches 15, `0x021CC4F2` initializes the 60-tick recovery and `0x021CC4FE` calls `0x021CC5C8` in that same update. This scans the three row masks at +0x6D..+0x6F and sends one hit per marked panel at `0x021CC5F2`. Further projectile contacts can still shake the target. There is no second submission on exit. |
+| StoneMan | With initialization at tick 0, the three 161-tick cycles select panels at ticks 161, 322 and 483. Each selection increments a per-panel count at `0x021C05D6`. Tick 484 exits the loop at `0x021C04EE`. Tick 485 initializes a 29-tick delay at `0x021C0610`. At tick 514, `0x021C0626` calls `0x021C0668` to multiply power by the count for each eligible target and submit at `0x021C06AA`. The final 30-tick hold follows. |
+| Steal | A blocked pod takes the branch at `0x021AA358` and calls `0x0205F208` at `0x021AA36E` on impact during dimming. |
+| HvyStamp | The landing handler at `0x021CCF9C` clamps height to zero, starts a 45-tick camera shake, plays sound 126, selects animation 29 and submits at `0x021CD00E` in one update. |
+| Storm | When animation 31 ends, `0x021C7110` selects animation 33. The 120-tick spin begins and `0x021C713E` calls `0x021C724C` immediately. |
+| Double Hero and Double Hero 2 | Both use actor 78. At charge expiry `0x021CC9DA` loads the 35-shot counter and selects animation 4, then `0x021CC9E6` calls `0x021CCB1C` once. All subsequent shot and slash effects are visual. |
+
 ## Steal and panel ownership
 
 Verified on B6XJ rev 0, 2026-12-14. **Steal lasts until the third turn change after the most recent cast, subject to occupancy.** A cast on turn 1 normally returns the territory before turn 4. Waiting within a turn or regenerating a broken panel leaves ownership unchanged. The two back columns (x = 1 and 6) cannot change sides through Steal.
