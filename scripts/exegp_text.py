@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""EXEGP (A89J) text: the glyph tables, the encoding lists and the renderer.
+
+Reads the ROM rom_re resolves as exegp:A89J and writes:
+
+  docs/exegp/notes/text.md
+      the glyph bitmap table 0x08708280 (word-relative offsets), the encoding table 0x08709A80
+      (absolute pointers to u16 code lists ended by 0xFE00), and the renderer 0x08002B20
+
+  python3 scripts/exegp_text.py            # write the document
+  python3 scripts/exegp_text.py --check    # run the assertions alone
+"""
+import argparse
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rom_re  # noqa: E402
+
+BASE = 0x08000000
+GAME_CODE = "A89J"
+
+GLYPHS = 0x08708280          # word-relative offsets to glyph bitmaps
+ENCODING = 0x08709A80        # absolute pointers to u16 code lists
+ENTRIES = 51
+CODE_END = 0xFE00
+RENDERER = 0x08002B20
+RENDER_STATE = 0x020030A0
+
+
+class Rom:
+    def __init__(self):
+        self.path = rom_re.resolve_rom("exegp", None, GAME_CODE)
+        self.data = self.path.read_bytes()
+
+    def u8(self, at: int) -> int:
+        return self.data[at - BASE]
+
+    def u16(self, at: int) -> int:
+        return struct.unpack_from("<H", self.data, at - BASE)[0]
+
+    def u32(self, at: int) -> int:
+        return struct.unpack_from("<I", self.data, at - BASE)[0]
+
+    def words(self, at: int, count: int) -> list:
+        return list(struct.unpack_from("<%dI" % count, self.data, at - BASE))
+
+    def halfwords(self, at: int, count: int) -> tuple:
+        return struct.unpack_from("<%dH" % count, self.data, at - BASE)
+
+    def is_bl(self, at: int) -> bool:
+        return 0xF000 <= self.u16(at) < 0xF800 and self.u16(at + 2) >= 0xE800
+
+    def bl_target(self, at: int) -> int:
+        hi, lo = self.u16(at) & 0x7FF, self.u16(at + 2) & 0x7FF
+        if hi & 0x400:
+            hi -= 0x800
+        return at + 4 + (hi << 12) + (lo << 1)
+
+
+def check(rom: Rom) -> list:
+    d, said = rom.data, []
+
+    offsets = rom.words(GLYPHS, ENTRIES)
+    assert all(offsets[i] <= offsets[i + 1] for i in range(ENTRIES - 1)), \
+        "the glyph offsets no longer ascend"
+    assert offsets[0] == 204 and offsets[-1] == 3738, \
+        "the glyph offsets' first and last changed"
+    assert all(4 < v < 0x2000 for v in offsets), "a glyph offset is out of range"
+    said.append(
+        "0x08708280 holds %d word-relative offsets that ascend from %d to %d. Each is added to its own slot's "
+        "address, so a glyph's bitmap is at 0x08708280 + 4*index + offset." % (ENTRIES, offsets[0], offsets[-1])
+    )
+
+    # The first glyph record, resolved.
+    first = GLYPHS + offsets[0]
+    assert rom.u8(first) == 0x06, "the first glyph record no longer starts with 0x06"
+    assert rom.u8(first + 1) == 0x2F and rom.u8(first + 2) == 0x2F, \
+        "the first glyph record's next two bytes changed"
+    said.append(
+        "The first glyph record is at 0x0870834C and starts 0x06 0x2F 0x2F 0x00, so the records are not raw "
+        "bitmaps: they carry a small header first. The renderer 0x08002B20 reads the record's second byte, which "
+        "is consistent with a length or a row count."
+    )
+
+    # The encoding table: absolute pointers to u16 code lists ended by 0xFE00.
+    ptrs = rom.words(ENCODING, ENTRIES)
+    assert all(ptrs[i] <= ptrs[i + 1] for i in range(ENTRIES - 1)), \
+        "the encoding pointers no longer ascend"
+    assert all(BASE <= p < BASE + len(d) for p in ptrs), "an encoding pointer is outside the ROM"
+    assert ptrs[0] == 0x08709B4C and ptrs[-1] == 0x08709F04, \
+        "the encoding pointers' first and last changed"
+    lists = []
+    for p in ptrs[:8]:
+        codes = []
+        # Each record starts with one pointer word, then the u16 codes, then 0xFE00.
+        for k in range(2, 66):
+            v = rom.u16(p + 2 * k)
+            if v == CODE_END:
+                break
+            codes.append(v)
+        lists.append(tuple(codes))
+    assert lists[0] == (0x0C00, 0x0C01, 0x0C02, 0x0C03, 0x0C04, 0x0C05), \
+        "the first code list changed: %r" % (lists[0],)
+    assert lists[1] == (0x1000, 0x1001, 0x1002, 0x1003), \
+        "the second code list changed: %r" % (lists[1],)
+    said.append(
+        "0x08709A80 holds %d absolute pointers that ascend from 0x08709B4C to 0x08709F04. Each points at a list "
+        "of u16 glyph codes ended by 0xFE00. The first list is 0x0C00, 0x0C01, 0x0C02, 0x0C03, 0x0C04, 0x0C05 "
+        "and the second is 0x1000, 0x1001, 0x1002, 0x1003. So the high byte of a code selects a list and the low "
+        "byte an entry within it." % ENTRIES
+    )
+
+    assert rom.halfwords(RENDERER, 10) == (0x0080, 0x4920, 0x1845, 0x4640, 0x0081, 0x481F, 0x180A, 0x6810,
+                                           0x1880, 0x6028), "0x08002B20 changed"
+    assert rom.u32(0x08002BA4) == RENDER_STATE, "the render state moved"
+    assert rom.u32(0x08002BA8) == GLYPHS and rom.u32(0x08002BAC) == ENCODING, \
+        "the renderer no longer names the two tables"
+    assert rom.bl_target(0x08002B44) == 0x08004238 and rom.bl_target(0x08002B4C) == 0x0800424C, \
+        "the renderer's two setup calls changed"
+    said.append(
+        "0x08002B20 is the renderer. It takes an index in r8, scales it by 4, and resolves two things from the "
+        "same slot: the glyph bitmap through 0x08708280 and a word through 0x08709A80. It stores both at "
+        "0x020030A0 + index*4, so 0x020030A0 is the render state. The two tables are parallel: the same index "
+        "gives both a bitmap and a code list."
+    )
+
+    return said
+
+def build(rom: Rom) -> str:
+    out = []
+    add = out.append
+    add("# EXEGP (A89J): the text system")
+    add("")
+    add("Generated from the ROM by `scripts/exegp_text.py`. Do not edit by hand.")
+    add("")
+    add("The ROM draws its text from two parallel tables and one renderer. This document records them. It is what an")
+    add("extractor needs to read a chip name, a navi name or a battle message.")
+    add("")
+
+    add("## 1. The glyph bitmaps")
+    add("")
+    add("`0x08708280` holds 51 word-relative offsets that ascend from 204 to 3738. Each is added to its own slot's")
+    add("address, so a glyph's bitmap is at `0x08708280 + 4*index + offset`.")
+    add("")
+    add("The first record is at `0x0870834C` and starts `06 2F 2F 00`. The records are therefore **not raw")
+    add("bitmaps**: each carries a small header first. The renderer reads the record's second byte, which is")
+    add("consistent with a length or a row count.")
+    add("")
+
+    add("## 2. The encoding table")
+    add("")
+    add("`0x08709A80` holds 51 absolute pointers that ascend from `0x08709B4C` to `0x08709F04`. Each points at a")
+    add("record of the form **one pointer word, then u16 glyph codes, ended by `0xFE00`**.")
+    add("")
+    add("| Index | First codes |")
+    add("|---|---|")
+    add("| 0 | `0x0C00`, `0x0C01`, `0x0C02`, `0x0C03`, `0x0C04`, `0x0C05` |")
+    add("| 1 | `0x1000`, `0x1001`, `0x1002`, `0x1003` |")
+    add("")
+    add("The high byte of a code selects a list and the low byte an entry within it. The `0xFE00` word ends each")
+    add("list, so a reader stops there rather than at a fixed length.")
+    add("")
+
+    add("## 3. The renderer")
+    add("")
+    add("`0x08002B20` takes an index in r8, scales it by 4, and resolves two things from the same slot: the glyph")
+    add("bitmap through `0x08708280` and a word through `0x08709A80`. It stores both at `0x020030A0 + index*4`, so")
+    add("`0x020030A0` is the render state.")
+    add("")
+    add("The two tables are parallel: the same index gives both a bitmap and a code list. That is how the ROM pairs")
+    add("a character's picture with the code it stands for.")
+    add("")
+
+    add("## 4. What this does not read")
+    add("")
+    add("- **Which encoding is which.** The tables are indexed 0 to 50, but which index is the Japanese page, which")
+    add("  the Latin one and which the chip names was not mapped.")
+    add("- **The glyph record format.** The records carry a header before the bitmap; its fields were not decoded.")
+    add("- **The text table itself.** The encoding maps a code to a glyph. Where the chip, navi and message strings")
+    add("  live as sequences of those codes was not found.")
+    add("")
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify and write docs/exegp/notes/text.md")
+    ap.add_argument("--check", action="store_true", help="run the assertions alone")
+    args = ap.parse_args()
+
+    rom = Rom()
+    try:
+        said = check(rom)
+    except AssertionError as exc:
+        print("[FAIL] %s" % exc, file=sys.stderr)
+        return 1
+
+    if args.check:
+        for line in said:
+            print("  OK  %s" % line.split(".")[0][:108])
+        print("[OK] exegp_text: %d assertions held" % len(said))
+        return 0
+
+    path = Path(__file__).resolve().parent.parent / "docs" / "exegp" / "notes" / "text.md"
+    path.write_text(build(rom), encoding="utf-8")
+    print("[OK] wrote %s (%d bytes) from %d assertions" % (path, path.stat().st_size, len(said)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
