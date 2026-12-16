@@ -32,13 +32,29 @@ also uses. The reader takes two values from `0x08005294` and stores them at the 
 a 16-bit number. The exact dividend and divisor of that divide are not stated here: the registers at the
 call are r0 = the state and r1 = `0xB`, and what the helper returns for that pair was not confirmed.
 
-## 3. What this does not read
+## 3. No compression
+
+The ROM holds **no valid GBA LZ77 stream**. A strict decompressor run over every offset returns zero
+streams of 0x400 bytes or more. Counting only the 0x10 header byte suggests thousands, but those are
+byte-frequency noise: none of them decompress. So an extractor must read the assets raw.
+
+## 4. The tables recorded elsewhere
+
+Four further tables have their own notes and are cross-referenced here rather than repeated:
+
+| Table | Address | Note |
+|---|---|---|
+| glyph bitmaps | `0x08708280` | `notes/text.md` |
+| encoding table | `0x08709A80` | `notes/text.md` |
+| text master table | `0x081CC844` | `notes/text-tables.md` |
+| M4A songs, ids 100 to 169 the SFX block | `0x08160658` | `notes/sfx.md` |
+
+## 5. What this does not read
 
 - **What the asset records hold.** The pointers are into one block, but the record layout inside
   `0x0805xxxx` was not decoded. Whether the records are sprites, tilemaps or palettes is not recorded.
 - **The three header offsets.** They ascend, but what each one points at was not followed.
-- **The text and font tables.** No text or font archive was located for this ROM, so the character
-  encoding and the name tables are still open.
-- **The battle SFX table.** The M4A players and songs are recorded in `notes/battle-backgrounds.md`; the
-  effect ids the battle uses were not mapped.
+- **The battle HUD tables.** The HP bar, cursor, damage digits and banner tables were not located.
+- **Which sound a battle event plays.** `notes/sfx.md` records which player carries a song, not which
+  song a given action plays.
 

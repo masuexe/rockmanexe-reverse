@@ -59,6 +59,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0804663C	A89J	fn	State6Sub1	r0=scene record	verified	docs/exegp/notes/transitions.md	State 6 sub 1: a four-step machine on the byte at 0x0200B7A8
 0x0804C3BC	A89J	fn	M4APlaySong	r0=song id	verified	docs/exegp/notes/sfx.md	Indexes the song table by id, reads the player at +0x04 and scales it by 12 into the player table
 0x0804D9D8	A89J	fn	SceneDispatch	r0=record, r1=handler	verified	docs/exegp/notes/scene.md	The one tail call every scene sub-dispatch uses
+0x0804DD86	A89J	table	gFixedPointCurve	128 x s16	verified	docs/exegp/notes/curve.md	Starts 103, peaks at 256 at index 47, falls through zero to about -97; a second copy at 0x0804DF86
 0x08140000	A89J	data	gRegionA	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
 0x08160000	A89J	data	gRegionB	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
 0x08160604	A89J	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/notes/battle-backgrounds.md	Player zero is the music player
