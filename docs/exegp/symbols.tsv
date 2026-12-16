@@ -1,6 +1,6 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02000800	A89J	ram	gCurrentTask	word	verified	docs/exegp/notes/tasks.md	The current task, passed to the context switch by 0x08000E04
-0x02002F50	A89J	ram	gState4Word	u16 + fields	verified	docs/exegp/notes/scene.md	The halfword state 4 reads into r5 (0xFC00 in the drive)
+0x02002F50	A89J	ram	gButtonMask	u16	verified	docs/exegp/notes/state4.md	The pressed-button mask: idle 0xFC00, plus the bit of each button held (Start is bit 3)
 0x020030A0	A89J	ram	gTextRenderState	4 bytes an index	verified	docs/exegp/notes/text.md	The render state: the glyph pointer and the code word for each index
 0x020031E4	A89J	ram	gVramBankSelect	u16	verified	docs/exegp/rom-map.md	Its low two bits select one of four VRAM banks at 0x06007800
 0x02003250	A89J	ram	gFrameState	offset table at +0x414	verified	docs/exegp/rom-map.md	The frame state record; +0x414 holds the u16 offset list 0x081C7B9C
