@@ -74,22 +74,25 @@ and tests bit `0x04` of it, so `+0x11AE` is one of the record's flag bytes.
 
 ## 5. The three record tables
 
-Three indexed accessors sit beside the vtable and share its shape: each takes a 16-bit index, returns 0
-when the index is out of range, and otherwise returns a record from a ROM table.
+Three indexed accessors sit beside the vtable. The first two turn a 16-bit index into a record address;
+the third turns a 16-bit value into one of four pointers.
 
 | Accessor | Stride | Table | How the index scales |
 |---|---|---|---|
 | `0x08011A40` | 0x20 | `0x081D3CC0` | index times 0x20 |
 | `0x08011A5C` | 4 | `0x081CD2A8` | index times 4 |
-| `0x08011A74` | 0x400 | `0x08265280` | the index shifted left by 2 from a 16-bit value |
+| `0x08011A74` | - | `0x08265280` | the top two bits of a 16-bit value select one of four words |
 
-None of the three loads through its result: each returns the record address, so the caller reads the record
-itself. 0x081CD2A8 holds 4-byte records rather than pointers, and its first eight read as the halfword pairs
+The first two return a record address without loading through it, so the caller reads the record itself.
+0x081CD2A8 holds 4-byte records rather than pointers, and its first eight read as the halfword pairs
 0x3104 0x0000, 0x8600 0x0203, 0x8648 0x0104, 0x8690 0x0005, 0x86D8 0xFF06, 0x8620 0xFE07, 0x8668 0xFD08
 and 0x86B0 0xFC09.
 
-So the ROM keeps three record strides for its game data: 0x20 bytes, 4 bytes and 0x400 bytes. Which of them
-holds chips, navis or decks was not determined; the accessors are recorded because they are the three places
+The third does load: it keeps only the top two bits of its 16-bit argument and reads the word at
+`0x08265280 + that`, so it selects one of four pointers, 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0.
+
+So the ROM keeps two record strides here, 0x20 bytes and 4 bytes, beside a 4-entry pointer table. Which of
+them holds chips, navis or decks was not determined; the accessors are recorded because they are the places
 a table read from code would land.
 
 ## 6. What this does not read

@@ -153,13 +153,16 @@ def check(rom: Rom) -> list:
     assert rom.u32(0x08011A6C) == 0x081CD2A8, "the pointer table moved"
     assert rom.halfwords(0x08011A74, 6) == (0x0400, 0x4902, 0x0B80, 0x1840, 0x6800, 0x4770), \
         "the 0x400-byte record accessor changed"
-    assert rom.u32(0x08011A80) == 0x08265280, "the 0x400-byte record table moved"
+    assert rom.u32(0x08011A80) == 0x08265280, "the 4-entry pointer table moved"
+    assert rom.words(0x08265280, 4) == [0x082720B4, 0x082720C0, 0x082720C8, 0x082720D0], \
+        "the 4-entry pointer table changed"
     said.append(
-        "Three indexed accessors sit beside the vtable and share its shape: each takes a 16-bit index, returns 0 "
-        "when the index is out of range, and otherwise returns the address of a record in a ROM table. "
-        "0x08011A40 scales the index by 0x20 into 0x081D3CC0, 0x08011A5C scales it by 4 into 0x081CD2A8, and "
-        "0x08011A74 shifts it left by 2 from a 16-bit value into 0x08265280. So the ROM keeps three record "
-        "strides for its game data: 0x20 bytes, 4 bytes and 0x400 bytes."
+        "Three indexed accessors sit beside the vtable. 0x08011A40 scales a 16-bit index by 0x20 into "
+        "0x081D3CC0 and returns 0 when the index is out of range; 0x08011A5C scales it by 4 into 0x081CD2A8 and "
+        "returns 0 for index 0; both return the record address without loading through it. 0x08011A74 is "
+        "different: it keeps only the top two bits of its 16-bit argument and loads a word from the 4-entry "
+        "table 0x08265280, so it selects one of four pointers rather than a record. So the ROM keeps two record "
+        "strides, 0x20 bytes and 4 bytes, beside a 4-entry pointer table."
     )
 
     # The background routines already recorded are vtable entries, which is how the battle reaches them.
@@ -249,22 +252,25 @@ def build(rom: Rom) -> str:
 
     add("## 5. The three record tables")
     add("")
-    add("Three indexed accessors sit beside the vtable and share its shape: each takes a 16-bit index, returns 0")
-    add("when the index is out of range, and otherwise returns a record from a ROM table.")
+    add("Three indexed accessors sit beside the vtable. The first two turn a 16-bit index into a record address;")
+    add("the third turns a 16-bit value into one of four pointers.")
     add("")
     add("| Accessor | Stride | Table | How the index scales |")
     add("|---|---|---|---|")
     add("| `0x08011A40` | 0x20 | `0x081D3CC0` | index times 0x20 |")
     add("| `0x08011A5C` | 4 | `0x081CD2A8` | index times 4 |")
-    add("| `0x08011A74` | 0x400 | `0x08265280` | the index shifted left by 2 from a 16-bit value |")
+    add("| `0x08011A74` | - | `0x08265280` | the top two bits of a 16-bit value select one of four words |")
     add("")
-    add("None of the three loads through its result: each returns the record address, so the caller reads the record")
-    add("itself. 0x081CD2A8 holds 4-byte records rather than pointers, and its first eight read as the halfword pairs")
+    add("The first two return a record address without loading through it, so the caller reads the record itself.")
+    add("0x081CD2A8 holds 4-byte records rather than pointers, and its first eight read as the halfword pairs")
     add("0x3104 0x0000, 0x8600 0x0203, 0x8648 0x0104, 0x8690 0x0005, 0x86D8 0xFF06, 0x8620 0xFE07, 0x8668 0xFD08")
     add("and 0x86B0 0xFC09.")
     add("")
-    add("So the ROM keeps three record strides for its game data: 0x20 bytes, 4 bytes and 0x400 bytes. Which of them")
-    add("holds chips, navis or decks was not determined; the accessors are recorded because they are the three places")
+    add("The third does load: it keeps only the top two bits of its 16-bit argument and reads the word at")
+    add("`0x08265280 + that`, so it selects one of four pointers, 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0.")
+    add("")
+    add("So the ROM keeps two record strides here, 0x20 bytes and 4 bytes, beside a 4-entry pointer table. Which of")
+    add("them holds chips, navis or decks was not determined; the accessors are recorded because they are the places")
     add("a table read from code would land.")
     add("")
     add("## 6. What this does not read")
