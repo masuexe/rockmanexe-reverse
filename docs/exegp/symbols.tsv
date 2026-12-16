@@ -38,8 +38,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C7C0	A89J	fn	StepBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Subtract half-pixel steps and advance the sequence on a zero countdown
 0x0800C848	A89J	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/notes/battle-backgrounds.md	Write scanline offsets and apply pending graphics frame
 0x0800C920	A89J	fn	UploadBattleBgFrame	r0=obj, r1=frame	verified	docs/exegp/notes/battle-backgrounds.md	Select the 20-byte frame record from the BG2 bank
-0x0800D490	A89J	fn	DrawTextId	r0=record, r1=id16, r2=byte	verified	docs/exegp/notes/dispatch.md	Masks the id to 16 bits and the byte to 8, then calls the text formatter 0x0800D5B0
-0x0800D5B0	A89J	fn	FormatText	r0=record	verified	docs/exegp/notes/dispatch.md	Works at the record +0x30 and formats a text id
+0x0800D490	A89J	fn	DrawTextId	r0=record, r1=id16, r2=byte	verified	docs/exegp/notes/dispatch.md	Masks the id to 16 bits and the byte to 8, then calls the text formatter; the single call site the trace caught
+0x0800D5B0	A89J	fn	FormatText	r0=record, r1=byte, r2=id16	verified	docs/exegp/notes/dispatch.md	Formats a text id: the high byte is the group and the low byte the index, verified by an mGBA trace
 0x0800D5F0	A89J	fn	DrawText	r4=group, r2=index	verified	docs/exegp/notes/text-tables.md	Two-index text reader: scales each index by 4 and calls 0x08004238 with the string pointer
 0x08011A40	A89J	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081D3CC0 + index*0x20, or 0 when the index is out of range
 0x08011A5C	A89J	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081CD2A8 + index*4, or 0 when the index is 0
