@@ -101,6 +101,8 @@ Target ROM:
 37. **Controller 3 chip bar and cursor** — [Slot frames, names and cursor animation](notes/real-op-chip-bar.md)
     covers the two background layers, six gauge-dependent frames and three cursor objects.
 
+38. **Controller 3 battlefield reticle** — [Target tracking, visibility and ring animation](notes/real-op-reticle.md)
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`

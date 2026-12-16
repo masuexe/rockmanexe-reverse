@@ -343,6 +343,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080ACCE4	BR4J	fn	SpawnRecordActor	-	verified	docs/exe45/notes/chip-use.md	AllocTyped type 0x19. Copies the caller words to +0x60 and halfwords to +0x6C, then sets bit 0x04
 0x080AE0F8	BR4J	fn	ChipUseSpawn	r5=actor, r1..r3=actor+0x34, r4=packed sprite	verified	docs/exe45/notes/chip-use.md	Passes the step's words to 0x08002D1C and stores 0xFFE0 and 0x01010014 on the actor
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
+0x080B401C	BR4J	fn	InitOpReticle	r5=reticle	verified	docs/exe45/notes/real-op-reticle.md	Loads sprite 10-55 animation 0 and enters the target tracking state
+0x080B4052	BR4J	fn	UpdateOpReticle	r5=reticle	verified	docs/exe45/notes/real-op-reticle.md	Follows GetOpTarget, applies height and depth offsets and shows only the local ring when the viewer can see
+0x080B40FC	BR4J	table	gOpReticleOffsets	23 x (s8,s8)	verified	docs/exe45/notes/real-op-reticle.md	Signed second byte determines the lift for a player target by NaviStats +0x23
+0x080B412A	BR4J	fn	SpawnOpReticle	r5=actor	verified	docs/exe45/notes/real-op-reticle.md	Allocates type 0x82 and copies the owner side at +0x16
 0x080B4520	BR4J	fn	ActorState4	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 4: counts down AIData and operation halfwords, then updates the block at +0x54
 0x080B47F0	BR4J	table	gNaviIdleDispatch	3 x ptr	verified	docs/exe45/navis.md	By controller (NaviStats +0x26): all three name gNaviIdleTable
 0x080B4800	BR4J	table	gNaviIdleTable	23 x ptr	verified	docs/exe45/navis.md	The idle by navi (+0x23): 23 times OperatedIdle; EXE4.5 has no button idle
