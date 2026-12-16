@@ -11,24 +11,27 @@ how a trace must be built.
 |---|---|---|
 | `Z0` | software breakpoint | never fires (notes/gdb-stub.md) |
 | `Z1` | hardware breakpoint | never fires (notes/gdb-stub.md) |
-| `Z2` | write watchpoint | fires: T05awatch:<addr>; |
-| `Z3` | read watchpoint | accepted |
-| `Z4` | access watchpoint | accepted |
+| `Z2` | write watchpoint | never fires |
+| `Z3` | read watchpoint | never fires |
+| `Z4` | access watchpoint | fires: T05awatch:<addr>; |
 
 Every packet answers `OK`, so acceptance says nothing about whether it works.
 
-## 2. A write watchpoint fires
+## 2. Only the access watchpoint fires
 
-`Z2,2004e44,1` then `c` produces `T05awatch:02004e44;` and stops at pc `0x08000670`. That pc is
-inside the frame setup routine that writes display registers around `0x08000660`; it does not write
-the watched byte, so the stop is the watch logic firing on a nearby access rather than on the store.
+Three kinds were tried one at a time in fresh instances. `Z2` write and `Z3` read both answer
+`OK` and never stop. `Z4` access produces `T05awatch:02004e44;` and stops at pc `0x08000670`.
 
-After the stop the gate byte read `0x00`, the open value. So the byte does change during boot.
+That pc is inside the frame setup routine around `0x08000660`, which does not write the watched
+byte. An access watchpoint stops on any touch, so the stop is a read or a neighbouring access,
+not the store. After the stop the gate byte read `0x00`, the open value, so it does change during
+boot.
 
 ## 3. The limit: it does not resume
 
-After a watchpoint stop the stub did not resume on a further `c` packet. Eight attempts produced one
-stop and then a timeout. A watchpoint can catch one write but cannot yet drive a repeated trace.
+An interrupt stop does resume: `c` then a raw 0x03 gives `S02` twice, so the emulator advances
+between stops. After a watchpoint stop a further `c` produced a timeout in every attempt. So the
+watchpoint mechanism works but cannot yet drive a repeated trace.
 
 ## 4. What this does not read
 
