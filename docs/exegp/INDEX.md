@@ -18,8 +18,8 @@ Target ROM:
      routine, even = record), and the record fields the states read
    - [notes/dispatch.md](notes/dispatch.md) — The 29-routine object dispatch table `0x082A0E84`, the 17-entry
      window `0x082A0EB4` that is entry 12 of it, and the two readers; the routines are text draws
-   - [notes/text.md](notes/text.md) — The glyph bitmap table `0x08708280`, the parallel encoding table
-     `0x08709A80` whose records are a pointer word, u16 codes and a `0xFE00` terminator, and the renderer
+   - [notes/text.md](notes/text.md) — The sample bank `0x08708280`, the parallel encoding table `0x08709A80`
+     whose records are a pointer word, u16 codes and a `0xFE00` terminator, and the renderer
    - [notes/text-tables.md](notes/text-tables.md) — The three-level string table: 201 master entries at
      `0x081CC844`, a pointer list per group, and a string of a pointer word, two header bytes, u16 codes and a
      `0xFF00` terminator
@@ -55,6 +55,8 @@ Target ROM:
      stored twice, and not the HP table an earlier pass took it for
    - [notes/tile-map.md](notes/tile-map.md) — The 13-by-12 tile-index map at `0x0815F5F8`: each run ascends by
      one and starts 16 lower, the shape of a 4bpp tile map
+   - [notes/sample-bank.md](notes/sample-bank.md) — `0x08708280` is a PCM sample bank, not glyph bitmaps: all 51
+     records have byte `+1` at most byte `+2`, a sample range rather than a column span
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -71,5 +73,5 @@ notes/chip-search.md, `python3 scripts/exegp_tracing.py` for notes/tracing.md, `
 notes/gdb-stub.md, `python3 scripts/exegp_drive.py` for notes/drive-log.md, `python3 scripts/exegp_state4.py` for
 notes/state4.md, `python3 scripts/exegp_transitions.py` for notes/transitions.md, `python3 scripts/exegp_gate.py` for
 notes/gate.md, `python3 scripts/exegp_watch.py` for notes/watchpoints.md, `python3 scripts/exegp_sfx.py` for notes/sfx.md, `python3 scripts/exegp_textuse.py` for notes/text-use.md, `python3 scripts/exegp_exclude.py` for
-notes/exclusions.md, `python3 scripts/exegp_curve.py` for notes/curve.md, `python3 scripts/exegp_tiles.py` for notes/tile-map.md,
-and `python3 scripts/exegp_extract.py` for extract-map.md.
+notes/exclusions.md, `python3 scripts/exegp_curve.py` for notes/curve.md, `python3 scripts/exegp_tiles.py` for notes/tile-map.md, `python3 scripts/exegp_samples.py` for
+notes/sample-bank.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
