@@ -41,8 +41,8 @@ Target ROM:
      waits for Start to be held about one second before it goes to state 19
    - [notes/transitions.md](notes/transitions.md) — The measured scene chain through states 1, 3, 5, 4, 19 and 6,
      and why state 6 stops: a gate byte at `0x02004E44` whose low nibble is not zero
-   - [notes/gate.md](notes/gate.md) — The low-nibble gate at `0x02004E40 + 4`, its two readers, and why a static
-     search did not find its writer
+   - [notes/gate.md](notes/gate.md) — The low-nibble gate at `0x02004E40 + 4`, its two readers, and two drives
+     that measured it as open — which withdraws the earlier claim that it blocked state 6
    - [notes/watchpoints.md](notes/watchpoints.md) — The stub accepts all five Z packets but only the `Z4` access
      watchpoint fires; `Z2` write and `Z3` read never stop, and a watch stop does not resume
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
