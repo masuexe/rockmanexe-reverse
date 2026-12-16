@@ -112,8 +112,15 @@ The battle background code already recorded starts at `0x0800C714`
 `0x08000000`, the frame loop at `0x0800033C` and the random source at `0x08002910`.
 
 The battle itself was not located. `0x0800C714` is reached from the scene code, and the scene code is
-reached through the frame state, so the chain to follow next is the offset list `0x081C7B9C` and the
-scene it selects.
+The scene is a cooperative task. `notes/tasks.md` records the system: the control blocks at
+`0x030023C8`, the `0xA00`-byte stacks from `0x03000FA0`, and the context switch `0x08000300`. The scene
+tick `0x08000418` is task 1, registered through `0x08000D90`. So the chain from the boot is: the ARM boot
+branches to the Thumb entry `0x0800033C`, the entry installs its frame callbacks and calls `0x0800453C`,
+and the scene runs as task 1.
+
+The battle itself was still not located. `0x0800C714` is vtable method 6 of the battle object
+(`notes/objects.md`), and that object is created from the scene, so the chain to follow next is the
+scene tick's own body.
 
 ## 7. What this does not read
 
