@@ -29,6 +29,10 @@ PLAYER_TABLE_COUNT = 7
 PLAY_ROUTINE = 0x0804C3BC
 # The measured split: how many songs each player carries.
 HISTOGRAM = {0: 100, 1: 21, 2: 45, 3: 1, 4: 1, 5: 1, 6: 1}
+# The SFX songs are one contiguous block, and the second u16 mirrors the player.
+SFX_FIRST = 100
+SFX_LAST = 169
+SFX_COUNT = 70
 
 
 class Rom:
@@ -70,6 +74,18 @@ def check(rom: Rom) -> list:
         "Of the 170 songs, 100 use player 0 and 70 use players 1 to 6: 21 on player 1, 45 on player 2 and "
         "one each on players 3, 4, 5 and 6. So the SFX channels M2.5 asks about carry 70 songs between them, "
         "and the split is readable from the table rather than needing a trace."
+    )
+
+    # The SFX block is contiguous and its second u16 mirrors the player.
+    sfx = [i for i in range(SONG_COUNT) if rom.u16(SONGS + SONG_SIZE * i + PLAYER_FIELD)]
+    assert sfx == list(range(SFX_FIRST, SFX_LAST + 1)), "the SFX block is no longer contiguous"
+    assert len(sfx) == SFX_COUNT, "the SFX song count changed: %d" % len(sfx)
+    mirror = all(rom.u16(SONGS + SONG_SIZE * i + 6) == rom.u16(SONGS + SONG_SIZE * i + PLAYER_FIELD)
+                 for i in sfx)
+    assert mirror, "the second u16 no longer mirrors the player"
+    said.append(
+        "The 70 SFX songs are one contiguous block, ids 100 to 169, with no gaps. Their records carry the "
+        "player at +0x04 and the same value again at +0x06. Songs 0 to 99 are the music block on player 0."
     )
 
     # The player table shape.
@@ -121,13 +137,21 @@ def build(rom: Rom) -> str:
     add("on player 2 and one each on players 3, 4, 5 and 6. Those are the SFX channels M2.5 asks about, and")
     add("the split is readable from the table rather than needing a trace.")
     add("")
-    add("## 4. The player records")
+    add("## 4. The SFX block is contiguous")
+    add("")
+    add("The 70 SFX songs are ids **100 to 169** with no gaps. Each record carries the player at `+0x04` and")
+    add("the same value again at `+0x06`. Songs 0 to 99 are the music block on player 0.")
+    add("")
+    add("So a sound id is either music or SFX by a single comparison against 100, and the player to use is")
+    add("read from the record rather than computed.")
+    add("")
+    add("## 5. The player records")
     add("")
     add("Each of the 7 records is 12 bytes and begins with a state pointer into `0x0200CFxx` to `0x0200D0xx`.")
     add("The third word is a small count: `10, 3, 2, 1, 1, 1, 1` for players 0 to 6. It is plausibly the")
     add("number of voices the player can carry, but that reading was not confirmed against the mixer.")
     add("")
-    add("## 5. What this does not read")
+    add("## 6. What this does not read")
     add("")
     add("- **Which sound id a battle event uses.** The table says which player carries a song, not which")
     add("  song a given action plays. Finding that needs a trace of the play routine.")

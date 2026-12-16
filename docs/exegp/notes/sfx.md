@@ -34,13 +34,21 @@ Player 0 is the music player. Players 1 to 6 carry **70 songs between them**: 21
 on player 2 and one each on players 3, 4, 5 and 6. Those are the SFX channels M2.5 asks about, and
 the split is readable from the table rather than needing a trace.
 
-## 4. The player records
+## 4. The SFX block is contiguous
+
+The 70 SFX songs are ids **100 to 169** with no gaps. Each record carries the player at `+0x04` and
+the same value again at `+0x06`. Songs 0 to 99 are the music block on player 0.
+
+So a sound id is either music or SFX by a single comparison against 100, and the player to use is
+read from the record rather than computed.
+
+## 5. The player records
 
 Each of the 7 records is 12 bytes and begins with a state pointer into `0x0200CFxx` to `0x0200D0xx`.
 The third word is a small count: `10, 3, 2, 1, 1, 1, 1` for players 0 to 6. It is plausibly the
 number of voices the player can carry, but that reading was not confirmed against the mixer.
 
-## 5. What this does not read
+## 6. What this does not read
 
 - **Which sound id a battle event uses.** The table says which player carries a song, not which
   song a given action plays. Finding that needs a trace of the play routine.
