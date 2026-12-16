@@ -27,6 +27,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800453C	A89J	fn	FrameInit	r0=scene	verified	docs/exegp/rom-map.md	Stores the scene at 0x02003250 and 0x081C7B9C at +0x414
 0x08004560	A89J	fn	FrameSceneSetup	(void)	verified	docs/exegp/rom-map.md	Copies 0x200 bytes from 0x08055844 to 0x06007800+bank*0x1000 and 8 bytes to 0x03002420
 0x080045A0	A89J	fn	FrameTimerList	(void)	verified	docs/exegp/rom-map.md	Builds an 80-entry list at 0x02003250+0x410 from countdown 0x37E, stepping down by 2
+0x08005294	A89J	fn	RandomValue	(void)->u16	verified	docs/exegp/extract-map.md	The random source the asset reader calls twice
 0x0800C000	A89J	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/notes/objects.md	Returns the kind unchanged at or below 0x3B, else the signed byte at 0x081CC438 + kind
 0x0800C230	A89J	data	gBattleObjectTables	2 x ptr	verified	docs/exegp/notes/objects.md	Names the vtable 0x081CC47C and the kind table 0x081CC438
 0x0800C264	A89J	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/notes/objects.md	Tests bit 0x04 of the byte at 0x02003670 + 0x11AE
@@ -39,11 +40,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08011A74	A89J	fn	GetTopTwoBitsPointer	r0=16-bit value -> word	verified	docs/exegp/notes/objects.md	Keeps the top two bits of r0 and loads the word at 0x08265280 + that: one of four pointers
 0x0801B6B0	A89J	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/notes/dispatch.md	Calls 0x0804D9D8 with the handler, then calls 0x0801B6CC
 0x0801B6CC	A89J	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/notes/dispatch.md	Reads the record byte +0x10, indexes 0x082A0EB4 and calls 0x0804D9D8; no bounds check
+0x0801D700	A89J	fn	AssetTableReader	r4=record	verified	docs/exegp/extract-map.md	Reads the table first halfword, scales 0x020031E4, and fills the record +0x12, +0x13 and +0x60
 0x080264A4	A89J	fn	SceneEntry	r0=scene	verified	docs/exegp/notes/tasks.md	A 20-state machine on the record at 0x020070F0, dispatched through the table 0x082A7E94
 0x0804D9D8	A89J	fn	SceneDispatch	r0=record, r1=handler	verified	docs/exegp/notes/scene.md	The one tail call every scene sub-dispatch uses
 0x08160604	A89J	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/notes/battle-backgrounds.md	Player zero is the music player
 0x08160658	A89J	table	M4ASongTable	8 bytes x 170	verified	docs/exegp/notes/battle-backgrounds.md	Player zero songs 1 and 3 through 17
 0x081C7B9C	A89J	table	gFrameStateOffsets	u16 list	verified	docs/exegp/rom-map.md	A list of u16 offsets the frame state holds at +0x414; it starts 0x00FF, 0, 0, 2, 10, 17
+0x081C9E38	A89J	table	gAssetTable	header + 200 x ptr	verified	docs/exegp/extract-map.md	Header 0x12, 0x24, 0x38, 0 then 200 even pointers into 0x08050000-0x08060000
 0x081CC438	A89J	table	gBattleObjectKindTable	s8 per kind	verified	docs/exegp/notes/objects.md	Kinds above 0x3B are remapped through this signed-byte table
 0x081CC47C	A89J	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/notes/objects.md	8 methods by 3 variants; method 2 holds the background setup, method 4 the step and method 7 the offset write
 0x081CC4DC	A89J	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/notes/battle-backgrounds.md	Map and graphics bank, sequence, delay, auxiliary ID, height and signed steps
