@@ -61,3 +61,21 @@ Buttons are read from `GetSideKeys(side)` (`0x020356C0 + side*8`, rising edges a
 - Slot `0` (`0x08023936`): Buster — action `0x08`, damage `NaviStats[+5] + 1` (or `8` if `+0x2B != 0`), gauge `+0x0200`.
 - Slot `1` (`0x08023994`): Guard — action `0x25` (`+0x03 = 3`, `+0x0C = 0x23C`), damage `0`, gauge `-0x0B00` (`0x8B`).
 - Slot `2` (`0x080239C4`): Charged Shot — action `0x24`, damage `(NaviStats[+5] + 1) * 10`, gauge `+0x0A00`.
+
+## 4. Controller-3 Movement, Threat Avoidance & Chip Retry Semantics
+
+Verified 2026-12-15 from `BR4J`:
+
+- **1-Panel Orthogonal Stepping (`Controller3DefaultAI` `0x08027F6C` & `Controller3AttackAI` `0x08028254`)**:
+  - Unlike `DispatchChipUse` (`0x0800FBB8` -> `0x0800D57A`), neutral and R-attack AI movement **never** warps directly across multiple tiles. All movement helpers pick a single orthogonal adjacent panel (`|dx| + |dy| == 1`):
+    - `StepTowardPanel` (`0x08025764`): tests `(x + sign(tx - x), y)` and `(x, y + sign(ty - y))` against `step_condition` + `ApplyLavaStepExclude` (`0x08025AAC`, adds `0x1000` unless FloatShoes or Fire element) + warning grid `0x02039FE0` (`0x08025D80`); chooses randomly if both pass.
+    - `StepAdjacent4Dir` (`0x08025718`, offsets `0x08025758`), `StepAdjacentVertical` (`0x080256A0`, `0x080256D4`), `StepAdjacentUpDownBack` (`0x080256DC`, `0x08025710`): pick a random safe adjacent panel, forbidding enemy attack flags (`0x50000000` side 0 / `0xA0000000` side 1 from `0x08025750`) and lava (`0x08025AAC`).
+  - `StartController3Move` (`0x08024BAC`) starts action `7` (`0x080B48BC`) with `end_lag = 0`. Post-step idle pause is `GetController3MovePause` (`0x080241D8`): `table[navi_id] + (rng & 7)` (`0x080241F4` is `0` for all 23 navis -> `0..=7`, decremented with `sub #1; bge` at `0x08028082` for `1..=8` idle ticks).
+  - Default formation distance `op-state +0x0E` is initialized to `3` (`0x08024A8A`), used by `CannonAim` (`0x08025528`).
+  - Threat queries: `IsPanelThreatened` (`0x080255E8`) tests panel flags against `0x54000000`/`0xA8000000` (`0x08025620`) and warning grid `0x02039FE0` against `0x40000000`/`0x80000000` (`0x08025628`); `IsPanelAttackThreat` (`0x080255C0`) tests `0x50000000`/`0xA0000000` (`0x080255E0`); `HasEnemyAheadInRow` (`0x08027164`) scans forward for enemy body `0x04000000`/`0x08000000` (`0x080271A0`).
+- **R-Attack Persistence & Burst Cadence (`0x080280A8` / `0x08028254` / `0x080284D6`)**:
+  - Queuing/using a chip (`0x08028100`) switches `op-state +0x0A = 4` without clearing `+0x40` (R stance), so R-attack resumes after the chip finishes; `StartController3Shuffle` (`0x080253AE`) also preserves `+0x40/+0x41`. Only `SELECT` (`0x080250A4`), toggling R off (`0x080280C4`), or executing L Guard (`0x080284B6`) clears stance via `0x080284BC`.
+  - `ScheduleController3Burst` (`0x080284D6`) indexes `0x0802851C` (`1,2,3,0,2,3,0,1,3,0,1,2`) by `op-state[+1] * 2 + (rng % 4)`: values `0..2` arm phase `8` (attack) after `1` tick; value `3` pauses `8` ticks in phase `4`.
+  - If `StepTowardPanel` fails `> 5` consecutive times (`op-state +0x4F` at `0x08028334`), AttackAI resets `+0x4F` and triggers `ScheduleController3Burst`.
+- **Chip Retry Fallback (`Controller3ChipUse` `0x080B8990` -> `0x080B8A20..0x080B8A5C`)**:
+  - When `DispatchChipUse` returns `running == 0, result == 0` (which may have already started a fallback wander move via `0x0800FF70` -> `0x0800D57A`), `[op-state +0x13]` increments. Upon reaching `5` (`0x080B8A26`), it sets phase `4` (`0x080B8A3A`) and **returns** without firing on the same tick, letting the wander move finish cleanly before firing the chip on the next idle tick.
