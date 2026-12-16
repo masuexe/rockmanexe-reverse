@@ -32,6 +32,46 @@ READER = 0x0801D700
 BG_TABLE = 0x081CC4DC
 BG_MAPS = 0x087566EC
 BG_GRAPHICS = 0x0875E318
+# The tables later rounds recorded, which this map points at rather than repeats.
+GLYPHS = 0x08708280
+ENCODING = 0x08709A80
+TEXT_MASTER = 0x081CC844
+SFX_SONGS = 0x08160658
+SFX_FIRST = 100
+SFX_LAST = 169
+
+
+def strict_lz77(data: bytes, off: int):
+    """Return (stream length, output length) when a valid GBA LZ77 stream starts here, else None."""
+    if data[off] != 0x10:
+        return None
+    want = data[off + 1] | (data[off + 2] << 8) | (data[off + 3] << 16)
+    if not (0x100 <= want <= 0x40000):
+        return None
+    p = off + 4
+    out = 0
+    try:
+        while out < want:
+            flags = data[p]
+            p += 1
+            for bit in range(8):
+                if out >= want:
+                    break
+                if flags & (0x80 >> bit):
+                    b0 = data[p]
+                    b1 = data[p + 1]
+                    p += 2
+                    length = (b0 >> 4) + 3
+                    disp = ((b0 & 0x0F) << 8) | b1
+                    if disp == 0 or disp > out:
+                        return None
+                    out += length
+                else:
+                    p += 1
+                    out += 1
+        return (p - off, want)
+    except IndexError:
+        return None
 
 
 class Rom:
@@ -117,6 +157,29 @@ def check(rom: Rom) -> list:
         "(docs/exegp/notes/battle-backgrounds.md)."
     )
 
+    # The tables later rounds found, cross-referenced rather than repeated.
+    assert rom.u32(GLYPHS) == 204, "the glyph table moved"
+    assert rom.u16(SFX_SONGS + 8 * SFX_FIRST + 4) != 0, "the SFX block moved"
+    said.append(
+        "Four further tables are recorded in their own notes and cross-referenced here: the glyph bitmaps at "
+        "0x08708280 (notes/text.md), the encoding table at 0x08709A80 (notes/text.md), the text master table "
+        "at 0x081CC844 (notes/text-tables.md), and the M4A song table at 0x08160658 whose ids 100 to 169 are "
+        "the SFX block (notes/sfx.md)."
+    )
+
+    # No GBA BIOS compression anywhere in the ROM.
+    found = 0
+    for off in range(0, len(d) - 8):
+        r = strict_lz77(d, off)
+        if r and r[1] >= 0x400:
+            found += 1
+    assert found == 0, "the ROM now holds %d valid LZ77 streams" % found
+    said.append(
+        "The ROM holds **no valid GBA LZ77 stream**. A strict decompressor run over every offset returns zero "
+        "streams of 0x400 bytes or more. Counting only the 0x10 header byte suggests thousands, but those are "
+        "byte-frequency noise: none of them decompress. So an extractor must read the assets raw."
+    )
+
     return said
 
 def build(rom: Rom) -> str:
@@ -159,15 +222,31 @@ def build(rom: Rom) -> str:
     add("call are r0 = the state and r1 = `0xB`, and what the helper returns for that pair was not confirmed.")
     add("")
 
-    add("## 3. What this does not read")
+    add("## 3. No compression")
+    add("")
+    add("The ROM holds **no valid GBA LZ77 stream**. A strict decompressor run over every offset returns zero")
+    add("streams of 0x400 bytes or more. Counting only the 0x10 header byte suggests thousands, but those are")
+    add("byte-frequency noise: none of them decompress. So an extractor must read the assets raw.")
+    add("")
+    add("## 4. The tables recorded elsewhere")
+    add("")
+    add("Four further tables have their own notes and are cross-referenced here rather than repeated:")
+    add("")
+    add("| Table | Address | Note |")
+    add("|---|---|---|")
+    add("| glyph bitmaps | `0x08708280` | `notes/text.md` |")
+    add("| encoding table | `0x08709A80` | `notes/text.md` |")
+    add("| text master table | `0x081CC844` | `notes/text-tables.md` |")
+    add("| M4A songs, ids 100 to 169 the SFX block | `0x08160658` | `notes/sfx.md` |")
+    add("")
+    add("## 5. What this does not read")
     add("")
     add("- **What the asset records hold.** The pointers are into one block, but the record layout inside")
     add("  `0x0805xxxx` was not decoded. Whether the records are sprites, tilemaps or palettes is not recorded.")
     add("- **The three header offsets.** They ascend, but what each one points at was not followed.")
-    add("- **The text and font tables.** No text or font archive was located for this ROM, so the character")
-    add("  encoding and the name tables are still open.")
-    add("- **The battle SFX table.** The M4A players and songs are recorded in `notes/battle-backgrounds.md`; the")
-    add("  effect ids the battle uses were not mapped.")
+    add("- **The battle HUD tables.** The HP bar, cursor, damage digits and banner tables were not located.")
+    add("- **Which sound a battle event plays.** `notes/sfx.md` records which player carries a song, not which")
+    add("  song a given action plays.")
     add("")
     return "\n".join(out) + "\n"
 
