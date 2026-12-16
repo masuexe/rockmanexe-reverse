@@ -57,6 +57,8 @@ Target ROM:
      one and starts 16 lower, the shape of a 4bpp tile map
    - [notes/sample-bank.md](notes/sample-bank.md) — `0x08708280` is a PCM sample bank, not glyph bitmaps: all 51
      records have byte `+1` at most byte `+2`, a sample range rather than a column span
+   - [notes/alphabet.md](notes/alphabet.md) — The 75 encoding codes do form strings: 150 runs of six or more, 48
+     of them terminated by `0xFE00` or `0xFF00`, with two strings recorded
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -74,4 +76,5 @@ notes/gdb-stub.md, `python3 scripts/exegp_drive.py` for notes/drive-log.md, `pyt
 notes/state4.md, `python3 scripts/exegp_transitions.py` for notes/transitions.md, `python3 scripts/exegp_gate.py` for
 notes/gate.md, `python3 scripts/exegp_watch.py` for notes/watchpoints.md, `python3 scripts/exegp_sfx.py` for notes/sfx.md, `python3 scripts/exegp_textuse.py` for notes/text-use.md, `python3 scripts/exegp_exclude.py` for
 notes/exclusions.md, `python3 scripts/exegp_curve.py` for notes/curve.md, `python3 scripts/exegp_tiles.py` for notes/tile-map.md, `python3 scripts/exegp_samples.py` for
-notes/sample-bank.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
+notes/sample-bank.md, `python3 scripts/exegp_alphabet.py` for notes/alphabet.md, and
+`python3 scripts/exegp_extract.py` for extract-map.md.
