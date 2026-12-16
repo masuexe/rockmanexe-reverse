@@ -113,6 +113,23 @@ def check(rom: Rom) -> list:
         "(docs/exegp/notes/scene.md). So one tail call serves the scene machine and the object table alike."
     )
 
+    # What the routines do: routines 0 to 23 all call 0x0800D490, and routines 1 to 4 pass a small literal
+    # that 0x0800D490 hands to the text formatter 0x0800D5B0.
+    assert rom.halfwords(0x0800D490, 10) == (0xB510, 0xB081, 0x1C0C, 0x1C13, 0x0424, 0x0C24, 0x061B, 0x0E1B,
+                                              0x2100, 0x9100), "0x0800D490 changed"
+    assert rom.bl_target(0x0800D4A6) == 0x0800D5B0, "0x0800D490 no longer calls the text formatter"
+    assert rom.halfwords(0x0800D5B0, 8) == (0xB5F0, 0x4657, 0x464E, 0x4645, 0xB4E0, 0xB082, 0x1C05, 0x980A), \
+        "0x0800D5B0 changed"
+    assert rom.u16(0x0800D5D4) == 0x2030 and rom.u16(0x0800D5D6) == 0x1940, \
+        "the text formatter no longer works at +0x30 from its record"
+    said.append(
+        "The 29 routines are not battle effect handlers. Routines 0 to 23 all call 0x0800D490, which takes a "
+        "16-bit id and a byte and calls 0x0800D5B0; that routine works at the record's +0x30 and formats text. "
+        "Routines 1 to 4 pass the literals 0x226, 0x22B, 0x22D and 0x242, which are text ids, and routine 0 "
+        "indexes the byte map 0x082A0DE0 by the record's +0x11. So this table is a text-and-message dispatcher, "
+        "not the chip effect table."
+    )
+
     return said
 
 def build(rom: Rom) -> str:
@@ -169,15 +186,29 @@ def build(rom: Rom) -> str:
     add("the scene machine and this object table alike, and a routine no BL reaches may be reached from either.")
     add("")
 
-    add("## 5. What this does not read")
+    add("## 5. What the routines are")
     add("")
-    add("- **What the 29 routines do.** They are recorded by address. Their bodies were not read, so what the")
-    add("  table dispatches on is not named.")
-    add("- **Which object carries this table.** The readers take a record and read its `+0x10`, but which structure")
-    add("  that record belongs to was not traced.")
-    add("- **Whether this is the chip table.** It is a routine table, not a record table, so it is not the chip")
-    add("  table itself. It may be the table that runs chip effects.")
+    add("They are **not** battle effect handlers. Routines 0 to 23 all call `0x0800D490`, which takes a 16-bit id")
+    add("and a byte and calls `0x0800D5B0`; that routine works at the record +0x30 and formats text.")
     add("")
+    add("| Routine | Literal | What it is |")
+    add("|---|---|---|")
+    add("| 0 | `0x082A0DE0` | a byte map indexed by the record +0x11 |")
+    add("| 1 | `0x226` | a text id |")
+    add("| 2 | `0x22B` | a text id |")
+    add("| 3 | `0x22D` | a text id |")
+    add("| 4 | `0x242` | a text id |")
+    add("")
+    add("So the table is a **text-and-message dispatcher**: an object +0x10 selects which text a record")
+    add("shows. That also explains the 17-entry window: the second half of the table is the set of texts a")
+    add("record may choose between.")
+    add("")
+    add("## 6. What this does not read")
+    add("")
+    add("- **What each text says.** The ids are recorded; the strings behind them were not read.")
+    add("- **Which object carries this table.** The readers take a record and read its +0x10, but which")
+    add("  structure that record belongs to was not traced.")
+    add("- **The chip effect table.** This is not it. The chip effect dispatch is still unfound.")
     return "\n".join(out) + "\n"
 
 

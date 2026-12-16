@@ -71,12 +71,26 @@ window.
 Both readers call `0x0804D9D8`, the same routine the scene states dispatch through. So one tail call serves
 the scene machine and this object table alike, and a routine no BL reaches may be reached from either.
 
-## 5. What this does not read
+## 5. What the routines are
 
-- **What the 29 routines do.** They are recorded by address. Their bodies were not read, so what the
-  table dispatches on is not named.
-- **Which object carries this table.** The readers take a record and read its `+0x10`, but which structure
-  that record belongs to was not traced.
-- **Whether this is the chip table.** It is a routine table, not a record table, so it is not the chip
-  table itself. It may be the table that runs chip effects.
+They are **not** battle effect handlers. Routines 0 to 23 all call `0x0800D490`, which takes a 16-bit id
+and a byte and calls `0x0800D5B0`; that routine works at the record +0x30 and formats text.
 
+| Routine | Literal | What it is |
+|---|---|---|
+| 0 | `0x082A0DE0` | a byte map indexed by the record +0x11 |
+| 1 | `0x226` | a text id |
+| 2 | `0x22B` | a text id |
+| 3 | `0x22D` | a text id |
+| 4 | `0x242` | a text id |
+
+So the table is a **text-and-message dispatcher**: an object +0x10 selects which text a record
+shows. That also explains the 17-entry window: the second half of the table is the set of texts a
+record may choose between.
+
+## 6. What this does not read
+
+- **What each text says.** The ids are recorded; the strings behind them were not read.
+- **Which object carries this table.** The readers take a record and read its +0x10, but which
+  structure that record belongs to was not traced.
+- **The chip effect table.** This is not it. The chip effect dispatch is still unfound.
