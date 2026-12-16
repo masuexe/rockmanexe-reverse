@@ -63,6 +63,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02067B38	B6XJ	fn	CustomDrawHandSlots	r5=CustomState*	verified	docs/oss/notes/link-and-display.md	[OV0] Builds ten icon and code pairs, including the blank code 0x1C for picked and empty slots.
 0x02067C54	B6XJ	fn	CustomDrawPicks	r5=CustomState*	verified	docs/oss/notes/link-and-display.md	[OV0] Builds five picked cells at (11,4+2*i) with their own empty icon and edge pairs.
 0x02067D9C	B6XJ	fn	CustomDrawCursor	r0=x,r1=y,r3=kind,r5=CustomState*	verified	docs/oss/notes/link-and-display.md	[OV0] Draws four corners from two offset lists with a four-tile cycle.
+0x02067EEC	B6XJ	fn	CustomCheckDescription	r5=CustomState*	verified	docs/oss/notes/chips-and-dispatch.md	[OV0] R or Y opens chip help (pressed mask 0x900).
 0x02067F58	B6XJ	fn	CustomCheckLButton	(CustomState* s)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Activates state 0x18 Escape on L button press (0x0200)
 0x02067F74	B6XJ	fn	CustomCanFlee	(CustomState* s)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Computes attempt/level-tier escape roll via 0x0207CF94
 0x02068094	B6XJ	fn	CustomCopyElementIcon	(u8 element)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Copy 128 bytes from 0x020961C4 + element*128 and patch the detail panel.
@@ -254,7 +255,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021B4808	B6XJ	fn	RogueStrikeColumn	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Three rows centered on the attack object
 0x021B4B14	B6XJ	fn	Dim02_Steal	(DimObj* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Chip 76 spawns three Atk17 pods with damage 10 and waits 60 ticks.
 0x021B4BE8	B6XJ	fn	Dim02_StealFinish	(DimObj* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Sets the shared gBattleState+0x87 to 3 before completing Steal.
+0x021B4CB4	B6XJ	fn	Dim04_ZetaOmega	r5=DimObj*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Starts Fx00[44], timer, invisibility and sound 145 together.
 0x021B4EBC	B6XJ	fn	Dim06_NumberMan	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV9] NumberMan dim controller (wait=30, SFX 0xDE / 0x92)
+0x021B6158	B6XJ	fn	Dim1C_Interupt	r5=DimObj*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Chip 83, 30-tick wait, skip one opposing chip, sound 207 and 90-tick hold.
+0x021B6218	B6XJ	fn	InteruptAdvanceHand	r5=DimObj*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Increments the opposing cursor once below 5 and emits Fx00[41].
 0x021B6A38	B6XJ	fn	Dim25_SharkMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SharkMan dim controller; checks (flags & 1) && !(flags & 0x800) for extra fins
 0x021B70A4	B6XJ	fn	Dim2B_ShadowMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ShadowMan dim controller
 0x021B7628	B6XJ	fn	Dim_LifeSavr	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] OSS LifeSavr dim handler: nerfed Invis to 480f (0x1E0) at 0x021B76B8 and plays SFX 145
@@ -267,6 +271,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021C7290	B6XJ	fn	Dim33_Storm	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Storm PA handler spawning Actor 0x36 (does not strip Barriers)
 0x021C881C	B6XJ	fn	Act3D_SharkMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Uses speed table 0x021D3D90=[3,5,7] px/f, anim 4 (5+60f) -> anim 6 (6f+splash) -> anim 9 (12f) -> anim 3 (SFX 148 + glide)
 0x021CBD6C	B6XJ	fn	Act49_ShadowMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ShadowMan clone actor spawning Atk55 shurikens with SFX 0xDE on entry
+0x021CC2E0	B6XJ	fn	Act76_Bass	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Fires 15 waves using the cadence and row tables at 0x021D4344 and 0x021D4354.
+0x021CC610	B6XJ	fn	Act77_LifeSavr	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Heals 500 at 0x021CC7CA before the controller grants 480 ticks of invisibility.
 0x021CC89C	B6XJ	fn	Act78_DoubleHeroGunner	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Carries the PA damage and calls the forward occupancy scan after charging
 0x021CCB84	B6XJ	fn	Act79_DoubleHero2	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Double Hero 2 PA (SS MegaMan + Rogue) 450-dmg field slash handler
 0x021CD78C	B6XJ	fn	Act83_ClockMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 boss AI with back-clock countdown and Atk_A..Atk_D
@@ -297,6 +303,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021D1F28	B6XJ	table	PA_ZetaOmegaTimers	PATimer[20]	verified	docs/oss/rom-map.md	[OV9] 4-byte {u16 spawned_chip_id, u16 duration_frames} (300f for Z-*, 600f for O-*)
 0x021D24D4	B6XJ	table	PA_BetaSigmaQueues	u8[8][10]	verified	docs/oss/diff-vs-exe1.md	[OV9] 6-chip Beta and 9-chip Sigma burst queues
 0x021D3D90	B6XJ	table	SharkMan_SpeedTable	u8[3]	verified	docs/oss/diff-vs-exe1.md	[OV9] {3, 5, 7} px/f fin speed table (diff vs EXE1 {5, 7, 9})
+0x021D4344	B6XJ	table	BassWaveDelays	u8[16]	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Fifteen intervals in ticks, repeating 8, 12, 16, followed by zero.
+0x021D4354	B6XJ	table	BassWaveRows	u8[4][16]	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Each pattern gives the row for each of 15 shots, with a stride of 16.
 0x021D43D8	B6XJ	table	Act78_GunnerSprites	u32[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] [0x00, 0x74] (EXE MegaMan for 2xHero r4=0, SS MegaMan for Double Hero 2 r4=1)
 0x021D4408	B6XJ	table	Act78_GunnerSfx	u32[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] [0x6E (110), 0xFA (250)] (buster for 2xHero, ss-buster for Double Hero 2)
 0x021D4458	B6XJ	table	Act79_SlashFx00	u8[2]	verified	docs/oss/diff-vs-exe1.md	[OV9] [0x30 (spr 0x86), 0x38 (spr 0x144)] (ProtoMan vs Rogue scatter slash VFX)
