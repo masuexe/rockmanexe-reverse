@@ -123,4 +123,8 @@ scene it selects.
 - **The fourteen subsystem initialisers past their first instruction.** Only `0x0800063C` was read.
 - **The random state's location and seeding.** The mixer is read; its state is not.
 - **The US release.** `A89E` was not at hand, so no address comparison is recorded.
+- **The chip and navi tables.** A sweep of the ROM for a fixed-stride record table with a sequential id,
+  for a run of MB-like byte values, for a pointer table of card art and for the text archives found no
+  table that decodes as chips. The tables that do exist where a reader would index them are graphics and
+  animation data, so the chip table is reached from code this map has not read.
 
