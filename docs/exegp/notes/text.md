@@ -5,7 +5,7 @@ Generated from the ROM by `scripts/exegp_text.py`. Do not edit by hand.
 The ROM draws its text from two parallel tables and one renderer. This document records them. It is what an
 extractor needs to read a chip name, a navi name or a battle message.
 
-## 1. The glyph bitmaps
+## 1. The sample bank
 
 `0x08708280` holds 51 word-relative offsets that ascend from 204 to 3738. Each is added to its own slot's
 address, so a glyph's bitmap is at `0x08708280 + 4*index + offset`.
@@ -13,10 +13,11 @@ address, so a glyph's bitmap is at `0x08708280 + 4*index + offset`.
 The first record is at `0x0870834C` and starts `06 2F 2F 00`. The records are therefore **not raw
 bitmaps**: each carries a small header first.
 
-The glyph records are **proportional**. The renderer reads the record's byte `+1` and byte `+2` and computes
-`+2 - +1 + 1`, which is the glyph's column span. The first record's bytes are `0x2F` and `0x2F`, so that
-glyph is one column wide. A record is therefore a small header, a bitmap and a per-column table, and the
-header carries the glyph's width in columns.
+The renderer reads the record's byte `+1` and byte `+2` and computes `+2 - +1 + 1`. An earlier pass
+read that as a glyph column span. `notes/sample-bank.md` shows the two bytes are a sample start and end
+range: byte `+1` is at most byte `+2` in all 51 records, which a column span would not guarantee.
+
+So these records are PCM samples, and this ROM's glyph tables remain unfound.
 
 ## 2. The encoding table
 

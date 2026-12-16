@@ -4,7 +4,7 @@
 Reads the ROM rom_re resolves as exegp:A89J and writes:
 
   docs/exegp/notes/text.md
-      the glyph bitmap table 0x08708280 (word-relative offsets), the encoding table 0x08709A80
+      the sample bank 0x08708280 (word-relative offsets; notes/sample-bank.md), the encoding table 0x08709A80
       (absolute pointers to u16 code lists ended by 0xFE00), and the renderer 0x08002B20
 
   python3 scripts/exegp_text.py            # write the document
@@ -21,7 +21,7 @@ import rom_re  # noqa: E402
 BASE = 0x08000000
 GAME_CODE = "A89J"
 
-GLYPHS = 0x08708280          # word-relative offsets to glyph bitmaps
+GLYPHS = 0x08708280          # word-relative offsets to PCM sample records (see notes/sample-bank.md)
 ENCODING = 0x08709A80        # absolute pointers to u16 code lists
 ENTRIES = 51
 CODE_END = 0xFE00            # ends an encoding list; the strings use 0xFF00
@@ -70,7 +70,8 @@ def check(rom: Rom) -> list:
     assert all(4 < v < 0x2000 for v in offsets), "a glyph offset is out of range"
     said.append(
         "0x08708280 holds %d word-relative offsets that ascend from %d to %d. Each is added to its own slot's "
-        "address, so a glyph's bitmap is at 0x08708280 + 4*index + offset." % (ENTRIES, offsets[0], offsets[-1])
+        "address, so a record is at 0x08708280 + 4*index + offset. notes/sample-bank.md records that the "
+        "records are PCM samples, not glyphs." % (ENTRIES, offsets[0], offsets[-1])
     )
 
     # The first glyph record, resolved.
@@ -151,7 +152,7 @@ def build(rom: Rom) -> str:
     add("extractor needs to read a chip name, a navi name or a battle message.")
     add("")
 
-    add("## 1. The glyph bitmaps")
+    add("## 1. The sample bank")
     add("")
     add("`0x08708280` holds 51 word-relative offsets that ascend from 204 to 3738. Each is added to its own slot's")
     add("address, so a glyph's bitmap is at `0x08708280 + 4*index + offset`.")
@@ -159,10 +160,11 @@ def build(rom: Rom) -> str:
     add("The first record is at `0x0870834C` and starts `06 2F 2F 00`. The records are therefore **not raw")
     add("bitmaps**: each carries a small header first.")
     add("")
-    add("The glyph records are **proportional**. The renderer reads the record's byte `+1` and byte `+2` and computes")
-    add("`+2 - +1 + 1`, which is the glyph's column span. The first record's bytes are `0x2F` and `0x2F`, so that")
-    add("glyph is one column wide. A record is therefore a small header, a bitmap and a per-column table, and the")
-    add("header carries the glyph's width in columns.")
+    add("The renderer reads the record's byte `+1` and byte `+2` and computes `+2 - +1 + 1`. An earlier pass")
+    add("read that as a glyph column span. `notes/sample-bank.md` shows the two bytes are a sample start and end")
+    add("range: byte `+1` is at most byte `+2` in all 51 records, which a column span would not guarantee.")
+    add("")
+    add("So these records are PCM samples, and this ROM's glyph tables remain unfound.")
     add("")
 
     add("## 2. The encoding table")
