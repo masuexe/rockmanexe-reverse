@@ -85,9 +85,21 @@ Target ROM:
     `0x0801FE3C` with their nested tables, the 10-gauge cost `0x0801FE76`, and the 4.5-vs-4 advice menu
     `0x0801FA0C`)
 
+33. **The chips EXE4.5 adds, and the damage bonuses**: [notes/exe45-chips-and-bonuses.md](notes/exe45-chips-and-bonuses.md)
+    (generated: the ten records `0x119`..`0x122` with every field, their chip-use categories `0x00` and `0x05`
+    with the routines behind them, `ReadHandDamage` `0x0800E074`, the two multiplier bits `0x0800D016` and
+    `0x0800D060`, and the bonus halfword NaviStats `+0x36`)
+34. **The battle stages**: [notes/stages.md](notes/stages.md) (generated: `SelectBattleBackground` `0x08064AE0`,
+    the 35-entry tables `0x08064B48`/`0x08064D7C`/`0x080652D0`, and the M4A song table `0x08135214`)
+35. **What flag 0x1E30 changes in a battle**: [notes/flag-1e30-battle-audit.md](notes/flag-1e30-battle-audit.md)
+    (generated: all 158 call sites counted, the fourteen battle routines listed with what each changes, and the
+    six that change a mechanic outright)
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
 runs the assertions alone. `python3 scripts/exe45_navis.py` does the same for navis.md. `python3 scripts/exe45_folder.py` does the same for
 notes/folder.md. `python3 scripts/exe45_controller3.py` does the same for notes/controller3-navis.md.
 `python3 scripts/exe45_realop.py` does the same for notes/real-op-hud.md and notes/tactics-menu.md.
+`python3 scripts/exe45_chips_bonus.py` does the same for notes/exe45-chips-and-bonuses.md, notes/stages.md and
+notes/flag-1e30-battle-audit.md.
