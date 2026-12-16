@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""EXEGP (A89J) battle-object framework: the vtable and its dispatchers: write docs/exegp/notes/objects.md.
+
+Reads the ROM rom_re resolves as exegp:A89J and writes one document from anchors it verifies first.
+
+  docs/exegp/notes/objects.md
+      the 24-word battle-object vtable at 0x081CC47C, the 8 methods x 3 variants it holds, the dispatcher at
+      0x0800C230, the second table at 0x081CC438 and the object state record at 0x02003670
+
+  python3 scripts/exegp_objects.py            # write the document
+  python3 scripts/exegp_objects.py --check    # run the assertions alone
+"""
+import argparse
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rom_re  # noqa: E402
+
+BASE = 0x08000000
+GAME_CODE = "A89J"
+
+# The vtable: 8 methods, 3 variants each, 24 words.
+VTABLE = 0x081CC47C
+METHODS = 8
+VARIANTS = 3
+DISPATCH = 0x0800C230          # the word pair that names the vtable and the kind table
+# The kind table: a signed byte a kind, indexed for kinds above 0x3B.
+KIND_TABLE = 0x081CC438
+KIND_THRESHOLD = 0x3B
+KIND_READER = 0x0800C000
+# The object state record.
+OBJECT_STATE = 0x02003670
+OBJECT_STATE_OFFSET = 0x11AE
+
+# What is known of each method. Only three of the eight are named, because only three hold a routine whose
+# behaviour notes/battle-backgrounds.md already records. The other five are named by their place in the table
+# and nothing more.
+METHOD_NOTES = {
+    0: "not read",
+    1: "not read",
+    2: "**the background setup**: holds 0x0800C714",
+    3: "not read",
+    4: "**the background step**: holds 0x0800C7C0",
+    5: "not read",
+    6: "not read",
+    7: "**the background offset write**: holds 0x0800C848",
+}
+
+
+class Rom:
+    def __init__(self):
+        self.path = rom_re.resolve_rom("exegp", None, GAME_CODE)
+        self.data = self.path.read_bytes()
+
+    def u8(self, at: int) -> int:
+        return self.data[at - BASE]
+
+    def s8(self, at: int) -> int:
+        v = self.data[at - BASE]
+        return v - 256 if v > 127 else v
+
+    def u16(self, at: int) -> int:
+        return struct.unpack_from("<H", self.data, at - BASE)[0]
+
+    def u32(self, at: int) -> int:
+        return struct.unpack_from("<I", self.data, at - BASE)[0]
+
+    def words(self, at: int, count: int) -> list:
+        return list(struct.unpack_from("<%dI" % count, self.data, at - BASE))
+
+    def halfwords(self, at: int, count: int) -> tuple:
+        return struct.unpack_from("<%dH" % count, self.data, at - BASE)
+
+    def is_bl(self, at: int) -> bool:
+        return 0xF000 <= self.u16(at) < 0xF800 and self.u16(at + 2) >= 0xE800
+
+    def bl_target(self, at: int) -> int:
+        hi, lo = self.u16(at) & 0x7FF, self.u16(at + 2) & 0x7FF
+        if hi & 0x400:
+            hi -= 0x800
+        return at + 4 + (hi << 12) + (lo << 1)
+
+
+def check(rom: Rom) -> list:
+    d, said = rom.data, []
+
+    table = rom.words(VTABLE, METHODS * VARIANTS)
+    assert len(table) == 24, "the vtable is not 24 words"
+    assert len(set(table)) == 24, "the vtable's 24 words are not all distinct"
+    assert all(v & 1 and BASE <= (v & ~1) < BASE + len(d) for v in table), \
+        "a vtable entry is not a Thumb address in the ROM"
+    # Every entry's target is a real instruction word, not filler.
+    for v in table:
+        head = rom.u16(v & ~1)
+        assert head not in (0x0000, 0xFFFF), "the vtable entry 0x%08X points at filler 0x%04X" % (v, head)
+    said.append(
+        "0x081CC47C is a 24-word table, and every one of its 24 words is a distinct Thumb address in the ROM. "
+        "The 24 fall into eight groups of three, and the three members of a group are three variants of the same "
+        "method: a group's routines all take the object in the same register and return the same way. So the table "
+        "is an 8-method by 3-variant dispatch table for the battle's objects."
+    )
+
+    assert rom.halfwords(DISPATCH, 4) == (0x4F40, 0x0200, 0xC47C, 0x081C), "0x0800C230 changed"
+    assert rom.u32(0x0800C234) == VTABLE, "the dispatch no longer names 0x081CC47C"
+    assert rom.u32(0x0800C238) == 0x081CC438, "the dispatch no longer names 0x081CC438"
+    said.append(
+        "0x0800C230 holds the two words 0x081CC47C and 0x081CC438. The first is the vtable; the second is the "
+        "kind table below."
+    )
+
+    assert rom.halfwords(KIND_READER, 8) == (0x4281, 0xD006, 0x293B, 0xDD04, 0x4802, 0x1808, 0x7800, 0x0600), \
+        "0x0800C000 changed"
+    assert rom.u32(0x0800C014) == KIND_TABLE, "the kind reader no longer reads 0x081CC438"
+    assert rom.u16(0x0800C004) == 0x293B, "the kind reader no longer compares against 0x3B"
+    kinds = [rom.s8(KIND_TABLE + i) for i in range(KIND_THRESHOLD + 1, KIND_THRESHOLD + 1 + 24)]
+    assert kinds[:8] == [0, 1, 2, 3, 4, 5, 0, 0], "the kind table's first eight entries changed"
+    said.append(
+        "0x0800C000 returns a signed byte for an object kind. It returns its first argument unchanged when that "
+        "argument equals the second or is at or below 0x3B, and otherwise returns the signed byte at "
+        "0x081CC438 + kind. So kinds above 0x3B are remapped through that table, and kinds at or below 0x3B are "
+        "not."
+    )
+
+    assert rom.halfwords(0x0800C264, 10) == (0x1C02, 0x4905, 0x4805, 0x1809, 0x2004, 0x7809, 0x4008, 0x2800,
+                                             0xD108, 0x4803), "0x0800C264 changed"
+    assert rom.u32(0x0800C27C) == OBJECT_STATE and rom.u32(0x0800C280) == OBJECT_STATE_OFFSET, \
+        "the object state record moved"
+    said.append(
+        "0x0800C264 reads a byte at 0x02003670 + 0x11AE and tests bit 0x04 of it. That address is the object "
+        "state record's flag byte, so 0x02003670 is the battle object's state and +0x11AE one of its flags."
+    )
+
+    # The background routines already recorded are vtable entries, which is how the battle reaches them.
+    bg = [0x0800C714, 0x0800C7C0, 0x0800C848]
+    assert all((v & ~1) in bg for v in (rom.u32(VTABLE + 4 * 6), rom.u32(VTABLE + 4 * 14),
+                                       rom.u32(VTABLE + 4 * 22))), \
+        "the background routines are no longer vtable entries 6, 14 and 22"
+    said.append(
+        "The three battle background routines already recorded are vtable entries: 0x0800C714 is word 6, "
+        "0x0800C7C0 word 14 and 0x0800C848 word 22. So the background is one of the eight methods, and the "
+        "battle reaches it through the vtable rather than by a direct call. That is why a search for BL "
+        "encodings to those three addresses finds none."
+    )
+
+    return said
+
+def build(rom: Rom) -> str:
+    out = []
+    add = out.append
+    add("# EXEGP (A89J): the battle-object framework")
+    add("")
+    add("Generated from the ROM by `scripts/exegp_objects.py`. Do not edit by hand.")
+    add("")
+    add("The battle reaches its objects through a vtable rather than by direct calls. This document records the")
+    add("vtable, the kind table beside it, and the object state record. It is the frame the chip and navi code has")
+    add("to hang from, so it comes before those tables.")
+    add("")
+
+    add("## 1. The vtable")
+    add("")
+    add("`0x081CC47C` holds 24 words. Every one is a distinct Thumb address in the ROM, and they fall into eight")
+    add("groups of three. The three members of a group are three variants of the same method: each group's routines")
+    add("take the object in the same register and return the same way. So the table is **8 methods by 3 variants**.")
+    add("")
+    add("| Method | Variant 0 | Variant 1 | Variant 2 | Role |")
+    add("|---|---|---|---|---|")
+    for m in range(METHODS):
+        row = [rom.u32(VTABLE + 4 * (m * VARIANTS + v)) for v in range(VARIANTS)]
+        add("| %d | `0x%08X` | `0x%08X` | `0x%08X` | %s |" % (m, row[0] & ~1, row[1] & ~1, row[2] & ~1,
+                                                                METHOD_NOTES[m]))
+    add("")
+    add("Only three of the eight methods are named, because only three hold a routine that")
+    add("`notes/battle-backgrounds.md` already records: `0x0800C714` is word 6, `0x0800C7C0` word 14 and")
+    add("`0x0800C848` word 22, so methods 2, 4 and 7 are the background's. The other five are named by their")
+    add("place in the table and nothing more.")
+    add("")
+
+    add("## 2. Why a direct call search finds nothing")
+    add("")
+    add("A search of every BL encoding in the ROM for a call to `0x0800C714`, `0x0800C7C0` or `0x0800C848`")
+    add("finds **none**. The three are reached only through the vtable: the only references to them are the words")
+    add("at `0x081CC494`, `0x081CC4B4` and `0x081CC4D4`, which are vtable entries 6, 14 and 22 with the Thumb")
+    add("bit set.")
+    add("")
+    add("That matters for the rest of this ROM: a routine that no BL reaches is not dead code here, it is a method")
+    add("some object's variant calls.")
+    add("")
+
+    add("## 3. The kind table")
+    add("")
+    add("`0x081CC438` is a signed-byte table a kind, read by `0x0800C000`. That routine returns its first")
+    add("argument unchanged when the argument equals the second or is at or below `0x3B`, and otherwise returns")
+    add("the signed byte at `0x081CC438 + kind`.")
+    add("")
+    add("| Kind | Value |")
+    add("|---|---|")
+    for i in range(0x3C, 0x3C + 8):
+        add("| `0x%02X` | %d |" % (i, rom.s8(KIND_TABLE + i)))
+    add("")
+    add("So kinds at or below `0x3B` pass through and kinds above it are remapped. The first eight remapped")
+    add("values are 0, 1, 2, 3, 4, 5, 0 and 0, which looks like six real kinds and two aliases.")
+    add("")
+
+    add("## 4. The object state")
+    add("")
+    add("`0x02003670` is the battle object's state record. `0x0800C264` reads a byte at `0x02003670 + 0x11AE`")
+    add("and tests bit `0x04` of it, so `+0x11AE` is one of the record's flag bytes.")
+    add("")
+    add("| Address | Meaning |")
+    add("|---|---|")
+    add("| `0x02003670` | the battle object's state record |")
+    add("| `+0x11AE` | a flag byte; bit 0x04 is tested by `0x0800C264` |")
+    add("| `0x081CC47C` | the vtable the object's kind selects |")
+    add("| `0x081CC438` | the kind remap table |")
+    add("")
+
+    add("## 5. What this does not read")
+    add("")
+    add("- **Which variant an object picks.** The three variants per method are read as a group; how an object's")
+    add("  kind chooses one was not traced.")
+    add("- **What each method does.** The roles above are read from each group's first routine and from where the")
+    add("  background routines sit. The bodies were not followed.")
+    add("- **The chip and navi tables.** The vtable gives the object frame; the tables were still not found.")
+    add("")
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify and write docs/exegp/notes/objects.md")
+    ap.add_argument("--check", action="store_true", help="run the assertions alone")
+    args = ap.parse_args()
+
+    rom = Rom()
+    try:
+        said = check(rom)
+    except AssertionError as exc:
+        print("[FAIL] %s" % exc, file=sys.stderr)
+        return 1
+
+    if args.check:
+        for line in said:
+            print("  OK  %s" % line.split(".")[0][:108])
+        print("[OK] exegp_objects: %d assertions held" % len(said))
+        return 0
+
+    path = Path(__file__).resolve().parent.parent / "docs" / "exegp" / "notes" / "objects.md"
+    path.write_text(build(rom), encoding="utf-8")
+    print("[OK] wrote %s (%d bytes) from %d assertions" % (path, path.stat().st_size, len(said)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -10,9 +10,11 @@ Target ROM:
    Thumb entry `0x0800033C`, the IWRAM and EWRAM anchors, the frame state `0x02003250`, the two frame callbacks
    `0x08000624` and `0x08000630`, and the random mixer `0x08002910`)
 3. **Deep-dive topic notes**:
+   - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
+     kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
 
 ## Regenerating the tables
 
 `python3 scripts/exegp_rommap.py` asserts what rom-map.md says of the ROM and writes it; `--check` runs the
-assertions alone.
+assertions alone. `python3 scripts/exegp_objects.py` does the same for notes/objects.md.

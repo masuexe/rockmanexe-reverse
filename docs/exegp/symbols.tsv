@@ -1,6 +1,7 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020031E4	A89J	ram	gVramBankSelect	u16	verified	docs/exegp/rom-map.md	Its low two bits select one of four VRAM banks at 0x06007800
 0x02003250	A89J	ram	gFrameState	offset table at +0x414	verified	docs/exegp/rom-map.md	The frame state record; +0x414 holds the u16 offset list 0x081C7B9C
+0x02003670	A89J	ram	gBattleObjectState	+0x11AE a flag byte	verified	docs/exegp/notes/objects.md	The battle object state record; 0x0800C264 tests bit 0x04 of +0x11AE
 0x03000400	A89J	ram	gIwramState	callbacks at +0x165 and +0x1AE	verified	docs/exegp/rom-map.md	The IWRAM state block the entry writes the two frame callbacks into
 0x03002420	A89J	ram	gSceneRecord	8 bytes	verified	docs/exegp/rom-map.md	An 8-byte IWRAM record the scene setup writes from 0x0804E024
 0x080000C0	A89J	fn	ArmBoot	(void)	verified	docs/exegp/rom-map.md	Sets the IRQ stack 0x03007FA0 and the supervisor stack 0x03007DA0, installs 0x080000FC at 0x03007FFC and branches to Thumb 0x0800033C
@@ -15,6 +16,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800453C	A89J	fn	FrameInit	r0=scene	verified	docs/exegp/rom-map.md	Stores the scene at 0x02003250 and 0x081C7B9C at +0x414
 0x08004560	A89J	fn	FrameSceneSetup	(void)	verified	docs/exegp/rom-map.md	Copies 0x200 bytes from 0x08055844 to 0x06007800+bank*0x1000 and 8 bytes to 0x03002420
 0x080045A0	A89J	fn	FrameTimerList	(void)	verified	docs/exegp/rom-map.md	Builds an 80-entry list at 0x02003250+0x410 from countdown 0x37E, stepping down by 2
+0x0800C000	A89J	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/notes/objects.md	Returns the kind unchanged at or below 0x3B, else the signed byte at 0x081CC438 + kind
+0x0800C230	A89J	data	gBattleObjectTables	2 x ptr	verified	docs/exegp/notes/objects.md	Names the vtable 0x081CC47C and the kind table 0x081CC438
+0x0800C264	A89J	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/notes/objects.md	Tests bit 0x04 of the byte at 0x02003670 + 0x11AE
 0x0800C714	A89J	fn	InitBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Load the map and initialize the sequence for the ID at +0x14
 0x0800C7C0	A89J	fn	StepBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Subtract half-pixel steps and advance the sequence on a zero countdown
 0x0800C848	A89J	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/notes/battle-backgrounds.md	Write scanline offsets and apply pending graphics frame
@@ -22,6 +26,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08160604	A89J	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/notes/battle-backgrounds.md	Player zero is the music player
 0x08160658	A89J	table	M4ASongTable	8 bytes x 170	verified	docs/exegp/notes/battle-backgrounds.md	Player zero songs 1 and 3 through 17
 0x081C7B9C	A89J	table	gFrameStateOffsets	u16 list	verified	docs/exegp/rom-map.md	A list of u16 offsets the frame state holds at +0x414; it starts 0x00FF, 0, 0, 2, 10, 17
+0x081CC438	A89J	table	gBattleObjectKindTable	s8 per kind	verified	docs/exegp/notes/objects.md	Kinds above 0x3B are remapped through this signed-byte table
+0x081CC47C	A89J	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/notes/objects.md	8 methods by 3 variants; method 2 holds the background setup, method 4 the step and method 7 the offset write
 0x081CC4DC	A89J	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/notes/battle-backgrounds.md	Map and graphics bank, sequence, delay, auxiliary ID, height and signed steps
 0x081CC748	A89J	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/battle-backgrounds.md	Pointer to frame indices and u32 sequence length
 0x087566EC	A89J	table	BattleBgMaps	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to map headers with width and height at +4 and +6

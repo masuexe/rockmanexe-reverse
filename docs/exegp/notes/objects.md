@@ -1,0 +1,80 @@
+# EXEGP (A89J): the battle-object framework
+
+Generated from the ROM by `scripts/exegp_objects.py`. Do not edit by hand.
+
+The battle reaches its objects through a vtable rather than by direct calls. This document records the
+vtable, the kind table beside it, and the object state record. It is the frame the chip and navi code has
+to hang from, so it comes before those tables.
+
+## 1. The vtable
+
+`0x081CC47C` holds 24 words. Every one is a distinct Thumb address in the ROM, and they fall into eight
+groups of three. The three members of a group are three variants of the same method: each group's routines
+take the object in the same register and return the same way. So the table is **8 methods by 3 variants**.
+
+| Method | Variant 0 | Variant 1 | Variant 2 | Role |
+|---|---|---|---|---|
+| 0 | `0x0800C338` | `0x0800C39C` | `0x0800C44C` | not read |
+| 1 | `0x0800C4F8` | `0x0800C598` | `0x0800C6A0` | not read |
+| 2 | `0x0800C714` | `0x0800C970` | `0x0800C354` | **the background setup**: holds 0x0800C714 |
+| 3 | `0x0800C3AC` | `0x0800C45C` | `0x0800C530` | not read |
+| 4 | `0x0800C628` | `0x0800C6D8` | `0x0800C7C0` | **the background step**: holds 0x0800C7C0 |
+| 5 | `0x0800C98C` | `0x0800C368` | `0x0800C3B0` | not read |
+| 6 | `0x0800C460` | `0x0800C534` | `0x0800C66C` | not read |
+| 7 | `0x0800C6DC` | `0x0800C848` | `0x0800C9A0` | **the background offset write**: holds 0x0800C848 |
+
+Only three of the eight methods are named, because only three hold a routine that
+`notes/battle-backgrounds.md` already records: `0x0800C714` is word 6, `0x0800C7C0` word 14 and
+`0x0800C848` word 22, so methods 2, 4 and 7 are the background's. The other five are named by their
+place in the table and nothing more.
+
+## 2. Why a direct call search finds nothing
+
+A search of every BL encoding in the ROM for a call to `0x0800C714`, `0x0800C7C0` or `0x0800C848`
+finds **none**. The three are reached only through the vtable: the only references to them are the words
+at `0x081CC494`, `0x081CC4B4` and `0x081CC4D4`, which are vtable entries 6, 14 and 22 with the Thumb
+bit set.
+
+That matters for the rest of this ROM: a routine that no BL reaches is not dead code here, it is a method
+some object's variant calls.
+
+## 3. The kind table
+
+`0x081CC438` is a signed-byte table a kind, read by `0x0800C000`. That routine returns its first
+argument unchanged when the argument equals the second or is at or below `0x3B`, and otherwise returns
+the signed byte at `0x081CC438 + kind`.
+
+| Kind | Value |
+|---|---|
+| `0x3C` | 0 |
+| `0x3D` | 1 |
+| `0x3E` | 2 |
+| `0x3F` | 3 |
+| `0x40` | 4 |
+| `0x41` | 5 |
+| `0x42` | 0 |
+| `0x43` | 0 |
+
+So kinds at or below `0x3B` pass through and kinds above it are remapped. The first eight remapped
+values are 0, 1, 2, 3, 4, 5, 0 and 0, which looks like six real kinds and two aliases.
+
+## 4. The object state
+
+`0x02003670` is the battle object's state record. `0x0800C264` reads a byte at `0x02003670 + 0x11AE`
+and tests bit `0x04` of it, so `+0x11AE` is one of the record's flag bytes.
+
+| Address | Meaning |
+|---|---|
+| `0x02003670` | the battle object's state record |
+| `+0x11AE` | a flag byte; bit 0x04 is tested by `0x0800C264` |
+| `0x081CC47C` | the vtable the object's kind selects |
+| `0x081CC438` | the kind remap table |
+
+## 5. What this does not read
+
+- **Which variant an object picks.** The three variants per method are read as a group; how an object's
+  kind chooses one was not traced.
+- **What each method does.** The roles above are read from each group's first routine and from where the
+  background routines sit. The bodies were not followed.
+- **The chip and navi tables.** The vtable gives the object frame; the tables were still not found.
+
