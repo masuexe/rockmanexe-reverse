@@ -79,3 +79,16 @@ Verified 2026-12-15 from `BR4J`:
   - If `StepTowardPanel` fails `> 5` consecutive times (`op-state +0x4F` at `0x08028334`), AttackAI resets `+0x4F` and triggers `ScheduleController3Burst`.
 - **Chip Retry Fallback (`Controller3ChipUse` `0x080B8990` -> `0x080B8A20..0x080B8A5C`)**:
   - When `DispatchChipUse` returns `running == 0, result == 0` (which may have already started a fallback wander move via `0x0800FF70` -> `0x0800D57A`), `[op-state +0x13]` increments. Upon reaching `5` (`0x080B8A26`), it sets phase `4` (`0x080B8A3A`) and **returns** without firing on the same tick, letting the wander move finish cleanly before firing the chip on the next idle tick.
+
+## 5. Emotion Window, Full Synchro, Anger & Dimmed Chip Input (`BR4J`)
+
+Verified 2026-12-16 from `BR4J`:
+
+- **Emotion Window, Full Synchro & Anger Disabled in Native EXE4.5**:
+  - `IsRealOperation` (`0x08045280`) tests event flag `(0x1E, 0x28)` and then unconditionally executes `mov r0, #1; tst r0, r0; pop {pc}` (always returning `1`, `Z=0`).
+  - All mood mutators — `SetMood` (`0x0800FD1A`), `AddMood` (`0x0800FD36`), `AddMoodBelowFull` (`0x0800FD5A`), `SubMood` (`0x0800FD82`), `ApplyHitMood` (`0x08013C4A`), and `AccumulateAngerStun` (`0x0800D0B4`) — call `0x08045280` and immediately return (`bne`) as no-ops.
+  - Because `NaviStats +0x00` initializes to `0x99` (`0x0800E2F2`) and `AIData +0x54` stays `0`, `GetEmotion` (`0x0800FCD8`) stays `0` (`Normal`); Full Synchro (`0xFF`) and Anger (`AIData +0x2E`) are unreachable in native EXE4.5 battles, so `ReadHandDamage` (`0x0800E11E..0x0800E146`) never sets the `0x8000` 2x damage bit from emotion.
+  - `ShowEmotionWindowBit` (`0x08016EAA`) calls `IsFlag0x1E30Clear` (`0x080083FC`) and skips setting HUD bit `0x10` (Emotion Window) whenever flag `0x1E30` is clear (all native EXE4.5 battles; only EXE4.5-vs-EXE4 link clears it).
+  - Counter Hit paralysis (`0x08013658` ORing hit flag `0x40` -> 150-frame paralysis) remains active; only the mood/Full Synchro step (`0x08013C4A`) is bypassed.
+- **Actor Pad & Dimmed Pad Always Updated (`UpdateActorPads` `0x0800C49C`)**:
+  - Even under Controller 3 (`0x0800C730` -> `Controller3PadUpdate` `0x0800C7F2`), `0x0800C49C` unconditionally copies `GetSideKeys(side)` (`0x020356C0 + side*8 + 2`) into `AIData +0x1C/+0x1E/+0x20/+0x22` (`pad`) and, while dimmed (`0x08007E7C != 0`), into `AIData +0x24/+0x26/+0x28/+0x2A` (`dimmed_pad`, zeroed when undimmed). This allows interactive chips (SearchMan, MetalMan, FireMan, WoodMan, LaserMan, ShadeMan, Magnum, CircGun, DeltaRay, VarSwrd, GunSol, Slasher, ZSaver) to read player A/B/D-pad presses during Controller-3 battles.
