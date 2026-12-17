@@ -110,7 +110,7 @@ def build(rom):
     add("| Offset | Width | Contents |")
     add("|---|---|---|")
     add("| +0x00 | 1 | A byte. `0x08025480` writes it with +0x01. |")
-    add("| +0x01 | 1 | A chip id, or 0. `0x08025480` writes it when the id is 199 or less. |")
+    add("| +0x01 | 1 | A navi chip id (200 to 248). `0x08025480` writes it. |")
     add("| +0x02 | 12 | The slot bytes. Slot i is at +0x02 + i, 0xFF is empty. |")
     add("| +0x0E | 2 | A capacity value. The init sets it to 0. |")
     add("| +0x10 | 2 | The capacity limit. The init sets it to 20. |")
@@ -143,7 +143,7 @@ def build(rom):
     add("| `0x08025624` | The chip id byte of entry i, 0 to 29. |")
     add("| `0x0802563C` | Entry state: 0 if byte +0 is 0, else 1 if byte +1 is 0xFF, else 2. |")
     add("| `0x08025668` | Count the entries whose byte +1 is not 0xFF. |")
-    add("| `0x08025480` | Write a chip id to +0x01 and a byte to +0x00, for ids up to 199. |")
+    add("| `0x08025480` | Write a navi id (200 to 248) to +0x01 and a byte to +0x00. |")
     add("")
     add("## 4. The capacity rule")
     add("")
@@ -152,14 +152,20 @@ def build(rom):
     add("`0x080255A0(deck, a, b)` returns 1 when the sum over slots 1 to 9 plus b, less a,")
     add("is above the slot 0 value. That is the guard for a change of the deck.")
     add("")
-    add("## 5. What this does not give")
+    add("## 5. The two deck records in the save file")
+    add("")
+    add("The measured save file holds two deck records at 0x40C and 0x49C. They are 0x90")
+    add("bytes apart and follow the same layout as the RAM record: the 12 slot bytes are all")
+    add("0xFF, +0x0E is 160, +0x10 is 80, +0x01 is 200 and +0x00 is 50. All 30 entries are")
+    add("`00 ff 00 00`. The 80 at +0x10 is 20 plus three 20 MB class bonuses.")
+    add("")
+    add("## 6. What this does not give")
     add("")
     add("- **A name for the 12 slots.** The rule that slot 0 is the navi slot is not proved.")
     add("- **The branch topology.** No slot graph or connector table was found.")
-    add("- **The save and link encoding.** No byte layout for a deck in a save or a link")
-    add("  packet was found.")
+    add("- **The link encoding.** No byte layout for a deck in a link packet was found.")
     add("")
-    add("## 6. The capacity wording in the text archive")
+    add("## 7. The capacity wording in the text archive")
     add("")
     add("Six class-up messages name a capacity bonus. They are text only; no table was found")
     add("that holds these numbers.")
@@ -176,10 +182,24 @@ def build(rom):
     return "\n".join(out) + "\n"
 
 
+def scan_save(path):
+    d = Path(path).read_bytes()
+    for at in (0x40C, 0x49C):
+        rec = d[at:at + 0x90]
+        assert rec[2:14] == b"\xff" * 12, "save deck slot bytes changed at 0x%04X" % at
+        assert struct.unpack_from("<H", rec, 0x0E)[0] == 160, at
+        assert struct.unpack_from("<H", rec, 0x10)[0] == 80, at
+        assert rec[1] == 200 and rec[0] == 50, at
+    print("[OK] exegp_deck: the two save deck records at 0x40C and 0x49C match")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Write docs/exegp/notes/program-deck.md")
     ap.add_argument("--check", action="store_true", help="run the assertions alone")
+    ap.add_argument("--save", help="also check a save file on disk")
     args = ap.parse_args()
+    if args.save:
+        scan_save(args.save)
     rom = Rom()
     said = check(rom)
     if args.check:
