@@ -189,3 +189,18 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802FC38	A89J	func	gBattlePhaseEntry7	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 7
 0x0802FBDC	A89J	func	gBattlePhaseEntry8	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 8
 0x0802FC88	A89J	func	gBattlePhaseWait	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 1 and 5 and the out of range target
+0x080242C0	A89J	func	gChipDataGetter00	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x00 getter (u16)
+0x080242DC	A89J	func	gChipDataGetter04	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x04 getter (u16)
+0x080242F8	A89J	func	gChipDataGetter02	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x02 getter (u16)
+0x08024314	A89J	func	gChipDataGetter08a	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x08 getter (u16)
+0x08024330	A89J	func	gChipDataGetter0A	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0A getter (u8)
+0x0802434C	A89J	func	gChipDataGetter08b	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x08 getter (u16)
+0x08024368	A89J	func	gChipDataGetter0C	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0C getter (u8)
+0x08024384	A89J	func	gChipDataGetter0D	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0D getter (u8)
+0x080243F0	A89J	func	gChipDataGetter0F	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0F getter (u8)
+0x08026454	A89J	func	gChipDataGetter06	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x06 getter (u16); 18 call sites
+0x08026474	A89J	func	gChipDataGetter0B	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0B getter (u8); 6 call sites
+0x08026464	A89J	func	gChipDataNaviBound	r0=chip id	verified	docs/exegp/notes/chip-data.md	Returns 1 when the chip id is over 199
+0x08009271	A89J	func	gSettingsHandler12	none	verified	docs/exegp/notes/battle-loop.md	Settings handler 1 and 2: writes record +0x1A from 0x081CB438 or 0x081CB43A
+0x0800932D	A89J	func	gSettingsHandler3	none	verified	docs/exegp/notes/battle-loop.md	Settings handler 3: the same flow as handler 0
+0x08025480	A89J	func	gDeckSetNavi	none	verified	docs/exegp/notes/program-deck.md	Writes a navi chip id (200 to 248) to +0x01 and a byte to +0x00
