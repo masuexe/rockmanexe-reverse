@@ -151,3 +151,5 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024198	A89J	func	gChipNameIndexLookup	r0	verified	docs/exegp/notes/chip-records.md	Kind 3 reads the +0x10 halfword and indexes the name pointer array 0x082A6094
 0x08024214	A89J	func	gChipFieldLookupD	r0	verified	docs/exegp/notes/chip-records.md	Kind 3 reads chip record byte +0xF
 0x0802576C	A89J	func	gDeckByte1Getter	r0	verified	docs/exegp/notes/chip-records.md	ldrb r0,[r0,#1]; bx lr - the tail of the sibling accessor kind 1
+0x08334380	A89J	table	gChipEffectTable	174 x 20B	verified	docs/exegp/notes/chip-effect-table.md	The 174 record table the chip data field +0x0E indexes (times 20)
+0x080243D4	A89J	func	gChipEffectIdGetter	r0	verified	docs/exegp/notes/chip-effect-table.md	Getter for the chip data +0x0E field; five call sites scale the value by 20
