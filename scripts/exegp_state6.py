@@ -61,6 +61,13 @@ def check(rom: Rom) -> list:
     said.append(
         "After that the counter stays at 2: sub-state 2 step 2 calls 0x08046810, which was not followed."
     )
+    assert rom.halfwords(0x08046810, 4) == (0xB530, 0x1C04, 0x7860, 0x2806), "0x08046810 changed"
+    assert rom.u32(0x08046828) == 0x0804682C, "the 0x08046810 switch table moved"
+    assert rom.u32(0x0804682C) == 0x08046848 and rom.u32(0x08046830) == 0x08046854, "the switch entries changed"
+    said.append(
+        "0x08046810 is a 7-entry switch on the byte at 0x0200B7A9, table 0x0804682C. Its entry 0 is "
+        "0x08046848 (calls SceneSetupA(1,0x85,1)) and entry 1 is 0x08046854 (calls 0x0800B0B0)."
+    )
     return said
 
 
@@ -87,7 +94,24 @@ def build(rom: Rom) -> str:
     add("`0x8004`. In sub-state 2 the halfword read `0x800A`; writing `0x8004` there moved the counter from")
     add("1 to 2.")
     add("")
-    add("After that the counter stays at 2: sub-state 2 step 2 calls `0x08046810`, which was not followed.")
+    add("After that the counter stays at 2: sub-state 2 step 2 calls `0x08046810`.")
+    add("")
+    add("## 3. Sub-state 2 step 2")
+    add("")
+    add("`0x08046810` is a 7-entry switch on the byte at `0x0200B7A9` (value 0 when reached), table at")
+    add("`0x0804682C`. The state block at `0x0200B7A8` reads `02 00 00 00 01 00 0A 0A 00 00 04 80`:")
+    add("counter 2 at +0, switch 0 at +1, and the `0x8004` halfword at +0xA.")
+    add("")
+    add("Entry 0 is `0x08046848`, which calls `SceneSetupA(1, 0x85, 1)`. Entry 1 is `0x08046854`, which")
+    add("calls `0x0800B0B0`. Entries 2 to 6 are `0x080468F0`, `0x0804691E`, `0x08046930`, `0x08046936`")
+    add("and `0x08046948`.")
+    add("")
+    add("## 4. What this does not read")
+    add("")
+    add("- **Whether a normal game path reaches these states.** The writes are not a normal input path.")
+    add("- **Sub-state 2 step 2 beyond entry 0.** Not followed.")
+    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("")
     add("")
     add("## 3. What this does not read")
     add("")
