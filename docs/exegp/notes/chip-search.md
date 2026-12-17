@@ -52,7 +52,24 @@ Two routes remain, and both are different in kind from the six tests above:
 Both routes need the emulator, not more static searching. That is the conclusion the six exclusions
 support.
 
-## 6. What this does not read
+## 6. Exclusions added after this note was written
+
+| Candidate | Why not | Note |
+|---|---|---|
+| 0x0805 asset block records | sprite index lists in two ascending runs, variable spacing | notes/exclusions.md |
+| 0x0804DD86 curve | a fixed-point curve peaking at 256, not HP data | notes/curve.md |
+| 0x0815F5F8 tile map | 4bpp tile-index map, 13 runs of 12 | notes/tile-map.md |
+| 0x08708280 | a PCM sample bank, not glyph bitmaps | notes/sample-bank.md |
+| text master table | no code reference; access watchpoint did not fire on driven screens | notes/text-use.md |
+| encoding-code runs | repetitive (20 of 48 have <=3 distinct codes): not established as text | notes/alphabet.md |
+| GBA LZ77 compression | no valid stream in the ROM: assets are raw | notes/extract-map.md |
+| drive to a chip screen | states 1,3,5,4,19,6 reached; no chip screen | notes/transitions.md |
+| breakpoints via the gdb stub | Z0/Z1 never fire; only Z4 access watchpoint fires and does not resume | notes/watchpoints.md |
+
+The two routes in section 5 were later tried: the trace reached states but no chip screen, and
+the gdb stub breakpoints never fire. See notes/tracing.md and notes/watchpoints.md.
+
+## 7. What this does not read
 
 - **The chip table.** It is the subject of the document and it is missing.
 - **The navi table.** The same six tests would exclude it too, and it was not searched for separately.
