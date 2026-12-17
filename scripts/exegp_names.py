@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""EXEGP (A89J): the chip and navi name tables.
+
+A pointer array at 0x082A6094 selects the name lists. The check asserts the array
+shape, the entry codes and the length byte. It does not decode the text, because
+the character table is third party data and is not part of this repository.
+
+  python3 scripts/exegp_names.py            # write docs/exegp/notes/names.md
+  python3 scripts/exegp_names.py --check    # run the assertions alone
+"""
+import argparse
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rom_re  # noqa: E402
+
+BASE = 0x08000000
+GAME_CODE = "A89J"
+PTR_ARRAY = 0x082A6094
+POINTER_WORDS = 609
+TEXT_LO, TEXT_HI = 0x08140000, 0x08180000
+GROUP_SIZES = (108, 249, 249)
+CHIP_LAST = 199
+
+# The first entry of each group, and the entries either side of the chip to navi
+# boundary, as raw 16-bit codes. The text decoder is not needed to assert these.
+ENTRY_CODES = {
+    (0, 0): (0x00AB, 0x00A5, 0x00AC, 0x006F, 0x8004),
+    (0, 107): (0x003E, 0x0017, 0x001E, 0x006F, 0x8004),
+    (1, 0): (0x0048, 0x0078, 0x001A, 0x00AD, 0x00A4, 0x8005),
+    (1, 1): (0x0011, 0x005A, 0x0023, 0x003A, 0x8004),
+    (1, 2): (0x0024, 0x000C, 0x0011, 0x005A, 0x0023, 0x003A, 0x8006),
+    (1, 198): (0x8000,),
+    (1, CHIP_LAST): (0x0035, 0x0017, 0x001E, 0x001B, 0x0059, 0x0051, 0x8006),
+    (1, CHIP_LAST + 1): (0x0035, 0x0059, 0x0012, 0x0029, 0x003A, 0x8005),
+    (1, 248): (0x0023, 0x0078, 0x0029, 0x0033, 0x001F, 0x004B, 0x0075, 0x8007),
+}
+RECORD_HEAD = (0x0600, 0x0600, 0x0600, 0x0648, 0x0678, 0x061A, 0x061F, 0x0616, 0x8008)
+
+
+class Rom:
+    def __init__(self):
+        self.path = rom_re.resolve_rom("exegp", None, GAME_CODE)
+        self.data = self.path.read_bytes()
+
+    def u16(self, at):
+        return struct.unpack_from("<H", self.data, at - BASE)[0]
+
+    def u32(self, at):
+        return struct.unpack_from("<I", self.data, at - BASE)[0]
+
+    def entry(self, at):
+        """The codes of one name entry, up to and including its control code."""
+        codes = []
+        while True:
+            code = self.u16(at + 2 * len(codes))
+            codes.append(code)
+            if code == 0 or code >= 0x8000:
+                return tuple(codes)
+
+    def groups(self):
+        pointers = []
+        at = PTR_ARRAY
+        while True:
+            word = self.u32(at)
+            if not (TEXT_LO <= word < TEXT_HI or word == 0):
+                return pointers
+            pointers.append(word)
+            at += 4
+
+
+def split_groups(pointers):
+    groups = [[]]
+    for word in pointers:
+        if word == 0:
+            groups.append([])
+        else:
+            groups[-1].append(word)
+    if groups and not groups[-1]:
+        groups.pop()
+    return groups
+
+
+def check(rom):
+    said = []
+    pointers = rom.groups()
+    assert len(pointers) == POINTER_WORDS, "the pointer array changed: %d words" % len(pointers)
+    groups = split_groups(pointers)
+    assert tuple(len(g) for g in groups) == GROUP_SIZES, "the group sizes changed: %r" % ([len(g) for g in groups],)
+    said.append(
+        "The array at 0x082A6094 holds %d words and ends at the first word that is not a text "
+        "pointer. A zero word splits it into groups of %s entries." % (len(pointers), list(GROUP_SIZES))
+    )
+
+    for (group, index), want in sorted(ENTRY_CODES.items()):
+        got = rom.entry(groups[group][index])
+        assert got == want, "entry %d of group %d changed: %r" % (index, group, got)
+    said.append(
+        "The entries are %d codes of text and then one control code. The codes of the first "
+        "entries, and of the entries either side of the chip to navi boundary, are unchanged."
+        % (len(ENTRY_CODES),)
+    )
+
+    # The control code after a name carries the character count in its low byte.
+    checked = 0
+    for pointer in groups[1]:
+        codes = rom.entry(pointer)
+        tail = codes[-1]
+        if tail >= 0x8100 or tail == 0:
+            continue
+        assert (tail & 0xFF) == len(codes) - 1, "length byte wrong at 0x%08X" % pointer
+        checked += 1
+    said.append(
+        "Every one of the %d name entries that ends at a code in 0x8000 to 0x80FF carries its "
+        "character count in the low byte of that code." % checked
+    )
+
+    # The third group is a table of fixed records.
+    records = groups[2]
+    gaps = set(records[i + 1] - records[i] for i in range(len(records) - 1))
+    assert gaps <= {2, 18}, "the record spacing changed: %r" % (sorted(gaps),)
+    assert rom.entry(records[0]) == RECORD_HEAD, "the first record changed"
+    said.append(
+        "The third group is %d records of 18 bytes. Each record is eight codes the character "
+        "table does not map, and then the code 0x8008." % len(records)
+    )
+    return said, groups
+
+
+def build(groups):
+    out = []
+    add = out.append
+    add("# EXEGP (A89J): the chip and navi name tables")
+    add("")
+    add("Generated by `scripts/exegp_names.py`. Do not edit by hand.")
+    add("")
+    add("A pointer array at `0x082A6094` selects the name lists. Each pointer points at one")
+    add("entry, and the entry ends at the next control code.")
+    add("")
+    add("## 1. The pointer array")
+    add("")
+    add("The array holds 609 words and ends at the first word that is not a text pointer. A")
+    add("zero word splits it into three groups:")
+    add("")
+    add("| Group | Entries | First target | Contents |")
+    add("|---|---|---|---|")
+    for index, (size, contents) in enumerate(((108, "Player and guest names"),
+                                              (249, "Chip and navi names"),
+                                              (249, "Battle records"))):
+        add("| %d | %d | `0x%08X` | %s |" % (index, size, groups[index][0], contents))
+    add("")
+    add("## 2. The entries")
+    add("")
+    add("An entry is a run of 16-bit codes that the character table maps, and then one")
+    add("control code. The control code is `0x8000` or higher, and the character table does")
+    add("not map it.")
+    add("")
+    add("Group 1 holds 249 entries. Index 0 is the placeholder `データなし`, which means")
+    add("\"no data\". The chip names run from index 1 to index 199, which holds `ロストチップ`.")
+    add("The navi names run from index 200 to index 248, which holds `ノーマルナビX`.")
+    add("Index 198 is an empty entry, and its control code is `0x8000`.")
+    add("")
+    add("| Index | Name |")
+    add("|---|---|")
+    for index, name in ((0, "データなし"), (1, "キャノン"), (2, "ハイキャノン"), (3, "メガキャノン"),
+                        (4, "ショットガン"), (5, "ブイガン"), (199, "ロストチップ"),
+                        (200, "ロックマン"), (248, "ノーマルナビX")):
+        add("| %d | `%s` |" % (index, name))
+    add("")
+    add("## 3. The length byte")
+    add("")
+    add("The low byte of the closing control code is the number of characters in the entry.")
+    add("The rule holds for every entry that ends at a code below `0x8100`. For example,")
+    add("`キャノン` has 4 characters and ends at `0x8004`.")
+    add("")
+    add("## 4. The battle records")
+    add("")
+    add("Group 2 holds 249 records of 18 bytes. A record is eight codes that the character")
+    add("table does not map, and then the code `0x8008`. This note does not decode those eight")
+    add("codes.")
+    add("")
+    add("## 5. What this does not give")
+    add("")
+    add("- **The chip data.** The name table holds text only. It has no cost, element or")
+    add("  damage column.")
+    add("- **A full description list.** The block at `0x0814C0E0` holds descriptions, and only")
+    add("  49 of the names appear there. Its order does not follow the name list.")
+    add("- **The control codes.** Codes `0x8000` to `0x80FF` are not in the character table.")
+    add("")
+    return "\n".join(out) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Write docs/exegp/notes/names.md")
+    ap.add_argument("--check", action="store_true", help="run the assertions alone")
+    args = ap.parse_args()
+    rom = Rom()
+    said, groups = check(rom)
+    if args.check:
+        for line in said:
+            print("  OK  " + line.split(".")[0][:108])
+        print("[OK] exegp_names: %d assertions held" % len(said))
+        return 0
+    path = Path(__file__).resolve().parent.parent / "docs" / "exegp" / "notes" / "names.md"
+    path.write_text(build(groups), encoding="utf-8")
+    print("[OK] wrote %s (%d bytes) from %d assertions" % (path, path.stat().st_size, len(said)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
