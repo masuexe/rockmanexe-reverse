@@ -159,6 +159,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08017BD4	BR4J	table	gOperationGaugeFrame	u16[2][18]	verified	docs/exe45/notes/operation-gauge.md	BG3 map at (6,0) with four marks around the CUSTOM label
 0x08017C94	BR4J	table	gController3FrameMap	u16[2][30]	verified	docs/exe45/notes/real-op-chip-bar.md	BG3 map for three 80x16 frames at tile (0,18)
 0x08017D2C	BR4J	table	gBattleBannerLayouts	u32[]	verified	docs/exe45/notes/opening-banners.md	Banner layout pointers indexed by ID as a byte offset
+0x08017EB8	BR4J	data	gRockmanDeletedBanner	0x54 bytes	verified	docs/exe45/notes/opening-banners.md	ID 0x08, ROCKMAN DELETED at (44, 64) with a 152-pixel blue bar
 0x080190D0	BR4J	table	gBattleBannerDigits	u32[]	verified	docs/exe45/notes/opening-banners.md	Digit pointers for type 1 banners including blank tens at index 10
 0x080196BC	BR4J	table	gNaviSpritePairs	23 x (u8 category, u8 index)	verified	docs/exe45/navis.md	A navi's sprite; 0x0800C318 adds the soul to navi 0's index unless it is 0xF
 0x08019800	BR4J	table	gChargeHalfwords	row*10 + charge*2	verified	docs/exe45/notes/buster-stats.md	Halfwords 0x0800C65E stores at AIData +0x34 and +0x36 when flag 0x1E30 is set
