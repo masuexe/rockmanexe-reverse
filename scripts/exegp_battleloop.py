@@ -218,6 +218,27 @@ def check(rom):
         "0x1A4, not an entry count. The record fields are +0x1A4, +0x1A8 and +0x1B3."
     )
 
+    # +0x1B3 is a bound: the code compares it with a local and calls 0x080335CC below it.
+    assert rom.u16(0x080308B4) == 0x9C0F, "the bound local load changed"
+    assert rom.u16(0x080308B8) == 0x4284, "the bound compare changed"
+    assert rom.u16(0x080308BA) == 0xD201, "the bound branch changed"
+    assert rom.u16(0x080308BC) == 0xF002, "the bound call changed"
+    said.append(
+        "The byte at +0x1B3 is compared with the local at sp+0x3C and the code calls "
+        "0x080335CC when the local is smaller. So +0x1B3 is a count."
+    )
+
+    # The +0x1A4 value indexes a pointer array at r10 + 0x150.
+    assert rom.u16(0x080308C4) == 0x08A9, "the index mask changed"
+    assert rom.u16(0x080308C8) == 0x20A8, "the pointer array offset changed"
+    assert rom.u16(0x080308CA) == 0x0040, "the offset shift changed"
+    assert rom.u16(0x080308D0) == 0x6800, "the pointer load changed"
+    said.append(
+        "The value of +0x1A4, with its low two bits cleared, indexes a pointer array at "
+        "r10 + 0x150. A second pointer sits at r10 + 0x158. So the record holds two "
+        "pointers to per-value data."
+    )
+
     # The five phase helpers share one exit, and the input phase reads two bytes.
     assert rom.u16(EXIT) == 0x9810, "the shared exit changed"
     assert rom.u16(PHASE_SETUP) == 0x2000, "the setup helper changed"
@@ -462,7 +483,15 @@ def build():
     add("## 11. The entry walk")
     add("")
     add("The battle update reads one record: r7 is set to 0 and never changes, and no branch goes back.")
-    add("So the 0xD2 shifted by one is the field offset 0x1A4, not a count. It reads")
+    add("So the 0xD2 shifted by one is the field offset 0x1A4, not a count.")
+    add("")
+    add("The byte at +0x1B3 is compared with the local at sp+0x3C and the code calls 0x080335CC")
+    add("when the local is smaller, so +0x1B3 is a count.")
+    add("")
+    add("The value of +0x1A4, with its low two bits cleared, indexes a pointer array at")
+    add("r10 + 0x150. A second pointer sits at r10 + 0x158.")
+    add("")
+    add("It reads")
     add("three bytes at the offsets below, and tests two of them as a two bit field by")
     add("shifting left by 30 and keeping the top bit.")
     add("")
