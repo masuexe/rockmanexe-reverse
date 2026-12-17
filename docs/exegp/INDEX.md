@@ -71,6 +71,8 @@ Target ROM:
      stride `0x20`, eight halfwords ever used, reached by base plus offset
    - [notes/cards.md](notes/cards.md) — The 148-record table at `0x081EEA1A`: two separate ascending columns
      (`+0x16` and `+0x1A`), and why neither is a text id
+   - [notes/text-archive.md](notes/text-archive.md) — The text archive at `0x08140000`: 3601 zero-terminated
+     strings whose 16-bit codes are byte-swapped, and the lottery string that proves it
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -91,5 +93,5 @@ notes/exclusions.md, `python3 scripts/exegp_curve.py` for notes/curve.md, `pytho
 notes/sample-bank.md, `python3 scripts/exegp_alphabet.py` for notes/alphabet.md, `python3 scripts/exegp_chunks.py` for
 notes/chunk-directory.md, `python3 scripts/exegp_state6.py` for notes/state6.md, `python3 scripts/exegp_savefile.py` for
 notes/savefile.md, `python3 scripts/exegp_textcalls.py` for notes/text-calls.md, `python3 scripts/exegp_e1e.py` for
-notes/e1e-table.md, `python3 scripts/exegp_cards.py` for notes/cards.md, and
-`python3 scripts/exegp_extract.py` for extract-map.md.
+notes/e1e-table.md, `python3 scripts/exegp_cards.py` for notes/cards.md, `python3 scripts/exegp_archive.py` for
+notes/text-archive.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
