@@ -93,6 +93,21 @@ both wait. That is why state 8 sub-state 3 stays at `8,3,1,0`.
 
 - **What clears `0x02004F80 + 1`.** Not found. Nine literal loads of the struct were read;
   none stores to `+ 1`, so the writer uses a different base or an indexed store.
+## 14. A 28-byte record table at 0x1324
+The save holds a table of 27 records of 28 bytes, starting at `0x1324` and ending at `0x1618`.
+| Offset | Field |
+|---|---|
+| +0x00 | a small counter, 1 or 2 |
+| +0x01 | 1 |
+| +0x04 | a halfword that steps down as the records go on: `0xCD37` for the first, `0xC832` for the last |
+| +0x07 | 12 bytes of payload |
+| +0x12 | the fixed six bytes `64 00 70 00 71 00` |
+| +0x18 | a halfword index that descends from 0x6F to 0x02 |
+
+The index at `+0x18` descends strictly: `0x6F, 0x6E, 0x6D, ... 0x03, 0x02`.
+The payload is 12 bytes of small values, so a record looks like a slot with an id and a short
+value list. What the records mean was not decoded.
+
 ## 13. The save is two identical 16 KiB banks
 
 The 32768-byte file is two 16384-byte banks. **The two are byte-identical.**

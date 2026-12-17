@@ -56,6 +56,13 @@ def scan(path: str) -> None:
     print("signature", d[:6])
     print("header", [hex(x) for x in struct.unpack_from("<6I", d, 6)])
     print("first record", struct.unpack_from("<II4B", d, 0x28))
+    print("banks identical", d[:0x4000] == d[0x4000:0x8000])
+    SEP = bytes([0x64, 0x00, 0x70, 0x00, 0x71, 0x00])
+    start, n = 0x1324, 0
+    while d[start + 28 * n:start + 28 * n + 0x12] != b"\xff" * 0x12 and \
+            d[start + 28 * n + 0x12:start + 28 * n + 0x18] == SEP:
+        n += 1
+    print("28-byte records at 0x1324:", n, "ending at 0x%X" % (start + 28 * n))
 
 
 def build() -> str:
@@ -155,7 +162,24 @@ def build() -> str:
         "",
         "- **What clears `0x02004F80 + 1`.** Not found. Nine literal loads of the struct were read;",
         "  none stores to `+ 1`, so the writer uses a different base or an indexed store.",
-        "## 13. The save is two identical 16 KiB banks",
+        "## 14. A 28-byte record table at 0x1324"
+        "",
+        "The save holds a table of 27 records of 28 bytes, starting at `0x1324` and ending at `0x1618`."
+        "",
+        "| Offset | Field |",
+        "|---|---|",
+        "| +0x00 | a small counter, 1 or 2 |",
+        "| +0x01 | 1 |",
+        "| +0x04 | a halfword that steps down as the records go on: `0xCD37` for the first, `0xC832` for the last |",
+        "| +0x07 | 12 bytes of payload |",
+        "| +0x12 | the fixed six bytes `64 00 70 00 71 00` |",
+        "| +0x18 | a halfword index that descends from 0x6F to 0x02 |",
+        "",
+        "The index at `+0x18` descends strictly: `0x6F, 0x6E, 0x6D, ... 0x03, 0x02`."
+        "",
+        "The payload is 12 bytes of small values, so a record looks like a slot with an id and a short",
+        "value list. What the records mean was not decoded.",
+        "",        "## 13. The save is two identical 16 KiB banks",
         "",
         "The 32768-byte file is two 16384-byte banks. **The two are byte-identical.**",
         "",
