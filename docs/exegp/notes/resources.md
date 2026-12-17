@@ -41,8 +41,6 @@ word runs `0x02ED`, `0x06F4`, `0x06F5` and then zero. That pattern does not deco
 records carry a small id, a type byte of 3, and one or two small parameters. They look like script or
 event records, not chips.
 
-## 4. What this does not read
-
 ## 4. The table has no reference
 
 The table has **no reference anywhere in the ROM**. No literal holds `0x081CC334` or `0x081CC335`, and no
@@ -58,4 +56,3 @@ reference to either finds nothing. The search method was wrong, not the observat
   followed, so which region holds chips, which navis and which text was not determined.
 - **The 14 code entries.** They are routines the descriptor list names; their bodies were not read.
 - **The chip table.** It is still unfound. This table narrows where it can be, to the four regions above.
-
