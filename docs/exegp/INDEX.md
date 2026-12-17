@@ -90,6 +90,8 @@ Target ROM:
      `0x02003670`: 111 references, and the field offsets named beside them
    - [notes/asset-records.md](notes/asset-records.md) — The 200 records of the `0x0805` asset block: 49
      u16 index lists and 151 single values
+   - [notes/text-render.md](notes/text-render.md) — How a text id selects a string: a one byte id scaled
+     by four into the two parallel tables, and the staging buffer `0x03002420`
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -116,7 +118,8 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_deck.py` for notes/program-deck.md,
 `python3 scripts/exegp_chipfx.py --check` for notes/chip-effects.md,
 `python3 scripts/exegp_battle.py` for notes/battle-state.md,
-`python3 scripts/exegp_assets.py` for notes/asset-records.md, and
+`python3 scripts/exegp_assets.py` for notes/asset-records.md,
+`python3 scripts/exegp_textrender.py` for notes/text-render.md, and
 `python3 scripts/exegp_extract.py` for extract-map.md.
 `python3 scripts/exegp_tables.py --check` asserts the links between the chip tables recorded in
 chips.md.
