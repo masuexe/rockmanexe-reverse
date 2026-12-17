@@ -59,7 +59,23 @@ call sites; they are collected here because a stage layout has to set the same b
 
 `0x0800CF28` holds the two words that `0x0800A708` tests a panel against.
 
-## 4. What this does not read
+## 5. The battle SFX ids the notes already record
+
+These ids are recorded at their call sites in `notes/controller3-battle.md` and
+`notes/tactics-menu.md`. They are collected here so an extractor has one list.
+
+| SFX | Meaning |
+|---|---|
+| `0x69` | refused: the gauge flash on a failed chip use, and the tactics refused sound |
+| `0x7A` | the tactics window opens |
+| `0x7D` | a tactics menu move |
+| `0x7F` | a tactics menu cancel |
+| `0x80` | a tactics menu confirm |
+| `0x11B` | the chip info panel |
+| `0x1C2` | a chip use succeeds |
+| `0x1D2` | one step of the deck shuffle (5 steps) |
+
+## 6. What this does not read
 
 - **The panel layout and the initial obstacles.** The grid address is known (0x020386F0), but
   the table that fills it was not found. The grid address has only 7 dword literals, and a
