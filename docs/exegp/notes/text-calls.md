@@ -23,6 +23,15 @@ A chip name is not drawn by a literal text id. The id comes from data the call s
 searching the code for a literal chip-name id cannot find the chip table. That is why that route
 failed.
 
+## 3b. How one call site builds its id
+
+The routine at `0x08011D38` is one of the `ldrb` call sites. It reads a byte at `record + 0x7D`
+into `r1`, and when the low nibble of `record + 0x23` is nonzero it ORs `0x100` into the same
+register. So the id is a **group byte plus a flag bit**, not a literal.
+
+That is the shape a chip-name id must have: the record holds the group and the index, and the
+flag chooses one of two groups. A search for a literal id cannot see this.
+
 ## 4. What this does not read
 
 - **Which data supplies the id.** Not traced.
