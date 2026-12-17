@@ -153,7 +153,56 @@ template and calls `0x08008434`.
 The template constants are `0`, `50`, `0` and `0xB000`. The `50` and the `0xB000` are
 stored as stack words before the call, so they are two of the spawn parameters.
 
-## 9. What this does not give
+
+## 9. The phase dispatcher
+
+The battle update `0x0803082C` has one caller, `0x0802FBB2`, and that caller is
+entry 4 of a phase table. The dispatcher is at `0x0802FB5C`:
+
+```
+0802FB5C  ldrb r0, [r4, #2]   ; the phase byte
+0802FB5E  cmp  r0, #8
+0802FB60  bls  0x0802FB64
+0802FB62  b    0x0802FC88     ; out of range
+0802FB64  lsl  r0, r0, #2
+0802FB66  ldr  r1, [pc,#8]    ; 0x0802FB70
+0802FB68  add  r0, r0, r1
+0802FB6A  ldr  r0, [r0]
+0802FB6C  mov  pc, r0
+```
+
+| Phase | Entry |
+|---|---|
+| 0 | `0x0802FB74` |
+| 1 | `0x0802FC88` |
+| 2 | `0x0802FB98` |
+| 3 | `0x0802FBA0` |
+| 4 | `0x0802FBB0` |
+| 5 | `0x0802FC88` |
+| 6 | `0x0802FBB8` |
+| 7 | `0x0802FC38` |
+| 8 | `0x0802FBDC` |
+
+Phases 1 and 5 share `0x0802FC88`, which is also the out of range target, so that
+routine is a no-op or a wait. Phase 4 calls the battle update.
+
+## 10. The battle update
+
+`0x0803082C` saves five registers and allocates `0x50` bytes of stack. It reads the
+byte at `+0x03` of its argument and branches to one of five routines before the main
+body:
+
+| Byte +3 | Routine |
+|---|---|
+| 0 | `0x0803380A` |
+| 1 | `0x0803362E`, then `0x0803380A` |
+| 2 | `0x0803364C` |
+| 3 | `0x080336BA` |
+
+The main body then loops over `0xD2` (210) entries with a stride of `0x10`, and
+reaches the chip effect dispatcher `0x080309B0` for each.
+
+## 11. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
 - **The turn structure.** No three-path selection or branch probability was found.
