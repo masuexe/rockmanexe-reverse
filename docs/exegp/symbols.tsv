@@ -136,3 +136,5 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08006968	A89J	func	gSpawnObjectInner	r0	verified	docs/exegp/notes/battle-loop.md	Fills a spawn template and calls 0x08008434
 0x0804A080	A89J	func	gPlaySound	r0	verified	docs/exegp/notes/battle-loop.md	Wraps 0x08003030, which calls the M4A play routine 0x0804C3BC
 0x02004830	A89J	ram	gBattleSubState	+0x265 spawn guard	verified	docs/exegp/notes/battle-loop.md	The battle subsystem state block; +0x265 stops object spawning
+0x080309B0	A89J	func	gChipEffectDispatch	none	verified	docs/exegp/notes/chip-effects.md	Takes a byte id, subtracts 1, bounds it at 254 and tail jumps through 0x080309C4
+0x080309C4	A89J	table	gChipEffectTable	255 x ptr	verified	docs/exegp/notes/chip-effects.md	255 chip effect handlers; 94 distinct; out of range target 0x080335CC

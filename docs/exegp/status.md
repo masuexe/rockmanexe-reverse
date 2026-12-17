@@ -45,11 +45,12 @@ or `link-battle.md` exists.
 
 ## M2.4 The chip effect handlers
 
-Done: [notes/chip-effects.md](notes/chip-effects.md) records a 255-entry code pointer
-table at `0x080309C4` and the chip data field +14, a complete 0 to 173 range.
+Done: [notes/chip-effects.md](notes/chip-effects.md) records the dispatcher at
+`0x080309B0`, the 255-entry jump table at `0x080309C4`, and the chip data field +14, a
+complete 0 to 173 range. The 174 used ids reach 93 of the 94 handlers.
 
-Open: the table is a **lead**. No reader was found and no handler was named, so the
-coverage is not established.
+Open: the 93 handler bodies are not named, and the offset between the field +14 value
+and the dispatcher's id was not found.
 
 ## M2.5 Graphics, fonts, text and sound
 
