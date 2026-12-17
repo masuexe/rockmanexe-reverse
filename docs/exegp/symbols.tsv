@@ -164,3 +164,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802D450	A89J	table	gBattleStageState4Table	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry inner table of battle stage state 4
 0x0802FAC0	A89J	func	gBattleStageStep	r0	verified	docs/exegp/notes/battle-stage.md	Called by battle stage state 0; reads byte +3 as a sub state (0,1) and steps it
 0x08028F44	A89J	func	gBattleStageArrayInit	r0	verified	docs/exegp/notes/battle-stage.md	State 2 helper: initialises the 7 entry arrays (a pointer array, a word field, a byte array)
+0x0802D464	A89J	func	gBattleStageState4Sub0	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 0: increments the byte at +1
+0x0802D46A	A89J	func	gBattleStageState4Sub1	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 1: tests bit 0x08 of the byte at +6
+0x0802D498	A89J	func	gBattleStageState4Sub2	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 2: increments the byte at +1
+0x0802D4A6	A89J	func	gBattleStageState4Sub3	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 3: tests bit 0x08 of the byte at +6
+0x0802D4BC	A89J	func	gBattleStageState4Sub4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 4: tests bit 0x08 of the byte at +6

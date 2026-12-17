@@ -47,6 +47,11 @@ byte at +2.
 State 3 (0x08028A3D) is the input stage: it reads the button mask at 0x02002F50 (halfword
 at +4) and branches on the button bits. It also reads the byte at +2 (0 to 6), the byte
 at +0xB, and the halfword at +0x14, which it compares to 0x1000.
+
+State 4 (0x0802D439) is a 5 step sub sequence on the byte at +1, with the sub handlers
+0x0802D464, 0x0802D46A, 0x0802D498, 0x0802D4A6 and 0x0802D4BC. Each step either
+increments the byte at +1 or tests bit 0x08 of the byte at +6, and each returns when
+the byte at +2 is not zero.
 ## 3. Field offsets
 
 Beside the record literal the code names these field offsets: `+0` (the state),
