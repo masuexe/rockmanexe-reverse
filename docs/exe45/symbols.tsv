@@ -132,6 +132,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080155C8	BR4J	fn	TickOperationGaugeLevel	r5=HUD	verified	docs/exe45/notes/operation-gauge.md	Classifies HUD +0x24 and plays only the destination chime on a rise with flag 0x1E30 clear
 0x0801561C	BR4J	table	gOperationGaugeChimes	u16[3]	verified	docs/exe45/notes/operation-gauge.md	Sounds 0x1E2, 0x1E3 and 0x1E4 for Standard, Mega and full
 0x080157D8	BR4J	fn	TickController3Cursor	r5=HUD	verified	docs/exe45/notes/real-op-chip-bar.md	Advances phase modulo 6 every six eligible HUD ticks
+0x08015802	BR4J	fn	TickController3ShuffleNotice	r5=HUD	verified	docs/exe45/notes/real-op-chip-bar.md	Decrements HUD +0x32 and toggles the notice at multiples of 16
 0x080161B8	BR4J	fn	DrawOperationGauge	r5=HUD	verified	docs/exe45/notes/operation-gauge.md	Draws up to 128 pixels of fill and changes BG palette 9 whenever the level changes
 0x080163BC	BR4J	fn	DrawTacticsWaitLabel	-	verified	docs/exe45/notes/opening-banners.md	Displays the tactics wait label at (152, 32) at tick 0 and clears it at tick 32
 0x080163F4	BR4J	table	gTacticsWaitMap	u16[2][10]	verified	docs/exe45/notes/opening-banners.md	BG3 tile map for the Real Operation link wait label
@@ -144,8 +145,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08016E44	BR4J	fn	ShowOperationGaugeFrame	void	verified	docs/exe45/notes/operation-gauge.md	Selects the marked frame when flag 0x1E30 is clear and enables HUD bit 16
 0x08016EAA	BR4J	fn	ShowEmotionWindowBit	(void)	verified	docs/exe45/notes/controller3-battle.md	Skips setting HUD bit 0x10 (Emotion Window) whenever IsFlag0x1E30Clear() returns 1 (native EXE4.5 battles)
 0x08017064	BR4J	fn	ShowController3Frames	-	verified	docs/exe45/notes/real-op-chip-bar.md	Places the 30x2 frame map on BG3 and enables HUD bit 24
+0x08017098	BR4J	fn	DrawController3ShuffleNotice	void	verified	docs/exe45/notes/real-op-chip-bar.md	Maps the eight-cell shuffle notice above the middle chip on BG3 at (11,16)
 0x08017112	BR4J	fn	StartBattleBanner	r0=id,r1=number	verified	docs/exe45/notes/opening-banners.md	For ID zero and a nonzero number, selects 0x30 before indexing the banner table
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
+0x0801731E	BR4J	fn	StartController3ShuffleNotice	void	verified	docs/exe45/notes/real-op-chip-bar.md	Starts the 50-tick SHUFFLE! label from string 0x11 and enables HUD bit 26
 0x080174D0	BR4J	fn	ShowDamageNumber	r0=chip r1=damage r2=half	verified	docs/exe45/notes/chip-use.md	Clears bits 0x8000 and 0x4000, converts the rest, and copies the nibbles
 0x0801780E	BR4J	fn	StartOperationGauge	void	verified	docs/exe45/notes/operation-gauge.md	Loads two tile blocks and seeds HUD +0x24 to 0x1500 and both levels to 2 with flag 0x1E30 clear
 0x08017870	BR4J	fn	GaugeRefusedFlash	(void)->void	verified	docs/exe45/notes/real-op-hud.md	Copies 0xC0 bytes of tiles and 0x20 of palette, sets display bit 0x20000 and stores 0x3C at 0x02033C90 +0x0E
