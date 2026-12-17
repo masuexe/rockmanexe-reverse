@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""EXEGP (A89J) text: the glyph tables, the encoding lists and the renderer.
+"""EXEGP (A89J) text: the sample bank, the encoding lists and the strings.
 
 Reads the ROM rom_re resolves as exegp:A89J and writes:
 
   docs/exegp/notes/text.md
       the sample bank 0x08708280 (word-relative offsets; notes/sample-bank.md), the encoding table 0x08709A80
-      (absolute pointers to u16 code lists ended by 0xFE00), and the renderer 0x08002B20
+      (absolute pointers to u16 code lists ended by 0xFE00), and 0x08002B20, which has no caller
 
   python3 scripts/exegp_text.py            # write the document
   python3 scripts/exegp_text.py --check    # run the assertions alone
@@ -81,20 +81,19 @@ def check(rom: Rom) -> list:
         "the first glyph record's next two bytes changed"
     said.append(
         "The first glyph record is at 0x0870834C and starts 0x06 0x2F 0x2F 0x00, so the records are not raw "
-        "bitmaps: they carry a small header first. The renderer 0x08002B20 reads the record's second byte, which "
+        "bitmaps: they carry a small header first. 0x08002B20 reads the record's second byte, which "
         "is consistent with a length or a row count."
     )
 
-    # The renderer reads bytes +1 and +2 of the glyph record and computes +2 - +1 + 1: a column span.
+    # 0x08002B20 reads bytes +1 and +2 of the record and computes +2 - +1 + 1.
     assert rom.halfwords(0x08002B50, 8) == (0x682A, 0x7856, 0x7891, 0x1B88, 0x3001, 0x0400, 0x0C03, 0x692C), \
-        "the renderer no longer reads the glyph record's width bytes"
+        "0x08002B20 no longer reads the record width bytes"
     assert rom.u16(0x08002B56) == 0x1B88 and rom.u16(0x08002B58) == 0x3001, \
-        "the renderer no longer computes +2 - +1 + 1"
+        "0x08002B20 no longer computes +2 - +1 + 1"
     said.append(
-        "The glyph records are proportional: the renderer reads the record's byte +1 and byte +2 and computes "
-        "`+2 - +1 + 1`, which is the glyph's column span. The first record's bytes are 0x2F and 0x2F, so that "
-        "glyph is one column wide. A record is therefore a small header, a bitmap and a per-column table, and the "
-        "header carries the glyph's width in columns."
+        "0x08002B20 reads the record's byte +1 and byte +2 and computes `+2 - +1 + 1`. An earlier pass read "
+        "that as a glyph column span. notes/sample-bank.md shows the two bytes are a sample start and end "
+        "range: byte +1 is at most byte +2 in all 51 records, which a column span would not guarantee."
     )
 
     # The encoding table: absolute pointers to u16 code lists ended by 0xFE00.
@@ -125,16 +124,36 @@ def check(rom: Rom) -> list:
         "byte an entry within it." % ENTRIES
     )
 
+    # 0x08002B20 has no caller and no pointer reference anywhere in the ROM.
+    callers = 0
+    for x in range(BASE, BASE + len(d) - 4, 2):
+        h = rom.u16(x)
+        if not (0xF000 <= h < 0xF800 and rom.u16(x + 2) >= 0xE800):
+            continue
+        hi = h & 0x7FF
+        if hi & 0x400:
+            hi -= 0x800
+        if x + 4 + (hi << 12) + ((rom.u16(x + 2) & 0x7FF) << 1) == RENDERER:
+            callers += 1
+    assert callers == 0, "0x08002B20 now has %d callers" % callers
+    refs = [o for o in range(0, len(d) - 4, 4) if rom.u32(BASE + o) in (RENDERER, RENDERER | 1)]
+    assert refs == [], "0x08002B20 now has pointer references"
+    said.append(
+        "0x08002B20 has no caller and no pointer reference anywhere in the ROM. So it is not the "
+        "text renderer, and an earlier pass that called it one was wrong. What it does is "
+        "recorded; what calls it is unknown because nothing does."
+    )
+
     assert rom.halfwords(RENDERER, 10) == (0x0080, 0x4920, 0x1845, 0x4640, 0x0081, 0x481F, 0x180A, 0x6810,
                                            0x1880, 0x6028), "0x08002B20 changed"
     assert rom.u32(0x08002BA4) == RENDER_STATE, "the render state moved"
     assert rom.u32(0x08002BA8) == GLYPHS and rom.u32(0x08002BAC) == ENCODING, \
-        "the renderer no longer names the two tables"
+        "0x08002B20 no longer names the two tables"
     assert rom.bl_target(0x08002B44) == 0x08004238 and rom.bl_target(0x08002B4C) == 0x0800424C, \
-        "the renderer's two setup calls changed"
+        "0x08002B20 two setup calls changed"
     said.append(
-        "0x08002B20 is the renderer. It takes an index in r8, scales it by 4, and resolves two things from the "
-        "same slot: the glyph bitmap through 0x08708280 and a word through 0x08709A80. It stores both at "
+        "0x08002B20 takes an index in r8, scales it by 4, and resolves two things from the "
+        "same slot: a record through 0x08708280 and a word through 0x08709A80. It stores both at "
         "0x020030A0 + index*4, so 0x020030A0 is the render state. The two tables are parallel: the same index "
         "gives both a bitmap and a code list."
     )
@@ -148,19 +167,19 @@ def build(rom: Rom) -> str:
     add("")
     add("Generated from the ROM by `scripts/exegp_text.py`. Do not edit by hand.")
     add("")
-    add("The ROM draws its text from two parallel tables and one renderer. This document records them. It is what an")
+    add("The ROM holds two parallel tables and a routine that reads both. This document records them.")
     add("extractor needs to read a chip name, a navi name or a battle message.")
     add("")
 
     add("## 1. The sample bank")
     add("")
     add("`0x08708280` holds 51 word-relative offsets that ascend from 204 to 3738. Each is added to its own slot's")
-    add("address, so a glyph's bitmap is at `0x08708280 + 4*index + offset`.")
+    add("address, so a record is at `0x08708280 + 4*index + offset`.")
     add("")
     add("The first record is at `0x0870834C` and starts `06 2F 2F 00`. The records are therefore **not raw")
     add("bitmaps**: each carries a small header first.")
     add("")
-    add("The renderer reads the record's byte `+1` and byte `+2` and computes `+2 - +1 + 1`. An earlier pass")
+    add("0x08002B20 reads the record's byte `+1` and byte `+2` and computes `+2 - +1 + 1`. An earlier pass")
     add("read that as a glyph column span. `notes/sample-bank.md` shows the two bytes are a sample start and end")
     add("range: byte `+1` is at most byte `+2` in all 51 records, which a column span would not guarantee.")
     add("")
@@ -184,23 +203,23 @@ def build(rom: Rom) -> str:
     add("`notes/text-tables.md` records. The two must not be confused when walking either structure.")
     add("")
 
-    add("## 3. The renderer")
+    add("## 3. The routine that reads both tables")
     add("")
-    add("`0x08002B20` takes an index in r8, scales it by 4, and resolves two things from the same slot: the glyph")
-    add("bitmap through `0x08708280` and a word through `0x08709A80`. It stores both at `0x020030A0 + index*4`, so")
+    add("`0x08002B20` takes an index in r8, scales it by 4, and resolves two things from the same slot: a record")
+    add("through `0x08708280` and a word through `0x08709A80`. It stores both at `0x020030A0 + index*4`, so")
     add("`0x020030A0` is the render state.")
     add("")
-    add("The two tables are parallel: the same index gives both a bitmap and a code list. That is how the ROM pairs")
-    add("a character's picture with the code it stands for.")
+    add("The two tables are parallel: the same index gives both a record and a code list.")
+    add("The record is PCM sample data, so that pairing does not make a character.")
     add("")
 
     add("## 4. What this does not read")
     add("")
     add("- **Which encoding is which.** The tables are indexed 0 to 50, but which index is the Japanese page, which")
     add("  the Latin one and which the chip names was not mapped.")
-    add("- **The glyph record format.** The records carry a header before the bitmap; its fields were not decoded.")
-    add("- **The text table itself.** The encoding maps a code to a glyph. Where the chip, navi and message strings")
-    add("  live as sequences of those codes was not found.")
+    add("- **The sample record layout.** The records carry a header before the sample data; its fields were not decoded.")
+    add("- **The text table itself.** notes/alphabet.md records 48 terminated code runs; which string")
+    add("  is which was not named, and without a glyph table the codes cannot be read.")
     add("")
     return "\n".join(out) + "\n"
 
