@@ -274,6 +274,13 @@ def check(rom):
         "result record at 0x0200517C."
     )
 
+    cs = [a for a in range(0x08000000, 0x08060000, 2) if bl(a) == 0x0804AA08]
+    assert cs == [0x080306EC, 0x080336BA, 0x080340A8], "the settle caller set changed: %r" % cs
+    said.append(
+        "0x0804AA08 has three call sites: 0x080336BA (the settle phase) and 0x080306EC and "
+        "0x080340A8, which have the same shape."
+    )
+
     # The settle routine reads one byte of a core record, and that record has its own
     # nine-entry state machine.
     assert rom.u32(0x0804AA28) == CORE_RECORD, "the core record literal moved"
@@ -555,6 +562,9 @@ def build():
     add("Any other value clears bit 7 of the byte at `+0x06` with the mask `0x7F`, then reads")
     add("the result record at `0x0200517C`. The low bit of the result then selects a branch")
     add("that writes a nibble at `+0x198`.")
+    add("")
+    add("`0x0804AA08` has three call sites: `0x080336BA` (the settle phase), `0x080306EC` and")
+    add("`0x080340A8`. The last two have the same shape as the settle phase.")
     add("")
     add("So `0x0804AA08` produces the settle result and `0x0200517C` is where the record")
     add("lands. The two sentinels mean the settle did not produce a normal outcome.")
