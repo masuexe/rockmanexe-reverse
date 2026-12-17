@@ -97,7 +97,17 @@ subtraction of damage: `0x08047A6E` evaluates `(value * 8 - value) * 16 + 32`.
 So the health pool, if this ROM has one, is not a halfword that a plain subtract
 updates. The search is recorded here so a later pass does not repeat it.
 
-## 8. What this does not give
+## 8. Searches that did not find the formula
+
+A scan of every 25 byte window whose bytes are all 4 or less finds 4903 candidates. Such
+a scan cannot tell an element multiplier table from other small-value data, so no
+element table is established.
+
+The chip data field +4 equals the leading number of the chip description text for chip
+1 to 35. That number is likely the printed damage. See [chip-data.md](chip-data.md). No
+code was read that adds a multiplier to it.
+
+## 9. What this does not give
 
 - **The damage formula.** No subtraction from a health field was traced.
 - **The status list.** No table of status ids and durations was found.
