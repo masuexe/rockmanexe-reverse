@@ -269,3 +269,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08026944	A89J	func	gSavefileListEntry	none	verified	docs/exegp/notes/savefile.md	One of the six entries at 0x080268C4
 0x083B94D4	A89J	table	gTextListStart	-	verified	docs/exegp/notes/text-tables.md	The start of the list that entry 2 of the master text table points at
 0x02003230	A89J	ram	gTaskBlock2	-	verified	docs/exegp/notes/tasks.md	One of the task blocks cleared by the task init (also +0x0E gets 0xFF)
+0x08036990	A89J	func	gSubtractCaller1	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (reads the value from 0x082AA258)
+0x08036A92	A89J	func	gSubtractCaller2	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80
+0x0803930C	A89J	func	gSubtractCaller3	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
+0x0803B4F6	A89J	func	gSubtractCaller4	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
+0x081CC47C	A89J	table	gBattleObjectVtable	24 words	verified	docs/exegp/notes/objects.md	The battle object vtable: 8 methods by 3 variants at variant * 8 + method
+0x081D93DC	A89J	table	gChunkDirectory	none	verified	docs/exegp/notes/e1e-table.md	The chunk directory; holds a record with word 0 = 0x081E0000
+0x08457644	A89J	table	gTextGroup2Table	none	verified	docs/exegp/notes/text-groups.md	Text group table 2 third word
+0x0814D6F4	A89J	data	gTaskStateTrailingWord1	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
+0x0814DBA4	A89J	data	gTaskStateTrailingWord2	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
