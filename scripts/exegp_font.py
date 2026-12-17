@@ -54,16 +54,24 @@ def check(rom):
         "+ 1. Thirteen records have span 14 and eleven have span 3; the widest is 30."
     )
 
-    rows = []
+    # The size is exactly four bytes of header plus span * rows * two bytes per row,
+    # and the header type byte at +0 is that row count.
     for i in range(COUNT - 1):
-        size = starts[i + 1] - starts[i]
-        if spans[i]:
-            rows.append((size - 4) // (spans[i] * 2))
-    assert max(rows) <= 13, "a record is taller than a text font: %d" % max(rows)
-    assert min(rows) >= 2, "a record is shorter than a text font: %d" % min(rows)
+        at = starts[i]
+        span = rom.u8(at + 2) - rom.u8(at + 1) + 1
+        rows = rom.u8(at)
+        assert starts[i + 1] - at == 4 + span * 2 * rows, "record %d size formula" % i
     said.append(
-        "The body size divided by the span and by two gives 2 to 13 rows per record. A full "
-        "width Japanese glyph needs as many rows as columns, so these are a text font."
+        "Every record size is exactly 4 + span * rows * 2, and the header byte at +0 is that "
+        "row count. The formula holds for all 50 records that have a following record."
+    )
+
+    rows_all = [rom.u8(a) for a in starts]
+    assert max(rows_all) == 13, "the tallest record changed: %d" % max(rows_all)
+    assert min(rows_all) == 2, "the shortest record changed: %d" % min(rows_all)
+    said.append(
+        "The row counts run 2 to 13. A full width Japanese glyph needs as many rows as it "
+        "has columns, so these records hold a text font, not a CJK set."
     )
 
     for i in range(COUNT - 1):
@@ -110,15 +118,24 @@ def build():
     add("")
     add("| Offset | Meaning |")
     add("|---|---|")
-    add("| +0 | a type byte, 2 to 13 |")
+    add("| +0 | the row count, 2 to 13 |")
     add("| +1 | the first column |")
     add("| +2 | the last column |")
     add("| +3 | 0 in every record |")
     add("| +4 | the body |")
     add("")
     add("The renderer computes `span = byte +2 - byte +1 + 1`, multiplies the span by a row")
-    add("count, shifts left by one and adds 4. That is the distance to the next record, so")
-    add("the body is a bitmap of `rows` by `span` pixels at two bytes per row.")
+    add("count, shifts left by one and adds 4. That is exactly the distance to the next")
+    add("record, so the body is a bitmap of `rows` by `span` pixels at two bytes per row.")
+    add("")
+    add("The row count is the header byte at +0, which the earlier note read as a record")
+    add("type. So the size law is:")
+    add("")
+    add("```")
+    add("size = 4 + span * rows * 2")
+    add("```")
+    add("")
+    add("The law holds for all 50 records that have a following record.")
     add("")
     add("## 2. The spans and the rows")
     add("")
