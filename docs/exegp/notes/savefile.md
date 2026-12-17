@@ -100,13 +100,22 @@ The save holds a table of 27 records of 28 bytes, starting at `0x1324` and endin
 | +0x00 | a small counter, 1 or 2 |
 | +0x01 | 1 |
 | +0x04 | a halfword that steps down as the records go on: `0xCD37` for the first, `0xC832` for the last |
-| +0x07 | 12 bytes of payload |
+| +0x06 | 0 |
+| +0x07 | 11 bytes of payload |
 | +0x12 | the fixed six bytes `64 00 70 00 71 00` |
 | +0x18 | a halfword index that descends from 0x6F to 0x02 |
+| +0x1A | the constant halfword 0x8000 |
 
 The index at `+0x18` descends strictly: `0x6F, 0x6E, 0x6D, ... 0x03, 0x02`.
-The payload is 12 bytes of small values, so a record looks like a slot with an id and a short
-value list. What the records mean was not decoded.
+The payload is **not** a list of value bytes. Columns 5 to 8 are mirror images of each other:
+record 0 has `78 43 43 6C` and record 3 has `68 5C 5C 68`; record 4 has `3D 5C 5C 3D`. A mirror
+pair like that is a bitmap, not a value list.
+
+The payload bytes are also **not** text codes: tested against the 75 encoding codes, only 1 of
+27 records has three or more valid pairs.
+
+So a record looks like a small header, an 11-byte bitmap or pattern, and an id. What the
+records mean was not decoded.
 
 ## 13. The save is two identical 16 KiB banks
 
