@@ -49,7 +49,20 @@ top 4, while these values use the middle bits too.
 So the block holds two kinds of record, and the 11 large lists are probably raw
 graphics rather than indices.
 
-## 4. What this does not give
+## 4. How the records are reached
+
+The table at `0x081C9E40` is the only general route to the block: the 200 pointers
+are consecutive, and 174 of the records are named nowhere else.
+
+The other 26 records are also loaded as a literal by code in `0x08005BF0` to
+`0x08005E48`. That code passes the pointer on the stack beside the constants 110 and
+11, so the records are arguments to a drawing call rather than a table read.
+
+The header at `0x081C9E38` holds `0x12`, `0x24`, `0x38` and 0, that is 18, 36, 56.
+The three values ascend but do not sum to 200, so they are not a partition of the
+200 records.
+
+## 5. What this does not give
 
 - **Which asset a record is.** No record names a sprite, a palette or a tilemap.
 - **The list meaning.** The indices are recorded; what they index is not.
