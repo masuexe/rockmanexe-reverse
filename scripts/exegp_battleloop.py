@@ -38,6 +38,13 @@ PHASE_TABLE = 0x0802FB70
 PHASE_ENTRIES = (0x0802FB74, 0x0802FC88, 0x0802FB98, 0x0802FBA0, 0x0802FBB0,
                  0x0802FC88, 0x0802FBB8, 0x0802FC38, 0x0802FBDC)
 BATTLE_UPDATE = 0x0803082C
+EXIT = 0x0803380A
+PHASE_SETUP = 0x0803362E
+PHASE_INPUT = 0x0803364C
+PHASE_3 = 0x080336BA
+PLAYER_SELECT = 0x0804A0F8
+INPUT_LO = 0x19C
+INPUT_HI = 0x1A0
 
 # The state 12 sub-table, entry by entry.
 STATE_ROUTINES = (0x08035B5D, 0x08035B91, 0x08035BAD, 0x08035C01, 0x08035C5D,
@@ -195,6 +202,20 @@ def check(rom):
         "The battle update walks 210 entries at a stride of 16 bytes. For each entry it reads "
         "the bytes at +0x1A4, +0x1A8 and +0x1B3, and tests two of them as bit 31 of a left "
         "shift by 30, which is a two bit field."
+    )
+
+    # The five phase helpers share one exit, and the input phase reads two bytes.
+    assert rom.u16(EXIT) == 0x9810, "the shared exit changed"
+    assert rom.u16(PHASE_SETUP) == 0x2000, "the setup helper changed"
+    assert rom.u16(PHASE_INPUT) == 0x2400, "the input helper changed"
+    assert rom.u16(0x0803365A) == 0x20CE, "the input low byte constant changed"
+    assert rom.u16(0x08033660) == 0x20D0, "the input high byte constant changed"
+    assert rom.u16(0x08033668) == 0x200F, "the low nibble mask changed"
+    assert rom.u16(0x08033672) == 0x20F0, "the high nibble mask changed"
+    said.append(
+        "The five phase helpers all return through 0x0803380A. The input helper reads the "
+        "byte at +0x19C or +0x1A0 depending on 0x0804A0F8, takes the low nibble and the high "
+        "nibble separately, then clears both bytes."
     )
     return said
 
@@ -399,7 +420,34 @@ def build():
     add("loop index and the field offsets are measured from different bases. The note records")
     add("both numbers and does not claim a single record layout.")
     add("")
-    add("## 12. What this does not give")
+    add("")
+    add("## 12. The phase helpers")
+    add("")
+    add("All five helpers return through one exit at `0x0803380A`, which reloads `0x50` bytes of")
+    add("stack and restores the five registers. So the update is a switch whose branches share")
+    add("one tail.")
+    add("")
+    add("### The input phase")
+    add("")
+    add("`0x0803364C` is the input helper. It calls `0x0804A0F8` and reads a byte from `+0x19C`")
+    add("when the call returns zero, or from `+0x1A0` when it does not. So `0x0804A0F8`")
+    add("selects which player the input belongs to, and the two bytes hold one player each.")
+    add("")
+    add("The helper then splits the byte into its two nibbles:")
+    add("")
+    add("| Test | Mask | Result |")
+    add("|---|---|---|")
+    add("| low nibble equals 1 | `0x0F` | sets a local flag |")
+    add("| high nibble equals `0x10` | `0xF0` | sets a second local flag |")
+    add("")
+    add("It then clears both bytes, so an input is consumed once per update.")
+    add("")
+    add("### The setup phase")
+    add("")
+    add("`0x0803362E` calls `0x0800E7FC(0)` and, when that returns anything other than 1,")
+    add("writes `3` to the phase byte at `+0x02` and copies the saved phase into `+0x03`.")
+    add("")
+    add("## 13. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")
