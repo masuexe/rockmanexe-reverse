@@ -77,8 +77,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020690D0	B6XJ	fn	HudClearHpBox	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Disables HUD bit 0x80 and clears 6x2 HP box at BG3 (1,0)
 0x0206918C	B6XJ	fn	DrawCustomGauge	(r5=HUD)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws the full row from 0x3F80, incrementing HUD +6 before the 7/9 tick split
 0x0206A740	B6XJ	fn	Banner_Display	(u8 id,u8 arg0,u8 arg1)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Displays HUD banner; IDs 6/7 = NumberMan DieBomb banner for side 0/1
-0x0206A76C	B6XJ	fn	Banner_Poll	(u8 id)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Keeps active banner (including NumberMan DieBomb) displayed
+0x0206A774	B6XJ	fn	Banner_Poll	(u8 id)->u32	verified	docs/oss/notes/link-and-display.md	[OV0] Keeps active banner (including NumberMan DieBomb) displayed
 0x0206A7A0	B6XJ	fn	Banner_Hide	(u8 id)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Immediately clears banner active state ([slot+4]=0)
+0x0206A7EC	B6XJ	fn	Banner_StepStandard	(BannerSlot* r5)->u32	verified	docs/oss/notes/link-and-display.md	Dispatches slots 0..3 and 12 through 0x020829E8 by phase at slot+0 [OV0]
 0x0206AB38	B6XJ	fn	Banner_DieBombDraw	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Formats BattleMenuStrings[143] (DieBomb) and [140] (var0 x var1 = var2) via ObjTextFont
 0x0206AD48	B6XJ	fn	HudDrawTimedPaCountdown	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws Zeta/Omega PA name and SS:FF clock at OAM_Y=0x20 centered in caster's 120px half
 0x0206AEE4	B6XJ	fn	HudDrawQueuedPaUses	(Object* r5)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Draws Beta/Sigma PA name and remaining-uses digit at OAM_Y=0x20 centered in caster's 120px half
@@ -167,7 +168,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0207D12C	B6XJ	table	HudHpBoxMap	u16[12]	verified	docs/oss/notes/link-and-display.md	[OV0] 6x2 BG3 tilemap for player HP box stamped at (1,0)
 0x0207D154	B6XJ	table	CustomGaugeFullRows	u16[2][16]	verified	docs/oss/notes/link-and-display.md	[OV0] Two complete gauge rows including the four center L or R cells
 0x0207D1FC	B6XJ	table	gAttackJumpTable	void*[98]	verified	docs/oss/rom-map.md	[OV0] Pool 2 Attack jump table ([0]=0x021A8521 in OV9/OV8)
-0x020829F8	B6XJ	table	BannerHoldDurations	u8[16]	verified	docs/oss/notes/link-and-display.md	[OV0] Per-banner hold ticks (60f for slots 0..5 and 12 FINAL MATCH; 0xFF indefinite)
+0x020829E8	B6XJ	table	BannerStandardPhases	fn*[4]	verified	docs/oss/notes/link-and-display.md	[OV0] Init, entry with countdown, exit and cleanup for standard banners
+0x020829F8	B6XJ	table	BannerHoldDurations	u8[16]	verified	docs/oss/notes/link-and-display.md	[OV0] Initial countdowns (60 ticks including entry for BATTLE START! and FINAL MATCH)
 0x02082A08	B6XJ	table	BannerSlideInScales	u8[10]	verified	docs/oss/notes/link-and-display.md	[OV0] Banner zoom-in + bounce scale table [64,48,32,16,14,12,12,14,16,0xFF]
 0x02082A14	B6XJ	table	BannerSlideOutScales	u8[9]	verified	docs/oss/notes/link-and-display.md	[OV0] Banner bounce + zoom-out scale table [14,12,12,14,16,32,48,64,0xFF]
 0x02082B1C	B6XJ	table	StageFieldTiles	DmaDesc[18]*12B	verified	docs/oss/notes/link-and-display.md	[OV0] Stage field tile DMA descriptors referencing OV239..246 at 0x022B49E0

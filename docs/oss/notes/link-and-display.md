@@ -20,7 +20,20 @@ The state transition determines the outcome.
    - Calls `0x0206EEC6(side)` to despawn the per-side summon at `NaviData+0x50` and `0x02068EAC` to despawn all four placed-object slots at `[r10+0x74]` (RockCube, IceCube, Mine), marking each with `[obj+5]=1, [obj+0]|=4`.
    - Fills six bytes at `gBattleState+0x78` and `NaviData+0x6A` with `0xFF` (empty chip hand). Panels and armor element (`obj+0x1A`) are left unchanged.
 5. `0x0206ED54` runs each tick in `Act00` and forces Attack (`+0x09`), Rapid (`+0x0A`) and Charge (`+0x0B`) to `5` under flag `0x32` or story flag `0x26` (EXE1 MegaMan: `ShotPow=6`, `Rapid=2f`, `Charge=655/f`; SS MegaMan: `ShotPow=6`, `Rapid=5f`, `Charge=2184/f`). In `Act00_HitHandlers[0]` (`0x0206EB08`), normal hits without status/knockback/IronBody check `final_damage < 10` at `0x0206EB74` (skipping both flinch and mercy flash when `< 10`); hits `>= 10` check `NaviData+0x0B == 5` at `0x0206EB78`, suppressing flinch while still granting 78-frame mercy flash (`0x4E`).
-6. After a 30-tick timer (`0x1E`), `0x0206D018` displays banner `0x0C` (`FINAL MATCH`, `0x022A9CB4`, 60-tick duration) and requests sound `0x118` (280). Once the banner finishes, `0x0206D03C` starts the undim fade (`0x0B`, speed `4`), and `0x0206D068` writes `8` back to `+2` at `0x0206D082` (entering `StartTurn` at `0x0206CB34`, which skips gauge/chip-HUD setup, waits 30 ticks, displays `BATTLE START!` banner `0x00`, and resumes fighting in state `0x0C`). No result code is set by the turn transition.
+6. After a 30-tick timer (`0x1E`), `0x0206D018` displays banner `0x0C` (`FINAL MATCH`, `0x022A9CB4`, 60 ticks including entry, then 8 exit ticks) and requests sound `0x118` (280). Once the banner finishes, `0x0206D03C` starts the undim fade (`0x0B`, speed `4`), and `0x0206D068` writes `8` back to `+2` at `0x0206D082` (entering `StartTurn` at `0x0206CB34`, which skips gauge/chip-HUD setup, waits 30 ticks, displays `BATTLE START!` banner `0x00`, and resumes fighting in state `0x0C`). No result code is set by the turn transition.
+
+### FINAL MATCH and BATTLE START! timing
+
+Verified on B6XJ revision 0, 2026-12-17 (OV0). Both banners draw for **68 ticks each** when polled continuously. The 60-tick countdown includes the entry animation.
+
+| Phase | Polls after display | Behavior |
+| --- | --- | --- |
+| Init | 1 | `0x0206A7FC` copies `0x020829F8[id]` into `slot+7` and zeroes the scale index at `slot+6`. |
+| Entry and hold | 2–61 | `0x0206A820` draws using `0x02082A08` and decrements the countdown on each call at `0x0206A834`. The first 9 draws traverse the scale table. The next 51 repeat its final scale. |
+| Exit | 62–69 | `0x0206A850` draws all 8 scales at `0x02082A14`. The scale helper at `0x0206A884` checks the next byte for `0xFF` and still draws the current one. |
+| Cleanup | 70 | `0x0206A86C` releases the affine slot, clears `slot+4` and returns zero. |
+
+`Banner_Display` loads the graphics via `0x02082880` and `0x0206A7BC`. The callers poll ID 12 at `0x0206D042` and ID 0 at `0x0206CB80`. Both call `0x0206A774` with the keep flag set internally. The table at `0x020828BC` sends both IDs to `0x0206A7EC`, which dispatches through `0x020829E8`. ID 3 (ADVANCE!) bypasses the decrement at `0x0206A830` while kept active.
 
 ### START in link battles
 
@@ -101,7 +114,7 @@ B6XJ rev 0, verified 2026-12-12 using OV0, OV210 and the first tutorial battle i
 ### Cut-in flash, banners, PA countdown, and DieBomb overlay
 
 - **Cut-in flash (`Eff00[0x32]`)**: Uses sprite `0x00DD` (`OV9 0x02299424`, anim `0`): 15 frames × 2 ticks = 30 ticks (matching the 30-tick `HAND_OVER` wait at `0x0206B164`).
-- **Battle banner scales**: `0x020829F8` holds per-banner hold durations (`60`f for slots `0..5, 12`); `0x02082A08` slide-in scale table `[64, 48, 32, 16, 14, 12, 12, 14, 16, 0xFF]` (4f zoom + 5f bounce) and `0x02082A14` slide-out `[14, 12, 12, 14, 16, 32, 48, 64, 0xFF]`. `Banner_Hide` (`0x0206A7A0`) clears `[slot+4] = 0` immediately on cut-in (`0x0206B11E`).
+- **Battle banner scales**: `0x020829F8` stores initial countdowns (`60`f for slots `0..5, 12`); `0x02082A08` slide-in scale table `[64, 48, 32, 16, 14, 12, 12, 14, 16, 0xFF]` (4f zoom + 5f bounce) and `0x02082A14` slide-out `[14, 12, 12, 14, 16, 32, 48, 64, 0xFF]`. `Banner_Hide` (`0x0206A7A0`) clears `[slot+4] = 0` immediately on cut-in (`0x0206B11E`).
 - **PA countdown & uses**: `HudDrawTimedPaCountdown` (`0x0206AD48`) and `HudDrawQueuedPaUses` (`0x0206AEE4`) render at `OAM_Y = 0x20` (`32` px), centered in the caster's 120px half (`x0 = half + ((120 - total_w) >> 1)`).
 - **NumberMan DieBomb**: `Banner_Display(6 + side, mult, roll)` (`0x0206A740`) and `Banner_DieBombDraw` (`0x0206AB38`) display `"ダイボム"` (`BattleMenuStrings[143]`) and `"<mult> × <roll> = <total>"` (`BattleMenuStrings[140]`) for 90 ticks before detonation (`Atk28_NumbrDie @ 0x021AC820`).
 
