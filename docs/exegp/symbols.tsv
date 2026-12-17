@@ -147,3 +147,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082A3FC4	A89J	table	gChipRecordTable	249 x 20B	verified	docs/exegp/notes/program-deck.md	The 20-byte chip record table the deck lookup kind 3 indexes
 0x020070A4	A89J	ram	gDeckArrayPointer	ptr	verified	docs/exegp/notes/program-deck.md	Pointer to the deck array; plus 0x1B0 reaches the selected deck
 0x020070CC	A89J	ram	gSlotList	bytes	verified	docs/exegp/notes/program-deck.md	The slot byte list that deck lookup kind 4 reads, bounded at index 9
+0x08023F5C	A89J	func	gChipFieldLookupB	r0	verified	docs/exegp/notes/chip-records.md	Sibling typed accessor: kind 3 reads chip record byte +1; 46 call sites
+0x08024198	A89J	func	gChipNameIndexLookup	r0	verified	docs/exegp/notes/chip-records.md	Kind 3 reads the +0x10 halfword and indexes the name pointer array 0x082A6094
+0x08024214	A89J	func	gChipFieldLookupD	r0	verified	docs/exegp/notes/chip-records.md	Kind 3 reads chip record byte +0xF
+0x0802576C	A89J	func	gDeckByte1Getter	r0	verified	docs/exegp/notes/chip-records.md	ldrb r0,[r0,#1]; bx lr - the tail of the sibling accessor kind 1
