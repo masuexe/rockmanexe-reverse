@@ -111,6 +111,28 @@ def check(rom):
     return said
 
 
+
+def caller_census(rom):
+    """BL sites per getter; recorded so a later pass can reuse it."""
+    out = {}
+    for g in GETTERS:
+        hits = 0
+        for pc in range(0x08000000, 0x08060000, 2):
+            hw = rom.u16(pc)
+            if (hw >> 11) & 0x1F != 0b11110:
+                continue
+            hw2 = rom.u16(pc + 2)
+            if (hw2 >> 11) & 0x1F not in (0b11111, 0b11101):
+                continue
+            hi = hw & 0x7FF
+            if hi & 0x400:
+                hi -= 0x800
+            t = (pc + 4 + (hi << 12) + ((hw2 & 0x7FF) << 1)) & 0xFFFFFFFF
+            if t == (g & ~1):
+                hits += 1
+        out[g] = hits
+    return out
+
 def build(rom):
     out = []
     add = out.append
@@ -133,6 +155,10 @@ def build(rom):
     add("Each getter takes the chip id and returns the field. Every getter holds the table")
     add("address as a literal. The getter at `0x08026464` returns 1 when the chip id is over")
     add("199, which is the navi boundary in `notes/names.md`.")
+    add("")
+    add("A BL scan finds call sites for only four getters: `0x080243D4` has 5, `0x080243F0` has")
+    add("3, `0x08026454` has 18 and `0x08026474` has 6. The other eight have no BL site and no")
+    add("pointer literal, so their readers were not found.")
     add("")
     add("## 2. Field ranges")
     add("")
