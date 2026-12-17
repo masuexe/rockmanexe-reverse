@@ -78,6 +78,7 @@ battle code reaches the program deck through this one routine.
 | Chip record table | `0x082A3FC4` |
 | Chip record stride | 20 |
 | Slot 10 bytes | `0x020070CC` |
+| Call sites | 21, from `0x08023F3E` to `0x0804866E` |
 
 ## 6. The two deck records in the save file
 

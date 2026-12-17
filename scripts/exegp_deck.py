@@ -28,6 +28,11 @@ DECK_BASE_RAM = 0x020070A4
 CHIP_RECORD_TABLE = 0x082A3FC4
 SLOT10_RAM = 0x020070CC
 SLOT_BOUND_9 = 0x080240C0
+LOOKUP_CALLERS = (0x08023F3E, 0x0802E770, 0x080343FC, 0x080400CA, 0x08040202,
+                  0x080403BE, 0x0804079E, 0x0804113E, 0x08041152, 0x08041358,
+                  0x080413E4, 0x080413F4, 0x08041432, 0x0804171E, 0x080417A6,
+                  0x08042708, 0x08047700, 0x08047764, 0x08048648, 0x08048662,
+                  0x0804866E)
 
 # The helper functions, with the first halfword at each address.
 FUNCS = {
@@ -131,6 +136,29 @@ def check(rom):
         "the bytes at 0x020070CC + 2 + index and bounds the index at 9."
     )
 
+    # Twenty call sites use the lookup.
+    def bl(pc):
+        hw = rom.u16(pc)
+        if (hw >> 11) & 0x1F != 0b11110:
+            return None
+        hw2 = rom.u16(pc + 2)
+        if (hw2 >> 11) & 0x1F not in (0b11111, 0b11101):
+            return None
+        hi = hw & 0x7FF
+        if hi & 0x400:
+            hi -= 0x800
+        return (pc + 4 + (hi << 12) + ((hw2 & 0x7FF) << 1)) & 0xFFFFFFFF
+
+    seen = []
+    for pc in range(0x08000000, 0x08060000, 2):
+        if bl(pc) == LOOKUP:
+            seen.append(pc)
+    assert tuple(seen) == LOOKUP_CALLERS, "the caller set changed: %r" % (seen,)
+    said.append(
+        "The lookup has 21 call sites across the ROM, from 0x08023F3E to 0x0804866E, so "
+        "many subsystems read a deck or chip field through it."
+    )
+
     for address, want in CLASS_BONUS_TEXT.items():
         assert rom.u16(address) == want, "the class bonus text at 0x%08X moved" % address
     said.append(
@@ -222,6 +250,7 @@ def build(rom):
     add("| Chip record table | `0x082A3FC4` |")
     add("| Chip record stride | 20 |")
     add("| Slot 10 bytes | `0x020070CC` |")
+    add("| Call sites | 21, from `0x08023F3E` to `0x0804866E` |")
     add("")
     add("## 6. The two deck records in the save file")
     add("")
