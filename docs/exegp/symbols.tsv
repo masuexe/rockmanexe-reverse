@@ -76,6 +76,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081CC844	A89J	table	gTextMaster	201 x ptr	verified	docs/exegp/notes/text-tables.md	The master text table: one pointer a group, each at a list of string pointers
 0x081CD2A8	A89J	table	gRecords4	4-byte records	verified	docs/exegp/notes/objects.md	The 4-byte record table 0x08011A5C indexes; it holds records, not pointers
 0x081D3CC0	A89J	table	gRecords20	0x20-byte records	verified	docs/exegp/notes/objects.md	The 0x20-byte record table 0x08011A40 indexes
+0x081D939C	A89J	table	gBaseList55	55 x 0x20 bytes	verified	docs/exegp/notes/chunk-directory.md	55 ascending records whose word 0 is a multiple of 0x10000; purpose unknown
 0x081E0000	A89J	data	gRegionD	(resource)	verified	docs/exegp/notes/resources.md	The region holding the 0x20-stride record tables, named once as a base
 0x08265280	A89J	table	gTopTwoBitPointers	4 x ptr	verified	docs/exegp/notes/objects.md	The 4-entry pointer table 0x08011A74 indexes; the words are 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0
 0x082A0DE0	A89J	table	gTextIdMap	bytes	verified	docs/exegp/notes/dispatch.md	A byte map the dispatch routine 0 indexes by the record +0x11
