@@ -52,20 +52,41 @@ data field +6 is the getter at `0x08026454` (see [chip-data.md](chip-data.md)).
 `0x080255A0(deck, a, b)` returns 1 when the sum over slots 1 to 9 plus b, less a,
 is above the slot 0 value. That is the guard for a change of the deck.
 
-## 5. The two deck records in the save file
+## 5. The deck lookup the battle calls
+
+`0x0802400C` is the accessor the battle code uses to read a deck slot. It takes a
+key and an index:
+
+1. It bounds the index at 11, so the index is a slot number.
+2. It shifts the key right by 12 and dispatches on the result, which is 1 to 4.
+3. Case 1 reads the pointer at `0x020070A4`, adds `0x1B0` to reach the selected deck,
+   and calls the slot to chip lookup `0x08025494`.
+
+So the key carries a kind in its top nibble and the index names a slot, and the
+battle code reaches the program deck through this one routine.
+
+| Item | Value |
+|---|---|
+| Key shift | 12 |
+| Kinds | 1 to 4 |
+| Slot bound | 11 |
+| Deck pointer | `0x020070A4` |
+| Deck index offset | `0x1B0` |
+
+## 6. The two deck records in the save file
 
 The measured save file holds two deck records at 0x40C and 0x49C. They are 0x90
 bytes apart and follow the same layout as the RAM record: the 12 slot bytes are all
 0xFF, +0x0E is 160, +0x10 is 80, +0x01 is 200 and +0x00 is 50. All 30 entries are
 `00 ff 00 00`. The 80 at +0x10 is 20 plus three 20 MB class bonuses.
 
-## 6. What this does not give
+## 7. What this does not give
 
 - **A name for the 12 slots.** The rule that slot 0 is the navi slot is not proved.
 - **The branch topology.** No slot graph or connector table was found.
 - **The link encoding.** No byte layout for a deck in a link packet was found.
 
-## 7. The capacity wording in the text archive
+## 8. The capacity wording in the text archive
 
 Six class-up messages name a capacity bonus. They are text only; no table was found
 that holds these numbers.
