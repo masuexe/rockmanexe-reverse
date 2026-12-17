@@ -234,6 +234,18 @@ def check(rom: Rom) -> list:
         "from the random source directly."
     )
 
+    pat = bytes([0x28, 0x48, 0x00, 0x02])
+    lit = 0
+    j = rom.data.find(pat)
+    while j >= 0:
+        lit += 1
+        j = rom.data.find(pat, j + 1)
+    assert lit == 1, "the random state literal count changed: %d" % lit
+    said.append(
+        "The random state address 0x02004828 has one dword literal, at 0x080052C8, and it is not in "
+        "the battle code range."
+    )
+
     assert rom.halfwords(BG_INIT, 4) == (0xB570, 0xB082, 0x1C06, 0x1C0B), "0x0800C714 changed"
     said.append(
         "The battle code already recorded starts at 0x0800C714 (notes/battle-backgrounds.md). Everything this map "
@@ -373,7 +385,8 @@ def build(rom: Rom) -> str:
     add("- **The fourteen subsystem initialisers past their first instruction.** Only `0x0800063C` was read.")
     add("- **The random state's location and seeding.** The mixer is read; its state is not.")
     add("- **Where the battle code gets a random number.** The wrapper 0x08005294 has 40 call sites and")
-    add("  none is in the battle code range 0x0802F000 to 0x0804A000.")
+    add("  none is in the battle code range 0x0802F000 to 0x0804A000. The random state address 0x02004828")
+    add("  has one dword literal, at 0x080052C8, also outside that range.")
     add("- **The US release.** `A89E` was not at hand, so no address comparison is recorded.")
     add("- **The chip and navi tables.** A sweep of the ROM for a fixed-stride record table with a sequential id,")
     add("  for a run of MB-like byte values, for a pointer table of card art and for the text archives found no")
