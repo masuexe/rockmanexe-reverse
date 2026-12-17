@@ -1,6 +1,7 @@
 # EXEGP (A89J): chip effect handlers — first leads
 
 This is a lead note. The table below is not yet proved to be the chip effect dispatch.
+`scripts/exegp_chipfx.py --check` asserts the numbers in this note.
 
 ## 1. A 255-entry code pointer table at 0x080309C4
 
@@ -30,7 +31,12 @@ distinct values. That is the shape of an id column for a 174-entry table.
 No other chip data field is a complete range: +10 is 1 to 5, +11 is 0 to 6, +15 is 0 to
 9. So +14 is the only field that could index a table of effect ids.
 
-## 3. What is not proved
+## 3. Cross check
+
+`scripts/exegp_chipfx.py --check` asserts these three facts. The 174 used ids map to 93
+distinct handlers of the 94 in the table. No used id maps to the unused handler.
+
+## 4. What is not proved
 
 - **The link.** No code that reads 0x080309C4 was found. The one dword reference is the
   header word at 0x080309C0.
