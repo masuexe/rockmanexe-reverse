@@ -204,3 +204,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08009271	A89J	func	gSettingsHandler12	none	verified	docs/exegp/notes/battle-loop.md	Settings handler 1 and 2: writes record +0x1A from 0x081CB438 or 0x081CB43A
 0x0800932D	A89J	func	gSettingsHandler3	none	verified	docs/exegp/notes/battle-loop.md	Settings handler 3: the same flow as handler 0
 0x08025480	A89J	func	gDeckSetNavi	none	verified	docs/exegp/notes/program-deck.md	Writes a navi chip id (200 to 248) to +0x01 and a byte to +0x00
+0x0804AADC	A89J	func	gCoreBattleState0	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 0 handler
+0x0804AB52	A89J	func	gCoreBattleState16	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 1 and 6 handler
+0x0804AB66	A89J	func	gCoreBattleState27	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 2 and 7 handler
+0x0804AB88	A89J	func	gCoreBattleState3	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 3 handler
+0x0804ABF4	A89J	func	gCoreBattleState48	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 4 and 8 handler
+0x0804ABB0	A89J	func	gCoreBattleState5	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 5 handler
