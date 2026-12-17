@@ -67,6 +67,8 @@ Target ROM:
      at `0x28`, and the scene states measured with it loaded
    - [notes/text-calls.md](notes/text-calls.md) — The text-id call sites: one wrapper with 102 callers, only 26
      with a literal id, and none in a chip-name range
+   - [notes/e1e-table.md](notes/e1e-table.md) — The 453-record table at `0x081E0894`: contiguous ids 620 to 1072,
+     stride `0x20`, eight halfwords ever used, reached by base plus offset
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -86,5 +88,5 @@ notes/gate.md, `python3 scripts/exegp_watch.py` for notes/watchpoints.md, `pytho
 notes/exclusions.md, `python3 scripts/exegp_curve.py` for notes/curve.md, `python3 scripts/exegp_tiles.py` for notes/tile-map.md, `python3 scripts/exegp_samples.py` for
 notes/sample-bank.md, `python3 scripts/exegp_alphabet.py` for notes/alphabet.md, `python3 scripts/exegp_chunks.py` for
 notes/chunk-directory.md, `python3 scripts/exegp_state6.py` for notes/state6.md, `python3 scripts/exegp_savefile.py` for
-notes/savefile.md, `python3 scripts/exegp_textcalls.py` for notes/text-calls.md, and
-`python3 scripts/exegp_extract.py` for extract-map.md.
+notes/savefile.md, `python3 scripts/exegp_textcalls.py` for notes/text-calls.md, `python3 scripts/exegp_e1e.py` for
+notes/e1e-table.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
