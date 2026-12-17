@@ -6,6 +6,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02003250	A89J	ram	gFrameState	offset table at +0x414	verified	docs/exegp/rom-map.md	The frame state record; +0x414 holds the u16 offset list 0x081C7B9C
 0x02003670	A89J	ram	gBattleObjectState	+0x11AE a flag byte	verified	docs/exegp/notes/objects.md	The battle object state record; 0x0800C264 tests bit 0x04 of +0x11AE
 0x02004E40	A89J	ram	gSceneFlags	+0x04 the gate byte	verified	docs/exegp/notes/gate.md	Its byte +4 is tested for a zero low nibble by two routines; a polling drive read it as 0x00 (open)
+0x02004F80	A89J	ram	gFadeState	u8 x3	verified	docs/exegp/notes/savefile.md	+0 = (level<<7)|0x40, +1 = busy flag waited on for zero, +2 = 1 or 2; written by 0x08004E18 and 0x0800D150
 0x020070F0	A89J	ram	gSceneState	state at +0x00	verified	docs/exegp/notes/tasks.md	The scene record: +0x00 state, +0x10..+0x13 the four counters
 0x0200B7A8	A89J	ram	gState6Step	u8	verified	docs/exegp/notes/transitions.md	The step counter state 6 sub 1 advances from 0; it reached 2 in the drive
 0x03000400	A89J	ram	gIwramState	callbacks at +0x165 and +0x1AE	verified	docs/exegp/rom-map.md	The IWRAM state block the entry writes the two frame callbacks into
@@ -33,6 +34,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800453C	A89J	fn	FrameInit	r0=scene	verified	docs/exegp/rom-map.md	Stores the scene at 0x02003250 and 0x081C7B9C at +0x414
 0x08004560	A89J	fn	FrameSceneSetup	(void)	verified	docs/exegp/rom-map.md	Copies 0x200 bytes from 0x08055844 to 0x06007800+bank*0x1000 and 8 bytes to 0x03002420
 0x080045A0	A89J	fn	FrameTimerList	(void)	verified	docs/exegp/rom-map.md	Builds an 80-entry list at 0x02003250+0x410 from countdown 0x37E, stepping down by 2
+0x08004E00	A89J	fn	FadeStateEquals	r0=n -> bool	verified	docs/exegp/notes/savefile.md	Returns 1 when the byte at 0x02004F80 + 1 equals r0
+0x08004E18	A89J	fn	FadeSetup	r0=n	verified	docs/exegp/notes/savefile.md	Writes 0x02004F80 + 0 as (n<<7)|0x40 and +2 as 1 or 2
 0x08005294	A89J	fn	RandomHalfword	(void)->u16	verified	docs/exegp/extract-map.md	Reads the signed halfword at 0x02004828, multiplies by 0xB, adds the result of the signed divide 0x0804DA10 and returns the absolute value
 0x0800AF20	A89J	fn	SceneSetupA	r0=1, r1=0x85, r2=1	verified	docs/exegp/notes/gate.md	State 6 step 0 calls it; it tests the low nibble of 0x02004E44 at 0x0800AF3A
 0x0800B0E0	A89J	fn	State6Gate	(void)->bool	verified	docs/exegp/notes/transitions.md	Returns 1 only when the low nibble of 0x02004E44 is zero; state 6 step 2 waits on it
