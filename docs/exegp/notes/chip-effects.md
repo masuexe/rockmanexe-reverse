@@ -63,8 +63,8 @@ byte at +0x1B2 (section 4).
 ## 4. Where the dispatcher's byte comes from
 
 The byte the dispatcher reads is at `r10 + r8 + 0x1B2`: the code adds `0xD9` shifted by
-one after the base pointer and r8. The field sits in a record with high offsets, not a
-direct read of the chip data.
+one after the base pointer and r8. r8 is 0 at that site (r7 is set to 0), so the byte is
+0x0200B810 + 0x1B2. It is not a direct read of the chip data.
 
 Ninety four sites build that address. Only one reads the byte, and it is the dispatcher
 at `0x080309A2`. The other ninety three write it: ninety one of them write the constant
