@@ -68,8 +68,8 @@ call sites; they are collected here because a stage layout has to set the same b
 - **A computed grid base.** The neighbour addresses 0x02038690 and 0x020386A0 have 5 and 3
   literals, and all of them also decode as data. So the writer reaches the grid through a
   register, not through a literal.
-- **A second 0x20 stride.** The 5 \`lsl #5\` sites in the panel code range index two ROM tables
-  of 0x20 byte records, \`0x0871EADC\` and \`0x0871F3FC\`. Both hold u16 pairs that read as
+- **A second 0x20 stride.** The 5 `lsl #5` sites in the panel code range index two ROM tables
+  of 0x20 byte records, `0x0871EADC` and `0x0871F3FC`. Both hold u16 pairs that read as
   tile ids, so they are graphics records, not the panel grid.
 - **A random field pool.** `0x08064AE0` picks the background from the setup, not at random, so a random
   pool, if it exists, is decided before the battle.
