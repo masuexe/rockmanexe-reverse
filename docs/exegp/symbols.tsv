@@ -142,3 +142,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0803082C	A89J	func	gBattleUpdate	none	verified	docs/exegp/notes/battle-loop.md	The battle update: five registers, 0x50 stack bytes, loops 210 entries of stride 0x10
 0x0200BD20	A89J	ram	gCoreBattleRecord	+0x7E state +0xA1 result	verified	docs/exegp/notes/battle-loop.md	The core battle record: +0x7E is a nine-state machine, +0xA1 is the settle result
 0x0804AAB8	A89J	table	gCoreBattleStateTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nine-state table for the core battle record, indexed by +0x7E
+0x0804A9B4	A89J	func	gCoreBattleInit	none	verified	docs/exegp/notes/damage-and-status.md	Writes 300 to the halfword at 0x0200BD20 + 0xA2 and calls the state machine
