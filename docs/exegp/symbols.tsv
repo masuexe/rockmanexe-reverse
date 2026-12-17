@@ -246,3 +246,16 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080376AC	A89J	func	gSceneState17	none	verified	docs/exegp/notes/scene.md	Scene state 17 routine: dispatches on +0x01 through 0x082AB174
 0x0803AB84	A89J	func	gSceneState18	none	verified	docs/exegp/notes/scene.md	Scene state 18 routine: dispatches on +0x01 through 0x082AC6D0
 0x08028494	A89J	func	gSceneState19	none	verified	docs/exegp/notes/scene.md	Scene state 19 routine: reads +0x02 and branches, then indexes 0x082A8370 by +0x01
+0x0800B0B0	A89J	func	gState6GateCheck	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 1: gate & 0x8F == 0x80
+0x080468F0	A89J	func	gState6Switch2	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 2: 0x0800B0E0 gate low nibble zero then 0x02004E48
+0x0804691E	A89J	func	gState6Switch3	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 3 (not reached)
+0x08046930	A89J	func	gState6Switch4	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 4 (not reached)
+0x08046936	A89J	func	gState6Switch5	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 5: calls 0x0800B08C
+0x08046948	A89J	func	gState6Switch6	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 6: calls 0x0800B0C8 and reads 0x0200B7AA
+0x02004E48	A89J	ram	gState6SignedByte	byte	verified	docs/exegp/notes/state6.md	The signed byte the state 6 switch 2 branches on
+0x0804678C	A89J	func	gState6Step3	none	verified	docs/exegp/notes/state6.md	State 6 step 3: a switch on the switch byte (0 to 0x0804679A, 1 to 0x080467E8)
+0x08335118	A89J	table	gChipEffectTableEnd	-	verified	docs/exegp/notes/chip-effect-table.md	The end of the 174 record chip effect table
+0x08709F40	A89J	table	gTextTailTable	-	verified	docs/exegp/notes/text-tail.md	The encoding lists the text tables end with
+0x080368F4	A89J	func	gSceneSubStateHandler	none	verified	docs/exegp/notes/damage-and-status.md	One of the 13 scene sub state handlers (table 0x082AA4F0); calls the subtract routine
+0x02004F40	A89J	ram	gNextAnchorAfterSettings	-	verified	docs/exegp/notes/battle-loop.md	The next known anchor after the settings array
+0x083B96A4	A89J	table	gAlphabetTable	-	verified	docs/exegp/notes/alphabet.md	The alphabet/code list
