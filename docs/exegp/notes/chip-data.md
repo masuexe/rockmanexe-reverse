@@ -64,5 +64,14 @@ number, 121 equal the +4 field of chip id (record index + 1). The rest do not.
 
 - **Names for the fields.** Only +4 is tied to text. The other ten have no name yet.
 - **A cost column.** No field holds a plausible cost for every chip.
+## 6. A candidate rarity field
+
+The byte at `+0x0A` holds 1 to 5 for every chip. The first three chips read 1, 2 and 3:
+Cannon, HiCannon and M-Cannon. That matches a rarity star. It is a candidate only: no
+code was read that uses the value.
+
+The `+0x0A` getter at `0x08024330` has no direct BL caller and no pointer literal,
+so the path to its reader was not found.
+
 - **The comparison rule.** No table of element to element multipliers was found.
 
