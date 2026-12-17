@@ -30,16 +30,19 @@ Entry 0 is `0x08046848`, which calls `SceneSetupA(1, 0x85, 1)`. Entry 1 is `0x08
 calls `0x0800B0B0`. Entries 2 to 6 are `0x080468F0`, `0x0804691E`, `0x08046930`, `0x08046936`
 and `0x08046948`.
 
-## 4. What this does not read
+## 4. The switch chain measured
+
+Writing memory walked the switch byte 0x0200B7A9 from 0 to 2:
+
+| Switch | Handler | Condition | Action |
+|---|---|---|---|
+| 0 | 0x08046848 | SceneSetupA(1,0x85,1) returns nonzero (gate low nibble zero) | wrote gate 0x02004E44 = 0; switch became 1 |
+| 1 | 0x08046854 | 0x0800B0B0: gate & 0x8F == 0x80 | wrote gate 0x80; switch became 2 |
+| 2 | 0x080468F0 | 0x0800B0E0: gate low nibble zero | then branches on signed byte 0x02004E48: 0 to switch 3, else 5 |
+
+## 5. What this does not read
 
 - **Whether a normal game path reaches these states.** The writes are not a normal input path.
-- **Sub-state 2 step 2 beyond entry 0.** Not followed.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
-
-
-## 3. What this does not read
-
-- **Whether a normal game path reaches these states.** The writes are not a normal input path.
-- **Sub-state 2 step 2.** Not followed.
+- **Sub-state 2 step 2 past switch 2.** Not followed.
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 
