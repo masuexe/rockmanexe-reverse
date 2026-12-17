@@ -54,3 +54,20 @@ phase p at +0x36 modulo six. The combined animation repeats after 36 eligible ti
 | Top | (x+24,128) | 32 × 16 | 0x0876FD00 + 0x100*(p % 3) | 0x338 |
 | Left | (x,144) | 8 × 16 | 0x08770000 + 0x40*(p % 2) | 0x340 |
 | Right | (x+72,144) | 8 × 16 | Same as left, flipped horizontally | 0x340 |
+
+## Shuffle notice
+
+Verified on BR4J on 2026-12-16. The [shuffle update](real-op-hud.md#6-the-shuffle)
+at `0x08025314` hides the local slot cursor (HUD bit 25) on entry and restores it
+on completion. It leaves the three slots (bit 24) visible.
+
+The local call at `0x08025356` starts `0x0801731E`. This sets HUD halfword
+`0x02033C90 + 0x32` to 50. It renders string 0x11 of `0x08766060` (at
+`0x0876612A`, “SHUFFLE!”) with the regular font `0x08601738` to `0x06009700`.
+It enables HUD bit 26 and maps the text immediately. The handler at
+`0x08017098` maps eight 8 × 16 cells from `0x08017D0C` to BG3 at tile (11,16)
+with palette 13, covering pixels (88,128) through (151,143) above the middle slot.
+
+`0x08015802` decrements the notice timer. At 48 it shows the map again,
+at 32 it clears it, at 16 it shows it again, and at zero it disables the
+update and clears the map. The visible ranges are 50–33 and 16–1 inclusive.
