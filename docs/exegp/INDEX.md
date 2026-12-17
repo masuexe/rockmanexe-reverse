@@ -61,6 +61,8 @@ Target ROM:
      repetitive (20 of 48 have three or fewer distinct codes) so whether they are text is not established
    - [notes/chunk-directory.md](notes/chunk-directory.md) — An ascending 55-record base list at `0x081D939C`
      (stride `0x20`), purpose unknown
+   - [notes/state6.md](notes/state6.md) — Two state 6 gates passed by writing memory: the gate byte moves
+     sub-state 1 to 2, and `0x0200B7B2 == 0x8004` moves sub-state 2's counter
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -79,4 +81,5 @@ notes/state4.md, `python3 scripts/exegp_transitions.py` for notes/transitions.md
 notes/gate.md, `python3 scripts/exegp_watch.py` for notes/watchpoints.md, `python3 scripts/exegp_sfx.py` for notes/sfx.md, `python3 scripts/exegp_textuse.py` for notes/text-use.md, `python3 scripts/exegp_exclude.py` for
 notes/exclusions.md, `python3 scripts/exegp_curve.py` for notes/curve.md, `python3 scripts/exegp_tiles.py` for notes/tile-map.md, `python3 scripts/exegp_samples.py` for
 notes/sample-bank.md, `python3 scripts/exegp_alphabet.py` for notes/alphabet.md, `python3 scripts/exegp_chunks.py` for
-notes/chunk-directory.md, and `python3 scripts/exegp_extract.py` for extract-map.md.
+notes/chunk-directory.md, `python3 scripts/exegp_state6.py` for notes/state6.md, and
+`python3 scripts/exegp_extract.py` for extract-map.md.
