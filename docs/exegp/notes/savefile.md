@@ -107,6 +107,9 @@ The save holds a table of 27 records of 28 bytes, starting at `0x1324` and endin
 | +0x1A | the constant halfword 0x8000 |
 
 The index at `+0x18` descends strictly: `0x6F, 0x6E, 0x6D, ... 0x03, 0x02`.
+The tail at `+0x12` is three constant halfwords and then the index. Read as halfwords it is
+`100, 112, 113, index`, and the same three values appear in all 27 records.
+
 The payload is **not** text codes: against the 75 encoding codes, only 1 of 27 records has
 three or more valid pairs.
 
