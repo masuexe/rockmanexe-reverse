@@ -23,6 +23,12 @@ more valid codes, and **48 of them end in a terminator**.
 The second string interleaves two code ranges, so it is a real sequence and not a repeating
 artefact of the scan.
 
+## 2b. The chain from a group list
+
+The first sample string is reached from a group list: entry 19 of the 93-entry list at
+`0x083B9364` points at the record `0x083B96A0`, whose first word points at the codes at
+`0x083B96A4`. So that list is a text group and its entries are string records.
+
 ## 3. Where the check went wrong
 
 The first check tested only the word **immediately** after a run. A run can end a word early, so

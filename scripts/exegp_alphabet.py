@@ -113,6 +113,21 @@ def check(rom: Rom) -> list:
         "alphabet. That check was wrong: it tested only the word immediately after a run, and a run can "
         "end a word early. The correct check finds %d." % len(term)
     )
+    # The first sample string is reached from a group list: list entry -> record -> codes.
+    LIST = 0x083B9364
+    REC = 0x083B96A0
+    k = 0
+    while k < 200 and 0x08000000 <= rom.u32(LIST + 4 * k) < 0x09000000:
+        k += 1
+    assert k == 93, "the group list length changed: %d" % k
+    assert rom.u32(LIST + 4 * 19) == REC, "entry 19 no longer points at the record"
+    assert rom.u32(REC) == 0x083B96A4, "the record no longer points at the codes"
+    said.append(
+        "The first sample string is reached from a group list: entry 19 of the 93-entry list at "
+        "0x083B9364 points at the record 0x083B96A0, whose first word points at the codes at "
+        "0x083B96A4. So that list is a text group and its entries are string records."
+    )
+
     return said
 
 
@@ -144,7 +159,14 @@ def build(rom: Rom) -> str:
     add("The second string interleaves two code ranges, so it is a real sequence and not a repeating")
     add("artefact of the scan.")
     add("")
+    add("## 2b. The chain from a group list")
+    add("")
+    add("The first sample string is reached from a group list: entry 19 of the 93-entry list at")
+    add("`0x083B9364` points at the record `0x083B96A0`, whose first word points at the codes at")
+    add("`0x083B96A4`. So that list is a text group and its entries are string records.")
+    add("")
     add("## 3. Where the check went wrong")
+
     add("")
     add("The first check tested only the word **immediately** after a run. A run can end a word early, so")
     add("the terminator was often one word further on and the check missed it. Testing the word after the")
