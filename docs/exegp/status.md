@@ -26,6 +26,9 @@ Done:
 | Chip table overview | [chips.md](chips.md) |
 | Navi id range | [navis.md](navis.md) |
 
+The typed accessor at `0x0802400C` is also recorded: its key top nibble selects one of
+four kinds, and kind 3 indexes the 20-byte chip record table at `0x082A3FC4` directly.
+
 Open: the chip data fields other than +4 have no name, and no separate navi table was
 found.
 
