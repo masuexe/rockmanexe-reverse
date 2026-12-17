@@ -312,6 +312,13 @@ def build(rom):
     add("| `0x0815EA04` | S | ネットナビのプログラム容量 20MB |")
     add("| `0x0815EC32` | X | スロットインチップのさいだい容量 50MB |")
     add("")
+    add("## 9. The slot-in text")
+    add("")
+    add("The text archive says the program deck has two slot-in places. The text is at")
+    add("`0x080825B9`: it names 2かしょ and スロットインのチップ. This matches the free slot scan")
+    add("(1 to 9, then 10 and 11) and the capacity rule that reads the field +6 of slot 10 or")
+    add("11.")
+    add("")
     return "\n".join(out) + "\n"
 
 
