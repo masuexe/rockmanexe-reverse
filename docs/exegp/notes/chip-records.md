@@ -40,3 +40,10 @@ run is a coincidence of the first records.
 - **The kind 3 byte.** The accessor reads `+2+index`, but what those 12 bytes hold was
   not read.
 
+## 4. A sibling accessor
+
+A second typed accessor at `0x08023F5C` has the same four kinds and the same table,
+but its kind 3 reads the byte at `+1` with no index. It has 46 call sites, against 21
+for `0x0802400C`, so it is the more used of the two. A wrapper at `0x08023F34` tries
+`0x0802400C` first and falls back to the sibling, and has 10 call sites.
+

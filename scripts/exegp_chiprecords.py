@@ -19,6 +19,10 @@ COUNT = 249
 STRIDE = 20
 FIELD = 0x10
 TABLE_END = 0x082A5338
+SIBLING = 0x08023F5C
+SIBLING_KIND3 = 0x08023FDC
+SIBLING_CALLERS = 46
+SIBLING_WRAPPER_CALLERS = 10
 
 
 class Rom:
@@ -28,6 +32,9 @@ class Rom:
 
     def u16(self, at):
         return struct.unpack_from("<H", self.data, at - BASE)[0]
+
+    def u32(self, at):
+        return struct.unpack_from("<I", self.data, at - BASE)[0]
 
 
 def check(rom):
@@ -51,6 +58,43 @@ def check(rom):
     said.append(
         "The field holds 77 different values in the range 0 to 76, and the value 75 appears "
         "13 times. A field that repeats and stays below 77 is a small enum, not an id."
+    )
+
+    # A sibling accessor reads the same table but a different byte.
+    assert rom.u32(0x08023FF0) == TABLE, "the sibling table literal moved"
+    assert rom.u16(0x08023FEA) == 0x7840, "the sibling byte read changed"
+    assert rom.u16(SIBLING) == 0xB500, "the sibling entry changed"
+    said.append(
+        "A sibling accessor at 0x08023F5C has the same four kinds but reads a different "
+        "byte: its kind 3 reads the byte at +1 with no index, while 0x0802400C kind 3 "
+        "reads +2+index."
+    )
+
+    def bl(pc):
+        hw = rom.u16(pc)
+        if (hw >> 11) & 0x1F != 0b11110:
+            return None
+        hw2 = rom.u16(pc + 2)
+        if (hw2 >> 11) & 0x1F not in (0b11111, 0b11101):
+            return None
+        hi = hw & 0x7FF
+        if hi & 0x400:
+            hi -= 0x800
+        return (pc + 4 + (hi << 12) + ((hw2 & 0x7FF) << 1)) & 0xFFFFFFFF
+
+    sib = 0
+    wrap = 0
+    for pc in range(0x08000000, 0x08060000, 2):
+        t = bl(pc)
+        if t == SIBLING:
+            sib += 1
+        elif t == 0x08023F34:
+            wrap += 1
+    assert sib == SIBLING_CALLERS, "the sibling caller count changed: %d" % sib
+    assert wrap == SIBLING_WRAPPER_CALLERS, "the wrapper caller count changed: %d" % wrap
+    said.append(
+        "The sibling has %d call sites against 21 for 0x0802400C, so it is the more used "
+        "of the two. The wrapper at 0x08023F34 has %d call sites." % (sib, wrap)
     )
     return said
 
@@ -101,6 +145,13 @@ def build():
     add("- **The id column.** The table is indexed by position, and no field holds a unique id.")
     add("- **The kind 3 byte.** The accessor reads `+2+index`, but what those 12 bytes hold was")
     add("  not read.")
+    add("")
+    add("## 4. A sibling accessor")
+    add("")
+    add("A second typed accessor at `0x08023F5C` has the same four kinds and the same table,")
+    add("but its kind 3 reads the byte at `+1` with no index. It has 46 call sites, against 21")
+    add("for `0x0802400C`, so it is the more used of the two. A wrapper at `0x08023F34` tries")
+    add("`0x0802400C` first and falls back to the sibling, and has 10 call sites.")
     add("")
     return "\n".join(out) + "\n"
 
