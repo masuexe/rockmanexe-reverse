@@ -206,7 +206,15 @@ then reaches the chip effect dispatcher `0x080309B0`.
 ## 11. The entry walk
 
 The battle update reads one record: r7 is set to 0 and never changes, and no branch goes back.
-So the 0xD2 shifted by one is the field offset 0x1A4, not a count. It reads
+So the 0xD2 shifted by one is the field offset 0x1A4, not a count.
+
+The byte at +0x1B3 is compared with the local at sp+0x3C and the code calls 0x080335CC
+when the local is smaller, so +0x1B3 is a count.
+
+The value of +0x1A4, with its low two bits cleared, indexes a pointer array at
+r10 + 0x150. A second pointer sits at r10 + 0x158.
+
+It reads
 three bytes at the offsets below, and tests two of them as a two bit field by
 shifting left by 30 and keeping the top bit.
 
