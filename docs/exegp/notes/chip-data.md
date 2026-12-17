@@ -27,6 +27,10 @@ Each getter takes the chip id and returns the field. Every getter holds the tabl
 address as a literal. The getter at `0x08026464` returns 1 when the chip id is over
 199, which is the navi boundary in `notes/names.md`.
 
+A BL scan finds call sites for only four getters: `0x080243D4` has 5, `0x080243F0` has
+3, `0x08026454` has 18 and `0x08026474` has 6. The other eight have no BL site and no
+pointer literal, so their readers were not found.
+
 ## 2. Field ranges
 
 | Offset | Width | Min | Max | Distinct |
