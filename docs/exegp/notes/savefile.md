@@ -93,6 +93,16 @@ both wait. That is why state 8 sub-state 3 stays at `8,3,1,0`.
 
 - **What clears `0x02004F80 + 1`.** Not found. Nine literal loads of the struct were read;
   none stores to `+ 1`, so the writer uses a different base or an indexed store.
+## 13. The save is two identical 16 KiB banks
+
+The 32768-byte file is two 16384-byte banks. **The two are byte-identical.**
+
+Each bank holds data only to `0x1743`; from `0x1800` to `0x3FFF` every byte is `0xFF`. So the
+save carries about 5.8 KiB of data, written twice. A reader must not assume the file size is
+the data size, and must not treat the second bank as a second save slot.
+
+A scan of the whole file for a block of varied small values, which a chip inventory would be, found none. The only long small-value runs are constant fills.
+
 ## 12. What clears the busy flag: the loop at `0x0800D1E2`
 
 `0x0800D1D0` loads `0x02004F80`, keeps byte +2 in a register, then runs a loop:
