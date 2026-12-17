@@ -128,3 +128,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082AD098	A89J	table	gBattleNestedTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nested dispatch under state 12 entry 7, indexed by record +0x04
 0x08042864	A89J	func	gBattleOpen	none	verified	docs/exegp/notes/battle-loop.md	Nested sub-state 1: opens the battle and writes the settings record
 0x02004CE0	A89J	ram	gBattleSettings	+0x28 +0x2A +0x2C	verified	docs/exegp/notes/battle-loop.md	The battle settings record written when the battle opens
+0x08009160	A89J	func	gBattleSettingsTick	r0	verified	docs/exegp/notes/battle-loop.md	Reads one 0x34-byte settings record by index and dispatches through 0x081CB428
+0x081CB428	A89J	table	gBattleSettingsHandler	4 x ptr	verified	docs/exegp/notes/battle-loop.md	Settings handler table indexed by bits 6 to 9 of record +0x2C
+0x080091B1	A89J	func	gBattleSettingsMove	word	verified	docs/exegp/notes/battle-loop.md	Handler 0: moves the position at +0x20 and +0x24 toward +0x28 and +0x2A
+0x08009434	A89J	func	gEaseStep	word	verified	docs/exegp/notes/battle-loop.md	Easing step used by the settings handlers with rate 0x1000
+0x080068E4	A89J	func	gSpawnObject	r0	verified	docs/exegp/notes/battle-loop.md	Spawns an object with five arguments; guarded by 0x02004830 + 0x265
+0x08006968	A89J	func	gSpawnObjectInner	r0	verified	docs/exegp/notes/battle-loop.md	Fills a spawn template and calls 0x08008434
+0x0804A080	A89J	func	gPlaySound	r0	verified	docs/exegp/notes/battle-loop.md	Wraps 0x08003030, which calls the M4A play routine 0x0804C3BC
+0x02004830	A89J	ram	gBattleSubState	+0x265 spawn guard	verified	docs/exegp/notes/battle-loop.md	The battle subsystem state block; +0x265 stops object spawning
