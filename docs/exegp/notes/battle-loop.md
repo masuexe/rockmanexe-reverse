@@ -264,6 +264,10 @@ It then clears both bytes, so an input is consumed once per update.
 `0x0803362E` calls `0x0800E7FC(0)` and, when that returns anything other than 1,
 writes `3` to the phase byte at `+0x02` and copies the saved phase into `+0x03`.
 
+`0x0800E7FC` reads the byte at `0x02005130 + 0x14` and skips the copy when it is 6, 12 or
+13. Otherwise it copies the halfwords at `0x02005130 + 0xC` and `+0xE` to `0x02005168`
+and `0x02005168 + 0x14`.
+
 
 ### The settle phase
 
