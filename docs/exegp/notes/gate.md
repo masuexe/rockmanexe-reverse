@@ -39,7 +39,18 @@ A static search for the writer did not settle the question, for two reasons:
 The writer of `0x02004E44` is therefore still unidentified. This note records that rather than a
 guess.
 
-## 4. What this does not read
+## 4. Drive measurements at state 6
+
+A drive that reaches state 6 stops there: the gate byte reads 0x83 and the state-6 counter
+`0x0200B7A8` is 2.
+
+Writing 0x02004E44 to 0 through the gdb stub returned OK and the counter moved 2 to 3.
+The gate then returned to 0x83, so the game rewrites the byte every frame.
+
+A loop of 120 gate writes with 0.08 s continues did not move the counter: it stayed at 2.
+So a single write opened the gate once, but hammering it did not advance the state.
+
+## 5. What this does not read
 
 - **The writer of the gate byte.** Unidentified, as above.
 - **What the gate means.** The low nibble may be a count, a mode or a set of flags.
