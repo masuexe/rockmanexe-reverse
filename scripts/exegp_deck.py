@@ -319,6 +319,11 @@ def build(rom):
     add("(1 to 9, then 10 and 11) and the capacity rule that reads the field +6 of slot 10 or")
     add("11.")
     add("")
+    add("The same text is a `スロットイン` usage guide. It says the two places are one for")
+    add("L and one for R, that the player can press the L or R button at any time, that a")
+    add("low operation gauge can make the slot-in fail, and that the slot-in gauge fills a")
+    add("little each time a chip is used. Only text was read; no code was traced.")
+    add("")
     return "\n".join(out) + "\n"
 
 
