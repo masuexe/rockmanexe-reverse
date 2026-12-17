@@ -44,6 +44,8 @@ Done:
   object spawner.
 - [notes/battle-state.md](notes/battle-state.md): how the code reaches the battle object,
   and the field offsets named beside the reference.
+- [notes/battle-stage.md](notes/battle-stage.md): the battle stage record at `0x0200B810`,
+  its 5 entry state table at `0x082A8394`, and the five state handlers.
 - [notes/damage-and-status.md](notes/damage-and-status.md): the core battle record fields
   that carry a value, and a search that did not find a health pool.
 - [notes/link-battle.md](notes/link-battle.md): the serial port setup and its busy poll.
