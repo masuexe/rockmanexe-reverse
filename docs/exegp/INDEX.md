@@ -88,6 +88,8 @@ Target ROM:
      `0x080309C4` and the chip data field +14, a complete 0 to 173 id range
    - [notes/battle-state.md](notes/battle-state.md) — How the code reaches the battle state record
      `0x02003670`: 111 references, and the field offsets named beside them
+   - [notes/battle-loop.md](notes/battle-loop.md) — Scene state 12 is the battle state: its 14 routines,
+     the nested table of 9 at `0x082AD098`, and the opening sequence
    - [notes/asset-records.md](notes/asset-records.md) — The 200 records of the `0x0805` asset block: 49
      u16 index lists and 151 single values
    - [notes/text-render.md](notes/text-render.md) — How a text id selects a string: a one byte id scaled
@@ -120,6 +122,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_deck.py` for notes/program-deck.md,
 `python3 scripts/exegp_chipfx.py --check` for notes/chip-effects.md,
 `python3 scripts/exegp_battle.py` for notes/battle-state.md,
+`python3 scripts/exegp_battleloop.py` for notes/battle-loop.md,
 `python3 scripts/exegp_assets.py` for notes/asset-records.md,
 `python3 scripts/exegp_textrender.py` for notes/text-render.md,
 `python3 scripts/exegp_font.py` for notes/font-atlas.md, and
