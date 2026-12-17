@@ -88,23 +88,7 @@ NaviStats +0x36 is the bonus halfword, read by `0x0800FDE2` through `0x0800E314`
 NaviStats +0x2B, which scales the Controller-3 attack tables. A hand slot copies it into the attack block
 only when the chip record's +0x09 has bit 0x02, as `notes/hand-bonus.md` records.
 
-## 5. The battle SFX ids the notes already record
-
-These ids are recorded at their call sites in `notes/controller3-battle.md` and
-`notes/tactics-menu.md`. They are collected here so an extractor has one list.
-
-| SFX | Meaning |
-|---|---|
-| `0x69` | refused: the gauge flash on a failed chip use, and the tactics refused sound |
-| `0x7A` | the tactics window opens |
-| `0x7D` | a tactics menu move |
-| `0x7F` | a tactics menu cancel |
-| `0x80` | a tactics menu confirm |
-| `0x11B` | the chip info panel |
-| `0x1C2` | a chip use succeeds |
-| `0x1D2` | one step of the deck shuffle (5 steps) |
-
-## 6. What this does not read
+## 5. What this does not read
 
 - **What each of the ten chips does once it fires.** The category and the action byte are read; the
   action routines behind 0x20 and 0x0C were not followed.
