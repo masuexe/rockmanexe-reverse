@@ -40,9 +40,16 @@ Writing memory walked the switch byte 0x0200B7A9 from 0 to 2:
 | 1 | 0x08046854 | 0x0800B0B0: gate & 0x8F == 0x80 | wrote gate 0x80; switch became 2 |
 | 2 | 0x080468F0 | 0x0800B0E0: gate low nibble zero | then branches on signed byte 0x02004E48: 0 to switch 3, else 5 |
 
+Measured continuation: switch 2 read the signed byte 0x02004E48 as 0xFF, so it went to switch 5.
+
+Switch 5 (0x08046936) calls 0x0800B08C: the gate low nibble must be zero. Then the switch is 6.
+Switch 6 (0x08046948) calls 0x0800B0C8: gate & 0x8F must be zero. It then reads 0x0200B7AA
+(0 at the time), increments the counter and clears the switch. After it the state is cnt 1, sw 0.
+Switches 3 (0x0804691E) and 4 (0x08046930) were not reached.
+
 ## 5. What this does not read
 
 - **Whether a normal game path reaches these states.** The writes are not a normal input path.
-- **Sub-state 2 step 2 past switch 2.** Not followed.
+- **Sub-state 2 step 2 past switch 2.** Partly followed; see section 4.
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 
