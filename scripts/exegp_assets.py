@@ -80,6 +80,22 @@ def check(rom):
         "at or above 0x1000. The small records look like tile indices; the large ones look "
         "like packed pixel data."
     )
+
+    # Most records are reached only through the table; a few are named by code as well.
+    direct = set()
+    for i in range(COUNT):
+        pat = struct.pack("<I", bounds[i])
+        at = rom.data.find(pat)
+        while at >= 0:
+            if not (TABLE <= at + BASE < TABLE + 4 * COUNT):
+                direct.add(i)
+            at = rom.data.find(pat, at + 1)
+    assert direct == {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+                      24, 25, 26, 27, 28, 48}, "the direct reference set changed: %r" % (sorted(direct),)
+    said.append(
+        "26 of the 200 records are also named by code outside the table, all in the range "
+        "0x08005BF0 to 0x08005E48. The other 174 are reached only through the table."
+    )
     return said
 
 
@@ -137,7 +153,20 @@ def build():
     add("So the block holds two kinds of record, and the 11 large lists are probably raw")
     add("graphics rather than indices.")
     add("")
-    add("## 4. What this does not give")
+    add("## 4. How the records are reached")
+    add("")
+    add("The table at `0x081C9E40` is the only general route to the block: the 200 pointers")
+    add("are consecutive, and 174 of the records are named nowhere else.")
+    add("")
+    add("The other 26 records are also loaded as a literal by code in `0x08005BF0` to")
+    add("`0x08005E48`. That code passes the pointer on the stack beside the constants 110 and")
+    add("11, so the records are arguments to a drawing call rather than a table read.")
+    add("")
+    add("The header at `0x081C9E38` holds `0x12`, `0x24`, `0x38` and 0, that is 18, 36, 56.")
+    add("The three values ascend but do not sum to 200, so they are not a partition of the")
+    add("200 records.")
+    add("")
+    add("## 5. What this does not give")
     add("")
     add("- **Which asset a record is.** No record names a sprite, a palette or a tilemap.")
     add("- **The list meaning.** The indices are recorded; what they index is not.")
