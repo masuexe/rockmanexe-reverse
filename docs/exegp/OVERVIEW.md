@@ -80,4 +80,4 @@ Each note named here has a script that asserts its numbers with `--check`.
 | Top level pages | 7 |
 | Notes | 48 |
 | Check scripts | 50 |
-| Symbol rows | 173 |
+| Symbol rows | 292 |
