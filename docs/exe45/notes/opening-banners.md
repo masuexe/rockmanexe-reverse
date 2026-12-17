@@ -43,6 +43,20 @@ edge on row 12. The palette comes from `0x0876ED80` (`0x080171CA`).
 For type 1 records, `+0x54` gives the digit position. A single digit selects
 blank tens (index 10) and shifts the pair four pixels left at `0x08017192`.
 
+## Result banners and bar widths
+
+Verified on BR4J, 2026-12-17. ID `0x08` selects ROCKMAN DELETED at
+`0x08017EB8`. The 160×16 canvas starts at (44, 64). Its blue bar spans
+152 pixels, from screen x=44 through x=195, with the final cell blank.
+
+Across all 57 records in `0x08017D2C`, the rightmost column containing a
+palette index from 3 to 5 gives the bar width when counted from column 1.
+All 55 bars are centered on x=120, so their width is `240 - 2 * record[0]`.
+Only the two Program Advance records (`0x24` and `0x34`) lack a bar.
+For instance, YOU WIN and YOU LOSE both use 96 pixels, DRAW uses 72,
+and FINAL TURN uses 120. Letter strokes can obscure different parts of
+the same bar, including the edges on long Navi names.
+
 ## Waiting for the other player
 
 During the tactics exchange at `0x08020488`, the link path (battle type at
