@@ -54,6 +54,8 @@ def check(rom):
     entries = [rom.u32(TABLE + 4 * i) for i in range(TABLE_COUNT)]
     assert all(e & 1 for e in entries), "a table entry lost its thumb bit"
     assert entries[0] == 0x080286C9, "the first stage handler changed"
+    assert entries == [0x080286C9, 0x0802871D, 0x08028865, 0x08028A3D, 0x0802D439], "the stage handlers changed"
+    assert rom.u32(0x0802D450) == 0x0802D464, "the inner table of state 4 changed"
     after = rom.u32(TABLE + 4 * TABLE_COUNT)
     assert not (0x08000000 <= after < 0x08060000), "the table grew"
     said.append(
@@ -105,6 +107,14 @@ def build():
         "The table at `0x082A8394` has 5 entries. All are Thumb code pointers and the first",
         "is `0x080286C9`. The word after the table is not a code pointer, so the table has",
         "5 entries.",
+        "",
+        "| State | Handler | First field the handler reads |",
+        "|---|---|---|",
+        "| 0 | `0x080286C9` | byte +6, then bits 0x08 and 0x20 |",
+        "| 1 | `0x0802871D` | clears +4 and +0x1C, then byte +6 |",
+        "| 2 | `0x08028865` | halfword +0x2A, bit 0x80 |",
+        "| 3 | `0x08028A3D` | byte +2 |",
+        "| 4 | `0x0802D439` | byte +1, bound 4, then a 5 entry table at 0x0802D450 |",
         "",
         "## 3. Field offsets",
         "",
