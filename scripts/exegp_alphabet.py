@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""EXEGP (A89J): the encoding codes do form strings, and where they are.
+"""EXEGP (A89J): the encoding code runs, and whether they are text.
 
 An earlier check this round reported no terminated runs and concluded the codes were not an alphabet. That
 check was wrong: it tested only the word immediately after a run, and a run can end a word early. A
-correct check finds 48 terminated runs, so the codes do form strings.
+correct check finds 48 terminated runs. But those runs are repetitive, so whether they are text is not established.
 
   python3 scripts/exegp_alphabet.py            # write docs/exegp/notes/alphabet.md
   python3 scripts/exegp_alphabet.py --check    # run the assertions alone
