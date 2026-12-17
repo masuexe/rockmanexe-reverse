@@ -30,7 +30,21 @@ One routine clears the bytes at `+0x7F` and `+0x7E`, then increments the byte at
 `+0x22` and writes a new value to `+0xA1`. So `+0x22` advances each time the state
 resets, and `+0xA1` receives the new result.
 
-## 3. Where health is not
+## 3. The changed flag at +0x7F
+
+The byte at `+0x7F` is the most used field of the record, with four sites. Two of
+them show what it is:
+
+| Site | Action |
+|---|---|
+| `0x0804ABDA` | sets `+0x7F` to 1 when the byte at `+0x18` differs from another |
+| `0x0804A1A0` | clears `+0x7F` and `+0x7E` together |
+
+So `+0x7F` records that a value changed, and the reset clears it with the state. The
+same reset writes a byte to `+0x83`, which is a field the earlier census did not
+name.
+
+## 4. Where health is not
 
 A scan of every format-3 `sub` in the ROM followed by a halfword store finds 63
 sites. Eight of them fall in the battle code range: `0x0804396E`, `0x08043A8A`,
@@ -41,7 +55,7 @@ subtraction of damage: `0x08047A6E` evaluates `(value * 8 - value) * 16 + 32`.
 So the health pool, if this ROM has one, is not a halfword that a plain subtract
 updates. The search is recorded here so a later pass does not repeat it.
 
-## 4. What this does not give
+## 5. What this does not give
 
 - **The damage formula.** No subtraction from `+0xA2` was traced.
 - **The status list.** No table of status ids and durations was found.

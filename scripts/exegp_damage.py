@@ -19,6 +19,9 @@ INIT = 0x0804A9B4
 INIT_HP = 300
 TIMER_CALLS = (0x0804A880, 0x0804A8A2, 0x0804A8D6)
 MODE_RECORD = 0x02002EE0
+FLAG_SET = 0x0804ABDA
+FLAG_CLEAR = 0x0804A1A0
+AUX_BYTE = 0x83
 HP_OFFSET = 0xA2
 RESULT_OFFSET = 0xA1
 COUNTER_OFFSET = 0x22
@@ -69,6 +72,19 @@ def check(rom):
         "All three readers of +0xA2 subtract exactly one and store it back. A value that "
         "falls by one per call is a countdown, so +0xA2 is a timer, not a health pool."
     )
+
+    # +0x7F is a changed flag: set when the value differs, cleared on a reset.
+    assert rom.u16(FLAG_SET) == 0x317F, "the flag offset at the set site changed"
+    assert rom.u16(FLAG_SET + 2) == 0x2001, "the flag value changed"
+    assert rom.u16(FLAG_SET + 4) == 0x7008, "the flag store changed"
+    assert rom.u16(FLAG_CLEAR) == 0x337F, "the flag offset at the clear site changed"
+    assert rom.u16(FLAG_CLEAR + 4) == 0x7019, "the flag clear changed"
+    assert rom.u16(0x0804A1AC) == 0x3183, "the aux byte offset changed"
+    said.append(
+        "The byte at +0x7F is a changed flag: 0x0804ABDA sets it to 1 when the byte at +0x18 "
+        "differs from another, and 0x0804A1A0 clears it together with +0x7E. The same reset "
+        "writes a byte to +0x83."
+    )
     return said
 
 
@@ -107,7 +123,21 @@ def build():
     add("`+0x22` and writes a new value to `+0xA1`. So `+0x22` advances each time the state")
     add("resets, and `+0xA1` receives the new result.")
     add("")
-    add("## 3. Where health is not")
+    add("## 3. The changed flag at +0x7F")
+    add("")
+    add("The byte at `+0x7F` is the most used field of the record, with four sites. Two of")
+    add("them show what it is:")
+    add("")
+    add("| Site | Action |")
+    add("|---|---|")
+    add("| `0x0804ABDA` | sets `+0x7F` to 1 when the byte at `+0x18` differs from another |")
+    add("| `0x0804A1A0` | clears `+0x7F` and `+0x7E` together |")
+    add("")
+    add("So `+0x7F` records that a value changed, and the reset clears it with the state. The")
+    add("same reset writes a byte to `+0x83`, which is a field the earlier census did not")
+    add("name.")
+    add("")
+    add("## 4. Where health is not")
     add("")
     add("A scan of every format-3 `sub` in the ROM followed by a halfword store finds 63")
     add("sites. Eight of them fall in the battle code range: `0x0804396E`, `0x08043A8A`,")
@@ -118,7 +148,7 @@ def build():
     add("So the health pool, if this ROM has one, is not a halfword that a plain subtract")
     add("updates. The search is recorded here so a later pass does not repeat it.")
     add("")
-    add("## 4. What this does not give")
+    add("## 5. What this does not give")
     add("")
     add("- **The damage formula.** No subtraction from `+0xA2` was traced.")
     add("- **The status list.** No table of status ids and durations was found.")
