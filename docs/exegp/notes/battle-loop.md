@@ -272,6 +272,9 @@ Any other value clears bit 7 of the byte at `+0x06` with the mask `0x7F`, then r
 the result record at `0x0200517C`. The low bit of the result then selects a branch
 that writes a nibble at `+0x198`.
 
+`0x0804AA08` has three call sites: `0x080336BA` (the settle phase), `0x080306EC` and
+`0x080340A8`. The last two have the same shape as the settle phase.
+
 So `0x0804AA08` produces the settle result and `0x0200517C` is where the record
 lands. The two sentinels mean the settle did not produce a normal outcome.
 
