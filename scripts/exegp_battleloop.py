@@ -239,6 +239,13 @@ def check(rom):
         "pointers to per-value data."
     )
 
+    assert rom.u16(0x0803095E) == 0x20B6, "the 0x16C offset immediate changed"
+    assert rom.u16(0x08030972) == 0x20BA, "the 0x174 offset immediate changed"
+    said.append(
+        "A second pair of pointer arrays sits at r10 + 0x16C and r10 + 0x174, used by the "
+        "other branch of the same field read. So the record has two pointer array pairs."
+    )
+
     # The five phase helpers share one exit, and the input phase reads two bytes.
     assert rom.u16(EXIT) == 0x9810, "the shared exit changed"
     assert rom.u16(PHASE_SETUP) == 0x2000, "the setup helper changed"
@@ -489,7 +496,11 @@ def build():
     add("when the local is smaller, so +0x1B3 is a count.")
     add("")
     add("The value of +0x1A4, with its low two bits cleared, indexes a pointer array at")
-    add("r10 + 0x150. A second pointer sits at r10 + 0x158.")
+    add("r10 + 0x150. A second pointer sits at r10 + 0x158. A second pair of pointer arrays")
+    add("sits at r10 + 0x16C and r10 + 0x174, used by the other branch of the same read.")
+    add("")
+    add("So the record field map from the update is: 0x150, 0x158, 0x16C, 0x174, 0x19C,")
+    add("0x1A0, 0x1A4, 0x1A8, 0x1B2 and 0x1B3.")
     add("")
     add("It reads")
     add("three bytes at the offsets below, and tests two of them as a two bit field by")
