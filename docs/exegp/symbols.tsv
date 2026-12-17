@@ -156,3 +156,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0200B810	A89J	ram	gBattleStageRecord	+0 state +4 +6 +7 +0xA	verified	docs/exegp/notes/battle-stage.md	The battle stage record the phase dispatcher and battle update take; 12 literals
 0x082A8394	A89J	table	gBattleStageTable	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry state table indexed by the byte at 0x0200B810 +0
 0x08028658	A89J	func	gBattleStageLoad	r0	verified	docs/exegp/notes/battle-stage.md	Reads the record byte +0, indexes 0x082A8394 and calls the sub dispatch 0x0804D9D8
+0x080286C9	A89J	func	gBattleStageState0	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 0: reads byte +6 and tests bits 0x08 and 0x20
+0x0802871D	A89J	func	gBattleStageState1	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 1: clears +4 and +0x1C then reads byte +6
+0x08028865	A89J	func	gBattleStageState2	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 2: reads halfword +0x2A, bit 0x80
+0x08028A3D	A89J	func	gBattleStageState3	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 3: reads byte +2
+0x0802D439	A89J	func	gBattleStageState4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4: reads byte +1, bound 4, inner table 0x0802D450
+0x0802D450	A89J	table	gBattleStageState4Table	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry inner table of battle stage state 4
