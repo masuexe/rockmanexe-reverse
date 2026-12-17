@@ -30,6 +30,10 @@ The offset at `+0x0C` is always 0x6F4 past the offset at `+0x00`. Both offsets
 ascend with six step values. A record with two offsets into one blob is a
 descriptor for a variable length entry.
 
+The offsets are relative to the table base: `0x08334380 + 0xD98` is `0x08335118`, the
+table end. The block that starts there uses only 18 different byte values, with 0x11
+the most common, which is the shape of packed nibble data.
+
 ## 3. What this does not give
 
 - **What the blob holds.** The table is a set of offsets, not the data.

@@ -69,6 +69,18 @@ def check(rom):
         "offset. So the record holds two pointers into the same blob."
     )
 
+    # The offsets are relative to the table base: the first block starts at the table end.
+    assert TABLE + off[0] == TABLE_END, "the first block no longer starts at the table end"
+    block = rom.data[TABLE + off[0] - BASE:TABLE + off[0] - BASE + 0x700]
+    assert len(set(block)) == 18, "the block byte set changed: %d" % len(set(block))
+    assert block.count(17) == 1027, "the most common block byte changed"
+    said.append(
+        "The offsets are relative to the table base: 0x08334380 + 0xD98 is 0x08335118, the "
+        "table end. So the block data follows the table, and the block uses only 18 "
+        "different byte values with 0x11 the most common. That is the shape of packed "
+        "nibble data."
+    )
+
     # The getter call sites scale by 20 and add the table base.
     def bl_target(pc):
         hw = rom.u16(pc)
@@ -123,6 +135,10 @@ def build():
     add("The offset at `+0x0C` is always 0x6F4 past the offset at `+0x00`. Both offsets")
     add("ascend with six step values. A record with two offsets into one blob is a")
     add("descriptor for a variable length entry.")
+    add("")
+    add("The offsets are relative to the table base: `0x08334380 + 0xD98` is `0x08335118`, the")
+    add("table end. The block that starts there uses only 18 different byte values, with 0x11")
+    add("the most common, which is the shape of packed nibble data.")
     add("")
     add("## 3. What this does not give")
     add("")
