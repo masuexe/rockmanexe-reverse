@@ -24,6 +24,9 @@ SAMPLES = 0x08708280
 ENCODING = 0x08709A80
 STAGING = 0x03002420
 COPY_SWI = 0x0804D830
+PALETTE_DMA = 0x08002704
+PALETTE_DEST = 0x05000000
+PALETTE_WORDS = 256
 STATE = 0x020030A0
 MODE_TABLE = 0x082A8338
 ID_TABLE = 0x082A8344
@@ -88,6 +91,16 @@ def check(rom):
         "The renderer copies the glyph with SWI 0x0B from 0x0804D830, which is CpuFastSet. "
         "The source is the record body plus width * span * 2, and the destination is "
         "0x03002420 plus twice the first column."
+    )
+
+    # The staging buffer is uploaded to palette RAM as 256 words.
+    assert rom.u32(0x0800272C) == 0x040000D4, "the DMA base literal moved"
+    assert rom.u32(0x08002718) == STAGING, "the staging literal moved"
+    assert rom.u32(0x08002730) == 0x84000100, "the DMA control word moved"
+    said.append(
+        "A consumer at 0x080026D8 uploads 0x03002420 with DMA3 to 0x05000000 using the "
+        "control word 0x84000100, which is 256 words. So the staging buffer is a 256 entry "
+        "palette of 16-bit colours, not a row of pixels."
     )
 
     assert rom.u32(0x08002BA4) == STATE, "the render state literal moved"

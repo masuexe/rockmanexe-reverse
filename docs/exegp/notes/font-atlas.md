@@ -50,10 +50,10 @@ The rows of a record are not copies of one row: no record repeats a row, and onl
 two of the fifty are a rotation of one row. So the body is a stream of distinct
 bytes rather than a tiled pattern.
 
-`notes/text-render.md` settles the body meaning from the copy: the renderer copies
-bitmap or a sample stream is not decided by the size law alone. The law rules out
-one sample per column, which is what the PCM reading implied, but it does not rule
-out a run of 16-bit samples.
+`notes/text-render.md` settles the body meaning from the copy. The renderer copies
+`span` bytes of the body to `0x03002420` at two bytes per column, and a consumer
+uploads that buffer to palette RAM as 256 colours. So the body holds colour bytes,
+not pixels.
 
 ## 3. What this changes
 
