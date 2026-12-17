@@ -44,8 +44,8 @@ halfword:
 |---|---|---|
 | `0x0802400C` | byte `+2+index` | 21 |
 | `0x08023F5C` | byte `+1` | 46 |
-| `0x08024198` | halfword `+0x10`, then the name pointer array | |
-| `0x08024214` | byte `+0xF` | |
+| `0x08024198` | halfword `+0x10`, then the name pointer array | 15 |
+| `0x08024214` | byte `+0xF` | 6 |
 
 A wrapper at `0x08023F34` tries `0x0802400C` first and falls back to `0x08023F5C`, and
 has 10 call sites. The sibling kind 1 ends in the byte getter `0x0802576C`, which
@@ -58,5 +58,4 @@ The `0x0802400C` kind 1 instead calls `0x08025494`, the slot to chip lookup.
   and the name index.
 - **The kind 3 byte.** The accessor reads `+2+index`, but what those 12 bytes hold was
   not read.
-- **The caller counts for the other two accessors.** Not measured.
 

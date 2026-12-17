@@ -27,6 +27,8 @@ NAME_PTR_ARRAY = 0x082A6094
 NAME_INDEX = 0x10
 ACCESSOR_NAME = 0x08024198
 ACCESSOR_F = 0x08024214
+NAME_ACCESSOR_CALLERS = 15
+F_ACCESSOR_CALLERS = 6
 
 
 class Rom:
@@ -134,6 +136,21 @@ def check(rom):
         "halfword and indexes 0x082A6094, so +0x10 is the name index. 0x08024214 kind 3 "
         "reads the byte at +0xF."
     )
+
+    na = 0
+    fa = 0
+    for pc in range(0x08000000, 0x08060000, 2):
+        t = bl(pc)
+        if t == ACCESSOR_NAME:
+            na += 1
+        elif t == ACCESSOR_F:
+            fa += 1
+    assert na == NAME_ACCESSOR_CALLERS, "the name accessor caller count changed: %d" % na
+    assert fa == F_ACCESSOR_CALLERS, "the F accessor caller count changed: %d" % fa
+    said.append(
+        "The name index accessor 0x08024198 has %d call sites and the 0x08024214 accessor "
+        "has %d." % (na, fa)
+    )
     return said
 
 
@@ -188,8 +205,8 @@ def build():
     add("|---|---|---|")
     add("| `0x0802400C` | byte `+2+index` | 21 |")
     add("| `0x08023F5C` | byte `+1` | 46 |")
-    add("| `0x08024198` | halfword `+0x10`, then the name pointer array | |")
-    add("| `0x08024214` | byte `+0xF` | |")
+    add("| `0x08024198` | halfword `+0x10`, then the name pointer array | 15 |")
+    add("| `0x08024214` | byte `+0xF` | 6 |")
     add("")
     add("A wrapper at `0x08023F34` tries `0x0802400C` first and falls back to `0x08023F5C`, and")
     add("has 10 call sites. The sibling kind 1 ends in the byte getter `0x0802576C`, which")
@@ -202,7 +219,6 @@ def build():
     add("  and the name index.")
     add("- **The kind 3 byte.** The accessor reads `+2+index`, but what those 12 bytes hold was")
     add("  not read.")
-    add("- **The caller counts for the other two accessors.** Not measured.")
     add("")
     return chr(10).join(out) + chr(10)
 
