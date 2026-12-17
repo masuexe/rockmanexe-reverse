@@ -59,7 +59,17 @@ A drive-and-poll harness exists: the SDL preload supplies input, and the stub re
 interrupt. Its cost is that a poll catches the pc only at the sample instant, so a trace must sample an
 address that changes rather than an instruction that runs once.
 
-## 5. What this does not read
+## 5. Reliability, as measured on the perfect-save drive
+
+- A close-and-reattach works: close the socket after a continue and open a new connection; the
+  new one gets a stop reply and can read memory.
+- The 0x03 interrupt stops the target in most scene states, but not at the perfect-save attach
+  state 00000000: a c then 0x03 gets no reply. Use close-and-reattach there.
+- After a 0x03 that gets no reply, the stub stops answering: pkill -9 the emulator and restart.
+- After many close-and-reattach cycles in one process the stub also stops accepting: restart.
+  The save file is unchanged by this; the drive state lives in RAM only.
+
+## 6. What this does not read
 
 - **The chip screen.** The scene state moved from 1 to 3 with Start; it did not reach a chip list.
 - **The chip table.** It is still unfound. `notes/chip-search.md` records the static exclusions.
