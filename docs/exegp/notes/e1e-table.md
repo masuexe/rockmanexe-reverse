@@ -59,6 +59,18 @@ The same is true of `0x081EEA1A` (`notes/cards.md`): no word points at either ta
 lie in `0x081E0000`. That is why searching for a pointer to them fails, and why the region
 base is the handle an extractor must use.
 
+## 3d. The descriptor chain is unreferenced too
+
+The region base `0x081E0000` appears in only four places in the ROM, and all four are data:
+`0x081CC3B8`, `0x081CC3BC`, `0x081CC3C4` and `0x081D93DC`. No `ldr` instruction resolves to any
+of them, so no code loads the base through a literal.
+
+The descriptor table `0x081CC334` and the chunk directory `0x081D939C` are also unreferenced:
+neither address appears as a word anywhere in the ROM.
+
+So the whole `0x081C` to `0x081E` chain is reached by something this session did not find: not a
+pointer, not a literal base load. That is the open question for an extractor.
+
 ## 4. What this does not read
 
 - **What the records mean.** Not decoded. The id range 620 to 1072 does not match a chip id.
