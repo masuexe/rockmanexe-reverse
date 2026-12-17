@@ -151,6 +151,16 @@ def check(rom):
         "The name index accessor 0x08024198 has %d call sites and the 0x08024214 accessor "
         "has %d." % (na, fa)
     )
+
+    cap_a = [rom.data[TABLE - BASE + STRIDE * i + 0x0E] for i in range(COUNT)]
+    cap_b = [rom.data[TABLE - BASE + STRIDE * i + 0x0F] for i in range(COUNT)]
+    assert sorted(set(cap_a)) == [40, 50, 60, 70, 80, 90, 100], "the +0x0E value set changed"
+    assert sorted(set(cap_b)) == [40, 50, 60, 70, 80, 90, 100], "the +0x0F value set changed"
+    said.append(
+        "The bytes at +0x0E and +0x0F each hold seven values in the range 40 to 100. That is "
+        "the shape of a capacity. The text archive does contain MB strings, but no link "
+        "from a field to the display was read."
+    )
     return said
 
 
@@ -213,7 +223,19 @@ def build():
     add("returns the byte at +1 of its pointer; a neighbour `0x08025770` returns the byte at +0.")
     add("The `0x0802400C` kind 1 instead calls `0x08025494`, the slot to chip lookup.")
     add("")
-    add("## 4. What this does not give")
+    add("## 4. Two candidate capacity fields")
+    add("")
+    add("The bytes at `+0x0E` and `+0x0F` each hold seven values in the range 40 to 100.")
+    add("")
+    add("| Field | Distinct values |")
+    add("|---|---|")
+    add("| `+0x0E` | 40, 50, 60, 70, 80, 90, 100 |")
+    add("| `+0x0F` | 40, 50, 60, 70, 80, 90, 100 |")
+    add("")
+    add("The text archive holds strings that mention MB, and the value set has the shape of a")
+    add("capacity. It is a candidate only: no code was read that links a field to a display.")
+    add("")
+    add("## 5. What this does not give")
     add("")
     add("- **The other field meanings.** No field of the record has a name beyond the stride")
     add("  and the name index.")
