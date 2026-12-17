@@ -10,7 +10,7 @@ bytes and a table of 30 chip entries.
 | Offset | Width | Contents |
 |---|---|---|
 | +0x00 | 1 | A byte. `0x08025480` writes it with +0x01. |
-| +0x01 | 1 | A chip id, or 0. `0x08025480` writes it when the id is 199 or less. |
+| +0x01 | 1 | A navi chip id (200 to 248). `0x08025480` writes it. |
 | +0x02 | 12 | The slot bytes. Slot i is at +0x02 + i, 0xFF is empty. |
 | +0x0E | 2 | A capacity value. The init sets it to 0. |
 | +0x10 | 2 | The capacity limit. The init sets it to 20. |
@@ -43,7 +43,7 @@ base + 0x1B0: `0x08025E6C` writes it and clamps it to 2.
 | `0x08025624` | The chip id byte of entry i, 0 to 29. |
 | `0x0802563C` | Entry state: 0 if byte +0 is 0, else 1 if byte +1 is 0xFF, else 2. |
 | `0x08025668` | Count the entries whose byte +1 is not 0xFF. |
-| `0x08025480` | Write a chip id to +0x01 and a byte to +0x00, for ids up to 199. |
+| `0x08025480` | Write a navi id (200 to 248) to +0x01 and a byte to +0x00. |
 
 ## 4. The capacity rule
 
@@ -52,14 +52,20 @@ data field +6 is the getter at `0x08026454` (see [chip-data.md](chip-data.md)).
 `0x080255A0(deck, a, b)` returns 1 when the sum over slots 1 to 9 plus b, less a,
 is above the slot 0 value. That is the guard for a change of the deck.
 
-## 5. What this does not give
+## 5. The two deck records in the save file
+
+The measured save file holds two deck records at 0x40C and 0x49C. They are 0x90
+bytes apart and follow the same layout as the RAM record: the 12 slot bytes are all
+0xFF, +0x0E is 160, +0x10 is 80, +0x01 is 200 and +0x00 is 50. All 30 entries are
+`00 ff 00 00`. The 80 at +0x10 is 20 plus three 20 MB class bonuses.
+
+## 6. What this does not give
 
 - **A name for the 12 slots.** The rule that slot 0 is the navi slot is not proved.
 - **The branch topology.** No slot graph or connector table was found.
-- **The save and link encoding.** No byte layout for a deck in a save or a link
-  packet was found.
+- **The link encoding.** No byte layout for a deck in a link packet was found.
 
-## 6. The capacity wording in the text archive
+## 7. The capacity wording in the text archive
 
 Six class-up messages name a capacity bonus. They are text only; no table was found
 that holds these numbers.
