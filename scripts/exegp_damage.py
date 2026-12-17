@@ -109,7 +109,10 @@ def check(rom):
     assert rom.u16(FIELD88 + 2) == 0x800A, "the +0x88 store width changed"
     assert rom.u16(FIELD8A) == 0x308A, "the +0x8A store changed"
     assert rom.u16(FIELD8C) == 0x318C, "the +0x8C copy changed"
-    assert rom.u16(FIELD8C + 2) == 0xC81C, "the +0x8C copy width changed"
+    assert rom.u16(FIELD8C + 2) == 0xC81C, "the +0x8C ldmia changed"
+    assert rom.u16(FIELD8C + 4) == 0xC11C, "the +0x8C stmia changed"
+    assert rom.u16(FIELD8C + 6) == 0x6800, "the +0x8C tail load changed"
+    assert rom.u16(FIELD8C + 8) == 0x6008, "the +0x8C tail store changed"
     assert rom.u16(FIELD9C) == 0x319C, "the +0x9C store changed"
     assert rom.u16(FIELD9C + 2) == 0x6800, "the +0x9C store changed"
     said.append(
@@ -187,12 +190,13 @@ CHUNKS = [
     "|---|---|---|",
     "| `0x0804A38A` | `+0x88` | a halfword |",
     "| `0x0804A392` | `+0x8A` | a halfword |",
-    "| `0x0804A59E` | `+0x8C` | a 16 byte copy through `ldmia` and `stmia` |",
+    "| `0x0804A59E` | `+0x8C` | a 16 byte copy: `ldmia` of three words, then one more |",
     "| `0x0804A790` | `+0x9C` | one word |",
     "",
     "So the record is at least `0xA0` bytes, and it carries a 16 byte block at `+0x8C` that",
-    "one routine copies as a unit. A block copied whole is a sub-structure rather than a",
-    "scalar.",
+    "one routine copies as a unit. The copy is `ldmia r0!, {r2, r3, r4}` followed by one",
+    "`ldr` and one `str`, so the block is exactly four words. A block copied whole is a",
+    "sub-structure rather than a scalar.",
     "",
     "## 6. Where health is not",
     "",

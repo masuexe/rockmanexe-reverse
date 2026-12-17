@@ -64,12 +64,13 @@ Four short routines write further fields of the record:
 |---|---|---|
 | `0x0804A38A` | `+0x88` | a halfword |
 | `0x0804A392` | `+0x8A` | a halfword |
-| `0x0804A59E` | `+0x8C` | a 16 byte copy through `ldmia` and `stmia` |
+| `0x0804A59E` | `+0x8C` | a 16 byte copy: `ldmia` of three words, then one more |
 | `0x0804A790` | `+0x9C` | one word |
 
 So the record is at least `0xA0` bytes, and it carries a 16 byte block at `+0x8C` that
-one routine copies as a unit. A block copied whole is a sub-structure rather than a
-scalar.
+one routine copies as a unit. The copy is `ldmia r0!, {r2, r3, r4}` followed by one
+`ldr` and one `str`, so the block is exactly four words. A block copied whole is a
+sub-structure rather than a scalar.
 
 ## 6. Where health is not
 
