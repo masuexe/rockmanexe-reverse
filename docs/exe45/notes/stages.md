@@ -65,6 +65,9 @@ call sites; they are collected here because a stage layout has to set the same b
   the table that fills it was not found. The grid address has only 7 dword literals, and a
   scan of the addresses 0x02038600 to 0x02038900 finds no store to the grid: every site
   that holds one of those literals decodes as data, not as code.
+- **A computed grid base.** The neighbour addresses 0x02038690 and 0x020386A0 have 5 and 3
+  literals, and all of them also decode as data. So the writer reaches the grid through a
+  register, not through a literal.
 - **A random field pool.** `0x08064AE0` picks the background from the setup, not at random, so a random
   pool, if it exists, is decided before the battle.
 - **The battle settings record.** Its address was not found.
