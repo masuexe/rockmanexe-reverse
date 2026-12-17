@@ -33,9 +33,17 @@ by 26 literals, so it is shared.
 | `0x0800BFEC` | one byte, after setting `0x02004F40 + 0x1A` |
 | `0x08027C7C` | the byte at record + 7, read through a table at `0x082A8344` |
 
-The second caller reads a signed byte from the table, stores it at record + 7, and
-renders only when it is not negative. So the table at `0x082A8344` maps a record to
-a text id.
+The second caller builds the id in three steps:
+
+1. Read the mode byte at `0x082A8338 + (signed byte at record + 5)`. The twelve
+   bytes there are `03 04 05 06 01 02 00 07 08 09 0A 0B`.
+2. Add the record offset + 0x1C, which is the cursor within the record.
+3. Read the signed byte at `0x082A8344 + that sum`, store it at record + 7, and
+   render only when it is not negative.
+
+So `0x082A8344` holds one signed text id per record position, and `-1` means the
+record has no text at that position. The table starts `45, -1, -1, 44, -1, -1, -1,
+46, 47, 48, 49, 50`, so the ids are sparse and the -1 fill is common.
 
 ## 4. The second copy and the render state
 
@@ -48,5 +56,6 @@ and the two tables are read as a pair.
 - **Which id is which text.** The id space is 0 to 63, but no id was tied to a
   string.
 - **The glyph bitmaps.** Still unfound, so the staged run cannot be drawn.
-- **The table at `0x082A8344`.** It supplies an id, but its own shape was not read.
+- **The extent of `0x082A8344`.** The head is read; the table length is not, because
+  the index comes from the record offset and no bound check was found.
 
