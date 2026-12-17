@@ -79,6 +79,19 @@ def check(rom):
     said.append(
         "Field offsets seen beside the record literal: +0 (state), +4, +6, +7 and +0xA."
     )
+
+    # The battle sub state block 0x02004830 has 61 literal references.
+    pat2 = struct.pack("<I", 0x02004830)
+    n = 0
+    j = rom.data.find(pat2)
+    while j >= 0:
+        n += 1
+        j = rom.data.find(pat2, j + 1)
+    assert n == 61, "the sub state literal count changed: %d" % n
+    said.append(
+        "The battle sub state block 0x02004830 has 61 dword literals, 10 of them in the "
+        "battle code range. It is a larger block than the stage record."
+    )
     return said
 
 
@@ -121,7 +134,15 @@ def build():
         "Beside the record literal the code names these field offsets: `+0` (the state),",
         "`+4`, `+6`, `+7` and `+0xA`.",
         "",
-        "## 4. What this does not give",
+        "## 4. The battle sub state block 0x02004830",
+        "",
+        "The nearby block at 0x02004830 has 61 dword literals; 10 of them are in the battle code",
+        "range. Beside the literals the add immediates are mostly +0 (26 sites) and +0x70 (7",
+        "sites), and the load immediates are small values up to 0x78. The block is the battle",
+        "sub state named in [battle-loop.md](battle-loop.md); its +0x265 byte is the object",
+        "spawn guard.",
+        "",
+        "## 5. What this does not give",
         "",
         "- **The field meanings.** Only `+0` is named, and only as the state index.",
         "- **The record size.** No size was read from the code.",
