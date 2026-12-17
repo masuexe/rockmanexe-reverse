@@ -32,6 +32,9 @@ class Rom:
     def u16(self, at):
         return struct.unpack_from("<H", self.data, at - BASE)[0]
 
+    def halfwords(self, at, n):
+        return struct.unpack_from("<%dH" % n, self.data, at - BASE)
+
     def bl_target(self, at):
         hi = self.u16(at) & 0x7FF
         if hi & 0x400:
@@ -66,6 +69,12 @@ def check(rom: Rom) -> list:
         "So a chip name is not drawn by a literal text id. The id must come from data the call site reads, "
         "which is why searching for a literal id does not find the chip table."
     )
+    assert rom.halfwords(0x08011D38, 6) == (0xB530, 0x1C04, 0x1C25, 0x357C, 0x7BA0, 0x2800), \
+        "the 0x08011D38 routine changed"
+    said.append(
+        "One ldrb call site, 0x08011D38, builds its id from record + 0x7D and ORs 0x100 when the low "
+        "nibble of record + 0x23 is nonzero. So the id is a group byte plus a flag, not a literal."
+    )
     return said
 
 
@@ -96,6 +105,15 @@ def build(rom: Rom) -> str:
     add("A chip name is not drawn by a literal text id. The id comes from data the call site reads, so")
     add("searching the code for a literal chip-name id cannot find the chip table. That is why that route")
     add("failed.")
+    add("")
+    add("## 3b. How one call site builds its id")
+    add("")
+    add("The routine at `0x08011D38` is one of the `ldrb` call sites. It reads a byte at `record + 0x7D`")
+    add("into `r1`, and when the low nibble of `record + 0x23` is nonzero it ORs `0x100` into the same")
+    add("register. So the id is a **group byte plus a flag bit**, not a literal.")
+    add("")
+    add("That is the shape a chip-name id must have: the record holds the group and the index, and the")
+    add("flag chooses one of two groups. A search for a literal id cannot see this.")
     add("")
     add("## 4. What this does not read")
     add("")
