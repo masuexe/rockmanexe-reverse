@@ -133,6 +133,8 @@ of the 13 scene sub-state handlers in the table 0x082AA4F0 (scene states 13 to 1
 routine is a candidate for a health or cost pool, but no store of a known health was
 traced.
 
+The callers at 0x0803930C and 0x0803B4F6 index a u16 table by the byte at record +0x469A.
+That shape is a cost or capacity deduction rather than a health pool.
 ## 11. What this does not give
 
 - **The damage formula.** No subtraction from a health field was traced.
