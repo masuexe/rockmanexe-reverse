@@ -403,3 +403,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800A318	BR4J	func	gPanelCellLookupThunk	r0 r1	verified	docs/exe45/notes/stages.md	Jumps to 0x0800AC34
 0x0871EADC	BR4J	table	gRecordTable20a	0x20 byte records	verified	docs/exe45/notes/stages.md	A 0x20 byte record table indexed at 0x08009C8C; the record bytes read as u16 tile-like ids
 0x0871F3FC	BR4J	table	gRecordTable20b	0x20 byte records	verified	docs/exe45/notes/stages.md	A 0x20 byte record table indexed at 0x08009D40
+0x0800D57A	BR4J	func	gPanelTargetWrite	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Writes a chosen panel column and row at [AIData + 0x70] + 0x16 and +0x17, then the byte as a halfword at +0x18
+0x080139EE	BR4J	func	gSideWord	none	verified	docs/exe45/notes/chip-use.md	Returns the word whose bits select the per-side panel masks
+0x08023936	BR4J	func	gBusterFill2	none	verified	docs/exe45/notes/buster-stats.md	The other buster fill: reads NaviStats +0x2B and builds the damage halfword
+0x0800A85C	BR4J	func	gPanelTestNoZero	r0 r1 r2 r3	verified	docs/exe45/notes/chip-use.md	The same two comparisons as 0x0800A708 but it does not reject a word of 0 first
+0x08001392	BR4J	func	gRandomPick	none	verified	docs/exe45/notes/chip-use.md	Chooses one of the collected cells
+0x08007E7C	BR4J	func	gFlagBit04Read	none	verified	docs/exe45/notes/chip-use.md	Returns bit 0x04 of 0x08007FC0
