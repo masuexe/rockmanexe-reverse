@@ -181,3 +181,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080427E4	A89J	func	gBattleState12Entry7	none	verified	docs/exegp/notes/battle-loop.md	Scene state 12 entry 7: dispatches through 0x082AD098 on the record byte
 0x0804AA08	A89J	func	gBattleSettleResult	none	verified	docs/exegp/notes/battle-loop.md	The settle routine: returns the byte at 0x0200BD20 + 0xA1 when 0x0804AA84 returns zero
 0x0804AA84	A89J	func	gCoreBattleStateDispatch	none	verified	docs/exegp/notes/battle-loop.md	The core battle record nine-state machine dispatcher (table 0x0804AAB8)
+0x0802FB5C	A89J	func	gBattlePhaseTableDispatch	none	verified	docs/exegp/notes/battle-loop.md	The phase dispatcher: the byte at record +2 (bound 8) indexes the 9 entry table 0x0802FB70
+0x0802FB70	A89J	table	gBattlePhaseTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	The 9 entry phase table
+0x0802FB74	A89J	func	gBattlePhaseEntry0	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 0
+0x0802FB98	A89J	func	gBattlePhaseEntry2	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 2
+0x0802FBA0	A89J	func	gBattlePhaseEntry3	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 3
+0x0802FBB8	A89J	func	gBattlePhaseEntry6	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 6
+0x0802FC38	A89J	func	gBattlePhaseEntry7	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 7
+0x0802FBDC	A89J	func	gBattlePhaseEntry8	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 8
+0x0802FC88	A89J	func	gBattlePhaseWait	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 1 and 5 and the out of range target
