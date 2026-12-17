@@ -185,6 +185,17 @@ def check(rom):
         "through a nine-entry table at 0x0802FB70. Entry 4 is 0x0802FBB0, which calls the "
         "battle update 0x0803082C."
     )
+
+    # The update walks 210 entries of 16 bytes and reads three high offsets.
+    assert rom.u16(0x08030872) == 0x0139, "the entry stride changed"
+    assert rom.u16(0x08030878) == 0x25D2, "the count immediate changed"
+    assert rom.u16(0x0803089C) == 0x21D4, "the second field immediate changed"
+    assert rom.u32(0x080308F0) == 0x1B3, "the third field literal changed"
+    said.append(
+        "The battle update walks 210 entries at a stride of 16 bytes. For each entry it reads "
+        "the bytes at +0x1A4, +0x1A8 and +0x1B3, and tests two of them as bit 31 of a left "
+        "shift by 30, which is a two bit field."
+    )
     return said
 
 
@@ -371,7 +382,24 @@ def build():
     add("The main body then loops over `0xD2` (210) entries with a stride of `0x10`, and")
     add("reaches the chip effect dispatcher `0x080309B0` for each.")
     add("")
-    add("## 11. What this does not give")
+    add("")
+    add("## 11. The entry walk")
+    add("")
+    add("The battle update walks 210 entries at a stride of 16 bytes. For each entry it reads")
+    add("three bytes at the offsets below, and tests two of them as a two bit field by")
+    add("shifting left by 30 and keeping the top bit.")
+    add("")
+    add("| Offset | Read as |")
+    add("|---|---|")
+    add("| `+0x1A4` | a byte, then bits 30 and 31 of the left shift |")
+    add("| `+0x1A8` | a byte, then bits 30 and 31 of the left shift |")
+    add("| `+0x1B3` | a byte, compared against a counter |")
+    add("")
+    add("The offsets reach past `0x1A4`, which is much larger than the 16 byte stride, so the")
+    add("loop index and the field offsets are measured from different bases. The note records")
+    add("both numbers and does not claim a single record layout.")
+    add("")
+    add("## 12. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")
