@@ -121,7 +121,17 @@ The text archive contains turn rule strings. These are quotes, not a formula:
 So the archive names a per-turn panel damage and a per-turn HP drain. No code was read that
 applies them.
 
-## 10. What this does not give
+## 10. A subtract-if-enough routine
+
+0x0803FD80 reads the dword at its argument +0x20. When that word is at least the value
+passed in, it subtracts the value and stores the word back, and returns 0. When the
+word is smaller it returns 1.
+
+It has four call sites: 0x08036990, 0x08036A92, 0x0803930C and 0x0803B4F6. The caller at
+0x08036990 takes the value from a u16 table at 0x082AA258. The routine is a candidate
+for a health or cost pool, but no store of a known health was traced.
+
+## 11. What this does not give
 
 - **The damage formula.** No subtraction from a health field was traced.
 - **The status list.** No table of status ids and durations was found.
