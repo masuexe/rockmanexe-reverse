@@ -172,3 +172,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02005130	A89J	ram	gSceneBlock02005130	+0x14 state byte +0xC +0xE	verified	docs/exegp/notes/battle-loop.md	44 literals; +0x14 a state byte (6, 12, 13 skip a copy); +0xC and +0xE halfwords
 0x02005168	A89J	ram	gSceneBlock02005168	+0x14	verified	docs/exegp/notes/battle-loop.md	47 literals; receives the copy from 0x02005130 +0xC and +0xE
 0x0200517C	A89J	ram	gBattleResultRecord	bytes	verified	docs/exegp/notes/battle-loop.md	31 literals; the settle result record the settle phase reads
+0x0802FAF8	A89J	func	gBattlePhaseDispatch	none	verified	docs/exegp/notes/battle-loop.md	The battle phase dispatcher: reads the byte at 0x0200B810 +0 and indexes the 5 entry table 0x082A8394
+0x0802FBB0	A89J	func	gBattlePhaseDispatchEntry4	none	verified	docs/exegp/notes/battle-loop.md	Phase dispatcher entry 4: calls the battle update 0x0803082C with the record
+0x0803362E	A89J	func	gBattlePhaseSetup	none	verified	docs/exegp/notes/battle-loop.md	The setup phase helper: calls 0x0800E7FC and writes 3 to the phase byte at +0x02
+0x0803364C	A89J	func	gBattlePhaseInput	none	verified	docs/exegp/notes/battle-loop.md	The input phase helper: reads +0x19C or +0x1A0 through 0x0804A0F8 then splits the nibbles
+0x080336BA	A89J	func	gBattlePhaseSettle	none	verified	docs/exegp/notes/battle-loop.md	The settle phase helper: calls 0x0804AA08 and handles the -2 and -1 sentinels
+0x0803380A	A89J	func	gBattlePhaseExit	none	verified	docs/exegp/notes/battle-loop.md	The shared exit: reloads 0x50 stack bytes and restores five registers
+0x080427E4	A89J	func	gBattleState12Entry7	none	verified	docs/exegp/notes/battle-loop.md	Scene state 12 entry 7: dispatches through 0x082AD098 on the record byte
+0x0804AA08	A89J	func	gBattleSettleResult	none	verified	docs/exegp/notes/battle-loop.md	The settle routine: returns the byte at 0x0200BD20 + 0xA1 when 0x0804AA84 returns zero
+0x0804AA84	A89J	func	gCoreBattleStateDispatch	none	verified	docs/exegp/notes/battle-loop.md	The core battle record nine-state machine dispatcher (table 0x0804AAB8)
