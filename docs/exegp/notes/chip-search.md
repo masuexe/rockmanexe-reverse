@@ -59,7 +59,7 @@ support.
 | 0x0805 asset block records | sprite index lists in two ascending runs, variable spacing | notes/exclusions.md |
 | 0x0804DD86 curve | a fixed-point curve peaking at 256, not HP data | notes/curve.md |
 | 0x0815F5F8 tile map | 4bpp tile-index map, 13 runs of 12 | notes/tile-map.md |
-| 0x08708280 | a PCM sample bank, not glyph bitmaps | notes/sample-bank.md |
+| 0x08708280 | the text font, so not the chip table | notes/font-atlas.md |
 | text master table | no code reference; access watchpoint did not fire on driven screens | notes/text-use.md |
 | encoding-code runs | repetitive (20 of 48 have <=3 distinct codes): not established as text | notes/alphabet.md |
 | GBA LZ77 compression | no valid stream in the ROM: assets are raw | notes/extract-map.md |

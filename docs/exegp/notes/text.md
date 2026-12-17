@@ -5,19 +5,17 @@ Generated from the ROM by `scripts/exegp_text.py`. Do not edit by hand.
 The ROM holds two parallel tables and a routine that reads both. This document records them.
 extractor needs to read a chip name, a navi name or a battle message.
 
-## 1. The sample bank
+## 1. The font table
 
 `0x08708280` holds 51 word-relative offsets that ascend from 204 to 3738. Each is added to its own slot's
 address, so a record is at `0x08708280 + 4*index + offset`.
 
-The first record is at `0x0870834C` and starts `06 2F 2F 00`. The records are therefore **not raw
-bitmaps**: each carries a small header first.
+The first record is at `0x0870834C` and starts `06 2F 2F 00`. Each record carries a four byte header.
 
-0x08002B20 reads the record's byte `+1` and byte `+2` and computes `+2 - +1 + 1`. An earlier pass
-read that as a glyph column span. `notes/sample-bank.md` shows the two bytes are a sample start and end
-range: byte `+1` is at most byte `+2` in all 51 records, which a column span would not guarantee.
-
-So these records are PCM samples, and this ROM's glyph tables remain unfound.
+0x08002B20 reads the record's byte `+1` and byte `+2` and computes `+2 - +1 + 1`. That is the column
+span. The header byte at `+0` is the row count, and the size law `4 + span * rows * 2` holds for all 50
+records that have a following record. So these records are font bitmaps; `notes/font-atlas.md` has the
+full reading.
 
 ## 2. The encoding table
 
@@ -42,7 +40,7 @@ through `0x08708280` and a word through `0x08709A80`. It stores both at `0x02003
 `0x020030A0` is the render state.
 
 The two tables are parallel: the same index gives both a record and a code list.
-The record is PCM sample data, so that pairing does not make a character.
+The record is a font bitmap and the code list is the glyph order, so the pair is the glyph.
 
 ## 4. What this does not read
 

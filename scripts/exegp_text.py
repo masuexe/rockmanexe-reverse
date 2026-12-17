@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""EXEGP (A89J) text: the sample bank, the encoding lists and the strings.
+"""EXEGP (A89J) text: the font table, the encoding lists and the strings.
 
 Reads the ROM rom_re resolves as exegp:A89J and writes:
 
   docs/exegp/notes/text.md
-      the sample bank 0x08708280 (word-relative offsets; notes/sample-bank.md), the encoding table 0x08709A80
+      the font table 0x08708280 (word-relative offsets; notes/font-atlas.md), the encoding table 0x08709A80
       (absolute pointers to u16 code lists ended by 0xFE00), and 0x08002B20, which has no caller
 
   python3 scripts/exegp_text.py            # write the document
@@ -21,7 +21,7 @@ import rom_re  # noqa: E402
 BASE = 0x08000000
 GAME_CODE = "A89J"
 
-GLYPHS = 0x08708280          # word-relative offsets to PCM sample records (see notes/sample-bank.md)
+GLYPHS = 0x08708280          # word-relative offsets to font records (see notes/font-atlas.md)
 ENCODING = 0x08709A80        # absolute pointers to u16 code lists
 ENTRIES = 51
 CODE_END = 0xFE00            # ends an encoding list; the strings use 0xFF00
@@ -70,8 +70,8 @@ def check(rom: Rom) -> list:
     assert all(4 < v < 0x2000 for v in offsets), "a glyph offset is out of range"
     said.append(
         "0x08708280 holds %d word-relative offsets that ascend from %d to %d. Each is added to its own slot's "
-        "address, so a record is at 0x08708280 + 4*index + offset. notes/sample-bank.md records that the "
-        "records are PCM samples, not glyphs." % (ENTRIES, offsets[0], offsets[-1])
+        "address, so a record is at 0x08708280 + 4*index + offset. notes/font-atlas.md records that the "
+        "records are font bitmaps of rows by span pixels." % (ENTRIES, offsets[0], offsets[-1])
     )
 
     # The first glyph record, resolved.
@@ -171,19 +171,17 @@ def build(rom: Rom) -> str:
     add("extractor needs to read a chip name, a navi name or a battle message.")
     add("")
 
-    add("## 1. The sample bank")
+    add("## 1. The font table")
     add("")
     add("`0x08708280` holds 51 word-relative offsets that ascend from 204 to 3738. Each is added to its own slot's")
     add("address, so a record is at `0x08708280 + 4*index + offset`.")
     add("")
-    add("The first record is at `0x0870834C` and starts `06 2F 2F 00`. The records are therefore **not raw")
-    add("bitmaps**: each carries a small header first.")
+    add("The first record is at `0x0870834C` and starts `06 2F 2F 00`. Each record carries a four byte header.")
     add("")
-    add("0x08002B20 reads the record's byte `+1` and byte `+2` and computes `+2 - +1 + 1`. An earlier pass")
-    add("read that as a glyph column span. `notes/sample-bank.md` shows the two bytes are a sample start and end")
-    add("range: byte `+1` is at most byte `+2` in all 51 records, which a column span would not guarantee.")
-    add("")
-    add("So these records are PCM samples, and this ROM's glyph tables remain unfound.")
+    add("0x08002B20 reads the record's byte `+1` and byte `+2` and computes `+2 - +1 + 1`. That is the column")
+    add("span. The header byte at `+0` is the row count, and the size law `4 + span * rows * 2` holds for all 50")
+    add("records that have a following record. So these records are font bitmaps; `notes/font-atlas.md` has the")
+    add("full reading.")
     add("")
 
     add("## 2. The encoding table")
@@ -210,7 +208,7 @@ def build(rom: Rom) -> str:
     add("`0x020030A0` is the render state.")
     add("")
     add("The two tables are parallel: the same index gives both a record and a code list.")
-    add("The record is PCM sample data, so that pairing does not make a character.")
+    add("The record is a font bitmap and the code list is the glyph order, so the pair is the glyph.")
     add("")
 
     add("## 4. What this does not read")

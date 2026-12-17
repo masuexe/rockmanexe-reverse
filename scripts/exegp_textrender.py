@@ -119,7 +119,7 @@ def build():
     add("## 2. The two tables and the staging buffer")
     add("")
     add("The routine loads both table bases from its own literal pool: `0x08708280` for the")
-    add("sample bank and `0x08709A80` for the encoding list. It then copies the glyph run to")
+    add("font table and `0x08709A80` for the encoding list. It then copies the glyph run to")
     add("`0x03002420`, which is the staging buffer the tile upload reads. The buffer is named")
     add("by 26 literals, so it is shared.")
     add("")
