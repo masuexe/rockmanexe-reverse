@@ -18,7 +18,24 @@ Step 1 calls `0x08046AC0` with `0x8004` and succeeds only when the halfword at `
 `0x8004`. In sub-state 2 the halfword read `0x800A`; writing `0x8004` there moved the counter from
 1 to 2.
 
-After that the counter stays at 2: sub-state 2 step 2 calls `0x08046810`, which was not followed.
+After that the counter stays at 2: sub-state 2 step 2 calls `0x08046810`.
+
+## 3. Sub-state 2 step 2
+
+`0x08046810` is a 7-entry switch on the byte at `0x0200B7A9` (value 0 when reached), table at
+`0x0804682C`. The state block at `0x0200B7A8` reads `02 00 00 00 01 00 0A 0A 00 00 04 80`:
+counter 2 at +0, switch 0 at +1, and the `0x8004` halfword at +0xA.
+
+Entry 0 is `0x08046848`, which calls `SceneSetupA(1, 0x85, 1)`. Entry 1 is `0x08046854`, which
+calls `0x0800B0B0`. Entries 2 to 6 are `0x080468F0`, `0x0804691E`, `0x08046930`, `0x08046936`
+and `0x08046948`.
+
+## 4. What this does not read
+
+- **Whether a normal game path reaches these states.** The writes are not a normal input path.
+- **Sub-state 2 step 2 beyond entry 0.** Not followed.
+- **The chip table.** Still unfound (`notes/chip-search.md`).
+
 
 ## 3. What this does not read
 
