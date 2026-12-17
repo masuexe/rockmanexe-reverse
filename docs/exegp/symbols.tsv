@@ -285,3 +285,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E7FC	A89J	func	gBattlePhaseHelper	none	verified	docs/exegp/notes/battle-loop.md	The setup phase calls it: reads 0x02005130 + 0x14 and copies +0xC and +0xE
 0x08000419	A89J	func	gSceneTickThumb	none	verified	docs/exegp/notes/tasks.md	The scene tick 0x08000418 with its Thumb bit (a word in 0x08000410)
 0x080004FD	A89J	func	gSceneTickCompanion	none	verified	docs/exegp/notes/tasks.md	The companion word after 0x08000419 in 0x08000410
+0x0804DA10	A89J	func	gSignedDivide	none	verified	docs/exegp/extract-map.md	The signed divide called by RandomHalfword 0x08005294
+0x080052C8	A89J	data	gRandomStateLiteral	none	verified	docs/exegp/rom-map.md	The only dword literal of 0x02004828 (outside the battle code)
+0x08047A6E	A89J	func	gDamageCandidateSub	none	verified	docs/exegp/notes/damage-and-status.md	A sub then store site: evaluates (value * 8 - value) * 16 + 32
+0x080264A5	A89J	data	gSceneEntryWord	none	verified	docs/exegp/notes/tasks.md	The word handed to 0x08000E80 at the end of the scene tick
+0x0804D82C	A89J	func	gMemCopyHelper	none	verified	docs/exegp/rom-map.md	The copy helper for 0x08055844 to 0x06007800 and 0x0804E024 to 0x03002420
+0x0804E024	A89J	data	gIwramTemplate	8 bytes	verified	docs/exegp/rom-map.md	8 bytes copied to IWRAM 0x03002420
