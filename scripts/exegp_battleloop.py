@@ -23,6 +23,11 @@ SETTINGS_MAX = 11
 SETTINGS_DISPATCH = 0x081CB428
 SETTINGS_DISPATCH_ENTRIES = (0x080091B1, 0x08009271, 0x08009271, 0x0800932D)
 NEXT_ANCHOR = 0x02004F40
+SOUND = 0x0804A080
+SOUND_INNER = 0x08003030
+M4A_PLAY = 0x0804C3BC
+CALLEES = 51
+CALLS = 342
 
 # The state 12 sub-table, entry by entry.
 STATE_ROUTINES = (0x08035B5D, 0x08035B91, 0x08035BAD, 0x08035C01, 0x08035C5D,
@@ -110,6 +115,42 @@ def check(rom):
         "Handler 0 takes the low 5 bits of the word at 0x02003670, subtracts 0x10 and treats "
         "the result as a signed lane offset. It moves the position at record + 0x20 and "
         "+ 0x24 toward the target at + 0x28 and + 0x2A."
+    )
+
+    # The nine routines make 342 calls to 51 distinct targets.
+    def bl(pc):
+        hw = rom.u16(pc)
+        if (hw >> 11) & 0x1F != 0b11110:
+            return None
+        hw2 = rom.u16(pc + 2)
+        if (hw2 >> 11) & 0x1F not in (0b11111, 0b11101):
+            return None
+        hi = hw & 0x7FF
+        if hi & 0x400:
+            hi -= 0x800
+        return (pc + 4 + (hi << 12) + ((hw2 & 0x7FF) << 1)) & 0xFFFFFFFF
+
+    seen = set()
+    total = 0
+    for start in SUB_ROUTINES:
+        base = start & ~1
+        for off in range(0, 0x600, 2):
+            t = bl(base + off)
+            if t and 0x08000000 <= t < 0x08050000:
+                seen.add(t)
+                total += 1
+    assert len(seen) == CALLEES, "the callee count changed: %d" % len(seen)
+    assert total == CALLS, "the call count changed: %d" % total
+    said.append(
+        "The nine battle routines make %d calls to %d distinct targets." % (total, len(seen))
+    )
+
+    assert rom.u16(SOUND) == 0xB500, "the sound helper moved"
+    assert rom.u16(SOUND_INNER) == 0xB510, "the sound inner moved"
+    assert rom.u16(0x0800303C) == 0xF9BF, "the M4A play call changed"
+    said.append(
+        "The most called target, 0x0804A080 with 50 calls, wraps 0x08003030, which calls the "
+        "M4A play routine 0x0804C3BC. Sound is the most frequent request."
     )
     return said
 
@@ -220,7 +261,31 @@ def build():
     add("target, the current position and `0x1000`. So `0x08009434` is the easing step and")
     add("`0x1000` is its rate.")
     add("")
-    add("## 7. What this does not give")
+    add("")
+    add("## 7. What the nine routines call")
+    add("")
+    add("The nine routines make 342 calls to 51 distinct targets. The twelve most called are:")
+    add("")
+    add("| Target | Calls | Role |")
+    add("|---|---|---|")
+    add("| `0x0804A080` | 50 | sound play |")
+    add("| `0x080068E4` | 29 | not read |")
+    add("| `0x08007E9C` | 22 | init |")
+    add("| `0x080244C4` | 17 | not read |")
+    add("| `0x08004F0C` | 13 | fade wait |")
+    add("| `0x08004F74` | 13 | not read |")
+    add("| `0x0804331C` | 13 | not read |")
+    add("| `0x08024610` | 12 | not read |")
+    add("| `0x08004DF0` | 9 | fade set |")
+    add("| `0x08044CE8` | 9 | not read |")
+    add("| `0x08004E38` | 6 | fade clear |")
+    add("| `0x0800BC90` | 6 | background |")
+    add("")
+    add("The most called target wraps `0x08003030`, which calls the M4A play routine")
+    add("`0x0804C3BC`. So sound is the most frequent request, which fits a battle that")
+    add("announces each action.")
+    add("")
+    add("## 8. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")

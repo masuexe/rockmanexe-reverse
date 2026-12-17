@@ -118,7 +118,31 @@ Otherwise it steps the position toward the target by calling `0x08009434` with t
 target, the current position and `0x1000`. So `0x08009434` is the easing step and
 `0x1000` is its rate.
 
-## 7. What this does not give
+
+## 7. What the nine routines call
+
+The nine routines make 342 calls to 51 distinct targets. The twelve most called are:
+
+| Target | Calls | Role |
+|---|---|---|
+| `0x0804A080` | 50 | sound play |
+| `0x080068E4` | 29 | not read |
+| `0x08007E9C` | 22 | init |
+| `0x080244C4` | 17 | not read |
+| `0x08004F0C` | 13 | fade wait |
+| `0x08004F74` | 13 | not read |
+| `0x0804331C` | 13 | not read |
+| `0x08024610` | 12 | not read |
+| `0x08004DF0` | 9 | fade set |
+| `0x08044CE8` | 9 | not read |
+| `0x08004E38` | 6 | fade clear |
+| `0x0800BC90` | 6 | background |
+
+The most called target wraps `0x08003030`, which calls the M4A play routine
+`0x0804C3BC`. So sound is the most frequent request, which fits a battle that
+announces each action.
+
+## 8. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
 - **The turn structure.** No three-path selection or branch probability was found.
