@@ -273,7 +273,6 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08036A92	A89J	func	gSubtractCaller2	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80
 0x0803930C	A89J	func	gSubtractCaller3	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
 0x0803B4F6	A89J	func	gSubtractCaller4	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
-0x081CC47C	A89J	table	gBattleObjectVtable	24 words	verified	docs/exegp/notes/objects.md	The battle object vtable: 8 methods by 3 variants at variant * 8 + method
 0x081D93DC	A89J	table	gChunkDirectory	none	verified	docs/exegp/notes/e1e-table.md	The chunk directory; holds a record with word 0 = 0x081E0000
 0x08457644	A89J	table	gTextGroup2Table	none	verified	docs/exegp/notes/text-groups.md	Text group table 2 third word
 0x0814D6F4	A89J	data	gTaskStateTrailingWord1	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
