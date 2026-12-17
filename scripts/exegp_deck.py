@@ -33,6 +33,9 @@ LOOKUP_CALLERS = (0x08023F3E, 0x0802E770, 0x080343FC, 0x080400CA, 0x08040202,
                   0x080413E4, 0x080413F4, 0x08041432, 0x0804171E, 0x080417A6,
                   0x08042708, 0x08047700, 0x08047764, 0x08048648, 0x08048662,
                   0x0804866E)
+LITERAL_KEY_CALLERS = (0x080400CA, 0x08040202, 0x0804079E, 0x08041358, 0x080413E4,
+                       0x080413F4, 0x08041432, 0x0804171E, 0x080417A6, 0x08042708,
+                       0x08048648)
 
 # The helper functions, with the first halfword at each address.
 FUNCS = {
@@ -159,6 +162,18 @@ def check(rom):
         "many subsystems read a deck or chip field through it."
     )
 
+    # Eleven callers pass the literal 0x1000, which is kind 1.
+    literal = []
+    for pc in LOOKUP_CALLERS:
+        window = [rom.u16(pc - 16 + 2 * k) for k in range(8)]
+        if 0x2080 in window and 0x0140 in window:
+            literal.append(pc)
+    assert tuple(literal) == LITERAL_KEY_CALLERS, "the literal key callers changed"
+    said.append(
+        "Eleven of the 21 callers build the key 0x80 shifted left five times, which is 0x1000 "
+        "and therefore kind 1. The other ten pass a key they computed."
+    )
+
     for address, want in CLASS_BONUS_TEXT.items():
         assert rom.u16(address) == want, "the class bonus text at 0x%08X moved" % address
     said.append(
@@ -265,6 +280,10 @@ def build(rom):
     add("")
     add("The low 12 bits are the record or slot index. So one accessor answers four kinds")
     add("of question, and a caller selects the kind by the key it passes.")
+    add("")
+    add("Eleven of the 21 callers build the key as `0x80 << 5`, which is `0x1000` and therefore")
+    add("kind 1. The other ten pass a key they computed, so a caller can select a kind at run")
+    add("time as well as at assembly time.")
     add("")
     add("## 6. The two deck records in the save file")
     add("")

@@ -94,6 +94,10 @@ The key is a 16-bit value and the top nibble is the kind:
 The low 12 bits are the record or slot index. So one accessor answers four kinds
 of question, and a caller selects the kind by the key it passes.
 
+Eleven of the 21 callers build the key as `0x80 << 5`, which is `0x1000` and therefore
+kind 1. The other ten pass a key they computed, so a caller can select a kind at run
+time as well as at assembly time.
+
 ## 6. The two deck records in the save file
 
 The measured save file holds two deck records at 0x40C and 0x49C. They are 0x90
