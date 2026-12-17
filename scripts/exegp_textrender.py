@@ -24,6 +24,10 @@ SAMPLES = 0x08708280
 ENCODING = 0x08709A80
 STAGING = 0x03002420
 STATE = 0x020030A0
+MODE_TABLE = 0x082A8338
+ID_TABLE = 0x082A8344
+MODE_BYTES = (3, 4, 5, 6, 1, 2, 0, 7, 8, 9, 10, 11)
+ID_HEAD = (45, -1, -1, 44, -1, -1, -1, 46, 47, 48, 49, 50)
 CALLERS = (0x0800BFEC, 0x08027C7C)
 
 # The first three instructions that scale the id and load the sample table.
@@ -65,6 +69,17 @@ def check(rom):
     said.append(
         "Two sites call the renderer: 0x0800BFEC passes one byte, and 0x08027C7C passes the "
         "byte at record + 7 after a table read at 0x082A8344."
+    )
+
+    modes = tuple(rom.data[MODE_TABLE - BASE + i] for i in range(12))
+    assert modes == MODE_BYTES, "the mode table changed: %r" % (modes,)
+    ids = tuple(struct.unpack_from("<b", rom.data, ID_TABLE - BASE + i)[0] for i in range(12))
+    assert ids == ID_HEAD, "the text id table head changed: %r" % (ids,)
+    assert -1 in ids, "the empty marker is gone from the id table"
+    said.append(
+        "The caller reads a mode byte at 0x082A8338, adds the record offset + 0x1C, and uses "
+        "the sum as the index into 0x082A8344. That table holds signed text ids, and -1 "
+        "means the record has no text."
     )
 
     assert rom.u32(0x08002BA4) == STATE, "the render state literal moved"
@@ -115,9 +130,17 @@ def build():
     add("| `0x0800BFEC` | one byte, after setting `0x02004F40 + 0x1A` |")
     add("| `0x08027C7C` | the byte at record + 7, read through a table at `0x082A8344` |")
     add("")
-    add("The second caller reads a signed byte from the table, stores it at record + 7, and")
-    add("renders only when it is not negative. So the table at `0x082A8344` maps a record to")
-    add("a text id.")
+    add("The second caller builds the id in three steps:")
+    add("")
+    add("1. Read the mode byte at `0x082A8338 + (signed byte at record + 5)`. The twelve")
+    add("   bytes there are `03 04 05 06 01 02 00 07 08 09 0A 0B`.")
+    add("2. Add the record offset + 0x1C, which is the cursor within the record.")
+    add("3. Read the signed byte at `0x082A8344 + that sum`, store it at record + 7, and")
+    add("   render only when it is not negative.")
+    add("")
+    add("So `0x082A8344` holds one signed text id per record position, and `-1` means the")
+    add("record has no text at that position. The table starts `45, -1, -1, 44, -1, -1, -1,")
+    add("46, 47, 48, 49, 50`, so the ids are sparse and the -1 fill is common.")
     add("")
     add("## 4. The second copy and the render state")
     add("")
@@ -130,7 +153,8 @@ def build():
     add("- **Which id is which text.** The id space is 0 to 63, but no id was tied to a")
     add("  string.")
     add("- **The glyph bitmaps.** Still unfound, so the staged run cannot be drawn.")
-    add("- **The table at `0x082A8344`.** It supplies an id, but its own shape was not read.")
+    add("- **The extent of `0x082A8344`.** The head is read; the table length is not, because")
+    add("  the index comes from the record offset and no bound check was found.")
     add("")
     return "\n".join(out) + "\n"
 
