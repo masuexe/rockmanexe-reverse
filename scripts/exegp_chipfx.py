@@ -104,6 +104,26 @@ def check(rom):
         "0xFE, a clear sentinel. No site was found that writes a value from the chip data "
         "+0x0E getter, so the link from the chip field to this byte is not shown."
     )
+
+    # Of the 94 sites, only the dispatcher reads the byte.
+    reads = 0
+    writes = 0
+    for at in range(0, len(rom.data) - 8, 2):
+        hw = _s.unpack_from("<H", rom.data, at)[0]
+        if (hw & 0xF800) == 0x2000 and (hw & 0xFF) == 0xD9:
+            hw2 = _s.unpack_from("<H", rom.data, at + 2)[0]
+            if (hw2 & 0xFFC0) == 0x0040:
+                nxt = _s.unpack_from("<H", rom.data, at + 6)[0]
+                if (nxt & 0xF800) == 0x7800:
+                    reads += 1
+                else:
+                    writes += 1
+    assert reads == 1, "the 0x1B2 reader count changed: %d" % reads
+    assert writes == 93, "the 0x1B2 writer count changed: %d" % writes
+    said.append(
+        "Of the 94 sites, only one reads the 0x1B2 byte and it is the dispatcher at "
+        "0x080309A2. The other 93 write it."
+    )
     return said
 
 

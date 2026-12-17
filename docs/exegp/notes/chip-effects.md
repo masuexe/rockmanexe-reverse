@@ -59,9 +59,10 @@ The byte the dispatcher reads is at `r10 + r8 + 0x1B2`: the code adds `0xD9` shi
 one after the base pointer and the loop index. So the id is a field of the 210 entry
 array, not a direct read of the chip data.
 
-Ninety four sites build that address. Ninety one of them write the constant `0xFE`, a
-clear sentinel. No site was found that writes a value from the chip data `+0x0E` getter,
-so the link from the chip field to this byte is not shown.
+Ninety four sites build that address. Only one reads the byte, and it is the dispatcher
+at `0x080309A2`. The other ninety three write it: ninety one of them write the constant
+`0xFE`, a clear sentinel. No site was found that writes a value from the chip data
+`+0x0E` getter, so the link from the chip field to this byte is not shown.
 
 ## 5. What this does not give
 
