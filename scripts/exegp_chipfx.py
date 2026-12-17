@@ -15,6 +15,11 @@ import rom_re  # noqa: E402
 BASE = 0x08000000
 GAME_CODE = "A89J"
 TABLE = 0x080309C4
+DISPATCH = 0x080309B0
+INDEX_SUB = 0x080309AA
+BOUND = 0x080309AC
+THUMB_JUMP = 0x080309BC
+FALLBACK = 0x080335CC
 TABLE_COUNT = 255
 CHIP_DATA = 0x082A1AE0
 CHIP_COUNT = 249
@@ -30,6 +35,9 @@ class Rom:
 
     def u8(self, at):
         return self.data[at - BASE]
+
+    def u16(self, at):
+        return struct.unpack_from("<H", self.data, at - BASE)[0]
 
 
 def check(rom):
@@ -55,6 +63,20 @@ def check(rom):
     assert 0 not in handlers, "an id maps to the null handler"
     said.append(
         "The 174 used ids map to 93 distinct handlers of the 94 in the table."
+    )
+
+    # The dispatcher: subtract 1, bound at 254, scale by 4, load, jump.
+    assert rom.u16(INDEX_SUB) == 0x3801, "the index subtraction changed"
+    assert rom.u16(BOUND) == 0x28FE, "the bound changed"
+    assert rom.u16(0x080309AE) == 0xD901, "the bound branch changed"
+    assert rom.u16(DISPATCH) == 0xF002, "the fallback call changed"
+    assert rom.u16(0x080309B4) == 0x0080, "the scale changed"
+    assert rom.u32(0x080309C0) == TABLE, "the table literal moved"
+    assert rom.u16(THUMB_JUMP) == 0x4687, "the jump changed"
+    said.append(
+        "The dispatcher at 0x080309B0 takes a byte, subtracts 1, bounds it at 254, scales by "
+        "four, loads the table word and jumps with mov pc. Ids 1 to 255 therefore select the "
+        "255 entries, and an out of range value calls 0x080335CC first."
     )
     return said
 
