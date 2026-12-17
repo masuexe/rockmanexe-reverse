@@ -12,6 +12,7 @@ Target ROM:
 3. **Asset tables for an extractor**: [extract-map.md](extract-map.md) (the 0x0805 asset block and its 200
    pointers, and the reader that scales the VRAM bank)
 4. **What each milestone has, and what it lacks**: [status.md](status.md)
+   - **Deliverable overview, one line per milestone**: [OVERVIEW.md](OVERVIEW.md)
 5. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
