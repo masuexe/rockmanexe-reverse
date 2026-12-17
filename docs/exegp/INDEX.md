@@ -91,8 +91,8 @@ Target ROM:
      `0x02003670`: 111 references, and the field offsets named beside them
    - [notes/battle-loop.md](notes/battle-loop.md) — Scene state 12 is the battle state: its 14 routines,
      the nested table of 9 at `0x082AD098`, and the opening sequence
-   - [notes/damage-and-status.md](notes/damage-and-status.md) — The core battle record's health value at
-     `+0xA2` (300 at setup) and the counter at `+0x22`
+   - [notes/damage-and-status.md](notes/damage-and-status.md) — The core battle record's timer at `+0xA2`
+     (300 at setup, minus one per call) and the counter at `+0x22`
    - [notes/link-battle.md](notes/link-battle.md) — The link battle: the serial port setup at `0x08001BE4`
      and the busy poll at `0x08001C04`
    - [notes/asset-records.md](notes/asset-records.md) — The 200 records of the `0x0805` asset block: 49
