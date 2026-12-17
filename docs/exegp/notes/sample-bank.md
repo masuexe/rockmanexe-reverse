@@ -35,6 +35,15 @@ The first byte is a type in the range 2 to 13: 2 x4, 3 x6, 4 x27, 5 x3, 6 x4, 7 
 statements are wrong, and this note replaces them for this address. The glyph tables remain
 unfound.
 
+## 3b. It is the only offset table of its shape in the ROM
+
+A glyph table would be an ascending table of word-relative offsets. A search for strictly
+ascending tables of 23, 26 and 51 words finds exactly one match at each size, and every one
+of them starts at `0x08708280`: this sample bank.
+
+So the ROM holds no second offset table of that shape. If a glyph table exists, it is not
+stored as a word-relative offset list, and a search for that shape cannot find it.
+
 ## 4. What this does not read
 
 - **The sample data format.** The records are located and typed; the sample encoding was not
