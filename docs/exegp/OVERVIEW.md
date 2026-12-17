@@ -73,3 +73,11 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`.
+## 5. Size
+
+| Item | Count |
+|---|---|
+| Top level pages | 7 |
+| Notes | 48 |
+| Check scripts | 50 |
+| Symbol rows | 173 |
