@@ -210,3 +210,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0804AB88	A89J	func	gCoreBattleState3	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 3 handler
 0x0804ABF4	A89J	func	gCoreBattleState48	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 4 and 8 handler
 0x0804ABB0	A89J	func	gCoreBattleState5	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 5 handler
+0x081C9E40	A89J	table	gAssetPointerTable	200 x ptr	verified	docs/exegp/notes/asset-records.md	The 200 pointer table to the 0x0805 asset block
+0x081E0894	A89J	table	gE1ETable	453 x 0x20	verified	docs/exegp/notes/e1e-table.md	453 records of 0x20 bytes; the halfword at +0 is a contiguous id
+0x081EEA1A	A89J	table	gCardsTable	148 records	verified	docs/exegp/notes/cards.md	The 148-record card table
+0x083B9364	A89J	table	gTextGroupTable2	-	verified	docs/exegp/notes/text-groups.md	Text group table 2: record 0x083B96A0 points at the codes
+0x08056844	A89J	data	gAssetBlockStart	-	verified	docs/exegp/notes/asset-records.md	The start of the 0x0805 asset block (to 0x0805C392)
+0x082A8344	A89J	table	gTextRenderTable	-	verified	docs/exegp/notes/text-render.md	The byte table read at record + 7 in text rendering
