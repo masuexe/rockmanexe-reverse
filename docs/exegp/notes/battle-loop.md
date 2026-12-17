@@ -142,7 +142,18 @@ The most called target wraps `0x08003030`, which calls the M4A play routine
 `0x0804C3BC`. So sound is the most frequent request, which fits a battle that
 announces each action.
 
-## 8. What this does not give
+
+## 8. The second most called target spawns an object
+
+`0x080068E4` takes five arguments: three in registers and two on the stack. It first
+reads the byte at `0x02004830 + 0x265` and returns without doing anything when that
+byte is not zero. Otherwise it passes the arguments to `0x08006968`, which fills a
+template and calls `0x08008434`.
+
+The template constants are `0`, `50`, `0` and `0xB000`. The `50` and the `0xB000` are
+stored as stack words before the call, so they are two of the spawn parameters.
+
+## 9. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
 - **The turn structure.** No three-path selection or branch probability was found.
