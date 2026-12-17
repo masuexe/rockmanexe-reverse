@@ -25,6 +25,10 @@ AUX_BYTE = 0x83
 FIELD80_CLEAR = 0x0804A106
 FIELD80_READ = 0x0804A11A
 FIELD80_BOUND = 0x0804A122
+FIELD88 = 0x0804A38A
+FIELD8A = 0x0804A392
+FIELD8C = 0x0804A59E
+FIELD9C = 0x0804A790
 HP_OFFSET = 0xA2
 RESULT_OFFSET = 0xA1
 COUNTER_OFFSET = 0x22
@@ -99,6 +103,20 @@ def check(rom):
         "The halfword at +0x80 is cleared by 0x0804A106 and read by 0x0804A11A, which "
         "compares it against 0x1F. So it holds a small count rather than a position."
     )
+
+    # Four more fields are written by short routines.
+    assert rom.u16(FIELD88) == 0x3188, "the +0x88 store changed"
+    assert rom.u16(FIELD88 + 2) == 0x800A, "the +0x88 store width changed"
+    assert rom.u16(FIELD8A) == 0x308A, "the +0x8A store changed"
+    assert rom.u16(FIELD8C) == 0x318C, "the +0x8C copy changed"
+    assert rom.u16(FIELD8C + 2) == 0xC81C, "the +0x8C copy width changed"
+    assert rom.u16(FIELD9C) == 0x319C, "the +0x9C store changed"
+    assert rom.u16(FIELD9C + 2) == 0x6800, "the +0x9C store changed"
+    said.append(
+        "Four more fields are written: +0x88 and +0x8A take halfwords, +0x8C takes a 16 "
+        "byte copy through ldmia and stmia, and +0x9C takes one word. So the record is at "
+        "least 0xA0 bytes and carries a 16 byte block at +0x8C."
+    )
     return said
 
 
@@ -161,7 +179,22 @@ CHUNKS = [
     "A halfword that is cleared and then compared against 31 is a small count, not a",
     "position.",
     "",
-    "## 5. Where health is not",
+    "## 5. Four more written fields",
+    "",
+    "Four short routines write further fields of the record:",
+    "",
+    "| Site | Field | Write |",
+    "|---|---|---|",
+    "| `0x0804A38A` | `+0x88` | a halfword |",
+    "| `0x0804A392` | `+0x8A` | a halfword |",
+    "| `0x0804A59E` | `+0x8C` | a 16 byte copy through `ldmia` and `stmia` |",
+    "| `0x0804A790` | `+0x9C` | one word |",
+    "",
+    "So the record is at least `0xA0` bytes, and it carries a 16 byte block at `+0x8C` that",
+    "one routine copies as a unit. A block copied whole is a sub-structure rather than a",
+    "scalar.",
+    "",
+    "## 6. Where health is not",
     "",
     "A scan of every format-3 `sub` in the ROM followed by a halfword store finds 63",
     "sites. Eight of them fall in the battle code range: `0x0804396E`, `0x08043A8A`,",
@@ -172,7 +205,7 @@ CHUNKS = [
     "So the health pool, if this ROM has one, is not a halfword that a plain subtract",
     "updates. The search is recorded here so a later pass does not repeat it.",
     "",
-    "## 6. What this does not give",
+    "## 7. What this does not give",
     "",
     "- **The damage formula.** No subtraction from a health field was traced.",
     "- **The status list.** No table of status ids and durations was found.",

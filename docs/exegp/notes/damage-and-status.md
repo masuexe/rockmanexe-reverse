@@ -56,7 +56,22 @@ Two routines name the halfword at `+0x80`:
 A halfword that is cleared and then compared against 31 is a small count, not a
 position.
 
-## 5. Where health is not
+## 5. Four more written fields
+
+Four short routines write further fields of the record:
+
+| Site | Field | Write |
+|---|---|---|
+| `0x0804A38A` | `+0x88` | a halfword |
+| `0x0804A392` | `+0x8A` | a halfword |
+| `0x0804A59E` | `+0x8C` | a 16 byte copy through `ldmia` and `stmia` |
+| `0x0804A790` | `+0x9C` | one word |
+
+So the record is at least `0xA0` bytes, and it carries a 16 byte block at `+0x8C` that
+one routine copies as a unit. A block copied whole is a sub-structure rather than a
+scalar.
+
+## 6. Where health is not
 
 A scan of every format-3 `sub` in the ROM followed by a halfword store finds 63
 sites. Eight of them fall in the battle code range: `0x0804396E`, `0x08043A8A`,
@@ -67,7 +82,7 @@ subtraction of damage: `0x08047A6E` evaluates `(value * 8 - value) * 16 + 32`.
 So the health pool, if this ROM has one, is not a halfword that a plain subtract
 updates. The search is recorded here so a later pass does not repeat it.
 
-## 6. What this does not give
+## 7. What this does not give
 
 - **The damage formula.** No subtraction from a health field was traced.
 - **The status list.** No table of status ids and durations was found.
