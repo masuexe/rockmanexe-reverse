@@ -171,3 +171,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802D4BC	A89J	func	gBattleStageState4Sub4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 4: tests bit 0x08 of the byte at +6
 0x02005130	A89J	ram	gSceneBlock02005130	+0x14 state byte +0xC +0xE	verified	docs/exegp/notes/battle-loop.md	44 literals; +0x14 a state byte (6, 12, 13 skip a copy); +0xC and +0xE halfwords
 0x02005168	A89J	ram	gSceneBlock02005168	+0x14	verified	docs/exegp/notes/battle-loop.md	47 literals; receives the copy from 0x02005130 +0xC and +0xE
+0x0200517C	A89J	ram	gBattleResultRecord	bytes	verified	docs/exegp/notes/battle-loop.md	31 literals; the settle result record the settle phase reads
