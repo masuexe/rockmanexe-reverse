@@ -12,7 +12,8 @@ Target ROM:
 3. **Asset tables for an extractor**: [extract-map.md](extract-map.md) (the 0x0805 asset block and its 200
    pointers, and the reader that scales the VRAM bank)
 4. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
-   description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space)
+   description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
+   the navi id range is in [navis.md](navis.md)
 5. **Deep-dive topic notes**:
    - [notes/tasks.md](notes/tasks.md) — The cooperative task system: the 24-byte control blocks at `0x030023C8`,
      the 0xA00-byte stacks from `0x03000FA0`, and the context switch `0x08000300`
