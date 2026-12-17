@@ -23,6 +23,7 @@ RENDER_B = 0x08002B20
 SAMPLES = 0x08708280
 ENCODING = 0x08709A80
 STAGING = 0x03002420
+COPY_SWI = 0x0804D830
 STATE = 0x020030A0
 MODE_TABLE = 0x082A8338
 ID_TABLE = 0x082A8344
@@ -80,6 +81,13 @@ def check(rom):
         "The caller reads a mode byte at 0x082A8338, adds the record offset + 0x1C, and uses "
         "the sum as the index into 0x082A8344. That table holds signed text ids, and -1 "
         "means the record has no text."
+    )
+
+    assert rom.u16(COPY_SWI) == 0xDF0B, "the copy is no longer SWI 0x0B"
+    said.append(
+        "The renderer copies the glyph with SWI 0x0B from 0x0804D830, which is CpuFastSet. "
+        "The source is the record body plus width * span * 2, and the destination is "
+        "0x03002420 plus twice the first column."
     )
 
     assert rom.u32(0x08002BA4) == STATE, "the render state literal moved"
@@ -148,7 +156,23 @@ def build():
     add("pointers at `0x020030A0 + id * 4`. So `0x020030A0` is a per-id render state record,")
     add("and the two tables are read as a pair.")
     add("")
-    add("## 5. What this does not give")
+    add("## 5. The copy")
+    add("")
+    add("The renderer copies the glyph with SWI 0x0B, the GBA CpuFastSet, through the stub at")
+    add("`0x0804D830`. The three arguments are:")
+    add("")
+    add("| Register | Value |")
+    add("|---|---|")
+    add("| r0 source | record body + width * span * 2 |")
+    add("| r1 destination | `0x03002420` + (first column + offset) * 2 |")
+    add("| r2 length | span |")
+    add("")
+    add("The destination advances by two bytes per column, so the staging buffer is a row of")
+    add("16-bit pixels and the glyph is written into it at the column the caller names. The")
+    add("record body is therefore a row of pixels, and one record is one glyph strip, not a")
+    add("page of them.")
+    add("")
+    add("## 6. What this does not give")
     add("")
     add("- **Which id is which text.** The id space is 0 to 63, but no id was tied to a")
     add("  string.")

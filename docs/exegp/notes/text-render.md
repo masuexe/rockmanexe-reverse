@@ -51,7 +51,23 @@ record has no text at that position. The table starts `45, -1, -1, 44, -1, -1, -
 pointers at `0x020030A0 + id * 4`. So `0x020030A0` is a per-id render state record,
 and the two tables are read as a pair.
 
-## 5. What this does not give
+## 5. The copy
+
+The renderer copies the glyph with SWI 0x0B, the GBA CpuFastSet, through the stub at
+`0x0804D830`. The three arguments are:
+
+| Register | Value |
+|---|---|
+| r0 source | record body + width * span * 2 |
+| r1 destination | `0x03002420` + (first column + offset) * 2 |
+| r2 length | span |
+
+The destination advances by two bytes per column, so the staging buffer is a row of
+16-bit pixels and the glyph is written into it at the column the caller names. The
+record body is therefore a row of pixels, and one record is one glyph strip, not a
+page of them.
+
+## 6. What this does not give
 
 - **Which id is which text.** The id space is 0 to 63, but no id was tied to a
   string.
