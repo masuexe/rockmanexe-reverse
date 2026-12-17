@@ -43,6 +43,11 @@ PHASE_SETUP = 0x0803362E
 PHASE_INPUT = 0x0803364C
 PHASE_3 = 0x080336BA
 PLAYER_SELECT = 0x0804A0F8
+SETTLE = 0x080336BA
+SETTLE_CALL = 0x0804AA08
+SETTLE_RESULT = 0x0200517C
+CLEAR_MASK = 0x7F
+LOW_FLAG = 0x198
 INPUT_LO = 0x19C
 INPUT_HI = 0x1A0
 
@@ -216,6 +221,20 @@ def check(rom):
         "The five phase helpers all return through 0x0803380A. The input helper reads the "
         "byte at +0x19C or +0x1A0 depending on 0x0804A0F8, takes the low nibble and the high "
         "nibble separately, then clears both bytes."
+    )
+
+    # The settle phase reads a signed result and handles two sentinel values.
+    assert rom.u16(SETTLE) == 0xF017, "the settle call changed"
+    assert rom.u16(SETTLE_CALL) == 0xB510, "the settle target moved"
+    assert rom.u16(0x080336C4) == 0x2002, "the first sentinel changed"
+    assert rom.u16(0x080336CC) == 0x200B, "the return value 11 changed"
+    assert rom.u16(0x080336D0) == 0x2001, "the second sentinel changed"
+    assert rom.u16(0x080336DA) == 0x207F, "the clear mask changed"
+    assert rom.u32(0x0803372C) == SETTLE_RESULT, "the result literal moved"
+    said.append(
+        "The settle phase calls 0x0804AA08 and treats -2 and -1 as sentinels: -2 returns 11, "
+        "-1 jumps to the exit. Otherwise it clears bit 7 of the byte at +0x06 and reads the "
+        "result record at 0x0200517C."
     )
     return said
 
@@ -446,6 +465,24 @@ def build():
     add("")
     add("`0x0803362E` calls `0x0800E7FC(0)` and, when that returns anything other than 1,")
     add("writes `3` to the phase byte at `+0x02` and copies the saved phase into `+0x03`.")
+    add("")
+    add("")
+    add("### The settle phase")
+    add("")
+    add("`0x080336BA` is the settle helper. It calls `0x0804AA08`, keeps the result as a signed")
+    add("byte, and handles two sentinel values:")
+    add("")
+    add("| Result | Action |")
+    add("|---|---|")
+    add("| `-2` | returns 11 |")
+    add("| `-1` | jumps straight to the exit |")
+    add("")
+    add("Any other value clears bit 7 of the byte at `+0x06` with the mask `0x7F`, then reads")
+    add("the result record at `0x0200517C`. The low bit of the result then selects a branch")
+    add("that writes a nibble at `+0x198`.")
+    add("")
+    add("So `0x0804AA08` produces the settle result and `0x0200517C` is where the record")
+    add("lands. The two sentinels mean the settle did not produce a normal outcome.")
     add("")
     add("## 13. What this does not give")
     add("")

@@ -246,6 +246,24 @@ It then clears both bytes, so an input is consumed once per update.
 `0x0803362E` calls `0x0800E7FC(0)` and, when that returns anything other than 1,
 writes `3` to the phase byte at `+0x02` and copies the saved phase into `+0x03`.
 
+
+### The settle phase
+
+`0x080336BA` is the settle helper. It calls `0x0804AA08`, keeps the result as a signed
+byte, and handles two sentinel values:
+
+| Result | Action |
+|---|---|
+| `-2` | returns 11 |
+| `-1` | jumps straight to the exit |
+
+Any other value clears bit 7 of the byte at `+0x06` with the mask `0x7F`, then reads
+the result record at `0x0200517C`. The low bit of the result then selects a branch
+that writes a nibble at `+0x198`.
+
+So `0x0804AA08` produces the settle result and `0x0200517C` is where the record
+lands. The two sentinels mean the settle did not produce a normal outcome.
+
 ## 13. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
