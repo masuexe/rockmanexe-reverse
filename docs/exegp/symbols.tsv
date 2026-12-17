@@ -162,3 +162,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08028A3D	A89J	func	gBattleStageState3	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 3: reads byte +2
 0x0802D439	A89J	func	gBattleStageState4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4: reads byte +1, bound 4, inner table 0x0802D450
 0x0802D450	A89J	table	gBattleStageState4Table	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry inner table of battle stage state 4
+0x0802FAC0	A89J	func	gBattleStageStep	r0	verified	docs/exegp/notes/battle-stage.md	Called by battle stage state 0; reads byte +3 as a sub state (0,1) and steps it
