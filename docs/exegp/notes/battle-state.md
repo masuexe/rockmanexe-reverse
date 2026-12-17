@@ -37,7 +37,13 @@ Twelve more offsets are named by one site each. They are recorded so that a late
 pass can start from a list: `0x01DD`, `0x020D`, `0x0265`, `0x0393`, `0x0405`,
 `0x0474`, `0x049C`, `0x04DC`, `0x06AC`, `0x109F`, `0x1111` and `0x1CE7`.
 
-## 3. What this does not give
+## 3. The +0x11AE bit 0x04 reader
+
+`0x0800C264` reads bit 0x04 of the byte at 0x02003670 + 0x11AE. It writes 0xFFF8 to
+its argument's +0x16 and +0x18 when the bit is clear, or 0 when the bit is set. It
+then ORs the halfword at +0x14 with 0xFFFF.
+
+## 4. What this does not give
 
 - **The meaning of the fields.** Only `+0x11AE` is named, and only as a flag byte.
 - **A record size.** The largest named offset is `0x1CE7`, so the record is at least

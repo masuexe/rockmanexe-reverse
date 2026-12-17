@@ -91,6 +91,13 @@ def check(rom):
         "Twelve further offsets are named by one site each: 0x01DD, 0x020D, 0x0265, 0x0393, "
         "0x0405, 0x0474, 0x049C, 0x04DC, 0x06AC, 0x109F, 0x1111 and 0x1CE7."
     )
+
+    for a, want in ((0x0800C27C, 0x02003670), (0x0800C280, 0x11AE), (0x0800C284, 0xFFF8)):
+        assert struct.unpack_from("<I", rom.data, a - BASE)[0] == want, "flag reader literal %08X changed" % a
+    said.append(
+        "0x0800C264 reads bit 0x04 of 0x02003670 + 0x11AE and writes 0xFFF8 or 0 to its "
+        "argument's +0x16 and +0x18."
+    )
     return said, counts
 
 
@@ -130,7 +137,13 @@ def build(counts):
     add("pass can start from a list: `0x01DD`, `0x020D`, `0x0265`, `0x0393`, `0x0405`,")
     add("`0x0474`, `0x049C`, `0x04DC`, `0x06AC`, `0x109F`, `0x1111` and `0x1CE7`.")
     add("")
-    add("## 3. What this does not give")
+    add("## 3. The +0x11AE bit 0x04 reader")
+    add("")
+    add("`0x0800C264` reads bit 0x04 of the byte at 0x02003670 + 0x11AE. It writes 0xFFF8 to")
+    add("its argument's +0x16 and +0x18 when the bit is clear, or 0 when the bit is set. It")
+    add("then ORs the halfword at +0x14 with 0xFFFF.")
+    add("")
+    add("## 4. What this does not give")
     add("")
     add("- **The meaning of the fields.** Only `+0x11AE` is named, and only as a flag byte.")
     add("- **A record size.** The largest named offset is `0x1CE7`, so the record is at least")
