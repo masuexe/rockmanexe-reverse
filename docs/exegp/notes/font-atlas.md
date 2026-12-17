@@ -10,15 +10,24 @@ and the renderer at `0x0800DE18` uses them that way.
 
 | Offset | Meaning |
 |---|---|
-| +0 | a type byte, 2 to 13 |
+| +0 | the row count, 2 to 13 |
 | +1 | the first column |
 | +2 | the last column |
 | +3 | 0 in every record |
 | +4 | the body |
 
 The renderer computes `span = byte +2 - byte +1 + 1`, multiplies the span by a row
-count, shifts left by one and adds 4. That is the distance to the next record, so
-the body is a bitmap of `rows` by `span` pixels at two bytes per row.
+count, shifts left by one and adds 4. That is exactly the distance to the next
+record, so the body is a bitmap of `rows` by `span` pixels at two bytes per row.
+
+The row count is the header byte at +0, which the earlier note read as a record
+type. So the size law is:
+
+```
+size = 4 + span * rows * 2
+```
+
+The law holds for all 50 records that have a following record.
 
 ## 2. The spans and the rows
 
