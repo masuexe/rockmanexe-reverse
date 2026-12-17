@@ -43,7 +43,15 @@ punctuation, not the chip and navi names.
 - The Japanese glyphs are still missing, so `notes/text-archive.md` cannot be
   rendered from this table alone.
 
-## 4. What this does not give
+## 4. The glyph codes
+
+The encoding table at `0x08709A80` holds 51 lists with 290 glyph codes in total.
+Each list starts with a word that points at itself, then the codes, then `0xFE00`.
+
+The span divides the code count for only 16 of the 51 records, so a record is not a
+row of equal width glyphs. Each glyph has its own width.
+
+## 5. What this does not give
 
 - **The bit layout of a row.** The body is two bytes per row, but which nibble is the
   first pixel was not read.

@@ -70,6 +70,28 @@ def check(rom):
         body = rom.data[starts[i] - BASE + 4:starts[i + 1] - BASE]
         assert any(body), "record %d has an empty body" % i
     said.append("Every record carries a nonempty body after its four byte header.")
+
+    # The encoding lists hold glyph codes, and the span does not divide their count.
+    enc = [struct.unpack_from("<I", rom.data, 0x08709A80 - BASE + 4 * i)[0]
+           for i in range(COUNT)]
+    lists = []
+    for at in enc:
+        codes = []
+        pos = at - BASE + 4
+        while True:
+            code = struct.unpack_from("<H", rom.data, pos)[0]
+            if code == 0xFE00:
+                break
+            codes.append(code)
+            pos += 2
+        lists.append(codes)
+    assert sum(len(c) for c in lists) == 290, "the glyph code count changed"
+    divisible = sum(1 for i in range(COUNT) if lists[i] and spans[i] % len(lists[i]) == 0)
+    assert divisible == 16, "the divisibility count changed: %d" % divisible
+    said.append(
+        "The encoding lists hold 290 glyph codes in total. The span divides the code count "
+        "for only 16 of the 51 records, so each glyph has its own width."
+    )
     return said
 
 
@@ -118,7 +140,15 @@ def build():
     add("- The Japanese glyphs are still missing, so `notes/text-archive.md` cannot be")
     add("  rendered from this table alone.")
     add("")
-    add("## 4. What this does not give")
+    add("## 4. The glyph codes")
+    add("")
+    add("The encoding table at `0x08709A80` holds 51 lists with 290 glyph codes in total.")
+    add("Each list starts with a word that points at itself, then the codes, then `0xFE00`.")
+    add("")
+    add("The span divides the code count for only 16 of the 51 records, so a record is not a")
+    add("row of equal width glyphs. Each glyph has its own width.")
+    add("")
+    add("## 5. What this does not give")
     add("")
     add("- **The bit layout of a row.** The body is two bytes per row, but which nibble is the")
     add("  first pixel was not read.")
