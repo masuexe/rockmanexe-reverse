@@ -86,6 +86,8 @@ Target ROM:
      12 slot bytes, the 30-entry chip table, and the capacity rule
    - [notes/chip-effects.md](notes/chip-effects.md) — A lead: a 255-entry code pointer table at
      `0x080309C4` and the chip data field +14, a complete 0 to 173 id range
+   - [notes/battle-state.md](notes/battle-state.md) — How the code reaches the battle state record
+     `0x02003670`: 111 references, and the field offsets named beside them
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -110,7 +112,8 @@ notes/e1e-table.md, `python3 scripts/exegp_cards.py` for notes/cards.md, `python
 notes/text-archive.md, `python3 scripts/exegp_names.py` for notes/names.md, `python3 scripts/exegp_chipdescs.py` for
 notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-data.md,
 `python3 scripts/exegp_deck.py` for notes/program-deck.md,
-`python3 scripts/exegp_chipfx.py --check` for notes/chip-effects.md, and
+`python3 scripts/exegp_chipfx.py --check` for notes/chip-effects.md,
+`python3 scripts/exegp_battle.py` for notes/battle-state.md, and
 `python3 scripts/exegp_extract.py` for extract-map.md.
 `python3 scripts/exegp_tables.py --check` asserts the links between the chip tables recorded in
 chips.md.
