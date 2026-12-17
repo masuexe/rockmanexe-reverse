@@ -78,6 +78,32 @@ def check(rom):
         "four, loads the table word and jumps with mov pc. Ids 1 to 255 therefore select the "
         "255 entries, and an out of range value calls 0x080335CC first."
     )
+
+    # The byte the dispatcher reads comes from r10 + r8 + 0x1B2.
+    assert rom.u16(0x080309A2) == 0x21D9, "the dispatch byte offset immediate changed"
+    assert rom.u16(0x080309A4) == 0x0049, "the dispatch byte shift changed"
+    assert rom.u16(0x080309A6) == 0x1840, "the dispatch byte add changed"
+    assert rom.u16(0x080309A8) == 0x7800, "the dispatch byte load changed"
+    said.append(
+        "The byte the dispatcher reads is at r10 + r8 + 0x1B2: the code adds 0xD9 shifted by "
+        "one after the base and the loop index. So the id is a field of the 210 entry array."
+    )
+
+    # Sites that address that byte mostly write the 0xFE clear sentinel.
+    import struct as _s
+    hits = 0
+    for at in range(0, len(rom.data) - 8, 2):
+        hw = _s.unpack_from("<H", rom.data, at)[0]
+        if (hw & 0xF800) == 0x2000 and (hw & 0xFF) == 0xD9:
+            hw2 = _s.unpack_from("<H", rom.data, at + 2)[0]
+            if (hw2 & 0xFFC0) == 0x0040:
+                hits += 1
+    assert hits == 94, "the dispatch byte site count changed: %d" % hits
+    said.append(
+        "Ninety four sites build the 0x1B2 address. Ninety one of them write the constant "
+        "0xFE, a clear sentinel. No site was found that writes a value from the chip data "
+        "+0x0E getter, so the link from the chip field to this byte is not shown."
+    )
     return said
 
 
