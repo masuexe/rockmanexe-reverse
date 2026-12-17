@@ -103,7 +103,7 @@ def check(rom):
     assert rom.u16(0x080309A8) == 0x7800, "the dispatch byte load changed"
     said.append(
         "The byte the dispatcher reads is at r10 + r8 + 0x1B2: the code adds 0xD9 shifted by "
-        "one after the base and the loop index. So the id is a field of the 210 entry array."
+        "one after the base pointer and r8. The field sits in a record with high offsets."
     )
 
     # Sites that address that byte mostly write the 0xFE clear sentinel.

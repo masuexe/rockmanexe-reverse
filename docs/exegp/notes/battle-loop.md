@@ -199,13 +199,14 @@ body:
 | 2 | `0x0803364C` |
 | 3 | `0x080336BA` |
 
-The main body then loops over `0xD2` (210) entries with a stride of `0x10`, and
-reaches the chip effect dispatcher `0x080309B0` for each.
+The main body sets r7 to 0 and reads the record fields at `+0x1A4`, `+0x1A8` and `+0x1B3`,
+then reaches the chip effect dispatcher `0x080309B0`.
 
 
 ## 11. The entry walk
 
-The battle update walks 210 entries at a stride of 16 bytes. For each entry it reads
+The battle update reads one record: r7 is set to 0 and never changes, and no branch goes back.
+So the 0xD2 shifted by one is the field offset 0x1A4, not a count. It reads
 three bytes at the offsets below, and tests two of them as a two bit field by
 shifting left by 30 and keeping the top bit.
 

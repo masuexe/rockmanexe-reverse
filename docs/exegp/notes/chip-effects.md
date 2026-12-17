@@ -63,8 +63,8 @@ byte at +0x1B2 (section 4).
 ## 4. Where the dispatcher's byte comes from
 
 The byte the dispatcher reads is at `r10 + r8 + 0x1B2`: the code adds `0xD9` shifted by
-one after the base pointer and the loop index. So the id is a field of the 210 entry
-array, not a direct read of the chip data.
+one after the base pointer and r8. The field sits in a record with high offsets, not a
+direct read of the chip data.
 
 Ninety four sites build that address. Only one reads the byte, and it is the dispatcher
 at `0x080309A2`. The other ninety three write it: ninety one of them write the constant
@@ -77,7 +77,7 @@ at `0x080309A2`. The other ninety three write it: ninety one of them write the c
   bodies are not named.
 - **The id offset.** The dispatcher subtracts 1, but the chip data field +14 starts at 0,
   so the two spaces do not line up without an offset that was not found.
-- **The link to the chip field.** The dispatcher reads a field of the 210 entry array,
-  and that field is cleared to 0xFE. No writer reads the chip data +0x0E getter.
+- **The link to the chip field.** The dispatcher reads a record field at +0x1B2, and
+  that field is cleared to 0xFE. No writer reads the chip data +0x0E getter.
 - **The parameter passing.** The dispatcher only jumps; which registers the handlers
   expect is not recorded.
