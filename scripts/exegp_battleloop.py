@@ -33,6 +33,11 @@ SPAWN_INNER = 0x08006968
 SPAWN_STATE = 0x02004830
 SPAWN_GUARD = 0x265
 SPAWN_TEMPLATE = 0x08008434
+PHASE_DISPATCH = 0x0802FB5C
+PHASE_TABLE = 0x0802FB70
+PHASE_ENTRIES = (0x0802FB74, 0x0802FC88, 0x0802FB98, 0x0802FBA0, 0x0802FBB0,
+                 0x0802FC88, 0x0802FBB8, 0x0802FC38, 0x0802FBDC)
+BATTLE_UPDATE = 0x0803082C
 
 # The state 12 sub-table, entry by entry.
 STATE_ROUTINES = (0x08035B5D, 0x08035B91, 0x08035BAD, 0x08035C01, 0x08035C5D,
@@ -167,6 +172,18 @@ def check(rom):
         "The second most called target, 0x080068E4 with 29 calls, spawns an object: it takes "
         "five arguments, returns early when the byte at 0x02004830 + 0x265 is set, and passes "
         "0x08008434 a template holding 0, 50, 0 and 0xB000."
+    )
+
+    # The battle update is reached through a nine-entry phase table.
+    got = tuple(rom.u32(PHASE_TABLE + 4 * i) for i in range(len(PHASE_ENTRIES)))
+    assert got == PHASE_ENTRIES, "the phase table changed"
+    assert rom.u16(0x0802FB5C) == 0x78A0, "the phase read changed"
+    assert rom.u16(0x0802FB5E) == 0x2808, "the phase bound changed"
+    assert rom.u16(0x0802FB6C) == 0x4687, "the phase jump changed"
+    said.append(
+        "A phase dispatcher at 0x0802FB5C reads the byte at +0x02, bounds it at 8 and jumps "
+        "through a nine-entry table at 0x0802FB70. Entry 4 is 0x0802FBB0, which calls the "
+        "battle update 0x0803082C."
     )
     return said
 
@@ -312,7 +329,49 @@ def build():
     add("The template constants are `0`, `50`, `0` and `0xB000`. The `50` and the `0xB000` are")
     add("stored as stack words before the call, so they are two of the spawn parameters.")
     add("")
-    add("## 9. What this does not give")
+    add("")
+    add("## 9. The phase dispatcher")
+    add("")
+    add("The battle update `0x0803082C` has one caller, `0x0802FBB2`, and that caller is")
+    add("entry 4 of a phase table. The dispatcher is at `0x0802FB5C`:")
+    add("")
+    add("```")
+    add("0802FB5C  ldrb r0, [r4, #2]   ; the phase byte")
+    add("0802FB5E  cmp  r0, #8")
+    add("0802FB60  bls  0x0802FB64")
+    add("0802FB62  b    0x0802FC88     ; out of range")
+    add("0802FB64  lsl  r0, r0, #2")
+    add("0802FB66  ldr  r1, [pc,#8]    ; 0x0802FB70")
+    add("0802FB68  add  r0, r0, r1")
+    add("0802FB6A  ldr  r0, [r0]")
+    add("0802FB6C  mov  pc, r0")
+    add("```")
+    add("")
+    add("| Phase | Entry |")
+    add("|---|---|")
+    for i, entry in enumerate(PHASE_ENTRIES):
+        add("| %d | `0x%08X` |" % (i, entry))
+    add("")
+    add("Phases 1 and 5 share `0x0802FC88`, which is also the out of range target, so that")
+    add("routine is a no-op or a wait. Phase 4 calls the battle update.")
+    add("")
+    add("## 10. The battle update")
+    add("")
+    add("`0x0803082C` saves five registers and allocates `0x50` bytes of stack. It reads the")
+    add("byte at `+0x03` of its argument and branches to one of five routines before the main")
+    add("body:")
+    add("")
+    add("| Byte +3 | Routine |")
+    add("|---|---|")
+    add("| 0 | `0x0803380A` |")
+    add("| 1 | `0x0803362E`, then `0x0803380A` |")
+    add("| 2 | `0x0803364C` |")
+    add("| 3 | `0x080336BA` |")
+    add("")
+    add("The main body then loops over `0xD2` (210) entries with a stride of `0x10`, and")
+    add("reaches the chip effect dispatcher `0x080309B0` for each.")
+    add("")
+    add("## 11. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")
