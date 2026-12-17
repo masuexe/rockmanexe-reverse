@@ -43,6 +43,10 @@ calls 0x08028F44 with the +0x150 pointer array, the word at +0x20 and the bytes 
 +0x140; when the bit is set it clears the bit. The same pair repeats at +0xBA with
 +0x16C, +0xB0 and +0x148. The handler also increments the byte at +0x1C and tests the
 byte at +2.
+
+State 3 (0x08028A3D) is the input stage: it reads the button mask at 0x02002F50 (halfword
+at +4) and branches on the button bits. It also reads the byte at +2 (0 to 6), the byte
+at +0xB, and the halfword at +0x14, which it compares to 0x1000.
 ## 3. Field offsets
 
 Beside the record literal the code names these field offsets: `+0` (the state),
