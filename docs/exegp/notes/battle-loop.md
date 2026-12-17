@@ -219,7 +219,34 @@ The offsets reach past `0x1A4`, which is much larger than the 16 byte stride, so
 loop index and the field offsets are measured from different bases. The note records
 both numbers and does not claim a single record layout.
 
-## 12. What this does not give
+
+## 12. The phase helpers
+
+All five helpers return through one exit at `0x0803380A`, which reloads `0x50` bytes of
+stack and restores the five registers. So the update is a switch whose branches share
+one tail.
+
+### The input phase
+
+`0x0803364C` is the input helper. It calls `0x0804A0F8` and reads a byte from `+0x19C`
+when the call returns zero, or from `+0x1A0` when it does not. So `0x0804A0F8`
+selects which player the input belongs to, and the two bytes hold one player each.
+
+The helper then splits the byte into its two nibbles:
+
+| Test | Mask | Result |
+|---|---|---|
+| low nibble equals 1 | `0x0F` | sets a local flag |
+| high nibble equals `0x10` | `0xF0` | sets a second local flag |
+
+It then clears both bytes, so an input is consumed once per update.
+
+### The setup phase
+
+`0x0803362E` calls `0x0800E7FC(0)` and, when that returns anything other than 1,
+writes `3` to the phase byte at `+0x02` and copies the saved phase into `+0x03`.
+
+## 13. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
 - **The turn structure.** No three-path selection or branch probability was found.
