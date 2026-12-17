@@ -113,4 +113,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082A6248	A89J	table	gChipNamePointer	249 x ptr	verified	docs/exegp/notes/names.md	Chip and navi name pointer array indexed by chip id
 0x082A6A18	A89J	table	gChipDescMaster	249 x ptr	verified	docs/exegp/notes/chip-descriptions.md	One pointer per chip id to that chip's description group at 0x082A6DFC
 0x082A6DFC	A89J	table	gChipDescGroups	1062 x ptr	verified	docs/exegp/notes/chip-descriptions.md	249 groups of description text pointers, one per chip id
-0x082A1AE0	A89J	table	gChipData	249 x 16B	verified	docs/exegp/notes/chip-data.md	Per chip data record table: 249 records of 16 bytes, read by eleven field getters
+0x082A1AE0	A89J	table	gChipData	249 x 16B	verified	docs/exegp/notes/chip-data.md	Per chip data record table: 249 records of 16 bytes, read by twelve field getters
