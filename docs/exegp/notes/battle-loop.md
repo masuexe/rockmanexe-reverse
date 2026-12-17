@@ -202,7 +202,24 @@ body:
 The main body then loops over `0xD2` (210) entries with a stride of `0x10`, and
 reaches the chip effect dispatcher `0x080309B0` for each.
 
-## 11. What this does not give
+
+## 11. The entry walk
+
+The battle update walks 210 entries at a stride of 16 bytes. For each entry it reads
+three bytes at the offsets below, and tests two of them as a two bit field by
+shifting left by 30 and keeping the top bit.
+
+| Offset | Read as |
+|---|---|
+| `+0x1A4` | a byte, then bits 30 and 31 of the left shift |
+| `+0x1A8` | a byte, then bits 30 and 31 of the left shift |
+| `+0x1B3` | a byte, compared against a counter |
+
+The offsets reach past `0x1A4`, which is much larger than the 16 byte stride, so the
+loop index and the field offsets are measured from different bases. The note records
+both numbers and does not claim a single record layout.
+
+## 12. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
 - **The turn structure.** No three-path selection or branch probability was found.
