@@ -51,6 +51,13 @@ def check(rom):
         % (TABLE_COUNT, len(set(tab)))
     )
 
+    fb = sum(1 for t in tab if t == FALLBACK)
+    assert fb == 162, "the fallback count changed: %d" % fb
+    said.append(
+        "162 of the 255 entries point at the same fallback target 0x080335CC. The other 93 "
+        "entries are the distinct real handlers."
+    )
+
     vals = [rom.u8(CHIP_DATA + 16 * i + 14) for i in range(CHIP_COUNT)]
     assert sorted(set(vals)) == list(range(174)), "the field +14 id range changed"
     said.append(
@@ -63,6 +70,16 @@ def check(rom):
     assert 0 not in handlers, "an id maps to the null handler"
     said.append(
         "The 174 used ids map to 93 distinct handlers of the 94 in the table."
+    )
+
+    # Direct indexing by the chip data field +14 mostly falls to the fallback.
+    for delta in (0, 1, -1):
+        bad = sum(1 for v in vals if not (0 <= v + delta < TABLE_COUNT) or tab[v + delta] == FALLBACK)
+        assert bad == (112 if delta >= 0 else 107), "the fallback count for delta %d changed: %d" % (delta, bad)
+    said.append(
+        "Indexing the table with the chip data field +14 falls to the fallback for 112 of "
+        "249 chips, and an offset of 1 changes nothing. So the field +14 is not the "
+        "dispatcher id."
     )
 
     # The dispatcher: subtract 1, bound at 254, scale by 4, load, jump.
