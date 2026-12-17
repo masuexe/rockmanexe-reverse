@@ -21,6 +21,13 @@ DECK_COUNT = 3
 DECK_STRIDE = 0x90
 DECK_INDEX = 0x1B0
 LIMIT_INIT = 0x14
+LOOKUP = 0x0802400C
+LOOKUP_KEY_SHIFT = 0x0802401E
+LOOKUP_INDEX_BOUND = 0x0802401A
+DECK_BASE_RAM = 0x020070A4
+CHIP_RECORD_TABLE = 0x082A3FC4
+SLOT10_RAM = 0x020070CC
+SLOT_BOUND_9 = 0x080240C0
 
 # The helper functions, with the first halfword at each address.
 FUNCS = {
@@ -110,6 +117,20 @@ def check(rom):
         "reads the deck base at 0x020070A4 + 0x1B0 and calls the slot to chip lookup."
     )
 
+    # Kind 3 indexes the chip data record table directly.
+    assert rom.u32(0x080240B8) == CHIP_RECORD_TABLE, "the chip record literal moved"
+    assert rom.u16(0x080240A6) == 0x0088, "the chip index scale changed"
+    assert rom.u16(0x080240AA) == 0x0080, "the chip stride scale changed"
+    assert rom.u16(0x080240AE) == 0x3002, "the chip field offset changed"
+    assert rom.u16(0x080240B2) == 0x7800, "the chip field read changed"
+    assert rom.u32(0x080240D0) == SLOT10_RAM, "the slot 10 literal moved"
+    assert rom.u16(SLOT_BOUND_9) == 0x2B09, "the slot 9 bound changed"
+    said.append(
+        "Kind 3 indexes the chip data record table at 0x082A3FC4: it scales the key low 12 "
+        "bits by 20 with two shifts, adds 2 and the index, and reads one byte. Kind 4 reads "
+        "the bytes at 0x020070CC + 2 + index and bounds the index at 9."
+    )
+
     for address, want in CLASS_BONUS_TEXT.items():
         assert rom.u16(address) == want, "the class bonus text at 0x%08X moved" % address
     said.append(
@@ -184,6 +205,9 @@ def build(rom):
     add("2. It shifts the key right by 12 and dispatches on the result, which is 1 to 4.")
     add("3. Case 1 reads the pointer at `0x020070A4`, adds `0x1B0` to reach the selected deck,")
     add("   and calls the slot to chip lookup `0x08025494`.")
+    add("4. Case 3 indexes the **chip data record table** at `0x082A3FC4` directly: it")
+    add("   scales the low 12 bits of the key by 20, adds 2 and the index, and reads one byte.")
+    add("5. Case 4 reads the bytes at `0x020070CC + 2 + index` and bounds the index at 9.")
     add("")
     add("So the key carries a kind in its top nibble and the index names a slot, and the")
     add("battle code reaches the program deck through this one routine.")
@@ -195,6 +219,9 @@ def build(rom):
     add("| Slot bound | 11 |")
     add("| Deck pointer | `0x020070A4` |")
     add("| Deck index offset | `0x1B0` |")
+    add("| Chip record table | `0x082A3FC4` |")
+    add("| Chip record stride | 20 |")
+    add("| Slot 10 bytes | `0x020070CC` |")
     add("")
     add("## 6. The two deck records in the save file")
     add("")
