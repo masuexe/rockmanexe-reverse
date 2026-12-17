@@ -28,6 +28,11 @@ SOUND_INNER = 0x08003030
 M4A_PLAY = 0x0804C3BC
 CALLEES = 51
 CALLS = 342
+SPAWN = 0x080068E4
+SPAWN_INNER = 0x08006968
+SPAWN_STATE = 0x02004830
+SPAWN_GUARD = 0x265
+SPAWN_TEMPLATE = 0x08008434
 
 # The state 12 sub-table, entry by entry.
 STATE_ROUTINES = (0x08035B5D, 0x08035B91, 0x08035BAD, 0x08035C01, 0x08035C5D,
@@ -151,6 +156,17 @@ def check(rom):
     said.append(
         "The most called target, 0x0804A080 with 50 calls, wraps 0x08003030, which calls the "
         "M4A play routine 0x0804C3BC. Sound is the most frequent request."
+    )
+
+    # The second most called target spawns an object.
+    assert rom.u32(0x08006928) == SPAWN_STATE, "the spawn state literal moved"
+    assert rom.u32(0x0800692C) == SPAWN_GUARD, "the spawn guard literal moved"
+    assert rom.u16(0x0800699C) == 0x2232, "the spawn constant 50 changed"
+    assert rom.u16(0x080069A4) == 0x20B0, "the spawn constant 0xB000 changed"
+    said.append(
+        "The second most called target, 0x080068E4 with 29 calls, spawns an object: it takes "
+        "five arguments, returns early when the byte at 0x02004830 + 0x265 is set, and passes "
+        "0x08008434 a template holding 0, 50, 0 and 0xB000."
     )
     return said
 
@@ -285,7 +301,18 @@ def build():
     add("`0x0804C3BC`. So sound is the most frequent request, which fits a battle that")
     add("announces each action.")
     add("")
-    add("## 8. What this does not give")
+    add("")
+    add("## 8. The second most called target spawns an object")
+    add("")
+    add("`0x080068E4` takes five arguments: three in registers and two on the stack. It first")
+    add("reads the byte at `0x02004830 + 0x265` and returns without doing anything when that")
+    add("byte is not zero. Otherwise it passes the arguments to `0x08006968`, which fills a")
+    add("template and calls `0x08008434`.")
+    add("")
+    add("The template constants are `0`, `50`, `0` and `0xB000`. The `50` and the `0xB000` are")
+    add("stored as stack words before the call, so they are two of the spawn parameters.")
+    add("")
+    add("## 9. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")
