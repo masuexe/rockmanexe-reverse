@@ -33,7 +33,7 @@ BG_TABLE = 0x081CC4DC
 BG_MAPS = 0x087566EC
 BG_GRAPHICS = 0x0875E318
 # The tables later rounds recorded, which this map points at rather than repeats.
-GLYPHS = 0x08708280
+SAMPLES = 0x08708280
 ENCODING = 0x08709A80
 TEXT_MASTER = 0x081CC844
 SFX_SONGS = 0x08160658
@@ -158,13 +158,13 @@ def check(rom: Rom) -> list:
     )
 
     # The tables later rounds found, cross-referenced rather than repeated.
-    assert rom.u32(GLYPHS) == 204, "the glyph table moved"
+    assert rom.u32(SAMPLES) == 204, "the sample bank moved"
     assert rom.u16(SFX_SONGS + 8 * SFX_FIRST + 4) != 0, "the SFX block moved"
     said.append(
-        "Four further tables are recorded in their own notes and cross-referenced here: the glyph bitmaps at "
-        "0x08708280 (notes/text.md), the encoding table at 0x08709A80 (notes/text.md), the text master table "
-        "at 0x081CC844 (notes/text-tables.md), and the M4A song table at 0x08160658 whose ids 100 to 169 are "
-        "the SFX block (notes/sfx.md)."
+        "Four further tables are recorded in their own notes and cross-referenced here: the PCM sample bank "
+        "at 0x08708280 (notes/sample-bank.md), the encoding table at 0x08709A80 (notes/text.md), the text "
+        "master table at 0x081CC844 (notes/text-tables.md), and the M4A song table at 0x08160658 whose ids "
+        "100 to 169 are the SFX block (notes/sfx.md). The glyph tables are still unfound."
     )
 
     # No GBA BIOS compression anywhere in the ROM.
@@ -234,7 +234,7 @@ def build(rom: Rom) -> str:
     add("")
     add("| Table | Address | Note |")
     add("|---|---|---|")
-    add("| glyph bitmaps | `0x08708280` | `notes/text.md` |")
+    add("| PCM sample bank | `0x08708280` | `notes/sample-bank.md` |")
     add("| encoding table | `0x08709A80` | `notes/text.md` |")
     add("| text master table | `0x081CC844` | `notes/text-tables.md` |")
     add("| M4A songs, ids 100 to 169 the SFX block | `0x08160658` | `notes/sfx.md` |")

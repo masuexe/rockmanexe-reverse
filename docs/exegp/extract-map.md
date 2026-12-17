@@ -44,7 +44,7 @@ Four further tables have their own notes and are cross-referenced here rather th
 
 | Table | Address | Note |
 |---|---|---|
-| glyph bitmaps | `0x08708280` | `notes/text.md` |
+| PCM sample bank | `0x08708280` | `notes/sample-bank.md` |
 | encoding table | `0x08709A80` | `notes/text.md` |
 | text master table | `0x081CC844` | `notes/text-tables.md` |
 | M4A songs, ids 100 to 169 the SFX block | `0x08160658` | `notes/sfx.md` |
