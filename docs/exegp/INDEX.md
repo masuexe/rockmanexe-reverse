@@ -84,6 +84,8 @@ Target ROM:
      249 records of 16 bytes, the twelve field getters, and the +4 field
    - [notes/program-deck.md](notes/program-deck.md) — The program deck: three 0x90-byte records, the
      12 slot bytes, the 30-entry chip table, and the capacity rule
+   - [notes/chip-effects.md](notes/chip-effects.md) — A lead: a 255-entry code pointer table at
+     `0x080309C4` and the chip data field +14, a complete 0 to 173 id range
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
