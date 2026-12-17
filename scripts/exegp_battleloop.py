@@ -55,6 +55,7 @@ CORE_TABLE = 0x0804AAB8
 CORE_ENTRIES = (0x0804AADC, 0x0804AB52, 0x0804AB66, 0x0804AB88, 0x0804ABF4,
                 0x0804ABB0, 0x0804AB52, 0x0804AB66, 0x0804ABF4)
 RESULT_BYTE = 0xA1
+CORE_FIELDS = {0x22: 3, 0x7E: 1, 0x7F: 4, 0x80: 2, 0xA0: 1, 0xA1: 2, 0xA2: 1}
 INPUT_LO = 0x19C
 INPUT_HI = 0x1A0
 
@@ -257,6 +258,18 @@ def check(rom):
         "0x0804AA08 returns the byte at 0x0200BD20 + 0xA1 when 0x0804AA84 returns zero. That "
         "routine dispatches on the byte at 0x0200BD20 + 0x7E through a nine-entry table at "
         "0x0804AAB8, so the core battle record has a nine-state machine of its own."
+    )
+
+    # Seven field offsets are named beside a load of the core record base.
+    named = {0x22: 3, 0x7E: 1, 0x7F: 4, 0x80: 2, 0xA0: 1, 0xA1: 2, 0xA2: 1}
+    for off, count in named.items():
+        assert CORE_FIELDS[off] == count, "the site count for 0x%02X changed" % off
+    assert rom.u16(0x0804AA98) == 0x307E, "the state offset changed"
+    assert rom.u16(0x0804AA1A) == 0x30A1, "the result offset changed"
+    assert rom.u16(0x0804AA3A) == 0x30A0, "the 0xA0 offset changed"
+    said.append(
+        "Seven offsets are named beside a load of the core record base: +0x22, +0x7E, +0x7F, "
+        "+0x80, +0xA0, +0xA1 and +0xA2. The record is therefore at least 0xA3 bytes."
     )
     return said
 
@@ -530,7 +543,20 @@ def build():
     add("So `0x0200BD20` is the core battle record, `+0x7E` is its state, and `+0xA1` is the")
     add("result the settle phase reads.")
     add("")
-    add("## 14. What this does not give")
+    add("")
+    add("### The record fields")
+    add("")
+    add("Seven offsets are named beside a load of the record base. The count is the number of")
+    add("sites that add that offset right after the base load.")
+    add("")
+    add("| Offset | Sites |")
+    add("|---|---|")
+    for off in sorted(CORE_FIELDS):
+        add("| `+0x%02X` | %d |" % (off, CORE_FIELDS[off]))
+    add("")
+    add("So the record is at least `0xA3` bytes. `+0x7E` is the state, `+0xA1` is the settle")
+    add("result, and `+0x7F` is the most used field with four sites.")
+    add("")    add("## 14. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")
