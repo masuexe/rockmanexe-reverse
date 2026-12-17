@@ -32,7 +32,8 @@ points that remain open. It does not repeat the detail of the linked notes.
 ### M2.3 the battle loop, the formulas and the link protocol
 
 - [notes/battle-loop.md](notes/battle-loop.md), [notes/battle-state.md](notes/battle-state.md),
-  [notes/damage-and-status.md](notes/damage-and-status.md), [notes/link-battle.md](notes/link-battle.md).
+  [notes/battle-stage.md](notes/battle-stage.md), [notes/damage-and-status.md](notes/damage-and-status.md),
+  [notes/link-battle.md](notes/link-battle.md).
 
 ### M2.4 the chip effect handlers
 
