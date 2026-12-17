@@ -142,6 +142,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080166CC	BR4J	table	gController3FramePointers	ptr[3]	verified	docs/exe45/notes/real-op-chip-bar.md	Class frames, with a second frame at offset 0x280 for insufficient gauge
 0x080166E4	BR4J	table	gController3FrameThresholds	u32[3]	verified	docs/exe45/notes/real-op-chip-bar.md	Frame selection thresholds 0x1500, 0x2A00 and 0x4000
 0x08016818	BR4J	table	gController3NameMap	u16[2][28]	verified	docs/exe45/notes/real-op-chip-bar.md	BG0 map for three chip names at tile (1,18)
+0x08016A06	BR4J	fn	HideHudElements	r0=mask	verified	docs/exe45/notes/real-op-chip-bar.md	Dispatches requested HUD +0x4C bits through 0x08016A2C
+0x08016D2C	BR4J	fn	HideController3Cursor	void	verified	docs/exe45/notes/real-op-chip-bar.md	Clears HUD visibility bit 25 without changing bit 24 for the chip slots
 0x08016E44	BR4J	fn	ShowOperationGaugeFrame	void	verified	docs/exe45/notes/operation-gauge.md	Selects the marked frame when flag 0x1E30 is clear and enables HUD bit 16
 0x08016EAA	BR4J	fn	ShowEmotionWindowBit	(void)	verified	docs/exe45/notes/controller3-battle.md	Skips setting HUD bit 0x10 (Emotion Window) whenever IsFlag0x1E30Clear() returns 1 (native EXE4.5 battles)
 0x08017064	BR4J	fn	ShowController3Frames	-	verified	docs/exe45/notes/real-op-chip-bar.md	Places the 30x2 frame map on BG3 and enables HUD bit 24
@@ -153,6 +155,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801780E	BR4J	fn	StartOperationGauge	void	verified	docs/exe45/notes/operation-gauge.md	Loads two tile blocks and seeds HUD +0x24 to 0x1500 and both levels to 2 with flag 0x1E30 clear
 0x08017870	BR4J	fn	GaugeRefusedFlash	(void)->void	verified	docs/exe45/notes/real-op-hud.md	Copies 0xC0 bytes of tiles and 0x20 of palette, sets display bit 0x20000 and stores 0x3C at 0x02033C90 +0x0E
 0x08017AF8	BR4J	fn	StartTacticsWaitLabel	-	verified	docs/exe45/notes/opening-banners.md	Loads the tactics wait graphics, seeds the blink counter and enables HUD bit 23
+0x08017B64	BR4J	fn	SetController3ChipNameBlink	r0=slot+1 or 0	verified	docs/exe45/notes/real-op-chip-bar.md	Sets the tactics chip viewer name blink at HUD +0x1F and resets the +0x30 counter
 0x08017BD4	BR4J	table	gOperationGaugeFrame	u16[2][18]	verified	docs/exe45/notes/operation-gauge.md	BG3 map at (6,0) with four marks around the CUSTOM label
 0x08017C94	BR4J	table	gController3FrameMap	u16[2][30]	verified	docs/exe45/notes/real-op-chip-bar.md	BG3 map for three 80x16 frames at tile (0,18)
 0x08017D2C	BR4J	table	gBattleBannerLayouts	u32[]	verified	docs/exe45/notes/opening-banners.md	Banner layout pointers indexed by ID as a byte offset

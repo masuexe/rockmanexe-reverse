@@ -71,3 +71,18 @@ with palette 13, covering pixels (88,128) through (151,143) above the middle slo
 `0x08015802` decrements the notice timer. At 48 it shows the map again,
 at 32 it clears it, at 16 it shows it again, and at zero it disables the
 update and clears the map. The visible ranges are 50–33 and 16–1 inclusive.
+
+## Tactics and chip inspection
+
+Verified on BR4J on 2026-12-17. [Tactics setup](tactics-menu.md#3-state-0-the-frame-setup)
+calls `0x08016A06` at `0x0801FCCC` with mask `0x0E2204C8`. The routine
+intersects the mask with HUD +0x4C and dispatches each matching bit through
+the table at `0x08016A2C`. Bit 25 selects `0x08016D2C`, which clears the
+cursor through `0x080167C2(0x02000000)`. Bit 24 is absent from the mask.
+The three chip slots therefore remain in place under the tactics window.
+
+The R-button viewer calls `0x08017B64` with the slot index plus one at
+`0x080208EA`. Both directions repeat this on a change of slot at
+`0x080217D0` and `0x0802180E`. Each call restarts the name blink described
+above. The exit call at `0x0802092C` passes zero to disable it. The card
+setup call at `0x080208F4` hides HUD mask `0x800`, leaving bit 24 intact.
