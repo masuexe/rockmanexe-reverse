@@ -43,6 +43,10 @@ edge on row 12. The palette comes from `0x0876ED80` (`0x080171CA`).
 For type 1 records, `+0x54` gives the digit position. A single digit selects
 blank tens (index 10) and shifts the pair four pixels left at `0x08017192`.
 
+**No sound field.** A banner record carries no sound id: the fields read here are the
+cell pointers at `+4`, the digit position at `+0x54` and the bar width. So the battle
+start sound is played elsewhere, and this note does not name it.
+
 ## Result banners and bar widths
 
 Verified on BR4J, 2026-12-17. ID `0x08` selects ROCKMAN DELETED at
