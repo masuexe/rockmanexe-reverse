@@ -206,15 +206,16 @@ def check(rom):
         "battle update 0x0803082C."
     )
 
-    # The update walks 210 entries of 16 bytes and reads three high offsets.
-    assert rom.u16(0x08030872) == 0x0139, "the entry stride changed"
-    assert rom.u16(0x08030878) == 0x25D2, "the count immediate changed"
-    assert rom.u16(0x0803089C) == 0x21D4, "the second field immediate changed"
-    assert rom.u32(0x080308F0) == 0x1B3, "the third field literal changed"
+    # The update reads one record: r7 is set to 0 and never changes.
+    assert rom.u16(0x08030870) == 0x2700, "the r7 init changed"
+    assert rom.u16(0x08030872) == 0x0139, "the index scale changed"
+    assert rom.u16(0x08030878) == 0x25D2, "the +0x1A4 offset immediate changed"
+    assert rom.u16(0x0803089C) == 0x21D4, "the +0x1A8 offset immediate changed"
+    assert rom.u32(0x080308F0) == 0x1B3, "the +0x1B3 offset literal changed"
     said.append(
-        "The battle update walks 210 entries at a stride of 16 bytes. For each entry it reads "
-        "the bytes at +0x1A4, +0x1A8 and +0x1B3, and tests two of them as bit 31 of a left "
-        "shift by 30, which is a two bit field."
+        "The battle update reads one record. It sets r7 to 0 and never changes it, and no "
+        "branch in the function goes back. So the 0xD2 shifted by one is the field offset "
+        "0x1A4, not an entry count. The record fields are +0x1A4, +0x1A8 and +0x1B3."
     )
 
     # The five phase helpers share one exit, and the input phase reads two bytes.
@@ -454,13 +455,14 @@ def build():
     add("| 2 | `0x0803364C` |")
     add("| 3 | `0x080336BA` |")
     add("")
-    add("The main body then loops over `0xD2` (210) entries with a stride of `0x10`, and")
-    add("reaches the chip effect dispatcher `0x080309B0` for each.")
+    add("The main body sets r7 to 0 and reads the record fields at `+0x1A4`, `+0x1A8` and `+0x1B3`,")
+    add("then reaches the chip effect dispatcher `0x080309B0`.")
     add("")
     add("")
     add("## 11. The entry walk")
     add("")
-    add("The battle update walks 210 entries at a stride of 16 bytes. For each entry it reads")
+    add("The battle update reads one record: r7 is set to 0 and never changes, and no branch goes back.")
+    add("So the 0xD2 shifted by one is the field offset 0x1A4, not a count. It reads")
     add("three bytes at the offsets below, and tests two of them as a two bit field by")
     add("shifting left by 30 and keeping the top bit.")
     add("")

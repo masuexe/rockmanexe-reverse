@@ -55,7 +55,7 @@ the element table, the status list and the link packet format.
 
 Done: [notes/chip-effects.md](notes/chip-effects.md) records the dispatcher at
 `0x080309B0`, the 255-entry jump table at `0x080309C4`, the byte the dispatcher reads
-(from the 210 entry array at +0x1B2), and the chip data field +14, a complete 0 to 173
+(from a record field at +0x1B2), and the chip data field +14, a complete 0 to 173
 range.
 
 Open: the 93 handler bodies are not named. The link from the chip data field +14 to the
