@@ -32,6 +32,15 @@ register. So the id is a **group byte plus a flag bit**, not a literal.
 That is the shape a chip-name id must have: the record holds the group and the index, and the
 flag chooses one of two groups. A search for a literal id cannot see this.
 
+## 3c. What the record at +0x7C is
+
+The same routine family compares the bytes at `record + 0x7C` and `record + 0x7D` and draws one
+of them, and `record + 0x7E` and `record + 0x7F` the same way. When both pairs are equal it
+draws a different id.
+
+So the record at `+0x7C` holds **two pairs of bytes that are compared and drawn**, which is a
+selection or toggle display, not a chip record. The chip table is therefore not this structure.
+
 ## 4. What this does not read
 
 - **Which data supplies the id.** Not traced.
