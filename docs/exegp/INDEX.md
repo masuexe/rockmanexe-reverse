@@ -11,7 +11,9 @@ Target ROM:
    `0x08000624` and `0x08000630`, and the random mixer `0x08002910`)
 3. **Asset tables for an extractor**: [extract-map.md](extract-map.md) (the 0x0805 asset block and its 200
    pointers, and the reader that scales the VRAM bank)
-4. **Deep-dive topic notes**:
+4. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
+   description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space)
+5. **Deep-dive topic notes**:
    - [notes/tasks.md](notes/tasks.md) — The cooperative task system: the 24-byte control blocks at `0x030023C8`,
      the 0xA00-byte stacks from `0x03000FA0`, and the context switch `0x08000300`
    - [notes/scene.md](notes/scene.md) — The 20 scene states, the mixed dispatch-and-data sub-tables (odd entry =
@@ -103,3 +105,5 @@ notes/e1e-table.md, `python3 scripts/exegp_cards.py` for notes/cards.md, `python
 notes/text-archive.md, `python3 scripts/exegp_names.py` for notes/names.md, `python3 scripts/exegp_chipdescs.py` for
 notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-data.md, and
 `python3 scripts/exegp_extract.py` for extract-map.md.
+`python3 scripts/exegp_tables.py --check` asserts the links between the chip tables recorded in
+chips.md.
