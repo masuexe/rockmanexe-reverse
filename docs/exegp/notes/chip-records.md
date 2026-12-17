@@ -47,3 +47,8 @@ but its kind 3 reads the byte at `+1` with no index. It has 46 call sites, again
 for `0x0802400C`, so it is the more used of the two. A wrapper at `0x08023F34` tries
 `0x0802400C` first and falls back to the sibling, and has 10 call sites.
 
+The sibling kind 1 ends in the byte getter `0x0802576C`, which returns the byte at +1
+of its pointer. A neighbour at `0x08025770` returns the byte at +0. The 0x0802400C kind
+1 instead calls `0x08025494`, the slot to chip lookup. So the two accessors read
+different fields of the same deck record.
+

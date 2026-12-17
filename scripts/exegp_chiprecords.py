@@ -96,6 +96,15 @@ def check(rom):
         "The sibling has %d call sites against 21 for 0x0802400C, so it is the more used "
         "of the two. The wrapper at 0x08023F34 has %d call sites." % (sib, wrap)
     )
+
+    # Two four byte getters are the tail of the sibling kind 1 path.
+    assert rom.u16(0x0802576C) == 0x7840 and rom.u16(0x0802576E) == 0x4770, "the byte +1 getter changed"
+    assert rom.u16(0x08025770) == 0x7800 and rom.u16(0x08025772) == 0x4770, "the byte +0 getter changed"
+    said.append(
+        "The sibling kind 1 ends in 0x0802576C, a four byte getter that returns the byte at "
+        "+1 of its pointer. A neighbour at 0x08025770 returns the byte at +0. Both are "
+        "getters on the deck record, not a chip id."
+    )
     return said
 
 
@@ -152,6 +161,12 @@ def build():
     add("but its kind 3 reads the byte at `+1` with no index. It has 46 call sites, against 21")
     add("for `0x0802400C`, so it is the more used of the two. A wrapper at `0x08023F34` tries")
     add("`0x0802400C` first and falls back to the sibling, and has 10 call sites.")
+    add("")
+    add("The sibling kind 1 ends in the byte getter `0x0802576C`, which returns the byte at +1")
+    add("of its pointer. A neighbour at `0x08025770` returns the byte at +0. The 0x0802400C kind")
+    add("1 instead calls `0x08025494`, the slot to chip lookup. So the two accessors read")
+    add("different fields of the same deck record.");
+
     add("")
     return "\n".join(out) + "\n"
 
