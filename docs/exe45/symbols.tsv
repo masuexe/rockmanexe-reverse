@@ -79,6 +79,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D016	BR4J	fn	DamageAdd8000	r0=chip r1=naviByte -> u16	verified	docs/exe45/notes/chip-use.md	Returns 0x8000 for three NaviStats +0x24 and record +0x07 pairs, otherwise 0
 0x0800D060	BR4J	fn	DamageAdd4000	r0=chip r1=naviByte -> u16	verified	docs/exe45/notes/chip-use.md	Returns 0x4000 when NaviStats +0x24 is 6 and the record matches, otherwise 0
 0x0800D0B4	BR4J	fn	AccumulateAngerStun	(r5=actor)	verified	docs/exe45/notes/controller3-battle.md	Early-returns no-op when IsRealOperation (0x08045280) is nonzero; otherwise counts stun ticks at AIData +0x54 toward anger threshold 120
+0x0800D26E	BR4J	fn	ApplyPlusChip	r5=actor	verified	docs/exe45/notes/hand-bonus.md	Action 0x20 variant 4 adds attack +8 to operation-state +0x36 or +0x38 according to attack +0x0C
 0x0800D2F8	BR4J	fn	AddSideHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to the halfword at 0x020333C0 + side*0xC0 + 6, capped at 0xFFFF
 0x0800D31C	BR4J	fn	StartQueuedAttack	(r5=actor)->void	verified	docs/exe45/navis.md	Copies the queued attack into the attack block and requests action 0x38, 0x39 when the request has 0x200
 0x0800D56C	BR4J	fn	ChipUseMark	r0=byte, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores r0 at actor +9, 0 at +0xA, and 0 at AIData +0x70
@@ -231,6 +232,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080246FC	BR4J	data	gChipSelectCost	u16[5]	verified	docs/exe45/notes/folder.md	Confirm costs by class: 0x1500, 0x2A00, 0x4000, 0xFFFF, 0xFFFF
 0x0802475C	BR4J	fn	QueueConfirmedChip	r0=side, r1=id -> bool	verified	docs/exe45/notes/folder.md	Puts the chip in the 5-slot hand at 0x02033550+side*0x50, or at +0x4A for a dimming chip
 0x080247E2	BR4J	fn	AppendConfirmedChip	r0=side, r1=chip -> bool	verified	docs/exe45/notes/custom-screen.md	Appends a chip to the operation state's five slots at +0x18 while the count at +0x03 is below 5
+0x08024870	BR4J	fn	ReadController3Chip	r5=actor -> r0=chip r1=damage r2=bonus	verified	docs/exe45/notes/hand-bonus.md	Reads the confirmed head, adding pending Atk+ for damage and Navi+ for damaging navi chips before elemental adjustment
+0x080249B6	BR4J	fn	StartController3Chip	r0=chip r1=damage r2=bonus r5=actor	verified	docs/exe45/notes/hand-bonus.md	Writes the chip, damage and bonus into the attack block and starts the action
 0x08024A4A	BR4J	fn	ClearOneOperation	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes one side: the whole 0x1D0 when flag 0x1E30 is set, else the first 0x60
 0x08024A8E	BR4J	fn	InitController3Slots	r4=op-state, r5=actor	verified	docs/exe45/notes/controller3-navis.md	Copies NaviStats +0x38 into op-state +0x42 and +0x39 into +0x43
 0x08024AC2	BR4J	fn	ClearBothOperationStates	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes both operation states, including the use counts at +0x60
@@ -315,6 +318,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080284D6	BR4J	fn	ScheduleController3Burst	r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Steps burst mode op-state +1 via 0x0802851C (0..2 -> attack after 1 tick; 3 -> pause 8 ticks)
 0x08028528	BR4J	fn	Controller3SlotReady	r5=actor -> int	verified	docs/exe45/notes/controller3-navis.md	Returns 0 when the slot's charge is non-zero and the actor's mode +0x0B is not 3
 0x08028546	BR4J	fn	GetController3AttackSlot	r5=actor, r7=op-state -> u8	verified	docs/exe45/notes/controller3-navis.md	Returns op-state +0x42 for behaviour 2 (R), +0x43 for behaviour 10 (L), else 0
+0x08028650	BR4J	fn	TickController3PaInput	r7=operation state r5=actor	verified	docs/exe45/notes/custom-screen.md	Behaviour 9 decrements +2 and ends PA input on zero, emptying the gauge only for a nonempty sequence
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index

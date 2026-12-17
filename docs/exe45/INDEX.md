@@ -63,8 +63,8 @@ Target ROM:
     screen; `[[r10+0x44]+6]` starts at 1 and gains 1 when a new group is stored)
 25. **Pack stamps**: [notes/pack-stamp.md](notes/pack-stamp.md) (the other eight bytes are four halfwords,
     one per code, taken from a counter at `0x0200C6E0` that starts at `0x7FFF`)
-26. **Hand slot bonus**: [notes/hand-bonus.md](notes/hand-bonus.md) (operation-state `+0x36` is the actor's
-    `+5` added up, then copied into a new hand slot when the chip's `+0x09` has bit `0x02`)
+26. **Hand slot bonus**: [notes/hand-bonus.md](notes/hand-bonus.md) (Controller 3 reads Atk+ and Navi+ at chip execution
+    through `0x08024870` and clears both pending bonuses after starting the chip)
 27. **Root pointer**: [notes/r10.md](notes/r10.md) (`r10` is one of 32 addresses at `0x08000628`; index `0x1F` is
     `0x02017D00`)
 28. **Battle backgrounds and music**: [notes/battle-backgrounds.md](notes/battle-backgrounds.md) (35 background IDs and player 31 song ranges)
