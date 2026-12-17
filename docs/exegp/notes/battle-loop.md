@@ -212,7 +212,11 @@ The byte at +0x1B3 is compared with the local at sp+0x3C and the code calls 0x08
 when the local is smaller, so +0x1B3 is a count.
 
 The value of +0x1A4, with its low two bits cleared, indexes a pointer array at
-r10 + 0x150. A second pointer sits at r10 + 0x158.
+r10 + 0x150. A second pointer sits at r10 + 0x158. A second pair of pointer arrays
+sits at r10 + 0x16C and r10 + 0x174, used by the other branch of the same read.
+
+So the record field map from the update is: 0x150, 0x158, 0x16C, 0x174, 0x19C,
+0x1A0, 0x1A4, 0x1A8, 0x1B2 and 0x1B3.
 
 It reads
 three bytes at the offsets below, and tests two of them as a two bit field by
