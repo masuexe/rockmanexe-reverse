@@ -55,6 +55,14 @@ states.
 Its case 2 (`0x08026982`) increments a counter at +4 up to 60, then tests the button mask
 `0x02002F50` for bit 8. Pressing Start there moved the state from `3132` to `3141`.
 
-- **State 3 sub 1 entry 4 (`0x08026A24`).** Reached at `3141`; not followed.
+## 8. State 3 sub 1 entry 4 and the state 11 path
+
+At `3141`, A moved the state to `3151`, B to `1120`, and Select to `11100`.
+State 11 (`0x08027FE4`) is a 13-entry jump table on +0x01 at `0x08028000`. Sub-state 10 is
+`0x080281C4`: it reads the button mask (0x30 = Left or Right) and tests bit 1 (A) and bit 2 (B).
+Pressing A at `11100` moved the state to `11120` (entry 12, `0x08028284`).
+
+- **State 11 sub 1 entry 12 (`0x08028284`).** Reached at `11120`; not followed.
+- **The chip table.** Still unfound (`notes/chip-search.md`).
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 
