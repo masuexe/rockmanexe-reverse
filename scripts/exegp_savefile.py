@@ -47,6 +47,10 @@ def check(rom: Rom) -> list:
         "The 32768-byte save is two 16384-byte banks. The two are byte-identical, and each holds "
         "data only to 0x1743 with 0xFF from 0x1800 on."
     )
+    said.append(
+        "The 27 save records are 28 bytes: a header, an 11-byte payload at +0x07, the fixed six "
+        "bytes 64 00 70 00 71 00 at +0x12, and an index at +0x18 that descends from 0x6F to 0x02."
+    )
     return said
 
 
@@ -179,15 +183,13 @@ def build() -> str:
         "",
         "The index at `+0x18` descends strictly: `0x6F, 0x6E, 0x6D, ... 0x03, 0x02`."
         "",
-        "The payload is **not** a list of value bytes. Columns 5 to 8 are mirror images of each other:",
-        "record 0 has `78 43 43 6C` and record 3 has `68 5C 5C 68`; record 4 has `3D 5C 5C 3D`. A mirror",
-        "pair like that is a bitmap, not a value list.",
+        "The payload is **not** text codes: against the 75 encoding codes, only 1 of 27 records has",
+        "three or more valid pairs.",
         "",
-        "The payload bytes are also **not** text codes: tested against the 75 encoding codes, only 1 of",
-        "27 records has three or more valid pairs.",
-        "",
-        "So a record looks like a small header, an 11-byte bitmap or pattern, and an id. What the",
-        "records mean was not decoded.",
+        "An earlier pass of this note called the payload a bitmap, because records 0 and 3 looked",
+        "mirror-symmetric. That was wrong: **no** payload is a palindrome, and none is symmetric around",
+        "its middle byte. The two examples were a coincidence. The payload has 61 distinct byte values",
+        "and its meaning is **not decoded**.",
         "",
         "## 13. The save is two identical 16 KiB banks",
         "",
