@@ -277,3 +277,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08457644	A89J	table	gTextGroup2Table	none	verified	docs/exegp/notes/text-groups.md	Text group table 2 third word
 0x0814D6F4	A89J	data	gTaskStateTrailingWord1	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
 0x0814DBA4	A89J	data	gTaskStateTrailingWord2	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
+0x02004E44	A89J	ram	gGateByte	byte	verified	docs/exegp/notes/gate.md	The low-nibble gate byte; its writer is unidentified
+0x080335CC	A89J	func	gChipEffectFallback	none	verified	docs/exegp/notes/chip-effects.md	The fallback target of the 162 empty entries of the 255 entry chip effect dispatch
+0x0800D150	A89J	func	gSaveStructWrite	none	verified	docs/exegp/notes/savefile.md	Writes the save struct from a level and a count (neither writes +1)
+0x02004828	A89J	ram	gRandomHalfword	halfword	verified	docs/exegp/notes/extract-map.md	The signed halfword that RandomHalfword 0x08005294 reads
+0x0804A0F8	A89J	func	gInputPlayerSelect	none	verified	docs/exegp/notes/battle-loop.md	The input phase helper calls it: zero reads +0x19C, else +0x1A0
+0x0800E7FC	A89J	func	gBattlePhaseHelper	none	verified	docs/exegp/notes/battle-loop.md	The setup phase calls it: reads 0x02005130 + 0x14 and copies +0xC and +0xE
+0x08000419	A89J	func	gSceneTickThumb	none	verified	docs/exegp/notes/tasks.md	The scene tick 0x08000418 with its Thumb bit (a word in 0x08000410)
+0x080004FD	A89J	func	gSceneTickCompanion	none	verified	docs/exegp/notes/tasks.md	The companion word after 0x08000419 in 0x08000410
