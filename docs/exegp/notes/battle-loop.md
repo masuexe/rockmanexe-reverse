@@ -93,6 +93,10 @@ shifts right by 6, keeps four bits, scales by four and indexes the table at
 Indexes 1 and 2 share one handler, so the table names three distinct routines for
 four values.
 
+Handler 1 and 2 (`0x08009271`) write the byte at record +0x1A. They read 0x081CB438 when
+the selector is 1 and 0x081CB43A otherwise, and index by bit 20 of the word at
+0x02003670.
+
 
 ## 6. The fields handler 0 reads
 
