@@ -29,3 +29,22 @@ Before the append, the confirm calls `0x080085E6` with the side and, when that r
 ## 3. The other use of the selection buffer
 
 `0x0804B814` is the only other load of `0x02032000`. `0x0804B7FC` decompresses a bulletin board into it. The two words and the six boards are [bbs.md](bbs.md).
+
+## 4. Controller 3 PA timeout
+
+Verified on BR4J on 2026-12-17. `0x08024B4E` clears the sequence and PA mode and initializes +2 to 180.
+After the append at `0x08024F04`, every unsuccessful recipe check branches to `0x08024F46` and writes 180
+to +2 again, including the fifth miss. There is no immediate failure on reaching five. Behaviour 9
+(`0x08028650`) decrements +2. When it reaches zero, `0x08028664` checks +3 and zeroes the gauge only
+if the sequence contains a chip. It then calls `0x08024B4E`.
+
+### Two refills on a match
+
+For the three-slot controller a successful match passes the **same selector** to two refill calls.
+`0x08024DDA` saves the selector in the stack slot. `0x08024F02` reloads it for `0x080251D0`,
+which appends the ingredient and calls `0x080251FE` at `0x080251F2`. If a recipe matches,
+`0x08024F34` reloads that stack slot for `0x0802515C`, which queues the PA and calls
+`0x080251FE` at `0x080251A6` if the hand had space. With two or more deck chips left, the first
+replacement in the last ingredient's slot is therefore overwritten by the second. A zero selector
+skips both refills. A full hand prevents the second refill but does not prevent the gauge reset
+at `0x08024F42`.
