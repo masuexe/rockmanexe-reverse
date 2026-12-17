@@ -48,6 +48,13 @@ SETTLE_CALL = 0x0804AA08
 SETTLE_RESULT = 0x0200517C
 CLEAR_MASK = 0x7F
 LOW_FLAG = 0x198
+CORE = 0x0804AA84
+CORE_RECORD = 0x0200BD20
+CORE_STATE = 0x7E
+CORE_TABLE = 0x0804AAB8
+CORE_ENTRIES = (0x0804AADC, 0x0804AB52, 0x0804AB66, 0x0804AB88, 0x0804ABF4,
+                0x0804ABB0, 0x0804AB52, 0x0804AB66, 0x0804ABF4)
+RESULT_BYTE = 0xA1
 INPUT_LO = 0x19C
 INPUT_HI = 0x1A0
 
@@ -235,6 +242,21 @@ def check(rom):
         "The settle phase calls 0x0804AA08 and treats -2 and -1 as sentinels: -2 returns 11, "
         "-1 jumps to the exit. Otherwise it clears bit 7 of the byte at +0x06 and reads the "
         "result record at 0x0200517C."
+    )
+
+    # The settle routine reads one byte of a core record, and that record has its own
+    # nine-entry state machine.
+    assert rom.u32(0x0804AA28) == CORE_RECORD, "the core record literal moved"
+    assert rom.u16(0x0804AA1A) == 0x30A1, "the result byte offset changed"
+    assert rom.u32(0x0804AAB0) == CORE_RECORD, "the core state literal moved"
+    assert rom.u16(0x0804AA98) == 0x307E, "the state offset changed"
+    assert rom.u16(0x0804AA9E) == 0x2908, "the state bound changed"
+    got = tuple(rom.u32(CORE_TABLE + 4 * i) for i in range(len(CORE_ENTRIES)))
+    assert got == CORE_ENTRIES, "the core state table changed"
+    said.append(
+        "0x0804AA08 returns the byte at 0x0200BD20 + 0xA1 when 0x0804AA84 returns zero. That "
+        "routine dispatches on the byte at 0x0200BD20 + 0x7E through a nine-entry table at "
+        "0x0804AAB8, so the core battle record has a nine-state machine of its own."
     )
     return said
 
@@ -484,7 +506,31 @@ def build():
     add("So `0x0804AA08` produces the settle result and `0x0200517C` is where the record")
     add("lands. The two sentinels mean the settle did not produce a normal outcome.")
     add("")
-    add("## 13. What this does not give")
+    add("")
+    add("## 13. The core battle record")
+    add("")
+    add("The settle routine `0x0804AA08` reads one byte of a record at `0x0200BD20`: it calls")
+    add("`0x0804AA84` and, when that returns zero, returns the byte at `+0xA1` as a signed")
+    add("value.")
+    add("")
+    add("`0x0804AA84` is itself a state machine on that record. It reads the byte at `+0x7E`,")
+    add("bounds it at 8 and jumps through a nine-entry table at `0x0804AAB8`.")
+    add("")
+    add("| State | Entry |")
+    add("|---|---|")
+    for i, entry in enumerate(CORE_ENTRIES):
+        add("| %d | `0x%08X` |" % (i, entry))
+    add("")
+    add("States 1 and 6 share `0x0804AB52`, states 2 and 7 share `0x0804AB66`, and states 4")
+    add("and 8 share `0x0804ABF4`. So the nine states are six distinct routines.")
+    add("")
+    add("The table words carry no Thumb bit, which is correct here: the reader loads the word")
+    add("and jumps with `mov pc`, and the entries are even addresses.")
+    add("")
+    add("So `0x0200BD20` is the core battle record, `+0x7E` is its state, and `+0xA1` is the")
+    add("result the settle phase reads.")
+    add("")
+    add("## 14. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")
