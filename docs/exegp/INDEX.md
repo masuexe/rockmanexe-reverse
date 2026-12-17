@@ -84,7 +84,9 @@ Target ROM:
    - [notes/chip-data.md](notes/chip-data.md) — The per chip data record table at `0x082A1AE0`:
      249 records of 16 bytes, the twelve field getters, and the +4 field
    - [notes/chip-records.md](notes/chip-records.md) — The 20-byte chip record table at `0x082A3FC4`:
-     249 records, and why `+0x10` is not the chip id
+     249 records, the +0x10 name index, and the four accessors
+   - [notes/chip-effect-table.md](notes/chip-effect-table.md) — The 174 record table at `0x08334380` that
+     the chip data field `+0x0E` indexes
    - [notes/program-deck.md](notes/program-deck.md) — The program deck: three 0x90-byte records, the
      12 slot bytes, the 30-entry chip table, and the capacity rule
    - [notes/chip-effects.md](notes/chip-effects.md) — A lead: a 255-entry code pointer table at
@@ -129,6 +131,7 @@ notes/e1e-table.md, `python3 scripts/exegp_cards.py` for notes/cards.md, `python
 notes/text-archive.md, `python3 scripts/exegp_names.py` for notes/names.md, `python3 scripts/exegp_chipdescs.py` for
 notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-data.md,
 `python3 scripts/exegp_chiprecords.py` for notes/chip-records.md,
+`python3 scripts/exegp_chipfxdata.py` for notes/chip-effect-table.md,
 `python3 scripts/exegp_deck.py` for notes/program-deck.md,
 `python3 scripts/exegp_chipfx.py --check` for notes/chip-effects.md,
 `python3 scripts/exegp_battle.py` for notes/battle-state.md,
