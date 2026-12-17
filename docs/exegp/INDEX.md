@@ -109,7 +109,8 @@ notes/savefile.md, `python3 scripts/exegp_textcalls.py` for notes/text-calls.md,
 notes/e1e-table.md, `python3 scripts/exegp_cards.py` for notes/cards.md, `python3 scripts/exegp_archive.py` for
 notes/text-archive.md, `python3 scripts/exegp_names.py` for notes/names.md, `python3 scripts/exegp_chipdescs.py` for
 notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-data.md,
-`python3 scripts/exegp_deck.py` for notes/program-deck.md, and
+`python3 scripts/exegp_deck.py` for notes/program-deck.md,
+`python3 scripts/exegp_chipfx.py --check` for notes/chip-effects.md, and
 `python3 scripts/exegp_extract.py` for extract-map.md.
 `python3 scripts/exegp_tables.py --check` asserts the links between the chip tables recorded in
 chips.md.
