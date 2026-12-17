@@ -385,6 +385,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081EE994	BR4J	fn	WriteTilePairs	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03005A94. Writes a rectangle of halfwords, skipping a column or row of 0x20 or more
 0x081EF2D8	BR4J	fn	ActorNextRoutine	r5=actor or actor plus a 16-byte multiple	verified	docs/exe45/notes/chip-use.md	Writes actor +1 and +2 from the block at +0x18, using +0 when +3 lacks bit 0x80
 0x081EF724	BR4J	fn	DrawRecordString	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03006824. Draws the string at r0 into 0x0203CA00 and copies it to the address saved in r3
+0x08619EF8	BR4J	data	gTacticsCardDescriptionFont	8x16, 4bpp, 0x40 bytes/glyph	verified	docs/exe45/notes/tactics-menu.md	Fixed-width chip description font pointed to at 0x08021654 and 0x08020B78. Two stacked tiles per glyph, ink index 3.
 0x0872035C	BR4J	table	gOperationGaugePalettes	3 x 16 colors	verified	docs/exe45/notes/operation-gauge.md	Yellow, blue and red fill palettes for levels 1 to 3
 0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records
