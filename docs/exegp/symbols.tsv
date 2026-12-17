@@ -125,3 +125,6 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08025560	A89J	func	gDeckSetLimit	none	verified	docs/exegp/notes/program-deck.md	Set +0x10 to v unless slot 10 or 11 has a bigger field +6
 0x08025E04	A89J	func	gDeckArrayInit	none	verified	docs/exegp/notes/program-deck.md	Initialise the three 0x90-byte deck records and the deck index
 0x08025E6C	A89J	func	gDeckSelect	none	verified	docs/exegp/notes/program-deck.md	Set the selected deck index at base + 0x1B0, clamped to 2
+0x082AD098	A89J	table	gBattleNestedTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nested dispatch under state 12 entry 7, indexed by record +0x04
+0x08042864	A89J	func	gBattleOpen	none	verified	docs/exegp/notes/battle-loop.md	Nested sub-state 1: opens the battle and writes the settings record
+0x02004CE0	A89J	ram	gBattleSettings	+0x28 +0x2A +0x2C	verified	docs/exegp/notes/battle-loop.md	The battle settings record written when the battle opens
