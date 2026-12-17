@@ -114,3 +114,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082A6A18	A89J	table	gChipDescMaster	249 x ptr	verified	docs/exegp/notes/chip-descriptions.md	One pointer per chip id to that chip's description group at 0x082A6DFC
 0x082A6DFC	A89J	table	gChipDescGroups	1062 x ptr	verified	docs/exegp/notes/chip-descriptions.md	249 groups of description text pointers, one per chip id
 0x082A1AE0	A89J	table	gChipData	249 x 16B	verified	docs/exegp/notes/chip-data.md	Per chip data record table: 249 records of 16 bytes, read by twelve field getters
+0x08025358	A89J	func	gDeckClear	none	verified	docs/exegp/notes/program-deck.md	Clear one deck record: slots 0xFF, +0x0E 0, +0x10 20, +0x01 0
+0x080253B8	A89J	func	gDeckSlotGet	r0	verified	docs/exegp/notes/program-deck.md	Read one slot byte by slot index 0 to 11
+0x0802539C	A89J	func	gDeckSlotSet	none	verified	docs/exegp/notes/program-deck.md	Write one slot byte by slot index 0 to 11
+0x080253E0	A89J	func	gDeckFreeSlot	r0	verified	docs/exegp/notes/program-deck.md	Find a free slot: scan 1 to 9, then 10 and 11, else 0
+0x08025494	A89J	func	gDeckSlotChip	r0	verified	docs/exegp/notes/program-deck.md	Chip id in a slot through the 30-entry table, 0 when empty
+0x080254B8	A89J	func	gDeckSumField6	r0	verified	docs/exegp/notes/program-deck.md	Sum of chip data field +6 over slots 1 to 9
+0x080254F4	A89J	func	gDeckCapacity	r0	verified	docs/exegp/notes/program-deck.md	+0x0E plus chip data field +6 of the chip in slot 0
+0x080255A0	A89J	func	gDeckGuard	r0	verified	docs/exegp/notes/program-deck.md	Return 1 when sum(1..9) + b - a is above 0x080254F4
+0x08025560	A89J	func	gDeckSetLimit	none	verified	docs/exegp/notes/program-deck.md	Set +0x10 to v unless slot 10 or 11 has a bigger field +6
+0x08025E04	A89J	func	gDeckArrayInit	none	verified	docs/exegp/notes/program-deck.md	Initialise the three 0x90-byte deck records and the deck index
+0x08025E6C	A89J	func	gDeckSelect	none	verified	docs/exegp/notes/program-deck.md	Set the selected deck index at base + 0x1B0, clamped to 2
