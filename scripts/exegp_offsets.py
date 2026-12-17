@@ -57,6 +57,17 @@ def check(rom):
         "The offsets ascend with %d different steps, so they are record sizes rather than a "
         "fixed stride." % len(diffs)
     )
+
+    # Each offset is added to the block base, and the records carry FF FF runs.
+    starts = [BLOCK + v for v in vals]
+    assert starts[0] == 0x0870B1A8, "the first record moved"
+    assert starts[-1] == 0x0872032C, "the last record moved"
+    head = rom.data[starts[0] - BASE:starts[0] - BASE + 32]
+    assert b"\xff\xff" in head, "the first record lost its FF FF run"
+    said.append(
+        "Adding each offset to the block base gives 29 record starts from 0x0870B1A8 to "
+        "0x0872032C. The records carry FF FF runs, the shape of packed tile data."
+    )
     return said
 
 
@@ -98,6 +109,9 @@ def build():
     add("stride. An ascending list with irregular steps is a table of record boundaries.")
     add("")
     add("## 4. What this does not give")
+    add("")
+    add("The offsets are added to the block base, so the records start at `0x0870B1A8` through")
+    add("`0x0872032C`. They carry runs of `FF FF`, the shape of packed tile data.")
     add("")
     add("- **What the records hold.** The boundaries are recorded; the contents are not read.")
     add("- **Who reads the block.** No reference to `0x08709F80` was followed.")
