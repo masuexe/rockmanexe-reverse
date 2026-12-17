@@ -32,6 +32,9 @@ stride. An ascending list with irregular steps is a table of record boundaries.
 
 ## 4. What this does not give
 
+The offsets are added to the block base, so the records start at `0x0870B1A8` through
+`0x0872032C`. They carry runs of `FF FF`, the shape of packed tile data.
+
 - **What the records hold.** The boundaries are recorded; the contents are not read.
 - **Who reads the block.** No reference to `0x08709F80` was followed.
 
