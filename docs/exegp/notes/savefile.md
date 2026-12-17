@@ -93,9 +93,20 @@ both wait. That is why state 8 sub-state 3 stays at `8,3,1,0`.
 
 - **What clears `0x02004F80 + 1`.** Not found. Nine literal loads of the struct were read;
   none stores to `+ 1`, so the writer uses a different base or an indexed store.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
-- **The chip table.** Still unfound (`notes/chip-search.md`).
-- **The chip table.** Still unfound (`notes/chip-search.md`).
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+## 12. What clears the busy flag: the loop at `0x0800D1E2`
+
+`0x0800D1D0` loads `0x02004F80`, keeps byte +2 in a register, then runs a loop:
+
+1. `strb r5, [r1]` with r5 = 0 writes 0 at the current pointer.
+2. `add r1, #1` moves the pointer to the next byte.
+3. `cmp r0, #3` and `bls` loop while the counter is at most 3.
+
+So the loop clears bytes +0, +1, +2 and +3 of `0x02004F80`, then restores byte +2 from the
+saved copy. That is what clears `+1`.
+
+The routine is the counterpart of `0x0800D150`: that one sets the fade state, and this one
+clears it, then writes a halfword 0x20 at `0x03002420 + 0x404` when its argument is nonzero.
+
+- **What clears `0x02004F80 + 1`.** `0x0800D1D0` does, by a loop. See section 12.
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 

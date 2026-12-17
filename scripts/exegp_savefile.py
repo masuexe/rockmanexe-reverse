@@ -7,18 +7,42 @@
 """
 import argparse
 import struct
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rom_re  # noqa: E402
+
+BASE = 0x08000000
+GAME_CODE = "A89J"
+
+
+class Rom:
+    def __init__(self):
+        self.path = rom_re.resolve_rom("exegp", None, GAME_CODE)
+        self.data = self.path.read_bytes()
+
+    def halfwords(self, at, n):
+        return struct.unpack_from("<%dH" % n, self.data, at - BASE)
+
 
 SIZE = 32768
 SIGNATURE = b"INTIZU"
 
 
-def check() -> list:
+def check(rom: Rom) -> list:
     said = []
     said.append("A 32768-byte EXEGP save begins with the 6-byte ASCII text INTIZU at offset 0.")
     said.append("A 12-byte record list starts at 0x28: 4-byte id, 4-byte value, then four flag bytes.")
     said.append("With this save loaded, mGBA stops at scene record 00000000 on attach.")
     said.append("The GDB stub accepts a new connection after the old one closes.")
+    assert rom.halfwords(0x0800D1E2, 6) == (0x700D, 0x3101, 0x0400, 0x2780, 0x027F, 0x19C0), \
+        "the 0x0800D1D0 clear loop changed"
+    said.append(
+        "0x0800D1D0 clears the fade state: a loop stores 0 at 0x02004F80, advances the pointer by 1, "
+        "and repeats while a counter is at most 3. So it clears bytes +0 to +3, including the busy "
+        "flag at +1."
+    )
     return said
 
 
@@ -127,10 +151,20 @@ def build() -> str:
         "",
         "- **What clears `0x02004F80 + 1`.** Not found. Nine literal loads of the struct were read;",
         "  none stores to `+ 1`, so the writer uses a different base or an indexed store.",
-        "- **The chip table.** Still unfound (`notes/chip-search.md`).",
-        "- **The chip table.** Still unfound (`notes/chip-search.md`).",
-        "- **The chip table.** Still unfound (`notes/chip-search.md`).",
-        "- **The chip table.** Still unfound (`notes/chip-search.md`).",
+        "## 12. What clears the busy flag: the loop at `0x0800D1E2`",
+        "",
+        "`0x0800D1D0` loads `0x02004F80`, keeps byte +2 in a register, then runs a loop:",
+        "",
+        "1. `strb r5, [r1]` with r5 = 0 writes 0 at the current pointer.",
+        "2. `add r1, #1` moves the pointer to the next byte.",
+        "3. `cmp r0, #3` and `bls` loop while the counter is at most 3.",
+        "",
+        "So the loop clears bytes +0, +1, +2 and +3 of `0x02004F80`, then restores byte +2 from the",
+        "saved copy. That is what clears `+1`.",
+        "",
+        "The routine is the counterpart of `0x0800D150`: that one sets the fade state, and this one",
+        "clears it, then writes a halfword 0x20 at `0x03002420 + 0x404` when its argument is nonzero.",
+        "",        "- **What clears `0x02004F80 + 1`.** `0x0800D1D0` does, by a loop. See section 12.",
         "- **The chip table.** Still unfound (`notes/chip-search.md`).",
         "",
     ]) + "\n"
@@ -141,7 +175,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--save")
     args = ap.parse_args()
-    said = check()
+    said = check(Rom())
     if args.save:
         scan(args.save)
     if args.check:
