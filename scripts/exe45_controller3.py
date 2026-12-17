@@ -803,6 +803,10 @@ def build(rom: Rom) -> str:
         table = rom.u32(((cb + 4) & ~3) + (rom.u16(cb + 2) & 0xFF) * 4)
         add("| %d | %s | `0x%08X` | `0x%08X` |" % (navi, names[navi], cb, table))
     add("")
+    add("Navis 13 and 14 have a callback and a state table of their own, but the ROM left them out")
+    add("of the game: `navis.md` records that both are named XXXX and have no sprite. Their attack")
+    add("tables also name only the empty routine `0x08023934`.")
+    add("")
 
     add("## 6. The navi assets")
     add("")

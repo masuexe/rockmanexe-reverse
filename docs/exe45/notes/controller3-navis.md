@@ -331,6 +331,10 @@ has the same head: push, load its state table, take the state at actor +0x08, an
 | 21 | プラントマン | `0x08093EDC` | `0x08093EF0` |
 | 22 | フォルテ | `0x08094008` | `0x0809401C` |
 
+Navis 13 and 14 have a callback and a state table of their own, but the ROM left them out
+of the game: `navis.md` records that both are named XXXX and have no sprite. Their attack
+tables also name only the empty routine `0x08023934`.
+
 ## 6. The navi assets
 
 ### Sprite
