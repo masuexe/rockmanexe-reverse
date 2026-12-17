@@ -77,6 +77,8 @@ Target ROM:
      its three groups, and the length byte that ends every entry
    - [notes/chip-descriptions.md](notes/chip-descriptions.md) — The per chip description table at
      `0x082A6DFC`: 249 pointer groups, one per chip id
+   - [notes/chip-data.md](notes/chip-data.md) — The per chip data record table at `0x082A1AE0`:
+     249 records of 16 bytes, the eleven field getters, and the +4 field
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
@@ -99,5 +101,5 @@ notes/chunk-directory.md, `python3 scripts/exegp_state6.py` for notes/state6.md,
 notes/savefile.md, `python3 scripts/exegp_textcalls.py` for notes/text-calls.md, `python3 scripts/exegp_e1e.py` for
 notes/e1e-table.md, `python3 scripts/exegp_cards.py` for notes/cards.md, `python3 scripts/exegp_archive.py` for
 notes/text-archive.md, `python3 scripts/exegp_names.py` for notes/names.md, `python3 scripts/exegp_chipdescs.py` for
-notes/chip-descriptions.md, and
+notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-data.md, and
 `python3 scripts/exegp_extract.py` for extract-map.md.
