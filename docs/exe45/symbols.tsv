@@ -394,3 +394,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records
 0x0876E940	BR4J	data	gTacticsWaitTiles	0x280 bytes	verified	docs/exe45/notes/opening-banners.md	Twenty 4bpp tiles for サクセンヘンコウ中…
 0x08778A7A	BR4J	table	gNaviNames	23 strings	verified	docs/exe45/navis.md	The navis' names, one byte a glyph and ended by 0xE5: ids 0 to 22; 13 and 14 are XXXX
+0x0800A2E2	BR4J	func	gPanelWordRead	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Reads the panel word at a column and row
+0x0800A6F4	BR4J	func	gPanelOnField	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Returns nonzero when the cell is on the field
+0x0800CF28	BR4J	data	gPanelTestWords	2 x word	verified	docs/exe45/notes/chip-use.md	The two words that 0x0800A708 tests a panel against
+0x080101D6	BR4J	func	gPanelRowScan	none	verified	docs/exe45/notes/chip-use.md	Walks each row from column 6 on side 0 and column 1 on side 1
