@@ -22,6 +22,14 @@ The table at `0x082A8394` has 5 entries. All are Thumb code pointers and the fir
 is `0x080286C9`. The word after the table is not a code pointer, so the table has
 5 entries.
 
+| State | Handler | First field the handler reads |
+|---|---|---|
+| 0 | `0x080286C9` | byte +6, then bits 0x08 and 0x20 |
+| 1 | `0x0802871D` | clears +4 and +0x1C, then byte +6 |
+| 2 | `0x08028865` | halfword +0x2A, bit 0x80 |
+| 3 | `0x08028A3D` | byte +2 |
+| 4 | `0x0802D439` | byte +1, bound 4, then a 5 entry table at 0x0802D450 |
+
 ## 3. Field offsets
 
 Beside the record literal the code names these field offsets: `+0` (the state),
