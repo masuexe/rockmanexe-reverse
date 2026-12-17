@@ -134,11 +134,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801561C	BR4J	table	gOperationGaugeChimes	u16[3]	verified	docs/exe45/notes/operation-gauge.md	Sounds 0x1E2, 0x1E3 and 0x1E4 for Standard, Mega and full
 0x080157D8	BR4J	fn	TickController3Cursor	r5=HUD	verified	docs/exe45/notes/real-op-chip-bar.md	Advances phase modulo 6 every six eligible HUD ticks
 0x08015802	BR4J	fn	TickController3ShuffleNotice	r5=HUD	verified	docs/exe45/notes/real-op-chip-bar.md	Decrements HUD +0x32 and toggles the notice at multiples of 16
+0x08015834	BR4J	fn	LoadController3PlusLabel	r5=HUD	verified	docs/exe45/notes/hand-bonus.md	HUD bit 27 loads local Atk+ or Navi+ tiles and the pending amount in tens
 0x080161B8	BR4J	fn	DrawOperationGauge	r5=HUD	verified	docs/exe45/notes/operation-gauge.md	Draws up to 128 pixels of fill and changes BG palette 9 whenever the level changes
 0x080163BC	BR4J	fn	DrawTacticsWaitLabel	-	verified	docs/exe45/notes/opening-banners.md	Displays the tactics wait label at (152, 32) at tick 0 and clears it at tick 32
 0x080163F4	BR4J	table	gTacticsWaitMap	u16[2][10]	verified	docs/exe45/notes/opening-banners.md	BG3 tile map for the Real Operation link wait label
 0x0801641C	BR4J	fn	DrawController3ChipBar	r5=HUD	verified	docs/exe45/notes/real-op-chip-bar.md	Places the BG0 name map and draws all three hand slots with the current gauge
 0x080164CC	BR4J	fn	DrawController3Cursor	r5=HUD	verified	docs/exe45/notes/real-op-chip-bar.md	Draws a 32x16 top marker and two 8x16 side markers for operation state +0x3E
+0x08016570	BR4J	fn	DrawController3PlusLabel	r5=HUD	verified	docs/exe45/notes/hand-bonus.md	Draws the local pending plus label above the navi when the confirmed hand has no next chip
+0x08016620	BR4J	table	gController3PlusOffsets	s8 dx, s8 dy per navi	verified	docs/exe45/notes/hand-bonus.md	0x080165F4 adds this pair to the projected actor position for the plus label
 0x0801664E	BR4J	fn	DrawController3Slot	r0=chip, r1=frame offset, r2=name offset, r3=gauge	verified	docs/exe45/notes/real-op-chip-bar.md	Selects the class and gauge frame, then writes the eight-cell name
 0x080166CC	BR4J	table	gController3FramePointers	ptr[3]	verified	docs/exe45/notes/real-op-chip-bar.md	Class frames, with a second frame at offset 0x280 for insufficient gauge
 0x080166E4	BR4J	table	gController3FrameThresholds	u32[3]	verified	docs/exe45/notes/real-op-chip-bar.md	Frame selection thresholds 0x1500, 0x2A00 and 0x4000
