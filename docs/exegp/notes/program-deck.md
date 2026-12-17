@@ -80,6 +80,20 @@ battle code reaches the program deck through this one routine.
 | Slot 10 bytes | `0x020070CC` |
 | Call sites | 21, from `0x08023F3E` to `0x0804866E` |
 
+### The key encoding
+
+The key is a 16-bit value and the top nibble is the kind:
+
+| Key range | Kind | What it reads |
+|---|---|---|
+| `0x1000` to `0x1FFF` | 1 | a deck slot, through the slot to chip lookup |
+| `0x2000` to `0x2FFF` | 2 | the deck slot list at `0x020070A4 + 0x1B0` |
+| `0x3000` to `0x3FFF` | 3 | one byte of a chip data record |
+| `0x4000` to `0x4FFF` | 4 | a byte of the slot list at `0x020070CC` |
+
+The low 12 bits are the record or slot index. So one accessor answers four kinds
+of question, and a caller selects the kind by the key it passes.
+
 ## 6. The two deck records in the save file
 
 The measured save file holds two deck records at 0x40C and 0x49C. They are 0x90
