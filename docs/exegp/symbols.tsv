@@ -109,3 +109,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08754490	A89J	table	gTextListBand0Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 11 groups
 0x087566EC	A89J	table	BattleBgMaps	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to map headers with width and height at +4 and +6
 0x0875E318	A89J	table	BattleBgGraphics	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to banks of 20-byte graphics frame records
+0x082A6094	A89J	table	gNamePointerArray	609 x ptr	verified	docs/exegp/notes/names.md	Three name pointer groups: 108 player names, 249 chip and navi names, 249 records
+0x082A6248	A89J	table	gChipNamePointer	249 x ptr	verified	docs/exegp/notes/names.md	Chip and navi name pointer array indexed by chip id
+0x082A6A18	A89J	table	gChipDescMaster	249 x ptr	verified	docs/exegp/notes/chip-descriptions.md	One pointer per chip id to that chip's description group at 0x082A6DFC
+0x082A6DFC	A89J	table	gChipDescGroups	1062 x ptr	verified	docs/exegp/notes/chip-descriptions.md	249 groups of description text pointers, one per chip id
+0x082A1AE0	A89J	table	gChipData	249 x 16B	verified	docs/exegp/notes/chip-data.md	Per chip data record table: 249 records of 16 bytes, read by eleven field getters
