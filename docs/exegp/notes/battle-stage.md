@@ -38,6 +38,11 @@ State 1 (0x0802871D) clears four arrays in a loop of 7 counts (index 0 to 6): th
 pointer arrays at +0x150 and +0x16C, and the byte arrays at +0x140 and +0x148. So the
 pointer arrays at +0x150 and +0x16C have 7 entries. It also writes 2 to +0x188 and +0x189.
 
+State 2 (0x08028865) tests bit 0x80 of the halfword at +0x2A. When the bit is clear it
+calls 0x08028F44 with the +0x150 pointer array, the word at +0x20 and the bytes at
++0x140; when the bit is set it clears the bit. The same pair repeats at +0xBA with
++0x16C, +0xB0 and +0x148. The handler also increments the byte at +0x1C and tests the
+byte at +2.
 ## 3. Field offsets
 
 Beside the record literal the code names these field offsets: `+0` (the state),
