@@ -62,7 +62,9 @@ call sites; they are collected here because a stage layout has to set the same b
 ## 4. What this does not read
 
 - **The panel layout and the initial obstacles.** The grid address is known (0x020386F0), but
-  the table that fills it was not found.
+  the table that fills it was not found. The grid address has only 7 dword literals, and a
+  scan of the addresses 0x02038600 to 0x02038900 finds no store to the grid: every site
+  that holds one of those literals decodes as data, not as code.
 - **A random field pool.** `0x08064AE0` picks the background from the setup, not at random, so a random
   pool, if it exists, is decided before the battle.
 - **The battle settings record.** Its address was not found.
