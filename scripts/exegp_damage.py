@@ -285,7 +285,9 @@ CHUNKS = [
     "traced.",
     "",
     "The callers at 0x0803930C and 0x0803B4F6 index a u16 table by the byte at record +0x469A.",
-    "That shape is a cost or capacity deduction rather than a health pool."
+    "That shape is a cost or capacity deduction rather than a health pool. The table at",
+    "0x082AA258 starts with three triples: 300 and 3000, 500 and 5000, 1500 and 15000, each",
+    "followed by 0. The second value is ten times the first, a price pair."
     "",
     "## 11. What this does not give",
     "",
