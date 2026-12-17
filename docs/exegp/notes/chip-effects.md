@@ -33,6 +33,8 @@ So a byte id of 1 to 255 selects an entry, and the entry is called with a tail j
 | First entry | `0x08030DC0` |
 | Last entry | `0x080335BC` |
 | Distinct entries | 94 |
+| Fallback entries | 162 point at `0x080335CC` |
+| Distinct real handlers | 93 |
 | Out of range target | `0x080335CC` |
 
 The header word is the table base, so the table is the only thing the dispatcher reads.
@@ -50,8 +52,13 @@ the range 0 to 173. That is the only chip data field that forms a complete range
 | Handlers in the table | 94 |
 | Used ids with the null handler | 0 |
 
-So the 174 used ids reach 93 of the 94 handlers, and no used id falls back to
-`0x080335CC`.
+The 174 used ids reach 93 distinct handlers.
+
+That claim assumed the chip data field +14 is the dispatcher id. It is not. Indexing the
+table with the field +14 falls to the fallback for 112 of the 249 chips, and an offset of
+1 changes nothing. So the field +14 is a separate index (see
+[chip-effect-table.md](chip-effect-table.md)) and the dispatcher id comes from the array
+byte at +0x1B2 (section 4).
 
 ## 4. Where the dispatcher's byte comes from
 
