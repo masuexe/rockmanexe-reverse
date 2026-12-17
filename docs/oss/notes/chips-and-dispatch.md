@@ -97,3 +97,11 @@ Verified B6XJ rev 0 on 2026-12-15. OV0 attack entry 0x23 at `0x0207D288` points 
 - Center. After sound 126, `0x021ABD4C` calls Atk19 with configuration `0x02030019` and duration 1. On contact the default spark is Fx00[0x19] (sprite 265, animation 0, six frames). Fx00 steps the sprite at `0x021A432C` during initialization before calling the update routine at `0x021A4340`. A hole skips the shake, crack and splash.
 - Neighbors. The loop at `0x021ABD84` walks signed pairs at `0x021D137C` backwards using byte counts 0, 4 and 8 at `0x021D1384`. Quake1 has no extra tiles. Quake2 visits down then up. Quake3 visits right, left, down and up. Only solid neighbors receive Eff04 via `0x021ABDBA`.
 - Despawn. All three tiers set +0x1C to 90 and enter state 0x14. On the next update the subtraction yields 89, so `bls` at `0x021ABDDC` falls through. The call at `0x021ABDE8` creates Fx00[0x0F] at the center even on a miss or a hole (sprite 248, animation 0, four frames). The boulder then enters destruction state 8.
+
+## Y shield against Drain and Remobit
+
+Verified on B6XJ rev 0, 2026-12-17. The mosquito cards (Drain 1–3) and the movement penalty called Drain use separate paths.
+
+- In OV9 Act38 (`0x021C77B4`), the mosquito tests the leading panel, then calls `0x0205F208` at `0x021C7908` with the card's damage. At `0x021C790E..0x021C7926` it independently credits that amount to the attacker via `0x0206D724`. Recovery does not depend on the defender losing HP.
+- All three Remobit routes use the strike at `0x021AEF6E`. It creates effect 0x2A via `0x021A6510`. At `0x021A6494..0x021A64A4`, the effect passes the side's word from `0x021D0444` (`0x00800048` or `0x00800088`) to `0x021AA4BE`. Both carry the movement penalty flag `0x00800000`.
+- On either hit, OV0 `0x0206EA3A..0x0206EA40` tests the active guard at object +0x68. The guard branch at `0x0206EA96` signals the shield and writes zero to navi +0x30. Absent separate queued damage at +0x0E, `0x0206E9AC` skips the hit handler. The defender takes no damage and a guarded Remobit cannot start or refresh the movement penalty. An unguarded normal hit reaches `0x0206EB48`. The [movement counter](../diff-vs-exe1.md#d-combat-diffs-ironbody-aura-timer-armors-wind) restarts at zero for 600 ticks and charges 10 HP every third completed step.

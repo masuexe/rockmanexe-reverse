@@ -13,6 +13,8 @@ See also [battle cards, three-turn Steal and back-column protection](notes/chips
 
 See also [Quake landing, splash and despawn timing](notes/chips-and-dispatch.md#quake-impact).
 
+See also [Y shield, mosquito recovery and Remobit movement damage](notes/chips-and-dispatch.md#y-shield-against-drain-and-remobit).
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup oss <query>` or `python3 scripts/oss_re.py disasm <target> <addr>`)
