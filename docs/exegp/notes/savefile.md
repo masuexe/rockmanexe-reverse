@@ -73,7 +73,15 @@ byte at record + 0x15 through the 12-entry table at `0x080276B4`. At the drive t
 (entry 11 = `0x08027744`), and record + 0x14 was 9.
 Pressing Left moved the state briefly to `8,2,4,0` and back to `8,2,5,0`.
 
-- **State 8 sub-state 4 (`0x080275D4`).** Reached for a moment; not followed.
+## 10. A advances state 8 sub-state 2 to sub-state 3
+
+Pressing A at `8,2,5,0` moved the state to `8,2,6,0` and then `8,3,1,0`.
+State 8 sub-state 3 is `0x08027981`: sub-state 0 calls `0x08004E18(0)`; sub-state 1 calls
+`0x08004E00(3)`. That routine returns 1 when the byte at `0x02004F80 + 1` equals 3.
+At `8,2,5,0` the bytes at `0x02004F80` read `a3 01 02 00`, so byte +1 is 1.
+
+- **What sets `0x02004F80 + 1` to 3.** Not found.
+- **The chip table.** Still unfound (`notes/chip-search.md`).
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 - **The chip table.** Still unfound (`notes/chip-search.md`).
