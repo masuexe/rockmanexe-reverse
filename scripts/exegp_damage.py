@@ -29,6 +29,9 @@ FIELD88 = 0x0804A38A
 FIELD8A = 0x0804A392
 FIELD8C = 0x0804A59E
 FIELD9C = 0x0804A790
+BLOCK_CALLER = 0x0804867C
+BLOCK_SOURCE = 0x0802400C
+BLOCK_KEY = 0x1000
 HP_OFFSET = 0xA2
 RESULT_OFFSET = 0xA1
 COUNTER_OFFSET = 0x22
@@ -120,6 +123,20 @@ def check(rom):
         "byte copy through ldmia and stmia, and +0x9C takes one word. So the record is at "
         "least 0xA0 bytes and carries a 16 byte block at +0x8C."
     )
+
+    # The block comes from a stack buffer that 0x0802400C fills.
+    assert rom.u16(0x0804865A) == 0x2480, "the block key high byte changed"
+    assert rom.u16(0x0804865C) == 0x0164, "the block key shift changed"
+    assert rom.u16(0x08048660) == 0x210A, "the first index changed"
+    assert rom.u16(0x0804866C) == 0x210B, "the second index changed"
+    assert rom.u16(0x08048676) == 0x2001, "the constant 1 changed"
+    assert rom.u16(BLOCK_CALLER) == 0xF001, "the block copy call changed"
+    assert rom.u16(BLOCK_SOURCE) == 0xB510, "the block source routine moved"
+    said.append(
+        "The block is built on the stack before the copy: 0x0802400C is called with the key "
+        "0x1000 and the indices 10 and 11, its two results go to sp+0x13 and sp+0x14, and a "
+        "constant 1 goes to sp+0x15. So +0x8C holds three values that a lookup produced."
+    )
     return said
 
 
@@ -198,7 +215,21 @@ CHUNKS = [
     "`ldr` and one `str`, so the block is exactly four words. A block copied whole is a",
     "sub-structure rather than a scalar.",
     "",
-    "## 6. Where health is not",
+    "## 6. Where the +0x8C block comes from",
+    "",
+    "The copy has one caller, `0x0804867C`, and that caller builds the block on the stack",
+    "first:",
+    "",
+    "1. It calls `0x0802400C` with the key `0x1000` and the index 10, and stores the result",
+    "   at `sp+0x13`.",
+    "2. It calls `0x0802400C` again with the key `0x1000` and the index 11, and stores the",
+    "   result at `sp+0x14`.",
+    "3. It stores the constant 1 at `sp+0x15`.",
+    "",
+    "Then it passes the stack buffer to the copy. So `+0x8C` holds three values that a",
+    "lookup produced from one key, and the third is always 1 at this site.",
+    "",
+    "## 7. Where health is not",
     "",
     "A scan of every format-3 `sub` in the ROM followed by a halfword store finds 63",
     "sites. Eight of them fall in the battle code range: `0x0804396E`, `0x08043A8A`,",
@@ -209,7 +240,7 @@ CHUNKS = [
     "So the health pool, if this ROM has one, is not a halfword that a plain subtract",
     "updates. The search is recorded here so a later pass does not repeat it.",
     "",
-    "## 7. What this does not give",
+    "## 8. What this does not give",
     "",
     "- **The damage formula.** No subtraction from a health field was traced.",
     "- **The status list.** No table of status ids and durations was found.",

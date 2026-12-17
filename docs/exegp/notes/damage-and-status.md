@@ -72,7 +72,21 @@ one routine copies as a unit. The copy is `ldmia r0!, {r2, r3, r4}` followed by 
 `ldr` and one `str`, so the block is exactly four words. A block copied whole is a
 sub-structure rather than a scalar.
 
-## 6. Where health is not
+## 6. Where the +0x8C block comes from
+
+The copy has one caller, `0x0804867C`, and that caller builds the block on the stack
+first:
+
+1. It calls `0x0802400C` with the key `0x1000` and the index 10, and stores the result
+   at `sp+0x13`.
+2. It calls `0x0802400C` again with the key `0x1000` and the index 11, and stores the
+   result at `sp+0x14`.
+3. It stores the constant 1 at `sp+0x15`.
+
+Then it passes the stack buffer to the copy. So `+0x8C` holds three values that a
+lookup produced from one key, and the third is always 1 at this site.
+
+## 7. Where health is not
 
 A scan of every format-3 `sub` in the ROM followed by a halfword store finds 63
 sites. Eight of them fall in the battle code range: `0x0804396E`, `0x08043A8A`,
@@ -83,7 +97,7 @@ subtraction of damage: `0x08047A6E` evaluates `(value * 8 - value) * 16 + 32`.
 So the health pool, if this ROM has one, is not a halfword that a plain subtract
 updates. The search is recorded here so a later pass does not repeat it.
 
-## 7. What this does not give
+## 8. What this does not give
 
 - **The damage formula.** No subtraction from a health field was traced.
 - **The status list.** No table of status ids and durations was found.
