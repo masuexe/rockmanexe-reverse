@@ -25,9 +25,12 @@ Done:
 | Program deck | [notes/program-deck.md](notes/program-deck.md) |
 | Chip table overview | [chips.md](chips.md) |
 | Navi id range | [navis.md](navis.md) |
+| 20-byte chip record table | [notes/chip-records.md](notes/chip-records.md) |
+| 174 record chip effect table | [notes/chip-effect-table.md](notes/chip-effect-table.md) |
 
 The typed accessor at `0x0802400C` is also recorded: its key top nibble selects one of
 four kinds, and kind 3 indexes the 20-byte chip record table at `0x082A3FC4` directly.
+Three more accessors read the same table.
 
 Open: the chip data fields other than +4 have no name, and no separate navi table was
 found.
@@ -41,19 +44,22 @@ Done:
   object spawner.
 - [notes/battle-state.md](notes/battle-state.md): how the code reaches the battle object,
   and the field offsets named beside the reference.
+- [notes/damage-and-status.md](notes/damage-and-status.md): the core battle record fields
+  that carry a value, and a search that did not find a health pool.
+- [notes/link-battle.md](notes/link-battle.md): the serial port setup and its busy poll.
 
 Open: the turn structure, the three path choices, the slot-in window, the damage formula,
-the element table, the status list and the link packet format. No `damage-and-status.md`
-or `link-battle.md` exists.
+the element table, the status list and the link packet format.
 
 ## M2.4 The chip effect handlers
 
 Done: [notes/chip-effects.md](notes/chip-effects.md) records the dispatcher at
-`0x080309B0`, the 255-entry jump table at `0x080309C4`, and the chip data field +14, a
-complete 0 to 173 range. The 174 used ids reach 93 of the 94 handlers.
+`0x080309B0`, the 255-entry jump table at `0x080309C4`, the byte the dispatcher reads
+(from the 210 entry array at +0x1B2), and the chip data field +14, a complete 0 to 173
+range.
 
-Open: the 93 handler bodies are not named, and the offset between the field +14 value
-and the dispatcher's id was not found.
+Open: the 93 handler bodies are not named. The link from the chip data field +14 to the
+dispatcher byte is not shown: no writer of the dispatch byte reads the field.
 
 ## M2.5 Graphics, fonts, text and sound
 
