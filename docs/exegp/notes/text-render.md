@@ -22,7 +22,7 @@ id therefore runs 0 to 63, not 0 to 50, and only 51 of those slots hold a record
 ## 2. The two tables and the staging buffer
 
 The routine loads both table bases from its own literal pool: `0x08708280` for the
-sample bank and `0x08709A80` for the encoding list. It then copies the glyph run to
+font table and `0x08709A80` for the encoding list. It then copies the glyph run to
 `0x03002420`, which is the staging buffer the tile upload reads. The buffer is named
 by 26 literals, so it is shared.
 

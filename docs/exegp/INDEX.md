@@ -21,7 +21,7 @@ Target ROM:
      routine, even = record), and the record fields the states read
    - [notes/dispatch.md](notes/dispatch.md) — The 29-routine object dispatch table `0x082A0E84`, the 17-entry
      window `0x082A0EB4` that is entry 12 of it, and the two readers; the routines are text draws
-   - [notes/text.md](notes/text.md) — The sample bank `0x08708280`, the parallel encoding table `0x08709A80`
+   - [notes/text.md](notes/text.md) — The font table `0x08708280`, the parallel encoding table `0x08709A80`
      whose records are a pointer word, u16 codes and a `0xFE00` terminator, and the renderer
    - [notes/text-tables.md](notes/text-tables.md) — The three-level string table: 201 master entries at
      `0x081CC844`, a pointer list per group, and a string of a pointer word, two header bytes, u16 codes and a
@@ -58,8 +58,8 @@ Target ROM:
      stored twice, and not the HP table an earlier pass took it for
    - [notes/tile-map.md](notes/tile-map.md) — The 13-by-12 tile-index map at `0x0815F5F8`: each run ascends by
      one and starts 16 lower, the shape of a 4bpp tile map
-   - [notes/sample-bank.md](notes/sample-bank.md) — `0x08708280` is a PCM sample bank, not glyph bitmaps: all 51
-     records have byte `+1` at most byte `+2`, a sample range rather than a column span
+   - [notes/sample-bank.md](notes/sample-bank.md) — The PCM reading withdrawn: `0x08708280` is a font,
+     settled by the record size law `4 + span * rows * 2`
    - [notes/alphabet.md](notes/alphabet.md) — The encoding-code runs: 150 runs of six or more, 48 terminated, but
      repetitive (20 of 48 have three or fewer distinct codes) so whether they are text is not established
    - [notes/chunk-directory.md](notes/chunk-directory.md) — An ascending 55-record base list at `0x081D939C`

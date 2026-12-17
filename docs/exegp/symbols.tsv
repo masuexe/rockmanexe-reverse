@@ -99,7 +99,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08433C44	A89J	table	gTextListBand0Nine	9 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 9 groups
 0x08440644	A89J	table	gTextListBand0Pair1	2 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 2 groups
 0x08572BB8	A89J	table	gTextListBand0Eight	8 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 8 groups
-0x08708280	A89J	table	gSampleBank	51 x word-relative offset	verified	docs/exegp/notes/sample-bank.md	A PCM sample bank, not glyph bitmaps: all 51 records have byte +1 at most byte +2, a sample range
+0x08708280	A89J	table	gFontTable	51 x word-relative offset	verified	docs/exegp/notes/sample-bank.md	A text font: each record is a bitmap of rows by span pixels, size 4 + span * rows * 2
 0x08709A80	A89J	table	gEncodingTable	51 x ptr	verified	docs/exegp/notes/text.md	Absolute pointers to records of one pointer word, u16 codes and a 0xFE00 terminator
 0x08709F80	A89J	table	gTextListBand2TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
 0x08720F80	A89J	table	gTextListBand1TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets

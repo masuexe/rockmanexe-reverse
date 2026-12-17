@@ -161,8 +161,8 @@ def check(rom: Rom) -> list:
     assert rom.u32(SAMPLES) == 204, "the sample bank moved"
     assert rom.u16(SFX_SONGS + 8 * SFX_FIRST + 4) != 0, "the SFX block moved"
     said.append(
-        "Four further tables are recorded in their own notes and cross-referenced here: the PCM sample bank "
-        "at 0x08708280 (notes/sample-bank.md), the encoding table at 0x08709A80 (notes/text.md), the text "
+        "Four further tables are recorded in their own notes and cross-referenced here: the text font "
+        "at 0x08708280 (notes/font-atlas.md), the encoding table at 0x08709A80 (notes/text.md), the text "
         "master table at 0x081CC844 (notes/text-tables.md), and the M4A song table at 0x08160658 whose ids "
         "100 to 169 are the SFX block (notes/sfx.md). The glyph tables are still unfound."
     )
@@ -234,7 +234,7 @@ def build(rom: Rom) -> str:
     add("")
     add("| Table | Address | Note |")
     add("|---|---|---|")
-    add("| PCM sample bank | `0x08708280` | `notes/sample-bank.md` |")
+    add("| text font | `0x08708280` | `notes/font-atlas.md` |")
     add("| encoding table | `0x08709A80` | `notes/text.md` |")
     add("| text master table | `0x081CC844` | `notes/text-tables.md` |")
     add("| M4A songs, ids 100 to 169 the SFX block | `0x08160658` | `notes/sfx.md` |")
