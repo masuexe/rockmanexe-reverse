@@ -27,11 +27,27 @@ from the index. An extractor can ignore these 151 records.
 ## 3. The list records
 
 Records 0 to 48 hold a list of u16 values. Thirteen lists are 1008 bytes (504
-values), twelve are 8 bytes (4 values), five are 1040 bytes, and the rest are smaller.
+values), twelve are 8 bytes (4 values), and the rest are 16 to 1360 bytes.
 
-Several lists hold a run that ascends by one. Record 2 for example starts `1, 27, 28,
-29, 30, 31, 32, 9, 10, 11`. So a list is a sequence of tile or sprite indices, not a
-set of counts.
+The lists split by the size of their values:
+
+| Values | Records | Shape |
+|---|---|---|
+| below `0x1000` | 38 | Small indices, 0 to 39 |
+| at or above `0x1000` | 11 | Values up to `0x7EF2` |
+
+The 38 small lists hold values of at most 39. Record 2 for example starts
+`1, 27, 28, 29, 30, 31, 32, 9, 10, 11`, which is a run of consecutive indices. The
+three biggest small lists are 1008 bytes, and their values are mostly 0, so they are
+a sparse grid rather than a dense one.
+
+The 11 large lists hold values up to `0x7EF2`, and `0x4000`, `0x2000` and `0x1000` all
+appear. That is the shape of packed 4bpp pixel data read as halfwords, not of a tile
+map: a tile map entry keeps its tile number in the low 10 bits and its flags in the
+top 4, while these values use the middle bits too.
+
+So the block holds two kinds of record, and the 11 large lists are probably raw
+graphics rather than indices.
 
 ## 4. What this does not give
 

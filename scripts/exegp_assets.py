@@ -67,17 +67,18 @@ def check(rom):
         "bytes and twelve are 8 bytes."
     )
 
-    # The list records hold ascending runs of indices.
-    ascending = 0
+    # The list records split by whether any value carries a bit at 0x1000 or above.
+    small, large = [], []
     for i in multis:
         n = gaps[i] // 2
         seq = [rom.u16(bounds[i] + 2 * k) for k in range(n)]
-        if all(seq[k + 1] == seq[k] + 1 for k in range(len(seq) - 1)):
-            ascending += 1
-    assert ascending >= 5, "the ascending list count changed: %d" % ascending
+        (small if max(seq) < 0x1000 else large).append(i)
+    assert len(small) == 38, "the small value record count changed: %d" % len(small)
+    assert len(large) == 11, "the large value record count changed: %d" % len(large)
     said.append(
-        "%d of the 49 list records hold a run that ascends by one, so they are index runs "
-        "rather than counts." % ascending
+        "Thirty eight of the list records hold values below 0x1000 and eleven hold a value "
+        "at or above 0x1000. The small records look like tile indices; the large ones look "
+        "like packed pixel data."
     )
     return said
 
@@ -114,11 +115,27 @@ def build():
     add("## 3. The list records")
     add("")
     add("Records 0 to 48 hold a list of u16 values. Thirteen lists are 1008 bytes (504")
-    add("values), twelve are 8 bytes (4 values), five are 1040 bytes, and the rest are smaller.")
+    add("values), twelve are 8 bytes (4 values), and the rest are 16 to 1360 bytes.")
     add("")
-    add("Several lists hold a run that ascends by one. Record 2 for example starts `1, 27, 28,")
-    add("29, 30, 31, 32, 9, 10, 11`. So a list is a sequence of tile or sprite indices, not a")
-    add("set of counts.")
+    add("The lists split by the size of their values:")
+    add("")
+    add("| Values | Records | Shape |")
+    add("|---|---|---|")
+    add("| below `0x1000` | 38 | Small indices, 0 to 39 |")
+    add("| at or above `0x1000` | 11 | Values up to `0x7EF2` |")
+    add("")
+    add("The 38 small lists hold values of at most 39. Record 2 for example starts")
+    add("`1, 27, 28, 29, 30, 31, 32, 9, 10, 11`, which is a run of consecutive indices. The")
+    add("three biggest small lists are 1008 bytes, and their values are mostly 0, so they are")
+    add("a sparse grid rather than a dense one.")
+    add("")
+    add("The 11 large lists hold values up to `0x7EF2`, and `0x4000`, `0x2000` and `0x1000` all")
+    add("appear. That is the shape of packed 4bpp pixel data read as halfwords, not of a tile")
+    add("map: a tile map entry keeps its tile number in the low 10 bits and its flags in the")
+    add("top 4, while these values use the middle bits too.")
+    add("")
+    add("So the block holds two kinds of record, and the 11 large lists are probably raw")
+    add("graphics rather than indices.")
     add("")
     add("## 4. What this does not give")
     add("")
