@@ -28,3 +28,13 @@ The new-game routine at OV0 `0x0206BA52` copies 60 bytes from `0x02084C44` to `0
 Start a clean game, obtain the PET, save, swap folder slots 1 and 5, and save again. The banks have generations 1 and 2. Only the two pairs and the play time differed inside the payloads. Changing one byte of bank 1's folder without updating its CRC caused the DS loader to recover bank 0. Setting both generations to 2 with valid headers also loaded bank 0.
 
 In disposable test copies with corrected CRCs, buster bytes `02 03 04` displayed levels 3/4/5. Character bytes `0x18`, `0x38`, `0x40` displayed SS, while `0x00`, `0x10`, `0x28` displayed EXE. A current HP of 180 with maximum HP 380 displayed 180 on the status screen.
+
+## Folder stock and library flags
+
+Verified on B6XJ rev 0, 2026-12-17. The 30 equipped pairs are included in stock. OV0 `0x0206BA5C` clears 240 records of 16 bytes starting at `gPlayerState + 0x158`. The loop at `0x0206BA68` adds each initial folder pair once via `0x0206BC82`.
+
+- `0x0206BD30` searches the first five bytes of the chip table entry for the raw code. Entry `i` and code position `j` select byte `0x158 + 16*i + j`. An unknown code falls back to position zero. The increment saturates at 99.
+- `0x0206BD5C` locates the matching 16-bit acquisition order at `0x158 + 16*i + 6 + 2*j`. The writer at `0x02070DD8` copies the counter at `0x020271A4` there and decrements the counter.
+- `0x020670FE` sets event bit `0x100 + i`, MSB first. The index is the internal card ID. For example, Cannon A and Cannon B share bit 6 of byte `0x1078` and occupy count bytes `0x168` and `0x169`.
+
+A separate 64 KiB backup with 30 ordered cards, matching stock and flags, two valid generations and a PET-equipped start in Lan's room loaded in DeSmuME. Both character choices displayed 1,000 HP and three level-5 stats. Saving from the EXE status profile advanced generation 2 to 3 while retaining the 60 folder bytes and a valid data CRC.

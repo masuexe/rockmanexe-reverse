@@ -88,6 +88,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206B2F8	B6XJ	fn	StageFieldTilesLoader	(u8 stage_id)->void	verified	docs/oss/extract-map.md	[OV0] Loads OV239..246 via 0x02082BF4 and applies 12-B transfers from StageFieldTiles (0x02082B1C)
 0x0206B53A	B6XJ	fn	InstallBattleBackgroundAnimations	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Dispatch animation handlers for BG index at [r10+8]+0x0B.
 0x0206B760	B6XJ	fn	SpawnBattleMegaMan	(u8 x,u8 y,u8 side)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV0] Spawns Act00_MegaMan and sets obj+0x26=1 (0x0206B788) so damage intake runs live during dimming
+0x0206BC82	B6XJ	fn	AddChipToStock	(u8 id,u8 code,u8 count)->u32	verified	docs/oss/notes/main-save.md	[OV0] Sets library flag, increments count up to 99 and updates acquisition order.
+0x0206BD30	B6XJ	fn	GetChipStockCountPtr	(u8 id,u8 code)->u8*	verified	docs/oss/notes/main-save.md	[OV0] Looks up a printed code in the first five chip table bytes, then returns player + 0x158 + 16*id + slot.
+0x0206BD5C	B6XJ	fn	GetChipAcquisitionOrderPtr	(u8 id,u8 code)->u16*	verified	docs/oss/notes/main-save.md	[OV0] Returns player + 0x158 + 16*id + 6 + 2*code slot.
 0x0206BF28	B6XJ	fn	ObjectShouldUpdate	(Object* r5)->u32	verified	docs/oss/diff-vs-exe1.md	[OV0] Pool update predicate: runs while dimmed if (obj+0x00 & 4) != 0 OR obj+0x26 != 0
 0x0206BFD4	B6XJ	fn	GetChipData	(u16 chip_id)->ChipEntry*	verified	docs/oss/rom-map.md	[OV0] Returns pointer into 240-entry 0x20-B ChipTable at OV0 0x02082E44
 0x0206BFDE	B6XJ	fn	BattleIsMaxModeTurn	(void)->u32	verified	docs/oss/notes/link-and-display.md	[OV0] Tests mode >= 9 and turn == 16 for Custom selection and gauge freeze
@@ -215,6 +218,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021A5008	B6XJ	fn	Eff0D_DeletionOrb	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Pool 3 Eff[0x0D] player deletion orb (spr 0xEC): radius+=0x240, angle+=1/tick via PolarToXY 0x0205EDF8, alternating checkerboard blink, freed on IsSpriteInViewX(64)
 0x021A50C0	B6XJ	fn	Eff0D_Spawn	(s32 x,s32 y,s32 z,u32 angle_word)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns Pool 3 Effect 0x0D spiraling deletion orb
 0x021A5E68	B6XJ	fn	Result_PlayRankVoice	(Object* r5)->void	verified	docs/oss/notes/battle-voices.md	[OV9] Plays win rank voice (mode<9) from 0x021D0364 (EXE) or 0x021D0394 (SS)
+0x021A6510	B6XJ	fn	SpawnRemobitLightning	(x,y,r5=owner,r6=damage)->Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Spawns effect 0x2A carrying panel, alliance, owner and damage.
 0x021A6AB8	B6XJ	fn	FolderCheckChipLimits	(u8 id,u8 old)->u32	verified	docs/oss/diff-vs-exe1.md	[OV10] OV10 rule enforcing 30-chip folder, <=5 copies/chip, <=5 Navis, <=1 per Navi ID
 0x021A7398	B6XJ	fn	SpawnEff4D_ClockBeam	(u8 x,u8 y)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns ClockMan 3..5-column horizontal beam effect 0x4D
 0x021A746C	B6XJ	fn	em00atk15_ZetaOmega	(Object* r5)->void	verified	docs/oss/rom-map.md	[OV9] MegaMan Zeta/Omega PA chip action handler (0x021D0568[15])
@@ -273,6 +277,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021C543C	B6XJ	fn	CheckAuraBreak	(...)->u32	verified	docs/oss/diff-vs-exe1.md	[OV9] Tests 100/10/40/80 Aura break thresholds and elemental weaknesses
 0x021C724C	B6XJ	fn	StormSubmitHits	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Sweeps occupied panels ahead at the beginning of the spin.
 0x021C7290	B6XJ	fn	Dim33_Storm	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Storm PA handler spawning Actor 0x36 (does not strip Barriers)
+0x021C77B4	B6XJ	fn	Act38_Mosquito	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Drain 1-3. Credits attacker independently of guarded panel damage.
 0x021C881C	B6XJ	fn	Act3D_SharkMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Uses speed table 0x021D3D90=[3,5,7] px/f, anim 4 (5+60f) -> anim 6 (6f+splash) -> anim 9 (12f) -> anim 3 (SFX 148 + glide)
 0x021CBD6C	B6XJ	fn	Act49_ShadowMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ShadowMan clone actor spawning Atk55 shurikens with SFX 0xDE on entry
 0x021CC2E0	B6XJ	fn	Act76_Bass	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Fires 15 waves using the cadence and row tables at 0x021D4344 and 0x021D4354.
