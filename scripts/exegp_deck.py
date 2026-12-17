@@ -48,6 +48,11 @@ FUNCS = {
 STRIDE_HALFWORDS = (0x00E0, 0x1900, 0x0100)
 STRIDE_AT = 0x08025E0E
 LIMIT_AT = 0x08025390
+LOOKUP = 0x0802400C
+LOOKUP_KEY_SHIFT = 0x0802401E
+LOOKUP_INDEX_BOUND = 0x0802401A
+DECK_BASE_RAM = 0x020070A4
+CASES = (0x08024038, 0x0802405C, 0x080240A0, 0x080240C0)
 CLASS_BONUS_TEXT = {
     0x0815E456: 0x00B8,
     0x0815E566: 0x00B8,
@@ -65,6 +70,9 @@ class Rom:
 
     def u16(self, at):
         return struct.unpack_from("<H", self.data, at - BASE)[0]
+
+    def u32(self, at):
+        return struct.unpack_from("<I", self.data, at - BASE)[0]
 
 
 def check(rom):
@@ -85,6 +93,21 @@ def check(rom):
     assert (LIMIT_AT & 0xFFFFFFF0) == 0x08025390, 0
     said.append(
         "The deck init code at 0x0802538E writes 0 to +0x0E and the immediate 0x14 (20) to +0x10."
+    )
+
+    # 0x0802400C is the deck lookup the battle code calls.
+    assert rom.u16(LOOKUP_INDEX_BOUND) == 0x2B0B, "the slot bound changed"
+    assert rom.u16(LOOKUP_KEY_SHIFT) == 0x0B01, "the key shift changed"
+    assert rom.u16(0x08024028) == 0x2901, "the case 1 compare changed"
+    assert rom.u16(0x08024020) == 0x2902, "the case 2 compare changed"
+    assert rom.u16(0x0802402E) == 0x2903, "the case 3 compare changed"
+    assert rom.u16(0x08024032) == 0x2904, "the case 4 compare changed"
+    assert rom.u32(0x08024058) == DECK_BASE_RAM, "the deck base literal moved"
+    assert rom.u16(0x0802403C) == 0x21D8, "the deck index offset changed"
+    said.append(
+        "0x0802400C is the deck lookup the battle code calls: it bounds the slot at 11, "
+        "shifts the key right by 12 and dispatches on the result 1 to 4, and its first case "
+        "reads the deck base at 0x020070A4 + 0x1B0 and calls the slot to chip lookup."
     )
 
     for address, want in CLASS_BONUS_TEXT.items():
@@ -152,20 +175,41 @@ def build(rom):
     add("`0x080255A0(deck, a, b)` returns 1 when the sum over slots 1 to 9 plus b, less a,")
     add("is above the slot 0 value. That is the guard for a change of the deck.")
     add("")
-    add("## 5. The two deck records in the save file")
+    add("## 5. The deck lookup the battle calls")
+    add("")
+    add("`0x0802400C` is the accessor the battle code uses to read a deck slot. It takes a")
+    add("key and an index:")
+    add("")
+    add("1. It bounds the index at 11, so the index is a slot number.")
+    add("2. It shifts the key right by 12 and dispatches on the result, which is 1 to 4.")
+    add("3. Case 1 reads the pointer at `0x020070A4`, adds `0x1B0` to reach the selected deck,")
+    add("   and calls the slot to chip lookup `0x08025494`.")
+    add("")
+    add("So the key carries a kind in its top nibble and the index names a slot, and the")
+    add("battle code reaches the program deck through this one routine.")
+    add("")
+    add("| Item | Value |")
+    add("|---|---|")
+    add("| Key shift | 12 |")
+    add("| Kinds | 1 to 4 |")
+    add("| Slot bound | 11 |")
+    add("| Deck pointer | `0x020070A4` |")
+    add("| Deck index offset | `0x1B0` |")
+    add("")
+    add("## 6. The two deck records in the save file")
     add("")
     add("The measured save file holds two deck records at 0x40C and 0x49C. They are 0x90")
     add("bytes apart and follow the same layout as the RAM record: the 12 slot bytes are all")
     add("0xFF, +0x0E is 160, +0x10 is 80, +0x01 is 200 and +0x00 is 50. All 30 entries are")
     add("`00 ff 00 00`. The 80 at +0x10 is 20 plus three 20 MB class bonuses.")
     add("")
-    add("## 6. What this does not give")
+    add("## 7. What this does not give")
     add("")
     add("- **A name for the 12 slots.** The rule that slot 0 is the navi slot is not proved.")
     add("- **The branch topology.** No slot graph or connector table was found.")
     add("- **The link encoding.** No byte layout for a deck in a link packet was found.")
     add("")
-    add("## 7. The capacity wording in the text archive")
+    add("## 8. The capacity wording in the text archive")
     add("")
     add("Six class-up messages name a capacity bonus. They are text only; no table was found")
     add("that holds these numbers.")
