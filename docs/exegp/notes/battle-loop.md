@@ -264,7 +264,38 @@ that writes a nibble at `+0x198`.
 So `0x0804AA08` produces the settle result and `0x0200517C` is where the record
 lands. The two sentinels mean the settle did not produce a normal outcome.
 
-## 13. What this does not give
+
+## 13. The core battle record
+
+The settle routine `0x0804AA08` reads one byte of a record at `0x0200BD20`: it calls
+`0x0804AA84` and, when that returns zero, returns the byte at `+0xA1` as a signed
+value.
+
+`0x0804AA84` is itself a state machine on that record. It reads the byte at `+0x7E`,
+bounds it at 8 and jumps through a nine-entry table at `0x0804AAB8`.
+
+| State | Entry |
+|---|---|
+| 0 | `0x0804AADC` |
+| 1 | `0x0804AB52` |
+| 2 | `0x0804AB66` |
+| 3 | `0x0804AB88` |
+| 4 | `0x0804ABF4` |
+| 5 | `0x0804ABB0` |
+| 6 | `0x0804AB52` |
+| 7 | `0x0804AB66` |
+| 8 | `0x0804ABF4` |
+
+States 1 and 6 share `0x0804AB52`, states 2 and 7 share `0x0804AB66`, and states 4
+and 8 share `0x0804ABF4`. So the nine states are six distinct routines.
+
+The table words carry no Thumb bit, which is correct here: the reader loads the word
+and jumps with `mov pc`, and the entries are even addresses.
+
+So `0x0200BD20` is the core battle record, `+0x7E` is its state, and `+0xA1` is the
+result the settle phase reads.
+
+## 14. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
 - **The turn structure.** No three-path selection or branch probability was found.
