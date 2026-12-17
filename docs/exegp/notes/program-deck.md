@@ -132,3 +132,8 @@ The text archive says the program deck has two slot-in places. The text is at
 (1 to 9, then 10 and 11) and the capacity rule that reads the field +6 of slot 10 or
 11.
 
+The same text is a `スロットイン` usage guide. It says the two places are one for
+L and one for R, that the player can press the L or R button at any time, that a
+low operation gauge can make the slot-in fail, and that the slot-in gauge fills a
+little each time a chip is used. Only text was read; no code was traced.
+
