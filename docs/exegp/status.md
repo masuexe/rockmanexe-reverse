@@ -60,6 +60,10 @@ Done: [notes/chip-effects.md](notes/chip-effects.md) records the dispatcher at
 (from a record field at +0x1B2), and the chip data field +14, a complete 0 to 173
 range.
 
+Also done: of the 255 table entries, 162 point at the fallback `0x080335CC` and 93 are
+distinct handlers. The field +14 getter `0x080243D4` indexes a 174-record 20-byte
+field table at `0x08334380` (see [notes/chip-effect-table.md](notes/chip-effect-table.md)).
+
 Open: the 93 handler bodies are not named. The link from the chip data field +14 to the
 dispatcher byte is not shown: no writer of the dispatch byte reads the field.
 
