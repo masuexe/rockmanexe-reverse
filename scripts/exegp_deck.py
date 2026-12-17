@@ -48,6 +48,14 @@ FUNCS = {
 STRIDE_HALFWORDS = (0x00E0, 0x1900, 0x0100)
 STRIDE_AT = 0x08025E0E
 LIMIT_AT = 0x08025390
+CLASS_BONUS_TEXT = {
+    0x0815E456: 0x00B8,
+    0x0815E566: 0x00B8,
+    0x0815E79C: 0x00B8,
+    0x0815E8E8: 0x00B8,
+    0x0815EA04: 0x00B8,
+    0x0815EC32: 0x009E,
+}
 
 
 class Rom:
@@ -77,6 +85,12 @@ def check(rom):
     assert (LIMIT_AT & 0xFFFFFFF0) == 0x08025390, 0
     said.append(
         "The deck init code at 0x0802538E writes 0 to +0x0E and the immediate 0x14 (20) to +0x10."
+    )
+
+    for address, want in CLASS_BONUS_TEXT.items():
+        assert rom.u16(address) == want, "the class bonus text at 0x%08X moved" % address
+    said.append(
+        "Six class-up text entries at 0x0815E456 to 0x0815EC32 still name a capacity bonus."
     )
     return said
 
@@ -144,6 +158,20 @@ def build(rom):
     add("- **The branch topology.** No slot graph or connector table was found.")
     add("- **The save and link encoding.** No byte layout for a deck in a save or a link")
     add("  packet was found.")
+    add("")
+    add("## 6. The capacity wording in the text archive")
+    add("")
+    add("Six class-up messages name a capacity bonus. They are text only; no table was found")
+    add("that holds these numbers.")
+    add("")
+    add("| Address | Class | Bonus |")
+    add("|---|---|---|")
+    add("| `0x0815E456` | D | ネットナビのプログラム容量 20MB |")
+    add("| `0x0815E566` | C | スロットインチップのさいだい容量 30MB |")
+    add("| `0x0815E79C` | B | ネットナビのプログラム容量 20MB |")
+    add("| `0x0815E8E8` | A | スロットインチップのさいだい容量 40MB |")
+    add("| `0x0815EA04` | S | ネットナビのプログラム容量 20MB |")
+    add("| `0x0815EC32` | X | スロットインチップのさいだい容量 50MB |")
     add("")
     return "\n".join(out) + "\n"
 
