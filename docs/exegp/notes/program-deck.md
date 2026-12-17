@@ -59,3 +59,17 @@ is above the slot 0 value. That is the guard for a change of the deck.
 - **The save and link encoding.** No byte layout for a deck in a save or a link
   packet was found.
 
+## 6. The capacity wording in the text archive
+
+Six class-up messages name a capacity bonus. They are text only; no table was found
+that holds these numbers.
+
+| Address | Class | Bonus |
+|---|---|---|
+| `0x0815E456` | D | ネットナビのプログラム容量 20MB |
+| `0x0815E566` | C | スロットインチップのさいだい容量 30MB |
+| `0x0815E79C` | B | ネットナビのプログラム容量 20MB |
+| `0x0815E8E8` | A | スロットインチップのさいだい容量 40MB |
+| `0x0815EA04` | S | ネットナビのプログラム容量 20MB |
+| `0x0815EC32` | X | スロットインチップのさいだい容量 50MB |
+
