@@ -30,7 +30,17 @@ The M4A song table is at `0x08135214` with 499 eight-byte records, and the playe
 | `0x08160604` | 7 x 12 bytes | the M4A players; player 31 is the last |
 | `0x08135214` | 499 x 8 bytes | the songs, by player and index |
 
-## 3. The panel word masks
+## 3. The panel grid
+
+The panel grid is at `0x020386F0`. The lookup `0x0800AC34` takes a column in r0 and a row
+in r1, rejects a column outside 1 to 6 and a row outside 1 to 3, and returns
+`0x020386F0 + ((row << 3) + column) << 5`. So a cell is `0x20` bytes and the grid holds
+3 rows of 7 column slots.
+
+`0x0800A2E2` calls `0x0800A318`, which jumps to `0x0800AC34`, and returns the dword at
+cell + 4 as the panel word.
+
+## 4. The panel word masks
 
 The battle code tests panel words with fixed bit masks. `notes/chip-use.md` records them at the
 call sites; they are collected here because a stage layout has to set the same bits.
@@ -51,8 +61,8 @@ call sites; they are collected here because a stage layout has to set the same b
 
 ## 4. What this does not read
 
-- **The panel layout and the initial obstacles.** No table of panel layouts was located. The battle code
-  reads its panels from a grid in EWRAM, and what fills that grid was not followed.
+- **The panel layout and the initial obstacles.** The grid address is known (0x020386F0), but
+  the table that fills it was not found.
 - **A random field pool.** `0x08064AE0` picks the background from the setup, not at random, so a random
   pool, if it exists, is decided before the battle.
 - **The battle settings record.** Its address was not found.
