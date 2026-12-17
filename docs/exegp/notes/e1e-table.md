@@ -49,6 +49,16 @@ That is a coincidence. The group lists are short: 93 entries for groups 2 and 8,
 6 and 8 for group 7. Only **22 of the 336** indices fit their group's list, so the column is
 not a text id.
 
+## 3c. The table sits in a region the descriptor table names
+
+The chunk directory at `0x081D93DC` holds a record whose word 0 is `0x081E0000` and whose
+word 2 is `0x2BA`. That is the region this table sits in, so the table is one structure inside
+a named region rather than a table with its own pointer.
+
+The same is true of `0x081EEA1A` (`notes/cards.md`): no word points at either table, and both
+lie in `0x081E0000`. That is why searching for a pointer to them fails, and why the region
+base is the handle an extractor must use.
+
 ## 4. What this does not read
 
 - **What the records mean.** Not decoded. The id range 620 to 1072 does not match a chip id.
