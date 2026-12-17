@@ -35,7 +35,15 @@ is `0x080286C9`. The word after the table is not a code pointer, so the table ha
 Beside the record literal the code names these field offsets: `+0` (the state),
 `+4`, `+6`, `+7` and `+0xA`.
 
-## 4. What this does not give
+## 4. The battle sub state block 0x02004830
+
+The nearby block at 0x02004830 has 61 dword literals; 10 of them are in the battle code
+range. Beside the literals the add immediates are mostly +0 (26 sites) and +0x70 (7
+sites), and the load immediates are small values up to 0x78. The block is the battle
+sub state named in [battle-loop.md](battle-loop.md); its +0x265 byte is the object
+spawn guard.
+
+## 5. What this does not give
 
 - **The field meanings.** Only `+0` is named, and only as the state index.
 - **The record size.** No size was read from the code.
