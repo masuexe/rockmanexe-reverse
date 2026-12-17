@@ -48,7 +48,8 @@ The record is PCM sample data, so that pairing does not make a character.
 
 - **Which encoding is which.** The tables are indexed 0 to 50, but which index is the Japanese page, which
   the Latin one and which the chip names was not mapped.
-- **The sample record layout.** The records carry a header before the sample data; its fields were not decoded.
+- **The sample record layout.** notes/sample-bank.md decodes it: a type byte in the range 2 to 13, 
+  then a sample start and end range. The sample encoding itself is not decoded.
 - **The text table itself.** notes/alphabet.md records 48 terminated code runs; which string
   is which was not named, and without a glyph table the codes cannot be read.
 
