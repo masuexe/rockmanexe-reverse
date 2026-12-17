@@ -295,6 +295,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080178C8	AREJ	fn	Banner_Hide	(u8 slot)->void	verified	docs/exe1/chips.md	Clears active flag on battle banner slot
 0x080178EC	AREE	fn	Banner_Poll	(u8 slot, u8 arg1, u16 arg2, u16 arg3)->u32	verified	docs/exe1/chips.md	Polls/advances active battle banner slot state before dismissal
 0x08017954	AREE	fn	Banner_Hide	(u8 slot)->void	verified	docs/exe1/chips.md	Clears active flag on battle banner slot
+0x08017CCC	AREJ	fn	Banner_DrawLinkStatus	r5=BannerSlot*	verified	docs/exe1/notes/netbattle-arenas.md	Draw BUSY or OK at (148,64) and (180,64) with two 32x16 OBJs. BUSY shows for 20 of 32 ticks.
+0x08017D58	AREE	fn	Banner_DrawLinkStatus	r5=BannerSlot*	verified	docs/exe1/notes/netbattle-arenas.md	Draw BUSY or OK at (148,64) and (180,64) with two 32x16 OBJs. BUSY shows for 20 of 32 ticks.
 0x08017DF8	AREJ	fn	Banner_DieBombDraw	(BannerSlot* slot)->void	verified	docs/exe1/chips.md	Computes dmg_mult*roll and renders BattleMenuStrings[143] (DieBomb) floating text
 0x08017E84	AREE	fn	Banner_DieBombDraw	(BannerSlot* slot)->void	verified	docs/exe1/chips.md	Computes dmg_mult*roll and renders BattleMenuStrings[143] (DieBomb) floating text
 0x08018BB2	AREJ	fn	UpdateMaxHpFromHPMemory	(...)->void	verified	docs/exe1/rom-map.md	Computes max_hp = 100 + 20 * KeyItem[0x40] on HP Memory pickup
