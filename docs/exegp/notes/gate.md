@@ -14,6 +14,10 @@ The byte at `0x02004E40 + 4` must have a **zero low nibble**. Two routines test 
 | `0x0800B0E0` | the test state 6 step 2 waits on | `and 0x0F`, return 1 when zero |
 | `0x0800AF20` | called by state 6 step 0 with `(1, 0x85, 1)` | the same test at `0x0800AF3A` |
 
+Another field of the same block is `+0x14`: the scene sub state handler `0x080368F4` ORs
+bit 0 of the byte at `0x02004E40 + 0x14` at `0x08036900`. So the block has at least two
+flag fields.
+
 ## 2. What two drives measured
 
 | Drive | Byte | Low nibble | Gate |
