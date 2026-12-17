@@ -47,6 +47,12 @@ Switch 6 (0x08046948) calls 0x0800B0C8: gate & 0x8F must be zero. It then reads 
 (0 at the time), increments the counter and clears the switch. After it the state is cnt 1, sw 0.
 Switches 3 (0x0804691E) and 4 (0x08046930) were not reached.
 
+## 4b. The next step (step 3, 0x0804678C)
+
+After switch 6 the state is cnt 1, sw 0. Step 3 (0x0804678C) is another switch on the same
+switch byte: 0 goes to 0x0804679A, 1 goes to 0x080467E8, and anything else to 0x080467FC.
+At switch 0 the handler sets the switch to 1 and calls 0x08004E18.
+
 ## 5. What this does not read
 
 - **Whether a normal game path reaches these states.** The writes are not a normal input path.

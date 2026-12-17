@@ -76,6 +76,11 @@ def check(rom: Rom) -> list:
         "(0x0800B0B0 needs gate & 0x8F == 0x80), and switch 2 (0x080468F0) tests the gate low nibble "
         "again then branches on a signed byte at 0x02004E48."
     )
+    assert rom.halfwords(0x0804678C, 4) == (0x4641, 0x7848, 0x2800, 0xD002), "0x0804678C changed"
+    said.append(
+        "Step 3 (0x0804678C) is another switch on the same byte: 0 to 0x0804679A, 1 to 0x080467E8, "
+        "anything else to 0x080467FC."
+    )
     return said
 
 
@@ -130,6 +135,12 @@ def build(rom: Rom) -> str:
     add("Switch 6 (0x08046948) calls 0x0800B0C8: gate & 0x8F must be zero. It then reads 0x0200B7AA")
     add("(0 at the time), increments the counter and clears the switch. After it the state is cnt 1, sw 0.")
     add("Switches 3 (0x0804691E) and 4 (0x08046930) were not reached.")
+    add("")
+    add("## 4b. The next step (step 3, 0x0804678C)")
+    add("")
+    add("After switch 6 the state is cnt 1, sw 0. Step 3 (0x0804678C) is another switch on the same")
+    add("switch byte: 0 goes to 0x0804679A, 1 goes to 0x080467E8, and anything else to 0x080467FC.")
+    add("At switch 0 the handler sets the switch to 1 and calls 0x08004E18.")
     add("")
     add("## 5. What this does not read")
     add("")
