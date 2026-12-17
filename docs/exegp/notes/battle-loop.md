@@ -295,6 +295,25 @@ and jumps with `mov pc`, and the entries are even addresses.
 So `0x0200BD20` is the core battle record, `+0x7E` is its state, and `+0xA1` is the
 result the settle phase reads.
 
+
+### The record fields
+
+Seven offsets are named beside a load of the record base. The count is the number of
+sites that add that offset right after the base load.
+
+| Offset | Sites |
+|---|---|
+| `+0x22` | 3 |
+| `+0x7E` | 1 |
+| `+0x7F` | 4 |
+| `+0x80` | 2 |
+| `+0xA0` | 1 |
+| `+0xA1` | 2 |
+| `+0xA2` | 1 |
+
+So the record is at least `0xA3` bytes. `+0x7E` is the state, `+0xA1` is the settle
+result, and `+0x7F` is the most used field with four sites.
+
 ## 14. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
