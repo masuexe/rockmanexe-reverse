@@ -50,7 +50,7 @@ The rows of a record are not copies of one row: no record repeats a row, and onl
 two of the fifty are a rotation of one row. So the body is a stream of distinct
 bytes rather than a tiled pattern.
 
-That means the `span * rows` product is a byte count, and whether the bytes form a
+`notes/text-render.md` settles the body meaning from the copy: the renderer copies
 bitmap or a sample stream is not decided by the size law alone. The law rules out
 one sample per column, which is what the PCM reading implied, but it does not rule
 out a run of 16-bit samples.

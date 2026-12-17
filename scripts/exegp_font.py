@@ -175,7 +175,7 @@ def build():
     add("two of the fifty are a rotation of one row. So the body is a stream of distinct")
     add("bytes rather than a tiled pattern.")
     add("")
-    add("That means the `span * rows` product is a byte count, and whether the bytes form a")
+    add("`notes/text-render.md` settles the body meaning from the copy: the renderer copies")
     add("bitmap or a sample stream is not decided by the size law alone. The law rules out")
     add("one sample per column, which is what the PCM reading implied, but it does not rule")
     add("out a run of 16-bit samples.")
