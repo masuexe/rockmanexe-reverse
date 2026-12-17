@@ -264,7 +264,7 @@ All 17 field payloads, the palettes used by these blocks and the map entries agr
 
 ### `HudBanners` (`0x08017884` `AREE`, `0x080177F8` `AREJ`)
 - Palettes: `HudBannerPal0` (`0x08634694` `AREE` / `0x086326DC` `AREJ`), `HudBannerPal1` (`0x086346B4` / `0x086326FC`).
-- `7` banner graphics (`[0..3]` use `0x0801799C` `16`-B struct table `{src, vram_off=0x100, pal, size_ctrl=0x6016A00}` with handler `0x08017A8D`; `[4..6]` are loaded directly in `0x08017A5C..0x08017A84` with handlers `0x08017C49` / `0x08017EF9`):
+- `7` banner graphics (`[0..3]` use `0x0801799C` `16`-B struct table `{src, vram_off=0x100, pal, size_ctrl=0x6016A00}` with handler `0x08017A8D`; `[4..6]` are loaded directly in `0x08017A5C..0x08017A84` with Thumb handler pointers `0x08017A8D` for ID 12 and `0x08017D19` for IDs 13 and 14 (see [NetBattle waiting label](notes/netbattle-arenas.md#netbattle-waiting-label))):
   - `[0]`: `"BATTLE START!"` (`0x08634FB4` / `0x08632FFC`, `1024` B, identical in US/JP)
   - `[1]`: `"ADVANCE!"` (`0x086353B4` / `0x086333FC`, `1024` B, localized US vs JP, pal `Pal0` US / `Pal1` JP)
   - `[2]`: `"ENEMY DELETED!"` (`0x086357B4` / `0x086337FC`, `1024` B, identical in US/JP)

@@ -49,5 +49,11 @@ Both variants use sprite `0x8B`. Animation 0 plays for 13 frames before the idle
 ## Battle Banner OAM Coordinates
 
 `AREE 0x08017B80..0x08017BFC` emits double-size `32x16` affine OAM blocks (`attr0` wide + affine double-size, so unscaled top-left is `(OAM_X + 16, OAM_Y + 8)`):
-- Normal banners (`BATTLE START!`, `ENEMY DELETED!`, `MEGAMAN DELETED!`, `MAX MODE`, `BUSY`, `OK!`): `0x80284338`, `0x80484338`, `0x80684338`, `0x80884338` (`OAM_X = 0x28`, `OAM_Y = 0x38` -> unscaled `(56, 64)` = `(0x38, 0x40)`).
+- Normal banners (`BATTLE START!`, `ENEMY DELETED!`, `MEGAMAN DELETED!`): `0x80284338`, `0x80484338`, `0x80684338`, `0x80884338` (`OAM_X = 0x28`, `OAM_Y = 0x38` -> unscaled `(56, 64)` = `(0x38, 0x40)`).
 - `ADVANCE!` (slot 3, `0x08017BDA..0x08017BFC`): `0x80044310`, `0x80244310`, `0x80444310` (`OAM_X = 0x04`, `OAM_Y = 0x10` -> unscaled `(20, 24)`).
+
+### NetBattle waiting label
+
+Verified on AREE and AREJ on 2026-12-17. The banner update table at `0x08017918` / `0x0801788C` dispatches IDs `0x0D` (BUSY) and `0x0E` (OK) to `0x08017D18` / `0x08017C8C`. The graphics descriptors at `0x08017A6C` and `0x08017A7C` (AREJ `0x080179E0` and `0x080179F0`) both target OBJ VRAM `0x06016800`.
+
+`Banner_DrawLinkStatus` at `0x08017D58` / `0x08017CCC` queues two ordinary 32×16 objects. The literal pool at `0x08017DFC` / `0x08017D70` holds the OAM words `0x80944040`, `0xA340` and `0x80B44040`, `0xA348`. Their top-left corners are **(148, 64)** and **(180, 64)**. Both regions center the 64×16 strip at **(180, 72)**. There is no affine padding. For ID `0x0D` the routine increments the byte at slot offset 6, masks it with `0x1F`, and skips drawing for values 20 through 31. ID `0x0E` bypasses this blink test.
