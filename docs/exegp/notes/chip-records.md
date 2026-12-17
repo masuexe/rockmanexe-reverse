@@ -52,7 +52,19 @@ has 10 call sites. The sibling kind 1 ends in the byte getter `0x0802576C`, whic
 returns the byte at +1 of its pointer; a neighbour `0x08025770` returns the byte at +0.
 The `0x0802400C` kind 1 instead calls `0x08025494`, the slot to chip lookup.
 
-## 4. What this does not give
+## 4. Two candidate capacity fields
+
+The bytes at `+0x0E` and `+0x0F` each hold seven values in the range 40 to 100.
+
+| Field | Distinct values |
+|---|---|
+| `+0x0E` | 40, 50, 60, 70, 80, 90, 100 |
+| `+0x0F` | 40, 50, 60, 70, 80, 90, 100 |
+
+The text archive holds strings that mention MB, and the value set has the shape of a
+capacity. It is a candidate only: no code was read that links a field to a display.
+
+## 5. What this does not give
 
 - **The other field meanings.** No field of the record has a name beyond the stride
   and the name index.
