@@ -259,3 +259,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080368F4	A89J	func	gSceneSubStateHandler	none	verified	docs/exegp/notes/damage-and-status.md	One of the 13 scene sub state handlers (table 0x082AA4F0); calls the subtract routine
 0x02004F40	A89J	ram	gNextAnchorAfterSettings	-	verified	docs/exegp/notes/battle-loop.md	The next known anchor after the settings array
 0x083B96A4	A89J	table	gAlphabetTable	-	verified	docs/exegp/notes/alphabet.md	The alphabet/code list
+0x082AA258	A89J	table	gPriceTable	u16[]	verified	docs/exegp/notes/damage-and-status.md	The u16 table the subtract caller 0x08036990 indexes; starts with price pairs 300/3000, 500/5000, 1500/15000
+0x08004DF0	A89J	func	gFadeLevelSet	none	verified	docs/exegp/notes/battle-loop.md	Called with the fade byte +2 in the battle setup
+0x0800BC90	A89J	func	gScreenSetup	none	verified	docs/exegp/notes/battle-loop.md	Called with (0x40, 0x80) in the battle setup
+0x08007E9C	A89J	func	gBattleSetupCall3	none	verified	docs/exegp/notes/battle-loop.md	Called with 0 in the battle setup
+0x08004F0C	A89J	func	gBattleSetupSub1Call	none	verified	docs/exegp/notes/battle-loop.md	Called by sub-sub 1 of the battle setup
+0x08042A84	A89J	func	gBattleSetupSub1Branch	none	verified	docs/exegp/notes/battle-loop.md	Called by sub-sub 1; returns the byte it branches on
+0x0804663D	A89J	func	gTransitionListEntry1	none	verified	docs/exegp/notes/transitions.md	Transitions list 0x082ADDA4 entry 1 routine
+0x08026944	A89J	func	gSavefileListEntry	none	verified	docs/exegp/notes/savefile.md	One of the six entries at 0x080268C4
+0x083B94D4	A89J	table	gTextListStart	-	verified	docs/exegp/notes/text-tables.md	The start of the list that entry 2 of the master text table points at
+0x02003230	A89J	ram	gTaskBlock2	-	verified	docs/exegp/notes/tasks.md	One of the task blocks cleared by the task init (also +0x0E gets 0xFF)
