@@ -53,11 +53,23 @@ the range 0 to 173. That is the only chip data field that forms a complete range
 So the 174 used ids reach 93 of the 94 handlers, and no used id falls back to
 `0x080335CC`.
 
-## 4. What this does not give
+## 4. Where the dispatcher's byte comes from
+
+The byte the dispatcher reads is at `r10 + r8 + 0x1B2`: the code adds `0xD9` shifted by
+one after the base pointer and the loop index. So the id is a field of the 210 entry
+array, not a direct read of the chip data.
+
+Ninety four sites build that address. Ninety one of them write the constant `0xFE`, a
+clear sentinel. No site was found that writes a value from the chip data `+0x0E` getter,
+so the link from the chip field to this byte is not shown.
+
+## 5. What this does not give
 
 - **What each handler does.** The dispatcher and the id range are proved; the 93 handler
   bodies are not named.
 - **The id offset.** The dispatcher subtracts 1, but the chip data field +14 starts at 0,
   so the two spaces do not line up without an offset that was not found.
+- **The link to the chip field.** The dispatcher reads a field of the 210 entry array,
+  and that field is cleared to 0xFE. No writer reads the chip data +0x0E getter.
 - **The parameter passing.** The dispatcher only jumps; which registers the handlers
   expect is not recorded.
