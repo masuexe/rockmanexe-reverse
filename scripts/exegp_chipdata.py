@@ -32,6 +32,7 @@ GETTERS = {
     0x0802434C: (8, 2),
     0x08024368: (0x0C, 1),
     0x08024384: (0x0D, 1),
+    0x080243D4: (0x0E, 1),
     0x080243F0: (0x0F, 1),
     0x08026454: (6, 2),
     0x08026474: (0x0B, 1),
@@ -88,7 +89,7 @@ def check(rom):
         got = (min(vals), max(vals), len(set(vals)))
         assert got == want, "field %d changed: %r" % (offset, got)
     said.append(
-        "The eleven fields have the recorded ranges: +0 tops at 800, +4 at 300, +8 at 17344, "
+        "The twelve fields have the recorded ranges: +0 tops at 800, +4 at 300, +8 at 17344, "
         "and +10 stops at 5."
     )
 
@@ -97,7 +98,7 @@ def check(rom):
         window = rom.data[address - BASE:address - BASE + 0x30]
         assert struct.pack("<I", TABLE) in window, "getter 0x%08X lost its table literal" % address
     said.append(
-        "Eleven getter functions read a field by chip id. Each one holds the table address."
+        "Twelve getter functions read a field by chip id. Each one holds the table address."
     )
 
     # The +4 field equals the damage number in the chip description text for chip 1 to 35.
