@@ -30,7 +30,26 @@ The M4A song table is at `0x08135214` with 499 eight-byte records, and the playe
 | `0x08160604` | 7 x 12 bytes | the M4A players; player 31 is the last |
 | `0x08135214` | 499 x 8 bytes | the songs, by player and index |
 
-## 3. What this does not read
+## 3. The panel word masks
+
+The battle code tests panel words with fixed bit masks. `notes/chip-use.md` records them at the
+call sites; they are collected here because a stage layout has to set the same bits.
+
+| Mask | Meaning |
+|---|---|
+| `0x01800000` | the side 0 panel marker |
+| `0x02800000` | the side 1 panel marker |
+| `0x0F8800A0` | the side 0 forbidden set |
+| `0x0F880080` | the side 1 forbidden set |
+| `0x0F800000` | the forbidden panel set |
+| `0x00010000` | a panel that is on the field |
+| `0x00000010` | a panel that is broken or cracked |
+| `0x04000000` | a side 0 cell test |
+| `0x08000000` | a side 1 cell test |
+
+`0x0800CF28` holds the two words that `0x0800A708` tests a panel against.
+
+## 4. What this does not read
 
 - **The panel layout and the initial obstacles.** No table of panel layouts was located. The battle code
   reads its panels from a grid in EWRAM, and what fills that grid was not followed.
