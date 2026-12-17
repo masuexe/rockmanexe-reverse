@@ -40,6 +40,15 @@ No pointer in the ROM refers to `0x081E0894`, so code reaches it by base plus of
 what `notes/chip-search.md` records for this region, and it is why a pointer search does not find
 these tables.
 
+## 3b. The +0x0A column is not a text id
+
+The +0x0A halfword ascends like an id, and its high byte is only 2, 6, 7 or 8, which are
+valid text groups. All 336 nonzero values therefore resolve to a group list.
+
+That is a coincidence. The group lists are short: 93 entries for groups 2 and 8, 12 for group
+6 and 8 for group 7. Only **22 of the 336** indices fit their group's list, so the column is
+not a text id.
+
 ## 4. What this does not read
 
 - **What the records mean.** Not decoded. The id range 620 to 1072 does not match a chip id.
