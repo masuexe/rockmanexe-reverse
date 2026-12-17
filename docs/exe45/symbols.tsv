@@ -129,7 +129,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08014EA8	BR4J	fn	ActorAnimGate	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies actor +0x10 to +0x11 and calls 0x0800217C unless a pause bit is set
 0x080150CC	BR4J	fn	JitterHighHalves	r0=mask, r1=word, r3=word -> r1, r3	verified	docs/exe45/notes/chip-use.md	Adds a value from -1 to 2 into the high half of r1 and of r3
 0x0801557C	BR4J	fn	TickWaitLabelBlink	-	verified	docs/exe45/notes/opening-banners.md	Increments the HUD blink counter at 0x02033C90+0x18 modulo 64
+0x080155C8	BR4J	fn	TickOperationGaugeLevel	r5=HUD	verified	docs/exe45/notes/operation-gauge.md	Classifies HUD +0x24 and plays only the destination chime on a rise with flag 0x1E30 clear
+0x0801561C	BR4J	table	gOperationGaugeChimes	u16[3]	verified	docs/exe45/notes/operation-gauge.md	Sounds 0x1E2, 0x1E3 and 0x1E4 for Standard, Mega and full
 0x080157D8	BR4J	fn	TickController3Cursor	r5=HUD	verified	docs/exe45/notes/real-op-chip-bar.md	Advances phase modulo 6 every six eligible HUD ticks
+0x080161B8	BR4J	fn	DrawOperationGauge	r5=HUD	verified	docs/exe45/notes/operation-gauge.md	Draws up to 128 pixels of fill and changes BG palette 9 whenever the level changes
 0x080163BC	BR4J	fn	DrawTacticsWaitLabel	-	verified	docs/exe45/notes/opening-banners.md	Displays the tactics wait label at (152, 32) at tick 0 and clears it at tick 32
 0x080163F4	BR4J	table	gTacticsWaitMap	u16[2][10]	verified	docs/exe45/notes/opening-banners.md	BG3 tile map for the Real Operation link wait label
 0x0801641C	BR4J	fn	DrawController3ChipBar	r5=HUD	verified	docs/exe45/notes/real-op-chip-bar.md	Places the BG0 name map and draws all three hand slots with the current gauge
@@ -138,13 +141,16 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080166CC	BR4J	table	gController3FramePointers	ptr[3]	verified	docs/exe45/notes/real-op-chip-bar.md	Class frames, with a second frame at offset 0x280 for insufficient gauge
 0x080166E4	BR4J	table	gController3FrameThresholds	u32[3]	verified	docs/exe45/notes/real-op-chip-bar.md	Frame selection thresholds 0x1500, 0x2A00 and 0x4000
 0x08016818	BR4J	table	gController3NameMap	u16[2][28]	verified	docs/exe45/notes/real-op-chip-bar.md	BG0 map for three chip names at tile (1,18)
+0x08016E44	BR4J	fn	ShowOperationGaugeFrame	void	verified	docs/exe45/notes/operation-gauge.md	Selects the marked frame when flag 0x1E30 is clear and enables HUD bit 16
 0x08016EAA	BR4J	fn	ShowEmotionWindowBit	(void)	verified	docs/exe45/notes/controller3-battle.md	Skips setting HUD bit 0x10 (Emotion Window) whenever IsFlag0x1E30Clear() returns 1 (native EXE4.5 battles)
 0x08017064	BR4J	fn	ShowController3Frames	-	verified	docs/exe45/notes/real-op-chip-bar.md	Places the 30x2 frame map on BG3 and enables HUD bit 24
 0x08017112	BR4J	fn	StartBattleBanner	r0=id,r1=number	verified	docs/exe45/notes/opening-banners.md	For ID zero and a nonzero number, selects 0x30 before indexing the banner table
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x080174D0	BR4J	fn	ShowDamageNumber	r0=chip r1=damage r2=half	verified	docs/exe45/notes/chip-use.md	Clears bits 0x8000 and 0x4000, converts the rest, and copies the nibbles
+0x0801780E	BR4J	fn	StartOperationGauge	void	verified	docs/exe45/notes/operation-gauge.md	Loads two tile blocks and seeds HUD +0x24 to 0x1500 and both levels to 2 with flag 0x1E30 clear
 0x08017870	BR4J	fn	GaugeRefusedFlash	(void)->void	verified	docs/exe45/notes/real-op-hud.md	Copies 0xC0 bytes of tiles and 0x20 of palette, sets display bit 0x20000 and stores 0x3C at 0x02033C90 +0x0E
 0x08017AF8	BR4J	fn	StartTacticsWaitLabel	-	verified	docs/exe45/notes/opening-banners.md	Loads the tactics wait graphics, seeds the blink counter and enables HUD bit 23
+0x08017BD4	BR4J	table	gOperationGaugeFrame	u16[2][18]	verified	docs/exe45/notes/operation-gauge.md	BG3 map at (6,0) with four marks around the CUSTOM label
 0x08017C94	BR4J	table	gController3FrameMap	u16[2][30]	verified	docs/exe45/notes/real-op-chip-bar.md	BG3 map for three 80x16 frames at tile (0,18)
 0x08017D2C	BR4J	table	gBattleBannerLayouts	u32[]	verified	docs/exe45/notes/opening-banners.md	Banner layout pointers indexed by ID as a byte offset
 0x080190D0	BR4J	table	gBattleBannerDigits	u32[]	verified	docs/exe45/notes/opening-banners.md	Digit pointers for type 1 banners including blank tens at index 10
@@ -368,6 +374,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081EE994	BR4J	fn	WriteTilePairs	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03005A94. Writes a rectangle of halfwords, skipping a column or row of 0x20 or more
 0x081EF2D8	BR4J	fn	ActorNextRoutine	r5=actor or actor plus a 16-byte multiple	verified	docs/exe45/notes/chip-use.md	Writes actor +1 and +2 from the block at +0x18, using +0 when +3 lacks bit 0x80
 0x081EF724	BR4J	fn	DrawRecordString	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03006824. Draws the string at r0 into 0x0203CA00 and copies it to the address saved in r3
+0x0872035C	BR4J	table	gOperationGaugePalettes	3 x 16 colors	verified	docs/exe45/notes/operation-gauge.md	Yellow, blue and red fill palettes for levels 1 to 3
 0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records
 0x0876E940	BR4J	data	gTacticsWaitTiles	0x280 bytes	verified	docs/exe45/notes/opening-banners.md	Twenty 4bpp tiles for サクセンヘンコウ中…
