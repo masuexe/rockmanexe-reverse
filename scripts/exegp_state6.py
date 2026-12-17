@@ -68,6 +68,14 @@ def check(rom: Rom) -> list:
         "0x08046810 is a 7-entry switch on the byte at 0x0200B7A9, table 0x0804682C. Its entry 0 is "
         "0x08046848 (calls SceneSetupA(1,0x85,1)) and entry 1 is 0x08046854 (calls 0x0800B0B0)."
     )
+    assert rom.halfwords(0x0800B0B0, 6) == (0x4903, 0x208F, 0x7909, 0x4008, 0x2880, 0xD003), \
+        "0x0800B0B0 changed"
+    assert rom.halfwords(0x080468F0, 3) == (0xF7C4, 0xFBF6, 0x0600), "0x080468F0 changed"
+    said.append(
+        "The switch chain was measured: writing the gate 0 passed switch 0, writing 0x80 passed switch 1 "
+        "(0x0800B0B0 needs gate & 0x8F == 0x80), and switch 2 (0x080468F0) tests the gate low nibble "
+        "again then branches on a signed byte at 0x02004E48."
+    )
     return said
 
 
@@ -106,17 +114,20 @@ def build(rom: Rom) -> str:
     add("calls `0x0800B0B0`. Entries 2 to 6 are `0x080468F0`, `0x0804691E`, `0x08046930`, `0x08046936`")
     add("and `0x08046948`.")
     add("")
-    add("## 4. What this does not read")
+    add("## 4. The switch chain measured")
+    add("")
+    add("Writing memory walked the switch byte 0x0200B7A9 from 0 to 2:")
+    add("")
+    add("| Switch | Handler | Condition | Action |")
+    add("|---|---|---|---|")
+    add("| 0 | 0x08046848 | SceneSetupA(1,0x85,1) returns nonzero (gate low nibble zero) | wrote gate 0x02004E44 = 0; switch became 1 |")
+    add("| 1 | 0x08046854 | 0x0800B0B0: gate & 0x8F == 0x80 | wrote gate 0x80; switch became 2 |")
+    add("| 2 | 0x080468F0 | 0x0800B0E0: gate low nibble zero | then branches on signed byte 0x02004E48: 0 to switch 3, else 5 |")
+    add("")
+    add("## 5. What this does not read")
     add("")
     add("- **Whether a normal game path reaches these states.** The writes are not a normal input path.")
-    add("- **Sub-state 2 step 2 beyond entry 0.** Not followed.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
-    add("")
-    add("")
-    add("## 3. What this does not read")
-    add("")
-    add("- **Whether a normal game path reaches these states.** The writes are not a normal input path.")
-    add("- **Sub-state 2 step 2.** Not followed.")
+    add("- **Sub-state 2 step 2 past switch 2.** Not followed.")
     add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
     add("")
     return "\n".join(out) + "\n"
