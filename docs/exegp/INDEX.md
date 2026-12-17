@@ -57,8 +57,8 @@ Target ROM:
      one and starts 16 lower, the shape of a 4bpp tile map
    - [notes/sample-bank.md](notes/sample-bank.md) — `0x08708280` is a PCM sample bank, not glyph bitmaps: all 51
      records have byte `+1` at most byte `+2`, a sample range rather than a column span
-   - [notes/alphabet.md](notes/alphabet.md) — The 75 encoding codes do form strings: 150 runs of six or more, 48
-     of them terminated by `0xFE00` or `0xFF00`, with two strings recorded
+   - [notes/alphabet.md](notes/alphabet.md) — The encoding-code runs: 150 runs of six or more, 48 terminated, but
+     repetitive (20 of 48 have three or fewer distinct codes) so whether they are text is not established
    - [notes/objects.md](notes/objects.md) — The battle-object framework: the 8-by-3 vtable `0x081CC47C`, the
      kind remap table `0x081CC438`, and the object state `0x02003670`
    - [notes/battle-backgrounds.md](notes/battle-backgrounds.md) — Battle backgrounds, animation timing, BG2 layout, and M4A music tables (`A89J`)
