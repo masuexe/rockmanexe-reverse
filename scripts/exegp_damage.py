@@ -137,6 +137,14 @@ def check(rom):
         "0x1000 and the indices 10 and 11, its two results go to sp+0x13 and sp+0x14, and a "
         "constant 1 goes to sp+0x15. So +0x8C holds three values that a lookup produced."
     )
+    # A routine at 0x0803FD80 subtracts a value from a dword at its argument +0x20.
+    for a, want in ((0x0803FD86, 0x6A10), (0x0803FD88, 0x4288), (0x0803FD8A, 0xD201),
+                    (0x0803FD90, 0x1A40), (0x0803FD92, 0x6210)):
+        assert rom.u16(a) == want, "the subtract routine at %08X changed" % a
+    said.append(
+        "0x0803FD80 reads the dword at argument +0x20. When it is at least the value passed in, "
+        "it subtracts it and stores back, and returns 0; otherwise it returns 1."
+    )
     return said
 
 
@@ -264,7 +272,17 @@ CHUNKS = [
     "So the archive names a per-turn panel damage and a per-turn HP drain. No code was read that",
     "applies them.",
     "",
-    "## 10. What this does not give",
+    "## 10. A subtract-if-enough routine",
+    "",
+    "0x0803FD80 reads the dword at its argument +0x20. When that word is at least the value",
+    "passed in, it subtracts the value and stores the word back, and returns 0. When the",
+    "word is smaller it returns 1.",
+    "",
+    "It has four call sites: 0x08036990, 0x08036A92, 0x0803930C and 0x0803B4F6. The caller at",
+    "0x08036990 takes the value from a u16 table at 0x082AA258. The routine is a candidate",
+    "for a health or cost pool, but no store of a known health was traced.",
+    "",
+    "## 11. What this does not give",
     "",
     "- **The damage formula.** No subtraction from a health field was traced.",
     "- **The status list.** No table of status ids and durations was found.",
