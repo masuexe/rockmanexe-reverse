@@ -18,6 +18,11 @@ STATE_TABLE = 0x082A9080
 SUB_TABLE = 0x082AD098
 BATTLE = 0x02003670
 SETTINGS = 0x02004CE0
+SETTINGS_STRIDE = 0x34
+SETTINGS_MAX = 11
+SETTINGS_DISPATCH = 0x081CB428
+SETTINGS_DISPATCH_ENTRIES = (0x080091B1, 0x08009271, 0x08009271, 0x0800932D)
+NEXT_ANCHOR = 0x02004F40
 
 # The state 12 sub-table, entry by entry.
 STATE_ROUTINES = (0x08035B5D, 0x08035B91, 0x08035BAD, 0x08035C01, 0x08035C5D,
@@ -78,6 +83,23 @@ def check(rom):
         "Nested sub-state 1 writes 0x10 to 0x02004CE0 + 0x28 and 0x18 to + 0x2A, and clears "
         "bits 6 and 7 of the halfword at + 0x2C."
     )
+
+    # The settings base is an array, not a single record.
+    assert rom.u16(0x0800916A) == 0x2034, "the stride immediate changed"
+    assert rom.u32(0x080091AC) == SETTINGS, "the settings base literal moved"
+    got = tuple(rom.u32(SETTINGS_DISPATCH + 4 * i) for i in range(4))
+    assert got == SETTINGS_DISPATCH_ENTRIES, "the settings dispatch table changed"
+    said.append(
+        "The base 0x02004CE0 is an array with a stride of 0x34: the reader at 0x08009160 "
+        "multiplies the index by 0x34. The array ends before 0x02004F40, so it holds at most "
+        "11 records."
+    )
+
+    assert rom.u16(0x08009184) == 0x0588, "the index shift changed"
+    said.append(
+        "The halfword at record + 0x2C selects a handler: bits 6 to 9 index the 4-entry table "
+        "at 0x081CB428, whose entries are 0x080091B1, 0x08009271, 0x08009271 and 0x0800932D."
+    )
     return said
 
 
@@ -131,7 +153,38 @@ def build():
     add("Sub-sub 1 then calls `0x08004F0C` and `0x08042A84`, and branches on the byte that")
     add("`0x08042A84` returns.")
     add("")
-    add("## 4. What this does not give")
+    add("## 4. The settings array")
+    add("")
+    add("The base `0x02004CE0` is an **array**, not one record. The reader at `0x08009160`")
+    add("multiplies an index by `0x34` before adding the base, so a record is 52 bytes.")
+    add("")
+    add("| Item | Value |")
+    add("|---|---|")
+    add("| Base | `0x02004CE0` |")
+    add("| Stride | `0x34` |")
+    add("| Next known anchor | `0x02004F40` |")
+    add("| Records that fit | at most 11 |")
+    add("")
+    add("Eleven records end at `0x02004F1C`, which is below the next anchor. Twelve would")
+    add("end at `0x02004F50` and overlap it, so the array holds at most 11 records.")
+    add("")
+    add("## 5. The handler selector")
+    add("")
+    add("The halfword at record + `0x2C` carries a handler number in bits 6 to 9. The reader")
+    add("shifts right by 6, keeps four bits, scales by four and indexes the table at")
+    add("`0x081CB428`.")
+    add("")
+    add("| Index | Handler |")
+    add("|---|---|")
+    add("| 0 | `0x080091B1` |")
+    add("| 1 | `0x08009271` |")
+    add("| 2 | `0x08009271` |")
+    add("| 3 | `0x0800932D` |")
+    add("")
+    add("Indexes 1 and 2 share one handler, so the table names three distinct routines for")
+    add("four values.")
+    add("")
+    add("## 6. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")

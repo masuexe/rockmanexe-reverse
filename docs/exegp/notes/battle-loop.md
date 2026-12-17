@@ -62,7 +62,38 @@ Nested sub-state 1 (`0x08042864`) runs two sub-sub states on the record byte at
 Sub-sub 1 then calls `0x08004F0C` and `0x08042A84`, and branches on the byte that
 `0x08042A84` returns.
 
-## 4. What this does not give
+## 4. The settings array
+
+The base `0x02004CE0` is an **array**, not one record. The reader at `0x08009160`
+multiplies an index by `0x34` before adding the base, so a record is 52 bytes.
+
+| Item | Value |
+|---|---|
+| Base | `0x02004CE0` |
+| Stride | `0x34` |
+| Next known anchor | `0x02004F40` |
+| Records that fit | at most 11 |
+
+Eleven records end at `0x02004F1C`, which is below the next anchor. Twelve would
+end at `0x02004F50` and overlap it, so the array holds at most 11 records.
+
+## 5. The handler selector
+
+The halfword at record + `0x2C` carries a handler number in bits 6 to 9. The reader
+shifts right by 6, keeps four bits, scales by four and indexes the table at
+`0x081CB428`.
+
+| Index | Handler |
+|---|---|
+| 0 | `0x080091B1` |
+| 1 | `0x08009271` |
+| 2 | `0x08009271` |
+| 3 | `0x0800932D` |
+
+Indexes 1 and 2 share one handler, so the table names three distinct routines for
+four values.
+
+## 6. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
 - **The turn structure.** No three-path selection or branch probability was found.
