@@ -30,7 +30,18 @@ One routine clears the bytes at `+0x7F` and `+0x7E`, then increments the byte at
 `+0x22` and writes a new value to `+0xA1`. So `+0x22` advances each time the state
 resets, and `+0xA1` receives the new result.
 
-## 3. What this does not give
+## 3. Where health is not
+
+A scan of every format-3 `sub` in the ROM followed by a halfword store finds 63
+sites. Eight of them fall in the battle code range: `0x0804396E`, `0x08043A8A`,
+`0x080446E4`, `0x0804481C`, `0x08047A6E`, `0x08047A9C`, `0x08047F22` and
+`0x08047F5C`. The two that were read compute a screen position rather than a
+subtraction of damage: `0x08047A6E` evaluates `(value * 8 - value) * 16 + 32`.
+
+So the health pool, if this ROM has one, is not a halfword that a plain subtract
+updates. The search is recorded here so a later pass does not repeat it.
+
+## 4. What this does not give
 
 - **The damage formula.** No subtraction from `+0xA2` was traced.
 - **The status list.** No table of status ids and durations was found.
