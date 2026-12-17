@@ -97,6 +97,9 @@ Handler 1 and 2 (`0x08009271`) write the byte at record +0x1A. They read 0x081CB
 the selector is 1 and 0x081CB43A otherwise, and index by bit 20 of the word at
 0x02003670.
 
+Handler 3 (`0x0800932D`) repeats the handler 0 flow: the same lane index and the same
+writes to +0x20, +0x24, +0x28 and +0x2A.
+
 
 ## 6. The fields handler 0 reads
 
