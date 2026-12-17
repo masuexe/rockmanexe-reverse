@@ -859,8 +859,10 @@ def build(rom: Rom) -> str:
     add("  The action routines that read them were not followed.")
     add("- **The charged slot's own action.** Slot 2 always requests an action, but nothing here shows how the game")
     add("  decides when to offer it.")
-    add("- **The banner, portrait and mugshot tables.** No word in the ROM points at a navi banner or portrait list")
-    add("  that this session found; the deletion and win banners are drawn by the result code, which is not read here.")
+    add("- **The per-navi portrait and mugshot lists.** The battle banners are read in")
+    add("  notes/opening-banners.md, but no word in the ROM points at a navi portrait or mugshot list.")
+    add("  The tactics menu draws a mugshot sprite ID from its own 23-entry table")
+    add("  (notes/tactics-menu.md), which is a different path.")
     add("")
     return "\n".join(out) + "\n"
 
