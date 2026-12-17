@@ -25,3 +25,19 @@ It reads the pending bonuses when the chip starts, so queueing both chips before
   and clear **both** halfwords, even for a chip without damage. The plus action itself writes its bonus
   when its spawner runs afterwards. Thus a second plus chip consumes the first pending bonus and supplies
   its own. A PA ingredient never runs its own action.
+
+## Pending bonus over the navi
+
+Verified by static inspection of BR4J on 2026-12-17. HUD bit 27 uses update entry
+`0x080151E4` and draw entry `0x08015938`. This is separate from the chip name announcement.
+
+- `0x08015834` reads the local side's operation-state halfwords. A nonzero +0x36 selects
+  アタック at `0x08770080`. Otherwise a nonzero +0x38 selects ナビ at `0x087700E0`.
+  The amount tiles start at `0x08770140 + 0x60 * (amount / 10 - 1)`. Each row contains three
+  8×8 tiles followed by a blank tile from `0x08601738`.
+- `0x08016570` skips drawing unless the next entry of the local confirmed hand is 0xFFFF
+  and at least one bonus is pending. The three selectable chips are a separate list.
+  The draw routine uses the projected local actor position and returns if projection fails.
+  `0x080165F4` adds the signed byte pair at `0x08016620 + 2 * NaviStats[0x23]`,
+  (−8, −55) for RockMan. Two 32×8 objects at that point and eight pixels below use
+  OBJ tiles 0x2D4 and 0x2D8, palette 12, bucket 2. The draw test has no label timer.
