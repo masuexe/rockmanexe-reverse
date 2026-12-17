@@ -143,3 +143,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0200BD20	A89J	ram	gCoreBattleRecord	+0x7E state +0xA1 result	verified	docs/exegp/notes/battle-loop.md	The core battle record: +0x7E is a nine-state machine, +0xA1 is the settle result
 0x0804AAB8	A89J	table	gCoreBattleStateTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nine-state table for the core battle record, indexed by +0x7E
 0x0804A9B4	A89J	func	gCoreBattleInit	none	verified	docs/exegp/notes/damage-and-status.md	Writes 300 to the halfword at 0x0200BD20 + 0xA2 and calls the state machine
+0x0802400C	A89J	func	gDeckFieldLookup	r0	verified	docs/exegp/notes/program-deck.md	Typed field accessor: the key top nibble selects kind 1 to 4 and the low 12 bits the index
+0x082A3FC4	A89J	table	gChipRecordTable	249 x 20B	verified	docs/exegp/notes/program-deck.md	The 20-byte chip record table the deck lookup kind 3 indexes
+0x020070A4	A89J	ram	gDeckArrayPointer	ptr	verified	docs/exegp/notes/program-deck.md	Pointer to the deck array; plus 0x1B0 reaches the selected deck
+0x020070CC	A89J	ram	gSlotList	bytes	verified	docs/exegp/notes/program-deck.md	The slot byte list that deck lookup kind 4 reads, bounded at index 9
