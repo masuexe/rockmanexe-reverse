@@ -228,3 +228,21 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0200B7A9	A89J	ram	gState6SwitchByte	byte	verified	docs/exegp/notes/state6.md	The byte the 7 entry switch at 0x08046810 reads
 0x08046848	A89J	func	gState6Entry0	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 0: calls SceneSetupA(1, 0x85, 1)
 0x08046854	A89J	func	gState6Entry1	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 1
+0x0802655C	A89J	func	gSceneState0	none	verified	docs/exegp/notes/scene.md	Scene state 0 routine: calls 0x080267AC, clears the record's four counters at +0x10..+0x13, then calls 0x08026518 with 1
+0x08026524	A89J	func	gSceneState1	none	verified	docs/exegp/notes/scene.md	Scene state 1 routine: not read
+0x080267E8	A89J	func	gSceneState2	none	verified	docs/exegp/notes/scene.md	Scene state 2 routine: branches on +0x01 and calls 0x08004E38
+0x08026864	A89J	func	gSceneState3	none	verified	docs/exegp/notes/scene.md	Scene state 3 routine: not read
+0x08026DFC	A89J	func	gSceneState4	none	verified	docs/exegp/notes/scene.md	Scene state 4 routine: reads 0x02002F50 and branches on +0x01 up to 0x0C
+0x08027040	A89J	func	gSceneState5	none	verified	docs/exegp/notes/scene.md	Scene state 5 routine: not read
+0x080465C8	A89J	func	gSceneState6	none	verified	docs/exegp/notes/scene.md	Scene state 6 routine: dispatches on +0x01 through 0x082ADDA4
+0x08027350	A89J	func	gSceneState7	none	verified	docs/exegp/notes/scene.md	Scene state 7 routine: reads 0x02002F50 and branches on +0x01
+0x08027F48	A89J	func	gSceneState9	none	verified	docs/exegp/notes/scene.md	Scene state 9 routine: branches on +0x01 and advances it
+0x08027F9C	A89J	func	gSceneState10	none	verified	docs/exegp/notes/scene.md	Scene state 10 routine: not read
+0x08035B44	A89J	func	gSceneState12	none	verified	docs/exegp/notes/scene.md	Scene state 12 routine: dispatches on +0x01 through 0x082A9080
+0x08036344	A89J	func	gSceneState13	none	verified	docs/exegp/notes/scene.md	Scene state 13 routine: dispatches on +0x01 through 0x082AA4F0
+0x08036368	A89J	func	gSceneState14	none	verified	docs/exegp/notes/scene.md	Scene state 14 routine: dispatches on +0x01 through 0x082AA4F0
+0x0803638C	A89J	func	gSceneState15	none	verified	docs/exegp/notes/scene.md	Scene state 15 routine: dispatches on +0x01 through 0x082AA4F0
+0x08038BC8	A89J	func	gSceneState16	none	verified	docs/exegp/notes/scene.md	Scene state 16 routine: dispatches on +0x01 through 0x082AB474
+0x080376AC	A89J	func	gSceneState17	none	verified	docs/exegp/notes/scene.md	Scene state 17 routine: dispatches on +0x01 through 0x082AB174
+0x0803AB84	A89J	func	gSceneState18	none	verified	docs/exegp/notes/scene.md	Scene state 18 routine: dispatches on +0x01 through 0x082AC6D0
+0x08028494	A89J	func	gSceneState19	none	verified	docs/exegp/notes/scene.md	Scene state 19 routine: reads +0x02 and branches, then indexes 0x082A8370 by +0x01
