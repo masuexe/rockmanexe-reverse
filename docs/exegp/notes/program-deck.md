@@ -61,6 +61,9 @@ key and an index:
 2. It shifts the key right by 12 and dispatches on the result, which is 1 to 4.
 3. Case 1 reads the pointer at `0x020070A4`, adds `0x1B0` to reach the selected deck,
    and calls the slot to chip lookup `0x08025494`.
+4. Case 3 indexes the **chip data record table** at `0x082A3FC4` directly: it
+   scales the low 12 bits of the key by 20, adds 2 and the index, and reads one byte.
+5. Case 4 reads the bytes at `0x020070CC + 2 + index` and bounds the index at 9.
 
 So the key carries a kind in its top nibble and the index names a slot, and the
 battle code reaches the program deck through this one routine.
@@ -72,6 +75,9 @@ battle code reaches the program deck through this one routine.
 | Slot bound | 11 |
 | Deck pointer | `0x020070A4` |
 | Deck index offset | `0x1B0` |
+| Chip record table | `0x082A3FC4` |
+| Chip record stride | 20 |
+| Slot 10 bytes | `0x020070CC` |
 
 ## 6. The two deck records in the save file
 
