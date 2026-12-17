@@ -62,12 +62,31 @@ The renderer copies the glyph with SWI 0x0B, the GBA CpuFastSet, through the stu
 | r1 destination | `0x03002420` + (first column + offset) * 2 |
 | r2 length | span |
 
-The destination advances by two bytes per column, so the staging buffer is a row of
-16-bit pixels and the glyph is written into it at the column the caller names. The
-record body is therefore a row of pixels, and one record is one glyph strip, not a
-page of them.
+The destination is `0x03002420 + 2 * (first column + offset)`, and the copy length is
+`span` bytes. A consumer at `0x080026D8` then uploads that buffer to `0x05000000`,
+which is palette RAM, with DMA3 and the control word `0x84000100`: 256 words, so
+1024 bytes, so 256 16-bit colours.
 
-## 6. What this does not give
+So `0x03002420` is a **palette staging buffer**, not a row of pixels. The renderer
+writes `span` bytes at `2 * column`, which fills `span / 2` colour entries. The
+record body is therefore a run of colour bytes, and one record is one glyph's
+colours, not its pixels.
+
+## 6. The two destination forms
+
+The routine holds two copies of the same work, chosen by the low nine bits of the
+state word at `0x020030A0 + id * 4 + 0x10`. They differ only in how the destination
+is formed:
+
+| Path | Destination | Mask |
+|---|---|---|
+| `0x0800DE88` | `0x03002420 + r4 + 2 * first column` | none |
+| `0x0800DED2` | `0x03002420 + ((r4 + 2 * first column) & 0x3FF)` | `0x3FF` |
+
+The mask `0x3FF` is 1024 bytes, the whole palette buffer, so the second path wraps
+inside it and the first does not.
+
+## 7. What this does not give
 
 - **Which id is which text.** The id space is 0 to 63, but no id was tied to a
   string.
