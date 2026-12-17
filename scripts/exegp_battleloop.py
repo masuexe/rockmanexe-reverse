@@ -100,6 +100,17 @@ def check(rom):
         "The halfword at record + 0x2C selects a handler: bits 6 to 9 index the 4-entry table "
         "at 0x081CB428, whose entries are 0x080091B1, 0x08009271, 0x08009271 and 0x0800932D."
     )
+
+    # Handler 0 shows what the fields are: a position that moves toward a target.
+    assert rom.u32(0x080091B4 + 0x4C) == 0x02003670, "handler 0 lost the battle base"
+    assert rom.u16(0x080091B8) == 0x201F, "the lane mask changed"
+    assert rom.u16(0x080091BC) == 0x3810, "the lane bias changed"
+    assert rom.u16(0x08009212) == 0xF000, "the ease call changed"
+    said.append(
+        "Handler 0 takes the low 5 bits of the word at 0x02003670, subtracts 0x10 and treats "
+        "the result as a signed lane offset. It moves the position at record + 0x20 and "
+        "+ 0x24 toward the target at + 0x28 and + 0x2A."
+    )
     return said
 
 
@@ -184,7 +195,32 @@ def build():
     add("Indexes 1 and 2 share one handler, so the table names three distinct routines for")
     add("four values.")
     add("")
-    add("## 6. What this does not give")
+    add("")
+    add("## 6. The fields handler 0 reads")
+    add("")
+    add("Handler 0 (`0x080091B1`) shows what five fields hold:")
+    add("")
+    add("| Offset | Meaning |")
+    add("|---|---|")
+    add("| +0x00 | a lane index, from the low 5 bits of the word at `0x02003670` |")
+    add("| +0x20 | the current horizontal position, a word |")
+    add("| +0x24 | the current vertical position, a word |")
+    add("| +0x28 | the target horizontal position, a signed halfword |")
+    add("| +0x2A | the target vertical position, a signed halfword |")
+    add("| +0x2C | the flags and the handler selector |")
+    add("")
+    add("The lane index is `(word & 0x1F) - 0x10`, taken as a signed halfword and made")
+    add("positive, so a lane is one of 16 values around a centre at `0x10`.")
+    add("")
+    add("When bits 1 to 4 of `+0x2C` are clear, the handler copies `+0x28` and `+0x2A + 8`")
+    add("into `+0x20` and `+0x24` after shifting left by 8. That is a fixed point position in")
+    add("8.8 format, and the `+8` on the vertical target is a half-glyph offset.")
+    add("")
+    add("Otherwise it steps the position toward the target by calling `0x08009434` with the")
+    add("target, the current position and `0x1000`. So `0x08009434` is the easing step and")
+    add("`0x1000` is its rate.")
+    add("")
+    add("## 7. What this does not give")
     add("")
     add("- **The battle loop body.** The nine routines are located; their work is not read.")
     add("- **The turn structure.** No three-path selection or branch probability was found.")

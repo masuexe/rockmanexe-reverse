@@ -93,7 +93,32 @@ shifts right by 6, keeps four bits, scales by four and indexes the table at
 Indexes 1 and 2 share one handler, so the table names three distinct routines for
 four values.
 
-## 6. What this does not give
+
+## 6. The fields handler 0 reads
+
+Handler 0 (`0x080091B1`) shows what five fields hold:
+
+| Offset | Meaning |
+|---|---|
+| +0x00 | a lane index, from the low 5 bits of the word at `0x02003670` |
+| +0x20 | the current horizontal position, a word |
+| +0x24 | the current vertical position, a word |
+| +0x28 | the target horizontal position, a signed halfword |
+| +0x2A | the target vertical position, a signed halfword |
+| +0x2C | the flags and the handler selector |
+
+The lane index is `(word & 0x1F) - 0x10`, taken as a signed halfword and made
+positive, so a lane is one of 16 values around a centre at `0x10`.
+
+When bits 1 to 4 of `+0x2C` are clear, the handler copies `+0x28` and `+0x2A + 8`
+into `+0x20` and `+0x24` after shifting left by 8. That is a fixed point position in
+8.8 format, and the `+8` on the vertical target is a half-glyph offset.
+
+Otherwise it steps the position toward the target by calling `0x08009434` with the
+target, the current position and `0x1000`. So `0x08009434` is the easing step and
+`0x1000` is its rate.
+
+## 7. What this does not give
 
 - **The battle loop body.** The nine routines are located; their work is not read.
 - **The turn structure.** No three-path selection or branch probability was found.
