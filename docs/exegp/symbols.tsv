@@ -153,3 +153,6 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802576C	A89J	func	gDeckByte1Getter	r0	verified	docs/exegp/notes/chip-records.md	ldrb r0,[r0,#1]; bx lr - the tail of the sibling accessor kind 1
 0x08334380	A89J	table	gChipEffectTable	174 x 20B	verified	docs/exegp/notes/chip-effect-table.md	The 174 record table the chip data field +0x0E indexes (times 20)
 0x080243D4	A89J	func	gChipEffectIdGetter	r0	verified	docs/exegp/notes/chip-effect-table.md	Getter for the chip data +0x0E field; five call sites scale the value by 20
+0x0200B810	A89J	ram	gBattleStageRecord	+0 state +4 +6 +7 +0xA	verified	docs/exegp/notes/battle-stage.md	The battle stage record the phase dispatcher and battle update take; 12 literals
+0x082A8394	A89J	table	gBattleStageTable	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry state table indexed by the byte at 0x0200B810 +0
+0x08028658	A89J	func	gBattleStageLoad	r0	verified	docs/exegp/notes/battle-stage.md	Reads the record byte +0, indexes 0x082A8394 and calls the sub dispatch 0x0804D9D8
