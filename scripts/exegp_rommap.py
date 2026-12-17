@@ -224,6 +224,16 @@ def check(rom: Rom) -> list:
         "seed and the caller supplies the multiplier."
     )
 
+    # The random wrapper 0x08005294 has 40 BL call sites, none in the battle code range.
+    sites = [a for a in range(0x08000000, 0x08060000, 2) if rom.is_bl(a) and rom.bl_target(a) == 0x08005294]
+    assert len(sites) == 40, "the random call site count changed: %d" % len(sites)
+    assert not [a for a in sites if 0x0802F000 <= a < 0x0804A000], "a random call appeared in the battle code"
+    said.append(
+        "The random wrapper 0x08005294 has 40 BL call sites, from 0x080054E0 to 0x08021E9E, and none "
+        "falls in the battle code range 0x0802F000 to 0x0804A000. So the battle code does not draw "
+        "from the random source directly."
+    )
+
     assert rom.halfwords(BG_INIT, 4) == (0xB570, 0xB082, 0x1C06, 0x1C0B), "0x0800C714 changed"
     said.append(
         "The battle code already recorded starts at 0x0800C714 (notes/battle-backgrounds.md). Everything this map "
@@ -362,6 +372,8 @@ def build(rom: Rom) -> str:
     add("- **The battle core.** No battle root structure was found.")
     add("- **The fourteen subsystem initialisers past their first instruction.** Only `0x0800063C` was read.")
     add("- **The random state's location and seeding.** The mixer is read; its state is not.")
+    add("- **Where the battle code gets a random number.** The wrapper 0x08005294 has 40 call sites and")
+    add("  none is in the battle code range 0x0802F000 to 0x0804A000.")
     add("- **The US release.** `A89E` was not at hand, so no address comparison is recorded.")
     add("- **The chip and navi tables.** A sweep of the ROM for a fixed-stride record table with a sequential id,")
     add("  for a run of MB-like byte values, for a pointer table of card art and for the text archives found no")

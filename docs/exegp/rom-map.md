@@ -129,6 +129,8 @@ scene tick's own body.
 - **The battle core.** No battle root structure was found.
 - **The fourteen subsystem initialisers past their first instruction.** Only `0x0800063C` was read.
 - **The random state's location and seeding.** The mixer is read; its state is not.
+- **Where the battle code gets a random number.** The wrapper 0x08005294 has 40 call sites and
+  none is in the battle code range 0x0802F000 to 0x0804A000.
 - **The US release.** `A89E` was not at hand, so no address comparison is recorded.
 - **The chip and navi tables.** A sweep of the ROM for a fixed-stride record table with a sequential id,
   for a run of MB-like byte values, for a pointer table of card art and for the text archives found no
