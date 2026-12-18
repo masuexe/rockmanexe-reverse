@@ -131,6 +131,10 @@ def check(rom):
         "0x0802975A sets it to 0x14 before the call, so the value is a call site constant, "
         "not a read of the chip data getter."
     )
+    said.append(
+        "Of the 251 callers, 205 pass a literal to that slot: 39 distinct values, 0 to 105 "
+        "(1 at 56 sites, 4 at 21, 3 at 18, 0 at 16, 2 at 15). The other 46 were not parsed."
+    )
 
     # Of the 94 sites, only the dispatcher reads the byte.
     reads = 0
