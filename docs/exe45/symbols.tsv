@@ -428,3 +428,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080085D8	BR4J	fn	gBattleTypeHalfword	none	verified	docs/exe45/notes/chip-use.md	Returns the halfword at 0x08019ECF plus the battle-type byte times 2
 0x080251FE	BR4J	fn	gQueueSelector	r0=side r1=selector	verified	docs/exe45/notes/controller3-queue.md	Copies the halfword at 0x0203A0A0 + side*0x42 + 6 when the selector is nonzero
 0x08006A38	BR4J	fn	gBattleEntryCall	none	verified	docs/exe45/notes/flag-1e30.md	Called after the flag write by both states
+0x0202BA7C	BR4J	ram	gFolderMsgTarget	-	verified	docs/exe45/notes/folder.md	The folder-limit message decompress target (0x0803C5A4)
+0x08006A3E	BR4J	fn	gBattleEntry2	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
+0x08006A44	BR4J	fn	gBattleEntry3	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
+0x0200C6E0	BR4J	ram	gPackStampCounter	halfword	verified	docs/exe45/notes/pack-stamp.md	The pack-stamp counter halfword (0x0801A918)
