@@ -123,8 +123,18 @@ The two objects use 10-0F animations 1 and 0 respectively.
 08098950 creates a type 4/5 collision with modifier 3, spark 2 and
 no active region. Sound 9E plays at launch. 080989E8 moves the ball
 for 20 ticks, adding signed 0x2CCCC to X and subtracting 0xF5C from
-vertical velocity after each move. At countdown 10, 08098A18 warns
-the intended landing region. An intervening body is not a target.
+vertical velocity after each move. An intervening body is not a target.
+
+At countdown 10, before the next move, 08098A18 calls 080B41DA with
+the **current** panel, a lifetime of 20 and region 2 (flag 1E30 clear).
+Effect 83 is an AI warning. It does not light the floor. 080B4160
+allocates the record and 08025CEC walks the offsets in 08012FEC,
+here (0,0) and (1,0) oriented by side. 08025DD4 folds the registered
+records at 020330B0 into the warning grid at 02039FE0. The side masks
+at 08025DA4 are 80000000 and 40000000, tested by the opposing actor
+at 080255E8. 080B4190 removes the record when the timer goes negative.
+The warning therefore persists after impact.
+
 08098A24 checks for a solid landing two panels forward. A failed
 check spawns effect 15. Otherwise 08098AB8[0] selects region 2
 (landing and one farther panel), 08098A56 draws effect 25 across
