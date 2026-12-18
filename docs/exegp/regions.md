@@ -86,7 +86,21 @@ So the US groups are almost all four words (an element, a name, a description an
 zero), while the JP groups are mostly three. The masters are at JP `0x082A6A18` and US
 `0x0822C35C`.
 
-## 5. The US name encoding
+## 5. Tables that are identical
+
+These tables hold the same bytes in both releases:
+
+| Table | JP | US | Size |
+|---|---|---|---|
+| chip data, 16 bytes x 249 | `0x082A1AE0` | `0x0822740C` | 3984 bytes |
+| chip effect, 20 bytes x 174 | `0x08334380` | `0x0832B6C0` | 3480 bytes |
+| battle background descriptors | `0x081CC4DC` | `0x081731E0` | 620 bytes |
+| battle background maps, 51 words | `0x087566EC` | `0x08741784` | 204 bytes |
+| battle background graphics, 51 words | `0x0875E318` | `0x087493B0` | 204 bytes |
+
+So a reader can take these five tables from either release.
+
+## 6. The US name encoding
 
 The US name strings are not the Japanese 16-bit code list. They use a plain letter map,
 and a control code ends each entry:
@@ -107,7 +121,7 @@ holds 4691 entries that a control code ends. The share of letter codes per 0x100
 is 84 percent at the start, at most 25 percent just before it, 60 percent in the last
 block and 14 percent just after it, which is how the two ends were found.
 
-## 6. What this does not read
+## 7. What this does not read
 
 - **A full table-by-table difference.** Only the anchors above were compared.
 - **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.
