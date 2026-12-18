@@ -99,8 +99,13 @@ These tables hold the same bytes in both releases:
 | battle background graphics, 51 words | `0x0875E318` | `0x087493B0` | 204 bytes |
 | text id map, bytes | `0x082A0DE0` | `0x08226720` | 164 bytes |
 | tile index map | `0x0815F5F8` | `0x08105D70` | 156 bytes |
+| frame state offset list | `0x081C7B9C` | `0x0816E314` | 8848 bytes |
+| object kind table | `0x081CC438` | `0x0817313C` | 68 bytes |
+| 4-byte record table | `0x081CD2A8` | `0x08173FAC` | 4345 bytes |
+| alphabet code list | `0x083B96A4` | `0x083A8D44` | 28 bytes |
+| the 0x0805 asset block | `0x08056844` | `0x08056B3C` | 24973 bytes |
 
-So a reader can take these seven tables from either release. The bytes after the text id
+So a reader can take these twelve tables from either release. The bytes after the text id
 map differ, so the map ends at 164 bytes.
 
 The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address
