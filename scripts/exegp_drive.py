@@ -166,7 +166,7 @@ def build() -> str:
     add("## 7. What this does not read")
     add("")
     add("- **A chip screen.** The drive reached state 4 and no further; no chip list appeared.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("- **What the states mean.** The state handlers were not decoded in this pass.")
     add("")
     return "\n".join(out) + "\n"

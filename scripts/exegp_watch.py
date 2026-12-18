@@ -99,7 +99,7 @@ def build() -> str:
     add("- **The writer of the gate byte.** One stop was caught but the pc was not the store.")
     add("- **Why resume fails.** The stub answers the first `c` and then stops responding; its source was")
     add("  not read.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

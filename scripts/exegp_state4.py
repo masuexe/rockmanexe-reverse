@@ -143,7 +143,7 @@ def build(rom: Rom) -> str:
     add("## 4. What this does not read")
     add("")
     add("- **What state 19 does.** It was reached but not followed.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("- **Other hold counters.** The same `+0x469C` pattern may appear in other states; only state 4")
     add("  was read.")
     add("")

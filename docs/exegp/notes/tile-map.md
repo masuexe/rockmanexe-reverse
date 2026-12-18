@@ -42,6 +42,6 @@ and steps by 16, so it is not that. The digit table remains unfound.
 
 - **What draws from it.** No consumer was read, so whether it serves the HUD, a font or both is an
   inference from the shape and not recorded as fact.
-- **The digit table.** Still unfound.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The digit table.** Found later; see [chips.md](../chips.md).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

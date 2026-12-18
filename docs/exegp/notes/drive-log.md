@@ -71,6 +71,6 @@ each press made the state 5 to state 4 path repeat.
 ## 7. What this does not read
 
 - **A chip screen.** The drive reached state 4 and no further; no chip list appeared.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 - **What the states mean.** The state handlers were not decoded in this pass.
 

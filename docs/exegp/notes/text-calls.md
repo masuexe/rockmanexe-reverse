@@ -44,5 +44,5 @@ selection or toggle display, not a chip record. The chip table is therefore not 
 ## 4. What this does not read
 
 - **Which data supplies the id.** Not traced.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

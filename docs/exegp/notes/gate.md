@@ -58,5 +58,5 @@ So a single write opened the gate once, but hammering it did not advance the sta
 
 - **The writer of the gate byte.** Unidentified, as above.
 - **What the gate means.** The low nibble may be a count, a mode or a set of flags.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

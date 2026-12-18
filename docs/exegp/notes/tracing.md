@@ -57,7 +57,7 @@ Either lets a run start from a state past the opening, which is what a chip scre
 ## 5. What this does not read
 
 - **The chip screen.** It was not reached, so its text ids are unknown.
-- **The chip table.** It remains unfound, and `notes/chip-search.md` records the static exclusions.
+- **The chip table.** Found later; see [chips.md](../chips.md). `notes/chip-search.md` records the static exclusions.
 - **Whether the chip screen even uses the text reader.** It probably does, since every other screen
   traced does, but that is an expectation rather than a measurement.
 

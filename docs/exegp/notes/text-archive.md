@@ -36,5 +36,5 @@ the element and hit-rate labels around them.
 - **Which string belongs to which chip id.** The archive is ordered, but the id column was not
   mapped.
 - **The control codes.** `0x8000` to `0x80FF` are not in the character table.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

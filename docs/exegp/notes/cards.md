@@ -30,5 +30,5 @@ looks like a group only because those are the two groups the values happen to fa
 
 - **What the records are.** Not decoded.
 - **What reads the table.** No reader was found.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

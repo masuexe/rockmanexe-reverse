@@ -218,7 +218,7 @@ def build() -> str:
         "The routine is the counterpart of `0x0800D150`: that one sets the fade state, and this one",
         "clears it, then writes a halfword 0x20 at `0x03002420 + 0x404` when its argument is nonzero.",
         "",        "- **What clears `0x02004F80 + 1`.** `0x0800D1D0` does, by a loop. See section 14.",
-        "- **The chip table.** Still unfound (`notes/chip-search.md`).",
+        "- **The chip table.** Found later; see [chips.md](../chips.md).",
         "",
     ]) + "\n"
 

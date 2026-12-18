@@ -55,4 +55,5 @@ reference to either finds nothing. The search method was wrong, not the observat
 - **What each descriptor loads.** The 38 entries are recorded; the loader that consumes them was not
   followed, so which region holds chips, which navis and which text was not determined.
 - **The 14 code entries.** They are routines the descriptor list names; their bodies were not read.
-- **The chip table.** It is still unfound. This table narrows where it can be, to the four regions above.
+- **The chip table.** Found later; see [chips.md](../chips.md). This table narrows where it can be, to the four regions above.
+

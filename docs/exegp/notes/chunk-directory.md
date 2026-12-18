@@ -29,5 +29,5 @@ The values rise above 0x09000000, so they are not all ROM addresses.
 
 - **What the list is for.** Unknown.
 - **What reads it.** No consumer was found.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

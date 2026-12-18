@@ -52,7 +52,7 @@ from the disassembly held when tested, so the static reading and the live measur
 ## 4. What this does not read
 
 - **What state 19 does.** It was reached but not followed.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 - **Other hold counters.** The same `+0x469C` pattern may appear in other states; only state 4
   was read.
 

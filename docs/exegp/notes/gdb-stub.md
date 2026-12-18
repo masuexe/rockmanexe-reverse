@@ -72,7 +72,7 @@ address that changes rather than an instruction that runs once.
 ## 6. What this does not read
 
 - **The chip screen.** The scene state moved from 1 to 3 with Start; it did not reach a chip list.
-- **The chip table.** It is still unfound. `notes/chip-search.md` records the static exclusions.
+- **The chip table.** Found later; see [chips.md](../chips.md). `notes/chip-search.md` records the static exclusions.
 - **Why the breakpoints do not fire.** The stub answers OK to the packet, so the failure is in the
   stub, not in the client. Its source was not read.
 

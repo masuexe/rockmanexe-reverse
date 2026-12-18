@@ -153,7 +153,7 @@ def build(rom: Rom) -> str:
     add("")
     add("- **The writer of the gate byte.** Unidentified, as above.")
     add("- **What the gate means.** The low nibble may be a count, a mode or a set of flags.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

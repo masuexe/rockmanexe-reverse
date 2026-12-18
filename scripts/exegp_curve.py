@@ -107,7 +107,7 @@ def build(rom: Rom) -> str:
     add("- **What the curve is for.** Its shape fits a fixed-point trig or easing function, but no consumer")
     add("  was read, so that is an inference and not recorded as fact.")
     add("- **The navi HP table.** Still unfound; this table is not it.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

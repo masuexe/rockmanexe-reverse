@@ -45,5 +45,5 @@ waited. The gate was closed, not the drive wrong.
 
 - **What opens the gate.** The byte at `0x02004E44` is written somewhere, but where was not read.
 - **A chip screen.** None appeared; states 1, 3, 4, 5, 6 and 19 were reached.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

@@ -53,5 +53,5 @@ number of voices the player can carry, but that reading was not confirmed agains
 - **Which sound id a battle event uses.** The table says which player carries a song, not which
   song a given action plays. Finding that needs a trace of the play routine.
 - **The song data format.** The pointers are recorded; the sequence format was not decoded.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

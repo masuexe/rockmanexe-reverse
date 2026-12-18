@@ -115,7 +115,7 @@ def build(rom: Rom) -> str:
     add("- **Which string belongs to which chip id.** The archive is ordered, but the id column was not")
     add("  mapped.")
     add("- **The control codes.** `0x8000` to `0x80FF` are not in the character table.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 
