@@ -318,3 +318,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08173180	A89E	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/regions.md	US copy of the battle object vtable at JP 0x081CC47C
 0x082A3EFC	A89J	table	gTextArray49	49 x ptr	verified	docs/exegp/regions.md	49 ascending pointers to attack and SP name strings; entry 0 is ChgShot
 0x08229828	A89E	table	gTextArray49	49 x ptr	verified	docs/exegp/regions.md	US copy of the 49-entry attack and SP name array at JP 0x082A3EFC; entry 0 is ChgShot
+0x0800C250	A89E	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/regions.md	US copy of RemapObjectKind at JP 0x0800C000 (same first 20 bytes)
+0x0800C4B4	A89E	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/regions.md	US copy of BattleObjectFlagTest at JP 0x0800C264 (same first 32 bytes)
+0x0800C964	A89E	fn	InitBattleBackground	r0=obj	verified	docs/exegp/regions.md	US copy of InitBattleBackground at JP 0x0800C714 (same first 32 bytes)
+0x0800CA10	A89E	fn	StepBattleBackground	r0=obj	verified	docs/exegp/regions.md	US copy of StepBattleBackground at JP 0x0800C7C0 (same first 32 bytes)
+0x0800CA98	A89E	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/regions.md	US copy of WriteBattleBgOffsets at JP 0x0800C848 (same first 32 bytes)
+0x0800CB70	A89E	fn	UploadBattleBgFrame	r0=obj, r1=frame	verified	docs/exegp/regions.md	US copy of UploadBattleBgFrame at JP 0x0800C920 (same first 32 bytes)
+0x0800D6E0	A89E	fn	DrawTextId	r0=record, r1=id16, r2=byte	verified	docs/exegp/regions.md	US copy of DrawTextId at JP 0x0800D490 (same first 32 bytes)
+0x0800D800	A89E	fn	FormatText	r0=record, r1=byte, r2=id16	verified	docs/exegp/regions.md	US copy of FormatText at JP 0x0800D5B0 (same first 32 bytes)
+0x08011C90	A89E	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord20 at JP 0x08011A40 (same first 16 bytes)
+0x08011CAC	A89E	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord4 at JP 0x08011A5C (same first 16 bytes)
+0x08011CC4	A89E	fn	GetTopTwoBitsPointer	r0=16-bit value -> word	verified	docs/exegp/regions.md	US copy of GetTopTwoBitsPointer at JP 0x08011A74 (same first 12 bytes)
