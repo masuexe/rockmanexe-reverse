@@ -110,3 +110,45 @@ including the two reserved indices 13 and 14. The first byte is X
 in pixels multiplied by facing. Y stays zero. The second byte is
 height above the actor. For example, MegaMan uses (16, 0), ElecMan
 (17, 6) and Bass (20, 6). 080B6102 calls 08099C10 to place the shield.
+
+### AquaMan's Aqua Shot (action 52)
+
+08023E1E writes 0x0100 to attack +0x0C and sets the element to 2.
+080BDBA6 plays animation 15 for a countdown from 16 through zero,
+then 7 for a countdown from 10 through zero and 0 for 20 through zero.
+On entering 7, 080BDC2A calls 08098AC8 for attack 23 at X + 24 times
+facing and height 12. 080BDC40 spawns effect 23 on the operator.
+The two objects use 10-0F animations 1 and 0 respectively.
+
+08098950 creates a type 4/5 collision with modifier 3, spark 2 and
+no active region. Sound 9E plays at launch. 080989E8 moves the ball
+for 20 ticks, adding signed 0x2CCCC to X and subtracting 0xF5C from
+vertical velocity after each move. At countdown 10, 08098A18 warns
+the intended landing region. An intervening body is not a target.
+08098A24 checks for a solid landing two panels forward. A failed
+check spawns effect 15. Otherwise 08098AB8[0] selects region 2
+(landing and one farther panel), 08098A56 draws effect 25 across
+that region, and sound 9F plays. With flag 1E30 clear, 08098A6E
+substitutes region 1 for the crack call only. 08098AE8 therefore
+calls 0800A3AC on the landing panel alone.
+
+### First sprite parts and volley effects
+
+- 08094038 and 080A8184 call 08002922 for Junk Press and StarMan's
+  falling star. Draw part zero at sprite height. It contains the
+  connecting rod of 10-3A and a 16 × 32 section of 10-40. Metal
+  Blade instead calls 080027D6 at 080A5C38 for a ground shadow.
+- StarMan's descent calls 080A82D4 before every third move, at
+  080A8248. The snapshot uses 10-40, the current animation, the
+  side's flip, shader 00C1 and a lifetime of 12. 080A8202 tests
+  bit 2 of the incremented timer before highlighting the target.
+- Forte 8D uses animation 17 of 08-21 with 10-53. The rightmost
+  body part in frame zero begins at X -6, width 32. In frame one
+  it starts at -7 with the same width. The barrel ends at that
+  boundary. 080C0D38 takes X + 26 times facing, Z + 40, then
+  080150CC jitters both coordinates from one RNG word using mask
+  1F (range -15 through +16 per axis). 080C0D5E spawns effect 6D,
+  sprite 14-05 animation 8. Attack 72 stores the variant in +4,
+  independently of its +8 lifecycle word. Variant 2 indexes both
+  080A2410 and 080A2494. Effect 57 here is sprite 10-54 animation
+  zero, distinct from EXE4's chip sheet.
