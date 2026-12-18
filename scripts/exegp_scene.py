@@ -61,7 +61,7 @@ STATE_NOTES = {
     0: "calls 0x080267AC, clears the record's four counters at +0x10..+0x13, then calls 0x08026518 with 1",
     1: "switches on +0x01: 0 sets it to 1 then calls 0x080265E4; 1 calls 0x080265E4; 2 calls 0x08026518(0x020070F0, 3)",
     2: "branches on +0x01 and calls 0x08004E38",
-    3: "not read",
+    3: "switches on +0x01: 0 sets +1, clears +2/+3/+7 and calls 0x08004E38, 0x08005200, 0x08004DF0 and 0x08026B1C, then clears 0xEDFF of 0x020031E0; 1 calls 0x08004F0C then a 6 entry table 0x080268C4 on +0x02",
     4: "reads 0x02002F50 and branches on +0x01 up to 0x0C",
     5: "not read",
     6: "dispatches on +0x01 through 0x082ADDA4",
