@@ -67,3 +67,21 @@ returns r1 one and takes a separate path.
   beyond the landing panel and reads the six offsets via 08013030.
   Each of the two far columns receives three 1705FF01 hits, modifier 3.
   0800A348 is skipped on already cracked panels.
+
+### Additional projectile checks
+
+- ThunderMan 56 (080BB724) uses animations 4, 3, 0 and 10. The native
+  launch at 080BB83C looks up the selected target for each of three
+  bolts spaced 30 ticks apart. 080A2388 spawns attack 71 with parameter
+  zero, so the bolt does not run through dimming or shatter the panel.
+- StarMan 8B calls 080A8286 with the panel and r4 = 20 hex. Attack A5
+  starts at a horizontal offset of minus 128 times the facing and height
+  160, with sprite 10-40 and sound 1CF. It waits eight ticks then moves
+  four pixels horizontally and descends five per tick. 080A82A8 creates
+  the hit on landing.
+- Guts Machine Gun 46 uses its nonzero variant. 080B9C14 passes the next
+  panel's center at height 28 to 080AA5F6. Attack B6 reads 080AA4AC,
+  sprite 10-15, speed 19, limit two panels. The hammer 44 calls
+  08097EB8 with r4 = 100 hex, then a native hit with modifier 3.
+  08097AF6 selects the one-panel crack routine, waits 30 ticks and
+  uses 08097D4C for the normal operator's rocks.

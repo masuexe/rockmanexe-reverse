@@ -146,3 +146,6 @@ The advice menu runs at `0x0801FA1C` and presents the two advice choices from `0
   variants 0 and 1 (stage boulders), as well as 59 (RockCube).
   The last slot adds one to the message index. This path does not
   test the object's active header bit.
+- For the two boulder slots, archive 08765B18 entries 85 and 86 hex
+  decode to イワ1 and イワ2. The number is tied to the slot even when
+  only one is left.
