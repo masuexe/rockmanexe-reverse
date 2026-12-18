@@ -19,7 +19,7 @@ method-major grouping does not do, so that ordering is what proves the layout.
 | 1 | `0x0800C39C` | `0x0800C3AC` | `0x0800C3B0` | partly read: variant 1 is a no-op (bx lr); variant 0 calls 0x0800C150; variant 2 loops over the halfword at 0x02003670 |
 | 2 | `0x0800C44C` | `0x0800C45C` | `0x0800C460` | partly read: variant 1 is a no-op (bx lr); variant 0 calls 0x0800C150; variant 2 loops over the halfword at 0x02003670 (same shape as method 1, different body) |
 | 3 | `0x0800C4F8` | `0x0800C530` | `0x0800C534` | partly read: variant 1 is a no-op (bx lr); variant 0 reads byte +0x14 and the table 0x0832AB80 via 0x0800BFF8; variant 2 reads 0x02003670 |
-| 4 | `0x0800C598` | `0x0800C628` | `0x0800C66C` | not read |
+| 4 | `0x0800C598` | `0x0800C628` | `0x0800C66C` | partly read: variant 0 like method 3 variant 0 (byte +0x14, table 0x0832AB80); variant 1 increments the byte at +0x34 (bound 0x18); variant 2 writes 0xFFF8 words to r1 |
 | 5 | `0x0800C6A0` | `0x0800C6D8` | `0x0800C6DC` | not read |
 | 6 | `0x0800C714` | `0x0800C7C0` | `0x0800C848` | **the background**: 0x0800C714 setup, 0x0800C7C0 step, 0x0800C848 offset write |
 | 7 | `0x0800C970` | `0x0800C98C` | `0x0800C9A0` | not read |
