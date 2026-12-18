@@ -43,9 +43,9 @@ METHOD_NOTES = {
     2: "partly read: variant 1 is a no-op (bx lr); variant 0 calls 0x0800C150; variant 2 loops over the halfword at 0x02003670 (same shape as method 1, different body)",
     3: "partly read: variant 1 is a no-op (bx lr); variant 0 reads byte +0x14 and the table 0x0832AB80 via 0x0800BFF8; variant 2 reads 0x02003670",
     4: "partly read: variant 0 like method 3 variant 0 (byte +0x14, table 0x0832AB80); variant 1 increments the byte at +0x34 (bound 0x18); variant 2 writes 0xFFF8 words to r1",
-    5: "not read",
+    5: "partly read: variant 0 like method 3 variant 0; variant 1 is a no-op (bx lr); variant 2 reads the byte at 0x02003670 and writes 0xFFF8",
     6: "**the background**: 0x0800C714 setup, 0x0800C7C0 step, 0x0800C848 offset write",
-    7: "not read",
+    7: "same as method 0: the code is identical except the branch targets",
 }
 
 
