@@ -106,8 +106,9 @@ a table read from code would land.
 
 ## 6. What this does not read
 
-- **Which variant an object picks.** The three variants per method are read as a group; how an object's
-  kind chooses one was not traced.
+- **Which variant an object picks.** One call site at 0x0800C1CC reads the remapped kind and
+  indexes the vtable directly (no times-eight arithmetic). How an object picks a variant was
+  not traced.
 - **What each method does.** The roles above are read from each group's first routine and from where the
   background routines sit. The bodies were not followed.
 - **The chip and navi tables.** The vtable gives the object frame; the tables were still not found.
