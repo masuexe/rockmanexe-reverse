@@ -484,6 +484,11 @@ def build(rom: Rom) -> str:
     add("A per-4 KiB profile of the whole ROM shows one block only: from `0x0800B000` to")
     add("`0x0801E000`, 76 KiB, where every 4 KiB step agrees on at least 80 percent of its bytes.")
     add("Over the whole 76 KiB, 75175 of 77824 bytes agree (96.6 percent).")
+    add(""
+    add("No second shift explains the rest. A scan of every 0x1000 step from -0x80000 to +0x80000")
+    add("over `0x08020000` to `0x08080000`, sampling every 16th byte, finds at best -0x1000 with")
+    add("3167 of 24576 samples (12.9 percent). So the code outside the 76 KiB block was rewritten,")
+    add("not moved.")
     add("")
     add("Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,")
     add("`0x08027040`, `0x08027F9C` and `0x08027FE4`, the chip effect dispatcher `0x080309B0` and")
