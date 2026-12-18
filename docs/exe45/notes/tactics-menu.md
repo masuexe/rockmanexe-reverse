@@ -132,3 +132,17 @@ only its first 0x10 bytes and stores the side at +4.
 The advice menu runs at `0x0801FA1C` and presents the two advice choices from `0x08766134[navi*4+5]`
 (`てきを おいかけろ!` / `てきと れつをあわせるな!`), synced via `0x1A2B3C4D`.
 
+
+### Target list and question selection (BR4J)
+
+- 0802004A supplies 0 and 080202EA supplies 1 to 08020B48. 080212C8
+  computes the message number as six times NaviStats +23 plus that
+  argument, in the archive at 0876C944. These prompts vary by operator.
+  There is no random selection in either lookup.
+- 08020B94 iterates three actor pointers and 08020C24 scans eight
+  obstacle pointers at battle state +68. For each non-null entry,
+  08020C5A checks pool byte 93 and looks up kind and parameter in
+  080218F8 (four-byte rows, terminated by FF). This includes 6E
+  variants 0 and 1 (stage boulders), as well as 59 (RockCube).
+  The last slot adds one to the message index. This path does not
+  test the object's active header bit.

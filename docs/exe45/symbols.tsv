@@ -488,3 +488,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08091590	BR4J	fn	SpawnIdleLayer	r5=actor r4=params	verified	docs/exe45/notes/navi-layers.md	Allocate actor 5C and copy alliance
 0x08094A72	BR4J	fn	SpawnWeaponAttachment	r5=actor r4=params r7=link	verified	docs/exe45/notes/navi-layers.md	Spawn attack 2 and link to wearer
 0x080B5C2C	BR4J	fn	RaiseVulcan	r5=actor r7=attack	verified	docs/exe45/notes/navi-layers.md	Select animation group 3 times NaviStats +0x23
+0x080212C8	BR4J	fn	GetOperatorTacticsText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Resolve the question for the active navi and prompt index.
+0x08020C24	BR4J	fn	AppendTacticsObstacles	Thumb	verified	docs/exe45/notes/tactics-menu.md	Scan eight field slots for entries in 080218F8.
+0x08020C5A	BR4J	fn	GetTacticsObstacleText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Look up the object kind and parameter, including stage rocks.
+0x080BD0B8	BR4J	fn	MetalBladeAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Command action 66, throw attack 8F.
+0x080A5E38	BR4J	fn	SpawnMetalBlade	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create a blade using the owner side and launch panel.
+0x08094194	BR4J	fn	SpawnNativeJunkPress	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create the attack 69 row press.
+0x080BF068	BR4J	fn	ShadowShurikenAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 76, variant 1 uses the selected target.
+0x080C0D64	BR4J	fn	ForteBurstAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8F dash and blast.
+0x080C0F5E	BR4J	fn	ForteBurstHits	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Walk the six panels in the two columns ahead.

@@ -17,3 +17,53 @@ The initial timers here run **after** the command charge gate.
 
 The buster gauge table at `0x0802397C` is 2 for navi 0 and 1 for all
 other playable indices. MetalMan's separate routine uses 1 directly.
+
+## Native operator paths
+
+Checked in BR4J, flag 1E30 clear. At 0802810E the dispatcher indexes
+08028140 with the navi index and actual command slot. Guard and the two
+wind commands use 080284A8. The other playable commands, including
+Poltergeist, Barrier and invisibility, use 08028254. The test at 080282AA
+jumps to 08028350 until 08028528 reports ready. This bypasses CannonAim
+but leaves the forward threat check active. A normal return at 080283D4
+with r1 zero and r0 nonzero calls 080284BC to clear both stance bytes.
+The regular busters and Guts Machine Gun return r0 zero. ProtoMan's sword
+returns r1 one and takes a separate path.
+
+- **MetalMan**. Buster command 08023CE8 passes row 16 of the nine-byte
+  table at 080945DC to action 8. Its collision indices are 6 and 5,
+  modifier 0, spark 0A and sprite category FF (no flight image). The
+  muzzle attachment still uses NaviStats +23. Action 66 (080BD0B8) uses
+  animations 4, 3, 7, 16. At 51 remaining of 60 it plays AB and calls
+  080A5E38. Attack 8F uses sprite 0C-09, height 16, collision 7/5,
+  modifier 3. Speed table 080A5DE0 starts at 4 pixels per tick. Paths at
+  080A5E04 depend on row. In the middle it continues straight offscreen.
+  From an edge it reaches the far column, crosses to the opposite edge,
+  then reverses horizontally. Action 68 highlights the next square four
+  times and hits with 15050A01 at 56 remaining, calling 0800A44C on
+  solid panels in native mode.
+- **JunkMan**. Action 6F starts with 4, 3, 7 (40-count hold) then 10
+  with sound 14A. Animation 15 spawns 08094194 in native mode. Attack 69
+  uses sprite 10-3A, positioned 80 pixels ahead. The collision probe
+  starts 48 pixels ahead and advances 10 pixels per update in the same
+  row. It hits once on entering each new panel, 06050A01 with modifier 3.
+  The later shake and A2 occur at 28 remaining of 50.
+- **ShadowMan**. Action 76 variant 1 (080BF068) vanishes with B1 for 15
+  ticks, emerges 48 pixels up with animation 3, switches to animation 16
+  and plays AB. 080BF168 reads the selected target at throw time. One
+  attack 5C (080A0B88) dives to that panel. Both 080A0AFE and 080A0B22
+  request sound 95 on the landing tick. The command passes zero as the
+  parameter governing panel cracking. Recovery uses 20 and 50 counts.
+  Action 20 variant 3 calls 0800D258 with 120 ticks, flag 2 and sound 109.
+- **Forte**. For action 8D the first shot selects the target for 12 of
+  16 draws when it is ahead, otherwise a cardinal neighbor. The second
+  uses the eight surrounding squares (080C0C6C, 080C0CB8, 08010540).
+  Attack 72 variant 2 has a one-count delay, no warning, a solid-panel
+  check, effect 57 (10-54), modifier 1 and sound BB. Action 8F (080C0D64)
+  attaches row 1E animation 32, waits 20 ticks then travels for eight
+  ticks to (4-side,2). Occupancy mask 0F800000 cancels the blast. On
+  success it plays FC, uses animation 15 and effect 59 (08-19 animation
+  35), then returns after a 60-count hold. 080C0F5E starts one square
+  beyond the landing panel and reads the six offsets via 08013030.
+  Each of the two far columns receives three 1705FF01 hits, modifier 3.
+  0800A348 is skipped on already cracked panels.
