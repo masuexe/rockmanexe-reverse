@@ -65,9 +65,28 @@ separators sit at `0x0822BB88`, `0x0822BF70` and `0x0822C358`.
 The US object vtable is at `0x08173180`: 24 distinct Thumb pointers. The kind table it
 follows is the mapped `0x0817313C` (JP `0x081CC438`).
 
-## 4. What this does not read
+## 4. The US name encoding
+
+The US name strings are not the Japanese 16-bit code list. They use a plain letter map,
+and a control code ends each entry:
+
+| Range | Meaning |
+|---|---|
+| `0x01` to `0x09` | the digits 1 to 9 |
+| `0x5E` to `0x77` | `A` to `Z` |
+| `0xEB` to `0x104` | `a` to `z` |
+| `0x8003` to `0x8008` | controls; they end the entry |
+
+So `0x0822BB8C` entry 1 reads `Cannon`, entry 200 reads `MegaMan` and entry 248 reads
+`NormNavX`. The entries are not zero terminated: the control code ends them.
+
+The Japanese archive at `0x08140000` is 0x40000 bytes with 3601 zero-terminated
+strings. The US text sits lower: the dense string region starts near `0x080C0000`.
+Its addresses were not bounded here.
+
+## 5. What this does not read
 
 - **A full table-by-table difference.** Only the anchors above were compared.
-- **The text archive and the character table.** Their US addresses were not mapped.
+- **The US text archive bounds.** The dense region starts near 0x080C0000; its ends were not measured.
 - **The many code blocks that differ.** They were not listed.
 

@@ -53,11 +53,34 @@ US_GROUP3 = 0x0822C35C
 US_GROUP_SEPS = [0x0822BB88, 0x0822BF70, 0x0822C358]
 US_OBJECT_VTABLE = 0x08173180
 
+# The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
+US_UPPER_BASE = 0x5E
+US_LOWER_BASE = 0xEB
+US_DIGIT_BASE = 0x01
+
 
 class Rom:
     def __init__(self):
         self.jp = rom_re.GbaRom(rom_re.resolve_rom("exegp", None, "A89J"))
         self.us = rom_re.GbaRom(rom_re.resolve_rom("exegp", None, "A89E"))
+
+
+def decode_us(data: bytes, at: int) -> str:
+    """Decode a US name string: A to Z at 0x5E, a to z at 0xEB, digits at 0x01, stop at a control."""
+    out = []
+    for k in range(40):
+        v = struct.unpack_from("<H", data, at - BASE + 2 * k)[0]
+        if v >= 0x8000:
+            break
+        if US_DIGIT_BASE <= v <= US_DIGIT_BASE + 8:
+            out.append(chr(ord("1") + v - US_DIGIT_BASE))
+        elif US_UPPER_BASE <= v <= US_UPPER_BASE + 25:
+            out.append(chr(ord("A") + v - US_UPPER_BASE))
+        elif US_LOWER_BASE <= v <= US_LOWER_BASE + 25:
+            out.append(chr(ord("a") + v - US_LOWER_BASE))
+        else:
+            out.append("?")
+    return "".join(out)
 
 
 def check(rom: Rom) -> list[str]:
@@ -102,6 +125,27 @@ def check(rom: Rom) -> list[str]:
     val = [struct.unpack_from("<I", u, US_OBJECT_VTABLE - BASE + 4 * i)[0] for i in range(24)]
     assert len(set(x & ~1 for x in val)) == 24 and all(0x08000000 <= x < 0x08800000 for x in val)
     said.append("The US group array is 0x0822B9DC.. and the US object vtable is 0x08173180 (24 pointers).")
+
+    names = [struct.unpack_from("<I", u, US_GROUP1 - BASE + 4 * i)[0] for i in range(249)]
+    codes = set()
+    for p in names:
+        for k in range(40):
+            v = struct.unpack_from("<H", u, p - BASE + 2 * k)[0]
+            codes.add(v)
+            if v >= 0x8000:
+                break
+    upper = sorted(v for v in codes if US_UPPER_BASE <= v <= US_UPPER_BASE + 25)
+    lower = sorted(v for v in codes if US_LOWER_BASE <= v <= US_LOWER_BASE + 25)
+    digits = sorted(v for v in codes if US_DIGIT_BASE <= v <= US_DIGIT_BASE + 8)
+    ctrl = sorted(v for v in codes if v >= 0x8000)
+    assert len(upper) == 26 and upper[0] == 0x5E and upper[-1] == 0x77, "the US upper case range changed"
+    assert lower and lower[0] == 0xEB, "the US lower case base changed"
+    assert digits == [1, 2, 3, 4, 5, 6, 7, 9], "the US digit set changed: %r" % (digits,)
+    assert ctrl == [0x8003, 0x8004, 0x8005, 0x8006, 0x8007, 0x8008], "the US control set changed"
+    assert decode_us(u, names[1]) == "Cannon", "the US name 1 is not Cannon"
+    assert decode_us(u, names[200]) == "MegaMan", "the US name 200 is not MegaMan"
+    assert decode_us(u, names[248]) == "NormNavX", "the US name 248 is not NormNavX"
+    said.append("The US names use A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01 and 0x8003 to 0x8008 as controls.")
 
     return said
 
@@ -157,10 +201,29 @@ def build(rom: Rom) -> str:
     add("The US object vtable is at `0x08173180`: 24 distinct Thumb pointers. The kind table it")
     add("follows is the mapped `0x0817313C` (JP `0x081CC438`).")
     add("")
-    add("## 4. What this does not read")
+    add("## 4. The US name encoding")
+    add("")
+    add("The US name strings are not the Japanese 16-bit code list. They use a plain letter map,")
+    add("and a control code ends each entry:")
+    add("")
+    add("| Range | Meaning |")
+    add("|---|---|")
+    add("| `0x01` to `0x09` | the digits 1 to 9 |")
+    add("| `0x5E` to `0x77` | `A` to `Z` |")
+    add("| `0xEB` to `0x104` | `a` to `z` |")
+    add("| `0x8003` to `0x8008` | controls; they end the entry |")
+    add("")
+    add("So `0x0822BB8C` entry 1 reads `Cannon`, entry 200 reads `MegaMan` and entry 248 reads")
+    add("`NormNavX`. The entries are not zero terminated: the control code ends them.")
+    add("")
+    add("The Japanese archive at `0x08140000` is 0x40000 bytes with 3601 zero-terminated")
+    add("strings. The US text sits lower: the dense string region starts near `0x080C0000`.")
+    add("Its addresses were not bounded here.")
+    add("")
+    add("## 5. What this does not read")
     add("")
     add("- **A full table-by-table difference.** Only the anchors above were compared.")
-    add("- **The text archive and the character table.** Their US addresses were not mapped.")
+    add("- **The US text archive bounds.** The dense region starts near 0x080C0000; its ends were not measured.")
     add("- **The many code blocks that differ.** They were not listed.")
     add("")
     return "\n".join(out) + "\n"
