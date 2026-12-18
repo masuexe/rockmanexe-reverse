@@ -465,3 +465,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080739B0	BR4J	table	gMysteryDataGroups	u32[52]	verified	docs/exe45/notes/buster-stats.md	Map lists by area group minus 0x80, null gaps and a word 1 terminator
 0x08073D0A	BR4J	fn	LookupMysteryData	r0=flag	verified	docs/exe45/notes/buster-stats.md	Find the record in the current map and filter types 3 and 6 by navi ID
 0x080B5FF4	BR4J	fn	ChargedShotAction	r5=actor	verified	docs/exe45/notes/buster-stats.md	Action 0x24 fires projectile 6 on timer 1 then recovers by distance and rapid
+0x0800C564	BR4J	fn	UpdateChargeLevels	r5=actor	verified	docs/exe45/notes/charge-glow.md	Choose 0, 1 or 3 for both charge counters using 10 ticks and the full thresholds
+0x0800C638	BR4J	fn	TickController3Charge	r5=actor	verified	docs/exe45/notes/charge-glow.md	Advance source 2 outside time freeze with request 0x80 and flag 0x10
+0x0800C6FC	BR4J	fn	EnsureChargeGlow	r5=actor	verified	docs/exe45/notes/charge-glow.md	Spawn effect 5 on a nonzero level with no AIData +0x58 link
+0x0800C71E	BR4J	fn	ResetChargeLevels	r5=actor	verified	docs/exe45/notes/charge-glow.md	Clear both counters and levels and the source byte
+0x08024FE0	BR4J	fn	ResetController3Charge	r5=actor	verified	docs/exe45/notes/charge-glow.md	Reset charge and clear request 0x80
+0x080AB100	BR4J	fn	ChargeGlowEffect	r5=effect	verified	docs/exe45/notes/charge-glow.md	Effect 5 phase dispatch, uses 14-08 for source 2
+0x080AB176	BR4J	fn	UpdateChargeGlow	r5=effect	verified	docs/exe45/notes/charge-glow.md	Follow the owner, play 0x72 on animation 2 and unlink on source loss
+0x080AB220	BR4J	table	gChargeGlowOffsets	23 x (i8,i8)	verified	docs/exe45/notes/charge-glow.md	Horizontal and vertical offsets in pixels indexed by navi number
+0x080AB24E	BR4J	fn	SpawnChargeGlow	r5=actor r7=link	verified	docs/exe45/notes/charge-glow.md	Allocate effect 5 with owner, link and side

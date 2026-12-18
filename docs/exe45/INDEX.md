@@ -73,6 +73,7 @@ Target ROM:
 29. **Controller-3 battle loop, inputs & idle**: [notes/controller3-battle.md](notes/controller3-battle.md) (`Controller3Idle` `0x080B87A4`, `gController3Behaviours` `0x080B8838`, L/R/A/B/SELECT/D-pad bindings, shuffle countdown, PA mode `+0x50`, and per-navi attack tables `0x08023814`)
     - [Playable navi HP](notes/navi-hp.md) covers HP growth and limits by navi.
     - [Weapon action phases](notes/navi-weapon-actions.md) covers move timings after charging.
+    - [Controller-3 charge glow](notes/charge-glow.md) covers the two thresholds, sounds and per-navi position.
 30. **Controller-3 navi attacks, stats & assets**: [notes/controller3-navis.md](notes/controller3-navis.md) (generated:
     the three attack tables `0x08023820`/`0x0802387C`/`0x080238D8`, all 36 distinct routines decoded with their
     action, attack block, damage, gauge, chip-use mark and returns; the R/L slot loadout from NaviStats
