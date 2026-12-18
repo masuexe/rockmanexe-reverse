@@ -136,10 +136,9 @@ block and 14 percent just after it, which is how the two ends were found.
 
 - **A full table-by-table difference.** Only the anchors above were compared.
 - **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.
-- **The US text pointer groups.** A 49-entry pointer array at 0x08229828 points into the region
-  (first target 0x080E9C10, which reads ChgShot; last 0x080E9F46). It is not the name array:
-  the 249-name array at 0x0822BB8C covers 0x080EA48C to 0x080EB498 and holds none of these.
-  Its JP counterpart is 0x082A3EFC: both hold 49 ascending pointers, and entry 0 reads
-  ChgShot in both. The names are attack and SP names.
-- **The many code blocks that differ.** They were not listed.
+- **What the card records hold.** The tables are located and their differing fields are
+  mapped; the field meanings are not decoded.
+- **The many code blocks that differ.** They were not listed. The text renderer at
+  0x0800DE18 and its table 0x082A8344 are not in a byte-identical block, so a direct
+  address map for them was not made.
 
