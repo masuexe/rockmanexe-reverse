@@ -207,7 +207,8 @@ def build(rom: Rom) -> str:
     add("")
     add("- **What each text says.** The ids are recorded; the strings behind them were not read.")
     add("- **Which object carries this table.** The readers take a record and read its +0x10, but which")
-    add("  structure that record belongs to was not traced.")
+    add("  structure that record belongs to was not traced. 0x0801B6B0 has no BL caller and no")
+    add("  pointer literal; 0x0801B6CC has one caller, 0x0801B6B8, inside 0x0801B6B0.")
     add("- **The chip effect table.** This is not it. The chip effect dispatch is in notes/chip-effects.md.")
     return "\n".join(out) + "\n"
 
