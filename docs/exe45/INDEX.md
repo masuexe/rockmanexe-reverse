@@ -74,6 +74,7 @@ Target ROM:
     - [Playable navi HP](notes/navi-hp.md) covers HP growth and limits by navi.
     - [Weapon action phases](notes/navi-weapon-actions.md) covers move timings after charging.
     - [Controller-3 charge glow](notes/charge-glow.md) covers the two thresholds, sounds and per-navi position.
+    - [Playable navi layers](notes/navi-layers.md) covers Forte’s cape, FireMan’s flame and KnightMan’s spiked ball.
 30. **Controller-3 navi attacks, stats & assets**: [notes/controller3-navis.md](notes/controller3-navis.md) (generated:
     the three attack tables `0x08023820`/`0x0802387C`/`0x080238D8`, all 36 distinct routines decoded with their
     action, attack block, damage, gauge, chip-use mark and returns; the R/L slot loadout from NaviStats

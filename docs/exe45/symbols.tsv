@@ -474,3 +474,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AB176	BR4J	fn	UpdateChargeGlow	r5=effect	verified	docs/exe45/notes/charge-glow.md	Follow the owner, play 0x72 on animation 2 and unlink on source loss
 0x080AB220	BR4J	table	gChargeGlowOffsets	23 x (i8,i8)	verified	docs/exe45/notes/charge-glow.md	Horizontal and vertical offsets in pixels indexed by navi number
 0x080AB24E	BR4J	fn	SpawnChargeGlow	r5=actor r7=link	verified	docs/exe45/notes/charge-glow.md	Allocate effect 5 with owner, link and side
+0x0800E920	BR4J	fn	InitPlayableNaviLayers	r5=actor	verified	docs/exe45/notes/navi-layers.md	Dispatch by NaviStats +0x23 after the base sprite is set
+0x0800E938	BR4J	table	gPlayableNaviLayerHooks	23 x ptr	verified	docs/exe45/notes/navi-layers.md	Actor-specific layer setup, distinct from the stat init hooks
+0x0800EB18	BR4J	fn	InitForteCape	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn 10-53 and store it at actor +0x60
+0x0800F010	BR4J	table	gPlayableNaviLayerCleanup	23 x ptr	verified	docs/exe45/notes/navi-layers.md	Layer teardown when flag 0x1E30 is clear
+0x0809093C	BR4J	fn	InitActor57	r5=layer	verified	docs/exe45/notes/navi-layers.md	Load sprite pair and owner palette, add +7 to owner animation
+0x080909C6	BR4J	fn	UpdateActor57	r5=layer	verified	docs/exe45/notes/navi-layers.md	Copy owner shading even on the paused branch
+0x08090BA2	BR4J	fn	SpawnActor57	r5=owner r4=params	verified	docs/exe45/notes/navi-layers.md	Attach layer to owner at +0x4C and copy alliance
+0x08090BC2	BR4J	fn	EndActor57	r0=layer	verified	docs/exe45/notes/navi-layers.md	Set lifecycle to 8
