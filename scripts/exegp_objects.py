@@ -240,6 +240,12 @@ def build(rom: Rom) -> str:
     add("values are 0, 1, 2, 3, 4, 5, 0 and 0, which looks like six real kinds and two aliases.")
     add("")
 
+    add("One call site shows the kind in use. At 0x0800C1CC the code reads the signed kind byte at")
+    add("0x081CC438 + the kind (through 0x0800BFF8), shifts it left by two, and reads the vtable")
+    add("word at 0x081CC47C + value * 4. It then calls 0x0804D9E0 with the record and that word.")
+    add("There is no times-eight variant arithmetic in this site, so this site picks a vtable")
+    add("entry directly from the remapped kind.")
+    add("")
     add("## 4. The object state")
     add("")
     add("`0x02003670` is the battle object's state record. `0x0800C264` reads a byte at `0x02003670 + 0x11AE`")
