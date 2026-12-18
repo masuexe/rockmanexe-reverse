@@ -82,6 +82,9 @@ BG_POINTERS = 51
 # The card table maps to a wrong block in the US ROM: only the first 4 bytes are equal.
 JP_CARDS = 0x081EEA1A
 US_CARDS_BAD = 0x08486A5C
+US_CARDS = 0x08195E9E
+CARD_RECORDS = 148
+CARD_STRIDE = 0x20
 
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
 US_UPPER_BASE = 0x5E
@@ -248,6 +251,17 @@ def check(rom: Rom) -> list[str]:
     assert run == 4, "the US card mapping equal run changed: %d" % run
     said.append("The 0x081EEA1A to 0x08486A5C card mapping is wrong: only 4 bytes are equal.")
 
+    # The real US card table: the shift at 0x081EE9A0 is -0x58B7C.
+    assert US_CARDS == JP_CARDS - 0x58B7C, "the US card table shift changed"
+    for r0 in range(CARD_RECORDS):
+        jo = JP_CARDS - BASE + r0 * CARD_STRIDE
+        uo = US_CARDS - BASE + r0 * CARD_STRIDE
+        assert j[jo:jo + 4] == u[uo:uo + 4], "card record %d head differs" % r0
+        assert j[jo + 4:jo + 6] != b"\x00\x00" or u[uo + 4:uo + 6] != b"\x00\x00"
+    assert j[JP_CARDS - BASE + 0x0A:JP_CARDS - BASE + 0x0C] == bytes([0x6C, 0x0D])
+    assert j[JP_CARDS - BASE + 0x0E:JP_CARDS - BASE + 0x10] == bytes([0x0A, 0x00])
+    said.append("The US card table is at 0x08195E9E: the same 148 records of 0x20 bytes, shifted.")
+
     return said
 
 
@@ -339,7 +353,10 @@ def build(rom: Rom) -> str:
     add("")
     add("The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address")
     add("`0x08486A5C`: only the first 4 bytes are equal and the US records are mostly zero. That")
-    add("mapping is wrong, so the US card table was not located.")
+    add("mapping is wrong. The real US card table is at `0x08195E9E`, a shift of -0x58B7C from")
+    add("the JP address: the same 148 records of 0x20 bytes, and all 148 share the first 4")
+    add("bytes. The JP records keep more fields (for example +0x0C reads 0x0D6C in record 0)")
+    add("where the US records hold zero from +0x0E on.")
     add("")
     add("## 6. The US name encoding")
     add("")
