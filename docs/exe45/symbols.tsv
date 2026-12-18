@@ -409,3 +409,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800A85C	BR4J	func	gPanelTestNoZero	r0 r1 r2 r3	verified	docs/exe45/notes/chip-use.md	The same two comparisons as 0x0800A708 but it does not reject a word of 0 first
 0x08001392	BR4J	func	gRandomPick	none	verified	docs/exe45/notes/chip-use.md	Chooses one of the collected cells
 0x08007E7C	BR4J	func	gFlagBit04Read	none	verified	docs/exe45/notes/chip-use.md	Returns bit 0x04 of 0x08007FC0
+0x0802359C	BR4J	fn	gCommandNothing	r0 -> 0	verified	docs/exe45/navis.md	The "nothing" command routine: returns 0
+0x080235A0	BR4J	fn	gCommandBuster	r0 -> 2	verified	docs/exe45/navis.md	The buster command routine: returns 2
+0x080235E0	BR4J	fn	gCommandGuard	r0 -> 1	verified	docs/exe45/navis.md	Guard: returns 1; +0x03 0x3, +0x0C 0x23C
+0x08023994	BR4J	fn	gCommandGuardL	r0 -> 1	verified	docs/exe45/notes/controller3-battle.md	Slot 1 Guard (L): action 0x25, damage 0, gauge -0x0B00
+0x08023934	BR4J	fn	gCommandEmpty	r0 -> 0	verified	docs/exe45/notes/controller3-navis.md	The empty routine that navis 13 and 14 use for both slots
