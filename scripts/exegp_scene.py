@@ -63,7 +63,7 @@ STATE_NOTES = {
     2: "branches on +0x01 and calls 0x08004E38",
     3: "switches on +0x01: 0 sets +1, clears +2/+3/+7 and calls 0x08004E38, 0x08005200, 0x08004DF0 and 0x08026B1C, then clears 0xEDFF of 0x020031E0; 1 calls 0x08004F0C then a 6 entry table 0x080268C4 on +0x02",
     4: "reads 0x02002F50 and branches on +0x01 up to 0x0C",
-    5: "not read",
+    5: "switches on +0x01: 0 sets +1, clears +2/+3, calls 0x08004E38, 0x08005200, 0x08004DF0(2) and 0x0802730C, clears 0xEDFF of 0x020031E0; 1 calls 0x08004F0C then dispatches on +0x02 through 0x082A7F10 and subtracts 4 from 0x020031F4; 2 calls 0x08026518(0x020070F0, 4)",
     6: "dispatches on +0x01 through 0x082ADDA4",
     7: "reads 0x02002F50 and branches on +0x01",
     8: "dispatches on +0x01 through 0x082A8218",
