@@ -49,6 +49,9 @@ at +4) and branches on the button bits. It also reads the byte at +2 (0 to 6), t
 at +0xB, and the halfword at +0x14, which it compares to 0x1000. At the head it tests the
 mask 0x88 of the byte at +6, and it uses the masks 0x0F and 0xF0.
 
+The button mask 0x02002F50 has 78 dword literals; 40 of them are in the battle code range
+0x0802F000 to 0x0804A000.
+
 State 4 (0x0802D439) is a 5 step sub sequence on the byte at +1, with the sub handlers
 0x0802D464, 0x0802D46A, 0x0802D498, 0x0802D4A6 and 0x0802D4BC. Each step either
 increments the byte at +1 or tests bit 0x08 of the byte at +6, and each returns when

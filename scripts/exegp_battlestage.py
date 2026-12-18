@@ -94,6 +94,13 @@ def check(rom):
     )
 
     assert rom.u32(0x08028B2C) == 0x02002F50, "the state 3 button mask literal moved"
+    pat3 = struct.pack("<I", 0x02002F50)
+    n3 = 0
+    k = rom.data.find(pat3)
+    while k >= 0:
+        n3 += 1
+        k = rom.data.find(pat3, k + 1)
+    assert n3 == 78, "the button mask literal count changed: %d" % n3
     said.append("State 3 reads the button mask literal at 0x08028B2C.")
     return said
 
@@ -150,6 +157,9 @@ def build():
         "at +4) and branches on the button bits. It also reads the byte at +2 (0 to 6), the byte",
         "at +0xB, and the halfword at +0x14, which it compares to 0x1000. At the head it tests the",
         "mask 0x88 of the byte at +6, and it uses the masks 0x0F and 0xF0.",
+        "",
+        "The button mask 0x02002F50 has 78 dword literals; 40 of them are in the battle code range",
+        "0x0802F000 to 0x0804A000.",
         "",
         "State 4 (0x0802D439) is a 5 step sub sequence on the byte at +1, with the sub handlers",
         "0x0802D464, 0x0802D46A, 0x0802D498, 0x0802D4A6 and 0x0802D4BC. Each step either",
