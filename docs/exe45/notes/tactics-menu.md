@@ -149,3 +149,17 @@ The advice menu runs at `0x0801FA1C` and presents the two advice choices from `0
 - For the two boulder slots, archive 08765B18 entries 85 and 86 hex
   decode to イワ1 and イワ2. The number is tied to the slot even when
   only one is left.
+
+### Collection script counterparts
+
+The EXE5 Collection message pair at 08751108 (exe5) or 08752578 (exe5k)
+(zero-based map entry 314) has the target and distance prompts,
+indices 6 × EXE5 operator + 0 and + 1. Compare the Japanese text
+before choosing a translation. Operator order and some questions
+differ from BR4J. Both EXE5 versions have this message group.
+For the opponent changing tactics, EXE4 Blue Moon map entry 22,
+indices 4 + 4 × operator, matches the first 13 BR4J operators.
+This includes AquaMan at 48, with his weapon choice at 50.
+EXE5 also has opponent prompts in group 21, indices 4 through 16.
+The Collection's simplified Chinese lines can be paired by message
+index, preserving line breaks even when Japanese wraps elsewhere.
