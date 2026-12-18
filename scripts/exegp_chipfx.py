@@ -121,6 +121,11 @@ def check(rom):
         "0xFE, a clear sentinel. No site was found that writes a value from the chip data "
         "+0x0E getter, so the link from the chip field to this byte is not shown."
     )
+    said.append(
+        "The two writers that do not write 0xFE are 0x08029278 (writes 0xFF) and 0x0802D608, "
+        "inside the multi argument setter 0x0802D4F8 (251 callers), which stores a stack "
+        "argument (sp+0x48) at +0x1B2. So the value comes from that caller's argument."
+    )
 
     # Of the 94 sites, only the dispatcher reads the byte.
     reads = 0
