@@ -59,7 +59,9 @@ The US address is the same place in the block.
 | description master (249) | `0x082A6A18` | `0x0822C35C` | same group |
 
 The US name pointer array starts at `0x0822B9C0` (group 0: 115 entries; the JP one has 109
-at `0x082A6094`). Group 1
+at `0x082A6094`). The US group 0 holds 27 `GST` placeholders and ends with the names
+`LAN`, `MAYL`, `DEX`, `CHAU`, `KAI` and `MARY`. A zero word follows each group 0.
+Group 1
 (names) starts at `0x0822BB8C`, group 2 at `0x0822BF74`, group 3 at `0x0822C35C`. Zero
 separators sit at `0x0822BB88`, `0x0822BF70` and `0x0822C358`.
 
