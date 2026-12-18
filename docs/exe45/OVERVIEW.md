@@ -60,7 +60,7 @@ points that remain open. It does not repeat the detail of the linked notes.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the 50 check scripts reported 322 assertions in all.
+the check scripts reported 331 assertions in all.
 
 ## 5. Size
 

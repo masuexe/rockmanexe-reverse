@@ -291,3 +291,28 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080264A5	A89J	data	gSceneEntryWord	none	verified	docs/exegp/notes/tasks.md	The word handed to 0x08000E80 at the end of the scene tick
 0x0804D82C	A89J	func	gMemCopyHelper	none	verified	docs/exegp/rom-map.md	The copy helper for 0x08055844 to 0x06007800 and 0x0804E024 to 0x03002420
 0x0804E024	A89J	data	gIwramTemplate	8 bytes	verified	docs/exegp/rom-map.md	8 bytes copied to IWRAM 0x03002420
+0x08105D70	A89E	table	gTileIndexMap	13 x 12 bytes	verified	docs/exegp/regions.md	US copy of gTileIndexMap at JP 0x0815F5F8
+0x08106514	A89E	data	gRegionB	(resource)	verified	docs/exegp/regions.md	US copy of gRegionB at JP 0x08160000
+0x08106D7C	A89E	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/regions.md	US copy of M4APlayerTable at JP 0x08160604
+0x0816E314	A89E	table	gFrameStateOffsets	u16 list	verified	docs/exegp/regions.md	US copy of gFrameStateOffsets at JP 0x081C7B9C
+0x0817313C	A89E	table	gBattleObjectKindTable	s8 per kind	verified	docs/exegp/regions.md	US copy of gBattleObjectKindTable at JP 0x081CC438
+0x081731E0	A89E	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/regions.md	US copy of BattleBgDescriptors at JP 0x081CC4DC
+0x08173FAC	A89E	table	gRecords4	4-byte records	verified	docs/exegp/regions.md	US copy of gRecords4 at JP 0x081CD2A8
+0x08186D04	A89E	data	gRegionD	(resource)	verified	docs/exegp/regions.md	US copy of gRegionD at JP 0x081E0000
+0x08226720	A89E	table	gTextIdMap	bytes	verified	docs/exegp/regions.md	US copy of gTextIdMap at JP 0x082A0DE0
+0x087264E4	A89E	table	gTextListBand2Eleven	11 x ptr	verified	docs/exegp/regions.md	US copy of gTextListBand2Eleven at JP 0x0873AB98
+0x08741784	A89E	table	BattleBgMaps	u32[51]	verified	docs/exegp/regions.md	US copy of BattleBgMaps at JP 0x087566EC
+0x087493B0	A89E	table	BattleBgGraphics	u32[51]	verified	docs/exegp/regions.md	US copy of BattleBgGraphics at JP 0x0875E318
+0x0822740C	A89E	table	gChipData	249 x 16B	verified	docs/exegp/regions.md	US copy of gChipData at JP 0x082A1AE0
+0x082298F0	A89E	table	gChipRecordTable	249 x 20B	verified	docs/exegp/regions.md	US copy of gChipRecordTable at JP 0x082A3FC4
+0x0832B6C0	A89E	table	gChipEffectTable	174 x 20B	verified	docs/exegp/regions.md	US copy of gChipEffectTable at JP 0x08334380
+0x08486A5C	A89E	table	gCardsTable	148 records	verified	docs/exegp/regions.md	US copy of gCardsTable at JP 0x081EEA1A
+0x08056B3C	A89E	data	gAssetBlockStart	-	verified	docs/exegp/regions.md	US copy of gAssetBlockStart at JP 0x08056844
+0x0832C458	A89E	table	gChipEffectTableEnd	-	verified	docs/exegp/regions.md	US copy of gChipEffectTableEnd at JP 0x08335118
+0x083A8D44	A89E	table	gAlphabetTable	-	verified	docs/exegp/regions.md	US copy of gAlphabetTable at JP 0x083B96A4
+0x08444B70	A89E	table	gTextGroup2Table	none	verified	docs/exegp/regions.md	US copy of gTextGroup2Table at JP 0x08457644
+0x080F1D38	A89E	data	gTaskStateTrailingWord2	none	verified	docs/exegp/regions.md	US copy of gTaskStateTrailingWord2 at JP 0x0814DBA4
+0x0822B9DC	A89E	table	gNamePointerArray	609 x ptr	verified	docs/exegp/regions.md	US copy of the 609-word name pointer group array at JP 0x082A6094; 108/249/249 groups
+0x0822BB8C	A89E	table	gChipNamePointer	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip and navi name pointer array at JP 0x082A6248
+0x0822C35C	A89E	table	gChipDescMaster	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip description master at JP 0x082A6A18
+0x08173180	A89E	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/regions.md	US copy of the battle object vtable at JP 0x081CC47C

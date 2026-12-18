@@ -53,7 +53,7 @@ that did not succeed, so the same search is not repeated.
 
 | Point | Where recorded |
 |---|---|
-| No region difference between the JP and US ROM was measured | [status.md](status.md) |
+| The JP/US comparison is only started (see regions.md) | [regions.md](regions.md) |
 | The chip data fields other than +4 have no name | [notes/chip-data.md](notes/chip-data.md) |
 | No separate navi data table was found | [status.md](status.md) |
 | The turn structure and the three path choices were not read | [status.md](status.md) |
@@ -75,12 +75,12 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the 50 check scripts reported 322 assertions in all.
+the check scripts reported 331 assertions in all.
 ## 5. Size
 
 | Item | Count |
 |---|---|
 | Top level pages | 8 |
 | Notes | 48 |
-| Check scripts | 50 |
-| Symbol rows | 292 |
+| Check scripts | 51 |
+| Symbol rows | 317 |

@@ -51,9 +51,9 @@ ROM_CANDIDATES = {
     ("exe6", "BR6J"): ["exe6f.gba"],
     ("exe6", "BR5J"): ["exe6g.gba", "exe6.gba"],
     ("exe6f", None): ["exe6f.gba", "bn6f.gba"],
-    ("exegp", None): ["exegp.gba", "exegp_e.gba"],
+    ("exegp", None): ["exegp.gba", "exegp_e.gba", "bnbcc.gba"],
     ("exegp", "A89J"): ["exegp.gba"],
-    ("exegp", "A89E"): ["exegp_e.gba"],
+    ("exegp", "A89E"): ["exegp_e.gba", "bnbcc.gba"],
 }
 
 # Known IWRAM code copy overlays: rom_code -> (iwram_dst, rom_src, length)
