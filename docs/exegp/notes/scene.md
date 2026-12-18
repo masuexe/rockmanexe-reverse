@@ -11,7 +11,7 @@ records the whole hierarchy. `docs/exegp/notes/tasks.md` covers the task system 
 | State | Routine | Sub-table | Routines / records | What it does |
 |---|---|---|---|---|
 | 0 | `0x0802655C` | - | - | calls 0x080267AC, clears the record's four counters at +0x10..+0x13, then calls 0x08026518 with 1 |
-| 1 | `0x08026524` | - | - | not read |
+| 1 | `0x08026524` | - | - | switches on +0x01: 0 sets it to 1 then calls 0x080265E4; 1 calls 0x080265E4; 2 calls 0x08026518(0x020070F0, 3) |
 | 2 | `0x080267E8` | - | - | branches on +0x01 and calls 0x08004E38 |
 | 3 | `0x08026864` | - | - | not read |
 | 4 | `0x08026DFC` | - | - | reads 0x02002F50 and branches on +0x01 up to 0x0C |

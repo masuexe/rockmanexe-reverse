@@ -59,7 +59,7 @@ SUB_TABLE_ROUTINES = {6: 3, 8: 5, 12: 14, 13: 13, 14: 13, 15: 13, 16: 5, 17: 13,
 # What each state reads. Only the fields a state touches are listed; the behaviour is not named.
 STATE_NOTES = {
     0: "calls 0x080267AC, clears the record's four counters at +0x10..+0x13, then calls 0x08026518 with 1",
-    1: "not read",
+    1: "switches on +0x01: 0 sets it to 1 then calls 0x080265E4; 1 calls 0x080265E4; 2 calls 0x08026518(0x020070F0, 3)",
     2: "branches on +0x01 and calls 0x08004E38",
     3: "not read",
     4: "reads 0x02002F50 and branches on +0x01 up to 0x0C",
