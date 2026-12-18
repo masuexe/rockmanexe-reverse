@@ -253,17 +253,23 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080BADBC	A6BE	fn	Actor_BeastMan	r5=obj	verified	docs/exe3/chips.md	`sub=13`, `eff=0x0A`, `param=0`; Dim `0x080F9391` -> Spawn `0x080BB0AA` -> Actor `0x10` `0x080BADBD`; `BeastClaw` `0x21` `0x080D9625` (table `0x080D96FC`, hitbox `0x080D9900`, `r4=
 0x080BC240	A6BE	fn	Actor_BubblMan	r5=obj	verified	docs/exe3/chips.md	`sub=18`, `eff=0x0E`, `param=0`; Dim `0x080F96B5` -> Spawn `0x080BC58E` -> Actor `0x14` `0x080BC241`; Shot count `0x080BC3EE` (`0+6=6` shots); `BubblShot` `0x28` `0x080DACBD` (`vx=
 0x080BC3EE	A6BE	fn	Actor_BubblMan	r5=obj	verified	docs/exe3/chips.md	BubblMan V1-V5 actor: fixed tier+6 (6..10) straight bubbles, NO low-HP bonus
+0x080BCA08	A6BE	fn	MettaurSummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Show helmet at Z 140 and cue the falling sound
+0x080BCA36	A6BE	fn	MettaurSummonDrop	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Accelerate downward by 0.25 px per tick and shake on landing
 0x080BCB30	A6BE	fn	MettaurStartSelection	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Start 300-tick selection with 4-tick redraw interval
 0x080BE2C0	A6BE	fn	Actor_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
 0x080BEEE0	A6BE	fn	Actor_Rush	r5=obj	verified	docs/exe3/notes/supports.md	Pool 1 0x1F, sprite 0c-25 (anim 0=34t, 1=60t bark, 2=22t bite, 3=8t dig loop), SFX 0x93 appear & 0x111 every 8t, SimpleFx[0x04] dust (14-09 anim 2), CollisionMaskTable[0x16] (0x8000009D/0x4000009D), status_base=0x12 (190t paralysis)
 0x080BF14C	A6BE	fn	Actor_Beat	r5=obj	verified	docs/exe3/notes/supports.md	Pool 1 0x20, sprite 0c-28 (anim 2 snatch = 8t), SFX 0xBD swoop & 0x10B snatch, START_DX=240px, START_DZ=112px, swoop 20t, bounce 6t, hold 75t, fly-off 40t
 0x080BF390	A6BE	fn	Actor_Tango	r5=obj	verified	docs/exe3/notes/supports.md	Pool 1 0x21, sprite 0c-26, spawns at (own.x - facing*17px, own.y, z=260px), drops 40t (4px/t) to 100px, anim 1 (10t), wait 30t, anim 2 (10t), throws AttackObj[0x41] with SFX 0x77, waits heal + 40t, anim 3 (4t), anim 4 (57t), rises 10t (16px/t)
+0x080BF65C	A6BE	fn	BunnySummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Spawn SimpleFx 7 at Z 16 before revealing Bunny
+0x080BF9C0	A6BE	fn	SpikeySummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Spawn SimpleFx 5 at Z 32 before revealing Spikey
+0x080C0278	A6BE	fn	SwordySummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Fade Swordy in over 16 ticks
 0x080C04E4	A6BE	table	SwordySummonHits	4x8	verified	docs/exe3/notes/virus-breeder.md	Tier-dependent slash descriptors and elements
 0x080C0E60	A6BE	fn	Actor_DesrtMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FA974` (sub 28, eff `0x1F`, p=0) -> Actor `0x28` `0x080C0E60` -> Atk `0x4B` `0x080DF428`. Spr: `08-03` (Navi anim 3/0-2/1, Fists anim 9/10->6/7, shadow ON). SFX: `0x11B`,
 0x080C1830	A6BE	fn	Instrument_ApplyEffect	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Fanfare sets per-frame battle flag 0x1C+side; Discord/Timpani use CMT[0x0C] invis+thrown-pierce with elem=5
 0x080C2388	A6BE	fn	Actor_PlantMan	r5=obj	verified	docs/exe3/chips.md	`sub=33`, `eff=0x27`, `param=0`; Dim `0x080FB2C5` -> Spawn `0x080C25F4` -> Actor `0x2E` `0x080C2389`; Vines `0x080C2610` (`EffectObj 0x17` `0x080EF804`), Aura `EffectObj 0x15` `0x0
 0x080C4F00	A6BE	fn	Actor_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
 0x080C6038	A6BE	fn	Actor_FlamMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB550` (sub 43, eff `0x2A`, p=0) -> Actor `0x3B` `0x080C6038` -> Atk `0x6A` `0x080E344C`, Eff `0x1D`/`0x1E` `0x080EFE00`/`0x080EFF20`. Spr: `08-05` (anim 0/3/4/6/5 + 7,21
+0x080C6DB0	A6BE	fn	MushySummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Start animation 1 and spawn SimpleFx 7 at Z 10
 0x080C6FE0	A6BE	table	Mushy_SweepOffsets	i8[7][2]	verified	docs/exe3/notes/standard-chips-audit-findings.md	Clockwise 7-panel spore sweep around Mushy skipping (-1,0), read in reverse index 6..0
 0x080C7E6C	A6BE	fn	Actor_Magnum	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Actor 0x40 Magnum1-3: 3x reticle 10-41, 30t post-lock pause, Effect #5 puff, CMT[0x18] thrown Fire, BreakEmptyPanel
 0x080C8304	A6BE	fn	Actor_KingMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
@@ -273,11 +279,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080CA528	A6BE	fn	Punk_MoveDispatch	r5=obj	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk 5-move priority dispatch reading WrstBand ([r5+0xD]), back-center ([r5+0xE]), full-charge snapshot ([r5+0xF]), and Cmd1/Cmd2
 0x080CA590	A3XE	fn	Punk_PollCommand1	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Command 1 (B -> Back within 48t with same-frame fallthrough)
 0x080CA5C2	A3XE	fn	Punk_PollCommand2	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	Punk Command 2 (exclusive held Down -> Forward -> Down -> Forward within 48t)
+0x080CB788	A6BE	fn	MomograSummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Show mound and initialize 12-tick counter
+0x080CBA1C	A6BE	fn	JellySummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Fade Jelly in over 16 ticks
 0x080CBC80	A6BE	fn	VirusBuildTierCycle	r0=family,r1=side,r2=out	verified	docs/exe3/notes/virus-breeder.md	Ascending captured tier list for Swordy, Jelly, KillrEye and Scuttlst
+0x080CC494	A6BE	fn	KillrEyeSummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Fade KillrEye in over 16 ticks
 0x080CC6C4	A6BE	table	KillrEyeSummonBeam	4xu32	verified	docs/exe3/notes/virus-breeder.md	Beam animation and status selectors for four tiers
 0x080CC7F0	A6BE	fn	Actor_MistMan	r5=obj	verified	docs/exe3/chips.md	`sub=54`, `eff=0x3D`, `param=0`; Dim `0x080FCEC9` -> Spawn `0x080CCA00` -> Actor `0x4E` `0x080CC7F1`; Ghost spawner `0x080CCA1C` -> `MistGhost` `0x85` `0x080E7ABD`; Hitbox `0x080E7
 0x080CDDC0	A6BE	fn	Actor_BowlMan	r5=obj	verified	docs/exe3/chips.md	`sub=59`, `eff=0x40`, `param=0`; Dim `0x080FD221` -> Spawn `0x080CE000` -> Actor `0x52` `0x080CDDC1`; Pin loop `0x080CE01C` -> `BowlPin` `0x8A` `0x080E85F5` -> `FlyingPin` `0x89` `
 0x080CF79E	A6BE	fn	DoubleHero_SpawnHit	r5=obj	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	DeuxHero and 2xHero use dimmed slash row 0x2B with spark disabled
+0x080D0038	A6BE	fn	ScuttlstSummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Fade Scuttlst in with OBJ mosaic
 0x080D01B4	A6BE	table	ScuttlstAttackDispatch	6xptr	verified	docs/exe3/notes/virus-breeder.md	Beam, fire, ice block, lightning, vines, beam
 0x080D04E0	A6BE	table	Scuttlst_PaletteTable	u8[6]	verified	docs/exe3/notes/standard-chips-audit-findings.md	Scuttlst tier palettes {4,0,1,2,3,5}; Tier 0 Null Scuttler uses palette 4
 0x080D18F0	A6BE	fn	Actor_ProtoMan	r5=obj	verified	docs/exe3/chips.md	`sub=64`, `eff=0x44`, `param=0`; Dim `0x080FD621` -> Spawn `0x080D1D28` -> Actor `0x5A` `0x080D18F1`; Target PvE `0x080D1BEC` / PvP `0x080D1CA4`; Hitbox `0x080D1B28` (`r4=0x2B2CFE0
