@@ -79,6 +79,10 @@ JP_BG_GFX = 0x0875E318
 US_BG_GFX = 0x087493B0
 BG_POINTERS = 51
 
+# The card table maps to a wrong block in the US ROM: only the first 4 bytes are equal.
+JP_CARDS = 0x081EEA1A
+US_CARDS_BAD = 0x08486A5C
+
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
 US_UPPER_BASE = 0x5E
 US_LOWER_BASE = 0xEB
@@ -238,6 +242,12 @@ def check(rom: Rom) -> list[str]:
     assert j[JP_BG_GFX - BASE:JP_BG_GFX - BASE + 4 * BG_POINTERS] == u[US_BG_GFX - BASE:US_BG_GFX - BASE + 4 * BG_POINTERS]
     said.append("The battle background descriptor, map and graphics tables are byte-identical.")
 
+    run = 0
+    while j[JP_CARDS - BASE + run] == u[US_CARDS_BAD - BASE + run]:
+        run += 1
+    assert run == 4, "the US card mapping equal run changed: %d" % run
+    said.append("The 0x081EEA1A to 0x08486A5C card mapping is wrong: only 4 bytes are equal.")
+
     return said
 
 
@@ -326,6 +336,10 @@ def build(rom: Rom) -> str:
     add("| battle background graphics, 51 words | `0x0875E318` | `0x087493B0` | 204 bytes |")
     add("")
     add("So a reader can take these five tables from either release.")
+    add(""
+    add("The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address")
+    add("`0x08486A5C`: only the first 4 bytes are equal and the US records are mostly zero. That")
+    add("mapping is wrong, so the US card table was not located.")
     add("")
     add("## 6. The US name encoding")
     add("")
