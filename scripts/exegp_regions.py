@@ -93,6 +93,8 @@ TEXT_ID_MAP_BYTES = 164
 
 # More tables that hold the same bytes in both releases.
 VTable_SHIFT = 0x250
+SHIFT_BLOCK = (0x0800B000, 0x0800E000)
+SHIFT_EQUAL = 11560
 
 MORE_IDENTICAL = [
     (0x081C7B9C, 0x0816E314, 8848, "frame state offset list"),
@@ -318,6 +320,12 @@ def check(rom: Rom) -> list[str]:
     assert j[jv[0] - BASE:jv[0] - BASE + 400] == u[uv[0] - BASE:uv[0] - BASE + 400]
     said.append("Every US vtable entry is its JP address plus 0x250, and method 0 is identical for 400 bytes.")
 
+    lo, hi = SHIFT_BLOCK
+    eq = sum(1 for a in range(lo, hi) if j[a - BASE] == u[a - BASE + VTable_SHIFT])
+    assert eq == SHIFT_EQUAL, "the 0x250 block equal count changed: %d" % eq
+    assert eq * 100 // (hi - lo) == 94, "the 0x250 block share changed"
+    said.append("From 0x0800B000 to 0x0800E000, %d of %d bytes equal the JP byte at +0x250 (94%%)." % (eq, hi - lo))
+
     return said
 
 
@@ -446,6 +454,15 @@ def build(rom: Rom) -> str:
     add("Method 0 is identical for 400 bytes, method 1 for 400 and method 2 for 224, so the")
     add("bodies did not change: they moved. A reader can carry any JP vtable method to the US ROM")
     add("by adding `0x250`.")
+    add("")
+    add("The shift is not limited to the vtable. From `0x0800B000` to `0x0800E000` the two")
+    add("images agree on 11560 of 12288 bytes (94 percent) when the US byte is read at the JP")
+    add("address plus `0x250`; at the same address only 389 bytes agree. So this 12 KiB block of")
+    add("the JP ROM is the same code 0x250 bytes later in the US ROM.")
+    add("")
+    add("Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,")
+    add("`0x08027040`, `0x08027F9C` and `0x08027FE4`, the chip effect dispatcher `0x080309B0` and")
+    add("the setter `0x0802D4F8` match at neither address.")
     add("")
     add("## 7. The US name encoding")
     add("")
