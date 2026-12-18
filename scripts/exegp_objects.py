@@ -41,7 +41,7 @@ METHOD_NOTES = {
     0: "**a size pair** at +0x16 and +0x18 (see the paragraph after the table)",
     1: "partly read: variant 1 is a no-op (bx lr); variant 0 calls 0x0800C150; variant 2 loops over the halfword at 0x02003670",
     2: "partly read: variant 1 is a no-op (bx lr); variant 0 calls 0x0800C150; variant 2 loops over the halfword at 0x02003670 (same shape as method 1, different body)",
-    3: "not read",
+    3: "partly read: variant 1 is a no-op (bx lr); variant 0 reads byte +0x14 and the table 0x0832AB80 via 0x0800BFF8; variant 2 reads 0x02003670",
     4: "not read",
     5: "not read",
     6: "**the background**: 0x0800C714 setup, 0x0800C7C0 step, 0x0800C848 offset write",
