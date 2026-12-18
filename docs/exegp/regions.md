@@ -71,7 +71,22 @@ separators sit at `0x0822BB88`, `0x0822BF70` and `0x0822C358`.
 The US object vtable is at `0x08173180`: 24 distinct Thumb pointers. The kind table it
 follows is the mapped `0x0817313C` (JP `0x081CC438`).
 
-## 4. The US name encoding
+## 4. The description groups
+
+Each description master entry points at a group of pointers. The group sizes differ
+between the releases:
+
+| Group size | JP groups | US groups |
+|---|---|---|
+| 2 words | 4 | 6 |
+| 3 words | 74 | 1 |
+| 4 words | 170 | 241 |
+
+So the US groups are almost all four words (an element, a name, a description and a
+zero), while the JP groups are mostly three. The masters are at JP `0x082A6A18` and US
+`0x0822C35C`.
+
+## 5. The US name encoding
 
 The US name strings are not the Japanese 16-bit code list. They use a plain letter map,
 and a control code ends each entry:
@@ -92,7 +107,7 @@ holds 4691 entries that a control code ends. The share of letter codes per 0x100
 is 84 percent at the start, at most 25 percent just before it, 60 percent in the last
 block and 14 percent just after it, which is how the two ends were found.
 
-## 5. What this does not read
+## 6. What this does not read
 
 - **A full table-by-table difference.** Only the anchors above were compared.
 - **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.
