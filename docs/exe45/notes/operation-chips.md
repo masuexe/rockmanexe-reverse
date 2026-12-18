@@ -1,0 +1,67 @@
+# BR4J operation chips in battle
+
+Verified 2026-12-18 from the JP ROM. The record fields are in [the chip table](../chip-table.md).
+[Operated modes](mode-behaviours.md) covers the attack blocks for the three repeating modes and the charge action.
+
+## Confirming a chip
+
+Controller 3 tests bit 7 of chip byte `+0x16` at `0x080B89D6`. When set, the branch at
+`0x080B89DE` goes directly to `0x080B89F8`. A chip can have a positioning category
+at `+0x1F` and still skip it. Bit 0 controls gauge deduction separately.
+
+Both positioning tables at `0x08027A0C` and `0x08027B08` use `ChipUseAdvance` at offset 4.
+For category 46, `0x08027A14` uses the tactics target and distance for the desired cell,
+and the chip target at slot `+8` for the hittability test. If the cell fails the panel test,
+`0x08027ABC` scans from the next column toward the enemy. With no success the actor tries
+a random legal cell in that row, then `0x0800FF70`. Category 47 takes the row from
+the chip target. The failure branch at `0x08027B50` clears the running and result bytes
+and calls `0x0800FF70`. Neither branch advances the target.
+
+## Marking
+
+Entry 15 at `0x080B5D94` calls `0x08024D58`, which stores 600 at operation-state `+0x16`.
+The idle dispatch reads this halfword when mode is 0xFF. `0x080B8570` gives a confirmed chip
+priority. Otherwise `0x080B85A8` seeks a forward step, then a vertical step toward the
+opposing navi's row. When aligned it runs the command from `+7`. The movement path at
+`0x080B8658` uses `GetCommandPause`.
+
+## Time freeze
+
+The dispatcher at `0x080B50DE` indexes `0x080230A8` by sub-action.
+
+| Sub-action | Spawner | Effect type | Chip |
+|---|---|---|---|
+| 0x4B | `0x080B3DCA` | 0x7E | BlackWeapon |
+| 0x4C | `0x080B3E82` | 0x7F | Four element powers |
+| 0x4D | `0x080B3F26` | 0x80 | Final Gun's internal 0x182 |
+
+BlackWeapon calls `0x08091094` at `0x080B3DB0`. The actor's two countdowns at
+`0x08091004` and `0x08091040` start at 60 and 30 and include zero. At `0x08091058`
+it writes NaviStats `+0x0E = 6`, `+0x2B = 1`, `+7 = 4` and `+6 = 4`.
+[The buster routines](buster-stats.md) use the second of these bytes. RockMan's
+`0x08023936` passes 0 to `0x08024270`, which returns 8 with the bit set.
+His charged shot at `0x080239C4` passes 1, preserving its usual damage.
+
+The effect at `0x080B3E30` writes 480 to AIData halfword `+0x3C + 2 * parameter`
+and zero to the other three counters. The parameter is the record's word at `+0x10`.
+Parameter 0 also calls `0x080AD644` with row 3 and waits for the panel changer.
+The 20-byte row at `0x080AD354` selects grass (6), all panels except missing ones
+(mask 0x8000 on both sides), 64 ticks. Other parameters skip this call.
+
+`ReadController3Chip` reads the confirmed chip's element byte at `0x080248C8`
+and indexes `0x08024970`. The handlers below test the matching halfword.
+
+| Element | Parameter | Handler | Active result |
+|---|---|---|---|
+| Null | — | `0x08024984` | unchanged |
+| Fire | 0 | `0x08024986` | add 40 to bonus r2 |
+| Aqua | 1 | `0x08024990` | add 0x8000 to damage r1 |
+| Elec | 2 | `0x0802499C` | add 40 to bonus r2 |
+| Wood | 3 | `0x080249A8` | add 0x8000 to damage r1 |
+
+Final Gun uses `0x080249B6(0x182, 50, 0)`. Its controller calls `0x08091266`
+at `0x080B3F0C`. The actor starts with 12 shots at `0x080911A0`. Each shot uses
+animation 0x12. At timer 1 it plays sound 0x6A, looks up the opposing navi again,
+calls `0x08094BAE` on that panel with r4 = 0x06050501 and r7 = 3, and attaches
+the muzzle flash. After five ticks `0x08091224` counts down from 8 through zero
+before decrementing the shot count.
