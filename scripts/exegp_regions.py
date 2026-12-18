@@ -79,8 +79,12 @@ class Rom:
 
 def decode_us(data: bytes, at: int) -> str:
     """Decode a US name string: A to Z at 0x5E, a to z at 0xEB, digits at 0x01, stop at a control."""
+    if not (BASE <= at < BASE + len(data)):
+        return ""
     out = []
     for k in range(40):
+        if at - BASE + 2 * k + 2 > len(data):
+            break
         v = struct.unpack_from("<H", data, at - BASE + 2 * k)[0]
         if v >= 0x8000:
             break
@@ -136,7 +140,14 @@ def check(rom: Rom) -> list[str]:
     assert (JP_GROUP0 - 0x08000000) and (US_GROUP0 - 0x08000000)
     assert (0x082A6248 - JP_GROUP0) // 4 == JP_GROUP0_COUNT, "the JP group 0 count changed"
     assert (US_GROUP1 - US_GROUP0) // 4 == US_GROUP0_COUNT, "the US group 0 count changed"
+    assert struct.unpack_from("<I", u, US_GROUP1 - BASE - 4)[0] == 0, "the US group 0 separator is not zero"
+    assert struct.unpack_from("<I", j, 0x082A6248 - BASE - 4)[0] == 0, "the JP group 0 separator is not zero"
+    us_g0 = [struct.unpack_from("<I", u, US_GROUP0 - BASE + 4 * i)[0] for i in range(US_GROUP0_COUNT)]
+    us_names = [decode_us(u, p) for p in us_g0]
+    assert sum(1 for n in us_names if n.startswith("GST")) == 27, "the GST placeholder count changed"
+    assert us_names[-7:-1] == ["LAN", "MAYL", "DEX", "CHAU", "KAI", "MARY"], "the US group 0 tail changed: %r" % (us_names[-7:-1],)
     said.append("Group 0 of the name pointer array holds %d entries in the JP ROM and %d in the US ROM." % (JP_GROUP0_COUNT, US_GROUP0_COUNT))
+    said.append("The US group 0 holds 27 GST placeholders and ends with LAN, MAYL, DEX, CHAU, KAI and MARY.")
     assert (US_GROUP2 - US_GROUP1) // 4 == 250 and (US_GROUP3 - US_GROUP2) // 4 == 250
     val = [struct.unpack_from("<I", u, US_OBJECT_VTABLE - BASE + 4 * i)[0] for i in range(24)]
     assert len(set(x & ~1 for x in val)) == 24 and all(0x08000000 <= x < 0x08800000 for x in val)
@@ -242,7 +253,9 @@ def build(rom: Rom) -> str:
     add("| description master (249) | `0x082A6A18` | `0x0822C35C` | same group |")
     add("")
     add("The US name pointer array starts at `0x0822B9C0` (group 0: 115 entries; the JP one has 109")
-    add("at `0x082A6094`). Group 1")
+    add("at `0x082A6094`). The US group 0 holds 27 `GST` placeholders and ends with the names")
+    add("`LAN`, `MAYL`, `DEX`, `CHAU`, `KAI` and `MARY`. A zero word follows each group 0.")
+    add("Group 1")
     add("(names) starts at `0x0822BB8C`, group 2 at `0x0822BF74`, group 3 at `0x0822C35C`. Zero")
     add("separators sit at `0x0822BB88`, `0x0822BF70` and `0x0822C358`.")
     add("")
