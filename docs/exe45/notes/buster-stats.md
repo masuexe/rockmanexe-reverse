@@ -1,6 +1,48 @@
 # EXE4.5 buster stats (`BR4J`)
 
-Read 2026-12-14 from `BR4J`. NaviStats `+0x05`, `+0x06` and `+0x07` are the buster's attack, its rapid and its charge. A new block from `0x0800E27E` is cleared for `0x40` bytes and the stores that follow do not touch these three, so they stay 0. None of the 35 calls of `NaviStats_SetByte` has `mov r1, #5`, `#6` or `#7` in the eight halfwords before the call. The per-navi bytes that do differ are `gNaviBusterLevel` (navis.md), not these three.
+Verified in BR4J on 2026-12-14 and 2026-12-18. NaviStats bytes `+5`, `+6`
+and `+7` hold attack, rapid and charge. The work block cleared by
+`0x0800E27E` has zeroes here. Link battles copy the selected navi's stored
+stats over it, including attack.
+
+## Link attack and BusterUPs
+
+All three battle entries converge at `0x08006A48`, which calls
+`0x080305C0`. This reads inventory item `0x22` through `0x080302F8`
+and passes its count to `0x0800E374` as the value for byte 5.
+The inventory uses 0x30-byte blocks at [r10+0x54] indexed by the current
+navi number (byte 1 of [r10+0x40]). The reader returns zero if its check
+at `0x080302FC` fails. The status menu also calls the update at `0x0803C18A`.
+
+The write targets [r10+0x78] + navi * 0x40 via `0x0800E334`. It does not
+go through the battle-side NaviStats_SetByte. `0x08008E4A..0x08008E5A`
+copies this whole block into the outgoing link data. `0x08008EEC` installs
+the received blocks for both sides, including [HP](navi-hp.md) and attack.
+
+The map directory at `0x080739B0` has null gaps and a word 1 terminator.
+Its non-null pointers lead to null-terminated arrays of map pointers.
+Each map is a list of 12-byte entries ending with a zero type. See
+`0x08073A94` for the traversal and `0x08073D0A` for the pickup lookup.
+For type 3, byte 1 shifted right by three must match the navi ID.
+The halfword at +2 identifies the pickup. The pointer at +8 leads to
+an 8-byte reward with type 4 and word +4 equal to 0x22 for BusterUP.
+The 44 fixed BusterUP entries are distributed as follows.
+
+| Navi IDs (decimal) | Pickups |
+|---|---|
+| 1, 19 | 1 each |
+| 2, 17 | 4 each |
+| 0, 3–12, 15, 16, 18, 20–22 | 2 each |
+
+MegaMan's records are `0x080710AC` and `0x08073630` (flags 0x1B9C and
+0x1D09, map pairs A1/03 and B2/02). With 0, 1 or 2 pickups his
+Controller-3 buster (`0x08023936`) deals 1, 2 or 3 and the charge shot
+(`0x080239C4`) deals 10, 20 or 30 before modifiers. The pickup does
+not set rapid or charge. `0x080280F0` loads the slot delay from the
+[command table](controller3-navis.md), 60 ticks for MegaMan's charge shot.
+Action 0x24 (`0x080B5FF4`) fires projectile row 6 when its phase timer
+equals 1, using the attack block damage halfword directly. After five
+ticks the recovery phase counts down the result of `0x0800BE9C`.
 
 ## 1. Attack, `+0x05`
 
