@@ -42,6 +42,12 @@ it writes NaviStats `+0x0E = 6`, `+0x2B = 1`, `+7 = 4` and `+6 = 4`.
 `0x08023936` passes 0 to `0x08024270`, which returns 8 with the bit set.
 His charged shot at `0x080239C4` passes 1, preserving its usual damage.
 
+BugFix (chip 0x0CE, sub-action 0x1D) spawns controller 0x3B at `0x080AF5AC`.
+Its effect calls `NaviStatsInit` from `0x080AF590`. The stores at `0x080AF5CE`
+clear `+0x0D`, `+8`, `+0x0E` and `+0x0F`, set `+0x1B` to 0xFF and restore
+`+0x0A` from the initial copy. After BlackWeapon this clears the HP drain
+and retains the buster override and rapid and charge levels.
+
 The effect at `0x080B3E30` writes 480 to AIData halfword `+0x3C + 2 * parameter`
 and zero to the other three counters. The parameter is the record's word at `+0x10`.
 Parameter 0 also calls `0x080AD644` with row 3 and waits for the panel changer.
