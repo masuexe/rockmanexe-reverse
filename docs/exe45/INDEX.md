@@ -5,6 +5,8 @@ Target ROM:
 
 ## Quick Lookup Order
 
+0. **Deliverable overview, one line per milestone**: [OVERVIEW.md](OVERVIEW.md)
+
 1. **Machine-readable symbols**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exe45 <address or name>`)
 2. **The ROM against EXE4, its tables, its functions, and what is not read yet**: [rom-map.md](rom-map.md)
    (IWRAM overlay `0x03005800` from `0x081EE700`, `chip table 0x0801AF0C`, `name archives 0x08765190 / 0x08765B18`,
