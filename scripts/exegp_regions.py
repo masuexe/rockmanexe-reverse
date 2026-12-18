@@ -65,6 +65,10 @@ US_TEXT_ARRAY = 0x08229828
 JP_TEXT_ARRAY = 0x082A3EFC
 TEXT_ARRAY_ENTRIES = 49
 
+# The description master arrays; the group sizes differ between the releases.
+JP_DESC_MASTER = 0x082A6A18
+US_DESC_MASTER = 0x0822C35C
+
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
 US_UPPER_BASE = 0x5E
 US_LOWER_BASE = 0xEB
@@ -209,6 +213,16 @@ def check(rom: Rom) -> list[str]:
     assert decode_us(u, us_arr[0]) == "ChgShot" and decode_us(u, us_arr[1]) == "HrtFlash"
     said.append("The 49-entry text array is at JP 0x082A3EFC and US 0x08229828; entry 0 is ChgShot.")
 
+    def group_sizes(data, master):
+        m = [struct.unpack_from("<I", data, master - BASE + 4 * i)[0] for i in range(249)]
+        return [(m[i + 1] - m[i]) // 4 for i in range(248)]
+
+    jp_sizes = group_sizes(j, JP_DESC_MASTER)
+    us_sizes = group_sizes(u, US_DESC_MASTER)
+    assert {k: jp_sizes.count(k) for k in set(jp_sizes)} == {2: 4, 3: 74, 4: 170}, "the JP group sizes changed"
+    assert {k: us_sizes.count(k) for k in set(us_sizes)} == {2: 6, 3: 1, 4: 241}, "the US group sizes changed"
+    said.append("The description groups are 4 words in 170 JP groups and in 241 US groups.")
+
     return said
 
 
@@ -269,7 +283,22 @@ def build(rom: Rom) -> str:
     add("The US object vtable is at `0x08173180`: 24 distinct Thumb pointers. The kind table it")
     add("follows is the mapped `0x0817313C` (JP `0x081CC438`).")
     add("")
-    add("## 4. The US name encoding")
+    add("## 4. The description groups")
+    add("")
+    add("Each description master entry points at a group of pointers. The group sizes differ")
+    add("between the releases:")
+    add("")
+    add("| Group size | JP groups | US groups |")
+    add("|---|---|---|")
+    add("| 2 words | 4 | 6 |")
+    add("| 3 words | 74 | 1 |")
+    add("| 4 words | 170 | 241 |")
+    add("")
+    add("So the US groups are almost all four words (an element, a name, a description and a")
+    add("zero), while the JP groups are mostly three. The masters are at JP `0x082A6A18` and US")
+    add("`0x0822C35C`.")
+    add("")
+    add("## 5. The US name encoding")
     add("")
     add("The US name strings are not the Japanese 16-bit code list. They use a plain letter map,")
     add("and a control code ends each entry:")
@@ -290,7 +319,7 @@ def build(rom: Rom) -> str:
     add("is 84 percent at the start, at most 25 percent just before it, 60 percent in the last")
     add("block and 14 percent just after it, which is how the two ends were found.")
     add("")
-    add("## 5. What this does not read")
+    add("## 6. What this does not read")
     add("")
     add("- **A full table-by-table difference.** Only the anchors above were compared.")
     add("- **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.")
