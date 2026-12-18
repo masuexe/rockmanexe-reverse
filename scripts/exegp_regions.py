@@ -91,6 +91,15 @@ JP_TEXT_ID_MAP = 0x082A0DE0
 US_TEXT_ID_MAP = 0x08226720
 TEXT_ID_MAP_BYTES = 164
 
+# More tables that hold the same bytes in both releases.
+MORE_IDENTICAL = [
+    (0x081C7B9C, 0x0816E314, 8848, "frame state offset list"),
+    (0x081CC438, 0x0817313C, 68, "object kind table"),
+    (0x081CD2A8, 0x08173FAC, 4345, "the 4-byte record table"),
+    (0x083B96A4, 0x083A8D44, 28, "alphabet code list"),
+    (0x08056844, 0x08056B3C, 24973, "the 0x0805 asset block"),
+]
+
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
 US_UPPER_BASE = 0x5E
 US_LOWER_BASE = 0xEB
@@ -282,6 +291,12 @@ def check(rom: Rom) -> list[str]:
     assert j[JP_TEXT_ID_MAP - BASE + TEXT_ID_MAP_BYTES] != u[US_TEXT_ID_MAP - BASE + TEXT_ID_MAP_BYTES]
     said.append("The 164-byte text id map is byte-identical; the bytes after it differ.")
 
+    for ja, ua, n, label in MORE_IDENTICAL:
+        assert j[ja - BASE:ja - BASE + n] == u[ua - BASE:ua - BASE + n], \
+            "the %s differs" % label
+    said.append("Five more tables are byte-identical: the frame offsets, the kind table, records4, "
+                "the alphabet list and the asset block.")
+
     return said
 
 
@@ -370,8 +385,13 @@ def build(rom: Rom) -> str:
     add("| battle background graphics, 51 words | `0x0875E318` | `0x087493B0` | 204 bytes |")
     add("| text id map, bytes | `0x082A0DE0` | `0x08226720` | 164 bytes |")
     add("| tile index map | `0x0815F5F8` | `0x08105D70` | 156 bytes |")
+    add("| frame state offset list | `0x081C7B9C` | `0x0816E314` | 8848 bytes |")
+    add("| object kind table | `0x081CC438` | `0x0817313C` | 68 bytes |")
+    add("| 4-byte record table | `0x081CD2A8` | `0x08173FAC` | 4345 bytes |")
+    add("| alphabet code list | `0x083B96A4` | `0x083A8D44` | 28 bytes |")
+    add("| the 0x0805 asset block | `0x08056844` | `0x08056B3C` | 24973 bytes |")
     add("")
-    add("So a reader can take these seven tables from either release. The bytes after the text id")
+    add("So a reader can take these twelve tables from either release. The bytes after the text id")
     add("map differ, so the map ends at 164 bytes.")
     add("")
     add("The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address")
