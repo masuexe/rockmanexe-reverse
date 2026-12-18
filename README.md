@@ -4,6 +4,8 @@ Shared clean-room ROM reverse-engineering knowledge base, verified symbol tables
 
 > **Important**: This repository is public and contains **only** clean-room documentation, symbol tables, address maps, and analysis scripts. **Never commit ROM images (`*.gba`, `*.srl`, `*.nds`, `*.dat`), DoJa mobile packages (`*.jar`, `*.sp`, `*.jam`, `*.mld`), saves (`*.sav`), or copyrighted game assets.**
 
+See [REPORT.md](REPORT.md) for the short overall report on the EXE4.5 and EXEGP work.
+
 ---
 
 ## Directory Layout
