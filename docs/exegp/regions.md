@@ -90,5 +90,7 @@ block and 14 percent just after it, which is how the two ends were found.
 
 - **A full table-by-table difference.** Only the anchors above were compared.
 - **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.
+- **The US text pointer groups.** A 49-entry pointer array at 0x08229828 points into the region
+  (first target 0x080E9C10, which reads ChgShot). How the groups divide was not measured.
 - **The many code blocks that differ.** They were not listed.
 

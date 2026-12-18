@@ -252,6 +252,8 @@ def build(rom: Rom) -> str:
     add("")
     add("- **A full table-by-table difference.** Only the anchors above were compared.")
     add("- **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.")
+    add("- **The US text pointer groups.** A 49-entry pointer array at 0x08229828 points into the region")
+    add("  (first target 0x080E9C10, which reads ChgShot). How the groups divide was not measured.")
     add("- **The many code blocks that differ.** They were not listed.")
     add("")
     return "\n".join(out) + "\n"
