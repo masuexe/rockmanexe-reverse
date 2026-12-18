@@ -53,6 +53,9 @@ The US address is the same place in the block.
 |---|---|---|---|
 | 16-byte chip data, 249 records | `0x082A1AE0` | `0x0822740C` | same |
 | 20-byte chip record, 249 records | `0x082A3FC4` | `0x082298F0` | 19 of 4980 bytes differ |
+
+The 19 chip record bytes that differ sit at fields 3 to 9, 12 and 13. The steps are 1, 2, 4,
+7, 11, 22 and 164, so they are field values and not a shift of the table.
 | chip effect table, 174 records | `0x08334380` | `0x0832B6C0` | same |
 | chip name pointer array (249) | `0x082A6248` | `0x0822BB8C` | same group |
 | battle record pointer array (249) | `0x082A6630` | `0x0822BF74` | same group |

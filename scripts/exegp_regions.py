@@ -128,8 +128,12 @@ def check(rom: Rom) -> list[str]:
     said.append("The %d mapped addresses carry the same bytes as their JP side." % len(MAPS))
 
     assert j[0x082A1AE0 - BASE:0x082A1AE0 - BASE + 249 * 16] == u[0x0822740C - BASE:0x0822740C - BASE + 249 * 16]
-    assert sum(1 for i in range(249 * 20)
-               if j[0x082A3FC4 - BASE + i] != u[0x082298F0 - BASE + i]) == 19
+    diffs = [(i // 20, i % 20, j[0x082A3FC4 - BASE + i], u[0x082298F0 - BASE + i])
+             for i in range(249 * 20) if j[0x082A3FC4 - BASE + i] != u[0x082298F0 - BASE + i]]
+    assert len(diffs) == 19, "the chip record difference count changed: %d" % len(diffs)
+    assert sorted({abs(a - b) for _, _, a, b in diffs}) == [1, 2, 4, 7, 11, 22, 164], "the chip record difference sizes changed"
+    assert sorted({f for _, f, _, _ in diffs}) == [3, 4, 5, 6, 7, 8, 9, 12, 13], "the differing fields changed"
+    said.append("The 19 chip record bytes that differ sit at fields 3 to 9, 12 and 13, by 1 to 164.")
     assert j[0x08334380 - BASE:0x08334380 - BASE + 174 * 20] == u[0x0832B6C0 - BASE:0x0832B6C0 - BASE + 174 * 20]
     said.append("The US chip data, chip record and chip effect tables are at their mapped copies.")
 
@@ -247,6 +251,9 @@ def build(rom: Rom) -> str:
     add("|---|---|---|---|")
     add("| 16-byte chip data, 249 records | `0x082A1AE0` | `0x0822740C` | same |")
     add("| 20-byte chip record, 249 records | `0x082A3FC4` | `0x082298F0` | 19 of 4980 bytes differ |")
+    add("")
+    add("The 19 chip record bytes that differ sit at fields 3 to 9, 12 and 13. The steps are 1, 2, 4,")
+    add("7, 11, 22 and 164, so they are field values and not a shift of the table.")
     add("| chip effect table, 174 records | `0x08334380` | `0x0832B6C0` | same |")
     add("| chip name pointer array (249) | `0x082A6248` | `0x0822BB8C` | same group |")
     add("| battle record pointer array (249) | `0x082A6630` | `0x0822BF74` | same group |")
