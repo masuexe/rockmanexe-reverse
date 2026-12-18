@@ -92,6 +92,8 @@ US_TEXT_ID_MAP = 0x08226720
 TEXT_ID_MAP_BYTES = 164
 
 # More tables that hold the same bytes in both releases.
+VTable_SHIFT = 0x250
+
 MORE_IDENTICAL = [
     (0x081C7B9C, 0x0816E314, 8848, "frame state offset list"),
     (0x081CC438, 0x0817313C, 68, "object kind table"),
@@ -310,6 +312,12 @@ def check(rom: Rom) -> list[str]:
     assert j[0x081E0000 - BASE + 16] != u[0x08186D04 - BASE + 16]
     said.append("The asset block ends at 24973 bytes; region D starts with 16 zero bytes in both.")
 
+    jv = [struct.unpack_from("<I", j, 0x081CC47C - BASE + 4 * i)[0] & ~1 for i in range(24)]
+    uv = [struct.unpack_from("<I", u, US_OBJECT_VTABLE - BASE + 4 * i)[0] & ~1 for i in range(24)]
+    assert [b - a for a, b in zip(jv, uv)] == [VTable_SHIFT] * 24, "the vtable entry shift changed"
+    assert j[jv[0] - BASE:jv[0] - BASE + 400] == u[uv[0] - BASE:uv[0] - BASE + 400]
+    said.append("Every US vtable entry is its JP address plus 0x250, and method 0 is identical for 400 bytes.")
+
     return said
 
 
@@ -424,7 +432,22 @@ def build(rom: Rom) -> str:
     add("148 records: `+0x04`, `+0x0E`, `+0x12` and `+0x16` to `+0x1B`. Other fields differ in")
     add("part of the records, from 2 records at `+0x10` to 147 at `+0x1A`.")
     add("")
-    add("## 6. The US name encoding")
+    add("## 6. The US object vtable moves by 0x250")
+    add("")
+    add("The battle object vtable has 24 entries in both releases, at JP `0x081CC47C` and US")
+    add("`0x08173180`. **Every US entry is its JP address plus `0x250`:**")
+    add("")
+    add("| Entry | JP | US |")
+    add("|---|---|---|")
+    add("| 0 | `0x0800C338` | `0x0800C588` |")
+    add("| 1 | `0x0800C39C` | `0x0800C5EC` |")
+    add("| 6 | `0x0800C714` | `0x0800C964` |")
+    add("")
+    add("Method 0 is identical for 400 bytes, method 1 for 400 and method 2 for 224, so the")
+    add("bodies did not change: they moved. A reader can carry any JP vtable method to the US ROM")
+    add("by adding `0x250`.")
+    add("")
+    add("## 7. The US name encoding")
     add("")
     add("The US name strings are not the Japanese 16-bit code list. They use a plain letter map,")
     add("and a control code ends each entry:")
@@ -445,7 +468,7 @@ def build(rom: Rom) -> str:
     add("is 84 percent at the start, at most 25 percent just before it, 60 percent in the last")
     add("block and 14 percent just after it, which is how the two ends were found.")
     add("")
-    add("## 7. What this does not read")
+    add("## 8. What this does not read")
     add("")
     add("- **A full table-by-table difference.** Only the anchors above were compared.")
     add("- **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.")
