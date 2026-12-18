@@ -39,3 +39,23 @@ Fire pillars (`0x080E6850`), the sliding ice block (`0x080E96FA`) and lightning 
 ## Swordy blade and slash
 
 Static check of White US (`A6BE`), 2026-12-17. Swordy calls `0x080EF2F2` during initialization at `0x080C022C`. Effect 0x13 (`0x080EF254`) loads sprite `10-02` with horizontal flip `side XOR 1`. Each update at `0x080EF2AA` reads the owner pointer at +0x4C, takes its animation (+0x10), position (+0x34 through +0x3C), tier (+4) as the blade palette and fade, and retires when the owner is gone. The separate slash at `0x080C04B0` uses the center of the next panel. Its four SimpleFx halfwords at `0x080C0508` are `0028`, `0227`, `0427` and `0034`, with the side added in bit 15.
+
+## Entrance timing
+
+Static trace of White US (`A6BE`), 2026-12-17. Tick 0 is the first call to the entrance handler after actor initialization. The times below assume a valid summon panel. Each wait sets its counter on entry, decrements on subsequent calls and dispatches the next state on the call after reaching zero. The marker spawns on the selection initialization tick. Input polling begins on the next call.
+
+| Actor | Handler | Entrance | Marker tick | Marker Z (px) |
+| --- | --- | --- | ---: | ---: |
+| Mettaur | `0x080BCA08` | Helmet falls, shakes, stands up | 85 | 30 |
+| Bunny | `0x080BF65C` | SimpleFx 7 at Z 16, visible in animation 1 at tick 3, animation 2 at 10, idle at 17 | 48 | 30 |
+| Swordy | `0x080C0278` | Fade in, then set the 30-tick counter | 48 | 46 |
+| Spikey | `0x080BF9C0` | SimpleFx 5 at Z 32, visible at tick 3 with a 30-tick counter | 34 | 30 |
+| Mushy | `0x080C6DB0` | SimpleFx 7 at Z 10 and animation 1, animation 2 at tick 5, idle at 11 | 32 | 40 |
+| Jelly | `0x080CBA1C` | Fade in, then set the 10-tick counter | 28 | 50 |
+| KillrEye | `0x080CC494` | Same fade and wait as Jelly. Selection animations at `0x080CC544` are 0, 2, 5, 0 | 28 | 50 |
+| Momogra | `0x080CB788` | Mound animation 2 with a 12-tick counter, emerges after selection | 13 | 30 |
+| Scuttlst | `0x080D0038` | Same fade and wait as Jelly, with OBJ mosaic during the fade | 28 | 50 |
+
+Mettaur starts with animation 3 and Z = 140 px at `0x080BC97A..0x080BC990`. Tick 4 plays sound 0xDA. The fall handler at `0x080BCA36` subtracts 0x4000 from vertical speed (+0x48) before adding it to Z (+0x3C) each tick. With zero initial speed, the first 32 steps leave 8 px and the next step lands at tick 37. The actor checks for solid ground, snaps Z to zero and saves its coordinates. During the 12-tick impact it calls `0x080010EA` with mask 1 on ticks 39, 41, 43, 45 and 47, each time from the saved center. Tick 49 restores that center. A 3-tick settle counter starts at 50. Animation 4 and a 30-tick wait start at 54.
+
+The four fades call `0x08002AF0` with alpha 0 through 15 and `0x08002B30` on tick 16. Scuttlst also calls `0x08002D34` at `0x080D0058` and `0x080D0084`, then clears mosaic via `0x08002D6C`. At `0x080D0082` the subtraction is counter minus 15. The helper packs the low byte of r0 OR (r1 shifted left four) into the OBJ mosaic register.
