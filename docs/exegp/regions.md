@@ -189,6 +189,9 @@ of `0x228` instead: `gGateCheck2`, `gState6GateCheck` and `State6Gate`. They mat
 and 60 bytes at that shift and 0 bytes at `0x250`, so the shift is a fact of these three
 routines and not a measurement error. They are registered too.
 
+Two block symbols do not carry at any shift: `AssetTableReader` (best 2 bytes at -0x204)
+and `gBattleObjectTables` (best 4 bytes at -0x31c). They are not registered.
+
 ## 8. The US name encoding
 
 Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,
