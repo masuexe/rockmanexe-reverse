@@ -105,8 +105,9 @@ These tables hold the same bytes in both releases:
 | alphabet code list | `0x083B96A4` | `0x083A8D44` | 28 bytes |
 | the 0x0805 asset block | `0x08056844` | `0x08056B3C` | 24973 bytes |
 | M4A player table, 12 bytes by 7 | `0x08160604` | `0x08106D7C` | 84 bytes |
+| region B head | `0x08160000` | `0x08106514` | 216 bytes |
 
-So a reader can take these thirteen tables from either release. The bytes after the text id
+So a reader can take these fourteen tables from either release. The bytes after the text id
 map differ, so the map ends at 164 bytes.
 
 The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address
