@@ -81,12 +81,14 @@ So `0x0822BB8C` entry 1 reads `Cannon`, entry 200 reads `MegaMan` and entry 248 
 `NormNavX`. The entries are not zero terminated: the control code ends them.
 
 The Japanese archive at `0x08140000` is 0x40000 bytes with 3601 zero-terminated
-strings. The US text sits lower: the dense string region starts near `0x080C0000`.
-Its addresses were not bounded here.
+strings. The US text sits lower, at `0x08081F00` to `0x08106000` (0x84100 bytes), and it
+holds 4691 entries that a control code ends. The share of letter codes per 0x100 block
+is 84 percent at the start, at most 25 percent just before it, 60 percent in the last
+block and 14 percent just after it, which is how the two ends were found.
 
 ## 5. What this does not read
 
 - **A full table-by-table difference.** Only the anchors above were compared.
-- **The US text archive bounds.** The dense region starts near 0x080C0000; its ends were not measured.
+- **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.
 - **The many code blocks that differ.** They were not listed.
 

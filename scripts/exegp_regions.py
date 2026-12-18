@@ -53,6 +53,10 @@ US_GROUP3 = 0x0822C35C
 US_GROUP_SEPS = [0x0822BB88, 0x0822BF70, 0x0822C358]
 US_OBJECT_VTABLE = 0x08173180
 
+# The US text region: 0x08081F00 to 0x08106000, found by the share of letter codes per 0x100 block.
+US_TEXT = (0x08081F00, 0x08106000)
+US_TEXT_CONTROLS = 4691
+
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
 US_UPPER_BASE = 0x5E
 US_LOWER_BASE = 0xEB
@@ -147,6 +151,28 @@ def check(rom: Rom) -> list[str]:
     assert decode_us(u, names[248]) == "NormNavX", "the US name 248 is not NormNavX"
     said.append("The US names use A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01 and 0x8003 to 0x8008 as controls.")
 
+    def letterish(v):
+        return (0x5E <= v <= 0x77) or (0xEB <= v <= 0x104)
+
+    def share(lo, step):
+        n = 0
+        good = 0
+        for a in range(lo, lo + step, 2):
+            v = struct.unpack_from("<H", u, a - BASE)[0]
+            n += 1
+            if letterish(v):
+                good += 1
+        return 100.0 * good / n
+
+    assert share(US_TEXT[0], 0x100) >= 80.0, "the US text start is no longer dense"
+    assert share(US_TEXT[0] - 0x100, 0x100) <= 25.0, "the block before the US text start is dense"
+    assert share(US_TEXT[1] - 0x1000, 0x1000) >= 55.0, "the last US text block is not dense"
+    assert share(US_TEXT[1], 0x1000) <= 20.0, "the block after the US text end is dense"
+    ctrl = sum(1 for a in range(US_TEXT[0], US_TEXT[1], 2)
+               if 0x8003 <= struct.unpack_from("<H", u, a - BASE)[0] <= 0x8008)
+    assert ctrl == US_TEXT_CONTROLS, "the US control count changed: %d" % ctrl
+    said.append("The US text region is 0x08081F00 to 0x08106000, with %d control codes in it." % ctrl)
+
     return said
 
 
@@ -217,13 +243,15 @@ def build(rom: Rom) -> str:
     add("`NormNavX`. The entries are not zero terminated: the control code ends them.")
     add("")
     add("The Japanese archive at `0x08140000` is 0x40000 bytes with 3601 zero-terminated")
-    add("strings. The US text sits lower: the dense string region starts near `0x080C0000`.")
-    add("Its addresses were not bounded here.")
+    add("strings. The US text sits lower, at `0x08081F00` to `0x08106000` (0x84100 bytes), and it")
+    add("holds 4691 entries that a control code ends. The share of letter codes per 0x100 block")
+    add("is 84 percent at the start, at most 25 percent just before it, 60 percent in the last")
+    add("block and 14 percent just after it, which is how the two ends were found.")
     add("")
     add("## 5. What this does not read")
     add("")
     add("- **A full table-by-table difference.** Only the anchors above were compared.")
-    add("- **The US text archive bounds.** The dense region starts near 0x080C0000; its ends were not measured.")
+    add("- **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.")
     add("- **The many code blocks that differ.** They were not listed.")
     add("")
     return "\n".join(out) + "\n"
