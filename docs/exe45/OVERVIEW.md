@@ -68,3 +68,4 @@ Each note named here has a script that asserts its numbers with `--check`.
 | Top level pages | 7 |
 | Notes | 33 |
 | Check scripts | 6 |
+| Symbol rows | 433 |
