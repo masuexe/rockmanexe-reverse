@@ -93,5 +93,7 @@ block and 14 percent just after it, which is how the two ends were found.
 - **The US text pointer groups.** A 49-entry pointer array at 0x08229828 points into the region
   (first target 0x080E9C10, which reads ChgShot; last 0x080E9F46). It is not the name array:
   the 249-name array at 0x0822BB8C covers 0x080EA48C to 0x080EB498 and holds none of these.
+  Its JP counterpart is 0x082A3EFC: both hold 49 ascending pointers, and entry 0 reads
+  ChgShot in both. The names are attack and SP names.
 - **The many code blocks that differ.** They were not listed.
 

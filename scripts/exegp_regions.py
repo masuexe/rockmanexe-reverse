@@ -57,6 +57,11 @@ US_OBJECT_VTABLE = 0x08173180
 US_TEXT = (0x08081F00, 0x08106000)
 US_TEXT_CONTROLS = 4691
 
+# A 49-entry text pointer array, the same list in both releases (attack and SP names).
+US_TEXT_ARRAY = 0x08229828
+JP_TEXT_ARRAY = 0x082A3EFC
+TEXT_ARRAY_ENTRIES = 49
+
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
 US_UPPER_BASE = 0x5E
 US_LOWER_BASE = 0xEB
@@ -173,6 +178,15 @@ def check(rom: Rom) -> list[str]:
     assert ctrl == US_TEXT_CONTROLS, "the US control count changed: %d" % ctrl
     said.append("The US text region is 0x08081F00 to 0x08106000, with %d control codes in it." % ctrl)
 
+    jp_arr = [struct.unpack_from("<I", j, JP_TEXT_ARRAY - BASE + 4 * i)[0] for i in range(TEXT_ARRAY_ENTRIES)]
+    us_arr = [struct.unpack_from("<I", u, US_TEXT_ARRAY - BASE + 4 * i)[0] for i in range(TEXT_ARRAY_ENTRIES)]
+    assert all(0x08140000 <= p < 0x08180000 for p in jp_arr), "a JP text array entry left the archive"
+    assert all(0x08081F00 <= p < 0x08106000 for p in us_arr), "a US text array entry left the region"
+    assert all(jp_arr[i] < jp_arr[i + 1] for i in range(TEXT_ARRAY_ENTRIES - 1)), "the JP array is not ascending"
+    assert all(us_arr[i] < us_arr[i + 1] for i in range(TEXT_ARRAY_ENTRIES - 1)), "the US array is not ascending"
+    assert decode_us(u, us_arr[0]) == "ChgShot" and decode_us(u, us_arr[1]) == "HrtFlash"
+    said.append("The 49-entry text array is at JP 0x082A3EFC and US 0x08229828; entry 0 is ChgShot.")
+
     return said
 
 
@@ -255,6 +269,8 @@ def build(rom: Rom) -> str:
     add("- **The US text pointer groups.** A 49-entry pointer array at 0x08229828 points into the region")
     add("  (first target 0x080E9C10, which reads ChgShot; last 0x080E9F46). It is not the name array:")
     add("  the 249-name array at 0x0822BB8C covers 0x080EA48C to 0x080EB498 and holds none of these.")
+    add("  Its JP counterpart is 0x082A3EFC: both hold 49 ascending pointers, and entry 0 reads")
+    add("  ChgShot in both. The names are attack and SP names.")
     add("- **The many code blocks that differ.** They were not listed.")
     add("")
     return "\n".join(out) + "\n"

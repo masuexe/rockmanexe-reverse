@@ -316,3 +316,5 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0822BB8C	A89E	table	gChipNamePointer	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip and navi name pointer array at JP 0x082A6248
 0x0822C35C	A89E	table	gChipDescMaster	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip description master at JP 0x082A6A18
 0x08173180	A89E	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/regions.md	US copy of the battle object vtable at JP 0x081CC47C
+0x082A3EFC	A89J	table	gTextArray49	49 x ptr	verified	docs/exegp/regions.md	49 ascending pointers to attack and SP name strings; entry 0 is ChgShot
+0x08229828	A89E	table	gTextArray49	49 x ptr	verified	docs/exegp/regions.md	US copy of the 49-entry attack and SP name array at JP 0x082A3EFC; entry 0 is ChgShot
