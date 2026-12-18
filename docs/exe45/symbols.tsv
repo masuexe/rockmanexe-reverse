@@ -272,6 +272,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080259C2	BR4J	fn	ValidateOpTargets	void	verified	docs/exe45/notes/tactics-menu.md	Reassigns op-state +0x44 for both sides when the current target actor is deleted
 0x08025AAC	BR4J	fn	ApplyLavaStepExclude	r3=forbid, r5=actor -> r3	verified	docs/exe45/notes/controller3-battle.md	ORs 0x1000 (lava) into step forbid mask unless FloatShoes (f1 & 0x20) or Fire element
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
+0x08025CEC	BR4J	fn	RegisterWarningRegion	r0=record	verified	docs/exe45/notes/navi-weapon-actions.md	Mark each on-field offset in the warning region.
+0x08025DD4	BR4J	fn	RebuildWarningCell	r0=x, r1=y	verified	docs/exe45/notes/navi-weapon-actions.md	Combine the warning records of this cell at 02039FE0.
 0x08025E3C	BR4J	fn	ChipUseObjectClear	r0=object -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when [[object+0x54]+0x64] has none of bits 0x02, 0x08 and 0x200 set
 0x08025E98	BR4J	fn	ChipUseShapeDispatch	r7=slot	verified	docs/exe45/notes/exe45-chips-and-bonuses.md	Chip-use category 0: a two-state dispatcher at 0x08025EAC on the slot's +0
 0x08025EAC	BR4J	table	gChipUseShapeStates	2 x ptr	verified	docs/exe45/notes/exe45-chips-and-bonuses.md	The two states of chip-use category 0: 0x08025EB5 and 0x08025F19
@@ -367,6 +369,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B4052	BR4J	fn	UpdateOpReticle	r5=reticle	verified	docs/exe45/notes/real-op-reticle.md	Follows GetOpTarget, applies height and depth offsets and shows only the local ring when the viewer can see
 0x080B40FC	BR4J	table	gOpReticleOffsets	23 x (s8,s8)	verified	docs/exe45/notes/real-op-reticle.md	Signed second byte determines the lift for a player target by NaviStats +0x23
 0x080B412A	BR4J	fn	SpawnOpReticle	r5=actor	verified	docs/exe45/notes/real-op-reticle.md	Allocates type 0x82 and copies the owner side at +0x16
+0x080B41DA	BR4J	fn	SpawnRegionWarning	r0=x, r1=y, r2=timer, r3=region, r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Create type 83 for Controller-3 threat detection with flag 1E30 clear.
 0x080B4520	BR4J	fn	ActorState4	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 4: counts down AIData and operation halfwords, then updates the block at +0x54
 0x080B47F0	BR4J	table	gNaviIdleDispatch	3 x ptr	verified	docs/exe45/navis.md	By controller (NaviStats +0x26): all three name gNaviIdleTable
 0x080B4800	BR4J	table	gNaviIdleTable	23 x ptr	verified	docs/exe45/navis.md	The idle by navi (+0x23): 23 times OperatedIdle; EXE4.5 has no button idle
