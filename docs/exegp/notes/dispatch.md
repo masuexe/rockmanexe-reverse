@@ -92,5 +92,6 @@ record may choose between.
 
 - **What each text says.** The ids are recorded; the strings behind them were not read.
 - **Which object carries this table.** The readers take a record and read its +0x10, but which
-  structure that record belongs to was not traced.
+  structure that record belongs to was not traced. 0x0801B6B0 has no BL caller and no
+  pointer literal; 0x0801B6CC has one caller, 0x0801B6B8, inside 0x0801B6B0.
 - **The chip effect table.** This is not it. The chip effect dispatch is in notes/chip-effects.md.
