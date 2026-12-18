@@ -126,6 +126,11 @@ def check(rom):
         "inside the multi argument setter 0x0802D4F8 (251 callers), which stores a stack "
         "argument (sp+0x48) at +0x1B2. So the value comes from that caller's argument."
     )
+    said.append(
+        "Two callers checked pass a literal: 0x080291DE sets [sp+0x10] to 0x0E and "
+        "0x0802975A sets it to 0x14 before the call, so the value is a call site constant, "
+        "not a read of the chip data getter."
+    )
 
     # Of the 94 sites, only the dispatcher reads the byte.
     reads = 0
