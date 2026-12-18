@@ -163,3 +163,20 @@ This includes AquaMan at 48, with his weapon choice at 50.
 EXE5 also has opponent prompts in group 21, indices 4 through 16.
 The Collection's simplified Chinese lines can be paired by message
 index, preserving line breaks even when Japanese wraps elsewhere.
+
+## Target brightness in the tactics menu
+
+BR4J saves the targets' sprite color shaders at menu offset +80h via
+08020E7C. The entry path and the cursor handlers at 0802113A, 08021174,
+080211B6 and 080211E8 call 08020EE4 to seed +7Ch with 7FFFh.
+During selection 080200AA restores the saved values via 08020EA2.
+When the target list is active, 0802015A calls 08020EC4. It subtracts
+0421h from +7Ch, replaces a nonpositive result with 7FFFh and writes
+the result via 08002862 to the sprite selected by the index at +0Ch.
+
+This adds equal amounts to the three 5-bit channels with saturation.
+The first application after a reset adds 30, then 29 through 1. The
+next application adds 31, repeating every 31 ticks. There is no hold
+at zero. The cursor animation and the target brightness use separate
+clocks. The selected operator's worn layers copy its shader (080909EC,
+08090A34).

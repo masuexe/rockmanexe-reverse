@@ -16,6 +16,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080005C6	BR4J	fn	SetRoot	r2=index	verified	docs/exe45/notes/r10.md	Stores gRootPointers[r2] in r10
 0x08000628	BR4J	table	gRootPointers	32 x ptr	verified	docs/exe45/notes/r10.md	The 32 addresses 0x080005C6 can store in r10
 0x0800090C	BR4J	fn	ZeroFill	r0=dest, r1=bytes	verified	docs/exe45/notes/use-counts.md	32-bit CpuSet fill of a zero word, length r1 bytes
+0x08002862	BR4J	fn	SetSpriteColorShader	r5=actor, r0=shader	verified	docs/exe45/notes/tactics-menu.md	Set the halfword at sprite offset 6.
 0x08002B24	BR4J	fn	WalkActors	-	verified	docs/exe45/notes/chip-use.md	Reads the head at 0x0200F290+4, then follows each node's +4 until 0x0200F9E0
 0x08002D1C	BR4J	fn	AllocTyped	r0=type, r1..r4=words -> block or 0	verified	docs/exe45/notes/chip-use.md	Type 4 takes a 0xC8 slot from 0x02035780 and stores the five words on the block
 0x08002D94	BR4J	fn	PrependActor	r5=actor	verified	docs/exe45/notes/chip-use.md	Inserts actor-0x10 at the front of the cursor at 0x0200F290+4
@@ -203,6 +204,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801FCB8	BR4J	table	gTacticsMenuStates	3 x ptr	verified	docs/exe45/notes/tactics-menu.md	The tactics menu's three top-level states
 0x0801FE3C	BR4J	table	gTacticsMenuSubStates	8 x ptr	verified	docs/exe45/notes/tactics-menu.md	The eight sub-states the option state picks by record byte +1
 0x0801FE76	BR4J	fn	ApplyTacticsGaugeCost	r0=side	verified	docs/exe45/notes/tactics-menu.md	Subtracts 0x0A from the side's gauge once, when its per-side state byte has bit 1
+0x08020E7C	BR4J	fn	SaveTacticsTargetShaders	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Save up to twelve sprite shaders, then seed the target shader.
+0x08020EA2	BR4J	fn	RestoreTacticsTargetShaders	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Restore the saved sprite shaders before selecting the next target.
+0x08020EC4	BR4J	fn	FadeTacticsTarget	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Subtract 0421h and wrap to 7FFFh before shading the selected sprite.
+0x08020EE4	BR4J	fn	ResetTacticsTargetShader	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Write 7FFFh to menu +7Ch.
 0x08021230	BR4J	fn	TacticsDistanceLeft	r5=record	verified	docs/exe45/notes/tactics-menu.md	Increments distance [r5+0x11] 1..5 wrapping 5->1 (further back) and plays SFX 0x7D
 0x08021246	BR4J	fn	TacticsDistanceRight	r5=record	verified	docs/exe45/notes/tactics-menu.md	Decrements distance [r5+0x11] 5..1 wrapping 1->5 (closer) and plays SFX 0x7D
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
