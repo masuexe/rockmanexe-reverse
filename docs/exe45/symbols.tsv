@@ -445,3 +445,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B3E82	BR4J	fn	SpawnElementPowerController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4C
 0x080B3F26	BR4J	fn	SpawnFinalGunController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4D
 0x080B8570	BR4J	fn	MarkingIdle	r5=actor, r7=op-state	verified	docs/exe45/notes/operation-chips.md	Checks the confirmed chip before the marking movement and attack
+0x080AF5AC	BR4J	fn	SpawnBugFixController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x1D spawns the controller that calls NaviStatsInit
