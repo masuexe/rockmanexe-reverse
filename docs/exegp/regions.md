@@ -145,6 +145,11 @@ images agree on 11560 of 12288 bytes (94 percent) when the US byte is read at th
 address plus `0x250`; at the same address only 389 bytes agree. So this 12 KiB block of
 the JP ROM is the same code 0x250 bytes later in the US ROM.
 
+A second block follows the same rule: from `0x08010000` to `0x0801E000` (56 KiB) the two
+images agree on 55585 of 57344 bytes (96.9 percent) at +0x250, and on 2122 bytes at the
+same address. The rest of the ROM does not follow the rule: `0x08020000` to
+`0x08050000` agrees on 5 to 9 percent only.
+
 Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,
 `0x08027040`, `0x08027F9C` and `0x08027FE4`, the chip effect dispatcher `0x080309B0` and
 the setter `0x0802D4F8` match at neither address.
