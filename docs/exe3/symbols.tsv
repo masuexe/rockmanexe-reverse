@@ -286,7 +286,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080CC6C4	A6BE	table	KillrEyeSummonBeam	4xu32	verified	docs/exe3/notes/virus-breeder.md	Beam animation and status selectors for four tiers
 0x080CC7F0	A6BE	fn	Actor_MistMan	r5=obj	verified	docs/exe3/chips.md	`sub=54`, `eff=0x3D`, `param=0`; Dim `0x080FCEC9` -> Spawn `0x080CCA00` -> Actor `0x4E` `0x080CC7F1`; Ghost spawner `0x080CCA1C` -> `MistGhost` `0x85` `0x080E7ABD`; Hitbox `0x080E7
 0x080CDDC0	A6BE	fn	Actor_BowlMan	r5=obj	verified	docs/exe3/chips.md	`sub=59`, `eff=0x40`, `param=0`; Dim `0x080FD221` -> Spawn `0x080CE000` -> Actor `0x52` `0x080CDDC1`; Pin loop `0x080CE01C` -> `BowlPin` `0x8A` `0x080E85F5` -> `FlyingPin` `0x89` `
+0x080CF558	A6BE	fn	DoubleHero_MegaMan	r5=obj	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	Style actor with offset (+10*facing,+8), repeated buster shots and 25-tick damage pulses
 0x080CF79E	A6BE	fn	DoubleHero_SpawnHit	r5=obj	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	DeuxHero and 2xHero use dimmed slash row 0x2B with spark disabled
+0x080CF860	A6BE	fn	DoubleHero_ProtoMan	r5=obj	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	Offset (-10*facing,-8), shared charge and independent slash FX
 0x080D0038	A6BE	fn	ScuttlstSummonEntry	r5=actor	verified	docs/exe3/notes/virus-breeder.md	Fade Scuttlst in with OBJ mosaic
 0x080D01B4	A6BE	table	ScuttlstAttackDispatch	6xptr	verified	docs/exe3/notes/virus-breeder.md	Beam, fire, ice block, lightning, vines, beam
 0x080D04E0	A6BE	table	Scuttlst_PaletteTable	u8[6]	verified	docs/exe3/notes/standard-chips-audit-findings.md	Scuttlst tier palettes {4,0,1,2,3,5}; Tier 0 Null Scuttler uses palette 4
@@ -295,6 +297,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080D391C	A6BE	fn	Actor_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
 0x080D3B76	A6BE	fn	JapanMan_FinisherHitbox	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	JapanMan finisher hitbox setup (0x2B2C0901, row 0x2B non-piercing slash, 4t active)
 0x080D3C98	A6BE	fn	JapanMan_FlurryHitbox	-	verified	docs/exe3/notes/giga-mega-audit-findings.md	JapanMan flurry hitbox setup (0x2B2C0904, row 0x2B non-piercing slash)
+0x080D5620	A6BE	fn	MasterStyle_Controller	r5=obj	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	Three orbit effects, eight attack clones, palette cycle and a shuffled full-field finale
 0x080D5858	A6BE	fn	MasterStyleClonePosition	r5=actor	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	Place attacking clones on alternating sides of target with edge fallback
 0x080D5BD0	A6BE	fn	AtkObj00_WeaponAttachment	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	AttackObj #0 (0x080038C4[0]): MegaMan 0c-xx weapon attachment; follows owner [+0x64] pos/visibility; frees itself when [obj+5]!=0 or (unless byte4 bit6) its one-shot anim ends (0x08002C3C &0x80, !&0x40), clearing owner [+0x4C] only if it still points to self (0x080D5C64..0x080D5CAE)
 0x080D5CBC	A6BE	fn	SpawnWeaponAttachment	r5=obj	verified	docs/exe3/chips.md	Spawn MegaMan 0c-xx weapon attachment effect
@@ -376,6 +379,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EF2F2	A6BE	fn	SpawnSwordyBlade	r5=owner	verified	docs/exe3/notes/virus-breeder.md	Spawns effect 0x13, copies side and saves owner at +0x4C
 0x080EF5BC	A6BE	fn	EffectObj16_StatusOverlay	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	EffectObj 0x16 status overlay (table 0x080EF624): row 0 wood-vines 14-17 (flag 0x0800, pauses anim in IsTimeFreeze), row 1 confuse 14-0F (flag 0x1000, z+40, SFX 0x128 every 48t)
 0x080EFBA0	A6BE	fn	Eff_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
+0x080F0DC4	A6BE	table	MasterStyle_OrbitLooks	3x2 bytes	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	Element and idle animation pairs for the three opening clones
+0x080F0DCA	A6BE	fn	MasterStyle_Orbit	r5=obj	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	Effect 0x2D spirals outward for 31 ticks at half a pixel per step
 0x080F8A20	A6BE	fn	Dim_panlgrab	r5=obj	verified	docs/exe3/chips.md	Dim `0` `0x080F8A20` → AtkObj `0x0B`. Spr `0c-0e` anim 0; SFX `0x78` (drop), `0x79` (land).
 0x080F8CB8	A6BE	fn	Dim_rockcube	r5=obj	verified	docs/exe3/chips.md	Dim `2` `0x080F8CB8` (place SFX `0x93`) → AtkObj `0x12` `0x080D7AA6`, table `0x080D7A88` row 1 (`anim=2 dmg=200 hp=200 life=6000`). Spr **`10-08`** anim 2; SFX **`0x93`** (place), 
 0x080F8D80	A6BE	fn	Dim_mole1	r5=obj	verified	docs/exe3/chips.md	Dim `3` `0x080F8D80`, durations `0x080F8E10` (`480/720/960`), status `0x080B580C` (bit `0x80` submerged only). FX **`0c-14`** anim 0 (`0x25`); SFX `0x91`.

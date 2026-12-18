@@ -75,3 +75,21 @@ The attack clones use the battle MegaMan archive `00-00` at `0x08237820`. The se
 ## Roll and BigHeart
 
 The shared whip state at `0x080B6D3C` sets a 10-tick interval and three hits per group, with one group for Roll and three for BigHeart. The first attack is immediate. The ribbon effect lasts 30 or 90 ticks. Each hit uses `0x12130801` at `0x080B7020`. The falling heart heals 30, 50, 80 or 300 HP as described in [verified chip mechanics](verified-chip-mechanics.md).
+
+## Double Hero and Master Style presentation
+
+Verified 2026-12-18 in White US (`A6BE`) by tracing the actor dispatch, effect parameters and sprite data.
+
+### DeuxHero and 2xHero
+
+- At `0x080FD3AE` and `0x080FD3BA` the course spawns separate actors. MegaMan (`0x080CF558`) hides the player and uses the player's style palette and idle pose at panel center plus (10 × facing, 8) pixels. ProtoMan (`0x080CF860`) starts animation 0 of `08-09` at the opposite offset, with a warp at z = 16 and sound 0x92.
+- MegaMan waits 30 ticks. ProtoMan waits for the end of his 30-tick animation and a further 10 ticks. Both increment the counter at `0x0200A828` and wait for 2. Both play SimpleEffect rows 0x46, 0x47 and 0x48 at their feet (`14-08` animations 0, 1 and 2). Each lasts 20 ticks. The separate state countdowns load 20, 20 and 25 on setup and decrement on subsequent ticks. MegaMan plays 0xB5 once.
+- The damage timer starts at 1 and reloads with 25. MegaMan submits the hit at `0x080CF75A` and ProtoMan restarts animation 5 at `0x080CFA90`. The independent visual timer starts and reloads at 20 for DeuxHero or 10 for 2xHero. Each actor picks its own random enemy panel. MegaMan uses the style's buster pose, sound 0x6E and spark 1 or 10 (`0x080CF7D0`). ProtoMan uses SimpleEffect 0x49 and sound 0x75 (`0x080CFB3C`). 2xHero adds palette 1 through 8 from the top three RNG bits. This produces 7 or 22 volleys during 7 or 10 damage pulses.
+- Both actors wait 30 ticks after the last pulse. MegaMan restores the player at `0x080CF794`. ProtoMan hides, plays the outgoing warp at z = 16 and waits 15 ticks after the animation end check.
+
+### Master Style
+
+- Effect 0x2D (`0x080F0DCA`) reads (element, idle animation) pairs (2,1), (3,2), (1,3) from `0x080F0DC4`. Multiply the element by three for the palette. The three effects spawn in reverse order. For index i = 0..2 the initial phase is i × 0x555555 + 0x155555. After the initial 30-tick hold, step n = 1..31 adds n × 0x2C0B0 to the initial phase. Bits 16..23 give the angle for `0x08000EC0` at radius n/2 pixels. The white shader drops from 31 to 0. A final 30-tick hold follows.
+- Clone weapons use SimpleEffect rows 0x50 and 0x51. The fist lasts 23 ticks within its 30-tick pose. The blade lasts 22 ticks. Row 0x52 draws the slash at ground level. Flash parameters are 0x00010400 per clone and 0x00012000 for the finale (variant 0, duration 4 or 32, mode 1).
+- At `0x080D5792` the high halfword of 0x003C0048 gives a 60-tick lifetime to the third glow at the actor's position. The actor starts in the user's palette. While bit 1 of the countdown is set before decrement, subtract three from an accumulator initialized at 12, wrapping negative values to 12, and apply the result. Restore the original palette on impact.
+- The finale uses packed hit 0x16170280 and effect 0x0E row 1 across region 0x80 (all panels). The shuffle at `0x080EED34` precedes an immediate burst. The timer at `0x080EED4C` reloads with four and triggers on underflow, spacing subsequent bursts five ticks apart. The effect is SimpleEffect 0x2B (`14-00` animation 1, eight ticks). Sound 0xE6 and shake (3,90) accompany the start of the sequence.
