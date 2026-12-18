@@ -24,11 +24,9 @@ method-major grouping does not do, so that ordering is what proves the layout.
 | 6 | `0x0800C714` | `0x0800C7C0` | `0x0800C848` | **the background**: 0x0800C714 setup, 0x0800C7C0 step, 0x0800C848 offset write |
 | 7 | `0x0800C970` | `0x0800C98C` | `0x0800C9A0` | same as method 0: the code is identical except the branch targets |
 
-Only three of the eight methods are named, because only three hold a routine that
-Only one of the eight methods is named, because only one holds a routine that
-`notes/battle-backgrounds.md` already records: `0x0800C714`, `0x0800C7C0` and `0x0800C848` are entries
-6, 14 and 22, which is method 6's three variants. So method 6 is the background's. The other seven are
-named by their place in the table and nothing more.
+Entries 6, 14 and 22 are method 6's three variants: `notes/battle-backgrounds.md` records
+`0x0800C714`, `0x0800C7C0` and `0x0800C848` there. So method 6 is the background's. The other
+seven methods were skimmed and are noted in the table above.
 
 Method 0 is a size pair on the halfwords at +0x16 and +0x18. Variant 1 (0x0800C354) decrements
 both with a 0x3F mask. Variant 2 (0x0800C368) writes the halved values (+0x16 >> 1 and
