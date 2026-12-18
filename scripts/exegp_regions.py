@@ -98,6 +98,7 @@ MORE_IDENTICAL = [
     (0x081CD2A8, 0x08173FAC, 4345, "the 4-byte record table"),
     (0x083B96A4, 0x083A8D44, 28, "alphabet code list"),
     (0x08056844, 0x08056B3C, 24973, "the 0x0805 asset block"),
+    (0x08160604, 0x08106D7C, 84, "the M4A player table"),
 ]
 
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
@@ -296,6 +297,9 @@ def check(rom: Rom) -> list[str]:
             "the %s differs" % label
     said.append("Five more tables are byte-identical: the frame offsets, the kind table, records4, "
                 "the alphabet list and the asset block.")
+    assert j[0x08160604 - BASE:0x08160604 - BASE + 84] == u[0x08106D7C - BASE:0x08106D7C - BASE + 84]
+    assert j[0x08160604 - BASE + 84] != u[0x08106D7C - BASE + 84]
+    said.append("The 84-byte M4A player table (12 bytes by 7) is byte-identical; the next byte differs.")
 
     return said
 
@@ -390,8 +394,9 @@ def build(rom: Rom) -> str:
     add("| 4-byte record table | `0x081CD2A8` | `0x08173FAC` | 4345 bytes |")
     add("| alphabet code list | `0x083B96A4` | `0x083A8D44` | 28 bytes |")
     add("| the 0x0805 asset block | `0x08056844` | `0x08056B3C` | 24973 bytes |")
+    add("| M4A player table, 12 bytes by 7 | `0x08160604` | `0x08106D7C` | 84 bytes |")
     add("")
-    add("So a reader can take these twelve tables from either release. The bytes after the text id")
+    add("So a reader can take these thirteen tables from either release. The bytes after the text id")
     add("map differ, so the map ends at 164 bytes.")
     add("")
     add("The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address")
