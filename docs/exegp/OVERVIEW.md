@@ -77,7 +77,7 @@ Each note named here has a script that asserts its numbers with `--check`.
 
 | Item | Count |
 |---|---|
-| Top level pages | 7 |
+| Top level pages | 8 |
 | Notes | 48 |
 | Check scripts | 50 |
 | Symbol rows | 292 |
