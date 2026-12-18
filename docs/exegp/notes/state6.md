@@ -57,5 +57,5 @@ At switch 0 the handler sets the switch to 1 and calls 0x08004E18.
 
 - **Whether a normal game path reaches these states.** The writes are not a normal input path.
 - **Sub-state 2 step 2 past switch 2.** Partly followed; see section 4.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

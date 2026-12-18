@@ -111,7 +111,7 @@ def build(rom: Rom) -> str:
     add("")
     add("## 3. What this does not read")
     add("")
-    add("- **The chip table.** Still unfound.")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("- **The deck format.** The save that would have shown it is empty.")
     add("- **What the asset records drive.** They are indices into something; what was not followed.")
     add("")

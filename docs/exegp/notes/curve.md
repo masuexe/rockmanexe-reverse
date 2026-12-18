@@ -45,5 +45,5 @@ for as far as both are clean, so the same curve is stored twice.
 - **What the curve is for.** Its shape fits a fixed-point trig or easing function, but no consumer
   was read, so that is an inference and not recorded as fact.
 - **The navi HP table.** Still unfound; this table is not it.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

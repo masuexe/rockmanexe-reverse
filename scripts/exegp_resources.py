@@ -180,8 +180,6 @@ def build(rom: Rom) -> str:
     add("event records, not chips.")
     add("")
 
-    add("## 4. What this does not read")
-    add("")
     add("## 4. The table has no reference")
     add("")
     add("The table has **no reference anywhere in the ROM**. No literal holds `0x081CC334` or `0x081CC335`, and no")
@@ -196,7 +194,7 @@ def build(rom: Rom) -> str:
     add("- **What each descriptor loads.** The 38 entries are recorded; the loader that consumes them was not")
     add("  followed, so which region holds chips, which navis and which text was not determined.")
     add("- **The 14 code entries.** They are routines the descriptor list names; their bodies were not read.")
-    add("- **The chip table.** It is still unfound. This table narrows where it can be, to the four regions above.")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md). This table narrows where it can be, to the four regions above.")
     add("")
     return "\n".join(out) + "\n"
 

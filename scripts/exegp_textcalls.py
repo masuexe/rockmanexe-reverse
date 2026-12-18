@@ -127,7 +127,7 @@ def build(rom: Rom) -> str:
     add("## 4. What this does not read")
     add("")
     add("- **Which data supplies the id.** Not traced.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

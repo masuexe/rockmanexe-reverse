@@ -176,7 +176,7 @@ def build(rom: Rom) -> str:
     add("## 5. What this does not read")
     add("")
     add("- **The chip screen.** It was not reached, so its text ids are unknown.")
-    add("- **The chip table.** It remains unfound, and `notes/chip-search.md` records the static exclusions.")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md). `notes/chip-search.md` records the static exclusions.")
     add("- **Whether the chip screen even uses the text reader.** It probably does, since every other screen")
     add("  traced does, but that is an expectation rather than a measurement.")
     add("")

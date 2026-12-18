@@ -23,7 +23,7 @@ supply a deck to compare against, so the deck-encoding format cannot be read fro
 
 ## 3. What this does not read
 
-- **The chip table.** Still unfound.
+- **The chip table.** Found later; see [chips.md](../chips.md).
 - **The deck format.** The save that would have shown it is empty.
 - **What the asset records drive.** They are indices into something; what was not followed.
 

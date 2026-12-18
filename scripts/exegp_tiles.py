@@ -108,8 +108,8 @@ def build(rom: Rom) -> str:
     add("")
     add("- **What draws from it.** No consumer was read, so whether it serves the HUD, a font or both is an")
     add("  inference from the shape and not recorded as fact.")
-    add("- **The digit table.** Still unfound.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The digit table.** Found later; see [chips.md](../chips.md).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

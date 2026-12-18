@@ -204,7 +204,7 @@ def build(rom: Rom) -> str:
     add("- **What the strings say.** The codes are located, but the glyph tables are unfound, so the codes")
     add("  cannot be turned into characters.")
     add("- **Which string is which.** The 48 terminated runs are addressed but not named.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

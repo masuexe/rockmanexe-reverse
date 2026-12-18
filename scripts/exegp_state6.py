@@ -146,7 +146,7 @@ def build(rom: Rom) -> str:
     add("")
     add("- **Whether a normal game path reaches these states.** The writes are not a normal input path.")
     add("- **Sub-state 2 step 2 past switch 2.** Partly followed; see section 4.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

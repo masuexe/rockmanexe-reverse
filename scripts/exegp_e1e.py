@@ -136,7 +136,7 @@ def build(rom: Rom) -> str:
     add("")
     add("- **What the records mean.** Not decoded. The id range 620 to 1072 does not match a chip id.")
     add("- **What reads the table.** No reader was found.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

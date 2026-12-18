@@ -51,5 +51,5 @@ run ends, rather than the word after the last aligned pair, finds 48.
 - **What the strings say.** The codes are located, but the glyph tables are unfound, so the codes
   cannot be turned into characters.
 - **Which string is which.** The 48 terminated runs are addressed but not named.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

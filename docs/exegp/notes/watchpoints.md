@@ -38,5 +38,5 @@ watchpoint mechanism works but cannot yet drive a repeated trace.
 - **The writer of the gate byte.** One stop was caught but the pc was not the store.
 - **Why resume fails.** The stub answers the first `c` and then stops responding; its source was
   not read.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

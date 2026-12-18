@@ -156,7 +156,7 @@ def build(rom: Rom) -> str:
     add("- **Which sound id a battle event uses.** The table says which player carries a song, not which")
     add("  song a given action plays. Finding that needs a trace of the play routine.")
     add("- **The song data format.** The pointers are recorded; the sequence format was not decoded.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 

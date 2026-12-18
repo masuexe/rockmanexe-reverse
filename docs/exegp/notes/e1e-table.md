@@ -75,5 +75,5 @@ pointer, not a literal base load. That is the open question for an extractor.
 
 - **What the records mean.** Not decoded. The id range 620 to 1072 does not match a chip id.
 - **What reads the table.** No reader was found.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

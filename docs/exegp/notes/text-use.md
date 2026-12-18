@@ -30,5 +30,5 @@ it will not reach the chip table.
   so another string source exists and was not found.
 - **Whether the watch armed correctly.** The same mechanism did fire on `0x02004E44`, so it works;
   the master table simply was not accessed.
-- **The chip table.** Still unfound (`notes/chip-search.md`).
+- **The chip table.** Found later; see [chips.md](../chips.md).
 

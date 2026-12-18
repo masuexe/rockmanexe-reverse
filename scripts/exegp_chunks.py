@@ -85,7 +85,7 @@ def build(rom: Rom) -> str:
     add("")
     add("- **What the list is for.** Unknown.")
     add("- **What reads it.** No consumer was found.")
-    add("- **The chip table.** Still unfound (`notes/chip-search.md`).")
+    add("- **The chip table.** Found later; see [chips.md](../chips.md).")
     add("")
     return "\n".join(out) + "\n"
 
