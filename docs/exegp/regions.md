@@ -100,6 +100,10 @@ These tables hold the same bytes in both releases:
 
 So a reader can take these five tables from either release.
 
+The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address
+`0x08486A5C`: only the first 4 bytes are equal and the US records are mostly zero. That
+mapping is wrong, so the US card table was not located.
+
 ## 6. The US name encoding
 
 The US name strings are not the Japanese 16-bit code list. They use a plain letter map,

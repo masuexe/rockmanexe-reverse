@@ -336,7 +336,7 @@ def build(rom: Rom) -> str:
     add("| battle background graphics, 51 words | `0x0875E318` | `0x087493B0` | 204 bytes |")
     add("")
     add("So a reader can take these five tables from either release.")
-    add(""
+    add("")
     add("The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address")
     add("`0x08486A5C`: only the first 4 bytes are equal and the US records are mostly zero. That")
     add("mapping is wrong, so the US card table was not located.")
