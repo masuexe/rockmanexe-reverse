@@ -342,6 +342,11 @@ def check(rom: Rom) -> list[str]:
     assert (hi3 - lo3) // 1024 == 76, "the whole 0x250 block size changed"
     said.append("The two blocks are one: 0x0800B000 to 0x0801E000 (76 KiB) agrees on %d bytes (96.6%%)." % eq3)
 
+    for a, n in ((0x0800B08C, 80), (0x0800B0B0, 80), (0x0800B0E0, 60)):
+        assert j[a - BASE:a - BASE + n] == u[a - BASE + 0x228:a - BASE + 0x228 + n], \
+            "the 0x228 symbol at %08X changed" % a
+    said.append("Three early block symbols use a shift of 0x228 instead, matching 80, 80 and 60 bytes.")
+
     return said
 
 
@@ -516,7 +521,9 @@ def build(rom: Rom) -> str:
     add("| `ObjectDispatchInner` | `0x0801B6CC` | `0x0801B91C` | 18 |")
     add("")
     add("These seventeen are registered as A89E symbol rows. Three more in the block use a shift")
-    add("of `0x228` instead: `gGateCheck2`, `gState6GateCheck` and `State6Gate`.")
+    add("of `0x228` instead: `gGateCheck2`, `gState6GateCheck` and `State6Gate`. They match 80, 80")
+    add("and 60 bytes at that shift and 0 bytes at `0x250`, so the shift is a fact of these three")
+    add("routines and not a measurement error. They are registered too.")
     add("")
     add("## 8. The US name encoding")
     add("")
