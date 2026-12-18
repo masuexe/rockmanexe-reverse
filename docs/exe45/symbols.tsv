@@ -210,6 +210,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08020EE4	BR4J	fn	ResetTacticsTargetShader	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Write 7FFFh to menu +7Ch.
 0x08021230	BR4J	fn	TacticsDistanceLeft	r5=record	verified	docs/exe45/notes/tactics-menu.md	Increments distance [r5+0x11] 1..5 wrapping 5->1 (further back) and plays SFX 0x7D
 0x08021246	BR4J	fn	TacticsDistanceRight	r5=record	verified	docs/exe45/notes/tactics-menu.md	Decrements distance [r5+0x11] 5..1 wrapping 1->5 (closer) and plays SFX 0x7D
+0x08021464	BR4J	fn	ReturnFromTacticsCard	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Restore the parent and clear its substate.
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
 0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
 0x08022F1C	BR4J	fn	CompareSideHalves	r0=side1, r1=side0, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the two side halfwords and which side is larger

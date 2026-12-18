@@ -180,3 +180,9 @@ next application adds 31, repeating every 31 ticks. There is no hold
 at zero. The cursor animation and the target brightness use separate
 clocks. The selected operator's worn layers copy its shader (080909EC,
 08090A34).
+
+A chip card exit at 08020916 calls 08021464. That routine restores the
+parent byte at +01h from +05h with bit 7 cleared, and zeros the halfword
+at +02h. Returning to target selection therefore runs setup again,
+including the shader seed. The target list only applies the highlight
+when the substate check at 08020148 reads 10h.
