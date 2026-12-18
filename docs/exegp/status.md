@@ -11,9 +11,9 @@ Done:
 - [rom-map.md](rom-map.md) records the boot, the IWRAM and EWRAM anchors, the frame state
   and the random mixer.
 
-Done: [regions.md](regions.md) records the first JP/US comparison; both the `A89J` and the `A89E` image are at hand.
+Done: [regions.md](regions.md) records the JP/US comparison: the mapped anchors, the US chip and text tables, the 76 KiB block that moved by 0x250, and the tables that are identical.
 
-Open: the JP/US difference is only started; see regions.md.
+Open: the US text ids and the card field meanings are not decoded; see regions.md.
 
 ## M2.2 Chip tables, navi tables and the program deck
 
