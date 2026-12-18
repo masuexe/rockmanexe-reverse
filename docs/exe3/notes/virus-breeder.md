@@ -29,3 +29,13 @@ Five actors select from the weights at `0x0800D793`. `0x08007750` excludes uncap
 ## Scuttlst dispatch
 
 `0x080D01B4` dispatches six selected tiers. Tiers 0 and 5 share the beam at `0x080D01CC`. Tier 1 spawns attack 0x7B via `0x080E69EE`, with a 120-tick hold. Each pillar checks the next column for a target at `0x080E6A1A` and steps at most one row toward it. Tier 2 spawns attack 0x91 via `0x080E9860`. The aqua block (`10-08`) waits 12 ticks, switches to animation 4 and advances at 10 px/t. Tier 3 uses attack 0x53 row 5 at `0x080E0426` for lightning (`14-0E`, SFX 0xBB). Tier 4 shows vines on occupied solid enemy panels and applies the solid enemy-area hit at 33 ticks remaining, with descriptors `0x1A190688` or `0x1A190687` and status `0x3200` at `0x080D03B6`.
+
+### Attack sprite positions
+
+Static check of White US (`A6BE`), 2026-12-17. For both beam tiers the summon passes its panel to `0x080E6C10`. Attack 0x7C keeps that panel for hit detection. Its initializer at `0x080E6AA4` obtains the direction at `0x080E6AB4` and the panel center at `0x080E6ABE`, then adds `direction × (96 << 16)` to the X coordinate. The Y coordinate stays at the panel center and Z is zero. Sprite `10-47` uses animation 0 and horizontal flip `side XOR 1`. After the 50-tick attack phase the beam switches to animation 2 at `0x080E6BE8`.
+
+Fire pillars (`0x080E6850`), the sliding ice block (`0x080E96FA`) and lightning (`0x080E0484`) start at their attack panel centers at Z zero. Vines use SimpleFx 0x4A at each selected panel center at Z zero (`0x080D0374..0x080D0380`).
+
+## Swordy blade and slash
+
+Static check of White US (`A6BE`), 2026-12-17. Swordy calls `0x080EF2F2` during initialization at `0x080C022C`. Effect 0x13 (`0x080EF254`) loads sprite `10-02` with horizontal flip `side XOR 1`. Each update at `0x080EF2AA` reads the owner pointer at +0x4C, takes its animation (+0x10), position (+0x34 through +0x3C), tier (+4) as the blade palette and fade, and retires when the owner is gone. The separate slash at `0x080C04B0` uses the center of the next panel. Its four SimpleFx halfwords at `0x080C0508` are `0028`, `0227`, `0427` and `0034`, with the side added in bit 15.
