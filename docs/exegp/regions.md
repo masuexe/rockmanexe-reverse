@@ -125,7 +125,22 @@ Of the 4736 bytes in the two card tables, 2864 are equal. These fields differ in
 148 records: `+0x04`, `+0x0E`, `+0x12` and `+0x16` to `+0x1B`. Other fields differ in
 part of the records, from 2 records at `+0x10` to 147 at `+0x1A`.
 
-## 6. The US name encoding
+## 6. The US object vtable moves by 0x250
+
+The battle object vtable has 24 entries in both releases, at JP `0x081CC47C` and US
+`0x08173180`. **Every US entry is its JP address plus `0x250`:**
+
+| Entry | JP | US |
+|---|---|---|
+| 0 | `0x0800C338` | `0x0800C588` |
+| 1 | `0x0800C39C` | `0x0800C5EC` |
+| 6 | `0x0800C714` | `0x0800C964` |
+
+Method 0 is identical for 400 bytes, method 1 for 400 and method 2 for 224, so the
+bodies did not change: they moved. A reader can carry any JP vtable method to the US ROM
+by adding `0x250`.
+
+## 7. The US name encoding
 
 The US name strings are not the Japanese 16-bit code list. They use a plain letter map,
 and a control code ends each entry:
@@ -146,7 +161,7 @@ holds 4691 entries that a control code ends. The share of letter codes per 0x100
 is 84 percent at the start, at most 25 percent just before it, 60 percent in the last
 block and 14 percent just after it, which is how the two ends were found.
 
-## 7. What this does not read
+## 8. What this does not read
 
 - **A full table-by-table difference.** Only the anchors above were compared.
 - **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.
