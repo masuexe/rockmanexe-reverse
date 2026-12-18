@@ -262,6 +262,16 @@ def check(rom: Rom) -> list[str]:
     assert j[JP_CARDS - BASE + 0x0E:JP_CARDS - BASE + 0x10] == bytes([0x0A, 0x00])
     said.append("The US card table is at 0x08195E9E: the same 148 records of 0x20 bytes, shifted.")
 
+    field_diff = {}
+    for i in range(CARD_RECORDS * CARD_STRIDE):
+        if j[JP_CARDS - BASE + i] != u[US_CARDS - BASE + i]:
+            field_diff[i % CARD_STRIDE] = field_diff.get(i % CARD_STRIDE, 0) + 1
+    assert field_diff == {4: 148, 5: 108, 8: 49, 9: 142, 10: 146, 11: 94, 14: 148, 16: 2,
+                          18: 148, 22: 148, 23: 148, 24: 148, 25: 148, 26: 147, 27: 148},         "the card field difference map changed"
+    assert sum(1 for i in range(CARD_RECORDS * CARD_STRIDE)
+               if j[JP_CARDS - BASE + i] == u[US_CARDS - BASE + i]) == 2864
+    said.append("Of the 4736 card bytes, 2864 are equal; fields 4, 14 and 18 to 27 differ in all 148 records.")
+
     return said
 
 
@@ -357,6 +367,10 @@ def build(rom: Rom) -> str:
     add("the JP address: the same 148 records of 0x20 bytes, and all 148 share the first 4")
     add("bytes. The JP records keep more fields (for example +0x0C reads 0x0D6C in record 0)")
     add("where the US records hold zero from +0x0E on.")
+    add("")
+    add("Of the 4736 bytes in the two card tables, 2864 are equal. These fields differ in all")
+    add("148 records: `+0x04`, `+0x0E`, `+0x12` and `+0x16` to `+0x1B`. Other fields differ in")
+    add("part of the records, from 2 records at `+0x10` to 147 at `+0x1A`.")
     add("")
     add("## 6. The US name encoding")
     add("")

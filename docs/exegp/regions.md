@@ -107,6 +107,10 @@ the JP address: the same 148 records of 0x20 bytes, and all 148 share the first 
 bytes. The JP records keep more fields (for example +0x0C reads 0x0D6C in record 0)
 where the US records hold zero from +0x0E on.
 
+Of the 4736 bytes in the two card tables, 2864 are equal. These fields differ in all
+148 records: `+0x04`, `+0x0E`, `+0x12` and `+0x16` to `+0x1B`. Other fields differ in
+part of the records, from 2 records at `+0x10` to 147 at `+0x1A`.
+
 ## 6. The US name encoding
 
 The US name strings are not the Japanese 16-bit code list. They use a plain letter map,
