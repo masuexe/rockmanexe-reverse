@@ -289,7 +289,8 @@ def build(rom: Rom) -> str:
     add("  not traced.")
     add("- **What each method does.** The roles above are read from each group's first routine and from where the")
     add("  background routines sit. The bodies were not followed.")
-    add("- **The chip and navi tables.** The vtable gives the object frame; the tables were still not found.")
+    add("- **The chip and navi tables.** They are in the top-level chips.md and navis.md; this note only") 
+    add("  covers the object frame.")
     add("")
     return "\n".join(out) + "\n"
 

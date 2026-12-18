@@ -145,6 +145,9 @@ def build(rom: Rom) -> str:
     add("**The chip record table has not been found.** This document records the search so the next attempt does")
     add("not repeat it, and so each exclusion is testable rather than remembered.")
     add("")
+    add("**Superseded.** The chip tables were found later. See [chips.md](../chips.md) and")
+    add("[notes/chip-records.md](chip-records.md) for the tables. This note stays as the record of the search.")
+    add("")
 
     add("## 1. The six tests and what each excluded")
     add("")
