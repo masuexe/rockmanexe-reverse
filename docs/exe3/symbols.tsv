@@ -335,6 +335,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080E4C20	A6BE	fn	Atk_KingMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC22C` (sub 48, eff `0x32`, p=0) -> Actor `0x41` `0x080C8304` -> Atk `0x70` `0x080E4C20`. Spr: `08-0c` (anim 0/3, shadow ON), `10-3e` (anim 0). SFX: `0x7E`, `0xB2`.
 0x080E557C	A6BE	fn	Atk_Punk	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
 0x080E5DF4	A6BE	fn	Atk_Punk	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FC638` (sub 53, eff `0x36`, p=0) -> Actor `0x45` `0x080C9B78` -> Atk `0x74` `0x080E557C`, Atk `0x77` `0x080E5DF4`. Spr: `08-0b` (anim 0/3/4/5/6/7, shadow ON), `10-40`, `1
+0x080E6AA4	A6BE	fn	ScuttlstBeamInit	r5=attack	verified	docs/exe3/notes/virus-breeder.md	Attack 0x7C centers sprite 10-47 96 px ahead of the source panel, z=0, flip=side XOR 1
 0x080E6C54	A6BE	fn	AtkObj_KillrEyeBeam	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	KillrEye dimmed beam row 0x1F (Breaking+Dimmed+Invis-pierce), 64t independent segment lifetime
 0x080E73C0	A6BE	fn	AtkObj82_ShakeDoll	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Shake1-3: row 0x33 Breaking, Guard active, hp=0xFFFF survives Breaking & Holes; fallback row 0x1B
 0x080E7664	A6BE	fn	AtkObj_Sensor	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Sensor1-3: fire anims [8,7,9] (5t), Eff 0x22 10-45 radar / 4t + SFX 0xEC, Pauses on dim (checks IsBattleOver)
@@ -361,6 +362,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EED0C	A6BE	table	Eff0E_Table	4x 2B {simple_fx_row, sfx}	verified	docs/exe3/notes/battle-audio-and-deletion.md	Eff[0x0E] storm table; row 2 (Balance) = {0x2C (lightning 0c-2c), 0xBB}
 0x080EEDE0	A6BE	fn	EffectObj_TurnGuardian	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0F turn-start Guardian spawner triggering Dim 0x10 (0x080F981C)
 0x080EEFDC	A6BE	fn	Eff_MetalMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080F9D38` (sub 23, eff `0x14`, p=0) -> Actor `0x1C` `0x080BE2C0`, Eff `0x11` `0x080EEFDC`. Spr: `08-0a` (anim 0/3/4, gear anim 9). SFX: `0x92`, `0xB4`, `0x7E`.
+0x080EF254	A6BE	fn	SwordyBladeEffect	r5=effect	verified	docs/exe3/notes/virus-breeder.md	Effect 0x13 draws 10-02 at its owner with matching animation, tier palette and fade
+0x080EF2F2	A6BE	fn	SpawnSwordyBlade	r5=owner	verified	docs/exe3/notes/virus-breeder.md	Spawns effect 0x13, copies side and saves owner at +0x4C
 0x080EF5BC	A6BE	fn	EffectObj16_StatusOverlay	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	EffectObj 0x16 status overlay (table 0x080EF624): row 0 wood-vines 14-17 (flag 0x0800, pauses anim in IsTimeFreeze), row 1 confuse 14-0F (flag 0x1000, z+40, SFX 0x128 every 48t)
 0x080EFBA0	A6BE	fn	Eff_DrillMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FB4B8` (sub 38, eff `0x29`, p=0) -> Actor `0x37` `0x080C4F00` -> Eff `0x1B` `0x080EFBA0`, Atk `0x64` `0x080E26EC`, Atk `0x65` `0x080E293C`, Atk `0x5F` `0x080E1E78`. Spr: 
 0x080F8A20	A6BE	fn	Dim_panlgrab	r5=obj	verified	docs/exe3/chips.md	Dim `0` `0x080F8A20` → AtkObj `0x0B`. Spr `0c-0e` anim 0; SFX `0x78` (drop), `0x79` (land).
