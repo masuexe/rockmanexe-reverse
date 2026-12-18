@@ -86,6 +86,11 @@ US_CARDS = 0x08195E9E
 CARD_RECORDS = 148
 CARD_STRIDE = 0x20
 
+# The byte map the dispatch routine 0 indexes by the record +0x11.
+JP_TEXT_ID_MAP = 0x082A0DE0
+US_TEXT_ID_MAP = 0x08226720
+TEXT_ID_MAP_BYTES = 164
+
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
 US_UPPER_BASE = 0x5E
 US_LOWER_BASE = 0xEB
@@ -272,6 +277,11 @@ def check(rom: Rom) -> list[str]:
                if j[JP_CARDS - BASE + i] == u[US_CARDS - BASE + i]) == 2864
     said.append("Of the 4736 card bytes, 2864 are equal; fields 4, 14 and 18 to 27 differ in all 148 records.")
 
+    assert j[JP_TEXT_ID_MAP - BASE:JP_TEXT_ID_MAP - BASE + TEXT_ID_MAP_BYTES] == \
+        u[US_TEXT_ID_MAP - BASE:US_TEXT_ID_MAP - BASE + TEXT_ID_MAP_BYTES]
+    assert j[JP_TEXT_ID_MAP - BASE + TEXT_ID_MAP_BYTES] != u[US_TEXT_ID_MAP - BASE + TEXT_ID_MAP_BYTES]
+    said.append("The 164-byte text id map is byte-identical; the bytes after it differ.")
+
     return said
 
 
@@ -358,8 +368,11 @@ def build(rom: Rom) -> str:
     add("| battle background descriptors | `0x081CC4DC` | `0x081731E0` | 620 bytes |")
     add("| battle background maps, 51 words | `0x087566EC` | `0x08741784` | 204 bytes |")
     add("| battle background graphics, 51 words | `0x0875E318` | `0x087493B0` | 204 bytes |")
+    add("| text id map, bytes | `0x082A0DE0` | `0x08226720` | 164 bytes |")
+    add("| tile index map | `0x0815F5F8` | `0x08105D70` | 156 bytes |")
     add("")
-    add("So a reader can take these five tables from either release.")
+    add("So a reader can take these seven tables from either release. The bytes after the text id")
+    add("map differ, so the map ends at 164 bytes.")
     add("")
     add("The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address")
     add("`0x08486A5C`: only the first 4 bytes are equal and the US records are mostly zero. That")
