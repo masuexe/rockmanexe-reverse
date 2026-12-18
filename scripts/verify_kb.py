@@ -214,6 +214,29 @@ def verify_hygiene(tracked_files: list[Path]) -> list[str]:
     return errors
 
 
+SECTION_RE = re.compile(r"^## (\d+)\.\s")
+
+
+def verify_sections(tracked_files: list[Path]) -> list[str]:
+    """A note numbers its sections from 1. A repeated number means a stale heading."""
+    errors: list[str] = []
+    for path in tracked_files:
+        if path.suffix.lower() != ".md" or not path.is_file():
+            continue
+        rel = path.relative_to(REPO_ROOT)
+        seen: dict[int, int] = {}
+        for line_no, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
+            m = SECTION_RE.match(line)
+            if not m:
+                continue
+            n = int(m.group(1))
+            if n in seen:
+                errors.append(f"{rel}:{line_no}: duplicate section number {n} (first at line {seen[n]})")
+            else:
+                seen[n] = line_no
+    return errors
+
+
 def main() -> int:
     all_errors: list[str] = []
 
@@ -230,6 +253,8 @@ def main() -> int:
     tracked = get_tracked_files()
     hygiene_errs = verify_hygiene(tracked)
     all_errors.extend(hygiene_errs)
+
+    all_errors.extend(verify_sections(tracked))
 
     if all_errors:
         print(f"[FAIL] {len(all_errors)} issue(s) found:", file=sys.stderr)
