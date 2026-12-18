@@ -458,3 +458,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080BAE54	BR4J	fn	FireArmAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 4B, three or five flames
 0x080BEE34	BR4J	fn	StarManAction8B	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8B, target lookup after countdown
 0x080C0BB4	BR4J	fn	ForteAction8D	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8D, eight pairs of shots
+0x0800E334	BR4J	fn	SavedNaviStatsBlock	r0=navi -> ptr	verified	docs/exe45/notes/buster-stats.md	Return the 0x40-byte navi block in the saved array at [r10+0x78]
+0x0800E374	BR4J	fn	SetCurrentNaviSavedByte	r0=offset r1=value	verified	docs/exe45/notes/buster-stats.md	Write a byte to the current navi saved stats
+0x080302F8	BR4J	fn	CurrentNaviItemCount	r0=item -> u8	verified	docs/exe45/notes/buster-stats.md	Read from the current 0x30-byte inventory or return zero on failed check
+0x080305C0	BR4J	fn	RefreshBusterAttack	void	verified	docs/exe45/notes/buster-stats.md	Copy item 0x22 count to saved attack before battle and on opening navi status
+0x080739B0	BR4J	table	gMysteryDataGroups	u32[52]	verified	docs/exe45/notes/buster-stats.md	Map lists by area group minus 0x80, null gaps and a word 1 terminator
+0x08073D0A	BR4J	fn	LookupMysteryData	r0=flag	verified	docs/exe45/notes/buster-stats.md	Find the record in the current map and filter types 3 and 6 by navi ID
+0x080B5FF4	BR4J	fn	ChargedShotAction	r5=actor	verified	docs/exe45/notes/buster-stats.md	Action 0x24 fires projectile 6 on timer 1 then recovers by distance and rapid
