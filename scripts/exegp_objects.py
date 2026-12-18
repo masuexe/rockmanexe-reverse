@@ -40,7 +40,7 @@ OBJECT_STATE_OFFSET = 0x11AE
 METHOD_NOTES = {
     0: "**a size pair** at +0x16 and +0x18 (see the paragraph after the table)",
     1: "partly read: variant 1 is a no-op (bx lr); variant 0 calls 0x0800C150; variant 2 loops over the halfword at 0x02003670",
-    2: "not read",
+    2: "partly read: variant 1 is a no-op (bx lr); variant 0 calls 0x0800C150; variant 2 loops over the halfword at 0x02003670 (same shape as method 1, different body)",
     3: "not read",
     4: "not read",
     5: "not read",
