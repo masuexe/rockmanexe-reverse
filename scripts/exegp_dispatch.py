@@ -208,7 +208,7 @@ def build(rom: Rom) -> str:
     add("- **What each text says.** The ids are recorded; the strings behind them were not read.")
     add("- **Which object carries this table.** The readers take a record and read its +0x10, but which")
     add("  structure that record belongs to was not traced.")
-    add("- **The chip effect table.** This is not it. The chip effect dispatch is still unfound.")
+    add("- **The chip effect table.** This is not it. The chip effect dispatch is in notes/chip-effects.md.")
     return "\n".join(out) + "\n"
 
 
