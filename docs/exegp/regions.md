@@ -107,7 +107,11 @@ These tables hold the same bytes in both releases:
 | M4A player table, 12 bytes by 7 | `0x08160604` | `0x08106D7C` | 84 bytes |
 | region B head | `0x08160000` | `0x08106514` | 216 bytes |
 
-So a reader can take these fourteen tables from either release. The bytes after the text id
+So a reader can take these fourteen tables from either release. Two extents are fixed by a
+byte that differs just after them: the asset block ends at 24973 bytes and the region B head
+at 216. Region D starts with 16 zero bytes in both releases.
+
+The bytes after the text id map differ. The old text id map sentence below stands.
 map differ, so the map ends at 164 bytes.
 
 The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address
