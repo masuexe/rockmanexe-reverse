@@ -5,6 +5,9 @@ Generated from the ROM by `scripts/exegp_chipsearch.py`. Do not edit by hand.
 **The chip record table has not been found.** This document records the search so the next attempt does
 not repeat it, and so each exclusion is testable rather than remembered.
 
+**Superseded.** The chip tables were found later. See [chips.md](../chips.md) and
+[notes/chip-records.md](chip-records.md) for the tables. This note stays as the record of the search.
+
 ## 1. The six tests and what each excluded
 
 | Test | Result |

@@ -111,5 +111,6 @@ a table read from code would land.
   not traced.
 - **What each method does.** The roles above are read from each group's first routine and from where the
   background routines sit. The bodies were not followed.
-- **The chip and navi tables.** The vtable gives the object frame; the tables were still not found.
+- **The chip and navi tables.** They are in the top-level chips.md and navis.md; this note only
+  covers the object frame.
 
