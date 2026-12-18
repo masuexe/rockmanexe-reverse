@@ -97,8 +97,11 @@ These tables hold the same bytes in both releases:
 | battle background descriptors | `0x081CC4DC` | `0x081731E0` | 620 bytes |
 | battle background maps, 51 words | `0x087566EC` | `0x08741784` | 204 bytes |
 | battle background graphics, 51 words | `0x0875E318` | `0x087493B0` | 204 bytes |
+| text id map, bytes | `0x082A0DE0` | `0x08226720` | 164 bytes |
+| tile index map | `0x0815F5F8` | `0x08105D70` | 156 bytes |
 
-So a reader can take these five tables from either release.
+So a reader can take these seven tables from either release. The bytes after the text id
+map differ, so the map ends at 164 bytes.
 
 The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address
 `0x08486A5C`: only the first 4 bytes are equal and the US records are mostly zero. That
