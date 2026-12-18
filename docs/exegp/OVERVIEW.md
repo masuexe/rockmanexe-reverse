@@ -53,7 +53,7 @@ that did not succeed, so the same search is not repeated.
 
 | Point | Where recorded |
 |---|---|
-| The JP/US comparison is only started (see regions.md) | [regions.md](regions.md) |
+| The US text id column and the card field meanings are not decoded | [regions.md](regions.md) |
 | The chip data fields other than +4 have no name | [notes/chip-data.md](notes/chip-data.md) |
 | No separate navi data table was found | [status.md](status.md) |
 | The turn structure and the three path choices were not read | [status.md](status.md) |
