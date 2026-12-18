@@ -273,6 +273,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08025AAC	BR4J	fn	ApplyLavaStepExclude	r3=forbid, r5=actor -> r3	verified	docs/exe45/notes/controller3-battle.md	ORs 0x1000 (lava) into step forbid mask unless FloatShoes (f1 & 0x20) or Fire element
 0x08025AF0	BR4J	fn	GetQueuedAttack	(side)->(action, +2, +4, +8)	verified	docs/exe45/navis.md	Reads the side's gQueuedAttack record
 0x08025CEC	BR4J	fn	RegisterWarningRegion	r0=record	verified	docs/exe45/notes/navi-weapon-actions.md	Mark each on-field offset in the warning region.
+0x08025D80	BR4J	fn	ReadWarningCell	r0=col, r1=row -> flags	verified	docs/exe45/notes/controller3-battle.md	Read the raw warning grid word at 02039FE0.
 0x08025DD4	BR4J	fn	RebuildWarningCell	r0=x, r1=y	verified	docs/exe45/notes/navi-weapon-actions.md	Combine the warning records of this cell at 02039FE0.
 0x08025E3C	BR4J	fn	ChipUseObjectClear	r0=object -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when [[object+0x54]+0x64] has none of bits 0x02, 0x08 and 0x200 set
 0x08025E98	BR4J	fn	ChipUseShapeDispatch	r7=slot	verified	docs/exe45/notes/exe45-chips-and-bonuses.md	Chip-use category 0: a two-state dispatcher at 0x08025EAC on the slot's +0
