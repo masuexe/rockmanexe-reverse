@@ -21,7 +21,7 @@ records the whole hierarchy. `docs/exegp/notes/tasks.md` covers the task system 
 | 8 | `0x08027470` | `0x082A8218` | 5 / 35 | dispatches on +0x01 through 0x082A8218 |
 | 9 | `0x08027F48` | - | - | branches on +0x01 and advances it |
 | 10 | `0x08027F9C` | - | - | switches on +0x01: 0 clears +6 and sets +1 to 1; 1 increments +6 up to 0xB4, reads bit 0 of the halfword at 0x02002F50 and, when set or after 0xB4, calls 0x08026518(0x020070F0, 9) |
-| 11 | `0x08027FE4` | - | - | not read |
+| 11 | `0x08027FE4` | - | - | a 13 entry switch on +0x01 through 0x08028000 (bound 0xC); sub-state 10 is 0x080281C4 |
 | 12 | `0x08035B44` | `0x082A9080` | 14 / 3 | dispatches on +0x01 through 0x082A9080 |
 | 13 | `0x08036344` | `0x082AA4F0` | 13 / 1 | dispatches on +0x01 through 0x082AA4F0 |
 | 14 | `0x08036368` | `0x082AA4F0` | 13 / 1 | dispatches on +0x01 through 0x082AA4F0 |
