@@ -177,8 +177,15 @@ address is the JP address plus `0x250`:
 | `GetRecord20` | `0x08011A40` | `0x08011C90` | 16 |
 | `GetRecord4` | `0x08011A5C` | `0x08011CAC` | 16 |
 | `GetTopTwoBitsPointer` | `0x08011A74` | `0x08011CC4` | 12 |
+| `gScreenSetup` | `0x0800BC90` | `0x0800BEE0` | 64 |
+| `gSaveStructWrite` | `0x0800D150` | `0x0800D3A0` | 64 |
+| `gFadeClearLoop` | `0x0800D1D0` | `0x0800D420` | 64 |
+| `DrawText` | `0x0800D5F0` | `0x0800D840` | 12 |
+| `ObjectDispatchOuter` | `0x0801B6B0` | `0x0801B900` | 4 |
+| `ObjectDispatchInner` | `0x0801B6CC` | `0x0801B91C` | 18 |
 
-These eleven are registered as A89E symbol rows.
+These seventeen are registered as A89E symbol rows. Three more in the block use a shift
+of `0x228` instead: `gGateCheck2`, `gState6GateCheck` and `State6Gate`.
 
 ## 8. The US name encoding
 
