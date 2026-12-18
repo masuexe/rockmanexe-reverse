@@ -140,6 +140,15 @@ Method 0 is identical for 400 bytes, method 1 for 400 and method 2 for 224, so t
 bodies did not change: they moved. A reader can carry any JP vtable method to the US ROM
 by adding `0x250`.
 
+The shift is not limited to the vtable. From `0x0800B000` to `0x0800E000` the two
+images agree on 11560 of 12288 bytes (94 percent) when the US byte is read at the JP
+address plus `0x250`; at the same address only 389 bytes agree. So this 12 KiB block of
+the JP ROM is the same code 0x250 bytes later in the US ROM.
+
+Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,
+`0x08027040`, `0x08027F9C` and `0x08027FE4`, the chip effect dispatcher `0x080309B0` and
+the setter `0x0802D4F8` match at neither address.
+
 ## 7. The US name encoding
 
 The US name strings are not the Japanese 16-bit code list. They use a plain letter map,
