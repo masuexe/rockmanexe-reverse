@@ -5,6 +5,8 @@ Target ROM:
 
 ## Quick Lookup Order
 
+- **JP/US comparison**: [regions.md](regions.md) (only the JP ROM is at hand)
+
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exegp <address or name>`)
 2. **The ROM against itself, from the boot down**: [rom-map.md](rom-map.md) (the ARM boot `0x080000C0`, the
    Thumb entry `0x0800033C`, the IWRAM and EWRAM anchors, the frame state `0x02003250`, the two frame callbacks
