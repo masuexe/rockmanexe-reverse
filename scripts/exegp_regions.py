@@ -69,6 +69,16 @@ TEXT_ARRAY_ENTRIES = 49
 JP_DESC_MASTER = 0x082A6A18
 US_DESC_MASTER = 0x0822C35C
 
+# The battle background tables; both are byte-identical in the two releases.
+JP_BG_DESC = 0x081CC4DC
+US_BG_DESC = 0x081731E0
+BG_DESC_BYTES = 620
+JP_BG_MAPS = 0x087566EC
+US_BG_MAPS = 0x08741784
+JP_BG_GFX = 0x0875E318
+US_BG_GFX = 0x087493B0
+BG_POINTERS = 51
+
 # The US name strings use a plain letter map: A to Z at 0x5E, a to z at 0xEB, 1 to 9 at 0x01.
 US_UPPER_BASE = 0x5E
 US_LOWER_BASE = 0xEB
@@ -223,6 +233,11 @@ def check(rom: Rom) -> list[str]:
     assert {k: us_sizes.count(k) for k in set(us_sizes)} == {2: 6, 3: 1, 4: 241}, "the US group sizes changed"
     said.append("The description groups are 4 words in 170 JP groups and in 241 US groups.")
 
+    assert j[JP_BG_DESC - BASE:JP_BG_DESC - BASE + BG_DESC_BYTES] == u[US_BG_DESC - BASE:US_BG_DESC - BASE + BG_DESC_BYTES]
+    assert j[JP_BG_MAPS - BASE:JP_BG_MAPS - BASE + 4 * BG_POINTERS] == u[US_BG_MAPS - BASE:US_BG_MAPS - BASE + 4 * BG_POINTERS]
+    assert j[JP_BG_GFX - BASE:JP_BG_GFX - BASE + 4 * BG_POINTERS] == u[US_BG_GFX - BASE:US_BG_GFX - BASE + 4 * BG_POINTERS]
+    said.append("The battle background descriptor, map and graphics tables are byte-identical.")
+
     return said
 
 
@@ -298,7 +313,21 @@ def build(rom: Rom) -> str:
     add("zero), while the JP groups are mostly three. The masters are at JP `0x082A6A18` and US")
     add("`0x0822C35C`.")
     add("")
-    add("## 5. The US name encoding")
+    add("## 5. Tables that are identical")
+    add("")
+    add("These tables hold the same bytes in both releases:")
+    add("")
+    add("| Table | JP | US | Size |")
+    add("|---|---|---|---|")
+    add("| chip data, 16 bytes x 249 | `0x082A1AE0` | `0x0822740C` | 3984 bytes |")
+    add("| chip effect, 20 bytes x 174 | `0x08334380` | `0x0832B6C0` | 3480 bytes |")
+    add("| battle background descriptors | `0x081CC4DC` | `0x081731E0` | 620 bytes |")
+    add("| battle background maps, 51 words | `0x087566EC` | `0x08741784` | 204 bytes |")
+    add("| battle background graphics, 51 words | `0x0875E318` | `0x087493B0` | 204 bytes |")
+    add("")
+    add("So a reader can take these five tables from either release.")
+    add("")
+    add("## 6. The US name encoding")
     add("")
     add("The US name strings are not the Japanese 16-bit code list. They use a plain letter map,")
     add("and a control code ends each entry:")
@@ -319,7 +348,7 @@ def build(rom: Rom) -> str:
     add("is 84 percent at the start, at most 25 percent just before it, 60 percent in the last")
     add("block and 14 percent just after it, which is how the two ends were found.")
     add("")
-    add("## 6. What this does not read")
+    add("## 7. What this does not read")
     add("")
     add("- **A full table-by-table difference.** Only the anchors above were compared.")
     add("- **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.")
