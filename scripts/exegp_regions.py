@@ -97,6 +97,8 @@ SHIFT_BLOCK = (0x0800B000, 0x0800E000)
 SHIFT_EQUAL = 11560
 SHIFT_BLOCK2 = (0x08010000, 0x0801E000)
 SHIFT_EQUAL2 = 55585
+SHIFT_WHOLE = (0x0800B000, 0x0801E000)
+SHIFT_WHOLE_EQUAL = 75175
 
 MORE_IDENTICAL = [
     (0x081C7B9C, 0x0816E314, 8848, "frame state offset list"),
@@ -334,6 +336,12 @@ def check(rom: Rom) -> list[str]:
     assert eq2 * 100 // (hi2 - lo2) == 96, "the second 0x250 block share changed"
     said.append("From 0x08010000 to 0x0801E000, %d of %d bytes equal the JP byte at +0x250 (96%%)." % (eq2, hi2 - lo2))
 
+    lo3, hi3 = SHIFT_WHOLE
+    eq3 = sum(1 for a in range(lo3, hi3) if j[a - BASE] == u[a - BASE + VTable_SHIFT])
+    assert eq3 == SHIFT_WHOLE_EQUAL, "the whole 0x250 block equal count changed: %d" % eq3
+    assert (hi3 - lo3) // 1024 == 76, "the whole 0x250 block size changed"
+    said.append("The two blocks are one: 0x0800B000 to 0x0801E000 (76 KiB) agrees on %d bytes (96.6%%)." % eq3)
+
     return said
 
 
@@ -472,6 +480,10 @@ def build(rom: Rom) -> str:
     add("images agree on 55585 of 57344 bytes (96.9 percent) at +0x250, and on 2122 bytes at the")
     add("same address. The rest of the ROM does not follow the rule: `0x08020000` to")
     add("`0x08050000` agrees on 5 to 9 percent only.")
+    add("")
+    add("A per-4 KiB profile of the whole ROM shows one block only: from `0x0800B000` to")
+    add("`0x0801E000`, 76 KiB, where every 4 KiB step agrees on at least 80 percent of its bytes.")
+    add("Over the whole 76 KiB, 75175 of 77824 bytes agree (96.6 percent).")
     add("")
     add("Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,")
     add("`0x08027040`, `0x08027F9C` and `0x08027FE4`, the chip effect dispatcher `0x080309B0` and")

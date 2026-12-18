@@ -150,6 +150,10 @@ images agree on 55585 of 57344 bytes (96.9 percent) at +0x250, and on 2122 bytes
 same address. The rest of the ROM does not follow the rule: `0x08020000` to
 `0x08050000` agrees on 5 to 9 percent only.
 
+A per-4 KiB profile of the whole ROM shows one block only: from `0x0800B000` to
+`0x0801E000`, 76 KiB, where every 4 KiB step agrees on at least 80 percent of its bytes.
+Over the whole 76 KiB, 75175 of 77824 bytes agree (96.6 percent).
+
 Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,
 `0x08027040`, `0x08027F9C` and `0x08027FE4`, the chip effect dispatcher `0x080309B0` and
 the setter `0x0802D4F8` match at neither address.
