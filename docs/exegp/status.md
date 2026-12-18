@@ -11,7 +11,9 @@ Done:
 - [rom-map.md](rom-map.md) records the boot, the IWRAM and EWRAM anchors, the frame state
   and the random mixer.
 
-Open: no `regions.md` exists, because no JP and US difference was measured.
+Done: [regions.md](regions.md) records that only the JP ROM is at hand, so no JP/US comparison was made.
+
+Open: no JP and US difference was measured (no US ROM exists).
 
 ## M2.2 Chip tables, navi tables and the program deck
 
