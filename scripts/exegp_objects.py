@@ -38,7 +38,7 @@ OBJECT_STATE_OFFSET = 0x11AE
 # hold the three routines notes/battle-backgrounds.md already records. The other seven methods are named by
 # their place in the table and nothing more.
 METHOD_NOTES = {
-    0: "not read",
+    0: "**a size pair** at +0x16 and +0x18 (see the paragraph after the table)",
     1: "not read",
     2: "not read",
     3: "not read",
@@ -209,6 +209,11 @@ def build(rom: Rom) -> str:
     add("`notes/battle-backgrounds.md` already records: `0x0800C714`, `0x0800C7C0` and `0x0800C848` are entries")
     add("6, 14 and 22, which is method 6's three variants. So method 6 is the background's. The other seven are")
     add("named by their place in the table and nothing more.")
+    add("")
+    add("Method 0 is a size pair on the halfwords at +0x16 and +0x18. Variant 1 (0x0800C354) decrements")
+    add("both with a 0x3F mask. Variant 2 (0x0800C368) writes the halved values (+0x16 >> 1 and")
+    add("+0x18 >> 1) to the buffer in r1, up to r2 entries. Variant 0 (0x0800C338) calls 0x0800C018")
+    add("with (r1, r2, 4, 4, 2).")
     add("")
 
     add("## 2. Why a direct call search finds nothing")
