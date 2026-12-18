@@ -95,6 +95,8 @@ TEXT_ID_MAP_BYTES = 164
 VTable_SHIFT = 0x250
 SHIFT_BLOCK = (0x0800B000, 0x0800E000)
 SHIFT_EQUAL = 11560
+SHIFT_BLOCK2 = (0x08010000, 0x0801E000)
+SHIFT_EQUAL2 = 55585
 
 MORE_IDENTICAL = [
     (0x081C7B9C, 0x0816E314, 8848, "frame state offset list"),
@@ -326,6 +328,12 @@ def check(rom: Rom) -> list[str]:
     assert eq * 100 // (hi - lo) == 94, "the 0x250 block share changed"
     said.append("From 0x0800B000 to 0x0800E000, %d of %d bytes equal the JP byte at +0x250 (94%%)." % (eq, hi - lo))
 
+    lo2, hi2 = SHIFT_BLOCK2
+    eq2 = sum(1 for a in range(lo2, hi2) if j[a - BASE] == u[a - BASE + VTable_SHIFT])
+    assert eq2 == SHIFT_EQUAL2, "the second 0x250 block equal count changed: %d" % eq2
+    assert eq2 * 100 // (hi2 - lo2) == 96, "the second 0x250 block share changed"
+    said.append("From 0x08010000 to 0x0801E000, %d of %d bytes equal the JP byte at +0x250 (96%%)." % (eq2, hi2 - lo2))
+
     return said
 
 
@@ -459,6 +467,11 @@ def build(rom: Rom) -> str:
     add("images agree on 11560 of 12288 bytes (94 percent) when the US byte is read at the JP")
     add("address plus `0x250`; at the same address only 389 bytes agree. So this 12 KiB block of")
     add("the JP ROM is the same code 0x250 bytes later in the US ROM.")
+    add("")
+    add("A second block follows the same rule: from `0x08010000` to `0x0801E000` (56 KiB) the two")
+    add("images agree on 55585 of 57344 bytes (96.9 percent) at +0x250, and on 2122 bytes at the")
+    add("same address. The rest of the ROM does not follow the rule: `0x08020000` to")
+    add("`0x08050000` agrees on 5 to 9 percent only.")
     add("")
     add("Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,")
     add("`0x08027040`, `0x08027F9C` and `0x08027FE4`, the chip effect dispatcher `0x080309B0` and")
