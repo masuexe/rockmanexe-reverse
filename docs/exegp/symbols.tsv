@@ -335,3 +335,6 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D840	A89E	fn	DrawText	r4=group, r2=index	verified	docs/exegp/regions.md	US copy of DrawText at JP 0x0800D5F0 (same first 12 bytes)
 0x0801B91C	A89E	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/regions.md	US copy of ObjectDispatchInner at JP 0x0801B6CC (same first 18 bytes)
 0x0801B900	A89E	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/regions.md	US copy of ObjectDispatchOuter at JP 0x0801B6B0 (same first 4 bytes)
+0x0800B2B4	A89E	func	gGateCheck2	none	verified	docs/exegp/regions.md	US copy of gGateCheck2 at JP 0x0800B08C (same first 80 bytes, shift 0x228)
+0x0800B2D8	A89E	func	gState6GateCheck	none	verified	docs/exegp/regions.md	US copy of gState6GateCheck at JP 0x0800B0B0 (same first 80 bytes, shift 0x228)
+0x0800B308	A89E	fn	State6Gate	(void)->bool	verified	docs/exegp/regions.md	US copy of State6Gate at JP 0x0800B0E0 (same first 60 bytes, shift 0x228)

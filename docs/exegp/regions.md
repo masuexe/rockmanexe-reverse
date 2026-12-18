@@ -185,7 +185,9 @@ address is the JP address plus `0x250`:
 | `ObjectDispatchInner` | `0x0801B6CC` | `0x0801B91C` | 18 |
 
 These seventeen are registered as A89E symbol rows. Three more in the block use a shift
-of `0x228` instead: `gGateCheck2`, `gState6GateCheck` and `State6Gate`.
+of `0x228` instead: `gGateCheck2`, `gState6GateCheck` and `State6Gate`. They match 80, 80
+and 60 bytes at that shift and 0 bytes at `0x250`, so the shift is a fact of these three
+routines and not a measurement error. They are registered too.
 
 ## 8. The US name encoding
 
