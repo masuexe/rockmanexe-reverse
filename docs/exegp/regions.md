@@ -159,11 +159,33 @@ over `0x08020000` to `0x08080000`, sampling every 16th byte, finds at best -0x10
 3167 of 24576 samples (12.9 percent). So the code outside the 76 KiB block was rewritten,
 not moved.
 
+## 7. Symbols that carry across
+
+Eleven of the symbols in the 76 KiB block keep the same code at +0x250, so their US
+address is the JP address plus `0x250`:
+
+| Symbol | JP | US | same bytes |
+|---|---|---|---|
+| `RemapObjectKind` | `0x0800C000` | `0x0800C250` | 20 |
+| `BattleObjectFlagTest` | `0x0800C264` | `0x0800C4B4` | 32 |
+| `InitBattleBackground` | `0x0800C714` | `0x0800C964` | 32 |
+| `StepBattleBackground` | `0x0800C7C0` | `0x0800CA10` | 32 |
+| `WriteBattleBgOffsets` | `0x0800C848` | `0x0800CA98` | 32 |
+| `UploadBattleBgFrame` | `0x0800C920` | `0x0800CB70` | 32 |
+| `DrawTextId` | `0x0800D490` | `0x0800D6E0` | 32 |
+| `FormatText` | `0x0800D5B0` | `0x0800D800` | 32 |
+| `GetRecord20` | `0x08011A40` | `0x08011C90` | 16 |
+| `GetRecord4` | `0x08011A5C` | `0x08011CAC` | 16 |
+| `GetTopTwoBitsPointer` | `0x08011A74` | `0x08011CC4` | 12 |
+
+These eleven are registered as A89E symbol rows.
+
+## 8. The US name encoding
+
 Other code does not follow the rule. The scene states at `0x08026524`, `0x08026864`,
 `0x08027040`, `0x08027F9C` and `0x08027FE4`, the chip effect dispatcher `0x080309B0` and
 the setter `0x0802D4F8` match at neither address.
 
-## 7. The US name encoding
 
 The US name strings are not the Japanese 16-bit code list. They use a plain letter map,
 and a control code ends each entry:
@@ -184,7 +206,7 @@ holds 4691 entries that a control code ends. The share of letter codes per 0x100
 is 84 percent at the start, at most 25 percent just before it, 60 percent in the last
 block and 14 percent just after it, which is how the two ends were found.
 
-## 8. What this does not read
+## 9. What this does not read
 
 - **A full table-by-table difference.** Only the anchors above were compared.
 - **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.
