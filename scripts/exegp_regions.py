@@ -305,6 +305,11 @@ def check(rom: Rom) -> list[str]:
     said.append("The 84-byte M4A player table (12 bytes by 7) is byte-identical; the next byte differs.")
     said.append("The tile index map (156 bytes) and the region B head (216 bytes) are also identical.")
 
+    assert j[0x08056844 - BASE + 24973] != u[0x08056B3C - BASE + 24973], "the asset block is longer"
+    assert all(b == 0 for b in j[0x081E0000 - BASE:0x081E0000 - BASE + 16])
+    assert j[0x081E0000 - BASE + 16] != u[0x08186D04 - BASE + 16]
+    said.append("The asset block ends at 24973 bytes; region D starts with 16 zero bytes in both.")
+
     return said
 
 
@@ -401,7 +406,11 @@ def build(rom: Rom) -> str:
     add("| M4A player table, 12 bytes by 7 | `0x08160604` | `0x08106D7C` | 84 bytes |")
     add("| region B head | `0x08160000` | `0x08106514` | 216 bytes |")
     add("")
-    add("So a reader can take these fourteen tables from either release. The bytes after the text id")
+    add("So a reader can take these fourteen tables from either release. Two extents are fixed by a")
+    add("byte that differs just after them: the asset block ends at 24973 bytes and the region B head")
+    add("at 216. Region D starts with 16 zero bytes in both releases.")
+    add("")
+    add("The bytes after the text id map differ. The old text id map sentence below stands.")
     add("map differ, so the map ends at 164 bytes.")
     add("")
     add("The 148-record card table at JP `0x081EEA1A` is **not** at the mapped US address")
