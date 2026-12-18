@@ -46,11 +46,14 @@ MAPS = [
     (0x0814DBA4, 0x080F1D38, 1286),
 ]
 
-US_GROUP0 = 0x0822B9DC
+US_GROUP0 = 0x0822B9C0
 US_GROUP1 = 0x0822BB8C
 US_GROUP2 = 0x0822BF74
 US_GROUP3 = 0x0822C35C
 US_GROUP_SEPS = [0x0822BB88, 0x0822BF70, 0x0822C358]
+JP_GROUP0 = 0x082A6094
+JP_GROUP0_COUNT = 109
+US_GROUP0_COUNT = 115
 US_OBJECT_VTABLE = 0x08173180
 
 # The US text region: 0x08081F00 to 0x08106000, found by the share of letter codes per 0x100 block.
@@ -129,7 +132,11 @@ def check(rom: Rom) -> list[str]:
     assert struct.unpack_from("<I", u, US_GROUP_SEPS[0] - BASE)[0] == 0
     assert struct.unpack_from("<I", u, US_GROUP_SEPS[1] - BASE)[0] == 0
     assert struct.unpack_from("<I", u, US_GROUP_SEPS[2] - BASE)[0] == 0
-    assert (US_GROUP1 - US_GROUP0) // 4 == 108
+    assert (US_GROUP1 - US_GROUP0) // 4 == US_GROUP0_COUNT
+    assert (JP_GROUP0 - 0x08000000) and (US_GROUP0 - 0x08000000)
+    assert (0x082A6248 - JP_GROUP0) // 4 == JP_GROUP0_COUNT, "the JP group 0 count changed"
+    assert (US_GROUP1 - US_GROUP0) // 4 == US_GROUP0_COUNT, "the US group 0 count changed"
+    said.append("Group 0 of the name pointer array holds %d entries in the JP ROM and %d in the US ROM." % (JP_GROUP0_COUNT, US_GROUP0_COUNT))
     assert (US_GROUP2 - US_GROUP1) // 4 == 250 and (US_GROUP3 - US_GROUP2) // 4 == 250
     val = [struct.unpack_from("<I", u, US_OBJECT_VTABLE - BASE + 4 * i)[0] for i in range(24)]
     assert len(set(x & ~1 for x in val)) == 24 and all(0x08000000 <= x < 0x08800000 for x in val)
@@ -234,7 +241,8 @@ def build(rom: Rom) -> str:
     add("| battle record pointer array (249) | `0x082A6630` | `0x0822BF74` | same group |")
     add("| description master (249) | `0x082A6A18` | `0x0822C35C` | same group |")
     add("")
-    add("The US 609-pointer group array starts at `0x0822B9DC` (group 0: 108 entries). Group 1")
+    add("The US name pointer array starts at `0x0822B9C0` (group 0: 115 entries; the JP one has 109")
+    add("at `0x082A6094`). Group 1")
     add("(names) starts at `0x0822BB8C`, group 2 at `0x0822BF74`, group 3 at `0x0822C35C`. Zero")
     add("separators sit at `0x0822BB88`, `0x0822BF70` and `0x0822C358`.")
     add("")
