@@ -15,7 +15,7 @@ method-major grouping does not do, so that ordering is what proves the layout.
 
 | Method | Variant 0 | Variant 1 | Variant 2 | Role |
 |---|---|---|---|---|
-| 0 | `0x0800C338` | `0x0800C354` | `0x0800C368` | not read |
+| 0 | `0x0800C338` | `0x0800C354` | `0x0800C368` | **a size pair** at +0x16 and +0x18 (see the paragraph after the table) |
 | 1 | `0x0800C39C` | `0x0800C3AC` | `0x0800C3B0` | not read |
 | 2 | `0x0800C44C` | `0x0800C45C` | `0x0800C460` | not read |
 | 3 | `0x0800C4F8` | `0x0800C530` | `0x0800C534` | not read |
@@ -29,6 +29,11 @@ Only one of the eight methods is named, because only one holds a routine that
 `notes/battle-backgrounds.md` already records: `0x0800C714`, `0x0800C7C0` and `0x0800C848` are entries
 6, 14 and 22, which is method 6's three variants. So method 6 is the background's. The other seven are
 named by their place in the table and nothing more.
+
+Method 0 is a size pair on the halfwords at +0x16 and +0x18. Variant 1 (0x0800C354) decrements
+both with a 0x3F mask. Variant 2 (0x0800C368) writes the halved values (+0x16 >> 1 and
++0x18 >> 1) to the buffer in r1, up to r2 entries. Variant 0 (0x0800C338) calls 0x0800C018
+with (r1, r2, 4, 4, 2).
 
 ## 2. Why a direct call search finds nothing
 
