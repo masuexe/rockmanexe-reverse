@@ -66,6 +66,8 @@ that did not succeed, so the same search is not repeated.
 | The writer of the effect dispatch byte is not known | [notes/chip-effects.md](notes/chip-effects.md) |
 | No battle random source was found (no RNG call in the battle code) | [rom-map.md](rom-map.md) |
 | The battle stage record field meanings are not read | [notes/battle-stage.md](notes/battle-stage.md) |
+| The object vtable method bodies are only skimmed | [notes/objects.md](notes/objects.md) |
+| The record that carries the object dispatch table is not located | [notes/dispatch.md](notes/dispatch.md) |
 | The glyph bitmaps and the battle HUD tables were not found | [status.md](status.md) |
 | No per event sound map was found | [status.md](status.md) |
 
