@@ -107,6 +107,8 @@ Target ROM:
 
 39. **Real Operation gauge** — [Marks, colors and level chimes](notes/operation-gauge.md)
 
+40. **Operation chip effects and positioning** — [Marking, powers, BlackWeapon and Final Gun](notes/operation-chips.md)
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`

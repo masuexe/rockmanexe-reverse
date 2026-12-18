@@ -432,3 +432,16 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08006A3E	BR4J	fn	gBattleEntry2	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
 0x08006A44	BR4J	fn	gBattleEntry3	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
 0x0200C6E0	BR4J	ram	gPackStampCounter	halfword	verified	docs/exe45/notes/pack-stamp.md	The pack-stamp counter halfword (0x0801A918)
+0x08024970	BR4J	table	gOperatedElementBonuses	5 x ptr	verified	docs/exe45/notes/operation-chips.md	Null through Wood handlers in ReadController3Chip
+0x08024D58	BR4J	fn	StartMarking	r5=actor	verified	docs/exe45/notes/operation-chips.md	Sets the marking timer to 600
+0x08027A14	BR4J	fn	ChipUseCannonAim	r5=actor, r7=slot	verified	docs/exe45/notes/operation-chips.md	Category 46 uses tactics distance and target
+0x08027ABC	BR4J	fn	ChipUseScanForward	r0=x, r1=y, r2,r3=masks	verified	docs/exe45/notes/operation-chips.md	Checks successive cells toward the enemy
+0x08027B10	BR4J	fn	ChipUseMagboltAim	r5=actor, r7=slot	verified	docs/exe45/notes/operation-chips.md	Category 47 uses the chip target row
+0x08091094	BR4J	fn	SpawnBlackWeaponActor	r5=actor	verified	docs/exe45/notes/operation-chips.md	Spawns the actor that changes four NaviStats bytes
+0x080911AC	BR4J	fn	FinalGunShoot	r5=actor	verified	docs/exe45/notes/operation-chips.md	Fires on tick 1 at the opposing navi
+0x08091266	BR4J	fn	SpawnFinalGunActor	r5=actor	verified	docs/exe45/notes/operation-chips.md	Spawns the actor for chip 0x182
+0x080B3DCA	BR4J	fn	SpawnBlackWeaponController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4B
+0x080B3E30	BR4J	fn	ApplyElementPower	r5=controller	verified	docs/exe45/notes/operation-chips.md	Selects one 480-tick counter and changes panels for Fire
+0x080B3E82	BR4J	fn	SpawnElementPowerController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4C
+0x080B3F26	BR4J	fn	SpawnFinalGunController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4D
+0x080B8570	BR4J	fn	MarkingIdle	r5=actor, r7=op-state	verified	docs/exe45/notes/operation-chips.md	Checks the confirmed chip before the marking movement and attack

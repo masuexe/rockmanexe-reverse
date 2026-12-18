@@ -176,12 +176,12 @@ def check(rom: Rom) -> list:
     fields = {}
     for cid in NEW_CHIPS:
         r = rom.chip(cid)
-        fields[cid] = dict(element=r[0x05], rarity=r[0x06], family=r[0x07], flags08=r[0x08], flags09=r[0x09],
+        fields[cid] = dict(element=r[0x04], rarity=r[0x05], family=r[0x07], flags08=r[0x08], flags09=r[0x09],
                            action=r[0x0B], sub=r[0x0C], category_set=r[0x0D],
                            sort=struct.unpack_from("<H", r, 0x18)[0],
-                           damage=struct.unpack_from("<H", r, 0x1A)[0], library=r[0x1C],
+                           damage=struct.unpack_from("<H", r, 0x1A)[0], library=struct.unpack_from("<H", r, 0x1C)[0],
                            category_clear=r[0x1F])
-    assert [fields[c]["library"] for c in NEW_CHIPS] == [187, 188, 189, 190, 29, 30, 31, 32, 33, 45], \
+    assert [fields[c]["library"] for c in NEW_CHIPS] == [187, 188, 189, 190, 285, 286, 287, 288, 289, 301], \
         "the new chips' library numbers changed"
     assert [fields[c]["family"] for c in NEW_CHIPS] == [0x0C] * 10, "the new chips' family byte changed"
     assert [fields[c]["flags08"] for c in NEW_CHIPS] == [0, 0, 0, 0, 1, 1, 1, 1, 1, 2], \
@@ -190,14 +190,14 @@ def check(rom: Rom) -> list:
                                                         0x20], "the new chips' action bytes changed"
     assert [fields[c]["damage"] for c in NEW_CHIPS] == [40, 40, 40, 40, 40, 40, 40, 40, 0, 50], \
         "the new chips' damage halfwords changed"
-    assert [fields[c]["element"] for c in NEW_CHIPS] == [4] * 10, "the new chips' element byte changed"
+    assert [fields[c]["element"] for c in NEW_CHIPS] == [0] * 10, "the new chips' element byte changed"
     said.append(
-        "The record layout is chip-table.md's: +0x05 element, +0x06 rarity, +0x07 family, +0x08 a byte, +0x09 "
-        "flags, +0x0A action, +0x0B sub, +0x0D the flag-set chip-use category, +0x18 a sort halfword, +0x1A the "
-        "damage halfword, +0x1C the library number and +0x1F the flag-clear chip-use category."
+        "The record layout is chip-table.md's: +0x04 element, +0x05 rarity, +0x06 MB, +0x07 family, +0x08 class, +0x09 "
+        "flags, +0x0A hit parameter, +0x0B action, +0x0C sub, +0x0D the flag-set chip-use category, +0x18 a sort halfword, +0x1A the "
+        "damage halfword, +0x1C the library halfword and +0x1F the flag-clear chip-use category."
     )
     said.append(
-        "All ten share family 0x0C and element 4. マーキング, the three mode chips and ファイナルガン have +0x08 = "
+        "All ten share family 0x0C and element 0 (Null). マーキング and the three mode chips have +0x08 = "
         "0 and action 0x20; the five boosts have +0x08 = 1 and action 0x0C; ファイナルガン alone has +0x08 = 2. "
         "Their library numbers are %s. Their damage halfwords are %s, so ブラックウエポン is the one with damage 0 "
         "and ファイナルガン the one with 50." % (
@@ -357,16 +357,16 @@ def build_chips(rom: Rom) -> str:
     add("")
     add("Generated from the EXE4.5 ROM by `scripts/exe45_chips_bonus.py`. Do not edit by hand.")
     add("")
-    add("EXE4.5's chip table is EXE4's with ten records added at the end. `docs/exe45/chip-table.md` decodes all")
+    add("EXE4.5 places ten operation chips at IDs `0x119` through `0x122`. `docs/exe45/chip-table.md` decodes all")
     add("`0x186` records; `docs/exe45/diff-vs-exe4.md` lists every field that changed. This document reads the ten")
     add("new chips under Controller 3, and the path a damage bonus takes.")
     add("")
 
     add("## 1. The ten new chips")
     add("")
-    add("The record layout is `chip-table.md`'s: +0x05 element, +0x06 rarity, +0x07 family, +0x08 a byte, +0x09")
+    add("The record layout is `chip-table.md`'s: +0x04 element, +0x05 rarity, +0x06 MB, +0x07 family, +0x08 class, +0x09")
     add("flags, +0x0A a byte, +0x0B the action, +0x0C the sub-action, +0x0D the flag-set chip-use category,")
-    add("+0x18 a sort halfword, +0x1A the damage halfword, +0x1C the library number and +0x1F the flag-clear")
+    add("+0x18 a sort halfword, +0x1A the damage halfword, +0x1C the library halfword and +0x1F the flag-clear")
     add("chip-use category.")
     add("")
     add("| id | name | elem | rar | fam | +0x08 | flags | act | sub | +0x0D | damage | lib | +0x1F |")
@@ -374,12 +374,12 @@ def build_chips(rom: Rom) -> str:
     for cid in NEW_CHIPS:
         r = rom.chip(cid)
         add("| `0x%03X` | %s | 0x%02X | 0x%02X | 0x%02X | 0x%02X | 0x%02X | 0x%02X | 0x%02X | 0x%02X | %d | %d | 0x%02X |" % (
-            cid, rom.chip_name(cid), r[0x05], r[0x06], r[0x07], r[0x08], r[0x09], r[0x0B], r[0x0C], r[0x0D],
-            struct.unpack_from("<H", r, 0x1A)[0], r[0x1C], r[0x1F]))
+            cid, rom.chip_name(cid), r[0x04], r[0x05], r[0x07], r[0x08], r[0x09], r[0x0B], r[0x0C], r[0x0D],
+            struct.unpack_from("<H", r, 0x1A)[0], struct.unpack_from("<H", r, 0x1C)[0], r[0x1F]))
     add("")
-    add("All ten share family 0x0C and element 4. Three groups fall out of +0x08 and the action:")
+    add("All ten share family 0x0C and element 0 (Null). Three groups fall out of +0x08 and the action:")
     add("")
-    add("- **+0x08 = 0, action 0x20**: マーキング, the three mode chips and ファイナルガン.")
+    add("- **+0x08 = 0, action 0x20**: マーキング and the three mode chips.")
     add("- **+0x08 = 1, action 0x0C**: the five boosts. ブラックウエポン alone has damage 0.")
     add("- **+0x08 = 2, action 0x20**: ファイナルガン alone, and it alone has damage 50.")
     add("")
