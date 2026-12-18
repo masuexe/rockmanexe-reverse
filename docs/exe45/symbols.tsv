@@ -446,3 +446,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B3F26	BR4J	fn	SpawnFinalGunController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4D
 0x080B8570	BR4J	fn	MarkingIdle	r5=actor, r7=op-state	verified	docs/exe45/notes/operation-chips.md	Checks the confirmed chip before the marking movement and attack
 0x080AF5AC	BR4J	fn	SpawnBugFixController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x1D spawns the controller that calls NaviStatsInit
+0x08000F88	BR4J	fn	ReadNaviHpLimit	r0=navi -> r0	verified	docs/exe45/notes/navi-hp.md	Read the playable navi HP limit
+0x08000F94	BR4J	table	gNaviHpLimits	u16[23]	verified	docs/exe45/notes/navi-hp.md	Navi HP limits indexed by navi number
+0x08000FC2	BR4J	fn	HasReachedNaviHpLimit	r0=navi -> r0	verified	docs/exe45/notes/navi-hp.md	Compare max HP with the limit for navi
+0x08030350	BR4J	fn	RecomputeCurrentNaviHp	void	verified	docs/exe45/notes/navi-hp.md	Base plus ten times growth count to current and max HP
+0x0803038C	BR4J	table	gNaviInitialHp	u32[23]	verified	docs/exe45/notes/navi-hp.md	Base HP before growth, indexed by navi number
+0x080B4550	BR4J	table	gBattleActionHandlers	ptr[]	verified	docs/exe45/notes/navi-weapon-actions.md	Thumb targets indexed by battle action
+0x080B8F16	BR4J	fn	RollArrowAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 2D, bow wind-up and release
+0x080B99B2	BR4J	fn	GutsHammerAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 44, square ahead at countdown 20
+0x080B9B5E	BR4J	fn	GutsMachineGunAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 46, five iterations after wind-up
+0x080BAE54	BR4J	fn	FireArmAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 4B, three or five flames
+0x080BEE34	BR4J	fn	StarManAction8B	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8B, target lookup after countdown
+0x080C0BB4	BR4J	fn	ForteAction8D	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8D, eight pairs of shots
