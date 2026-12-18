@@ -497,3 +497,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080BF068	BR4J	fn	ShadowShurikenAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 76, variant 1 uses the selected target.
 0x080C0D64	BR4J	fn	ForteBurstAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8F dash and blast.
 0x080C0F5E	BR4J	fn	ForteBurstHits	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Walk the six panels in the two columns ahead.
+0x080C02B8	BR4J	fn	ThunderBallAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 89, launch one homing ball.
+0x080999EE	BR4J	fn	SpawnThunderBall	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 2A one panel forward.
+0x080B60BA	BR4J	fn	GuardAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 25, place the shield relative to the operator.
+0x080B61D4	BR4J	table	GuardOffsetsByNavi	u8[23][2]	verified	docs/exe45/notes/navi-weapon-actions.md	Forward X and height in pixels, indexed by NaviStats +0x23.

@@ -85,3 +85,28 @@ returns r1 one and takes a separate path.
   08097EB8 with r4 = 100 hex, then a native hit with modifier 3.
   08097AF6 selects the one-panel crack routine, waits 30 ticks and
   uses 08097D4C for the normal operator's rocks.
+
+### ElecMan Thunder Ball (action 89)
+
+080240DA sets parameters 0, 3 and 10 hex, and a timer of 20 at +18.
+080C02B8 uses animation 16. 080C0304 calls 080999EE once for attack
+2A one panel forward, height 20, element 3. The 3 in the second
+parameter limits travel. 080999CA consumes one unit after each panel.
+The third parameter selects 90 ticks of paralysis.
+
+080998D8 initializes sprite 10-11. Hit rows 4 and 5 use modifier zero.
+0809993A handles the status and the launch uses sound AD. 08099A0E
+updates aim at panel boundaries, moving horizontally at 0xAAAB or
+vertically at 0x6666 for 60 ticks. It can turn vertically in the
+opponent's column. 08099A9C calls 080B41AC for a 60-tick warning on
+the next valid panel.
+
+### Guard placement (action 25)
+
+08023994 writes 0x023C to the attack block at +0x0C. ProtoMan's
+08023C7A writes 0x013C. Both reach 080B60BA. At 080B60DC the byte
+at NaviStats +0x23 indexes 23 pairs of unsigned bytes at 080B61D4,
+including the two reserved indices 13 and 14. The first byte is X
+in pixels multiplied by facing. Y stays zero. The second byte is
+height above the actor. For example, MegaMan uses (16, 0), ElecMan
+(17, 6) and Bass (20, 6). 080B6102 calls 08099C10 to place the shield.
