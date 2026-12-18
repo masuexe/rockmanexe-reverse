@@ -225,6 +225,7 @@ def verify_sections(tracked_files: list[Path]) -> list[str]:
             continue
         rel = path.relative_to(REPO_ROOT)
         seen: dict[int, int] = {}
+        order: list[int] = []
         for line_no, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
             m = SECTION_RE.match(line)
             if not m:
@@ -234,6 +235,9 @@ def verify_sections(tracked_files: list[Path]) -> list[str]:
                 errors.append(f"{rel}:{line_no}: duplicate section number {n} (first at line {seen[n]})")
             else:
                 seen[n] = line_no
+                order.append(n)
+        if order and order != list(range(order[0], order[0] + len(order))):
+            errors.append(f"{rel}: section numbers are not contiguous in order: {order}")
     return errors
 
 

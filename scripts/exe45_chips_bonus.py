@@ -442,7 +442,7 @@ def build_chips(rom: Rom) -> str:
     add("only when the chip record's +0x09 has bit 0x02, as `notes/hand-bonus.md` records.")
     add("")
 
-    add("## 5. What this does not read")
+    add("## 4. What this does not read")
     add("")
     add("- **What each of the ten chips does once it fires.** The category and the action byte are read; the")
     add("  action routines behind 0x20 and 0x0C were not followed.")

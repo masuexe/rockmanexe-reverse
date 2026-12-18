@@ -93,7 +93,7 @@ both wait. That is why state 8 sub-state 3 stays at `8,3,1,0`.
 
 - **What clears `0x02004F80 + 1`.** Not found. Nine literal loads of the struct were read;
   none stores to `+ 1`, so the writer uses a different base or an indexed store.
-## 14. A 28-byte record table at 0x1324
+## 12. A 28-byte record table at 0x1324
 The save holds a table of 27 records of 28 bytes, starting at `0x1324` and ending at `0x1618`.
 | Offset | Field |
 |---|---|
@@ -128,7 +128,7 @@ the data size, and must not treat the second bank as a second save slot.
 
 A scan of the whole file for a block of varied small values, which a chip inventory would be, found none. The only long small-value runs are constant fills.
 
-## 12. What clears the busy flag: the loop at `0x0800D1E2`
+## 14. What clears the busy flag: the loop at `0x0800D1E2`
 
 `0x0800D1D0` loads `0x02004F80`, keeps byte +2 in a register, then runs a loop:
 
@@ -142,6 +142,6 @@ saved copy. That is what clears `+1`.
 The routine is the counterpart of `0x0800D150`: that one sets the fade state, and this one
 clears it, then writes a halfword 0x20 at `0x03002420 + 0x404` when its argument is nonzero.
 
-- **What clears `0x02004F80 + 1`.** `0x0800D1D0` does, by a loop. See section 12.
+- **What clears `0x02004F80 + 1`.** `0x0800D1D0` does, by a loop. See section 14.
 - **The chip table.** Still unfound (`notes/chip-search.md`).
 

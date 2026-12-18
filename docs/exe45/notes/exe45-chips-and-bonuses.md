@@ -88,7 +88,7 @@ NaviStats +0x36 is the bonus halfword, read by `0x0800FDE2` through `0x0800E314`
 NaviStats +0x2B, which scales the Controller-3 attack tables. A hand slot copies it into the attack block
 only when the chip record's +0x09 has bit 0x02, as `notes/hand-bonus.md` records.
 
-## 5. What this does not read
+## 4. What this does not read
 
 - **What each of the ten chips does once it fires.** The category and the action byte are read; the
   action routines behind 0x20 and 0x0C were not followed.
