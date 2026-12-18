@@ -11,9 +11,9 @@ Done:
 - [rom-map.md](rom-map.md) records the boot, the IWRAM and EWRAM anchors, the frame state
   and the random mixer.
 
-Done: [regions.md](regions.md) records that only the JP ROM is at hand, so no JP/US comparison was made.
+Done: [regions.md](regions.md) records the first JP/US comparison; both the `A89J` and the `A89E` image are at hand.
 
-Open: no JP and US difference was measured (no US ROM exists).
+Open: the JP/US difference is only started; see regions.md.
 
 ## M2.2 Chip tables, navi tables and the program deck
 

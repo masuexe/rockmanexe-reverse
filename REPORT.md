@@ -25,7 +25,7 @@ This is the short overall report. The detailed pages are the two deliverable ove
 
 - EXE4.5: the panel layout table that fills the grid at 0x020386F0 is not found; no random field pool; no battle settings record; the SP damage formula; the damage bonus value; the mode chips' effect; the battle start sound source.
 - EXEGP: the 93 effect handler bodies are not named; the writer of the effect dispatch byte is unknown; no battle random source; the turn structure, the slot-in window, the damage formula, the element table, the status list and the link packet format; the glyph bitmaps and the battle HUD tables; no per event sound map.
-- No US release (A89E) copy exists here, so no JP/US comparison was made (docs/exegp/regions.md).
+- A US A89E copy is at hand; docs/exegp/regions.md records the first JP/US comparison.
 
 ## Verification
 
