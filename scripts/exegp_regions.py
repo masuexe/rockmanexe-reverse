@@ -397,12 +397,11 @@ def build(rom: Rom) -> str:
     add("")
     add("- **A full table-by-table difference.** Only the anchors above were compared.")
     add("- **Which US entry is which text id.** The region and its control codes are located; the id column was not mapped.")
-    add("- **The US text pointer groups.** A 49-entry pointer array at 0x08229828 points into the region")
-    add("  (first target 0x080E9C10, which reads ChgShot; last 0x080E9F46). It is not the name array:")
-    add("  the 249-name array at 0x0822BB8C covers 0x080EA48C to 0x080EB498 and holds none of these.")
-    add("  Its JP counterpart is 0x082A3EFC: both hold 49 ascending pointers, and entry 0 reads")
-    add("  ChgShot in both. The names are attack and SP names.")
-    add("- **The many code blocks that differ.** They were not listed.")
+    add("- **What the card records hold.** The tables are located and their differing fields are")
+    add("  mapped; the field meanings are not decoded.")
+    add("- **The many code blocks that differ.** They were not listed. The text renderer at")
+    add("  0x0800DE18 and its table 0x082A8344 are not in a byte-identical block, so a direct")
+    add("  address map for them was not made.")
     add("")
     return "\n".join(out) + "\n"
 
