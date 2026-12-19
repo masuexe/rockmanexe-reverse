@@ -630,6 +630,10 @@ def check(rom: Rom) -> list:
         "+0x1C and reloads a 0x20-byte palette from 0x08764FF0, so the pair selects the navi's palette blend."
     )
 
+    assert rom.u32(0x0800D500) == 0x0800D504 and rom.bl_target(0x0800D4F8) == 0x080132DC
+    assert list(d[0xD504:0xD504 + NAVIS]) == [0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 2, 4, 0, 0, 0, 0, 0, 1, 2, 3, 4, 0]
+    said.append("The body element table at 0x0800D504 is independent of the palette offsets.")
+
     # 11. The init hooks.
     hooks = rom.words(INIT_HOOKS, NAVIS)
     assert all(hooks[n] == (INIT_HOOK_ROWS.get(n, INIT_HOOK_NONE) | 1) for n in range(NAVIS)), \
@@ -866,7 +870,14 @@ def build(rom: Rom) -> str:
     add("Navis 13 and 14 have no sprite, no sound of their own and no init hook. Navis 15 to 22 use sprite")
     add("entries 08-1A to 08-21 and sound ids 0xA4 to 0xC0 and 0xC4 to 0xE0.")
     add("")
-    add("### Element pair")
+    add("### Battle element")
+    add("")
+    add("BR4J, verified 2026-12-19. `0x0800D4DC` uses NaviStats +0x23 to index the bytes at `0x0800D504`,")
+    add("substituting +0x24 when the Navi ID is zero. `0x080132DC` writes the element to actor +0x17 and")
+    add("collision +2. Fire (1) applies to IDs 5 and 18, Aqua (2) to 11 and 19, Elec (3) to 6 and 20,")
+    add("and Wood (4) to 12 and 21. Other entries are Null (0).")
+    add("")
+    add("### Palette offsets")
     add("")
     add("`0x0800C3F4` holds a signed byte pair a navi, read by `0x0800C3D4` with `0x0800E35C` for the side's")
     add("navi. The pair feeds `0x0801698C`, which stores it at 0x02033C90 +0x1B and +0x1C and reloads a")
