@@ -114,6 +114,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D26E	BR4J	fn	ApplyPlusChip	r5=actor	verified	docs/exe45/notes/hand-bonus.md	Action 0x20 variant 4 adds attack +8 to operation-state +0x36 or +0x38 according to attack +0x0C
 0x0800D2F8	BR4J	fn	AddSideHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to the halfword at 0x020333C0 + side*0xC0 + 6, capped at 0xFFFF
 0x0800D31C	BR4J	fn	StartQueuedAttack	(r5=actor)->void	verified	docs/exe45/navis.md	Copies the queued attack into the attack block and requests action 0x38, 0x39 when the request has 0x200
+0x0800D4DC	BR4J	fn	ApplyNaviBodyElement	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Uses NaviStats +0x23 or +0x24 when the Navi ID is zero
+0x0800D504	BR4J	table	gNaviBodyElements	23 x u8	verified	docs/exe45/notes/controller3-navis.md	Null, Fire, Aqua, Elec or Wood for the actor and collision body
 0x0800D56C	BR4J	fn	ChipUseMark	r0=byte, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores r0 at actor +9, 0 at +0xA, and 0 at AIData +0x70
 0x0800D57A	BR4J	func	gPanelTargetWrite	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Writes a chosen panel column and row at [AIData + 0x70] + 0x16 and +0x17, then the byte as a halfword at +0x18
 0x0800D624	BR4J	fn	StartChargedShot	(r5=actor)->int	verified	docs/exe45/navis.md	Jumps to the weapon routine AIData +0xF names
@@ -169,6 +171,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08011268	BR4J	fn	ActorDelay	r5=actor	verified	docs/exe45/notes/chip-use.md	Counts halfword +0x20 through the +0xA routines and then stores 8 at actor +8
 0x0801137C	BR4J	fn	ActorState8	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 8: frees the +0x54 block, unlinks the actor, and decrements a game-state byte
 0x08011674	BR4J	fn	HitEpilogue	r5=actor	verified	docs/exe45/notes/chip-use.md	After a hit when +9 is not indexed: may run a chip-flag routine, then copies actor halfwords and counts +0x19
+0x080132DC	BR4J	fn	SetActorBodyElement	r5=actor, r0=element	verified	docs/exe45/notes/controller3-navis.md	Writes the element to actor +0x17 and collision +2
 0x080137F2	BR4J	fn	ActorCopyPosition	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies the actor column and row onto [actor+0x54] and stores which way they moved
 0x08013826	BR4J	fn	SetNaviBarrierStats	r0=type, r5=actor	verified	docs/exe45/notes/controller3-navis.md	Copy the selected six-byte row to collision +0x20
 0x080139DA	BR4J	fn	BlockOr64	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x64
