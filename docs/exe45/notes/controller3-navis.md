@@ -342,7 +342,7 @@ tables also name only the empty routine `0x08023934`.
 `0x080196BC` holds a byte pair a navi, then 00-00. `0x0800C318` returns the pair and adds the soul
 (NaviStats +0x24) to navi 0's index unless it is 0xF.
 
-| Navi | Name | Sprite (category-index) | Sound A | Sound B | Init hook |
+| Navi | Name | Sprite (category-index) | Sound A | Sound B | Controller 2 hook |
 |---|---|---|---|---|---|
 | 0 | ロックマン | 00-00 (MegaMan's own) | 0x38 | 0x08 | none |
 | 1 | ロール | 08-01 | 0x3C | 0x74 | `0x0800E6C6` |
@@ -405,8 +405,33 @@ navi. The pair feeds `0x0801698C`, which stores it at 0x02033C90 +0x1B and +0x1C
 
 ### Init hooks
 
-`0x0800E668` holds 23 init hooks, one a navi, called by `0x0800E63E` after `0x0800E264`. Only five
-navis do anything:
+BR4J, verified 2026-12-19. At `0x0800E448` the controller byte (NaviStats +0x26) selects the
+table. Controller 3 calls `0x0800E74A`, which indexes `0x0800E784` by NaviStats +0x23.
+The idle call at `0x080B87CC` calls `0x0800E764` to clear live SuperArmor and rerun the same hook.
+
+| Navi | Name | Controller 3 hook | Innate abilities |
+|---|---|---|---|
+| 1 | ロール | `0x0800E7E2` | FloatShoes, 10 HP first barrier |
+| 2 | ガッツマン | `0x0800E808` | Undershirt |
+| 3 | ウインドマン | `0x0800E81A` | FloatShoes, AirShoes |
+| 9 | メタルマン | `0x0800E840` | SuperArmor, FloatShoes |
+| 10 | ジャンクマン | `0x0800E86C` | SuperArmor |
+| 15 | スターマン | `0x0800E87E` | FloatShoes |
+| 16 | シャドーマン | `0x0800E8AE` | FloatShoes |
+| 17 | ナイトマン | `0x0800E89C` | SuperArmor |
+| 20 | エレキマン | `0x0800E8CC` | FloatShoes |
+| 22 | フォルテ | `0x0800E8EA` | FloatShoes, 100 HP first barrier |
+
+The other 13 slots point to `0x0800E7E0` (return). This table is separate from sprite and passive callbacks.
+NaviStats +1 through +4 correspond to SuperArmor, FloatShoes, AirShoes and Undershirt
+(collision flags 0x20000, 0x20, 0x10 and 0x40000). GutsMan gets only Undershirt on Controller 3.
+
+On entry `0x0800E4AC` reads +0x21 and calls `0x08013826` for nonzero barrier types.
+The six-byte rows at `0x08019D28` hold three halfwords copied to collision +0x20 through +0x24.
+Types 1 and 2 give (10, 0, 0xFFFF) and (100, 0, 0xFFFF). The idle hook updates the stat
+without reinstalling the barrier, so damage and breakage persist.
+
+Controller 2 calls `0x0800E63E` and uses `0x0800E668` after `0x0800E264`. Four hooks make changes.
 
 | Navi | Hook | What it writes |
 |---|---|---|
@@ -416,7 +441,7 @@ navis do anything:
 | 3 | `0x0800E6FC` | ORs 0x30 into [[+0x54]+0x64]; NaviStats +0x02 = 1 and +0x03 = 1 |
 | 9 | `0x0800E720` | ORs 0x20000 and 0x20 into [[+0x54]+0x64]; NaviStats +0x01 = 1 and +0x02 = 1 |
 
-The other eighteen navis run `0x0800E6C4`.
+The remaining 18 entries also run `0x0800E6C4`.
 
 ## 7. What this does not read
 

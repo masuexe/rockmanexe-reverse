@@ -54,7 +54,8 @@ BUSTER_LEVELS, ELEMENTS = 0x0800C3BC, 0x0800C3F4
 ELEMENT_READER = 0x0800C3D4
 # The per-navi sounds, as navis.md reads them.
 SOUND_A, SOUND_B = 0x08008C30, 0x08008C5C
-# The navi's own init hook, one word a navi.
+# Controller 2 and 3 use separate init tables.
+NATIVE_HOOKS = 0x0800E784
 INIT_HOOKS, INIT_DISPATCH = 0x0800E668, 0x0800E63E
 
 # The fingerprint of each distinct attack routine: sha1 over its halfwords up to and including its return.
@@ -236,6 +237,24 @@ SPRITE_ROWS = [(0, 0)] + [(8, n) for n in range(1, 13)] + [(0, 0)] * 2 + [(8, 0x
 # The init hook a navi runs: 0x0800E6C4 for none.
 INIT_HOOK_NONE = 0x0800E6C4
 INIT_HOOK_ROWS = {0: 0x0800E6C4, 1: 0x0800E6C6, 2: 0x0800E6E2, 3: 0x0800E6FC, 9: 0x0800E720}
+
+# Controller 3 hooks and their writes through SetNaviStat (offset, value).
+NATIVE_ROWS = {
+    1: (0x0800E7E2, [(2, 1), (0x21, 1)]),
+    2: (0x0800E808, [(4, 1)]),
+    3: (0x0800E81A, [(2, 1), (3, 1)]),
+    9: (0x0800E840, [(1, 1), (2, 1)]),
+    10: (0x0800E86C, [(1, 1)]),
+    15: (0x0800E87E, [(2, 1)]),
+    16: (0x0800E8AE, [(2, 1)]),
+    17: (0x0800E89C, [(1, 1)]),
+    20: (0x0800E8CC, [(2, 1)]),
+    22: (0x0800E8EA, [(2, 1), (0x21, 2)]),
+}
+NATIVE_NAMES = {
+    (1, 1): "SuperArmor", (2, 1): "FloatShoes", (3, 1): "AirShoes", (4, 1): "Undershirt",
+    (0x21, 1): "10 HP first barrier", (0x21, 2): "100 HP first barrier",
+}
 
 RETURNS = {0xBD00, 0xBD10, 0xBD40, 0xBD50, 0xBD80, 0x46F7, 0x4770}
 
@@ -620,11 +639,30 @@ def check(rom: Rom) -> list:
         "0x0800E63E no longer indexes 0x0800E668"
     assert halfwords(d, 0x0800E6C4, 2) == (0x46F7, 0xB500), "the empty init hook changed"
     said.append(
-        "0x0800E668 holds 23 init hooks, one a navi, called by 0x0800E63E after 0x0800E264. Only five navis do "
+        "0x0800E668 holds 23 Controller 2 hooks, called by 0x0800E63E after 0x0800E264. Only four navis do "
         "anything: navi 1 sets NaviStats +2 = 1, navi 2 sets +1 and +4 and ORs 0x60000 into the actor's "
         "[[+0x54]+0x64], navi 3 sets +2 and +3 and ORs 0x30, and navi 9 ORs 0x20000 and 0x20 and sets +1 and +2. "
-        "The other eighteen run 0x0800E6C4, which is a bare mov pc, lr."
+        "The other nineteen run 0x0800E6C4, which is a bare mov pc, lr."
     )
+
+    assert rom.bl_target(0x0800E454) == INIT_DISPATCH and rom.bl_target(0x0800E45E) == 0x0800E74A
+    assert rom.bl_target(0x080B87CC) == 0x0800E764 and rom.u32(0x0800E780) == NATIVE_HOOKS
+    assert rom.u16(0x0800E7E0) == 0x46F7
+    for n, ptr in enumerate(rom.words(NATIVE_HOOKS, NAVIS)):
+        hook, expected = NATIVE_ROWS.get(n, (0x0800E7E0, []))
+        assert ptr == hook | 1, "Controller 3 hook changed for navi %d" % n
+        writes = []
+        for pc in range(hook, hook + 64, 2):
+            if rom.u16(pc) in RETURNS:
+                break
+            if rom.is_bl(pc) and rom.bl_target(pc) == 0x0800E3BC:
+                field, value = halfwords(d, pc - 4, 2)
+                assert field >> 8 == 0x21 and value >> 8 == 0x22
+                writes.append((field & 255, value & 255))
+        assert writes == expected, "Controller 3 writes changed for navi %d" % n
+    assert rom.bl_target(0x0800E4B8) == 0x08013826 and rom.u32(0x08013840) == 0x08019D28
+    assert halfwords(d, 0x08019D28 + 6, 6) == (10, 0, 0xFFFF, 100, 0, 0xFFFF)
+    said.append("Controller 3 has ten nonempty ability hooks and two distinct opening barriers.")
 
     # 12. The movement pause and the buster level reader.
     pauses = [rom.u8(MOVE_PAUSE_TABLE + n) for n in range(NAVIS + 1)]
@@ -815,7 +853,7 @@ def build(rom: Rom) -> str:
     add("`0x080196BC` holds a byte pair a navi, then 00-00. `0x0800C318` returns the pair and adds the soul")
     add("(NaviStats +0x24) to navi 0's index unless it is 0xF.")
     add("")
-    add("| Navi | Name | Sprite (category-index) | Sound A | Sound B | Init hook |")
+    add("| Navi | Name | Sprite (category-index) | Sound A | Sound B | Controller 2 hook |")
     add("|---|---|---|---|---|---|")
     hooks = rom.words(INIT_HOOKS, NAVIS)
     for navi in range(NAVIS):
@@ -842,8 +880,26 @@ def build(rom: Rom) -> str:
     add("")
     add("### Init hooks")
     add("")
-    add("`0x0800E668` holds 23 init hooks, one a navi, called by `0x0800E63E` after `0x0800E264`. Only five")
-    add("navis do anything:")
+    add("BR4J, verified 2026-12-19. At `0x0800E448` the controller byte (NaviStats +0x26) selects the")
+    add("table. Controller 3 calls `0x0800E74A`, which indexes `0x0800E784` by NaviStats +0x23.")
+    add("The idle call at `0x080B87CC` calls `0x0800E764` to clear live SuperArmor and rerun the same hook.")
+    add("")
+    add("| Navi | Name | Controller 3 hook | Innate abilities |")
+    add("|---|---|---|---|")
+    for navi, (hook, fields) in NATIVE_ROWS.items():
+        abilities = ", ".join(NATIVE_NAMES[field] for field in fields)
+        add("| %d | %s | `0x%08X` | %s |" % (navi, names[navi], hook, abilities))
+    add("")
+    add("The other 13 slots point to `0x0800E7E0` (return). This table is separate from sprite and passive callbacks.")
+    add("NaviStats +1 through +4 correspond to SuperArmor, FloatShoes, AirShoes and Undershirt")
+    add("(collision flags 0x20000, 0x20, 0x10 and 0x40000). GutsMan gets only Undershirt on Controller 3.")
+    add("")
+    add("On entry `0x0800E4AC` reads +0x21 and calls `0x08013826` for nonzero barrier types.")
+    add("The six-byte rows at `0x08019D28` hold three halfwords copied to collision +0x20 through +0x24.")
+    add("Types 1 and 2 give (10, 0, 0xFFFF) and (100, 0, 0xFFFF). The idle hook updates the stat")
+    add("without reinstalling the barrier, so damage and breakage persist.")
+    add("")
+    add("Controller 2 calls `0x0800E63E` and uses `0x0800E668` after `0x0800E264`. Four hooks make changes.")
     add("")
     add("| Navi | Hook | What it writes |")
     add("|---|---|---|")
@@ -853,7 +909,7 @@ def build(rom: Rom) -> str:
     add("| 3 | `0x0800E6FC` | ORs 0x30 into [[+0x54]+0x64]; NaviStats +0x02 = 1 and +0x03 = 1 |")
     add("| 9 | `0x0800E720` | ORs 0x20000 and 0x20 into [[+0x54]+0x64]; NaviStats +0x01 = 1 and +0x02 = 1 |")
     add("")
-    add("The other eighteen navis run `0x0800E6C4`.")
+    add("The remaining 18 entries also run `0x0800E6C4`.")
     add("")
 
     add("## 7. What this does not read")
