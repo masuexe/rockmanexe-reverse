@@ -1,5 +1,10 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
+0x0200C6E0	BR4J	ram	gPackStampCounter	halfword	verified	docs/exe45/notes/pack-stamp.md	The pack-stamp counter halfword (0x0801A918)
+0x0200F290	BR4J	ram	gChipObjListBase	-	verified	docs/exe45/notes/chip-use.md	The chip object list base; [0x0200F290 + 4] is the head
+0x0200F9E0	BR4J	ram	gChipObjListHead	-	verified	docs/exe45/notes/chip-use.md	The linked list head 0x08002D7C stores
 0x02010F10	BR4J	ram	gLinkBlock	through +0xC	verified	docs/exe45/notes/flag-1e30.md	Link block: +0 is 0x4234574A, +4/+6/+8/+0xA halfwords, +0xC is 0 or 0x1234
+0x02024000	BR4J	ram	gFolderListTarget	-	verified	docs/exe45/notes/chip-sort.md	The folder list target of 0x0803C70C
+0x0202BA7C	BR4J	ram	gFolderMsgTarget	-	verified	docs/exe45/notes/folder.md	The folder-limit message decompress target (0x0803C5A4)
 0x02032000	BR4J	ram	gCustomScreenSelection	u16[]	verified	docs/exe45/rom-map.md	Chips chosen on the custom screen: the id in the low 9 bits, the code above, 0xFFFF-ended
 0x02032030	BR4J	ram	gCustomScreenCodes	u16[]	verified	docs/exe45/rom-map.md	The codes of gCustomScreenSelection, one a chip
 0x02032060	BR4J	ram	gProgramAdvanceState		verified	docs/exe45/notes/custom-screen.md	State for CheckProgramAdvance: +0x12 the chip count, +0x1B the start, +0x1C the count, +0x3E the result
@@ -7,21 +12,33 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02034EF0	BR4J	ram	gOperationState	0x1D0 a side	verified	docs/exe45/navis.md	The operation state: +7 the command kind, +0xA and +0xB states, +0x28 a gauge capped at 0x4000, +0x30 the wait counter
 0x02035290	BR4J	ram	gTacticsRecord	0xE8 bytes	verified	docs/exe45/notes/tactics-menu.md	The tactics menu's record: state +0, sub-state +1, nested state +2, side +4, option flags +9
 0x020354F0	BR4J	ram	gQueuedAttack	0x10 a side	verified	docs/exe45/navis.md	action (+0), +2, parameter (+4), +8: what StartQueuedAttack copies into the attack block
+0x020356C0	BR4J	ram	gSideKeys	8 x 2 sides	verified	docs/exe45/notes/controller3-battle.md	Per-side keys: 0x020356C0 + side*8; rising edges at +4
 0x02035760	BR4J	ram	gBattleBanner	through +9	verified	docs/exe45/notes/opening-banners.md	Banner state with ID at +1, type at +8 and number at +9
+0x020386F0	BR4J	ram	gPanelGrid	cell 0x20 bytes	verified	docs/exe45/notes/stages.md	The panel grid: 3 rows by 7 column slots, a cell is 0x20 bytes
 0x0203A0A0	BR4J	ram	gController3Hands	0x42 bytes a side	verified	docs/exe45/notes/real-op-hud.md	A side's three visible chip slots then its 27 deck slots
 0x0203A130	BR4J	ram	NaviStatsSource	0x40 a side	verified	docs/exe45/notes/souls.md	First NaviStats array. 0x08008EEC copies 0x40 bytes from 0x0203C80C onto it and onto the battle array
 0x0203A330	BR4J	ram	NaviStats	0x40 a side	verified	docs/exe45/navis.md	The battle's NaviStats array
 0x0203A4A0	BR4J	ram	gChipUseSlot	0x10 a side	verified	docs/exe45/notes/chip-use.md	Chip-use slot: +0 state offset, +2 running, +3 result, +4 chip id, +8 the word BeginChipUse stored
+0x0203C804	BR4J	ram	gController3QueueSide0	0x100 bytes	verified	docs/exe45/notes/controller3-queue.md	The Controller-3 queue record for side 0 (0x08009122)
+0x0203C904	BR4J	ram	gController3QueueSide1	0x100 bytes	verified	docs/exe45/notes/controller3-queue.md	The Controller-3 queue record for side 1 (0x08009122)
 0x03005800	BR4J	iwram	IwramOverlay	0x1874	verified	docs/exe45/rom-map.md	The IWRAM copy of 0x081EE700, 0x03005800..0x03007073
 0x080005C6	BR4J	fn	SetRoot	r2=index	verified	docs/exe45/notes/r10.md	Stores gRootPointers[r2] in r10
 0x08000628	BR4J	table	gRootPointers	32 x ptr	verified	docs/exe45/notes/r10.md	The 32 addresses 0x080005C6 can store in r10
 0x0800090C	BR4J	fn	ZeroFill	r0=dest, r1=bytes	verified	docs/exe45/notes/use-counts.md	32-bit CpuSet fill of a zero word, length r1 bytes
+0x08000F88	BR4J	fn	ReadNaviHpLimit	r0=navi -> r0	verified	docs/exe45/notes/navi-hp.md	Read the playable navi HP limit
+0x08000F94	BR4J	table	gNaviHpLimits	u16[23]	verified	docs/exe45/notes/navi-hp.md	Navi HP limits indexed by navi number
+0x08000FC2	BR4J	fn	HasReachedNaviHpLimit	r0=navi -> r0	verified	docs/exe45/notes/navi-hp.md	Compare max HP with the limit for navi
+0x08001392	BR4J	func	gRandomPick	none	verified	docs/exe45/notes/chip-use.md	Chooses one of the collected cells
 0x08002862	BR4J	fn	SetSpriteColorShader	r5=actor, r0=shader	verified	docs/exe45/notes/tactics-menu.md	Set the halfword at sprite offset 6.
 0x08002B24	BR4J	fn	WalkActors	-	verified	docs/exe45/notes/chip-use.md	Reads the head at 0x0200F290+4, then follows each node's +4 until 0x0200F9E0
 0x08002D1C	BR4J	fn	AllocTyped	r0=type, r1..r4=words -> block or 0	verified	docs/exe45/notes/chip-use.md	Type 4 takes a 0xC8 slot from 0x02035780 and stores the five words on the block
 0x08002D94	BR4J	fn	PrependActor	r5=actor	verified	docs/exe45/notes/chip-use.md	Inserts actor-0x10 at the front of the cursor at 0x0200F290+4
 0x080033F4	BR4J	table	gNaviRoutines	23 x ptr	verified	docs/exe45/notes/buster-stats.md	One update routine a navi, roster order. Navi 7 is 0x08090F24, which sets +0x2B to 1
 0x080050CC	BR4J	fn	OpenFolderSpare	r0=n -> 0 or 1	verified	docs/exe45/notes/folder-spare.md	Returns 1 when FolderSpare accepts n; a 0 opens the shortage and returns 0
+0x080054AA	BR4J	fn	gWaitPoll	none	verified	docs/exe45/notes/chip-use.md	A helper polled in a loop until it returns 0
+0x08006A38	BR4J	fn	gBattleEntryCall	none	verified	docs/exe45/notes/flag-1e30.md	Called after the flag write by both states
+0x08006A3E	BR4J	fn	gBattleEntry2	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
+0x08006A44	BR4J	fn	gBattleEntry3	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
 0x080074C8	BR4J	fn	ResultScreen	-	verified	docs/exe45/notes/chip-use.md	Calls the routine at 0x080074E4 selected by the byte at 0x0203A090
 0x08007504	BR4J	fn	BattleOpeningBanner	r5=fight state	verified	docs/exe45/notes/opening-banners.md	Real Operation checks the first tactics exchange and displays BATTLE START!
 0x08007658	BR4J	fn	ResultCount	r5=0x0203A090	verified	docs/exe45/notes/chip-use.md	Stores halfword 0x41 or 0x66 and counts it down; at 0 sets byte +4 and [r10+0x40]+0x10
@@ -33,6 +50,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08007D52	BR4J	fn	ResultFollowFlagClear	-	verified	docs/exe45/notes/chip-use.md	A nonzero 0x0801FC9E calls two routines, then stores byte +1 as 0xC
 0x08007E0C	BR4J	fn	SetBattlePaused	void	verified	docs/exe45/notes/tactics-menu.md	Sets [r10+0x40]+9 = 1 to pause battle actors, timers, and gauge
 0x08007E16	BR4J	fn	ClearBattlePaused	void	verified	docs/exe45/notes/tactics-menu.md	Clears [r10+0x40]+9 = 0 to resume battle ticks
+0x08007E7C	BR4J	func	gFlagBit04Read	none	verified	docs/exe45/notes/chip-use.md	Returns bit 0x04 of 0x08007FC0
 0x08007E98	BR4J	fn	StoreSideKeys	r0=side, r1=halfword	verified	docs/exe45/notes/side-keys.md	Stores the halfword at the side record +2 and the newly set bits at +4
 0x08007EB4	BR4J	fn	GetSideKeys	r0=side -> ptr	verified	docs/exe45/notes/side-keys.md	Returns 0x020356C0 + side*8, the side's 8-byte key record
 0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
@@ -42,6 +60,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
 0x08008532	BR4J	fn	GetBattleType	(void)->u8	verified	docs/exe45/notes/battle-type.md	Returns [[r10+0x18]+0xF], the battle type written at 0x08008014
 0x080085CE	BR4J	fn	GetSideStateByte	r0=index -> u8	verified	docs/exe45/notes/tactics-menu.md	Returns [[r10+0x18]+0x14+index], the per-side state byte
+0x080085D8	BR4J	fn	gBattleTypeHalfword	none	verified	docs/exe45/notes/chip-use.md	Returns the halfword at 0x08019ECF plus the battle-type byte times 2
 0x08008C30	BR4J	table	gNaviSoundA	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C1E
 0x08008C5C	BR4J	table	gNaviSoundB	23 x u8	verified	docs/exe45/navis.md	A sound id a navi, returned by 0x08008C48
 0x08008D78	BR4J	fn	HandChipCheck	-	verified	docs/exe45/notes/chip-use.md	Returns 6 when the selected hand chip's NaviStats byte +0x13 or +0x14 is 6 and the byte at 0x02035658 is lower
@@ -53,7 +72,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08009486	BR4J	fn	PassAttackDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	Passes halfword +0x2C when record +0x09 bit 0x04 is set, otherwise passes 0
 0x0800963C	BR4J	fn	PassAttackDamage171	r5=actor	verified	docs/exe45/notes/chip-use.md	Same pass as 0x08009486, but chip 0x171 and zero halfwords when byte +7 is 1 or 0x080085E6 is nonzero
 0x0800992E	BR4J	fn	StoreAttackResult	r0=side r2=actor	verified	docs/exe45/notes/chip-use.md	Writes r2 at 0x0203A400 + side*0x50 word +8
+0x0800A2E2	BR4J	func	gPanelWordRead	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Reads the panel word at a column and row
+0x0800A318	BR4J	func	gPanelCellLookupThunk	r0 r1	verified	docs/exe45/notes/stages.md	Jumps to 0x0800AC34
+0x0800A6F4	BR4J	func	gPanelOnField	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Returns nonzero when the cell is on the field
 0x0800A708	BR4J	fn	PanelWordAccept	r0=column, r1=row, r2=require, r3=exclude -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when the panel word is nonzero, lacks every exclude bit, and has every require bit
+0x0800A85C	BR4J	func	gPanelTestNoZero	r0 r1 r2 r3	verified	docs/exe45/notes/chip-use.md	The same two comparisons as 0x0800A708 but it does not reject a word of 0 first
+0x0800AC34	BR4J	func	gPanelCellLookup	r0=column r1=row	verified	docs/exe45/notes/stages.md	Returns 0x020386F0 + ((row << 3) + column) << 5; rejects column outside 1-6 and row outside 1-3
 0x0800B3C0	BR4J	fn	ActorPlace	r5=actor	verified	docs/exe45/notes/chip-use.md	Stores column*0x28 and row*0x18, shifted and biased, at actor +0x34 and +0x38
 0x0800B3EE	BR4J	fn	ActorSubHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Subtracts r0 from actor +0x24 and clamps the result at 0
 0x0800B454	BR4J	fn	ActorAddHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to actor +0x24 and clamps the result at +0x26
@@ -65,6 +89,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800B8C6	BR4J	fn	BlockClearDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears block halfwords +0x28 through +0x36 and bits 0x1FE of +0x68
 0x0800BED0	BR4J	fn	CopyParentHalf	-	verified	docs/exe45/notes/chip-use.md	Copies RecordParent's halfword +0x24 to game-state halfword +0x34 when the actor is nonzero
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
+0x0800C318	BR4J	fn	gNaviSpritePairGet	r0=NaviStats idx	verified	docs/exe45/notes/chip-use.md	Reads the pair at gNaviSpritePairs for NaviStats +0x23
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
 0x0800C3D4	BR4J	fn	GetNaviElementPair	(void)->r0, r1	verified	docs/exe45/notes/controller3-navis.md	Returns the side's element pair from 0x0800C3F4
@@ -72,10 +97,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C49C	BR4J	fn	UpdateActorPads	(r0=side)	verified	docs/exe45/notes/controller3-battle.md	Updates AIData pad (+0x1C/+0x1E/+0x20/+0x22) and dimmed_pad (+0x24/+0x26/+0x28/+0x2A) from GetSideKeys(side) even under Controller 3
 0x0800C51C	BR4J	fn	ApplyController3StancePulse	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Blue pulse for behaviour 2 or 10 with flag 0x1E30 clear
 0x0800C554	BR4J	table	gController3BluePulse	u8[16]	verified	docs/exe45/notes/controller3-battle.md	Blue channel intensity indexed by battle time modulo 16
+0x0800C564	BR4J	fn	UpdateChargeLevels	r5=actor	verified	docs/exe45/notes/charge-glow.md	Choose 0, 1 or 3 for both charge counters using 10 ticks and the full thresholds
+0x0800C638	BR4J	fn	TickController3Charge	r5=actor	verified	docs/exe45/notes/charge-glow.md	Advance source 2 outside time freeze with request 0x80 and flag 0x10
 0x0800C6BC	BR4J	fn	CopyWeaponsToAIData	(r5=actor)->void	verified	docs/exe45/navis.md	NaviStats +0x09 to AIData +0xD, +0x0A to +0xF, +0x0C to +0; or, in a soul, the four bytes at 0x08019C38 + soul*4
+0x0800C6FC	BR4J	fn	EnsureChargeGlow	r5=actor	verified	docs/exe45/notes/charge-glow.md	Spawn effect 5 on a nonzero level with no AIData +0x58 link
+0x0800C71E	BR4J	fn	ResetChargeLevels	r5=actor	verified	docs/exe45/notes/charge-glow.md	Clear both counters and levels and the source byte
 0x0800C7F2	BR4J	fn	Controller3PadUpdate	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Reads AIData+0x1E rising keys for Controller 3: SELECT(PA), L/R(attack stance), LEFT/RIGHT(cursor +0x3E)
 0x0800C9A8	BR4J	fn	GetConfirmedHand	r0=side -> hand*	verified	docs/exe45/notes/folder.md	0x02033550 + side*0x50, the hand QueueConfirmedChip fills
 0x0800CBE0	BR4J	fn	ChipUseAttackByte	r5=actor -> byte	verified	docs/exe45/notes/chip-use.md	The byte at 0x0800CF0F indexed by NaviStats +0x23
+0x0800CF28	BR4J	data	gPanelTestWords	2 x word	verified	docs/exe45/notes/chip-use.md	The two words that 0x0800A708 tests a panel against
 0x0800CF82	BR4J	fn	RecordParent	r0=side -> actor	verified	docs/exe45/notes/chip-use.md	Side 0 below battle type 0x46 returns [game-state+0x44]. Otherwise the first filled word at +0x48
 0x0800D016	BR4J	fn	DamageAdd8000	r0=chip r1=naviByte -> u16	verified	docs/exe45/notes/chip-use.md	Returns 0x8000 for three NaviStats +0x24 and record +0x07 pairs, otherwise 0
 0x0800D060	BR4J	fn	DamageAdd4000	r0=chip r1=naviByte -> u16	verified	docs/exe45/notes/chip-use.md	Returns 0x4000 when NaviStats +0x24 is 6 and the record matches, otherwise 0
@@ -84,6 +114,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D2F8	BR4J	fn	AddSideHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to the halfword at 0x020333C0 + side*0xC0 + 6, capped at 0xFFFF
 0x0800D31C	BR4J	fn	StartQueuedAttack	(r5=actor)->void	verified	docs/exe45/navis.md	Copies the queued attack into the attack block and requests action 0x38, 0x39 when the request has 0x200
 0x0800D56C	BR4J	fn	ChipUseMark	r0=byte, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores r0 at actor +9, 0 at +0xA, and 0 at AIData +0x70
+0x0800D57A	BR4J	func	gPanelTargetWrite	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Writes a chosen panel column and row at [AIData + 0x70] + 0x16 and +0x17, then the byte as a halfword at +0x18
 0x0800D624	BR4J	fn	StartChargedShot	(r5=actor)->int	verified	docs/exe45/navis.md	Jumps to the weapon routine AIData +0xF names
 0x0800D640	BR4J	table	gWeaponRoutines	ptr[]	verified	docs/exe45/navis.md	Weapon routines by id: 0 WeaponBuster, 1 WeaponChargedShot
 0x0800D7F2	BR4J	fn	WeaponBuster	(r5=actor, r7=attack block)->int	verified	docs/exe45/navis.md	Damage NaviStats +5 plus 1, the block zeroed, returns action 8
@@ -92,17 +123,25 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E280	BR4J	fn	InitDefaultNaviStats	r0=block	verified	docs/exe45/notes/controller3-navis.md	Zeroes 0x40 bytes and sets +0x30..+0x34 = 100, +0x26 = 3, +0x39 = 1, +0x38 = 0 and +0x36 = 500
 0x0800E314	BR4J	fn	NaviStatsBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStats + side*0x40
 0x0800E324	BR4J	fn	NaviStatsSourceBlock	(side)->ptr	verified	docs/exe45/navis.md	Returns NaviStatsSource + side*0x40
+0x0800E334	BR4J	fn	SavedNaviStatsBlock	r0=navi -> ptr	verified	docs/exe45/notes/buster-stats.md	Return the 0x40-byte navi block in the saved array at [r10+0x78]
 0x0800E340	BR4J	fn	NaviStats_SetByte	(side, offset, value)->void	verified	docs/exe45/navis.md	Writes NaviStats at the offset for the side
+0x0800E374	BR4J	fn	SetCurrentNaviSavedByte	r0=offset r1=value	verified	docs/exe45/notes/buster-stats.md	Write a byte to the current navi saved stats
 0x0800E3BC	BR4J	fn	SetNaviStatsByte	r1=offset, r2=value, r5=actor	verified	docs/exe45/notes/buster-stats.md	Writes one byte of the actor's side's NaviStats
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
 0x0800E63E	BR4J	fn	RunNaviInitHook	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Runs [0x0800E668 + navi*4] after 0x0800E264
 0x0800E668	BR4J	table	gNaviInitHooks	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	A navi's init hook; only navis 1, 2, 3 and 9 do anything
 0x0800E6C4	BR4J	fn	NaviInitNone	r5=actor	verified	docs/exe45/notes/controller3-navis.md	The empty init hook: a bare mov pc, lr
+0x0800E920	BR4J	fn	InitPlayableNaviLayers	r5=actor	verified	docs/exe45/notes/navi-layers.md	Dispatch by NaviStats +0x23 after the base sprite is set
+0x0800E938	BR4J	table	gPlayableNaviLayerHooks	23 x ptr	verified	docs/exe45/notes/navi-layers.md	Actor-specific layer setup, distinct from the stat init hooks
+0x0800E99A	BR4J	fn	InitWindManIdleLayers	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn actor 5C rows 2 and 3, linked to owner +0x60
+0x0800E9D4	BR4J	fn	InitThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn actor 33 for controllers other than 2 with zero damage in native mode
+0x0800EB18	BR4J	fn	InitForteCape	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn 10-53 and store it at actor +0x60
 0x0800EE7A	BR4J	fn	ActorSetHalfwords	r5=actor	verified	docs/exe45/notes/chip-use.md	Sets actor +0x24 and +0x26 from NaviStats halfword +0x32, or from a table selected by byte +0x23
 0x0800EEE4	BR4J	table	gActorHpReaders	4 x ptr	verified	docs/exe45/notes/controller3-navis.md	Picks an operated-mode HP reader by the actor's +0x04
 0x0800EEF0	BR4J	table	gNaviBaseHp	23 u16	verified	docs/exe45/notes/controller3-navis.md	The navi base HP 0x0800EE7A reads when NaviStats +0x26 is neither 0, 1 nor 3
 0x0800EF60	BR4J	table	gNaviOperatedHp	23 u16	verified	docs/exe45/notes/controller3-navis.md	Operated-mode HP: 0x0800EF2C adds NaviStats +0x25 times 100 when the halfword is non-zero
 0x0800EFC0	BR4J	table	gNaviOperatedHpThird	23 u16	verified	docs/exe45/notes/controller3-navis.md	Third HP table: 0x0800EF8E adds NaviStats +0x25 times 100 when the halfword is non-zero
+0x0800F010	BR4J	table	gPlayableNaviLayerCleanup	23 x ptr	verified	docs/exe45/notes/navi-layers.md	Layer teardown when flag 0x1E30 is clear
 0x0800F470	BR4J	fn	FindChipUseTarget	r5=actor -> r0=word, r1=index	verified	docs/exe45/notes/chip-use.md	Walks an index at [actor+0x58]+0x17 and returns the first nonzero word 0x0800F498 reads
 0x0800F498	BR4J	fn	ChipUseTargetWord	r0=index, r5=actor -> word	verified	docs/exe45/notes/chip-use.md	Reads one candidate word for a chip use from the state struct at [r10+0x18]
 0x0800F4CA	BR4J	fn	ChipUseCycle	r5=actor	verified	docs/exe45/notes/chip-use.md	Adds 1 to AIData +0x17, wrapping past 4 for side 0 below battle type 0x46 and past 1 otherwise
@@ -117,12 +156,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800FDE2	BR4J	fn	GetBonusHalfword	r5=actor -> u16	verified	docs/exe45/notes/exe45-chips-and-bonuses.md	Returns the side's NaviStats +0x36
 0x0800FF00	BR4J	fn	CapHalfword34	r0=index	verified	docs/exe45/notes/chip-use.md	Caps [[r10+0x40]+0x34] and an actor's +0x24 at the halfword copied into +0x26
 0x0800FF70	BR4J	fn	ChipUseFallbackCell	r5=actor -> column, row	verified	docs/exe45/notes/chip-use.md	A counted panel other than the actor's cell, or the actor's own column and row
+0x0800FFBC	BR4J	fn	gColumnWalk	r0=col r1=row r2 r3=word r4=count	verified	docs/exe45/notes/chip-use.md	Walks a column from the given cell, counting masked panels
+0x080101D6	BR4J	func	gPanelRowScan	none	verified	docs/exe45/notes/chip-use.md	Walks each row from column 6 on side 0 and column 1 on side 1
 0x080111B4	BR4J	fn	ActorState0	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 0: allocates the +0x54 block or unlinks the actor, then stores 4 at +8
 0x08011268	BR4J	fn	ActorDelay	r5=actor	verified	docs/exe45/notes/chip-use.md	Counts halfword +0x20 through the +0xA routines and then stores 8 at actor +8
 0x0801137C	BR4J	fn	ActorState8	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 8: frees the +0x54 block, unlinks the actor, and decrements a game-state byte
 0x08011674	BR4J	fn	HitEpilogue	r5=actor	verified	docs/exe45/notes/chip-use.md	After a hit when +9 is not indexed: may run a chip-flag routine, then copies actor halfwords and counts +0x19
 0x080137F2	BR4J	fn	ActorCopyPosition	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies the actor column and row onto [actor+0x54] and stores which way they moved
 0x080139DA	BR4J	fn	BlockOr64	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x64
+0x080139EE	BR4J	func	gSideWord	none	verified	docs/exe45/notes/chip-use.md	Returns the word whose bits select the per-side panel masks
 0x080139F4	BR4J	fn	BlockOrBits	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x68
 0x08013A4A	BR4J	fn	BlockCountDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	On panel byte 4, adds 1 to block halfword +0x34 every 6 counts
 0x08013B10	BR4J	fn	AddBlockOnPanel8	r5=actor	verified	docs/exe45/notes/chip-use.md	On panel byte 8, adds 0x32 shifted by a table byte to block halfwords +0x2C and +0x3E
@@ -153,6 +195,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08016EAA	BR4J	fn	ShowEmotionWindowBit	(void)	verified	docs/exe45/notes/controller3-battle.md	Skips setting HUD bit 0x10 (Emotion Window) whenever IsFlag0x1E30Clear() returns 1 (native EXE4.5 battles)
 0x08017064	BR4J	fn	ShowController3Frames	-	verified	docs/exe45/notes/real-op-chip-bar.md	Places the 30x2 frame map on BG3 and enables HUD bit 24
 0x08017098	BR4J	fn	DrawController3ShuffleNotice	void	verified	docs/exe45/notes/real-op-chip-bar.md	Maps the eight-cell shuffle notice above the middle chip on BG3 at (11,16)
+0x080170DC	BR4J	fn	gBannerPoll	none	verified	docs/exe45/notes/opening-banners.md	Polled after 0x08017112 until it returns zero
 0x08017112	BR4J	fn	StartBattleBanner	r0=id,r1=number	verified	docs/exe45/notes/opening-banners.md	For ID zero and a nonzero number, selects 0x30 before indexing the banner table
 0x080172A2	BR4J	fn	ShowUseRemain	r0=remain	verified	docs/exe45/notes/custom-screen.md	Shows the remaining-use script; index 0x10 when none remain, 0x0F otherwise
 0x0801731E	BR4J	fn	StartController3ShuffleNotice	void	verified	docs/exe45/notes/real-op-chip-bar.md	Starts the 50-tick SHUFFLE! label from string 0x11 and enables HUD bit 26
@@ -204,12 +247,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801FCB8	BR4J	table	gTacticsMenuStates	3 x ptr	verified	docs/exe45/notes/tactics-menu.md	The tactics menu's three top-level states
 0x0801FE3C	BR4J	table	gTacticsMenuSubStates	8 x ptr	verified	docs/exe45/notes/tactics-menu.md	The eight sub-states the option state picks by record byte +1
 0x0801FE76	BR4J	fn	ApplyTacticsGaugeCost	r0=side	verified	docs/exe45/notes/tactics-menu.md	Subtracts 0x0A from the side's gauge once, when its per-side state byte has bit 1
+0x08020C24	BR4J	fn	AppendTacticsObstacles	Thumb	verified	docs/exe45/notes/tactics-menu.md	Scan eight field slots for entries in 080218F8.
+0x08020C5A	BR4J	fn	GetTacticsObstacleText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Look up the object kind and parameter, including stage rocks.
 0x08020E7C	BR4J	fn	SaveTacticsTargetShaders	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Save up to twelve sprite shaders, then seed the target shader.
 0x08020EA2	BR4J	fn	RestoreTacticsTargetShaders	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Restore the saved sprite shaders before selecting the next target.
 0x08020EC4	BR4J	fn	FadeTacticsTarget	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Subtract 0421h and wrap to 7FFFh before shading the selected sprite.
 0x08020EE4	BR4J	fn	ResetTacticsTargetShader	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Write 7FFFh to menu +7Ch.
 0x08021230	BR4J	fn	TacticsDistanceLeft	r5=record	verified	docs/exe45/notes/tactics-menu.md	Increments distance [r5+0x11] 1..5 wrapping 5->1 (further back) and plays SFX 0x7D
 0x08021246	BR4J	fn	TacticsDistanceRight	r5=record	verified	docs/exe45/notes/tactics-menu.md	Decrements distance [r5+0x11] 5..1 wrapping 1->5 (closer) and plays SFX 0x7D
+0x080212C8	BR4J	fn	GetOperatorTacticsText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Resolve the question for the active navi and prompt index.
 0x08021464	BR4J	fn	ReturnFromTacticsCard	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Restore the parent and clear its substate.
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
 0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
@@ -225,12 +271,19 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08023470	BR4J	table	gCommandRoutinesKind2	23 x ptr	verified	docs/exe45/navis.md	Kind 2: each of navis 1 to 12's own move, a guard for the rest
 0x080234CC	BR4J	table	gCommandDamage	3 x 23 x u16	verified	docs/exe45/navis.md	A damage halfword by kind and navi
 0x08023556	BR4J	table	gCommandFlags	3 x 23 x u8	verified	docs/exe45/navis.md	A flag byte by kind and navi: without 0x80 added to op-state +0x28 as itself times 0x100, with it subtracted
+0x0802359C	BR4J	fn	gCommandNothing	r0 -> 0	verified	docs/exe45/navis.md	"The ""nothing"" command routine: returns 0"
+0x080235A0	BR4J	fn	gCommandBuster	r0 -> 2	verified	docs/exe45/navis.md	The buster command routine: returns 2
+0x080235E0	BR4J	fn	gCommandGuard	r0 -> 1	verified	docs/exe45/navis.md	Guard: returns 1; +0x03 0x3, +0x0C 0x23C
 0x080237E8	BR4J	fn	RunController3Attack	r0=slot, r5=actor	verified	docs/exe45/notes/controller3-battle.md	Dispatches per-navi Controller-3 attack from gController3AttackTables (0x08023814)
 0x08023814	BR4J	table	gController3AttackTables	3 x ptr -> 23 x ptr	verified	docs/exe45/notes/controller3-battle.md	Three per-navi attack tables (0x08023820, 0x0802387C, 0x080238D8) used by Controller-3 L/R commands
 0x08023820	BR4J	table	gController3AttackTableR	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Slot 0: the default R attack of each navi
 0x0802387C	BR4J	table	gController3AttackTableL	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Slot 1: the default L attack of each navi
 0x080238D8	BR4J	table	gController3AttackTableCharged	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Slot 2: the charged attack of each navi
+0x08023934	BR4J	fn	gCommandEmpty	r0 -> 0	verified	docs/exe45/notes/controller3-navis.md	The empty routine that navis 13 and 14 use for both slots
+0x08023936	BR4J	func	gBusterFill2	none	verified	docs/exe45/notes/buster-stats.md	The other buster fill: reads NaviStats +0x2B and builds the damage halfword
 0x0802397C	BR4J	table	gController3BusterGauge	23 u8	verified	docs/exe45/notes/controller3-navis.md	The gauge byte of the buster slot: 2 for navi 0 and 1 for the rest
+0x08023994	BR4J	fn	gCommandGuardL	r0 -> 1	verified	docs/exe45/notes/controller3-battle.md	Slot 1 Guard (L): action 0x25, damage 0, gauge -0x0B00
+0x080239C4	BR4J	fn	gCommandChargedShot	none	verified	docs/exe45/notes/controller3-battle.md	Slot 2 Charged Shot: action 0x24, damage (NaviStats[+5] + 1) * 10, gauge +0x0A00
 0x080241D8	BR4J	fn	GetController3MovePause	r5=actor -> u8	verified	docs/exe45/notes/controller3-battle.md	Returns table[navi_id] + (rng & 7) post-step wait ticks (0x080241F4 is 0 for all 23 navis -> 0..=7)
 0x080241F4	BR4J	table	gController3MovePause	24 u8	verified	docs/exe45/notes/controller3-navis.md	Every entry is 0, so a Controller-3 step pauses 0 to 7 ticks for every navi
 0x0802420C	BR4J	fn	GetController3AttackCharge	r0=slot, r5=actor -> u8	verified	docs/exe45/notes/controller3-battle.md	Returns charge ticks from 0x08024228[navi_id*3 + slot] (RockMan: 0, 0, 60)
@@ -242,6 +295,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802475C	BR4J	fn	QueueConfirmedChip	r0=side, r1=id -> bool	verified	docs/exe45/notes/folder.md	Puts the chip in the 5-slot hand at 0x02033550+side*0x50, or at +0x4A for a dimming chip
 0x080247E2	BR4J	fn	AppendConfirmedChip	r0=side, r1=chip -> bool	verified	docs/exe45/notes/custom-screen.md	Appends a chip to the operation state's five slots at +0x18 while the count at +0x03 is below 5
 0x08024870	BR4J	fn	ReadController3Chip	r5=actor -> r0=chip r1=damage r2=bonus	verified	docs/exe45/notes/hand-bonus.md	Reads the confirmed head, adding pending Atk+ for damage and Navi+ for damaging navi chips before elemental adjustment
+0x08024970	BR4J	table	gOperatedElementBonuses	5 x ptr	verified	docs/exe45/notes/operation-chips.md	Null through Wood handlers in ReadController3Chip
 0x080249B6	BR4J	fn	StartController3Chip	r0=chip r1=damage r2=bonus r5=actor	verified	docs/exe45/notes/hand-bonus.md	Writes the chip, damage and bonus into the attack block and starts the action
 0x08024A4A	BR4J	fn	ClearOneOperation	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes one side: the whole 0x1D0 when flag 0x1E30 is set, else the first 0x60
 0x08024A8E	BR4J	fn	InitController3Slots	r4=op-state, r5=actor	verified	docs/exe45/notes/controller3-navis.md	Copies NaviStats +0x38 into op-state +0x42 and +0x39 into +0x43
@@ -256,14 +310,17 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024B94	BR4J	table	gCommandPause	23 x u8	verified	docs/exe45/navis.md	Added to (0x08001392() & 7) for the wait after a navi's command
 0x08024BAC	BR4J	fn	StartController3Move	r0=col, r1=row, r2=lag, r5=actor	verified	docs/exe45/notes/controller3-battle.md	Starts Controller-3 movement action 7 (0x080B48BC) to (col, row) with end_lag r2 (special actions 0x6A/0x7D for WoodMan/KnightMan)
 0x08024D04	BR4J	fn	StartOperatedMode	r4=mode, r5=actor	verified	docs/exe45/notes/mode-behaviours.md	Stores r4 at op-state +0xB and 0x1E0 or 0x168 at +0x2E, by flag 0x1E30
+0x08024D58	BR4J	fn	StartMarking	r5=actor	verified	docs/exe45/notes/operation-chips.md	Sets the marking timer to 600
 0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
 0x08024F9E	BR4J	fn	CopyController3List	r0=side, r1=src	verified	docs/exe45/notes/controller3-queue.md	Fills the 0x1E list with 0xFFFF, then copies three halfwords and 0x36 bytes from src
 0x08024FD0	BR4J	fn	GetController3Hand	r0=side -> ptr	verified	docs/exe45/notes/real-op-hud.md	Returns 0x0203A0A0 + side*0x42: three visible slots then 27 deck slots
+0x08024FE0	BR4J	fn	ResetController3Charge	r5=actor	verified	docs/exe45/notes/charge-glow.md	Reset charge and clear request 0x80
 0x08024FF4	BR4J	fn	GetController3BehaviourIndex	r5=actor, r7=op-state -> u8	verified	docs/exe45/notes/controller3-battle.md	Returns 0..=10 index into gController3Behaviours by mode +0xB, +0x16, status, PA +0x50, and L/R +0x40/+0x41
 0x08025044	BR4J	fn	UpdateController3Requests	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Consumes AIData+0x44 bits 0x4000(R), 0x2000(L), and 0x100(SELECT PA mode) into op-state +0x40/+0x41/+0x50
 0x080250B8	BR4J	fn	ClearChipUseCounts	void	verified	docs/exe45/notes/folder.md	Zeroes 0x170 bytes at 0x020001B0, one byte an id through 0x16F
 0x080250CC	BR4J	fn	ReadController3ChipInput	r0=side -> r0=chip, r1=selector	verified	docs/exe45/notes/controller3-battle.md	Reads Controller-3 A (confirm slot at +0x3E) and B (StartController3Shuffle)
 0x0802515C	BR4J	fn	QueueController3Chip	r0=side, r1=chip, r2=selector -> 0 or 1	verified	docs/exe45/notes/controller3-queue.md	Queues a chip on the controller-3 hand; a full hand returns 0
+0x080251FE	BR4J	fn	gQueueSelector	r0=side r1=selector	verified	docs/exe45/notes/controller3-queue.md	Copies the halfword at 0x0203A0A0 + side*0x42 + 6 when the selector is nonzero
 0x08025314	BR4J	fn	UpdateController3Shuffle	r0=side	verified	docs/exe45/notes/controller3-battle.md	Runs 50-frame Controller-3 deck shuffle countdown (+0x4C/+0x4D/+0x4E), shuffling every 10 frames
 0x080253AE	BR4J	fn	StartController3Shuffle	r0=side	verified	docs/exe45/notes/controller3-battle.md	Starts Controller-3 shuffle (costs 0x1500 gauge, requires >2 chips left, sets +0x4C=1)
 0x08025404	BR4J	fn	CountChipUse	r0=side, r1=id	verified	docs/exe45/notes/folder.md	Adds one use if under record +0x1E; else returns 0xFF
@@ -323,6 +380,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08027758	BR4J	fn	ChipUseNumberMan	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x2B: a neighbor of the object, then the cell three columns back from that neighbor
 0x08027848	BR4J	fn	ChipUseAquaMan	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x2C: the cell three columns back, after the cell two back also passes
 0x080278F8	BR4J	fn	ChipUseKendoMan	r7=slot, r5=actor	verified	docs/exe45/notes/chip-use.md	Category 0x2D: a cell behind the object before the first panel masked by 0x05800000 or 0x0A800000
+0x08027A14	BR4J	fn	ChipUseCannonAim	r5=actor, r7=slot	verified	docs/exe45/notes/operation-chips.md	Category 46 uses tactics distance and target
+0x08027ABC	BR4J	fn	ChipUseScanForward	r0=x, r1=y, r2,r3=masks	verified	docs/exe45/notes/operation-chips.md	Checks successive cells toward the enemy
+0x08027B10	BR4J	fn	ChipUseMagboltAim	r5=actor, r7=slot	verified	docs/exe45/notes/operation-chips.md	Category 47 uses the chip target row
 0x08027B72	BR4J	fn	MagboltAim	r0=column, r1=row, r2,r3=words -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Searches the object's row for a column and returns that pair
 0x08027F6C	BR4J	fn	Controller3DefaultAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Default Controller-3 movement and hazard-avoidance AI (index 1 of gController3Behaviours)
 0x080280A8	BR4J	fn	Controller3AttackAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 L/R active attack stance AI (indexes 2 and 10 of gController3Behaviours)
@@ -334,6 +394,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index
+0x080302F8	BR4J	fn	CurrentNaviItemCount	r0=item -> u8	verified	docs/exe45/notes/buster-stats.md	Read from the current 0x30-byte inventory or return zero on failed check
+0x08030350	BR4J	fn	RecomputeCurrentNaviHp	void	verified	docs/exe45/notes/navi-hp.md	Base plus ten times growth count to current and max HP
+0x0803038C	BR4J	table	gNaviInitialHp	u32[23]	verified	docs/exe45/notes/navi-hp.md	Base HP before growth, indexed by navi number
+0x080305C0	BR4J	fn	RefreshBusterAttack	void	verified	docs/exe45/notes/buster-stats.md	Copy item 0x22 count to saved attack before battle and on opening navi status
 0x08039486	BR4J	fn	NaviSelectPosition	r0=navi ID -> position	verified	docs/exe45/notes/folder-messages.md	Scans the 21 Navi Select IDs for a match without a bounds check
 0x08039498	BR4J	fn	NaviSelectId	r0=position -> navi ID	verified	docs/exe45/notes/folder-messages.md	Reads the Navi Select ID at a zero-based position
 0x080394A4	BR4J	table	gNaviSelectOrder	21 x u8	verified	docs/exe45/notes/folder-messages.md	Playable IDs in rows of 6, 7 and 8, skipping unused IDs 13 and 14
@@ -369,22 +433,62 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08064B48	BR4J	table	BattleBgScrollRows	16 bytes per ID	verified	docs/exe45/notes/battle-backgrounds.md	Scroll setup arguments at +0, +4, +8 and display flags at +12
 0x08064D7C	BR4J	table	BattleBgLoadDescriptors	u32[35]	verified	docs/exe45/notes/battle-backgrounds.md	Pointers to load descriptors for battle tiles, maps and palettes
 0x080652D0	BR4J	table	BattleBgAnimationLists	u32[35]	verified	docs/exe45/notes/battle-backgrounds.md	Background ID to graphics animation list
+0x080739B0	BR4J	table	gMysteryDataGroups	u32[52]	verified	docs/exe45/notes/buster-stats.md	Map lists by area group minus 0x80, null gaps and a word 1 terminator
+0x08073D0A	BR4J	fn	LookupMysteryData	r0=flag	verified	docs/exe45/notes/buster-stats.md	Find the record in the current map and filter types 3 and 6 by navi ID
+0x08088278	BR4J	fn	ThunderManCloudPatrol	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Actor 33, start at waypoint 4, patrol the twelve points at 080884E0
+0x0808C264	BR4J	fn	SpawnMetalManFollowEffect	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn effect 31 row 5 at Y minus one pixel
+0x0808E2B0	BR4J	fn	WoodManChipTowers	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Dimming chip selects four or five towers with modifier 1
+0x0809093C	BR4J	fn	InitActor57	r5=layer	verified	docs/exe45/notes/navi-layers.md	Load sprite pair and owner palette, add +7 to owner animation
+0x080909C6	BR4J	fn	UpdateActor57	r5=layer	verified	docs/exe45/notes/navi-layers.md	Copy owner shading even on the paused branch
+0x08090BA2	BR4J	fn	SpawnActor57	r5=owner r4=params	verified	docs/exe45/notes/navi-layers.md	Attach layer to owner at +0x4C and copy alliance
+0x08090BC2	BR4J	fn	EndActor57	r0=layer	verified	docs/exe45/notes/navi-layers.md	Set lifecycle to 8
+0x08091094	BR4J	fn	SpawnBlackWeaponActor	r5=actor	verified	docs/exe45/notes/operation-chips.md	Spawns the actor that changes four NaviStats bytes
+0x080911AC	BR4J	fn	FinalGunShoot	r5=actor	verified	docs/exe45/notes/operation-chips.md	Fires on tick 1 at the opposing navi
+0x08091266	BR4J	fn	SpawnFinalGunActor	r5=actor	verified	docs/exe45/notes/operation-chips.md	Spawns the actor for chip 0x182
+0x08091294	BR4J	table	gIdleLayerSpritePairs	4 x (u8,u8)	verified	docs/exe45/notes/navi-layers.md	Actor 5C, NumberMan, AquaMan and both WindMan parts
+0x08091590	BR4J	fn	SpawnIdleLayer	r5=actor r4=params	verified	docs/exe45/notes/navi-layers.md	Allocate actor 5C and copy alliance
+0x08094194	BR4J	fn	SpawnNativeJunkPress	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create the attack 69 row press.
+0x08094A72	BR4J	fn	SpawnWeaponAttachment	r5=actor r4=params r7=link	verified	docs/exe45/notes/navi-layers.md	Spawn attack 2 and link to wearer
+0x0809892C	BR4J	fn	AquaShotAttack	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Arcing shot and two-panel burst.
+0x08098AC8	BR4J	fn	SpawnAquaShot	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 23 with element 2 at height 12.
+0x080999EE	BR4J	fn	SpawnThunderBall	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 2A one panel forward.
+0x080A1700	BR4J	fn	ThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 6A, sprite 10-2D, native mode paralyzes on contact and rearms on changing panels or after 100 ticks
+0x080A5E38	BR4J	fn	SpawnMetalBlade	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create a blade using the owner side and launch panel.
+0x080A82D4	BR4J	fn	FallingStarAfterimage	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Copy 10-40 at its pre-move coordinates.
+0x080A9500	BR4J	fn	KnightManThrownBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AD, 10-47 animation 19, rearm on each new panel
+0x080A961C	BR4J	fn	KnightManSwingingBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AE, radius 30, height 16, angle step 8 for one revolution
+0x080AA330	BR4J	fn	InitPlantManVine	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack B5, solid panel check and 10-4F with status 10
+0x080AA628	BR4J	table	BattleEffectSpriteRows	u8[][4]	verified	docs/exe45/notes/navi-weapon-actions.md	Category, index, animation and palette for 080AA818.
 0x080AB010	BR4J	fn	AttackAlloc0	-	verified	docs/exe45/notes/chip-use.md	Type 3 actor. Stores the damage word at +0x2C and the packed chip word at +0x30
+0x080AB100	BR4J	fn	ChargeGlowEffect	r5=effect	verified	docs/exe45/notes/charge-glow.md	Effect 5 phase dispatch, uses 14-08 for source 2
+0x080AB176	BR4J	fn	UpdateChargeGlow	r5=effect	verified	docs/exe45/notes/charge-glow.md	Follow the owner, play 0x72 on animation 2 and unlink on source loss
+0x080AB220	BR4J	table	gChargeGlowOffsets	23 x (i8,i8)	verified	docs/exe45/notes/charge-glow.md	Horizontal and vertical offsets in pixels indexed by navi number
+0x080AB24E	BR4J	fn	SpawnChargeGlow	r5=actor r7=link	verified	docs/exe45/notes/charge-glow.md	Allocate effect 5 with owner, link and side
 0x080ACC48	BR4J	fn	ActorRecordStart	r5=actor	verified	docs/exe45/notes/chip-use.md	Group 4 index 25. Initializes 0x02035290 from actor+0x60, then on a nonzero dispatch stores byte +9 as 4
 0x080ACCD6	BR4J	fn	ActorRecordEnd	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears bit 0x04 of game-state halfword +0x32 and unlinks the actor
 0x080ACCE4	BR4J	fn	SpawnRecordActor	-	verified	docs/exe45/notes/chip-use.md	AllocTyped type 0x19. Copies the caller words to +0x60 and halfwords to +0x6C, then sets bit 0x04
 0x080AE0F8	BR4J	fn	ChipUseSpawn	r5=actor, r1..r3=actor+0x34, r4=packed sprite	verified	docs/exe45/notes/chip-use.md	Passes the step's words to 0x08002D1C and stores 0xFFE0 and 0x01010014 on the actor
+0x080AF5AC	BR4J	fn	SpawnBugFixController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x1D spawns the controller that calls NaviStatsInit
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
+0x080B3DCA	BR4J	fn	SpawnBlackWeaponController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4B
+0x080B3E30	BR4J	fn	ApplyElementPower	r5=controller	verified	docs/exe45/notes/operation-chips.md	Selects one 480-tick counter and changes panels for Fire
+0x080B3E82	BR4J	fn	SpawnElementPowerController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4C
+0x080B3F26	BR4J	fn	SpawnFinalGunController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4D
 0x080B401C	BR4J	fn	InitOpReticle	r5=reticle	verified	docs/exe45/notes/real-op-reticle.md	Loads sprite 10-55 animation 0 and enters the target tracking state
 0x080B4052	BR4J	fn	UpdateOpReticle	r5=reticle	verified	docs/exe45/notes/real-op-reticle.md	Follows GetOpTarget, applies height and depth offsets and shows only the local ring when the viewer can see
 0x080B40FC	BR4J	table	gOpReticleOffsets	23 x (s8,s8)	verified	docs/exe45/notes/real-op-reticle.md	Signed second byte determines the lift for a player target by NaviStats +0x23
 0x080B412A	BR4J	fn	SpawnOpReticle	r5=actor	verified	docs/exe45/notes/real-op-reticle.md	Allocates type 0x82 and copies the owner side at +0x16
 0x080B41DA	BR4J	fn	SpawnRegionWarning	r0=x, r1=y, r2=timer, r3=region, r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Create type 83 for Controller-3 threat detection with flag 1E30 clear.
 0x080B4520	BR4J	fn	ActorState4	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 4: counts down AIData and operation halfwords, then updates the block at +0x54
+0x080B4550	BR4J	table	gBattleActionHandlers	ptr[]	verified	docs/exe45/notes/navi-weapon-actions.md	Thumb targets indexed by battle action
 0x080B47F0	BR4J	table	gNaviIdleDispatch	3 x ptr	verified	docs/exe45/navis.md	By controller (NaviStats +0x26): all three name gNaviIdleTable
 0x080B4800	BR4J	table	gNaviIdleTable	23 x ptr	verified	docs/exe45/navis.md	The idle by navi (+0x23): 23 times OperatedIdle; EXE4.5 has no button idle
 0x080B485C	BR4J	table	gController3IdleTable	23 x ptr	verified	docs/exe45/notes/controller3-battle.md	Controller 3 entry of gControllerIdleTables (0x080B47FC): 23 times Controller3Idle
 0x080B4C3C	BR4J	fn	ChipUseStep	r7=AIData+0x70, r5=actor	verified	docs/exe45/notes/chip-use.md	After a placed cell: may move the actor two side steps when that panel passes 0x0800A708
+0x080B5C2C	BR4J	fn	RaiseVulcan	r5=actor r7=attack	verified	docs/exe45/notes/navi-layers.md	Select animation group 3 times NaviStats +0x23
+0x080B5FF4	BR4J	fn	ChargedShotAction	r5=actor	verified	docs/exe45/notes/buster-stats.md	Action 0x24 fires projectile 6 on timer 1 then recovers by distance and rapid
+0x080B60BA	BR4J	fn	GuardAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 25, place the shield relative to the operator.
+0x080B61D4	BR4J	table	GuardOffsetsByNavi	u8[23][2]	verified	docs/exe45/notes/navi-weapon-actions.md	Forward X and height in pixels, indexed by NaviStats +0x23.
 0x080B7F90	BR4J	fn	OperatedIdle	(r5=actor)->void	verified	docs/exe45/navis.md	The one idle: r7 the operation state; a request with 0x600 starts the queued weapon, AIData +0x1C with 0x200 runs 0x080B8678, else the state at op-state +0xA
 0x080B7FEC	BR4J	table	gOperatedIdleStates	2 x ptr	verified	docs/exe45/navis.md	By op-state +0xA: 0x080B7FF4 and 0x080B867A
 0x080B7FF4	BR4J	fn	OperatedIdleState0	(r5=actor, r7=op-state)->void	verified	docs/exe45/navis.md	Runs 0x080248E0 (a chip waiting); else jumps by op-state +0xB (+6 when 0xFF) into gOperatedBehaviours
@@ -392,9 +496,32 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B8168	BR4J	fn	GetCommandWait	(navi, kind)->u8	verified	docs/exe45/navis.md	Reads gCommandWait by the navi and the kind at op-state +7
 0x080B8184	BR4J	table	gCommandWait	23 x 3 x u8	verified	docs/exe45/navis.md	The wait before a command, by navi and kind: all 3 but FireMan's kind 2, 5
 0x080B8240	BR4J	table	gCommandStates	23 x 3 x ptr	verified	docs/exe45/navis.md	A state table by navi and kind: 0x080B8354 (5 states) or, for ten navis' specials, 0x080B8360 (2)
+0x080B8570	BR4J	fn	MarkingIdle	r5=actor, r7=op-state	verified	docs/exe45/notes/operation-chips.md	Checks the confirmed chip before the marking movement and attack
 0x080B87A4	BR4J	fn	Controller3Idle	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Controller-3 battle idle; updates requests, dispatches op-state +0xA (0=behaviours, 4=chip use, 8=fallback)
 0x080B8838	BR4J	table	gController3Behaviours	11 x ptr	verified	docs/exe45/notes/controller3-battle.md	11 Controller-3 idle behaviour routines indexed by GetController3BehaviourIndex (0..=10)
 0x080B8990	BR4J	fn	Controller3ChipUse	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 chip positioning/use (+0xA==4); after 5 failed retries (+0x13>=5) sets phase 4 (0x080B8A3A) to fire on next idle tick
+0x080B8F16	BR4J	fn	RollArrowAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 2D, bow wind-up and release
+0x080B99B2	BR4J	fn	GutsHammerAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 44, square ahead at countdown 20
+0x080B9B5E	BR4J	fn	GutsMachineGunAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 46, five iterations after wind-up
+0x080B9C78	BR4J	fn	CurrentNaviPanelCallback	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Returns current column and row in r0 and r1
+0x080BAE54	BR4J	fn	FireArmAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 4B, three or five flames
+0x080BD0B8	BR4J	fn	MetalBladeAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Command action 66, throw attack 8F.
+0x080BDBA6	BR4J	fn	AquaShotAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 52, operator Aqua Shot.
+0x080BE2A8	BR4J	fn	WoodManJump	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 6A, six-count preparation, 35 flight ticks, nine-count landing
+0x080BE4B0	BR4J	fn	WoodManForestAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 6B reserves the current panel for a 54-tick high leap
+0x080BE688	BR4J	fn	WoodManForestTowers	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Operator chooses three or four enemy panels and prefers the opposing navi
+0x080BE764	BR4J	fn	WoodManMachineGunAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 6C fires three rounds of variant 1C, 17 ticks apart
+0x080BEE34	BR4J	fn	StarManAction8B	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8B, target lookup after countdown
+0x080BF068	BR4J	fn	ShadowShurikenAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 76, variant 1 uses the selected target.
+0x080BF458	BR4J	fn	KnightManJump	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 7D, variant 1 starts preparing immediately and probes the destination with five ticks left
+0x080BF74E	BR4J	fn	KnightManThrowBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 7F, variant 1 throws AD on tick 1 and restores the worn ball on tick 86
+0x080BF826	BR4J	fn	KnightManSwingBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 80, variant 1 launches AE on tick 1 and restores the worn ball on tick 59
+0x080C02B8	BR4J	fn	ThunderBallAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 89, launch one homing ball.
+0x080C07E0	BR4J	fn	PlantManVineAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 83, lock a panel after animation 15 and a ten-count in animation 10, then grow B5 on grass
+0x080C0BB4	BR4J	fn	ForteAction8D	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8D, eight pairs of shots
+0x080C0D38	BR4J	fn	ForteVolleyFlash	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn effect 6D at the jittered muzzle position.
+0x080C0D64	BR4J	fn	ForteBurstAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8F dash and blast.
+0x080C0F5E	BR4J	fn	ForteBurstHits	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Walk the six panels in the two columns ahead.
 0x080C7598	BR4J	table	gLaunchRecords	100 x 0xC	verified	docs/exe45/notes/flag-1e30.md	Launch records 0 through 99; StartBattleSet0x1E30 installs record 99
 0x080D38A0	BR4J	table	gNaviWeaponNameRows	23 x ptr	verified	docs/exe45/notes/folder-messages.md	Pointers to the command slots’ weapon name IDs in the folder archive
 0x080D38FC	BR4J	table	gNaviWeaponNameIds	23 x 4 bytes	verified	docs/exe45/notes/folder-messages.md	Three folder message IDs by command slot followed by a zero byte
@@ -404,132 +531,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081EF2D8	BR4J	fn	ActorNextRoutine	r5=actor or actor plus a 16-byte multiple	verified	docs/exe45/notes/chip-use.md	Writes actor +1 and +2 from the block at +0x18, using +0 when +3 lacks bit 0x80
 0x081EF724	BR4J	fn	DrawRecordString	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03006824. Draws the string at r0 into 0x0203CA00 and copies it to the address saved in r3
 0x08619EF8	BR4J	data	gTacticsCardDescriptionFont	8x16, 4bpp, 0x40 bytes/glyph	verified	docs/exe45/notes/tactics-menu.md	Fixed-width chip description font pointed to at 0x08021654 and 0x08020B78. Two stacked tiles per glyph, ink index 3.
+0x0871EADC	BR4J	table	gRecordTable20a	0x20 byte records	verified	docs/exe45/notes/stages.md	A 0x20 byte record table indexed at 0x08009C8C; the record bytes read as u16 tile-like ids
+0x0871F3FC	BR4J	table	gRecordTable20b	0x20 byte records	verified	docs/exe45/notes/stages.md	A 0x20 byte record table indexed at 0x08009D40
 0x0872035C	BR4J	table	gOperationGaugePalettes	3 x 16 colors	verified	docs/exe45/notes/operation-gauge.md	Yellow, blue and red fill palettes for levels 1 to 3
 0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records
 0x0876E940	BR4J	data	gTacticsWaitTiles	0x280 bytes	verified	docs/exe45/notes/opening-banners.md	Twenty 4bpp tiles for サクセンヘンコウ中…
 0x08778A7A	BR4J	table	gNaviNames	23 strings	verified	docs/exe45/navis.md	The navis' names, one byte a glyph and ended by 0xE5: ids 0 to 22; 13 and 14 are XXXX
-0x0800A2E2	BR4J	func	gPanelWordRead	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Reads the panel word at a column and row
-0x0800A6F4	BR4J	func	gPanelOnField	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Returns nonzero when the cell is on the field
-0x0800CF28	BR4J	data	gPanelTestWords	2 x word	verified	docs/exe45/notes/chip-use.md	The two words that 0x0800A708 tests a panel against
-0x080101D6	BR4J	func	gPanelRowScan	none	verified	docs/exe45/notes/chip-use.md	Walks each row from column 6 on side 0 and column 1 on side 1
-0x020386F0	BR4J	ram	gPanelGrid	cell 0x20 bytes	verified	docs/exe45/notes/stages.md	The panel grid: 3 rows by 7 column slots, a cell is 0x20 bytes
-0x0800AC34	BR4J	func	gPanelCellLookup	r0=column r1=row	verified	docs/exe45/notes/stages.md	Returns 0x020386F0 + ((row << 3) + column) << 5; rejects column outside 1-6 and row outside 1-3
-0x0800A318	BR4J	func	gPanelCellLookupThunk	r0 r1	verified	docs/exe45/notes/stages.md	Jumps to 0x0800AC34
-0x0871EADC	BR4J	table	gRecordTable20a	0x20 byte records	verified	docs/exe45/notes/stages.md	A 0x20 byte record table indexed at 0x08009C8C; the record bytes read as u16 tile-like ids
-0x0871F3FC	BR4J	table	gRecordTable20b	0x20 byte records	verified	docs/exe45/notes/stages.md	A 0x20 byte record table indexed at 0x08009D40
-0x0800D57A	BR4J	func	gPanelTargetWrite	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Writes a chosen panel column and row at [AIData + 0x70] + 0x16 and +0x17, then the byte as a halfword at +0x18
-0x080139EE	BR4J	func	gSideWord	none	verified	docs/exe45/notes/chip-use.md	Returns the word whose bits select the per-side panel masks
-0x08023936	BR4J	func	gBusterFill2	none	verified	docs/exe45/notes/buster-stats.md	The other buster fill: reads NaviStats +0x2B and builds the damage halfword
-0x0800A85C	BR4J	func	gPanelTestNoZero	r0 r1 r2 r3	verified	docs/exe45/notes/chip-use.md	The same two comparisons as 0x0800A708 but it does not reject a word of 0 first
-0x08001392	BR4J	func	gRandomPick	none	verified	docs/exe45/notes/chip-use.md	Chooses one of the collected cells
-0x08007E7C	BR4J	func	gFlagBit04Read	none	verified	docs/exe45/notes/chip-use.md	Returns bit 0x04 of 0x08007FC0
-0x0802359C	BR4J	fn	gCommandNothing	r0 -> 0	verified	docs/exe45/navis.md	The "nothing" command routine: returns 0
-0x080235A0	BR4J	fn	gCommandBuster	r0 -> 2	verified	docs/exe45/navis.md	The buster command routine: returns 2
-0x080235E0	BR4J	fn	gCommandGuard	r0 -> 1	verified	docs/exe45/navis.md	Guard: returns 1; +0x03 0x3, +0x0C 0x23C
-0x08023994	BR4J	fn	gCommandGuardL	r0 -> 1	verified	docs/exe45/notes/controller3-battle.md	Slot 1 Guard (L): action 0x25, damage 0, gauge -0x0B00
-0x08023934	BR4J	fn	gCommandEmpty	r0 -> 0	verified	docs/exe45/notes/controller3-navis.md	The empty routine that navis 13 and 14 use for both slots
-0x020356C0	BR4J	ram	gSideKeys	8 x 2 sides	verified	docs/exe45/notes/controller3-battle.md	Per-side keys: 0x020356C0 + side*8; rising edges at +4
-0x02024000	BR4J	ram	gFolderListTarget	-	verified	docs/exe45/notes/chip-sort.md	The folder list target of 0x0803C70C
-0x080170DC	BR4J	fn	gBannerPoll	none	verified	docs/exe45/notes/opening-banners.md	Polled after 0x08017112 until it returns zero
-0x0200F9E0	BR4J	ram	gChipObjListHead	-	verified	docs/exe45/notes/chip-use.md	The linked list head 0x08002D7C stores
-0x0200F290	BR4J	ram	gChipObjListBase	-	verified	docs/exe45/notes/chip-use.md	The chip object list base; [0x0200F290 + 4] is the head
-0x080054AA	BR4J	fn	gWaitPoll	none	verified	docs/exe45/notes/chip-use.md	A helper polled in a loop until it returns 0
-0x0800C318	BR4J	fn	gNaviSpritePairGet	r0=NaviStats idx	verified	docs/exe45/notes/chip-use.md	Reads the pair at gNaviSpritePairs for NaviStats +0x23
-0x0203C804	BR4J	ram	gController3QueueSide0	0x100 bytes	verified	docs/exe45/notes/controller3-queue.md	The Controller-3 queue record for side 0 (0x08009122)
-0x0203C904	BR4J	ram	gController3QueueSide1	0x100 bytes	verified	docs/exe45/notes/controller3-queue.md	The Controller-3 queue record for side 1 (0x08009122)
-0x080239C4	BR4J	fn	gCommandChargedShot	none	verified	docs/exe45/notes/controller3-battle.md	Slot 2 Charged Shot: action 0x24, damage (NaviStats[+5] + 1) * 10, gauge +0x0A00
-0x0800FFBC	BR4J	fn	gColumnWalk	r0=col r1=row r2 r3=word r4=count	verified	docs/exe45/notes/chip-use.md	Walks a column from the given cell, counting masked panels
-0x080085D8	BR4J	fn	gBattleTypeHalfword	none	verified	docs/exe45/notes/chip-use.md	Returns the halfword at 0x08019ECF plus the battle-type byte times 2
-0x080251FE	BR4J	fn	gQueueSelector	r0=side r1=selector	verified	docs/exe45/notes/controller3-queue.md	Copies the halfword at 0x0203A0A0 + side*0x42 + 6 when the selector is nonzero
-0x08006A38	BR4J	fn	gBattleEntryCall	none	verified	docs/exe45/notes/flag-1e30.md	Called after the flag write by both states
-0x0202BA7C	BR4J	ram	gFolderMsgTarget	-	verified	docs/exe45/notes/folder.md	The folder-limit message decompress target (0x0803C5A4)
-0x08006A3E	BR4J	fn	gBattleEntry2	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
-0x08006A44	BR4J	fn	gBattleEntry3	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
-0x0200C6E0	BR4J	ram	gPackStampCounter	halfword	verified	docs/exe45/notes/pack-stamp.md	The pack-stamp counter halfword (0x0801A918)
-0x08024970	BR4J	table	gOperatedElementBonuses	5 x ptr	verified	docs/exe45/notes/operation-chips.md	Null through Wood handlers in ReadController3Chip
-0x08024D58	BR4J	fn	StartMarking	r5=actor	verified	docs/exe45/notes/operation-chips.md	Sets the marking timer to 600
-0x08027A14	BR4J	fn	ChipUseCannonAim	r5=actor, r7=slot	verified	docs/exe45/notes/operation-chips.md	Category 46 uses tactics distance and target
-0x08027ABC	BR4J	fn	ChipUseScanForward	r0=x, r1=y, r2,r3=masks	verified	docs/exe45/notes/operation-chips.md	Checks successive cells toward the enemy
-0x08027B10	BR4J	fn	ChipUseMagboltAim	r5=actor, r7=slot	verified	docs/exe45/notes/operation-chips.md	Category 47 uses the chip target row
-0x08091094	BR4J	fn	SpawnBlackWeaponActor	r5=actor	verified	docs/exe45/notes/operation-chips.md	Spawns the actor that changes four NaviStats bytes
-0x080911AC	BR4J	fn	FinalGunShoot	r5=actor	verified	docs/exe45/notes/operation-chips.md	Fires on tick 1 at the opposing navi
-0x08091266	BR4J	fn	SpawnFinalGunActor	r5=actor	verified	docs/exe45/notes/operation-chips.md	Spawns the actor for chip 0x182
-0x080B3DCA	BR4J	fn	SpawnBlackWeaponController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4B
-0x080B3E30	BR4J	fn	ApplyElementPower	r5=controller	verified	docs/exe45/notes/operation-chips.md	Selects one 480-tick counter and changes panels for Fire
-0x080B3E82	BR4J	fn	SpawnElementPowerController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4C
-0x080B3F26	BR4J	fn	SpawnFinalGunController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4D
-0x080B8570	BR4J	fn	MarkingIdle	r5=actor, r7=op-state	verified	docs/exe45/notes/operation-chips.md	Checks the confirmed chip before the marking movement and attack
-0x080AF5AC	BR4J	fn	SpawnBugFixController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x1D spawns the controller that calls NaviStatsInit
-0x08000F88	BR4J	fn	ReadNaviHpLimit	r0=navi -> r0	verified	docs/exe45/notes/navi-hp.md	Read the playable navi HP limit
-0x08000F94	BR4J	table	gNaviHpLimits	u16[23]	verified	docs/exe45/notes/navi-hp.md	Navi HP limits indexed by navi number
-0x08000FC2	BR4J	fn	HasReachedNaviHpLimit	r0=navi -> r0	verified	docs/exe45/notes/navi-hp.md	Compare max HP with the limit for navi
-0x08030350	BR4J	fn	RecomputeCurrentNaviHp	void	verified	docs/exe45/notes/navi-hp.md	Base plus ten times growth count to current and max HP
-0x0803038C	BR4J	table	gNaviInitialHp	u32[23]	verified	docs/exe45/notes/navi-hp.md	Base HP before growth, indexed by navi number
-0x080B4550	BR4J	table	gBattleActionHandlers	ptr[]	verified	docs/exe45/notes/navi-weapon-actions.md	Thumb targets indexed by battle action
-0x080B8F16	BR4J	fn	RollArrowAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 2D, bow wind-up and release
-0x080B99B2	BR4J	fn	GutsHammerAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 44, square ahead at countdown 20
-0x080B9B5E	BR4J	fn	GutsMachineGunAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 46, five iterations after wind-up
-0x080BAE54	BR4J	fn	FireArmAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 4B, three or five flames
-0x080BEE34	BR4J	fn	StarManAction8B	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8B, target lookup after countdown
-0x080C0BB4	BR4J	fn	ForteAction8D	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8D, eight pairs of shots
-0x0800E334	BR4J	fn	SavedNaviStatsBlock	r0=navi -> ptr	verified	docs/exe45/notes/buster-stats.md	Return the 0x40-byte navi block in the saved array at [r10+0x78]
-0x0800E374	BR4J	fn	SetCurrentNaviSavedByte	r0=offset r1=value	verified	docs/exe45/notes/buster-stats.md	Write a byte to the current navi saved stats
-0x080302F8	BR4J	fn	CurrentNaviItemCount	r0=item -> u8	verified	docs/exe45/notes/buster-stats.md	Read from the current 0x30-byte inventory or return zero on failed check
-0x080305C0	BR4J	fn	RefreshBusterAttack	void	verified	docs/exe45/notes/buster-stats.md	Copy item 0x22 count to saved attack before battle and on opening navi status
-0x080739B0	BR4J	table	gMysteryDataGroups	u32[52]	verified	docs/exe45/notes/buster-stats.md	Map lists by area group minus 0x80, null gaps and a word 1 terminator
-0x08073D0A	BR4J	fn	LookupMysteryData	r0=flag	verified	docs/exe45/notes/buster-stats.md	Find the record in the current map and filter types 3 and 6 by navi ID
-0x080B5FF4	BR4J	fn	ChargedShotAction	r5=actor	verified	docs/exe45/notes/buster-stats.md	Action 0x24 fires projectile 6 on timer 1 then recovers by distance and rapid
-0x0800C564	BR4J	fn	UpdateChargeLevels	r5=actor	verified	docs/exe45/notes/charge-glow.md	Choose 0, 1 or 3 for both charge counters using 10 ticks and the full thresholds
-0x0800C638	BR4J	fn	TickController3Charge	r5=actor	verified	docs/exe45/notes/charge-glow.md	Advance source 2 outside time freeze with request 0x80 and flag 0x10
-0x0800C6FC	BR4J	fn	EnsureChargeGlow	r5=actor	verified	docs/exe45/notes/charge-glow.md	Spawn effect 5 on a nonzero level with no AIData +0x58 link
-0x0800C71E	BR4J	fn	ResetChargeLevels	r5=actor	verified	docs/exe45/notes/charge-glow.md	Clear both counters and levels and the source byte
-0x08024FE0	BR4J	fn	ResetController3Charge	r5=actor	verified	docs/exe45/notes/charge-glow.md	Reset charge and clear request 0x80
-0x080AB100	BR4J	fn	ChargeGlowEffect	r5=effect	verified	docs/exe45/notes/charge-glow.md	Effect 5 phase dispatch, uses 14-08 for source 2
-0x080AB176	BR4J	fn	UpdateChargeGlow	r5=effect	verified	docs/exe45/notes/charge-glow.md	Follow the owner, play 0x72 on animation 2 and unlink on source loss
-0x080AB220	BR4J	table	gChargeGlowOffsets	23 x (i8,i8)	verified	docs/exe45/notes/charge-glow.md	Horizontal and vertical offsets in pixels indexed by navi number
-0x080AB24E	BR4J	fn	SpawnChargeGlow	r5=actor r7=link	verified	docs/exe45/notes/charge-glow.md	Allocate effect 5 with owner, link and side
-0x0800E920	BR4J	fn	InitPlayableNaviLayers	r5=actor	verified	docs/exe45/notes/navi-layers.md	Dispatch by NaviStats +0x23 after the base sprite is set
-0x0800E938	BR4J	table	gPlayableNaviLayerHooks	23 x ptr	verified	docs/exe45/notes/navi-layers.md	Actor-specific layer setup, distinct from the stat init hooks
-0x0800EB18	BR4J	fn	InitForteCape	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn 10-53 and store it at actor +0x60
-0x0800F010	BR4J	table	gPlayableNaviLayerCleanup	23 x ptr	verified	docs/exe45/notes/navi-layers.md	Layer teardown when flag 0x1E30 is clear
-0x0809093C	BR4J	fn	InitActor57	r5=layer	verified	docs/exe45/notes/navi-layers.md	Load sprite pair and owner palette, add +7 to owner animation
-0x080909C6	BR4J	fn	UpdateActor57	r5=layer	verified	docs/exe45/notes/navi-layers.md	Copy owner shading even on the paused branch
-0x08090BA2	BR4J	fn	SpawnActor57	r5=owner r4=params	verified	docs/exe45/notes/navi-layers.md	Attach layer to owner at +0x4C and copy alliance
-0x08090BC2	BR4J	fn	EndActor57	r0=layer	verified	docs/exe45/notes/navi-layers.md	Set lifecycle to 8
-0x0800E99A	BR4J	fn	InitWindManIdleLayers	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn actor 5C rows 2 and 3, linked to owner +0x60
-0x0808C264	BR4J	fn	SpawnMetalManFollowEffect	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn effect 31 row 5 at Y minus one pixel
-0x08091294	BR4J	table	gIdleLayerSpritePairs	4 x (u8,u8)	verified	docs/exe45/notes/navi-layers.md	Actor 5C, NumberMan, AquaMan and both WindMan parts
-0x08091590	BR4J	fn	SpawnIdleLayer	r5=actor r4=params	verified	docs/exe45/notes/navi-layers.md	Allocate actor 5C and copy alliance
-0x08094A72	BR4J	fn	SpawnWeaponAttachment	r5=actor r4=params r7=link	verified	docs/exe45/notes/navi-layers.md	Spawn attack 2 and link to wearer
-0x080B5C2C	BR4J	fn	RaiseVulcan	r5=actor r7=attack	verified	docs/exe45/notes/navi-layers.md	Select animation group 3 times NaviStats +0x23
-0x080212C8	BR4J	fn	GetOperatorTacticsText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Resolve the question for the active navi and prompt index.
-0x08020C24	BR4J	fn	AppendTacticsObstacles	Thumb	verified	docs/exe45/notes/tactics-menu.md	Scan eight field slots for entries in 080218F8.
-0x08020C5A	BR4J	fn	GetTacticsObstacleText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Look up the object kind and parameter, including stage rocks.
-0x080BD0B8	BR4J	fn	MetalBladeAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Command action 66, throw attack 8F.
-0x080A5E38	BR4J	fn	SpawnMetalBlade	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create a blade using the owner side and launch panel.
-0x08094194	BR4J	fn	SpawnNativeJunkPress	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create the attack 69 row press.
-0x080BF068	BR4J	fn	ShadowShurikenAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 76, variant 1 uses the selected target.
-0x080C0D64	BR4J	fn	ForteBurstAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8F dash and blast.
-0x080C0F5E	BR4J	fn	ForteBurstHits	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Walk the six panels in the two columns ahead.
-0x080C02B8	BR4J	fn	ThunderBallAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 89, launch one homing ball.
-0x080999EE	BR4J	fn	SpawnThunderBall	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 2A one panel forward.
-0x080B60BA	BR4J	fn	GuardAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 25, place the shield relative to the operator.
-0x080B61D4	BR4J	table	GuardOffsetsByNavi	u8[23][2]	verified	docs/exe45/notes/navi-weapon-actions.md	Forward X and height in pixels, indexed by NaviStats +0x23.
-0x080BDBA6	BR4J	fn	AquaShotAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 52, operator Aqua Shot.
-0x08098AC8	BR4J	fn	SpawnAquaShot	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 23 with element 2 at height 12.
-0x0809892C	BR4J	fn	AquaShotAttack	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Arcing shot and two-panel burst.
-0x080A82D4	BR4J	fn	FallingStarAfterimage	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Copy 10-40 at its pre-move coordinates.
-0x080C0D38	BR4J	fn	ForteVolleyFlash	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn effect 6D at the jittered muzzle position.
-0x080AA628	BR4J	table	BattleEffectSpriteRows	u8[][4]	verified	docs/exe45/notes/navi-weapon-actions.md	Category, index, animation and palette for 080AA818.
-0x0800E9D4	BR4J	fn	InitThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn actor 33 for controllers other than 2 with zero damage in native mode
-0x08088278	BR4J	fn	ThunderManCloudPatrol	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Actor 33, start at waypoint 4, patrol the twelve points at 080884E0
-0x080A1700	BR4J	fn	ThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 6A, sprite 10-2D, native mode paralyzes on contact and rearms on changing panels or after 100 ticks
-0x080A9500	BR4J	fn	KnightManThrownBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AD, 10-47 animation 19, rearm on each new panel
-0x080A961C	BR4J	fn	KnightManSwingingBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AE, radius 30, height 16, angle step 8 for one revolution
-0x080AA330	BR4J	fn	InitPlantManVine	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack B5, solid panel check and 10-4F with status 10
-0x080BE2A8	BR4J	fn	WoodManJump	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 6A, six-count preparation, 35 flight ticks, nine-count landing
-0x080BF458	BR4J	fn	KnightManJump	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 7D, variant 1 starts preparing immediately and probes the destination with five ticks left
-0x080BF74E	BR4J	fn	KnightManThrowBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 7F, variant 1 throws AD on tick 1 and restores the worn ball on tick 86
-0x080BF826	BR4J	fn	KnightManSwingBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 80, variant 1 launches AE on tick 1 and restores the worn ball on tick 59
-0x080C07E0	BR4J	fn	PlantManVineAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 83, lock a panel after animation 15 and a ten-count in animation 10, then grow B5 on grass
