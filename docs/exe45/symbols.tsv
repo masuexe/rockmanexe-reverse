@@ -142,6 +142,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800EF60	BR4J	table	gNaviOperatedHp	23 u16	verified	docs/exe45/notes/controller3-navis.md	Operated-mode HP: 0x0800EF2C adds NaviStats +0x25 times 100 when the halfword is non-zero
 0x0800EFC0	BR4J	table	gNaviOperatedHpThird	23 u16	verified	docs/exe45/notes/controller3-navis.md	Third HP table: 0x0800EF8E adds NaviStats +0x25 times 100 when the halfword is non-zero
 0x0800F010	BR4J	table	gPlayableNaviLayerCleanup	23 x ptr	verified	docs/exe45/notes/navi-layers.md	Layer teardown when flag 0x1E30 is clear
+0x0800F420	BR4J	fn	SetNaviLevelFromHP	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Set NaviStats +25 from +34 divided by 100, capped at ten in native mode.
 0x0800F470	BR4J	fn	FindChipUseTarget	r5=actor -> r0=word, r1=index	verified	docs/exe45/notes/chip-use.md	Walks an index at [actor+0x58]+0x17 and returns the first nonzero word 0x0800F498 reads
 0x0800F498	BR4J	fn	ChipUseTargetWord	r0=index, r5=actor -> word	verified	docs/exe45/notes/chip-use.md	Reads one candidate word for a chip use from the state struct at [r10+0x18]
 0x0800F4CA	BR4J	fn	ChipUseCycle	r5=actor	verified	docs/exe45/notes/chip-use.md	Adds 1 to AIData +0x17, wrapping past 4 for side 0 below battle type 0x46 and past 1 otherwise
@@ -436,7 +437,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080739B0	BR4J	table	gMysteryDataGroups	u32[52]	verified	docs/exe45/notes/buster-stats.md	Map lists by area group minus 0x80, null gaps and a word 1 terminator
 0x08073D0A	BR4J	fn	LookupMysteryData	r0=flag	verified	docs/exe45/notes/buster-stats.md	Find the record in the current map and filter types 3 and 6 by navi ID
 0x08088278	BR4J	fn	ThunderManCloudPatrol	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Actor 33, start at waypoint 4, patrol the twelve points at 080884E0
+0x0808A83C	BR4J	fn	ProtoManCheckDamageCancel	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Check the temporary window armed via 080BBD28, clear pending damage if eligible.
 0x0808C264	BR4J	fn	SpawnMetalManFollowEffect	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn effect 31 row 5 at Y minus one pixel
+0x0808DD9A	BR4J	fn	JunkManTrashTick	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Choose a free row for attack 96 when the passive timer expires.
 0x0808E2B0	BR4J	fn	WoodManChipTowers	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Dimming chip selects four or five towers with modifier 1
 0x0809093C	BR4J	fn	InitActor57	r5=layer	verified	docs/exe45/notes/navi-layers.md	Load sprite pair and owner palette, add +7 to owner animation
 0x080909C6	BR4J	fn	UpdateActor57	r5=layer	verified	docs/exe45/notes/navi-layers.md	Copy owner shading even on the paused branch
@@ -447,6 +450,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08091266	BR4J	fn	SpawnFinalGunActor	r5=actor	verified	docs/exe45/notes/operation-chips.md	Spawns the actor for chip 0x182
 0x08091294	BR4J	table	gIdleLayerSpritePairs	4 x (u8,u8)	verified	docs/exe45/notes/navi-layers.md	Actor 5C, NumberMan, AquaMan and both WindMan parts
 0x08091590	BR4J	fn	SpawnIdleLayer	r5=actor r4=params	verified	docs/exe45/notes/navi-layers.md	Allocate actor 5C and copy alliance
+0x08094090	BR4J	fn	JunkPressUpdate	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Follow owner visibility and retain the last frame until +73 clears.
 0x08094194	BR4J	fn	SpawnNativeJunkPress	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create the attack 69 row press.
 0x08094A72	BR4J	fn	SpawnWeaponAttachment	r5=actor r4=params r7=link	verified	docs/exe45/notes/navi-layers.md	Spawn attack 2 and link to wearer
 0x0809892C	BR4J	fn	AquaShotAttack	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Arcing shot and two-panel burst.
@@ -454,9 +458,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080999EE	BR4J	fn	SpawnThunderBall	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 2A one panel forward.
 0x080A1700	BR4J	fn	ThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 6A, sprite 10-2D, native mode paralyzes on contact and rearms on changing panels or after 100 ticks
 0x080A5E38	BR4J	fn	SpawnMetalBlade	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create a blade using the owner side and launch panel.
+0x080A6870	BR4J	fn	JunkManTrash	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 96, sliding debris with a second guarded phase.
 0x080A82D4	BR4J	fn	FallingStarAfterimage	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Copy 10-40 at its pre-move coordinates.
+0x080A8770	BR4J	fn	NapalmManLightBomb	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack A8, 60 flight ticks, a lingering hit and conditional flame.
+0x080A8C0C	BR4J	fn	NapalmManHeavyBomb	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AA, 45 flight ticks then center and ring damage.
 0x080A9500	BR4J	fn	KnightManThrownBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AD, 10-47 animation 19, rearm on each new panel
 0x080A961C	BR4J	fn	KnightManSwingingBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AE, radius 30, height 16, angle step 8 for one revolution
+0x080A976C	BR4J	fn	IceManBomb	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AF, 50 flight ticks then raise ice pillars.
+0x080A9964	BR4J	fn	IceManIcePillar	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack B0, freeze the panel on expiry for variant one.
 0x080AA330	BR4J	fn	InitPlantManVine	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack B5, solid panel check and 10-4F with status 10
 0x080AA628	BR4J	table	BattleEffectSpriteRows	u8[][4]	verified	docs/exe45/notes/navi-weapon-actions.md	Category, index, animation and palette for 080AA818.
 0x080AB010	BR4J	fn	AttackAlloc0	-	verified	docs/exe45/notes/chip-use.md	Type 3 actor. Stores the damage word at +0x2C and the packed chip word at +0x30
@@ -504,7 +513,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B99B2	BR4J	fn	GutsHammerAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 44, square ahead at countdown 20
 0x080B9B5E	BR4J	fn	GutsMachineGunAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 46, five iterations after wind-up
 0x080B9C78	BR4J	fn	CurrentNaviPanelCallback	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Returns current column and row in r0 and r1
+0x080BA7FE	BR4J	fn	SearchManScopeAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 3C, mark one panel and fire five delayed shots.
 0x080BAE54	BR4J	fn	FireArmAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 4B, three or five flames
+0x080BC8A6	BR4J	fn	NumberManDiceAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 50, release the die on tick ten.
 0x080BD0B8	BR4J	fn	MetalBladeAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Command action 66, throw attack 8F.
 0x080BDBA6	BR4J	fn	AquaShotAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 52, operator Aqua Shot.
 0x080BE2A8	BR4J	fn	WoodManJump	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 6A, six-count preparation, 35 flight ticks, nine-count landing
@@ -516,6 +527,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080BF458	BR4J	fn	KnightManJump	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 7D, variant 1 starts preparing immediately and probes the destination with five ticks left
 0x080BF74E	BR4J	fn	KnightManThrowBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 7F, variant 1 throws AD on tick 1 and restores the worn ball on tick 86
 0x080BF826	BR4J	fn	KnightManSwingBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 80, variant 1 launches AE on tick 1 and restores the worn ball on tick 59
+0x080BFCDC	BR4J	fn	NapalmManHeavyAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8C, lock a panel on entry and launch attack AA on tick 22.
+0x080BFD42	BR4J	fn	NapalmManLightAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8E, launch A8 twice on ticks 3 and 20.
+0x080C01E0	BR4J	fn	IceManBombAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 88, hold attachment 4 and release attack AF on tick nine.
 0x080C02B8	BR4J	fn	ThunderBallAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 89, launch one homing ball.
 0x080C07E0	BR4J	fn	PlantManVineAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 83, lock a panel after animation 15 and a ten-count in animation 10, then grow B5 on grass
 0x080C0BB4	BR4J	fn	ForteAction8D	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 8D, eight pairs of shots

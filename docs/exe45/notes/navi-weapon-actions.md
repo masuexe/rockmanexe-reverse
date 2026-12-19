@@ -278,3 +278,124 @@ different action blocks.
   sprite 10-3D animation 0, collision 4/5, modifier 0, element 4,
   spark 0, range 8 and speed 4 pixels per tick including the spawn
   tick. It has a ground shadow and no panel highlight.
+
+### Thrown operator weapons
+
+BR4J, checked 2026-12-19. Tick zero is the first handler invocation.
+Attacks AF, A8 and AA use 080011D2 for initial velocity. On each
+flight tick they integrate position before adding gravity, starting
+on the spawn tick. They flash the target when bit 2 of the decremented
+timer is set and land one update after the timer reaches zero. On
+a non-solid landing they puff away (effect 15).
+
+- IceMan 88 at 080C01E0. 0802408A supplies variant 1 and the same row
+  three panels forward. Animation 6, attachment 4 (0C-02), sound 90
+  and a 70-count AI warning for region 4. Release at tick 9 from
+  X + 4 times facing, Z + 48. Recovery ends on tick 26. Attack AF
+  (080A976C) uses 0C-02 animation 1, a separate 50-count warning
+  on the center, 50 flight ticks and gravity -3000 hex. The flashes
+  cover the center and its vertical neighbors. 080A9904 plays 13E
+  and creates B0 on solid panels in that order. B0 (080A9964) uses
+  10-49, Y + 1 pixel, aqua, collision A/5, modifier 3 and spark 2.
+  Hits disable the region. After counting from 24 past zero, variant
+  1 plays E5 and writes ice (type 7) even if the region was consumed.
+- NapalmMan 8C (080BFCDC). 080BFD00 stores the selected target's
+  panel, falling back to the opposing navi. Animation 7 begins on
+  tick 1. 080BFD24 warns for two ticks at tick 20. 080BFC9A fires
+  AA at tick 22 from X + 8 times facing and Z + 56 with sound 8C.
+  The action ends at tick 54. AA (080A8C0C) uses 10-45 animation 1,
+  45 flight ticks, gravity -A000 hex and a 45-count center warning.
+  Variant 1 warns region F with two remaining for four ticks.
+  On landing the center uses A/5, the ring uses 4/5 (0405FF10),
+  both fire with modifier 3. Sound BC. 080A8E62 shuffles region 10
+  with 08000AB2 (secondary RNG). The next tick shows effect 6F
+  (10-46) at the center and first half of this list. The remaining
+  effects appear four ticks later.
+- NapalmMan 8E (080BFD42). Animation 10 starts on ticks 1 and 18.
+  080BFAAC samples the selected panel on tick 3. 080BFABC chooses
+  an enemy panel outside that first 3x3 on tick 20, falling back to
+  all enemy panels. Draw one positive RNG word modulo the candidate
+  count. Both A8 shots leave at X + 16 times facing, Z + 48 with
+  sound 8C. Recovery ends at tick 49. A8 (080A8770) uses 10-45
+  animation 0, a 66-count warning, 60 flight ticks and gravity
+  -3000 hex. It activates A/5 modifier 3 at landing, plays 70 and
+  shows effect 0 at Z + 12. A hit consumes the shot. If still active
+  on solid ground 19 ticks later, 0809598A spawns attack A for
+  60 ticks, sprite 0C-11, collision 4/5 modifier 3, sound A9.
+- NumberMan 50 (080BC8A6). Sound 90 starts with animation 6.
+  Release on tick 10, Z + 24, three panels forward. The die warns
+  the landing panel in flight (08094F1A) and on each bounce tick
+  (08094FD8), then the 3x3 for 60 ticks (08095024). The operator
+  recovers through tick 51 independently of the die.
+- The chip throw 09 (080B4AE2) uses a separate release on tick 9
+  and six recovery ticks after tick 20. Variant dispatch is at
+  080B4BB8. The common attack 08 travels for 40 ticks using the
+  16.16 constants at 08095648 (X 2E666 times facing, gravity -2800,
+  initial rise 20666, all hex). It adds gravity before moving.
+
+The native die clears its collision region at 08094E14. The fork at
+08094F46 skips the low-height reactivation below 25 pixels. Bouncing
+and showing the face leave this unchanged. The actual burst at
+08095056 uses 0405FF0F and multiplies the damage halfword by the face.
+
+### Passive callbacks and JunkMan
+
+BR4J, checked 2026-12-19. The operator init table at 0800E938 and
+per-frame callbacks at 0800F110 have distinct roles. In native mode
+MetalMan takes the branch from 0800EA64 to 0800EA84, skipping gear
+setup. ProtoMan's 0800F17E checks actor +64, set from the table at
+0800EA44 indexed by NaviStats +25. This index is the halfword at
+NaviStats +34 divided by 100 and capped at 10 in native mode
+(0800F420). The damage cancellation in 0808A83C also requires actor
++68. The setter 080BBD28 is called by actions 5C and 5D and only
+during a bounded timer window. Do not infer a permanent guard from
+the nonzero level alone.
+
+JunkMan's 0800EA9C calls 0808DB68, which draws a direction, initializes
+the timer to one and clears row history. Native damage word 0080000A.
+0800F192 excludes controller 2. While fighting outside dimming,
+0808DD9A decrements the timer and on zero reloads 120 for link battles.
+Choose at most one piece per row. Prefer the row from three spawns ago
+when available and the low nibble of 08001392 is outside 1, 6, 8, D
+(table 0808DE64). Otherwise scan rows 1 through 3 ascending. When
+more than one is free, use the low byte of a new draw modulo the count.
+Spawn on column 2 for side zero, 5 for side one via 080A6A7C.
+
+Attack 96 at 080A6870 uses 10-3C, random horizontal flip, collision
+C/D, modifier 3, spark 6, one HP. Sound A0 on entry. Animation 0
+changes to 1 when finished. After 21 stationary ticks, play BF and
+choose a forward speed from 20000, 30000, 3C000 hex by the low
+byte of 08001392 modulo three. A lethal hit switches to animation
+2, 10 HP, guard bit 1 and speed C000 hex. Do not reroll speed if
+broken before moving. A second lethal hit explodes. Release the row
+on removal. Dimming stops motion but allows damage processing.
+
+080BD94A creates the press at tick 55, opens a 16-count counter
+window and warns region 8 for 50 ticks. 08094090 copies the owner's
+visibility. End of animation changes the probe handler to 0809414C,
+a no-op. The artwork stays until the owner clears byte +73 on
+recovery (080BD9B4) or another action (0808DD84).
+
+During dimming, 080AA314 and 08014FAA skip the vine and cloud sprite
+steps. 080A17EA skips cloud motion but still reaches 080A1834, the
+rearm timer. Region changes and rearming reset the count and increment
+it to one in the same update. Effect 83 inherits flags 19 from pool
+four at 08002C8E. 080B4190 still decrements its warning during dimming.
+
+### SearchMan and FireMan
+
+BR4J, checked 2026-12-19. SearchMan command 08023B86 passes five
+rounds to action 3C at 080BA7FE. Animations 4, 3, F start on ticks
+0, 4, 8. On tick 8 open the 20-count counter window and acquire one
+panel via 080BA8DE. The selected target gets a 70-count warning.
+Effect 31 variant 0 (080AEA4C) draws 10-23 at height 10, playing
+128 for its first 20-count and 12F for its second 30-count. Each
+volley cycle starts animation A and sound BB on ticks 29, 39, 49,
+59, 69. Four ticks after each sound call 080A0304 with the saved
+panel and type 19. Attack 57 uses modifier 3 and spark zero.
+Recovery ends at tick 110.
+
+FireMan command 08023BC4 supplies 10 for the initial countdown at
+080BAE78. Flame starts on tick 11. 080BAEF4 plays sound A8 when
+the low nibble of the remaining count equals C, on ticks 11, 27,
+43 and 59. Return to idle on tick 72.
