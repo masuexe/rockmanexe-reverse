@@ -79,6 +79,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800A85C	BR4J	func	gPanelTestNoZero	r0 r1 r2 r3	verified	docs/exe45/notes/chip-use.md	The same two comparisons as 0x0800A708 but it does not reject a word of 0 first
 0x0800AC34	BR4J	func	gPanelCellLookup	r0=column r1=row	verified	docs/exe45/notes/stages.md	Returns 0x020386F0 + ((row << 3) + column) << 5; rejects column outside 1-6 and row outside 1-3
 0x0800B3C0	BR4J	fn	ActorPlace	r5=actor	verified	docs/exe45/notes/chip-use.md	Stores column*0x28 and row*0x18, shifted and biased, at actor +0x34 and +0x38
+0x0800B3E4	BR4J	fn	ActorSideSign	r5=actor -> r0=1-2*alliance	verified	docs/exe45/notes/navi-weapon-actions.md	Direction from actor +16, independent of sprite flip.
 0x0800B3EE	BR4J	fn	ActorSubHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Subtracts r0 from actor +0x24 and clamps the result at 0
 0x0800B454	BR4J	fn	ActorAddHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to actor +0x24 and clamps the result at +0x26
 0x0800B464	BR4J	fn	ActorAddUnless	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Adds r0 to actor +0x24 unless the other side's queued action is 0x93

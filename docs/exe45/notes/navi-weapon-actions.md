@@ -291,7 +291,7 @@ a non-solid landing they puff away (effect 15).
 - IceMan 88 at 080C01E0. 0802408A supplies variant 1 and the same row
   three panels forward. Animation 6, attachment 4 (0C-02), sound 90
   and a 70-count AI warning for region 4. Release at tick 9 from
-  X + 4 times facing, Z + 48. Recovery ends on tick 26. Attack AF
+  X + 4 times the side sign, Z + 48. Recovery ends on tick 26. Attack AF
   (080A976C) uses 0C-02 animation 1, a separate 50-count warning
   on the center, 50 flight ticks and gravity -3000 hex. The flashes
   cover the center and its vertical neighbors. 080A9904 plays 13E
@@ -302,7 +302,7 @@ a non-solid landing they puff away (effect 15).
 - NapalmMan 8C (080BFCDC). 080BFD00 stores the selected target's
   panel, falling back to the opposing navi. Animation 7 begins on
   tick 1. 080BFD24 warns for two ticks at tick 20. 080BFC9A fires
-  AA at tick 22 from X + 8 times facing and Z + 56 with sound 8C.
+  AA at tick 22 from X + 8 times the side sign and Z + 56 with sound 8C.
   The action ends at tick 54. AA (080A8C0C) uses 10-45 animation 1,
   45 flight ticks, gravity -A000 hex and a 45-count center warning.
   Variant 1 warns region F with two remaining for four ticks.
@@ -315,7 +315,7 @@ a non-solid landing they puff away (effect 15).
   080BFAAC samples the selected panel on tick 3. 080BFABC chooses
   an enemy panel outside that first 3x3 on tick 20, falling back to
   all enemy panels. Draw one positive RNG word modulo the candidate
-  count. Both A8 shots leave at X + 16 times facing, Z + 48 with
+  count. Both A8 shots leave at X + 16 times the side sign, Z + 48 with
   sound 8C. Recovery ends at tick 49. A8 (080A8770) uses 10-45
   animation 0, a 66-count warning, 60 flight ticks and gravity
   -3000 hex. It activates A/5 modifier 3 at landing, plays 70 and
@@ -330,8 +330,12 @@ a non-solid landing they puff away (effect 15).
 - The chip throw 09 (080B4AE2) uses a separate release on tick 9
   and six recovery ticks after tick 20. Variant dispatch is at
   080B4BB8. The common attack 08 travels for 40 ticks using the
-  16.16 constants at 08095648 (X 2E666 times facing, gravity -2800,
+  16.16 constants at 08095648 (X 2E666 times the side sign, gravity -2800,
   initial rise 20666, all hex). It adds gravity before moving.
+  0800B3E4 returns 1 minus twice actor byte +16 (alliance). The
+  native branch at 080B4B70 multiplies the release offset by this
+  sign. 080956B4 copies the alliance into attack 08 and 08095598
+  uses the same sign for velocity. Neither uses the sprite flip.
 
 The native die clears its collision region at 08094E14. The fork at
 08094F46 skips the low-height reactivation below 25 pixels. Bouncing
