@@ -522,3 +522,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A82D4	BR4J	fn	FallingStarAfterimage	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Copy 10-40 at its pre-move coordinates.
 0x080C0D38	BR4J	fn	ForteVolleyFlash	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn effect 6D at the jittered muzzle position.
 0x080AA628	BR4J	table	BattleEffectSpriteRows	u8[][4]	verified	docs/exe45/notes/navi-weapon-actions.md	Category, index, animation and palette for 080AA818.
+0x0800E9D4	BR4J	fn	InitThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn actor 33 for controllers other than 2 with zero damage in native mode
+0x08088278	BR4J	fn	ThunderManCloudPatrol	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Actor 33, start at waypoint 4, patrol the twelve points at 080884E0
+0x080A1700	BR4J	fn	ThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 6A, sprite 10-2D, native mode paralyzes on contact and rearms on changing panels or after 100 ticks
+0x080A9500	BR4J	fn	KnightManThrownBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AD, 10-47 animation 19, rearm on each new panel
+0x080A961C	BR4J	fn	KnightManSwingingBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AE, radius 30, height 16, angle step 8 for one revolution
+0x080AA330	BR4J	fn	InitPlantManVine	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack B5, solid panel check and 10-4F with status 10
+0x080BE2A8	BR4J	fn	WoodManJump	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 6A, six-count preparation, 35 flight ticks, nine-count landing
+0x080BF458	BR4J	fn	KnightManJump	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 7D, variant 1 starts preparing immediately and probes the destination with five ticks left
+0x080BF74E	BR4J	fn	KnightManThrowBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 7F, variant 1 throws AD on tick 1 and restores the worn ball on tick 86
+0x080BF826	BR4J	fn	KnightManSwingBall	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 80, variant 1 launches AE on tick 1 and restores the worn ball on tick 59
+0x080C07E0	BR4J	fn	PlantManVineAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 83, lock a panel after animation 15 and a ten-count in animation 10, then grow B5 on grass
