@@ -334,6 +334,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802871E	BR4J	fn	SetEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028722, which sets the flag
 0x0802874E	BR4J	fn	ClearEventFlag	(u8 bank, u8 index)->void	verified	docs/exe45/navis.md	Falls into the routine at 0x08028752, which clears the flag
 0x080287B2	BR4J	fn	TestEventFlag	(u8 bank, u8 index)->flags	verified	docs/exe45/rom-map.md	Tests the byte at [[r10+0x48] + (n >> 3)] against 0x80 >> (n & 7), n being bank over index
+0x08039486	BR4J	fn	NaviSelectPosition	r0=navi ID -> position	verified	docs/exe45/notes/folder-messages.md	Scans the 21 Navi Select IDs for a match without a bounds check
+0x08039498	BR4J	fn	NaviSelectId	r0=position -> navi ID	verified	docs/exe45/notes/folder-messages.md	Reads the Navi Select ID at a zero-based position
+0x080394A4	BR4J	table	gNaviSelectOrder	21 x u8	verified	docs/exe45/notes/folder-messages.md	Playable IDs in rows of 6, 7 and 8, skipping unused IDs 13 and 14
 0x0803C5A4	BR4J	fn	LoadFolderText	(void)	verified	docs/exe45/notes/folder-messages.md	LZ77-decompresses the current navi's folder-text archive to 0x0202BA7C
 0x0803C5BC	BR4J	table	gNaviFolderText	23 pointers	verified	docs/exe45/notes/folder-messages.md	Per-navi LZ77 archives of folder messages; navis 0, 13 and 14 share 0x086E1068
 0x0803C944	BR4J	fn	FolderSpare	r0=n -> bool	verified	docs/exe45/notes/folder.md	1 unless the pack can spare n past 21 folders of 30
@@ -393,6 +396,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B8838	BR4J	table	gController3Behaviours	11 x ptr	verified	docs/exe45/notes/controller3-battle.md	11 Controller-3 idle behaviour routines indexed by GetController3BehaviourIndex (0..=10)
 0x080B8990	BR4J	fn	Controller3ChipUse	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 chip positioning/use (+0xA==4); after 5 failed retries (+0x13>=5) sets phase 4 (0x080B8A3A) to fire on next idle tick
 0x080C7598	BR4J	table	gLaunchRecords	100 x 0xC	verified	docs/exe45/notes/flag-1e30.md	Launch records 0 through 99; StartBattleSet0x1E30 installs record 99
+0x080D38A0	BR4J	table	gNaviWeaponNameRows	23 x ptr	verified	docs/exe45/notes/folder-messages.md	Pointers to the command slots’ weapon name IDs in the folder archive
+0x080D38FC	BR4J	table	gNaviWeaponNameIds	23 x 4 bytes	verified	docs/exe45/notes/folder-messages.md	Three folder message IDs by command slot followed by a zero byte
 0x08135214	BR4J	table	M4ASongTable	8 bytes x 499	verified	docs/exe45/notes/battle-backgrounds.md	Player 31 includes the looping battle songs 89, 98 and 99
 0x081EE700	BR4J	data	IwramOverlaySource	0x1874	verified	docs/exe45/rom-map.md	Copied to IWRAM 0x03005800 by the boot code; EXE4's overlay with 0xA8 more bytes inside
 0x081EE994	BR4J	fn	WriteTilePairs	-	verified	docs/exe45/notes/chip-use.md	Copied to 0x03005A94. Writes a rectangle of halfwords, skipping a column or row of 0x20 or more

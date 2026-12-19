@@ -34,3 +34,31 @@ The numbers and the class names are the same in every archive. The ending is the
 | アイスマン | 3枚までです! | 入れられないです |
 | プラントマン | 3枚までだよ | 入れられないよ |
 | ジャンクマン | オナジ チップハ / 3マイ マデダゾ | イレラレナイゾ・・・, and メガ / ギガ are written メガクラスチップハ / ギガクラスチップハ |
+
+## Navi Select and weapon names
+
+Navi Select uses the 21 bytes at `0x080394A4`. The rows in screen order,
+from left to right, are the following decimal [navi IDs](../navis.md).
+
+| Row | IDs |
+|---|---|
+| Top | 0, 1, 2, 8, 5, 12 |
+| Middle | 3, 4, 11, 6, 9, 10, 7 |
+| Bottom | 15, 18, 19, 20, 21, 17, 16, 22 |
+
+`0x08039498` reads the ID at a zero-based position. `0x08039486` scans for
+the first matching ID and returns its position, without a length check.
+The unused IDs 13 and 14 have no position.
+
+The folder archive also contains the weapon names. At `0x080D3852` the
+current navi ID from `0x08000CEC` indexes the 23 pointers at `0x080D38A0`.
+Each points to a four-byte row starting at `0x080D38FC + 4 * id`. The
+first three bytes are message IDs in [command slot](controller3-navis.md)
+order. The two entry points read the slot from the menu state at
+`[r10+0x34]`, a halfword at +0x3A for `0x080D3834` or a byte at +0x0E
+for `0x080D383E`. The call to `0x080554A4` uses the decompressed archive
+at `0x0202BA7C` and the selected message ID.
+
+All 23 archives agree on messages 3 through 37. For instance, Forte
+(ID 22) uses messages 6, 35 and 36. ThunderMan's third command uses 37
+and ElecMan's uses 15.
