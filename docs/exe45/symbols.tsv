@@ -36,6 +36,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080033F4	BR4J	table	gNaviRoutines	23 x ptr	verified	docs/exe45/notes/buster-stats.md	One update routine a navi, roster order. Navi 7 is 0x08090F24, which sets +0x2B to 1
 0x080050CC	BR4J	fn	OpenFolderSpare	r0=n -> 0 or 1	verified	docs/exe45/notes/folder-spare.md	Returns 1 when FolderSpare accepts n; a 0 opens the shortage and returns 0
 0x080054AA	BR4J	fn	gWaitPoll	none	verified	docs/exe45/notes/chip-use.md	A helper polled in a loop until it returns 0
+0x080059FC	BR4J	table	gSaveBlockOffsets	u32[24]	verified	docs/exe45/notes/savefile.md	24 offsets added to 0x02004AD0+shift to populate [r10+0x40..0x9C]
+0x08005AB8	BR4J	fn	UnshiftSaveBlock	void	verified	docs/exe45/notes/savefile.md	Reset shift at 0x02003C80 to 0, move 0x57B8 bytes back to 0x02004AD0, rebuild [r10+0x40..0x9C]
+0x08005AF2	BR4J	fn	ApplySaveShiftPointers	void	verified	docs/exe45/notes/savefile.md	Rebuild [r10+0x40..0x9C] from 0x02004AD0 + ([0x02003C80] & 0x3C) + gSaveBlockOffsets
+0x08005C60	BR4J	fn	MaskSaveBuffer	r0=buf, r1=len	verified	docs/exe45/notes/savefile.md	XOR len bytes with low byte of 0x02003C84 and restore 32-bit mask word plain
+0x08005C78	BR4J	fn	UnmaskSaveBuffer	r0=buf, r1=len	verified	docs/exe45/notes/savefile.md	XOR len bytes with low byte of 0x02003C84 and restore 32-bit mask word plain
+0x08005C90	BR4J	fn	GenerateSaveMask	void	verified	docs/exe45/notes/savefile.md	Generate non-zero XOR mask word at 0x02003C84
 0x08006A38	BR4J	fn	gBattleEntryCall	none	verified	docs/exe45/notes/flag-1e30.md	Called after the flag write by both states
 0x08006A3E	BR4J	fn	gBattleEntry2	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
 0x08006A44	BR4J	fn	gBattleEntry3	none	verified	docs/exe45/notes/souls.md	Battle entry: calls 0x0800E250 for side 0 and side 1
@@ -434,6 +440,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080461BC	BR4J	fn	ReadPackStamp	r0=byte*, r1=slot -> u16	verified	docs/exe45/notes/pack-stamp.md	Reads the halfword at pack record +4 + slot*2
 0x080461F4	BR4J	fn	ResetPackStamp	(void)	verified	docs/exe45/notes/pack-stamp.md	Sets the pack stamp counter at 0x0200C6E0 to 0x7FFF
 0x0804A770	BR4J	fn	CopyLinkKeyHalfwords	r5=src, r6=link	verified	docs/exe45/notes/side-keys.md	Copies halfwords from 0x0200F360 into the two buffers at link +0x38 and +0x3C
+0x0804AB1C	BR4J	fn	ComputeSaveChecksum	void	verified	docs/exe45/notes/savefile.md	Sum 0xC7A8 bytes at 0x02000000 (excluding checksum word) plus 0x38 into [r10+0x44]+0x34
+0x0804AB38	BR4J	fn	WriteSaveGameName	void	verified	docs/exe45/notes/savefile.md	Copy 20-byte game signature ROCKMANEXE4RO 040607 into [r10+0x44]+0x54
+0x0804AB4A	BR4J	fn	VerifySaveChecksum	-> r0 (0=ok)	verified	docs/exe45/notes/savefile.md	Verify 0xC7A8-byte save checksum + 0x38 against [r10+0x44]+0x34
+0x0804AB7C	BR4J	fn	VerifySaveGameName	-> r0 (0=ok)	verified	docs/exe45/notes/savefile.md	Verify 20-byte game signature at [r10+0x44]+0x54 against 0x0804ABA0
+0x0804ABA0	BR4J	data	gSaveGameName	char[20]	verified	docs/exe45/notes/savefile.md	EXE4.5 save signature string ROCKMANEXE4RO 040607
 0x0804B2A8	BR4J	table	gBoardRecords	6 x 0x24	verified	docs/exe45/notes/bbs.md	Per-board record: the two RAM destinations, a flag base at +0x0C
 0x0804B380	BR4J	table	gBoardArchives	6 x 8	verified	docs/exe45/notes/bbs.md	Six bulletin boards: LZ77 list, then LZ77 posts
 0x0804B3B0	BR4J	fn	OpenBoard	r0=index	verified	docs/exe45/notes/bbs.md	Stores the board index at 0x0200FCB0+4 and the record at +0x1C
