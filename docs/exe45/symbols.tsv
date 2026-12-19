@@ -265,6 +265,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801FCB8	BR4J	table	gTacticsMenuStates	3 x ptr	verified	docs/exe45/notes/tactics-menu.md	The tactics menu's three top-level states
 0x0801FE3C	BR4J	table	gTacticsMenuSubStates	8 x ptr	verified	docs/exe45/notes/tactics-menu.md	The eight sub-states the option state picks by record byte +1
 0x0801FE76	BR4J	fn	ApplyTacticsGaugeCost	r0=side	verified	docs/exe45/notes/tactics-menu.md	Subtracts 0x0A from the side's gauge once, when its per-side state byte has bit 1
+0x08020AB2	BR4J	fn	InitTacticsPortrait	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Loads portrait 0x08021AAC[navi] into gTacticsRecord+0xB0, sets [r5+9]|=1, anim=1 (idle), flags=6, init via 0x0800218E, pos=(28,46)
+0x08020B08	BR4J	fn	UpdateTacticsPortrait	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Called each frame at 0x0801FE30; when [r5+9]&1 is set, steps and renders gTacticsRecord+0xB0 via 0x080021AE/0x0800229C/0x080022F8/0x0800216C
 0x08020C24	BR4J	fn	AppendTacticsObstacles	Thumb	verified	docs/exe45/notes/tactics-menu.md	Scan eight field slots for entries in 080218F8.
 0x08020C5A	BR4J	fn	GetTacticsObstacleText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Look up the object kind and parameter, including stage rocks.
 0x08020E7C	BR4J	fn	SaveTacticsTargetShaders	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Save up to twelve sprite shaders, then seed the target shader.

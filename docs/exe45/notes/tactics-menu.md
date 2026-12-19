@@ -186,3 +186,12 @@ parent byte at +01h from +05h with bit 7 cleared, and zeros the halfword
 at +02h. Returning to target selection therefore runs setup again,
 including the shader seed. The target list only applies the highlight
 when the substate check at 08020148 reads 10h.
+
+## Tactics portrait animation (BR4J)
+
+Verified on BR4J on 2026-12-19.
+
+- `0x08020AB2` (`InitTacticsPortrait`, called from `0x0801FF78` at the end of window opening and from tutorial return paths `0x0802027A` / `0x08020464`) loads portrait sprite `0x08021AAC[navi]` into the embedded sprite struct at `gTacticsRecord + 0xB0` via `0x08002232`, sets `gTacticsRecord + 0x09 |= 1`, writes `[sprite + 0x00] = 1` (mini-animation `1`, the looping idle blink/ambient animation rather than static `0`), writes `[sprite + 0x03] = 6` (bit 7 clear -> portrait mini-animation mode), initializes timing via `0x0800218E` (`0x030063D8`), and sets screen position `(28, 46)`.
+- `0x08020B08` (`UpdateTacticsPortrait`, called every frame at the end of State 1 at `0x0801FE30`) checks `gTacticsRecord + 0x09 & 1`; when set, it steps the embedded sprite at `gTacticsRecord + 0xB0` via `0x080021AE` (`0x03006422`) and queues its OAM/tiles (`0x0800229C`, `0x080022F8`, `0x0800216C`). Because `0x0801FE30` runs on the same frame as `0x08020AB2`, the first rendered frame of the open window has 1 sprite step applied.
+- Entering window collapse (`0x0801FFA0`) clears `gTacticsRecord + 0x09` bit 0 (`0x0801FFB0`), hiding and stopping the portrait until the next window open re-runs `0x08020AB2`.
+- All 23 portraits in `0x08021AAC` use mini-animation `0` as a single static frame (`0x80`) and mini-animation `1` as a looping (`0xC0`) idle animation (e.g., RockMan `20-17` blinks across an 8-entry / 156-tick loop: open 40, half 1, closed 5, half 2, open 100, half 1, closed 5, half 2).
