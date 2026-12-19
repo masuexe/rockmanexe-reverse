@@ -162,3 +162,82 @@ calls 0800A3AC on the landing panel alone.
   independently of its +8 lifecycle word. Variant 2 indexes both
   080A2410 and 080A2494. Effect 57 here is sprite 10-54 animation
   zero, distinct from EXE4's chip sheet.
+
+### WoodMan and KnightMan jumps
+
+Checked 2026-12-18 in BR4J, native Controller 3. Tick zero below is the
+first call to the handler. At 08024BAC the ordinary step is replaced
+by 6A (080BE2A8, WoodMan) and 7D (080BF458, KnightMan). Only 7D is
+called immediately here. The separate chip placement entry 0800D57A
+always uses action 7.
+
+- Reserve the destination at +14/+15 and store the origin in the action
+  block at +16/+17. Start animation 4 and set flag 40. The six-count
+  delay starts decrementing on the following tick.
+- Ticks 7 through 41 perform 35 integrations at 080BE35E or 080BF542.
+  In 16.16 units X advances by column delta times 0x12492 and Y by row
+  delta times 0xAF8A. Add vertical velocity to Z before subtracting
+  0x8000 from it, starting at 0x88000. The peak is 76.5 pixels. Update
+  panel coordinates from position, remove the region and set flag 20.
+  KnightMan calls 08094B72 at five remaining with 0600FF01 and zero damage.
+- At landing, process the trail on the origin, snap to the destination,
+  release the reservation, restore region 1 and clear flag 20. Shake
+  (2,15), sound A2 and animation 3. After nine ticks clear 40 and set
+  02000000. The next phase restores animation 0 and counts down the
+  supplied lag before 0800D60E.
+
+### KnightMan's two iron balls
+
+BR4J, 2026-12-18. Both commands use variant 1, bypassing the boss
+delay. On tick 1 both call 08090BDC to suppress the worn 10-47 via
+actor 57's +60 word (08090B70). Both attacks use 10-47 animation 19,
+collision 6/5, modifier 3 and spark 0A. After a hit the region clears
+until a panel change. Both light their current panel.
+
+- Slot 1 (08023F94) uses action 7F, animation 10. Attack AD starts
+  40 pixels ahead at height 42, spawns effect 2 and advances immediately.
+  Row zero of 080A94F0 advances four pixels per tick until the integer
+  X coordinate is outside [-150,150]. Launch sound 8C. The 90-count
+  recovery re-enables the worn ball at seven remaining (tick 86).
+- Slot 2 (08023FD8) uses action 80, animation 15. Attack AE starts
+  at height 16 with sound 1D0. 080A972C places it relative to its user
+  at (-facing × 30 × cosine, 30 × sine) in pixels. The angle advances
+  by 8 before each placement and the attack ends at 256. The worn
+  ball returns at the end of the 58-count recovery.
+
+### PlantMan's vine
+
+BR4J, 2026-12-18. Slot 2 at 0802411C selects 83 and sets block +0D
+to 1. After animation 15 of 08-20 (2, 6, 3, 2 steps) ends, animation
+10 holds for a ten-count. 080C0864 then locks a solid target panel
+via 080C0B52. Under status mask A000, 080C0A96 picks an eligible
+enemy panel via 0800A820 and the masks at 080C0ACC. No candidate
+ends the action. The twenty-count warning flashes via 080C0A78 and
+calls 080B41AC with ten remaining. At zero, 080AA484 places attack
+B5, 0800A620 writes type 6 (grass) and sound 1CD plays. Recovery
+uses +18 (10).
+
+B5 checks flag 10 at init. It uses 10-4F, collision 0A/05, modifier
+zero, status 10 (90-tick paralysis) and spark 4. An untriggered vine
+counts from 40 through zero. A hit disables the region and starts
+a separate 200-count. Animation 1 follows animation 0's 40 steps.
+The vine leaves when that transition has occurred and the timer is
+below 140. The timers pause during dimming.
+
+### ThunderMan's cloud
+
+BR4J, 2026-12-18. 0800E9D4 skips controller 2. Native Controller 3
+passes damage word zero to 0808850C. Actor 33 spawns attack 6A via
+080A18D0 at waypoint 4. The twelve pairs at 080884E0 trace columns
+1 through 5 along row 1, down to row 3, back to column 1 and up.
+Side zero mirrors columns via 7 minus X. The high bit of the row marks
+corners that snap to the panel center. Level zero uses one pixel per
+tick (080884FC). The controller tests mask 03800000 on the next and
+current waypoints, retreating or waiting when blocked.
+
+Attack 6A uses 10-2D animation 0 with ground shadow. In native mode
+it uses collision 4/5, modifier zero, status 10 and no spark. A hit
+removes its region until it changes panels or the 100-count expires.
+The branch after 08045280 at 080A17EC skips the 6F firing path.
+Action 56's separate bolts register a 40-tick single-panel warning
+at 080A22E2 before their four flashes.
