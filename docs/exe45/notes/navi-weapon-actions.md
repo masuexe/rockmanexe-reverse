@@ -241,3 +241,40 @@ removes its region until it changes panels or the 100-count expires.
 The branch after 08045280 at 080A17EC skips the 6F firing path.
 Action 56's separate bolts register a 40-tick single-panel warning
 at 080A22E2 before their four flashes.
+
+### WoodMan's attack leap and machine gun
+
+BR4J, checked 2026-12-18. Tick 0 is the first call to the action
+handler. The Controller 3 commands at 08023E9A and 08023E5E set
+different action blocks.
+
+- Action 6B (080BE4B0) uses callback 080B9C78, which returns the
+  user's own panel. 080BE4DC checks status mask 5040, reserves that
+  panel, sets animation 4 and starts a six-count. 080BE584 integrates
+  54 times on ticks 7 through 60. Z starts at zero, velocity starts at
+  27 pixels per tick and decreases by one after each addition. The
+  peak is 378 pixels. Animation 15 starts on tick 33. The collision
+  region is removed in flight. Landing snaps Z to zero, releases the
+  reservation, restores region 1 and sets animation 7 with shake
+  (2, 15) and sound A2. Sprite 08-0C animation 7 lasts 1 + 3 + 3
+  steps. Animation 10 follows, then 080BE65A counts from 10 past zero.
+- 080BE688 chooses 3 + (RNG & 1) panels. Masks at 080BE754 check
+  enemy ownership alone. 0800A820 excludes the user. 08000A7E
+  shuffles the candidates with one pair of draws per candidate.
+  With more than three candidates the opposing navi's current panel
+  (0800A9EE) moves to the front if present. 0809544E spawns attack
+  07 on each selected panel in reverse order, modifier 3, element 4.
+  Each gets a 70-count AI warning via 080B41AC. The operator requests
+  one set and recovers for a ten-count. The dimming chip at 0808E2B0
+  instead picks 4 or 5 and uses modifier 1 through 08095470.
+  A tower checks solid ground and mask 03840000 after the warning
+  flashes (08095358). Only the final spawn plays sound 13E on rising.
+- Action 6C (080BE764) holds animation 18 at its first frame on
+  ticks 0 through 10. The value 4 at action block +0C indexes
+  080BE824 to select variant 1C. The shot count at +12 is three.
+  080BE7DC fires on ticks 11, 28 and 45 with sound 8F and restarts
+  animation 18 each time. Recovery ends on tick 56. Each round starts
+  32 pixels forward at height 32. Attack 0B row 1C at 08095B6C uses
+  sprite 10-3D animation 0, collision 4/5, modifier 0, element 4,
+  spark 0, range 8 and speed 4 pixels per tick including the spawn
+  tick. It has a ground shadow and no panel highlight.
