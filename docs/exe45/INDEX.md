@@ -113,6 +113,8 @@ Target ROM:
 
 40. **Operation chip effects and positioning** — [Marking, powers, BlackWeapon and Final Gun](notes/operation-chips.md)
 
+41. **SRAM save format** — [Save image, XOR mask, shift, checksum and `r10` block table](notes/savefile.md) (`0xC7A8` bytes, mask `0x3C84`, shift `0x3C80`, `ROCKMANEXE4RO 040607` at `0x4BA8`, checksum `+0x38` at `0x4B88`, `gSaveBlockOffsets` `0x080059FC`)
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
