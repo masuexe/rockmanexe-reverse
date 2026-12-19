@@ -3,7 +3,7 @@
 Verified 2026-12-18. The sprite pair in [the navi asset table](controller3-navis.md)
 gives the base actor. At 0x0801120E the player also calls 0x0800E920.
 It indexes 0x0800E938 by NaviStats +0x23. This table is separate from
-the stat hooks at 0x0800E668.
+the [stat hooks](controller3-navis.md#init-hooks) at 0x0800E784 (Controller 3) and 0x0800E668 (Controller 2).
 
 ## Actor 0x57
 

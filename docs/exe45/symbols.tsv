@@ -129,9 +129,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E374	BR4J	fn	SetCurrentNaviSavedByte	r0=offset r1=value	verified	docs/exe45/notes/buster-stats.md	Write a byte to the current navi saved stats
 0x0800E3BC	BR4J	fn	SetNaviStatsByte	r1=offset, r2=value, r5=actor	verified	docs/exe45/notes/buster-stats.md	Writes one byte of the actor's side's NaviStats
 0x0800E3DC	BR4J	fn	NaviStats_GetByte	(u8 offset)->u8	verified	docs/exe45/navis.md	Reads NaviStats at the offset for the side at [r5+0x16]
-0x0800E63E	BR4J	fn	RunNaviInitHook	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Runs [0x0800E668 + navi*4] after 0x0800E264
-0x0800E668	BR4J	table	gNaviInitHooks	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	A navi's init hook; only navis 1, 2, 3 and 9 do anything
+0x0800E448	BR4J	fn	InitNaviAbilities	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Controller 3 uses 0x0800E784 and Controller 2 uses 0x0800E668
+0x0800E63E	BR4J	fn	RunNaviInitHook	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Controller 2 runs [0x0800E668 + navi*4] after 0x0800E264
+0x0800E668	BR4J	table	gNaviInitHooks	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Controller 2 init hooks for navis 1, 2, 3 and 9
 0x0800E6C4	BR4J	fn	NaviInitNone	r5=actor	verified	docs/exe45/notes/controller3-navis.md	The empty init hook: a bare mov pc, lr
+0x0800E74A	BR4J	fn	InitController3Abilities	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Initialize and dispatch through 0x0800E784 by NaviStats +0x23
+0x0800E764	BR4J	fn	RefreshController3Abilities	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Idle hook clears live SuperArmor and repeats the ability hook without refilling barriers
+0x0800E784	BR4J	table	gController3Abilities	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Innate abilities by Navi ID including JunkMan and KnightMan SuperArmor
+0x0800E86C	BR4J	fn	ApplyJunkManSuperArmor	r5=actor	verified	docs/exe45/notes/controller3-navis.md	Sets collision flag 0x20000 and NaviStats +1
 0x0800E920	BR4J	fn	InitPlayableNaviLayers	r5=actor	verified	docs/exe45/notes/navi-layers.md	Dispatch by NaviStats +0x23 after the base sprite is set
 0x0800E938	BR4J	table	gPlayableNaviLayerHooks	23 x ptr	verified	docs/exe45/notes/navi-layers.md	Actor-specific layer setup, distinct from the stat init hooks
 0x0800E99A	BR4J	fn	InitWindManIdleLayers	r5=actor	verified	docs/exe45/notes/navi-layers.md	Spawn actor 5C rows 2 and 3, linked to owner +0x60
@@ -165,6 +170,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801137C	BR4J	fn	ActorState8	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 8: frees the +0x54 block, unlinks the actor, and decrements a game-state byte
 0x08011674	BR4J	fn	HitEpilogue	r5=actor	verified	docs/exe45/notes/chip-use.md	After a hit when +9 is not indexed: may run a chip-flag routine, then copies actor halfwords and counts +0x19
 0x080137F2	BR4J	fn	ActorCopyPosition	r5=actor	verified	docs/exe45/notes/chip-use.md	Copies the actor column and row onto [actor+0x54] and stores which way they moved
+0x08013826	BR4J	fn	SetNaviBarrierStats	r0=type, r5=actor	verified	docs/exe45/notes/controller3-navis.md	Copy the selected six-byte row to collision +0x20
 0x080139DA	BR4J	fn	BlockOr64	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x64
 0x080139EE	BR4J	func	gSideWord	none	verified	docs/exe45/notes/chip-use.md	Returns the word whose bits select the per-side panel masks
 0x080139F4	BR4J	fn	BlockOrBits	r0=bits, r5=actor	verified	docs/exe45/notes/chip-use.md	ORs r0 into the word at [actor+0x54]+0x68
@@ -215,6 +221,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08019800	BR4J	table	gChargeHalfwords	row*10 + charge*2	verified	docs/exe45/notes/buster-stats.md	Halfwords 0x0800C65E stores at AIData +0x34 and +0x36 when flag 0x1E30 is set
 0x08019C38	BR4J	table	gSoulWeaponWords	16 x u32	verified	docs/exe45/notes/souls.md	Copied to AIData +0xC when NaviStats +0x24 is nonzero, one word a soul
 0x08019C78	BR4J	table	gRapidBytes	5 x 6 x u8	verified	docs/exe45/notes/buster-stats.md	Rapid rows 0 to 4: 0x0800C044 returns the byte at rapid*6 plus a panel count capped at 5
+0x08019D28	BR4J	table	gBarrierStats	6 bytes per row	verified	docs/exe45/notes/controller3-navis.md	Barrier types 1 and 2 give 10 and 100 HP on entry
 0x0801A818	BR4J	data	gStarterFolder	30 x u16	verified	docs/exe45/notes/folder.md	The folder InstallFolders is given at init: Cannon, AirShot, Vulcan1 and the rest, none empty
 0x0801A894	BR4J	fn	GetChipRecord	r0=id -> record	verified	docs/exe45/notes/folder.md	Chip record at gChipTable + id*0x2C
 0x0801A8A4	BR4J	fn	InstallFolders	r0=30 halfwords	verified	docs/exe45/notes/folder.md	Copies one folder onto every navi but 13 and 14, and adds those chips to the pack
