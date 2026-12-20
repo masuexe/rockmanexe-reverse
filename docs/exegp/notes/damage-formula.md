@@ -49,3 +49,6 @@ The 11 filled entries of the battle Program Deck give these AP values:
   deck record 0x0200746C leaves the HP sequence unchanged (tried at the battle
   start and chip folder snapshots). So the battle does not read that record
   directly and the AP match stays a correlation only.
+- **The HP writer search.** There is no literal of 0x0200B832 or 0x0200B8C2 in
+  the ROM. The stage base 0x0200B810 has 12 literal references; a 300-instruction
+  disasm at each did not show a 0x22 or 0xB2 offset store.
