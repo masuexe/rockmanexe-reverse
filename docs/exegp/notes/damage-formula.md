@@ -31,8 +31,9 @@ The 11 filled entries of the battle Program Deck give these AP values:
   90 (id 30 or 31), 60 (id 6 or 68), 120 (id 85), 30 (id 4, 36 or 9).
 - The 50 appears twice and equals no deck AP. 50 = 30 + 20 is a possible sum, but
   that is a guess.
-- The player-damage amounts (10, 20, 30, 60, 20) cannot be compared: they come
-  from the opponent's deck, which this snapshot does not show.
+- The player-damage amounts (10, 20, 30, 60, 20): 4 of 5 equal an AP of a
+  candidate opponent deck record (0x020085BC, navi id 202, 30 entries). The 60
+  does not. The record is a candidate only: no pointer to it is found.
 
 ## 4. What this does not give
 

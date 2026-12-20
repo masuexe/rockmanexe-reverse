@@ -30,6 +30,11 @@ OPP_DAMAGE = [90, 60, 50, 90, 60, 120, 50, 30]
 # Damage the left (player) HP lost.
 PLAYER_DAMAGE = [10, 20, 30, 60, 20]
 
+# A candidate for the opponent deck: 0x020085BC (also 0x02009CF0), navi id 202,
+# 30 filled entries.  It is a candidate only: no pointer to it was found.
+ENEMY_IDS = [96, 2, 52, 47, 84, 133, 112, 95, 2, 51, 101, 43, 30, 112, 94, 2, 51, 3,
+             17, 189, 112, 10, 2, 51, 146, 60, 164, 112, 9, 2]
+
 
 class Rom:
     def __init__(self):
@@ -52,6 +57,12 @@ def check(rom):
     said.append("6 of the 8 opponent-damage amounts equal a deck AP; the 50 (twice) "
                 "does not.")
     assert sum(1 for a in OPP_DAMAGE if a in DECK_AP) == 6
+    enemy_ap = [rom.u16(CHIPDATA + 16 * i + 4) for i in ENEMY_IDS]
+    assert len(ENEMY_IDS) == 30 and enemy_ap.count(80) == 9
+    said.append("The opponent deck candidate at 0x020085BC has navi id 202 and 30 "
+                "entries; its AP values include 10, 20, 30, 50, 70, 80, 90, 120.")
+    assert sum(1 for a in PLAYER_DAMAGE if a in enemy_ap) == 4
+    said.append("4 of the 5 player-damage amounts equal an enemy AP; the 60 does not.")
     return said
 
 
@@ -89,8 +100,9 @@ CHUNKS = [
     "  90 (id 30 or 31), 60 (id 6 or 68), 120 (id 85), 30 (id 4, 36 or 9).",
     "- The 50 appears twice and equals no deck AP. 50 = 30 + 20 is a possible sum, but",
     "  that is a guess.",
-    "- The player-damage amounts (10, 20, 30, 60, 20) cannot be compared: they come",
-    "  from the opponent's deck, which this snapshot does not show.",
+    "- The player-damage amounts (10, 20, 30, 60, 20): 4 of 5 equal an AP of a",
+    "  candidate opponent deck record (0x020085BC, navi id 202, 30 entries). The 60",
+    "  does not. The record is a candidate only: no pointer to it is found.",
     "",
     "## 4. What this does not give",
     "",
