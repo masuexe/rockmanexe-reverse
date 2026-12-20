@@ -168,6 +168,8 @@ Target ROM:
    - [notes/opponent-swap.md](notes/opponent-swap.md) — Round 3: the opponent identity changes the fight
      but no clean attribute multiplier appears
    - [notes/chip68-linear.md](notes/chip68-linear.md) — Round 3: chip 68 also deals AP x 1
+   - [notes/heal-fixed.md](notes/heal-fixed.md) — Round 3: the heal is fixed at 50; AP and HP patches do
+     not move it
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -249,6 +251,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_chip4_linear.py` for notes/chip4-linear.md,
 `python3 scripts/exegp_opponent_swap.py` for notes/opponent-swap.md,
 `python3 scripts/exegp_chip68_linear.py` for notes/chip68-linear.md,
+`python3 scripts/exegp_heal_fixed.py` for notes/heal-fixed.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
