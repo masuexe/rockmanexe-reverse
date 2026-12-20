@@ -150,6 +150,8 @@ Target ROM:
      4 uses 1)
    - [notes/event-messages.md](notes/event-messages.md) — Round 3: the message forms behind the HP
      events (plain damage, 3 hits, restore)
+   - [notes/hitrate-field.md](notes/hitrate-field.md) — Round 3: the hit-rate letter is not one of the
+     seven record fields (negative)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -221,6 +223,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_ap_linear.py` for notes/ap-linear.md,
 `python3 scripts/exegp_hit_multiplier.py` for notes/hit-multiplier.md,
 `python3 scripts/exegp_event_messages.py` for notes/event-messages.md,
+`python3 scripts/exegp_hitrate_field.py` for notes/hitrate-field.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
