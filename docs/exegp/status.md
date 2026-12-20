@@ -41,6 +41,7 @@ Done:
 | Chip and navi names | [notes/names.md](notes/names.md) |
 | Per chip description | [notes/chip-descriptions.md](notes/chip-descriptions.md) |
 | 16-byte chip data record | [notes/chip-data.md](notes/chip-data.md) |
+| Chip field names HP/AP/MB | [notes/chip-field-semantics.md](notes/chip-field-semantics.md) |
 | Program deck | [notes/program-deck.md](notes/program-deck.md) |
 | Chip table overview | [chips.md](chips.md) |
 | Navi id range | [navis.md](navis.md) |
