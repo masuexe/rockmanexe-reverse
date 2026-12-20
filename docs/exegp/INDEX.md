@@ -128,6 +128,7 @@ Target ROM:
      deck record numbers (+0x0E 160, +0x10 80, MB sum 270)
    - [notes/element-rules.md](notes/element-rules.md) — Element rules: the attribute word only;
      no multiplier table
+   - [notes/status-effects.md](notes/status-effects.md) — Status effects: a negative first pass
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -187,6 +188,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_accuracy_evasion.py` for notes/accuracy-evasion.md,
 `python3 scripts/exegp_deck_legality.py` for notes/deck-legality.md,
 `python3 scripts/exegp_element_rules.py` for notes/element-rules.md,
+`python3 scripts/exegp_status_effects.py` for notes/status-effects.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
