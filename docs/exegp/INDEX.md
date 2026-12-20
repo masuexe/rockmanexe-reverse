@@ -131,6 +131,8 @@ Target ROM:
    - [notes/status-effects.md](notes/status-effects.md) — Status effects: a negative first pass
    - [notes/chip-durability.md](notes/chip-durability.md) — Chip durability: the one text clue and
      the negative attempts
+   - [notes/navi-abilities.md](notes/navi-abilities.md) — Navi abilities: the navi scan screen and
+     the record facts
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -192,6 +194,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_element_rules.py` for notes/element-rules.md,
 `python3 scripts/exegp_status_effects.py` for notes/status-effects.md,
 `python3 scripts/exegp_chip_durability.py` for notes/chip-durability.md,
+`python3 scripts/exegp_navi_abilities.py` for notes/navi-abilities.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
