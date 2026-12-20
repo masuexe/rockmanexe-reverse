@@ -70,7 +70,10 @@ Done:
   that carry a value, and a search that did not find a health pool.
 - [notes/link-battle.md](notes/link-battle.md): the serial port setup and its busy poll.
 
-Open: the turn structure, the three path choices, the slot-in window, the damage formula,
+Done: [notes/turn-resolution.md](notes/turn-resolution.md) records the turn counter
+(0x0200B82C) and the observed turn boundaries (03000201).
+
+Open: the turn order, the three path choices, the slot-in window, the damage formula,
 the element table, the status list and the link packet format.
 
 ## M2.4 The chip effect handlers
