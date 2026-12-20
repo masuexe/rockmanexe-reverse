@@ -52,3 +52,6 @@ The 11 filled entries of the battle Program Deck give these AP values:
 - **The HP writer search.** There is no literal of 0x0200B832 or 0x0200B8C2 in
   the ROM. The stage base 0x0200B810 has 12 literal references; a 300-instruction
   disasm at each did not show a 0x22 or 0xB2 offset store.
+- **The 0x22 offset candidates.** A full-ROM Thumb disasm finds 620 lines with
+  #0x22 (21 with #0xB2); 11 strh and 8 ldrh use a #0x22 offset in code (e.g.
+  0x08005C88, 0x080338A8, 0x08034478). None is tied to the HP yet.
