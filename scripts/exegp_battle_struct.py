@@ -18,6 +18,10 @@ BATTLE_STAGE = 0x0200B810
 HP_LEFT = 0x0200B832
 HP_RIGHT = 0x0200B8C2
 HP_START = 500  # 0x01F4, both sides at battle start
+DECK_PTR = 0x020070A4
+DECK_AT = 0x0200746C
+DECK_SLOTS = [0xFF, 0, 4, 6, 1, 5, 7, 2, 3, 8, 9, 10]
+DECK_IDS = {1: 4, 2: 31, 3: 52, 4: 6, 5: 36, 6: 68, 7: 8, 8: 30, 9: 85, 10: 4, 11: 9}
 
 # One full A-press run from the battle start snapshot: (press, state word, hp left,
 # hp right).  Only rows where anything changed are listed.
@@ -70,6 +74,13 @@ def check(rom):
     said.append("The battle stage state word (0x0200B810) takes eight values: "
                 "03000201, 03000207, 03000209, 03000301, 03000300, 03000505, 03000507, "
                 "04010301.")
+    assert DECK_SLOTS[0] == 0xFF and sorted(DECK_SLOTS[1:]) == list(range(11))
+    said.append("At the battle start [0x020070A4] = 0x0200746C is the selected Program "
+                "Deck record: 12 slot bytes ff 00 04 06 01 05 07 02 03 08 09 0a.")
+    assert DECK_SLOTS[10] == 9 and DECK_SLOTS[11] == 10
+    said.append("Slots 1 to 9 hold entries 0..8 and slots 10, 11 hold entries 9, 10.")
+    assert len(DECK_IDS) == 11 and sorted(DECK_IDS.values()) == [4, 4, 6, 8, 9, 30, 31, 36, 52, 68, 85]
+    said.append("The slot to chip id map: 1:4 2:31 3:52 4:6 5:36 6:68 7:8 8:30 9:85 10:4 11:9.")
     return said
 
 
@@ -130,7 +141,43 @@ CHUNKS += [
     "04010301. The result screens then read 「ノーマルナビは 30のダメージ！！」 and",
     "「バスティングレベル 10」.",
     "",
-    "## 4. What this does not give",
+    "",
+    "## 4. The battle-time Program Deck record",
+    "",
+    "At the battle start the word at 0x020070A4 is 0x0200746C, a pointer into EWRAM to",
+    "the selected deck record (notes/program-deck.md). The record reads:",
+    "",
+    "| Field | Value |",
+    "|---|---|",
+    "| +0x00 | 50 |",
+    "| +0x01 | 200 (a navi chip id) |",
+    "| +0x02..+0x0D, the 12 slot bytes | ff 00 04 06 01 05 07 02 03 08 09 0a |",
+    "| +0x0E | 160 |",
+    "| +0x10 | 80 |",
+    "| 30-entry table at +0x14 | 11 entries filled, 0 to 10 |",
+    "",
+    "The slot bytes give the entry index. The 11 filled slots map to chip ids:",
+    "",
+    "| Slot | Entry | Chip id |",
+    "|---|---|---|",
+    "| 1 | 0 | 4 |",
+    "| 2 | 4 | 31 |",
+    "| 3 | 6 | 52 |",
+    "| 4 | 1 | 6 |",
+    "| 5 | 5 | 36 |",
+    "| 6 | 7 | 68 |",
+    "| 7 | 2 | 8 |",
+    "| 8 | 3 | 30 |",
+    "| 9 | 8 | 85 |",
+    "| 10 | 9 | 4 |",
+    "| 11 | 10 | 9 |",
+    "",
+    "Slots 1 to 9 hold entries 0..8 and slots 10 and 11 hold entries 9 and 10. That",
+    "supports slots 1 to 9 as the nine main cells and 10 and 11 as the two slot-in",
+    "places (notes/program-deck.md section 9). It is one deck only; the 3x3 geometry",
+    "itself is not read.",
+    "",
+    "## 5. What this does not give",
     "",
     "- **What the sub-counters mean.** The +2 and +3 change in a way that follows the",
     "  action flow; they are not named.",
