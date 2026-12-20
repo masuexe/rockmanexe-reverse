@@ -87,4 +87,4 @@ the check scripts reported 343 assertions in all.
 | Top level pages | 8 |
 | Notes | 55 |
 | Check scripts | 58 |
-| Symbol rows | 317 |
+| Symbol rows | 320 |
