@@ -73,6 +73,9 @@ Done:
 Done: [notes/turn-resolution.md](notes/turn-resolution.md) records the turn counter
 (0x0200B82C) and the observed turn boundaries (03000201).
 
+Done: [notes/damage-formula.md](notes/damage-formula.md) compares the damage numbers
+with the chip AP field (6 of 8 match); the formula is still open.
+
 Open: the turn order, the three path choices, the slot-in window, the damage formula,
 the element table, the status list and the link packet format.
 
