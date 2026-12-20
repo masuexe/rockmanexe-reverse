@@ -3,6 +3,16 @@
 This page records what each milestone has, and what it still lacks. It is a map, not a
 claim of completeness.
 
+## M2.0 Dynamic validation
+
+Done: [notes/dynamic-validation.md](notes/dynamic-validation.md) records the libmgba
+ctypes harness (`scripts/exegp_dyn.py`): one frame per call, a per frame button
+mask, a 397312 byte state save and restore, RAM reads and a screen capture. It
+records the route from the save to the battle intro screen and corrects the
+state 12 claim.
+
+Open: the turn loop itself is not entered yet.
+
 ## M2.1 Tooling and the ROM map
 
 Done:
@@ -41,7 +51,8 @@ found.
 
 Done:
 
-- [notes/battle-loop.md](notes/battle-loop.md): scene state 12 is the battle state, its
+- [notes/battle-loop.md](notes/battle-loop.md): scene state 12 reaches the object at
+  0x02003670 (a menu state, not the battle state; see dynamic-validation.md), its
   nested table of nine routines, the settings array and its handler selector, and the
   object spawner.
 - [notes/battle-state.md](notes/battle-state.md): how the code reaches the battle object,

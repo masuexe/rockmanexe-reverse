@@ -15,6 +15,7 @@ This is the short overall report. The detailed pages are the two deliverable ove
 
 | Milestone | Deliverables |
 |---|---|
+| M2.0 the dynamic validation harness | [docs/exegp/notes/dynamic-validation.md](docs/exegp/notes/dynamic-validation.md), `scripts/exegp_dyn.py` |
 | M2.1 the ROM and RAM map | [docs/exegp/rom-map.md](docs/exegp/rom-map.md), [docs/exegp/regions.md](docs/exegp/regions.md) |
 | M2.2 the chip, navi and deck tables | [docs/exegp/chips.md](docs/exegp/chips.md), [docs/exegp/navis.md](docs/exegp/navis.md), [docs/exegp/notes/program-deck.md](docs/exegp/notes/program-deck.md) |
 | M2.3 the battle loop, the formulas and the link protocol | [docs/exegp/notes/battle-loop.md](docs/exegp/notes/battle-loop.md), [docs/exegp/notes/battle-state.md](docs/exegp/notes/battle-state.md), [docs/exegp/notes/battle-stage.md](docs/exegp/notes/battle-stage.md), [docs/exegp/notes/damage-and-status.md](docs/exegp/notes/damage-and-status.md), [docs/exegp/notes/link-battle.md](docs/exegp/notes/link-battle.md) |
@@ -29,6 +30,6 @@ This is the short overall report. The detailed pages are the two deliverable ove
 
 ## Verification
 
-- `python3 scripts/verify_kb.py`: 9 symbol tables (3402 rows), all INDEX/README links, 293 tracked files clean.
-- All 50 `scripts/exe45_*.py` / `scripts/exegp_*.py --check` pass (322 assertions).
+- `python3 scripts/verify_kb.py`: 9 symbol tables (3623 rows), all INDEX/README links, 304 tracked files clean.
+- All 52 `scripts/exegp_*.py --check` scripts pass (316 assertions).
 - Every change is committed and pushed to origin main; no ROM, save or local path is tracked.
