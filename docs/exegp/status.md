@@ -22,6 +22,8 @@ Done: the battle start is reached (battle-flow.md section 4). Open: the natural
 trigger for the 469C = 5 to 4 step (0x0803FDF0) is not read, and the turn loop is not
 read.
 
+## M2.1 Tooling and the ROM map
+
 Done:
 
 - `scripts/rom_re.py` resolves the `exegp` ROM and disassembles Thumb.
@@ -52,8 +54,8 @@ The typed accessor at `0x0802400C` is also recorded: its key top nibble selects 
 four kinds, and kind 3 indexes the 20-byte chip record table at `0x082A3FC4` directly.
 Three more accessors read the same table.
 
-Open: the chip data fields other than +4 have no name, and no separate navi table was
-found.
+Open: the chip data fields +0x00/+0x04/+0x06 are HP/AP/MB (notes/chip-field-semantics.md);
+the other fields have no name, and no separate navi table was found.
 
 ## M2.3 The battle loop, the formulas and the link protocol
 
@@ -75,7 +77,7 @@ Done: [notes/turn-resolution.md](notes/turn-resolution.md) records the turn coun
 (0x0200B82C) and the observed turn boundaries (03000201).
 
 Done: [notes/damage-formula.md](notes/damage-formula.md) compares the damage numbers
-with the chip AP field (6 of 8 match); the formula is still open.
+with the chip AP field (8 of 10 match); the formula is still open.
 
 Done: [notes/battle-rng.md](notes/battle-rng.md) records the battle random halfword
 0x02004828 (49 changes in the 283-press run; a write of it does not change the HP trace).
