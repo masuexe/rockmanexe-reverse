@@ -58,18 +58,18 @@ that did not succeed, so the same search is not repeated.
 | Point | Where recorded |
 |---|---|
 | The US text id column and the card field meanings are not decoded | [regions.md](regions.md) |
-| The chip data fields other than +4 have no name | [notes/chip-data.md](notes/chip-data.md) |
+| The chip data fields +0x00/+0x04/+0x06 are HP/AP/MB; the rest have no name | [notes/chip-field-semantics.md](notes/chip-field-semantics.md) |
 | No separate navi data table was found | [status.md](status.md) |
-| The turn structure and the three path choices were not read | [status.md](status.md) |
-| The slot-in window was not read | [status.md](status.md) |
-| No damage formula was traced | [notes/damage-and-status.md](notes/damage-and-status.md) |
+| The turn counter and boundary are read; the turn order and the three path choices are not | [notes/turn-resolution.md](notes/turn-resolution.md) |
+| The slot-in entry window is measured; its rule is not read | [notes/slot-in.md](notes/slot-in.md) |
+| The damage numbers match the chip AP; no code formula is traced | [notes/damage-formula.md](notes/damage-formula.md) |
 | No element multiplier table was found | [notes/damage-and-status.md](notes/damage-and-status.md) |
 | No status table was found | [notes/damage-and-status.md](notes/damage-and-status.md) |
 | No link packet format was found | [notes/link-battle.md](notes/link-battle.md) |
 | The 93 effect handlers are not named | [notes/chip-effects.md](notes/chip-effects.md) |
 | The writer of the effect dispatch byte is not known | [notes/chip-effects.md](notes/chip-effects.md) |
-| No battle random source was found (no RNG call in the battle code) | [rom-map.md](rom-map.md) |
-| The battle stage record field meanings are not read | [notes/battle-stage.md](notes/battle-stage.md) |
+| The battle random halfword 0x02004828 changes in battle; the logic random source is not found | [notes/battle-rng.md](notes/battle-rng.md) |
+| The battle stage record field meanings are partly read (HP, turn) | [notes/battle-structures.md](notes/battle-structures.md) |
 | The object vtable method bodies are only skimmed | [notes/objects.md](notes/objects.md) |
 | The record that carries the object dispatch table is not located | [notes/dispatch.md](notes/dispatch.md) |
 | The glyph bitmaps and the battle HUD tables were not found | [status.md](status.md) |
