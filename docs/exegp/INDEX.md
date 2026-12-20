@@ -124,6 +124,8 @@ Target ROM:
      effect handlers by dispatch id; all status unknown
    - [notes/accuracy-evasion.md](notes/accuracy-evasion.md) — Accuracy and evasion: the text side
      (命中率/かいひ率) only; no miss in the battle trace
+   - [notes/deck-legality.md](notes/deck-legality.md) — Deck legality / capacity: the observed
+     deck record numbers (+0x0E 160, +0x10 80, MB sum 270)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -181,6 +183,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_effect_dispatch.py` for notes/effect-dispatch.md,
 `python3 scripts/exegp_effect_catalog.py` for notes/effect-handler-catalog.md,
 `python3 scripts/exegp_accuracy_evasion.py` for notes/accuracy-evasion.md,
+`python3 scripts/exegp_deck_legality.py` for notes/deck-legality.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
