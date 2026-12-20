@@ -35,7 +35,7 @@ points that remain open. It does not repeat the detail of the linked notes.
 
 ### M2.3 the battle loop, the formulas and the link protocol
 
-- [notes/battle-flow.md](notes/battle-flow.md), [notes/battle-loop.md](notes/battle-loop.md), [notes/battle-state.md](notes/battle-state.md),
+- [notes/battle-flow.md](notes/battle-flow.md), [notes/battle-structures.md](notes/battle-structures.md), [notes/battle-loop.md](notes/battle-loop.md), [notes/battle-state.md](notes/battle-state.md),
   [notes/battle-stage.md](notes/battle-stage.md), [notes/damage-and-status.md](notes/damage-and-status.md),
   [notes/link-battle.md](notes/link-battle.md).
 
@@ -79,12 +79,12 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the check scripts reported 319 assertions in all.
+the check scripts reported 324 assertions in all.
 ## 5. Size
 
 | Item | Count |
 |---|---|
 | Top level pages | 8 |
-| Notes | 50 |
-| Check scripts | 53 |
+| Notes | 51 |
+| Check scripts | 54 |
 | Symbol rows | 317 |

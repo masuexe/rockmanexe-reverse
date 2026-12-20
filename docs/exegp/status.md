@@ -15,6 +15,9 @@ mask, a 397312 byte state save and restore, RAM reads and a screen capture. It
 records the route from the save to the battle intro screen and corrects the
 state 12 claim.
 
+Done: [notes/battle-structures.md](notes/battle-structures.md) records a live battle: the
+HP halfwords 0x0200B832 / 0x0200B8C2 (500 at the start) and the stage state word.
+
 Done: the battle start is reached (battle-flow.md section 4). Open: the natural
 trigger for the 469C = 5 to 4 step (0x0803FDF0) is not read, and the turn loop is not
 read.
