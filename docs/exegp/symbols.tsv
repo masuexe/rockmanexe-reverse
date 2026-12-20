@@ -154,6 +154,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08334380	A89J	table	gChipEffectTable	174 x 20B	verified	docs/exegp/notes/chip-effect-table.md	The 174 record table the chip data field +0x0E indexes (times 20)
 0x080243D4	A89J	func	gChipEffectIdGetter	r0	verified	docs/exegp/notes/chip-effect-table.md	Getter for the chip data +0x0E field; five call sites scale the value by 20
 0x0200B810	A89J	ram	gBattleStageRecord	+0 state +4 +6 +7 +0xA	verified	docs/exegp/notes/battle-stage.md	The battle stage record the phase dispatcher and battle update take; 12 literals
+0x0200B832	A89J	ram	gBattleHpLeft	u16	verified	docs/exegp/notes/battle-structures.md	The left (player) HP: battle stage 0x0200B810 +0x22; 500 (0x01F4) at the battle start
+0x0200B8C2	A89J	ram	gBattleHpRight	u16	verified	docs/exegp/notes/battle-structures.md	The right (opponent) HP: battle stage 0x0200B810 +0xB2; 500 (0x01F4) at the battle start
+0x0200B82C	A89J	ram	gBattleTurnCounter	u16	verified	docs/exegp/notes/turn-resolution.md	The turn counter: battle stage 0x0200B810 +0x1C; 1 at the battle start, 2 at press 122, 3 at press 282
 0x082A8394	A89J	table	gBattleStageTable	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry state table indexed by the byte at 0x0200B810 +0
 0x08028658	A89J	func	gBattleStageLoad	r0	verified	docs/exegp/notes/battle-stage.md	Reads the record byte +0, indexes 0x082A8394 and calls the sub dispatch 0x0804D9D8
 0x080286C9	A89J	func	gBattleStageState0	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 0: reads byte +6 and tests bits 0x08 and 0x20
