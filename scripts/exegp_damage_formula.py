@@ -125,7 +125,7 @@ CHUNKS = [
     "  #0x22 (21 with #0xB2); 11 strh and 8 ldrh use a #0x22 offset in code (e.g.",
     "  0x08005C88, 0x080338A8, 0x08034478). None is tied to the HP yet.",
     "- **A breakpoint plan.** libmgba exports ARMDebuggerSetSoftwareBreakpoint and",
-    "  ARMCLIDebuggerCreate; no breakpoint was tried yet. Go no source header is",
+    "  ARMCLIDebuggerCreate; no breakpoint was tried yet. No source header is",
     "  installed to confirm the call arguments.",
 ]
 
