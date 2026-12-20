@@ -146,6 +146,8 @@ Target ROM:
      (SP is causal for the order)
    - [notes/ap-linear.md](notes/ap-linear.md) — Round 3: one multi-hit chip deals AP x 3, linear over
      eight patched AP values
+   - [notes/hit-multiplier.md](notes/hit-multiplier.md) — Round 3: the multiplier is per chip (52 uses 3,
+     4 uses 1)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -215,6 +217,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_ap_causal.py` for notes/ap-causal.md,
 `python3 scripts/exegp_sp_order.py` for notes/sp-order.md,
 `python3 scripts/exegp_ap_linear.py` for notes/ap-linear.md,
+`python3 scripts/exegp_hit_multiplier.py` for notes/hit-multiplier.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
