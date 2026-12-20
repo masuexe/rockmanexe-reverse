@@ -114,6 +114,8 @@ Target ROM:
      the battle, 0x79C1 at the start, 49 changes in the 283-press run
    - [notes/slot-in.md](notes/slot-in.md) — The battle Slot-In entry: an L press sets a short
      window; the screen shows スロットインエントリー and the stage word 03000502
+   - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
+     (0% at the start, 30% at press 121)
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
    - [notes/damage-and-status.md](notes/damage-and-status.md) — The core battle record's timer at `+0xA2`
@@ -165,6 +167,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_damage_formula.py` for notes/damage-formula.md,
 `python3 scripts/exegp_battle_rng.py` for notes/battle-rng.md,
 `python3 scripts/exegp_slotin.py` for notes/slot-in.md,
+`python3 scripts/exegp_battle_hud.py` for notes/battle-hud.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
 `python3 scripts/exegp_link.py` for notes/link-battle.md,

@@ -84,6 +84,9 @@ Done: [notes/slot-in.md](notes/slot-in.md) records a first pass at the Slot-In e
 an L press sets the スロットインエントリー text and changes the HP trace in short,
 non-continuous windows.
 
+Done: [notes/battle-hud.md](notes/battle-hud.md) records the battle HUD elements and the
+bottom gauge.
+
 Open: the turn order, the three path choices, the slot-in rule, the damage formula,
 the element table, the status list and the link packet format. (The turn counter,
 the slot-in entry window and the damage/AP comparison have notes.)
