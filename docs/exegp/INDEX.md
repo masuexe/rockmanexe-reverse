@@ -86,6 +86,8 @@ Target ROM:
      `0x082A6DFC`: 249 pointer groups, one per chip id
    - [notes/chip-data.md](notes/chip-data.md) — The per chip data record table at `0x082A1AE0`:
      249 records of 16 bytes, the twelve field getters, and the +4 field
+   - [notes/chip-field-semantics.md](notes/chip-field-semantics.md) — The screen PARAMETER fields:
+     chip data +0x00 = HP, +0x04 = AP, +0x06 = MB
    - [notes/chip-records.md](notes/chip-records.md) — The 20-byte chip record table at `0x082A3FC4`:
      249 records, the +0x10 name index, and the four accessors
    - [notes/chip-effect-table.md](notes/chip-effect-table.md) — The 174 record table at `0x08334380` that
@@ -147,6 +149,7 @@ notes/savefile.md, `python3 scripts/exegp_textcalls.py` for notes/text-calls.md,
 notes/e1e-table.md, `python3 scripts/exegp_cards.py` for notes/cards.md, `python3 scripts/exegp_archive.py` for
 notes/text-archive.md, `python3 scripts/exegp_names.py` for notes/names.md, `python3 scripts/exegp_chipdescs.py` for
 notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-data.md,
+`python3 scripts/exegp_chipfield.py` for notes/chip-field-semantics.md,
 `python3 scripts/exegp_chiprecords.py` for notes/chip-records.md,
 `python3 scripts/exegp_chipfxdata.py` for notes/chip-effect-table.md,
 `python3 scripts/exegp_deck.py` for notes/program-deck.md,

@@ -29,7 +29,7 @@ points that remain open. It does not repeat the detail of the linked notes.
 ### M2.2 chip tables, navi tables and the program deck
 
 - [notes/names.md](notes/names.md), [notes/chip-descriptions.md](notes/chip-descriptions.md),
-  [notes/chip-data.md](notes/chip-data.md), [notes/chip-records.md](notes/chip-records.md),
+  [notes/chip-data.md](notes/chip-data.md), [notes/chip-field-semantics.md](notes/chip-field-semantics.md), [notes/chip-records.md](notes/chip-records.md),
   [notes/chip-effect-table.md](notes/chip-effect-table.md), [notes/program-deck.md](notes/program-deck.md),
   [chips.md](chips.md), [navis.md](navis.md).
 
@@ -79,12 +79,12 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the check scripts reported 340 assertions in all.
+the check scripts reported 343 assertions in all.
 ## 5. Size
 
 | Item | Count |
 |---|---|
 | Top level pages | 8 |
-| Notes | 54 |
-| Check scripts | 57 |
+| Notes | 55 |
+| Check scripts | 58 |
 | Symbol rows | 317 |
