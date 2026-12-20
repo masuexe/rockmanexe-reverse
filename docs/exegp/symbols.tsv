@@ -341,3 +341,5 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800B2B4	A89E	func	gGateCheck2	none	verified	docs/exegp/regions.md	US copy of gGateCheck2 at JP 0x0800B08C (same first 80 bytes, shift 0x228)
 0x0800B2D8	A89E	func	gState6GateCheck	none	verified	docs/exegp/regions.md	US copy of gState6GateCheck at JP 0x0800B0B0 (same first 80 bytes, shift 0x228)
 0x0800B308	A89E	fn	State6Gate	(void)->bool	verified	docs/exegp/regions.md	US copy of State6Gate at JP 0x0800B0E0 (same first 60 bytes, shift 0x228)
+0x0200B9C2	A89J	ram	gEffectDispatchByte	u8	verified	docs/exegp/notes/effect-dispatch.md	The chip effect dispatch byte 0x0200B810+0x1B2: 0xFF at the battle start, 0xFE otherwise; the dispatcher is not reached
+0x0200746C	A89J	ram	gBattleDeckRecord	deck record	verified	docs/exegp/notes/battle-structures.md	The selected deck record ([0x020070A4]): +0x0E 160, +0x10 80, 11 filled entries
