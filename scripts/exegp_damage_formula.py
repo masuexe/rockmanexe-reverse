@@ -111,8 +111,11 @@ CHUNKS = [
     "## 4. What this does not give",
     "",
     "- **The damage formula.** No code is read; the AP match is a correlation only.",
-    "- **The 50 damage.** Not explained.",
     "- **Defence or element effects.** None is read.",
+    "- **The deck record edit.** Setting chip 85 (AP 120) to chip 4 (AP 30) in the",
+    "  deck record 0x0200746C leaves the HP sequence unchanged (tried at the battle",
+    "  start and chip folder snapshots). So the battle does not read that record",
+    "  directly and the AP match stays a correlation only.",
 ]
 
 
