@@ -100,6 +100,8 @@ Target ROM:
      its 14 routines, the nested table of 9 at `0x082AD098`, and the opening sequence
    - [notes/dynamic-validation.md](notes/dynamic-validation.md) — The libmgba ctypes frame-stepped
      harness: frame input, state save and restore, screen capture, and the save to battle route
+   - [notes/battle-flow.md](notes/battle-flow.md) — The screens on the save -> battle intro route
+     and the state 17 sub-sub index at record+0x469C
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
    - [notes/damage-and-status.md](notes/damage-and-status.md) — The core battle record's timer at `+0xA2`
@@ -144,6 +146,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_battle.py` for notes/battle-state.md,
 `python3 scripts/exegp_battleloop.py` for notes/battle-loop.md,
 `python3 scripts/exegp_dyn.py --check` for notes/dynamic-validation.md,
+`python3 scripts/exegp_flow.py` for notes/battle-flow.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
 `python3 scripts/exegp_link.py` for notes/link-battle.md,
