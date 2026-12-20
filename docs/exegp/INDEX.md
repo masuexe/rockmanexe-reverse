@@ -142,6 +142,8 @@ Target ROM:
      the Trill field map and the fan translation lines
    - [notes/ap-causal.md](notes/ap-causal.md) — Round 3: patching the ROM chip AP changes the damage
      (causal, not only a correlation)
+   - [notes/sp-order.md](notes/sp-order.md) — Round 3: lowering a chip SP swaps two events in a turn
+     (SP is causal for the order)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -209,6 +211,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_battle_core_record.py` for notes/battle-core-record.md,
 `python3 scripts/exegp_field_crosscheck.py` for notes/field-crosscheck.md,
 `python3 scripts/exegp_ap_causal.py` for notes/ap-causal.md,
+`python3 scripts/exegp_sp_order.py` for notes/sp-order.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
