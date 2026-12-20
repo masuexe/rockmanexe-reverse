@@ -26,9 +26,9 @@ DECK_IDS = [4, 6, 8, 30, 31, 36, 52, 68, 85, 4, 9]
 DECK_AP = [30, 60, 20, 90, 90, 30, 20, 60, 120, 30, 30]
 
 # Damage the right (opponent) HP lost, in the order of the battle trace.
-OPP_DAMAGE = [90, 60, 50, 90, 60, 120, 50, 30]
+OPP_DAMAGE = [30, 60, 60, 50, 30, 60, 60, 50, 90, 60]
 # Damage the left (player) HP lost.
-PLAYER_DAMAGE = [10, 20, 30, 60, 20]
+PLAYER_DAMAGE = [30, 30, 30, 50, 30, 10]
 
 # A candidate for the opponent deck: 0x020085BC (also 0x02009CF0), navi id 202,
 # 30 filled entries.  It is a candidate only: no pointer to it was found.
@@ -54,15 +54,15 @@ def check(rom):
     said.append("The AP values are 20, 30, 60, 90 and 120.")
     miss = [a for a in OPP_DAMAGE if a not in DECK_AP]
     assert miss == [50, 50], "the unmatched damage changed: %r" % miss
-    said.append("6 of the 8 opponent-damage amounts equal a deck AP; the 50 (twice) "
+    said.append("8 of the 10 opponent-damage amounts equal a deck AP; the 50 (twice) "
                 "does not.")
-    assert sum(1 for a in OPP_DAMAGE if a in DECK_AP) == 6
+    assert sum(1 for a in OPP_DAMAGE if a in DECK_AP) == 8
     enemy_ap = [rom.u16(CHIPDATA + 16 * i + 4) for i in ENEMY_IDS]
     assert len(ENEMY_IDS) == 30 and enemy_ap.count(80) == 9
     said.append("The opponent deck candidate at 0x020085BC has navi id 202 and 30 "
                 "entries; its AP values include 10, 20, 30, 50, 70, 80, 90, 120.")
-    assert sum(1 for a in PLAYER_DAMAGE if a in enemy_ap) == 4
-    said.append("4 of the 5 player-damage amounts equal an enemy AP; the 60 does not.")
+    assert sum(1 for a in PLAYER_DAMAGE if a in enemy_ap) == 6
+    said.append("All 6 player-damage amounts equal an enemy AP.")
     return said
 
 
@@ -96,13 +96,13 @@ CHUNKS = [
     "",
     "## 3. The match",
     "",
-    "- 6 of the 8 opponent-damage amounts equal an AP value of the player's deck:",
+    "- 8 of the 10 opponent-damage amounts equal an AP value of the player's deck:",
     "  90 (id 30 or 31), 60 (id 6 or 68), 120 (id 85), 30 (id 4, 36 or 9).",
     "- The 50 appears twice and equals no deck AP. 50 = 30 + 20 is a possible sum, but",
     "  that is a guess.",
-    "- The player-damage amounts (10, 20, 30, 60, 20): 4 of 5 equal an AP of a",
-    "  candidate opponent deck record (0x020085BC, navi id 202, 30 entries). The 60",
-    "  does not. The record is a candidate only: no pointer to it is found.",
+    "- The player-damage amounts (30, 30, 30, 50, 30, 10) all equal an AP of a",
+    "  candidate opponent deck record (0x020085BC, navi id 202, 30 entries). The",
+    "  record is a candidate only: no pointer to it is found.",
     "",
     "## 4. What this does not give",
     "",

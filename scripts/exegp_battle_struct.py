@@ -26,33 +26,35 @@ DECK_IDS = {1: 4, 2: 31, 3: 52, 4: 6, 5: 36, 6: 68, 7: 8, 8: 30, 9: 85, 10: 4, 1
 # One full A-press run from the battle start snapshot: (press, state word, hp left,
 # hp right).  Only rows where anything changed are listed.
 TRACE = [
-    (0, "03000201", 500, 500),
-    (4, "03000207", 500, 500),
-    (8, "03000209", 500, 500),
-    (10, "03000301", 500, 410),
-    (29, "03000301", 490, 410),
-    (52, "03000301", 490, 350),
-    (73, "03000301", 470, 350),
-    (104, "03000300", 470, 350),
-    (105, "03000301", 470, 350),
-    (111, "03000301", 440, 350),
-    (121, "03000301", 440, 300),
-    (140, "03000201", 440, 300),
-    (143, "03000207", 440, 300),
-    (147, "03000209", 440, 300),
-    (149, "03000301", 440, 210),
-    (168, "03000301", 440, 260),
-    (178, "03000301", 440, 200),
-    (195, "03000301", 380, 200),
-    (206, "03000301", 380, 80),
-    (218, "03000505", 380, 80),
-    (220, "03000507", 380, 80),
-    (223, "03000301", 360, 80),
-    (254, "03000301", 360, 30),
-    (274, "03000201", 360, 30),
-    (277, "03000207", 360, 30),
-    (281, "03000209", 360, 30),
-    (283, "04010301", 360, 0),
+    (0, "03000117", 500, 500),
+    (1, "03000201", 500, 500),
+    (5, "03000207", 500, 500),
+    (9, "03000209", 500, 500),
+    (11, "03000301", 500, 470),
+    (29, "03000301", 470, 470),
+    (47, "03000301", 470, 410),
+    (59, "03000301", 470, 460),
+    (69, "03000301", 470, 400),
+    (90, "03000301", 440, 400),
+    (100, "03000301", 440, 350),
+    (122, "03000201", 440, 350),
+    (126, "03000207", 440, 350),
+    (130, "03000209", 440, 350),
+    (132, "03000301", 410, 350),
+    (150, "03000301", 410, 320),
+    (168, "03000301", 410, 260),
+    (180, "03000301", 360, 260),
+    (198, "03000301", 360, 200),
+    (218, "03000301", 330, 200),
+    (229, "03000301", 330, 150),
+    (251, "03000505", 330, 150),
+    (254, "03000507", 330, 150),
+    (257, "03000301", 320, 150),
+    (282, "03000201", 320, 150),
+    (285, "03000207", 320, 150),
+    (289, "03000209", 320, 150),
+    (291, "03000301", 320, 60),
+    (308, "04010301", 320, 0),
 ]
 
 
@@ -63,16 +65,16 @@ def check(rom):
                 "0x01F4 (500).")
     assert HP_LEFT == BATTLE_STAGE + 0x22 and HP_RIGHT == BATTLE_STAGE + 0xB2
     said.append("The HP halfwords sit at battle stage record +0x22 and +0xB2.")
-    hp_heal = [t for t in TRACE if t[0] == 168][0]
-    assert hp_heal[3] == 260 and hp_heal[2] == 440
-    said.append("The right HP falls 500 -> 410 -> 350 ..., and rises 210 -> 260 at "
-                "press 168 (a heal).")
+    hp_heal = [t for t in TRACE if t[0] == 59][0]
+    assert hp_heal[3] == 460 and hp_heal[2] == 470
+    said.append("The right HP falls 500 -> 470 -> 410 ..., and rises 410 -> 460 at "
+                "press 59 (a heal).")
     assert TRACE[-1][3] == 0 and TRACE[-1][1] == "04010301"
-    said.append("At press 283 the right HP is 0 and the state word is 04010301.")
-    assert {t[1] for t in TRACE} == {"03000201", "03000207", "03000209", "03000301",
-                                     "03000300", "03000505", "03000507", "04010301"}
+    said.append("At press 308 the right HP is 0 and the state word is 04010301.")
+    assert {t[1] for t in TRACE} == {"03000117", "03000201", "03000207", "03000209",
+                                     "03000301", "03000505", "03000507", "04010301"}
     said.append("The battle stage state word (0x0200B810) takes eight values: "
-                "03000201, 03000207, 03000209, 03000301, 03000300, 03000505, 03000507, "
+                "03000117, 03000201, 03000207, 03000209, 03000301, 03000505, 03000507, "
                 "04010301.")
     assert DECK_SLOTS[0] == 0xFF and sorted(DECK_SLOTS[1:]) == list(range(11))
     said.append("At the battle start [0x020070A4] = 0x0200746C is the selected Program "
@@ -103,12 +105,7 @@ CHUNKS = [
     "",
     "They are the battle stage record 0x0200B810 plus 0x22 and plus 0xB2.",
     "",
-    "The screen shows them as the two numbers in the top corners. After 30 A presses",
-    "the screen reads 490 / 410 and the two halfwords read 0x01EA / 0x019A. The left",
-    "number lags: at press 30 it still reads 500 while the halfword is already 490,",
-    "and by press 40 it reads 490. The damage message matches: at press 40 the",
-    "screen text is 「ロックマンは 10のダメージ！！」 and the left halfword fell",
-    "500 -> 490.",
+    "The screen shows them as the two numbers in the top corners.",
     "",
     "## 2. The battle stage state word",
     "",
@@ -116,11 +113,11 @@ CHUNKS = [
     "",
     "| Word | Bytes | Where |",
     "|---|---|---|",
+    "| 03000117 | 03 00 01 17 | the battle start |",
     "| 03000201 | 03 00 02 01 | a turn start |",
     "| 03000207 | 03 00 02 07 | |",
     "| 03000209 | 03 00 02 09 | |",
     "| 03000301 | 03 00 03 01 | a turn / action |",
-    "| 03000300 | 03 00 03 00 | a short flash |",
     "| 03000505 | 03 00 05 05 | |",
     "| 03000507 | 03 00 05 07 | |",
     "| 04010301 | 04 01 03 01 | the battle end |",
@@ -137,9 +134,8 @@ for p, w, a, b in TRACE:
     CHUNKS.append("| %d | %s | %d | %d |" % (p, w, a, b))
 CHUNKS += [
     "",
-    "After press 283 the fight is over: the right HP is 0 and the state word is",
-    "04010301. The result screens then read 「ノーマルナビは 30のダメージ！！」 and",
-    "「バスティングレベル 10」.",
+    "After press 308 the fight is over: the right HP is 0 and the state word is",
+    "04010301.",
     "",
     "",
     "## 4. The battle-time Program Deck record",

@@ -8,14 +8,14 @@ The input is the battle start snapshot (notes/battle-flow.md section 4).
 ## 1. The turn counter
 
 The 16-bit word at 0x0200B82C (battle stage 0x0200B810 + 0x1C) is the turn number
-the screen prints after TURN. It is 1 at the battle start, 2 at press 141 and 3 at
-press 275.
+the screen prints after TURN. It is 1 at the battle start, 2 at press 122 and 3 at
+press 282.
 
 | Turn | From press | Counter value | State word at the change |
 |---|---|---|---|
 | 1 | 0 | 1 | 03000117 (battle start) |
-| 2 | 141 | 2 | 03000201 |
-| 3 | 275 | 3 | 03000201 |
+| 2 | 122 | 2 | 03000201 |
+| 3 | 282 | 3 | 03000201 |
 
 So 03000201 is the start-of-turn state word (stage state 3, +2 = 2, +3 = 1).
 
@@ -23,20 +23,23 @@ So 03000201 is the start-of-turn state word (stage state 3, +2 = 2, +3 = 1).
 
 | Press | Side | HP before | HP after | Delta | Turn |
 |---|---|---|---|---|---|
-| 10 | R | 500 | 410 | -90 | 1 |
-| 29 | L | 500 | 490 | -10 | 1 |
-| 52 | R | 410 | 350 | -60 | 1 |
-| 73 | L | 490 | 470 | -20 | 1 |
-| 111 | L | 470 | 440 | -30 | 1 |
-| 121 | R | 350 | 300 | -50 | 1 |
-| 149 | R | 300 | 210 | -90 | 2 |
-| 168 | R | 210 | 260 | +50 | 2 |
-| 178 | R | 260 | 200 | -60 | 2 |
-| 195 | L | 440 | 380 | -60 | 2 |
-| 206 | R | 200 | 80 | -120 | 2 |
-| 223 | L | 380 | 360 | -20 | 2 |
-| 254 | R | 80 | 30 | -50 | 2 |
-| 283 | R | 30 | 0 | -30 | 3 |
+| 11 | R | 500 | 470 | -30 | 1 |
+| 29 | L | 500 | 470 | -30 | 1 |
+| 47 | R | 470 | 410 | -60 | 1 |
+| 59 | R | 410 | 460 | +50 | 1 |
+| 69 | R | 460 | 400 | -60 | 1 |
+| 90 | L | 470 | 440 | -30 | 1 |
+| 100 | R | 400 | 350 | -50 | 1 |
+| 132 | L | 440 | 410 | -30 | 2 |
+| 150 | R | 350 | 320 | -30 | 2 |
+| 168 | R | 320 | 260 | -60 | 2 |
+| 180 | L | 410 | 360 | -50 | 2 |
+| 198 | R | 260 | 200 | -60 | 2 |
+| 218 | L | 360 | 330 | -30 | 2 |
+| 229 | R | 200 | 150 | -50 | 2 |
+| 257 | L | 330 | 320 | -10 | 2 |
+| 291 | R | 150 | 60 | -90 | 3 |
+| 308 | R | 60 | 0 | -60 | 3 |
 
 The left side is the player (0x0200B832) and the right side is the opponent
 (0x0200B8C2). The amounts are HP differences, not a formula.

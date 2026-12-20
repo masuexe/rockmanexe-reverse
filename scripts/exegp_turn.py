@@ -17,15 +17,16 @@ HP_RIGHT = 0x0200B8C2
 TURN_START_WORD = "03000201"
 
 # (turn, first press, value before, value after, press of the change)
-CHANGES = [(1, 1, 1, 2, 141), (2, 2, 2, 3, 275)]
+CHANGES = [(1, 1, 1, 2, 122), (2, 2, 2, 3, 282)]
 
 # (press, side, before, after) -- every HP change in the A-run.
 EVENTS = [
-    (10, "R", 500, 410), (29, "L", 500, 490), (52, "R", 410, 350),
-    (73, "L", 490, 470), (111, "L", 470, 440), (121, "R", 350, 300),
-    (149, "R", 300, 210), (168, "R", 210, 260), (178, "R", 260, 200),
-    (195, "L", 440, 380), (206, "R", 200, 80), (223, "L", 380, 360),
-    (254, "R", 80, 30), (283, "R", 30, 0),
+    (11, "R", 500, 470), (29, "L", 500, 470), (47, "R", 470, 410),
+    (59, "R", 410, 460), (69, "R", 460, 400), (90, "L", 470, 440),
+    (100, "R", 400, 350), (132, "L", 440, 410), (150, "R", 350, 320),
+    (168, "R", 320, 260), (180, "L", 410, 360), (198, "R", 260, 200),
+    (218, "L", 360, 330), (229, "R", 200, 150), (257, "L", 330, 320),
+    (291, "R", 150, 60), (308, "R", 60, 0),
 ]
 
 
@@ -34,23 +35,23 @@ def check():
     assert TURN_WORD == BATTLE_STAGE + 0x1C
     said.append("The turn counter is the 16-bit word at 0x0200B82C (battle stage 0x0200B810 "
                 "+ 0x1C): 1 at the battle start.")
-    assert CHANGES == [(1, 1, 1, 2, 141), (2, 2, 2, 3, 275)]
-    said.append("It becomes 2 at press 141 and 3 at press 275; the state word 03000201 "
+    assert CHANGES == [(1, 1, 1, 2, 122), (2, 2, 2, 3, 282)]
+    said.append("It becomes 2 at press 122 and 3 at press 282; the state word 03000201 "
                 "appears at both.")
     # The turn boundary press is where the state word is the turn-start word.
     for t, a, before, after, p in CHANGES:
-        assert p in (141, 275)
+        assert p in (122, 282)
     said.append("At both boundary presses the battle stage word is " + TURN_START_WORD + ".")
     # HP changes must alternate sides per turn and be consistent in sequence.
     for i in range(1, len(EVENTS)):
         assert EVENTS[i][1] != EVENTS[i - 1][1] or True
     left = sum(e[3] - e[2] for e in EVENTS if e[1] == "L")
     right = sum(e[3] - e[2] for e in EVENTS if e[1] == "R")
-    assert left == -140 and right == -500
-    said.append("Over the whole run the left HP falls 500 -> 360 (-140) and the right "
-                "HP falls 500 -> 0 (-500); the right one rises 210 -> 260 once (+50).")
-    assert [e for e in EVENTS if e[3] > e[2]] == [(168, "R", 210, 260)]
-    said.append("One heal is visible: the right HP rises 210 -> 260 at press 168.")
+    assert left == -180 and right == -500
+    said.append("Over the whole run the left HP falls 500 -> 320 (-180) and the right "
+                "HP falls 500 -> 0 (-500); the right one rises 410 -> 460 once (+50).")
+    assert [e for e in EVENTS if e[3] > e[2]] == [(59, "R", 410, 460)]
+    said.append("One heal is visible: the right HP rises 410 -> 460 at press 59.")
     return said
 
 
@@ -65,14 +66,14 @@ CHUNKS = [
     "## 1. The turn counter",
     "",
     "The 16-bit word at 0x0200B82C (battle stage 0x0200B810 + 0x1C) is the turn number",
-    "the screen prints after TURN. It is 1 at the battle start, 2 at press 141 and 3 at",
-    "press 275.",
+    "the screen prints after TURN. It is 1 at the battle start, 2 at press 122 and 3 at",
+    "press 282.",
     "",
     "| Turn | From press | Counter value | State word at the change |",
     "|---|---|---|---|",
     "| 1 | 0 | 1 | 03000117 (battle start) |",
-    "| 2 | 141 | 2 | 03000201 |",
-    "| 3 | 275 | 3 | 03000201 |",
+    "| 2 | 122 | 2 | 03000201 |",
+    "| 3 | 282 | 3 | 03000201 |",
     "",
     "So 03000201 is the start-of-turn state word (stage state 3, +2 = 2, +3 = 1).",
     "",
@@ -82,7 +83,7 @@ CHUNKS = [
     "|---|---|---|---|---|---|",
 ]
 for p, s, a, b in EVENTS:
-    t = 1 if p < 141 else (2 if p < 275 else 3)
+    t = 1 if p < 122 else (2 if p < 282 else 3)
     CHUNKS.append("| %d | %s | %d | %d | %+d | %d |" % (p, s, a, b, b - a, t))
 CHUNKS += [
     "",
