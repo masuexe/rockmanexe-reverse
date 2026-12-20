@@ -35,6 +35,10 @@ After the L press at press 20 (then A presses): the screen first reads
 アクション！」 and 「ノーマルナビは ショットガンを発射した！」 follow. The left HP
 then falls 500 -> 470 (a 30 damage) at the 10th A press.
 
+ショットガン is chip id 4 (notes/names.md); the deck record puts chip id 4 in slot 10
+(battle-structures.md section 4: slot 10 = entry 9 = chip 4). So the slot-in shot
+names the slot 10 chip.
+
 ## 5. The window in turn 2
 
 Every-5 scan over presses 122 to 281: L changed the trace at 127 132 137 ... 252
