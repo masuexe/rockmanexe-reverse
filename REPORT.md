@@ -21,15 +21,16 @@ This is the short overall report. The detailed pages are the two deliverable ove
 | M2.3 the battle loop, the formulas and the link protocol | [docs/exegp/notes/battle-loop.md](docs/exegp/notes/battle-loop.md), [docs/exegp/notes/battle-state.md](docs/exegp/notes/battle-state.md), [docs/exegp/notes/battle-stage.md](docs/exegp/notes/battle-stage.md), [docs/exegp/notes/damage-and-status.md](docs/exegp/notes/damage-and-status.md), [docs/exegp/notes/link-battle.md](docs/exegp/notes/link-battle.md) |
 | M2.4 the chip effect handlers | [docs/exegp/notes/chip-effects.md](docs/exegp/notes/chip-effects.md), [docs/exegp/notes/chip-effect-table.md](docs/exegp/notes/chip-effect-table.md) |
 | M2.5 the graphics, fonts, text and SFX | [docs/exegp/extract-map.md](docs/exegp/extract-map.md), [docs/exegp/notes/text-render.md](docs/exegp/notes/text-render.md), [docs/exegp/notes/sfx.md](docs/exegp/notes/sfx.md) |
+| M2.6 the dynamic battle study | [docs/exegp/notes/battle-flow.md](docs/exegp/notes/battle-flow.md), [docs/exegp/notes/battle-structures.md](docs/exegp/notes/battle-structures.md), [docs/exegp/notes/turn-resolution.md](docs/exegp/notes/turn-resolution.md), [docs/exegp/notes/damage-formula.md](docs/exegp/notes/damage-formula.md), [docs/exegp/notes/battle-rng.md](docs/exegp/notes/battle-rng.md), [docs/exegp/notes/slot-in.md](docs/exegp/notes/slot-in.md), [docs/exegp/notes/chip-field-semantics.md](docs/exegp/notes/chip-field-semantics.md), [docs/exegp/notes/battle-hud.md](docs/exegp/notes/battle-hud.md) |
 
 ## The few boundary points to confirm by hand
 
 - EXE4.5: the panel layout table that fills the grid at 0x020386F0 is not found; no random field pool; no battle settings record; the SP damage formula; the damage bonus value; the mode chips' effect; the battle start sound source.
-- EXEGP: the 93 effect handler bodies are not named; the writer of the effect dispatch byte is unknown; no battle random source; the turn structure, the slot-in window, the damage formula, the element table, the status list and the link packet format; the glyph bitmaps and the battle HUD tables; no per event sound map.
+- EXEGP: the 93 effect handler bodies are not named; the writer of the effect dispatch byte is unknown; the battle-logic random source is not found; the turn order, the slot-in rule, the damage formula, the element table, the status list and the link packet format are open; the glyph bitmaps and the battle HUD tables; no per event sound map. The dynamic study now reaches a real battle (battle-flow.md) and records the HP, turn, slot-in and random-halfword first passes.
 - Both the JP `A89J` and the US `A89E` releases are at hand; docs/exegp/regions.md records the comparison (mapped anchors, US tables, the 76 KiB block at +0x250, identical tables).
 
 ## Verification
 
-- `python3 scripts/verify_kb.py`: 9 symbol tables (3623 rows), all INDEX/README links, 304 tracked files clean.
-- All 52 `scripts/exegp_*.py --check` scripts pass (316 assertions).
+- `python3 scripts/verify_kb.py`: 9 symbol tables (3626 rows), all INDEX/README links, 320 tracked files clean.
+- All 60 `scripts/exegp_*.py --check` scripts pass (349 assertions).
 - Every change is committed and pushed to origin main; no ROM, save or local path is tracked.
