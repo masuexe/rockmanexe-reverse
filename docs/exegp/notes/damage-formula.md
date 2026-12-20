@@ -31,6 +31,8 @@ The 11 filled entries of the battle Program Deck give these AP values:
   90 (id 30 or 31), 60 (id 6 or 68), 120 (id 85), 30 (id 4, 36 or 9).
 - The 50 appears twice and equals no deck AP. 50 = 30 + 20 is a possible sum, but
   that is a guess.
+- A screen message at a 60-damage event reads 「3回ヒット！ ノーマルナビに 60の
+  ダメージ」: 60 = 3 x AP 20 (id 52 トリプルニードル). This supports AP x hits.
 - The player-damage amounts (30, 30, 30, 50, 30, 10) all equal an AP of a
   candidate opponent deck record (0x020085BC, navi id 202, 30 entries). The
   record is a candidate only: no pointer to it is found.
