@@ -15,6 +15,7 @@ Target ROM:
    pointers, and the reader that scales the VRAM bank)
 4. **What each milestone has, and what it lacks**: [status.md](status.md)
    - **Deliverable overview, one line per milestone**: [OVERVIEW.md](OVERVIEW.md)
+   - **Round-2 acceptance summary (the 11 questions)**: [ROUND2-ACCEPTANCE.md](ROUND2-ACCEPTANCE.md)
 5. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)

@@ -14,6 +14,7 @@ points that remain open. It does not repeat the detail of the linked notes.
 | [navis.md](navis.md) | the navi id range |
 | [extract-map.md](extract-map.md) | the asset tables for an extractor |
 | [symbols.tsv](symbols.tsv) | the symbol register |
+| [ROUND2-ACCEPTANCE.md](ROUND2-ACCEPTANCE.md) | the round-2 acceptance summary |
 
 ## 2. Milestone deliverables
 
@@ -84,7 +85,7 @@ the check scripts reported 380 assertions in all.
 
 | Item | Count |
 |---|---|
-| Top level pages | 8 |
+| Top level pages | 9 |
 | Notes | 68 |
 | Check scripts | 71 |
 | Symbol rows | 320 |
