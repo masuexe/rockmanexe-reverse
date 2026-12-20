@@ -115,6 +115,8 @@ Target ROM:
 
 41. **SRAM save format** — [Save image, XOR mask, shift, checksum and `r10` block table](notes/savefile.md) (`0xC7A8` bytes, mask `0x3C84`, shift `0x3C80`, `ROCKMANEXE4RO 040607` at `0x4BA8`, checksum `+0x38` at `0x4B88`, `gSaveBlockOffsets` `0x080059FC`)
 
+42. **Per-navi visual & attack offset tables** — [Barriers, auras, status marks, BugChain, BugCurse, and Elem flames](notes/navi-visual-offsets.md) (`0x080AB56C`, `0x080AB59A`, `0x080AB394`, `0x080AF9F4`, `0x080A427C`, `0x080B77EC`, `0x080B58B4`)
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
