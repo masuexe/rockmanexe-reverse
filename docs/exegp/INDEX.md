@@ -148,6 +148,8 @@ Target ROM:
      eight patched AP values
    - [notes/hit-multiplier.md](notes/hit-multiplier.md) — Round 3: the multiplier is per chip (52 uses 3,
      4 uses 1)
+   - [notes/event-messages.md](notes/event-messages.md) — Round 3: the message forms behind the HP
+     events (plain damage, 3 hits, restore)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -218,6 +220,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_sp_order.py` for notes/sp-order.md,
 `python3 scripts/exegp_ap_linear.py` for notes/ap-linear.md,
 `python3 scripts/exegp_hit_multiplier.py` for notes/hit-multiplier.md,
+`python3 scripts/exegp_event_messages.py` for notes/event-messages.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
