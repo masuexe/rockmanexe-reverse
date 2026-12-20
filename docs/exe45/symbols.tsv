@@ -484,6 +484,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08098AC8	BR4J	fn	SpawnAquaShot	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 23 with element 2 at height 12.
 0x080999EE	BR4J	fn	SpawnThunderBall	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 2A one panel forward.
 0x080A1700	BR4J	fn	ThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 6A, sprite 10-2D, native mode paralyzes on contact and rearms on changing panels or after 100 ticks
+0x080A427C	BR4J	table	gBugCurseOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Attack 0x80 (BugCurse) per-navi (dx, dz) offsets
 0x080A5E38	BR4J	fn	SpawnMetalBlade	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create a blade using the owner side and launch panel.
 0x080A6870	BR4J	fn	JunkManTrash	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 96, sliding debris with a second guarded phase.
 0x080A82D4	BR4J	fn	FallingStarAfterimage	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Copy 10-40 at its pre-move coordinates.
@@ -502,12 +503,16 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AB176	BR4J	fn	UpdateChargeGlow	r5=effect	verified	docs/exe45/notes/charge-glow.md	Follow the owner, play 0x72 on animation 2 and unlink on source loss
 0x080AB220	BR4J	table	gChargeGlowOffsets	23 x (i8,i8)	verified	docs/exe45/notes/charge-glow.md	Horizontal and vertical offsets in pixels indexed by navi number
 0x080AB24E	BR4J	fn	SpawnChargeGlow	r5=actor r7=link	verified	docs/exe45/notes/charge-glow.md	Allocate effect 5 with owner, link and side
+0x080AB394	BR4J	table	gStatusVisualOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Effect 6 (status visual) per-navi (dx, dz) offsets
+0x080AB56C	BR4J	table	gAuraVisualOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Effect 7 (barrier visual) per-navi (dx, dz) offsets for barrier types >= 6 (auras)
+0x080AB59A	BR4J	table	gBarrierVisualOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Effect 7 (barrier visual) per-navi (dx, dz) offsets for barrier types < 6
 0x080ACC48	BR4J	fn	ActorRecordStart	r5=actor	verified	docs/exe45/notes/chip-use.md	Group 4 index 25. Initializes 0x02035290 from actor+0x60, then on a nonzero dispatch stores byte +9 as 4
 0x080ACCD6	BR4J	fn	ActorRecordEnd	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears bit 0x04 of game-state halfword +0x32 and unlinks the actor
 0x080ACCE4	BR4J	fn	SpawnRecordActor	-	verified	docs/exe45/notes/chip-use.md	AllocTyped type 0x19. Copies the caller words to +0x60 and halfwords to +0x6C, then sets bit 0x04
 0x080AE0F8	BR4J	fn	ChipUseSpawn	r5=actor, r1..r3=actor+0x34, r4=packed sprite	verified	docs/exe45/notes/chip-use.md	Passes the step's words to 0x08002D1C and stores 0xFFE0 and 0x01010014 on the actor
 0x080AF5AC	BR4J	fn	SpawnBugFixController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x1D spawns the controller that calls NaviStatsInit
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
+0x080AF9F4	BR4J	table	gBugChainOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Effect 0x40 (BugChain mark) per-navi (dx, dz) offsets
 0x080B3DCA	BR4J	fn	SpawnBlackWeaponController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4B
 0x080B3E30	BR4J	fn	ApplyElementPower	r5=controller	verified	docs/exe45/notes/operation-chips.md	Selects one 480-tick counter and changes panels for Fire
 0x080B3E82	BR4J	fn	SpawnElementPowerController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x4C
@@ -523,10 +528,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B4800	BR4J	table	gNaviIdleTable	23 x ptr	verified	docs/exe45/navis.md	The idle by navi (+0x23): 23 times OperatedIdle; EXE4.5 has no button idle
 0x080B485C	BR4J	table	gController3IdleTable	23 x ptr	verified	docs/exe45/notes/controller3-battle.md	Controller 3 entry of gControllerIdleTables (0x080B47FC): 23 times Controller3Idle
 0x080B4C3C	BR4J	fn	ChipUseStep	r7=AIData+0x70, r5=actor	verified	docs/exe45/notes/chip-use.md	After a placed cell: may move the actor two side steps when that panel passes 0x0800A708
+0x080B58B4	BR4J	table	gFireSoulFlameOffsets	23x(s8,u8)	verified	docs/exe45/notes/navi-visual-offsets.md	Action 0x19 (FireSoul flame) per-navi (forward offset, z height) table
 0x080B5C2C	BR4J	fn	RaiseVulcan	r5=actor r7=attack	verified	docs/exe45/notes/navi-layers.md	Select animation group 3 times NaviStats +0x23
 0x080B5FF4	BR4J	fn	ChargedShotAction	r5=actor	verified	docs/exe45/notes/buster-stats.md	Action 0x24 fires projectile 6 on timer 1 then recovers by distance and rapid
 0x080B60BA	BR4J	fn	GuardAction	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Action 25, place the shield relative to the operator.
 0x080B61D4	BR4J	table	GuardOffsetsByNavi	u8[23][2]	verified	docs/exe45/notes/navi-weapon-actions.md	Forward X and height in pixels, indexed by NaviStats +0x23.
+0x080B77EC	BR4J	table	gElemFlameOffsets	23x(s8,u8)	verified	docs/exe45/notes/navi-visual-offsets.md	Action 0x60 (Elem chips) per-navi (forward offset, z height) table
 0x080B7F90	BR4J	fn	OperatedIdle	(r5=actor)->void	verified	docs/exe45/navis.md	The one idle: r7 the operation state; a request with 0x600 starts the queued weapon, AIData +0x1C with 0x200 runs 0x080B8678, else the state at op-state +0xA
 0x080B7FEC	BR4J	table	gOperatedIdleStates	2 x ptr	verified	docs/exe45/navis.md	By op-state +0xA: 0x080B7FF4 and 0x080B867A
 0x080B7FF4	BR4J	fn	OperatedIdleState0	(r5=actor, r7=op-state)->void	verified	docs/exe45/navis.md	Runs 0x080248E0 (a chip waiting); else jumps by op-state +0xB (+6 when 0xFF) into gOperatedBehaviours
