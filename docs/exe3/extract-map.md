@@ -97,7 +97,9 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 
 ### 2.2 Battle Backgrounds & 8 NetBattle Stages (`0x08022C28`, `0x0800605C`, `0x0803EAB0`)
 - **30 Battle Backgrounds (`0..=29`)** stored in Area `0xF0` table `table_ptr = rom:u32(rom:u32(BgAreaF0Table))`.
-- **8 NetBattle Stages (`0x0803EAB0`, weights 8×32 at `0x0803EABC`)**: BG IDs `[0, 4, 5, 6, 23, 16, 2, 10]` (ACDC Net, SciLab Net, Yoka Net, Beach Net, Secret Area, Undernet, Lan's HP, Hospital Comp).
+- **8 NetBattle Stages (`0x0803EAB0`, weights 8×32 at `0x0803EABC`)**: BG IDs `[0, 4, 5, 6, 23, 16, 2, 10]` (ACDC Area, Principal's PC, Zoo Comp 1, Hospital Comp, Hades Isle, Undernet, Lan's HP, Generic Comp).
+- **Map-to-Battle-BG Table (`A6BE` `0x08004E2A`, 16 bytes/cyberworld group `0x80..=0x95`; map name index table `0x0802B53C`, text archive `0x087CB804`)**:
+  - `0` ACDC 1–3, `1` ACDC Square, `2` Lan's HP, `3` Yai's HP, `4` Principal's PC 1–2, `5` Zoo Comp 1, `6` Hospital Comp 1/3–5, `7` Tamako's HP, `8` Dex's HP, `9` Hospital Comp 2, `10` Generic Comps (`0x8A`/`0x8C`/`0x8D`), `11` Virus Breeder 1 Comp, `12` Virus Breeder 2–6 Comp, `13` SciLab 1–2, `14` SciLab Square, `15` Mayl's HP, `16` Undernet 1–7, `17` WWW Comp 1, `18` WWW Comp 2, `19` WWW Comp 3, `20` WWW Comp 4, `21` Alpha's Comp, `22` Secret 1–3, `23` Hades Isle, `24` Yoka 1–2 / Yoka Square, `25` Beach 1–2 / Beach Square, `26` Zoo Comp 2, `27` Zoo Comp 3, `28` Zoo Comp 4, `29` Alpha's Comp (Fast, boss).
 - **12-Byte Entry Format** (`entry = table_ptr + 12 * id`):
   - `+0`: 3-layer tiles header pointer (`3 × { size_words: u32, lz77_off: u32, vram_off: u32 }`). BG1 uses layer 0 (`vram_off = 0` → `first_tile = 0`).
   - `+4`: Palette pointer (`u32` byte size at `+0`, followed by 15-bit GBA colors at `+4`).
