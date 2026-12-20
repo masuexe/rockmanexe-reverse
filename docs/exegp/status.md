@@ -87,6 +87,9 @@ non-continuous windows.
 Done: [notes/battle-hud.md](notes/battle-hud.md) records the battle HUD elements and the
 bottom gauge.
 
+Done: [notes/battle-animation.md](notes/battle-animation.md) records the input-gated
+pause and the typed message text.
+
 Open: the turn order, the three path choices, the slot-in rule, the damage formula,
 the element table, the status list and the link packet format. (The turn counter,
 the slot-in entry window and the damage/AP comparison have notes.)
