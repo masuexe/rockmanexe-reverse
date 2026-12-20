@@ -5,6 +5,9 @@ claim of completeness.
 
 ## M2.0 Dynamic validation
 
+Done: [notes/battle-flow.md](notes/battle-flow.md) records the screens on the save ->
+battle intro route and the state 17 sub-sub index.
+
 Done: [notes/dynamic-validation.md](notes/dynamic-validation.md) records the libmgba
 ctypes harness (`scripts/exegp_dyn.py`): one frame per call, a per frame button
 mask, a 397312 byte state save and restore, RAM reads and a screen capture. It
