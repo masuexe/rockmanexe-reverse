@@ -44,7 +44,8 @@ names the slot 10 chip.
 Every-5 scan over presses 122 to 281: L changed the trace at 127 132 137 ... 252
 (the 26 samples from 127 to 252, every 5). No hit at 122 or 257 to 281. In turn
 1 the window was short and split (11 to 31, 41 to 56); in turn 2 it is one long
-block.
+block. Turn 3 (282 to 308): every-5 scan hits at 287 292 297 302 307.
+
 
 ## 6. What this does not give
 
