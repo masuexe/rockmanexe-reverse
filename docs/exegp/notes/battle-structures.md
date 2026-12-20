@@ -117,3 +117,11 @@ itself is not read.
 - **The exact turn boundary.** A turn start looks like 03000201 but the boundary
   is not confirmed.
 - **Winner and loser conditions.** Only the enemy-at-0 path is observed.
+
+## 5. The chip effect dispatch byte
+
+The chip effect dispatcher (notes/chip-effects.md) reads the byte at
+0x0200B810 + 0x1B2 (0x0200B9C2). In this free battle it reads 0xFF at the battle
+start and 0xFE for 284 of 320 press samples; per-frame sampling over 9600 frames
+sees only 0xFE (8527) and 0xFF (1073), no other value. So the effect dispatcher
+is not reached with a real id in this battle.
