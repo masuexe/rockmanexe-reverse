@@ -17,6 +17,10 @@ points that remain open. It does not repeat the detail of the linked notes.
 
 ## 2. Milestone deliverables
 
+### M2.0 dynamic validation
+
+- [notes/dynamic-validation.md](notes/dynamic-validation.md) and `scripts/exegp_dyn.py`.
+
 ### M2.1 tooling and the ROM map
 
 - `scripts/rom_re.py` resolves the `exegp` ROM and disassembles Thumb.
@@ -75,12 +79,12 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the check scripts reported 331 assertions in all.
+the check scripts reported 316 assertions in all.
 ## 5. Size
 
 | Item | Count |
 |---|---|
 | Top level pages | 8 |
-| Notes | 48 |
-| Check scripts | 51 |
+| Notes | 49 |
+| Check scripts | 52 |
 | Symbol rows | 317 |

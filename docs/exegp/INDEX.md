@@ -96,8 +96,10 @@ Target ROM:
      `0x080309C4` and the chip data field +14, a complete 0 to 173 id range
    - [notes/battle-state.md](notes/battle-state.md) — How the code reaches the battle state record
      `0x02003670`: 111 references, and the field offsets named beside them
-   - [notes/battle-loop.md](notes/battle-loop.md) — Scene state 12 is the battle state: its 14 routines,
-     the nested table of 9 at `0x082AD098`, and the opening sequence
+   - [notes/battle-loop.md](notes/battle-loop.md) — Scene state 12 and the object at `0x02003670`:
+     its 14 routines, the nested table of 9 at `0x082AD098`, and the opening sequence
+   - [notes/dynamic-validation.md](notes/dynamic-validation.md) — The libmgba ctypes frame-stepped
+     harness: frame input, state save and restore, screen capture, and the save to battle route
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
    - [notes/damage-and-status.md](notes/damage-and-status.md) — The core battle record's timer at `+0xA2`
@@ -141,6 +143,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_chipfx.py --check` for notes/chip-effects.md,
 `python3 scripts/exegp_battle.py` for notes/battle-state.md,
 `python3 scripts/exegp_battleloop.py` for notes/battle-loop.md,
+`python3 scripts/exegp_dyn.py --check` for notes/dynamic-validation.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
 `python3 scripts/exegp_link.py` for notes/link-battle.md,

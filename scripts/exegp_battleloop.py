@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """EXEGP (A89J): the battle scene state and its sub-states.
 
-Scene state 12 is the only state whose routines reach the battle object at 0x02003670.
-Its sub-state 7 is a nested table of nine routines, and sub-state 1 opens the battle.
+Scene state 12 is the only state whose routines reach the object at 0x02003670.
+Its sub-state 7 is a nested table of nine routines. Dynamically, state 12 is a
+menu state family (notes/dynamic-validation.md section 4).
 """
 import argparse
 import struct
@@ -322,11 +323,15 @@ def build():
     add("`notes/scene.md` lists the 20 scene states. This note follows the one state that")
     add("reaches the battle object, and records how its nested dispatch is built.")
     add("")
-    add("## 1. State 12 is the battle state")
+    add("## 1. State 12 and the object at 0x02003670")
     add("")
     add("State 12 dispatches through `0x082A9080` into 14 routines. Of those 14, only entry 7")
-    add("names the battle object at `0x02003670`. No other scene state names it at all, so")
-    add("state 12 is where the battle runs.")
+    add("names the object at `0x02003670`. No other scene state names it at all.")
+    add("")
+    add("A dynamic run shows that state 12 is a menu state family, not the battle state:")
+    add("its screens are the programme deck and chip folder menus. See")
+    add("[notes/dynamic-validation.md](dynamic-validation.md) section 4. The claim that state")
+    add("12 is the battle state is disproved.")
     add("")
     add("| Entry | Routine | Battle object |")
     add("|---|---|---|")
