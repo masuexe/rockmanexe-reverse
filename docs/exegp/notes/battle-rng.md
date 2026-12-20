@@ -78,12 +78,11 @@ presses: the HP event trace is the same as the unwritten run (16 events). The
 write survives (the word reads 0x1234 after 5 further presses). So this halfword
 does not drive the battle result in this path.
 
-## 4. A second observation
+## 4. Reproducibility
 
-Two battle start snapshots reached by the same route can give different HP
-traces (one first loses 90 HP at press 10, the other 30 HP at press 11) even
-though both start at state word 03000117 and HP 500/500. Some hidden state
-affects the fight; this note does not identify it.
+Two fresh replays of the whole route from the save give a byte-identical
+battle start snapshot and the same HP trace (the trace in
+notes/battle-structures.md section 3).
 
 ## 5. What this does not give
 

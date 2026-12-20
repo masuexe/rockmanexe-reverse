@@ -22,18 +22,18 @@ The 11 filled entries of the battle Program Deck give these AP values:
 
 | Side | Amounts in order |
 |---|---|
-| right (opponent) HP lost | 90, 60, 50, 90, 60, 120, 50, 30 |
-| left (player) HP lost | 10, 20, 30, 60, 20 |
+| right (opponent) HP lost | 30, 60, 60, 50, 30, 60, 60, 50, 90, 60 |
+| left (player) HP lost | 30, 30, 30, 50, 30, 10 |
 
 ## 3. The match
 
-- 6 of the 8 opponent-damage amounts equal an AP value of the player's deck:
+- 8 of the 10 opponent-damage amounts equal an AP value of the player's deck:
   90 (id 30 or 31), 60 (id 6 or 68), 120 (id 85), 30 (id 4, 36 or 9).
 - The 50 appears twice and equals no deck AP. 50 = 30 + 20 is a possible sum, but
   that is a guess.
-- The player-damage amounts (10, 20, 30, 60, 20): 4 of 5 equal an AP of a
-  candidate opponent deck record (0x020085BC, navi id 202, 30 entries). The 60
-  does not. The record is a candidate only: no pointer to it is found.
+- The player-damage amounts (30, 30, 30, 50, 30, 10) all equal an AP of a
+  candidate opponent deck record (0x020085BC, navi id 202, 30 entries). The
+  record is a candidate only: no pointer to it is found.
 
 ## 4. What this does not give
 
