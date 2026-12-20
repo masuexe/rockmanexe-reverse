@@ -28,7 +28,14 @@ Every-5 scan over turn 1 (a fresh run for each press): L changed the trace at
 press 11 16 21 26 31 41 46 51 56. It did not at 0 1 3 5 10 112 118 121 130 140.
 So the input windows are short and irregular.
 
-## 4. What this does not give
+## 4. After the entry: the message sequence
+
+After the L press at press 20 (then A presses): the screen first reads
+「ロックマンの ショットガンが プログラムデッキを攻撃！」. Then 「ノーマルナビの
+アクション！」 and 「ノーマルナビは ショットガンを発射した！」 follow. The left HP
+then falls 500 -> 470 (a 30 damage) at the 10th A press.
+
+## 5. What this does not give
 
 - **The window rule.** The times are measured only; the code that defines them
   is not read.
