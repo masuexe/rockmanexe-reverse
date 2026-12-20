@@ -476,7 +476,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08091590	BR4J	fn	SpawnIdleLayer	r5=actor r4=params	verified	docs/exe45/notes/navi-layers.md	Allocate actor 5C and copy alliance
 0x08094090	BR4J	fn	JunkPressUpdate	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Follow owner visibility and retain the last frame until +73 clears.
 0x08094194	BR4J	fn	SpawnNativeJunkPress	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Create the attack 69 row press.
+0x0809486C	BR4J	table	gWeaponAttachmentTable	Nx4B	verified	docs/exe45/notes/operation-chips.md	Attack type 2 weapon attachment table (cat, idx, pal, lift): row 0x10 is 0C-06 pal 0 lift 0 (muzzle flash, 23 navi anims)
 0x08094A72	BR4J	fn	SpawnWeaponAttachment	r5=actor r4=params r7=link	verified	docs/exe45/notes/navi-layers.md	Spawn attack 2 and link to wearer
+0x08094B72	BR4J	fn	SpawnHitbox	r0=col, r1=row, r2=elem, r3=z, r4=packed, r6=dmg, r7=mod_status	verified	docs/exe45/notes/operation-chips.md	Spawns attack type 3 hitbox; r4 bytes are +4 region, +5 hit spark, +6 target, +7 self type
+0x08094BAE	BR4J	fn	SpawnDimmingHitbox	r0=col, r1=row, r2=elem, r3=z, r4=packed, r6=dmg, r7=mod_status	verified	docs/exe45/notes/operation-chips.md	Calls SpawnHitbox (0x08094B72) and ORs header flag 0x10 so the hitbox runs while dimmed
 0x0809892C	BR4J	fn	AquaShotAttack	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Arcing shot and two-panel burst.
 0x08098AC8	BR4J	fn	SpawnAquaShot	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 23 with element 2 at height 12.
 0x080999EE	BR4J	fn	SpawnThunderBall	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 2A one panel forward.
@@ -493,6 +496,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AA330	BR4J	fn	InitPlantManVine	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack B5, solid panel check and 10-4F with status 10
 0x080AA628	BR4J	table	BattleEffectSpriteRows	u8[][4]	verified	docs/exe45/notes/navi-weapon-actions.md	Category, index, animation and palette for 080AA818.
 0x080AB010	BR4J	fn	AttackAlloc0	-	verified	docs/exe45/notes/chip-use.md	Type 3 actor. Stores the damage word at +0x2C and the packed chip word at +0x30
+0x080AB034	BR4J	table	gHitSparkTable	13x4B	verified	docs/exe45/notes/operation-chips.md	Hit spark table (cat, idx, anim, pal): row 5 is 14-04 anim 0 pal 0 (10 steps), row 7 is 14-01 anim 0 pal 0 (26 steps)
+0x080AB0E4	BR4J	fn	SpawnHitSpark	r1=x, r2=y, r3=z, r4=spark_id	verified	docs/exe45/notes/operation-chips.md	Spawns effect type 4 (hit spark) from gHitSparkTable (0x080AB034) at (r1, r2, r3)
 0x080AB100	BR4J	fn	ChargeGlowEffect	r5=effect	verified	docs/exe45/notes/charge-glow.md	Effect 5 phase dispatch, uses 14-08 for source 2
 0x080AB176	BR4J	fn	UpdateChargeGlow	r5=effect	verified	docs/exe45/notes/charge-glow.md	Follow the owner, play 0x72 on animation 2 and unlink on source loss
 0x080AB220	BR4J	table	gChargeGlowOffsets	23 x (i8,i8)	verified	docs/exe45/notes/charge-glow.md	Horizontal and vertical offsets in pixels indexed by navi number

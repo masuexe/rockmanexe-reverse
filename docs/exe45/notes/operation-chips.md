@@ -68,6 +68,13 @@ and indexes `0x08024970`. The handlers below test the matching halfword.
 Final Gun uses `0x080249B6(0x182, 50, 0)`. Its controller calls `0x08091266`
 at `0x080B3F0C`. The actor starts with 12 shots at `0x080911A0`. Each shot uses
 animation 0x12. At timer 1 it plays sound 0x6A, looks up the opposing navi again,
-calls `0x08094BAE` on that panel with r4 = 0x06050501 and r7 = 3, and attaches
-the muzzle flash. After five ticks `0x08091224` counts down from 8 through zero
-before decrementing the shot count.
+calls `0x08094BAE` (`SpawnDimmingHitbox`) on that panel with `r3 = 0x00100000`
+(Z = 16 px), `r4 = 0x06050501` (region `0x01`, hit spark `0x05`, target `0x05`,
+self type `0x06`), and `r7 = 3`, and attaches the muzzle flash (`SpawnWeaponAttachment`
+with `r4 = 0x010010 | (navi_index << 8)`: row `0x10` of `0x0809486C` = sprite `0C-06`,
+palette 0, lift 0, animation = `NaviStats +0x23`, while-dimmed bit = 1). In the hit
+spark table `gHitSparkTable` (`0x080AB034`, 13 × 4-byte rows of category/index/anim/palette),
+row `0x05` is `14-04` anim 0 palette 0 (10 steps, the charged-shot pink flash), whereas
+row `0x07` is `14-01` anim 0 palette 0 (26 steps, cannon impact). After five ticks
+`0x08091224` clears the attachment link (`[r5+0x64] = 0`) and counts down from 8
+through zero before decrementing the shot count.
