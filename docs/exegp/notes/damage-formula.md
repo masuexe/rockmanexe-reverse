@@ -29,9 +29,10 @@ The 11 filled entries of the battle Program Deck give these AP values:
 
 - 8 of the 10 opponent-damage amounts equal an AP value of the player's deck:
   90 (id 30 or 31), 60 (id 6 or 68), 120 (id 85), 30 (id 4, 36 or 9).
-- The 50 appears twice and equals no deck AP. At press 100 the screen reads
-  「ロックマンの チャージショット！」 and the right HP 400 -> 350 (50): it is a
-  charge shot, not a deck chip. The 50 = 30 + 20 sum guess is dropped.
+- The right-side 50 appears twice (press 100, 229): both screens read
+  「ロックマンの チャージショット！」 -> a charge shot, not a deck chip.
+- The player-side 50 (press 180) screen reads 「ノーマルナビは ヴィガンを発射した！」
+  -> the enemy attack, not a player deck chip.
 - A screen message at a 60-damage event reads 「3回ヒット！ ノーマルナビに 60の
   ダメージ」: 60 = 3 x AP 20 (id 52 トリプルニードル). This supports AP x hits.
 - The player-damage amounts (30, 30, 30, 50, 30, 10) all equal an AP of a
