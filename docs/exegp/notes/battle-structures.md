@@ -109,15 +109,6 @@ supports slots 1 to 9 as the nine main cells and 10 and 11 as the two slot-in
 places (notes/program-deck.md section 9). It is one deck only; the 3x3 geometry
 itself is not read.
 
-## 5. What this does not give
-
-- **What the sub-counters mean.** The +2 and +3 change in a way that follows the
-  action flow; they are not named.
-- **The damage formula.** Only two samples exist (10 and 30); no formula is read.
-- **The exact turn boundary.** A turn start looks like 03000201 but the boundary
-  is not confirmed.
-- **Winner and loser conditions.** Only the enemy-at-0 path is observed.
-
 ## 5. The chip effect dispatch byte
 
 The chip effect dispatcher (notes/chip-effects.md) reads the byte at
@@ -125,3 +116,12 @@ The chip effect dispatcher (notes/chip-effects.md) reads the byte at
 start and 0xFE for 284 of 320 press samples; per-frame sampling over 9600 frames
 sees only 0xFE (8527) and 0xFF (1073), no other value. So the effect dispatcher
 is not reached with a real id in this battle.
+
+## 6. What this does not give
+
+- **What the sub-counters mean.** The +2 and +3 change in a way that follows the
+  action flow; they are not named.
+- **The damage formula.** The damage numbers match the chip AP; no code formula is
+  read (notes/damage-formula.md).
+- **The turn order.** Not read (notes/turn-resolution.md).
+- **Winner and loser conditions.** Only the enemy-at-0 path is observed.
