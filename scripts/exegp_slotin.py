@@ -27,6 +27,7 @@ def check():
     assert all(x not in HITS for x in MISSES)
     said.append("L at 0,1,3,5,10 and 112..140 did not change the HP trace.")
     assert SLOTIN_STATE_WORD == "03000502" and BASE_STATE_WORD == "03000301"
+    said.append("After the entry the screen reads ロックマンの ショットガンが プログラムデッキを攻撃！ and ノーマルナビは ショットガンを発射した！.")
     said.append("After L at press 20 and 8 A presses the stage word is 03000502 "
                 "(elsewhere 03000301).")
     return said
@@ -63,7 +64,14 @@ CHUNKS = [
     "press 11 16 21 26 31 41 46 51 56. It did not at 0 1 3 5 10 112 118 121 130 140.",
     "So the input windows are short and irregular.",
     "",
-    "## 4. What this does not give",
+    "## 4. After the entry: the message sequence",
+    "",
+    "After the L press at press 20 (then A presses): the screen first reads",
+    "「ロックマンの ショットガンが プログラムデッキを攻撃！」. Then 「ノーマルナビの",
+    "アクション！」 and 「ノーマルナビは ショットガンを発射した！」 follow. The left HP",
+    "then falls 500 -> 470 (a 30 damage) at the 10th A press.",
+    "",
+    "## 5. What this does not give",
     "",
     "- **The window rule.** The times are measured only; the code that defines them",
     "  is not read.",
