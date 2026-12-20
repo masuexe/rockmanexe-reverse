@@ -160,6 +160,8 @@ Target ROM:
      from one snapshot; only input timing varies it
    - [notes/chip-usage.md](notes/chip-usage.md) — Round 3: only 3 of the 11 deck chips fire in the
      round-2 fight (AP-zeroing test)
+   - [notes/sp-tie-slotin.md](notes/sp-tie-slotin.md) — Round 3: an SP tie keeps the order; an L
+     slot-in changes the event list
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -236,6 +238,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_hitrate_text.py` for notes/hitrate-text.md,
 `python3 scripts/exegp_battle_determinism.py` for notes/battle-determinism.md,
 `python3 scripts/exegp_chip_usage.py` for notes/chip-usage.md,
+`python3 scripts/exegp_sp_tie_slotin.py` for notes/sp-tie-slotin.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
