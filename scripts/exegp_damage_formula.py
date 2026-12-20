@@ -98,6 +98,8 @@ CHUNKS = [
     "",
     "- 8 of the 10 opponent-damage amounts equal an AP value of the player's deck:",
     "  90 (id 30 or 31), 60 (id 6 or 68), 120 (id 85), 30 (id 4, 36 or 9).",
+    "- The one heal (press 59, right HP 410 -> 460) screen reads 「ノーマルナビが",
+    "  リカバリー50を つかった！」 (+50 icon): a Recovery 50 chip.",
     "- The right-side 50 appears twice (press 100, 229): both screens read",
     "  「ロックマンの チャージショット！」 -> a charge shot, not a deck chip.",
     "- The player-side 50 (press 180) screen reads 「ノーマルナビは ヴィガンを発射した！」",
