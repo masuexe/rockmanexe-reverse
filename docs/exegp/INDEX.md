@@ -164,6 +164,7 @@ Target ROM:
      slot-in changes the event list
    - [notes/effect-classes.md](notes/effect-classes.md) — Round 3: seven behaviour classes read from
      the 249 description lines (text only)
+   - [notes/chip4-linear.md](notes/chip4-linear.md) — Round 3: chip 4 deals AP x 1, linear to AP 300
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -242,6 +243,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_chip_usage.py` for notes/chip-usage.md,
 `python3 scripts/exegp_sp_tie_slotin.py` for notes/sp-tie-slotin.md,
 `python3 scripts/exegp_effect_classes.py` for notes/effect-classes.md,
+`python3 scripts/exegp_chip4_linear.py` for notes/chip4-linear.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
