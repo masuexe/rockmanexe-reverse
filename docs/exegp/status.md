@@ -80,6 +80,10 @@ with the chip AP field (6 of 8 match); the formula is still open.
 Done: [notes/battle-rng.md](notes/battle-rng.md) records the battle random halfword
 0x02004828 (49 changes in the 283-press run; a write of it does not change the HP trace).
 
+Done: [notes/slot-in.md](notes/slot-in.md) records a first pass at the Slot-In entry:
+an L press sets the スロットインエントリー text and changes the HP trace in short,
+non-continuous windows.
+
 Open: the turn order, the three path choices, the slot-in window, the damage formula,
 the element table, the status list and the link packet format.
 
