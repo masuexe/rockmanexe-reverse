@@ -124,10 +124,17 @@ CHUNKS = [
     "- **The 0x22 offset candidates.** A full-ROM Thumb disasm finds 620 lines with",
     "  #0x22 (21 with #0xB2); 11 strh and 8 ldrh use a #0x22 offset in code (e.g.",
     "  0x08005C88, 0x080338A8, 0x08034478). None is tied to the HP yet.",
-    "- **A breakpoint plan.** libmgba exports ARMDebuggerSetSoftwareBreakpoint and",
-    "  ARMCLIDebuggerCreate; no source header is installed to confirm the call",
-    "  arguments. A first probe of mDebuggerCreate (types 0 to 3) crashed the",
-    "  subprocess, so the API needs more setup before a breakpoint can be tried.",
+    "- **A breakpoint plan.** The mGBA headers are on this machine (an installed",
+    "  mgba-dev tree), so the signatures are known:",
+    "  mDebuggerCreate(enum mDebuggerType, struct mCore*) returns a debugger;",
+    "  DEBUGGER_CUSTOM = 1, DEBUGGER_CLI = 2, DEBUGGER_GDB = 3; the breakpoint call is",
+    "  ARMDebuggerSetSoftwareBreakpoint(struct mDebuggerPlatform*, uint32_t address,",
+    "  enum ExecutionMode).",
+    "  A one-argument mDebuggerCreate probe crashed (wrong arity). With the two-arg",
+    "  signature, type 0 and 1 return NULL, and types 2 and 3 return a debugger",
+    "  pointer, but mDebuggerAttach then crashed the subprocess. The GBA attach path",
+    "  is GBAAttachDebugger(struct GBA*, struct mDebugger*), which needs the internal",
+    "  GBA struct, so a breakpoint run needs that path. Not tried yet.",
 ]
 
 
