@@ -120,6 +120,7 @@ Target ROM:
      frames no change) and the message text is typed out
    - [notes/effect-dispatch.md](notes/effect-dispatch.md) — The chip effect dispatch byte 0x0200B9C2
      stays 0xFE/0xFF in a whole battle (the dispatcher is not reached)
+   - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
    - [notes/damage-and-status.md](notes/damage-and-status.md) — The core battle record's timer at `+0xA2`
@@ -174,6 +175,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_battle_hud.py` for notes/battle-hud.md,
 `python3 scripts/exegp_battle_animation.py` for notes/battle-animation.md,
 `python3 scripts/exegp_effect_dispatch.py` for notes/effect-dispatch.md,
+`python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
 `python3 scripts/exegp_link.py` for notes/link-battle.md,
