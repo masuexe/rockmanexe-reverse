@@ -1,7 +1,7 @@
 # EXEGP (A89J): round-2 acceptance summary
 
 This page answers the 11 acceptance questions for the round-2 EXEGP study. The
-detail for each point is in the linked notes. Counts were true at commit e0fb555.
+detail for each point is in the linked notes. Counts are current at commit d6eeca8.
 
 ## 1. First-round leftovers that this round closed
 
@@ -61,12 +61,12 @@ detail for each point is in the linked notes. Counts were true at commit e0fb555
 ## 9. Check script count and result
 
 - `python3 scripts/verify_kb.py`: 9 symbol tables (3626 rows), all INDEX and README
-  links, 342 tracked files clean.
-- 71 `scripts/exegp_*.py --check` scripts, 380 assertions, all pass at e0fb555.
+  links, 347 tracked files clean.
+- 73 `scripts/exegp_*.py --check` scripts, 385 assertions, all pass at d6eeca8.
 
 ## 10. Round-2 commit hashes
 
-- 37 commits from e362f85 (the libmgba harness) to e0fb555; see `git log
+- 42 commits from e362f85 (the libmgba harness) to d6eeca8; see `git log
   --oneline e362f85~1..HEAD`.
 
 ## 11. Open questions and next steps
@@ -77,4 +77,3 @@ detail for each point is in the linked notes. Counts were true at commit e0fb555
 - The element table, the status list, the chip durability rule, the navi abilities.
 - The Slot-In rule and the natural 469C=5 to 4 trigger (0x0803FDF0).
 - The battle-logic random source; the link packet format (P7).
-
