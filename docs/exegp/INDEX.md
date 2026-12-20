@@ -108,6 +108,8 @@ Target ROM:
      observed turn boundary (state word 03000201) with the HP events of each turn
    - [notes/damage-formula.md](notes/damage-formula.md) — The damage numbers against the chip AP
      field (+0x04): 6 of 8 match a deck AP
+   - [notes/battle-rng.md](notes/battle-rng.md) — The battle random halfword 0x02004828: 0 before
+     the battle, 0x79C1 at the start, 49 changes in the 283-press run
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
    - [notes/damage-and-status.md](notes/damage-and-status.md) — The core battle record's timer at `+0xA2`
@@ -156,6 +158,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_battle_struct.py` for notes/battle-structures.md,
 `python3 scripts/exegp_turn.py` for notes/turn-resolution.md,
 `python3 scripts/exegp_damage_formula.py` for notes/damage-formula.md,
+`python3 scripts/exegp_battle_rng.py` for notes/battle-rng.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
 `python3 scripts/exegp_link.py` for notes/link-battle.md,

@@ -76,6 +76,9 @@ Done: [notes/turn-resolution.md](notes/turn-resolution.md) records the turn coun
 Done: [notes/damage-formula.md](notes/damage-formula.md) compares the damage numbers
 with the chip AP field (6 of 8 match); the formula is still open.
 
+Done: [notes/battle-rng.md](notes/battle-rng.md) records the battle random halfword
+0x02004828 (49 changes in the 283-press run; a write of it does not change the HP trace).
+
 Open: the turn order, the three path choices, the slot-in window, the damage formula,
 the element table, the status list and the link packet format.
 
