@@ -6,7 +6,8 @@ claim of completeness.
 ## M2.0 Dynamic validation
 
 Done: [notes/battle-flow.md](notes/battle-flow.md) records the screens on the save ->
-battle intro route and the state 17 sub-sub index.
+battle intro route, the state 17 sub-sub index, and the forced step that reaches the
+battle start screen (HP 500, TURN 1).
 
 Done: [notes/dynamic-validation.md](notes/dynamic-validation.md) records the libmgba
 ctypes harness (`scripts/exegp_dyn.py`): one frame per call, a per frame button
@@ -14,9 +15,9 @@ mask, a 397312 byte state save and restore, RAM reads and a screen capture. It
 records the route from the save to the battle intro screen and corrects the
 state 12 claim.
 
-Open: the turn loop itself is not entered yet.
-
-## M2.1 Tooling and the ROM map
+Done: the battle start is reached (battle-flow.md section 4). Open: the natural
+trigger for the 469C = 5 to 4 step (0x0803FDF0) is not read, and the turn loop is not
+read.
 
 Done:
 
