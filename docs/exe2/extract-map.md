@@ -264,8 +264,10 @@ Notation: `[addr] = target` means the ROM stores a 32-bit pointer literal at `ad
 - **Animation Jump Table & Scroll Callbacks**:
   - `BgAnimJumpTable`: `[0x080053EC] = 0x080053F0` (`AE2E`) / `[0x080053E8] = 0x080053EC` (`AE2J`), 33 Thumb function pointers (`0..=32`) that install `GfxAnim` descriptors via `0x08001A70` (`cmd == 0` palette animations pass `param1 = 8` **32-bit words** per palette) and assign scroll callbacks from `0x0800191C` (`+0x00` `{0,0}`, `+0x04` `{-8,-4}`, `+0x20` `{0,-4}`, `+0x34` `{0,4}`, `+0x48` `{8,0}`, `+0x5C` `{-8,0}`, `+0x70` `{-80,0}`, `+0x88` `{0,0}`).
 - **NetBattle (PvP Link Battle) Background Selection (`0x0802BA1E` US / `0x0802B89A` JP)**:
-  - **8 Stage BG IDs** (`0x0802B78C` US / `0x0802B608` JP): **`[0, 1, 2, 3, 5, 8, 21, 24]`**.
+  - **8 Stage BG IDs** (`0x0802B78C` US / `0x0802B608` JP): **`[0, 1, 2, 3, 5, 8, 21, 24]`** (Den Area, Gas Comp, Bomb Comp, Mother Comp, Castle Comp, Airplane Comp, Yumland Area, Netopia Area).
   - **8 Stage Weights** (`0x0802B794` US / `0x0802B610` JP): **`[32, 32, 32, 32, 32, 32, 32, 32]`** (uniform `32/256 = 1/8` probability each).
+- **Map-to-Battle-BG Table (`AE2E` `0x08004458`, 16 bytes/cyberworld group `0x80..=0x94`; map name index table `0x08024C2C`, text archive `0x087D0058`)**:
+  - `0` Den Area 1–3, `1` Gas Comp 1–2, `2` Bomb Comp 1–4, `3` Mother Comp 1–2, `4` Mother Comp 3–5, `5` Castle Comp 1, `6` Castle Comp 2–3, `7` Castle Comp 4–5, `8` Air Comp 1–5, `9` Lan's PC, `10` Mayl's PC, `11` Dex's PC, `12` Yai's PC, `13` Ribitta's Van, `14` Raoul's Radio, `15` Million's Bag, `16` Generic Comps (`0x8C`), `17` The Square / Den Square, `18` Koto Area / UnderKoto, `19` KotoSquare1, `20` KotoSquare2, `21` Yumland 1–2, `22` YumSquare, `23` TreasureRoom, `24` Netopia 1–3, `25` NetSquare, `26` Undernet 1–7, `27` Apart Comp 1–4, `28` Gospel Server 1–2, `29` Gospel HQ, `30` UnderSquare, `31` WWW Area 1–3, `32` Gospel Core (boss).
 
 ---
 

@@ -248,6 +248,8 @@ All 17 field payloads, the palettes used by these blocks and the map entries agr
   - `+0x04` (`u32`): `pal_ptr` -> `0x120` B (`9 × 32` B) BGR555 palette data -> `0x02006CD0`.
   - `+0x08` (`u32`): `map_desc_ptr` -> `12`-byte header (`+0x00 u8 w=46`, `+0x01 u8 h=36`, `0x0000`, `u32 lz_src_off`, `u32 map_size=0x19F0`) + BIOS LZ77 (`0x10` header, `0x0D00` / `0x19F0` tilemap) -> EWRAM `0x02011000`, rendered in `32x32` wrapping chunks by `0x080112FC..0x080113E0`.
 - **`BgAnimJumpTable`**: `0x08005320` (`AREE`) / `0x08005310` (`AREJ`) — **`17` Thumb callbacks** (`bg_id 0..16`), driving BG scroll velocity/sine offsets (`0x08001D20`) and palette-rotation tasks (`0x08001BB8` with `0x03006929` for stages `2, 5`, etc.).
+- **Map-to-Battle-BG Table (`AREE` `0x0800468C`, 16 bytes/cyberworld group `0x80..=0x90`)**:
+  - `0` (`0x80`, `0x86`, `0x87`, `0x8D..0x8F`): Oven Comp / generic comp; `1` (`0x81`): School Comp; `2` (`0x82`): Waterworks Comp; `3` (`0x83`): Traffic Light Comp; `4` (`0x84`): Power Plant Comp; `5` (`0x85:5`): WWW Comp; `6` (`0x90`): Internet 1–16; `7` (`0x8C`): Small Comps; `8` (`0x88:0`): Lan's PC; `9` (`0x88:1`): Mayl's PC; `10` (`0x88:2`): Yai's PC; `11` (`0x88:3`): Sal's Comp; `12` (`0x89:0`): Govt Complex Comp; `13` (`0x89:1`): Restaurant Comp; `14` (`0x8A:0`): Antique Comp; `15` (`0x8B:0`): Fish Stand Comp; `16`: Rocket Comp / Life Virus (script/boss).
 
 ---
 
