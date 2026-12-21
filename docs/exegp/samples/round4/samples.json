@@ -95,6 +95,11 @@
    "files": {
     "trace": "trace_natural.json"
    },
+   "input": {
+    "route": "exegp_dyn.replay -> 18 x (A 1,30) -> B,A,A -> wait 841 -> battle start",
+    "press_unit": "hold 1 frame + 30 blank",
+    "battle_presses": 310
+   },
    "turn": 1,
    "next_turn_press": 122,
    "repeats": 2,
@@ -286,6 +291,10 @@
     "to": 6
    },
    "turn": 1,
+   "input": {
+    "press_unit": "hold 1 frame + 30 blank",
+    "battle_presses": 310
+   },
    "hp_events": [
     {
      "press": 12,
@@ -431,6 +440,10 @@
     "to": 0
    },
    "turn": 1,
+   "input": {
+    "press_unit": "hold 1 frame + 30 blank",
+    "battle_presses": 310
+   },
    "hp_events": [
     {
      "press": 12,
@@ -580,6 +593,10 @@
     "to": 255
    },
    "turn": 1,
+   "input": {
+    "press_unit": "hold 1 frame + 30 blank",
+    "battle_presses": 310
+   },
    "hp_events": [
     {
      "press": 12,
