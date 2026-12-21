@@ -122,6 +122,11 @@ the linked note. Counts are current at round 178: 198 notes, 204 check scripts,
   side (max-hp-search), the same candidates on the heal side (ceiling-probe), and the
   navi HP field, which reads 500 (navi-hp-ceiling).
 - The heal rule for chips 117 and 118 (text suggests it; only 119 was tested).
+- The meaning of the w6 word and the +0x0A word. Their bits act, but the meaning is not
+  read (w6-word, w10-word).
+- The meaning of the navi HP field: it selects timing bands and HP 0 still hits
+  (navi-hp-band).
+- Why the SP edges are per record (49, 131, 160). The source is not read.
 
 ## Added after round 74
 
