@@ -16,11 +16,12 @@ original value plus one, and 255.
 ## 2. What this shows
 
 - **Rows 0 and 4 have no edge near their value and none up to 255.**
-- **Row 13 has an upper edge between 131 and 255.** Earlier work put its edge at 160.
+- **Row 13 has an upper edge at 160.** A bisect with the same raised HP confirms it:
+  159 matches and 160 does not. This agrees with notes/heal-band.md.
 - So an edge is per row: some rows have one, some do not show one in this range.
 - SP 0 is outside every band, so it always changes the fight.
 
 ## 3. What this does not give
 
-- **The exact edge of row 13.** Only 131 and 255 bound it here; earlier work measured 160.
+- **The code behind the 160 edge.** Not read.
 - **Why rows 0 and 4 show no edge.** Not read.
