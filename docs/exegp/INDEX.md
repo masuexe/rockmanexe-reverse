@@ -407,6 +407,8 @@ Target ROM:
    - [notes/round5-turn2-ap.md](notes/round5-turn2-ap.md) — Single-record damage tests for seven turn-2 hits, including record 21 outside the selected list.
    - [notes/round5-p1-leftover-events.md](notes/round5-p1-leftover-events.md) — Round 5: press 230
      is the chip 200 AP attack; press 101 is not (separate)
+   - [notes/round6-record21-slotin.md](notes/round6-record21-slotin.md) — Round 6: record 21 is an
+     opponent Slot-In MiniBomb inserted at press 256 (R スロットインエントリー!!)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
