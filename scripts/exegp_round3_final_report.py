@@ -76,6 +76,7 @@ CHUNKS += [
     "Every change is a docs(exegp) commit pushed to origin main. The check runs are:",
     "`python3 scripts/verify_kb.py` (clean) and every `scripts/exegp_*.py --check` (all",
     "assertions held). See OVERVIEW.md for the current totals.",
+    "At the time of writing the repository log holds more than 500 docs(exegp) commits.",
 ]
 
 
