@@ -65,3 +65,39 @@ halfword offsets by the low byte. All 286 selectable chips and 30
 Program Advances have the prologue FC 06 E7 02 F0 00 00. E8 separates
 lines and E4 selects the next glyph page. The corresponding name
 archives at 0x08765190 and 0x08765B18 omit the prologue.
+
+## Further action checks (BR4J, 2026-12-21)
+
+* Magnum attack 0x50 at 0x0809EFEC loads the user's body through
+  0x0800C318 at 0x0809F024 and hides the user at 0x0809F070. Unlike
+  HolyDream, it never calls 0x0800C192. The sight uses +0x60 as a
+  column counter at 0x0809F1FC. The user returns at 0x0809F1DC.
+* Slasher has bit 7 of record byte +0x16 set. The controller goes
+  directly to the hand read. The action tests for an intruder at
+  0x080B69CA before consulting any key. Only its wait phase at
+  0x080B69E4 tests bit 0 of AIData +0x1C and exits on release.
+  [Controller 3 still updates that pad](controller3-battle.md).
+* Final Gun arms [charge source 2](charge-glow.md) at 0x08027EBE.
+  The mode preempts the shoulder stance pulse at 0x08024FF4.
+  There is no additional red pulse in the body shader calls at
+  0x08014694 through 0x080146AC.
+* TimeBomb attack 0x4B plays 0xB0 at 0x0809E678, 0xE3 at 0x0809E7BC
+  and 0x0809E7E0, 0xE4 at 0x0809E804, and 0xBC at 0x0809E868.
+  The countdown intervals after the three cues are 60, 60 and 30
+  ticks. Removal at 0x0809E8A2 plays 0x70 only with zero HP.
+* GigaCannon's body afterimage at 0x080B4FD0 uses the actual Navi
+  and form via 0x0800C318. The arm uses the Navi index. The third
+  afterimage at 0x080B5034 looks up only the form table 0x0801979C.
+* The SuperSpread shooter at 0x080B6694 uses attachment row 0x1C
+  (0C-2A, no lift), animation twice the Navi index, then one higher.
+  0x080B66E2 passes the panel ahead to the wave. 0x0809C316 subtracts
+  one side step before placing it, so it first appears at the user.
+
+### Summon and projectile coordinates
+
+| Object | Placement or animation |
+|---|---|
+| Roll | At 0x08085D68 she vanishes in animation 4. At 0x08085E80 she starts animation 10. The whip uses a separate attachment at 0x08085EB0 (row 7, 0C-0F, animation 0, steps during the freeze). At 0x08085F4E the body returns to animation 0. |
+| BurnerMan | 0x08083638 spawns both pillars two columns forward and one row above and below. 0x0809C112 adds the signed 16.16 offsets at 0x0809C12C to x, +8.5 above and −8.5 below, independent of side. |
+| ShadeMan | 0x0808018A centers the body. The crush at 0x0809B0EC subtracts 12 from y and 8 from x, independent of side. |
+| HolyDream | 0x080A4686 adds 40 times the side sign to x. 0x080A4696 reads the 23 height bytes at 0x080A46D8. Every entry adds 20 to z, including Forte. |
