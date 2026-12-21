@@ -24,6 +24,17 @@ where notes/hit-multiplier.md measured a x 3 damage for one chip.
 | terrain | 14 | - | changes the field |
 | trap | 8 | - | sets a trap |
 
+## 2b. Which classes a fight can test
+
+| Class | Testable in this fight | Why |
+|---|---|---|
+| navi attack | yes | the navi HP field is in the trace |
+| multi hit | yes | the settle shows in one frame (multihit.md) |
+| heal | yes | the right HP rises (heal-ap.md) |
+| extra attack | no | it targets back-row chips, which have no HP field in the trace
+  (extra-attack.md) |
+| the rest | no | no chip of that class fires in this fight |
+
 ## 3. What this gives
 
 - A worked index for choosing experiment chips: the heal class (13 chips) and
