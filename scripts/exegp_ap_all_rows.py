@@ -37,7 +37,7 @@ CHUNKS = [
     "- **AP 0 also changes rows 11, 12 and 14.** notes/row-classes.md had classed only 0, 1,",
     "  2, 4 and 13 as damage rows from the AP test.",
     "- The change on the state rows need not be an amount; this sweep only says the list",
-    "  differs.",
+    "  differs. On row 11 AP 0 removes one 0 event and leaves every amount as before.",
     "- Row 10 is the opponent HP word; its address is not a chip row.",
     "",
     "## 3. What this does not give",
