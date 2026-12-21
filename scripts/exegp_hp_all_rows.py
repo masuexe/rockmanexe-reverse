@@ -52,6 +52,7 @@ CHUNKS = [
     "  -20 values.",
     "- Rows 12 and 14 differ: HP 0 only drops zero events (3 and 2). Their other amounts",
     "  match the baseline. Row 11 is the only state row where HP 0 changes amounts.",
+    "- Row 11 HP is banded: 30-39, 5-20, 1 and 0 are four bands (notes/state-row-11-hp-band.md).",
     "",
     "## 3. What this does not give",
     "",
