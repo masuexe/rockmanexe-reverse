@@ -67,6 +67,8 @@ CHUNKS = [
     "  eight slots do not fire. That is a deck fact.",
     "- **Does not stand**: that the fight walked slots 1 to 3 to 6. The fight does not",
     "  read either list, so the route is not observable this way.",
+    "- **Stands**: a missing row is not replaced. Zeroing any one damage row removes exactly",
+    "  one event, so the fight does not re-plan around it (notes/row-independence.md).",
     "- **unknown**: where the fight gets its chip sequence.",
     "",
     "## 5. Why the earlier rounds also saw this"
