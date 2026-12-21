@@ -213,6 +213,7 @@ Target ROM:
      back-row chips, not this HP trace
    - [notes/ap-quantize-predict.md](notes/ap-quantize-predict.md) — Round 3: a blind prediction test
      of the damage formula (8 of 8)
+   - [notes/route-map.md](notes/route-map.md) — Round 3: the fight route is slot 1 → 3 → 6
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -319,6 +320,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_multihit.py` for notes/multihit.md,
 `python3 scripts/exegp_followup.py` for notes/followup-damage.md,
 `python3 scripts/exegp_ap_predict.py` for notes/ap-quantize-predict.md,
+`python3 scripts/exegp_route_map.py` for notes/route-map.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
