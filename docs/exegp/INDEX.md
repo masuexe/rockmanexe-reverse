@@ -202,6 +202,8 @@ Target ROM:
      chip; the HP field is not read
    - [notes/blank-slot.md](notes/blank-slot.md) — Round 3: blanking the no-data chip record changes
      nothing (negative; the empty-slot rule stays open)
+   - [notes/ap-quantize.md](notes/ap-quantize.md) — Round 3: AP is rounded down to a multiple of 10
+     before the multiplier; this answers the 300 step
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -302,6 +304,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_no_miss.py` for notes/no-miss.md,
 `python3 scripts/exegp_dead_chip.py` for notes/dead-chip.md,
 `python3 scripts/exegp_blank_slot.py` for notes/blank-slot.md,
+`python3 scripts/exegp_ap_quantize.py` for notes/ap-quantize.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,

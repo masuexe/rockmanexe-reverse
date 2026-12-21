@@ -26,6 +26,8 @@ AP x 3 would give 318 at AP 106 and 327 at AP 109, but the measured amount is
 100. Either a second limit sits at 300, or the multiplier changes near the cap.
 This is recorded as an open point, not explained away.
 
+- Solved later: notes/ap-quantize.md shows the amount is min(30 * floor(AP/10), 320).
+
 ## 4. What this does not give
 
 - **Why 300 appears.** Not read.
