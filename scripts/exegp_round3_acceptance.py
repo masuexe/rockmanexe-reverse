@@ -159,6 +159,7 @@ CHUNKS = [
     "  side (max-hp-search), the same candidates on the heal side (ceiling-probe), and the",
     "  navi HP field, which reads 500 (navi-hp-ceiling).",
     "- The heal rule for chips 117 and 118 (text suggests it; only 119 was tested).",
+    "- Guard and break: no chip of those classes fires in this fight, so untested.",
     "- The meaning of the w6 word and the +0x0A word. Their bits act, but the meaning is not",
     "  read (w6-word, w10-word).",
     "- The meaning of the navi HP field: it selects timing bands and HP 0 still hits",
