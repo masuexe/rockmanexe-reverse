@@ -24,6 +24,9 @@ amount and SP for its timing, and a state row shows only its SP.
   reads SP.
 - This is consistent with notes/sp-bands.md: SP picks when a row acts, and the four
   bands are measured.
+- **After the 16-row sweeps the state rows also change at HP 0, AP 0 and w6 0**
+  (notes/field-response-map.md). The sentence about SP means only that the AP write
+  changes no amount.
 
 ## 3. What this does not give
 
