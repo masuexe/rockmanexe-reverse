@@ -56,6 +56,8 @@ CHUNKS = [
     "- At very high AP the fight ends sooner (10 events instead of 17), because the",
     "  capped hit already takes the opponent to 0.",
     "",
+    "CORRECTED: notes/hp-bound.md shows 320 is the HP before the hit, not a cap.",
+    "",
     "## 3. What this does not give",
     "",
     "- **Whether 320 is global.** Later swept: it is not. See notes/cap-per-chip.md,"

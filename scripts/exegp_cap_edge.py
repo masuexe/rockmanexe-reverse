@@ -63,6 +63,7 @@ CHUNKS = [
     "This is recorded as an open point, not explained away.",
     "",
     "- Solved later: notes/ap-quantize.md shows the amount is min(30 * floor(AP/10), 320).",
+    "- Also: notes/hp-bound.md shows the 320 is the HP before the hit, not a cap.",
     "",
     "## 4. What this does not give",
     "",
