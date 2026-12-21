@@ -365,6 +365,8 @@ Target ROM:
    - [notes/w6-rows.md](notes/w6-rows.md) — Round 3: the w6 word is live on four of five damage rows
    - [notes/w10-all-rows.md](notes/w10-all-rows.md) — Round 3: the +0x0A word also matters on rows 9,
      10 and 11
+   - [notes/w6-all-rows.md](notes/w6-all-rows.md) — Round 3: the w6 word also matters on rows 11, 12
+     and 14
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -561,6 +563,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_navi_hp_band.py` for notes/navi-hp-band.md,
 `python3 scripts/exegp_w6_rows.py` for notes/w6-rows.md,
 `python3 scripts/exegp_w10_all_rows.py` for notes/w10-all-rows.md,
+`python3 scripts/exegp_w6_all_rows.py` for notes/w6-all-rows.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
