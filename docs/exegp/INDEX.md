@@ -311,6 +311,8 @@ Target ROM:
      opponent HP
    - [notes/ram-reload.md](notes/ram-reload.md) — Round 3: the RAM rows reload from the ROM record at a
      turn start
+   - [notes/rewrite-per-turn.md](notes/rewrite-per-turn.md) — Round 3: rewriting before each turn reaches
+     the turn 2 event
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -471,6 +473,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_sp_edges_more.py` for notes/sp-edges-more.md,
 `python3 scripts/exegp_edge_vs_hp.py` for notes/edge-vs-hp.md,
 `python3 scripts/exegp_ram_reload.py` for notes/ram-reload.md,
+`python3 scripts/exegp_rewrite_per_turn.py` for notes/rewrite-per-turn.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
