@@ -17,6 +17,8 @@ The word at +6 of each row was written with three values.
 - **Row 2 does not react** to any of the three values.
 - So the word is live on at least one row, and the effect is a timing shift rather than
   an amount.
+- **Full sweep (notes/w6-rows.md): the word is live on rows 0, 1, 4 and 13; row 2 is
+  the only damage row that ignores it.**
 
 ## 2b. The bit test
 
