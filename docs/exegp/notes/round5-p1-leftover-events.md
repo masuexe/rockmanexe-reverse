@@ -25,5 +25,4 @@ not the same calculation rule. The source field of press 101 is unknown.
 ## 3. What this does not give
 
 - The press 101 source; candidate is a fixed navi signature attack.
-- The owner records of 133, 181, 219, 258 are still only candidates from the AP0
-  sweep (13, 15, 21 and an unknown).
+- The AP0 sweep left four candidate sources. [Follow-up single-record tests](round5-turn2-ap.md) confirmed records 13, 15, 11 and 21 for presses 133, 181, 219 and 258.
