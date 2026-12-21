@@ -30,6 +30,8 @@ an amount when the AP doubles. A state row does not.
 | inert | 3, 5, 6, 7, 8, 9, 15 |
 | not a chip row | 10 (the opponent HP word) |
 
+Later sweeps show the state rows also react to HP 0, AP 0, SP and w6 (notes/field-response-map.md).
+
 ## 4. What this does not give
 
 - **What rows 11, 12 and 14 store.** Not read.
