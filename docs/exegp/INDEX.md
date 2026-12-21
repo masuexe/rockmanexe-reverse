@@ -413,6 +413,8 @@ Target ROM:
      hold only 1-3-6 / 1-3-7 (t1) and 2-4-8 / 2-4-7 (t3); four candidate paths unseen
    - [notes/round6-selection-rule.md](notes/round6-selection-rule.md) — Round 6: the slot
      selection rule (0x08028F44 + generator 0x0803FDC8, state 0x020070F8, 3 bits fill the grid)
+   - [notes/round6-selection-vectors.md](notes/round6-selection-vectors.md) — Round 6: the three
+     verified state -> path test vectors and the generator call counts
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
