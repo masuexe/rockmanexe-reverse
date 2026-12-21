@@ -6,10 +6,10 @@ with t=(x+0x8D94)*5 (u32); path from three low bits: r5=3,4,5, slot=prev+(r5-2)+
 | state 0x020070F8 | bits | path | how observed |
 |---|---|---|---|
 | 0xE2EA | 0,0,0 | 1-3-6 | turn 1 real state |
+| 0x8B44 | 0,0,0 | 1-3-6 | turn 2 real state |
 | 0xCF97 | 1,0,1 | 2-4-8 | turn 3 real state |
 | 0x0000 | 1,1,0 | 2-5-8 | state written at turn 3 boundary |
 
-The turn-1 selection advances the generator from 0xE2EA to 0xB957: 8 calls (the
-player path uses the first 3). The consumers of the remaining 5 calls are not
-identified (candidate: the opponent list). At the turn-3 boundary the state moves
-0xCF97 -> 0xF9A1 in 7 calls: the first 3 give the player path.
+Each selection frame advances the generator eight times. Outputs 1–3 give
+the player path and 4–6 give the opponent path. The last two consumers are
+unknown. See [frame checks](round6-selection-rule.md#7-frame-checks).

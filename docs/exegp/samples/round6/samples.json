@@ -208,10 +208,9 @@
    "chosen_path": "1-3-6",
    "selection_state": {
     "generator_addr": "0x020070F8",
-    "state_before": "0x19BB",
+    "state_before": "0x8B44",
     "state_after": "0x8F0F",
     "bits": [
-     0,
      0,
      0,
      0,
@@ -318,6 +317,7 @@
      1,
      0,
      0,
+     1,
      1
     ],
     "player_bits": [

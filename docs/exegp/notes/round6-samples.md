@@ -17,8 +17,8 @@ The three turn selection states:
 | turn | state_before | bits | player | opponent | chosen | executed_records |
 |---:|---|---|---|---|---|---|
 | 1 | 0xE2EA | 0,0,0,0,0,1,1,1 | 0,0,0 | 0,0,1 | 1-3-6 | 0,12,2,14,5,11 |
-| 2 | 0x19BB | 0,0,0,0,1,0,1,1,1 | 0,0,0 | 1,0,1 | 1-3-6 | 13,0,2,15,5,11,21 |
-| 3 | 0xCF97 | 1,0,1,1,0,0,1 | 1,0,1 | 1,0,0 | 2-4-8 | 1,3 |
+| 2 | 0x8B44 | 0,0,0,1,0,1,1,1 | 0,0,0 | 1,0,1 | 1-3-6 | 13,0,2,15,5,11,21 |
+| 3 | 0xCF97 | 1,0,1,1,0,0,1,1 | 1,0,1 | 1,0,0 | 2-4-8 | 1,3 |
 
 executed_records includes record 21 (slot in) in turn 2; the selected list does
 not. See notes/round6-selection-rule.md, round6-record21-slotin.md.

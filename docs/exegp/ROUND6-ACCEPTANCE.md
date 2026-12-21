@@ -6,7 +6,7 @@
 2. **Opponent list:** same function, second call (0x080288B0), the next three generator bits. Records = 11 + path nodes, plus root 11.
 3. **Eight candidate paths:** the formula gives exactly them. Observed: 1-3-6, 1-3-7, 2-4-8, 2-4-7. Four unseen; probability not measured.
 4. **Predict the first turn from the deck and state:** yes given the state word 0x020070F8; read 3 bits and apply the formula (turn1 0xE2EA -> 1-3-6).
-5. **Predict later turns:** yes, same rule; turn2 0x19BB -> 1-3-6; turn3 0xCF97 -> 2-4-8.
+5. **Predict later turns:** yes, same rule; turn2 0x8B44 -> 1-3-6; turn3 0xCF97 -> 2-4-8. Read the state immediately before the selection frame for each turn. See [frame checks](notes/round6-selection-rule.md#7-frame-checks).
 6. **SP scheduling:** unknown; all three turns non-increasing in SP (model A fit), band evidence and ties unresolved.
 7. **Ties:** unknown (turn1 rec0 then rec12 at 180; turn2 rec13 then rec0 at 180).
 8. **record 21:** an opponent Slot-In MiniBomb (chip 16) inserted at press 256 (R スロットインエントリー!!). Not in the selected list.
