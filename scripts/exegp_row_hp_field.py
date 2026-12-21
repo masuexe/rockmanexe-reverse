@@ -5,9 +5,9 @@ from pathlib import Path
 
 ROW = 1
 # written HP -> events
-SWEEP = {120: 17, 60: 17, 30: 17, 10: 16, 5: 16, 2: 16, 1: 16, 0: 16}
+SWEEP = {120: 17, 60: 17, 30: 17, 20: 17, 11: 17, 10: 16, 5: 16, 2: 16, 1: 16, 0: 16}
 LOW_EDGE = 10
-HIGH_SAME = 30
+HIGH_SAME = 11
 
 
 def check():
@@ -19,10 +19,10 @@ def check():
             assert count == 17, hp
         else:
             assert count == 16, hp
-    said.append("Writing HP 30, 60 or 120 leaves the 17 events.")
+    said.append("Writing HP 11, 20, 30, 60 or 120 leaves the 17 events.")
     said.append("Writing HP 10 or less removes one event.")
-    assert LOW_EDGE == 10 and HIGH_SAME == 30
-    said.append("So the HP field acts as a survival value with an edge between 10 and 30.")
+    assert LOW_EDGE == 10 and HIGH_SAME == 11
+    said.append("So the HP field acts as a survival value with its edge between 10 and 11.")
     said.append("It does not scale the damage, which follows the AP field.")
     return said
 
@@ -41,6 +41,8 @@ CHUNKS = [
     "| 120 | 17 |",
     "| 60 | 17 |",
     "| 30 | 17 |",
+    "| 20 | 17 |",
+    "| 11 | 17 |",
     "| 10 | 16 |",
     "| 5 | 16 |",
     "| 1 | 16 |",
@@ -52,11 +54,11 @@ CHUNKS = [
     "  event disappears.",
     "- **It does not scale damage.** HP 60 and 30 give the same fight as 120, so the amount",
     "  still comes from the AP.",
-    "- The edge lies between 10 and 30.",
+    "- The edge lies between 10 and 11: HP 10 drops one event and HP 11 keeps all 17.",
     "",
     "## 3. What this does not give",
     "",
-    "- **The exact edge.** Only 10 and 30 bound it here.",
+    "- **The rule behind the edge.** Not read.",
     "- **Whether a low HP removes the row or the hit.** The event that vanishes was not named.",
 ]
 
