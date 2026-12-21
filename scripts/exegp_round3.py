@@ -24,6 +24,7 @@ MECHANISMS = [
     ("slot-in changes the order", "observed", "slot-in-order", "a press at 20 changes the amounts; a press at 10 only shifts the clock"),
     ("two live records per chip", "observed", "two-records, dual-record-scope", "chips 52 and 68 each have a ROM record and a RAM row owning different events"),
     ("a RAM write lasts per row", "observed", "ram-reload, rewrite-per-turn, turn3-write, row4-13-reload", "rows 1, 4 and 13 reload at a turn start; rows 0 and 2 keep the write"),
+    ("the chip rows end at index 20", "observed", "table-extra, table-end", "index 20 is a state row; a pointer table starts at 24"),
     ("battle determinism", "observed", "battle-determinism", "same snapshot gives the same fight"),
     ("hit-rate is text", "verified", "hitrate-text", "the letter is in the description block, not a field"),
     ("heal amount = the heal chip AP", "observed", "heal-ap, heal-raw", "AP 37 gives +37; no floor; HP ceiling 500"),
@@ -38,7 +39,7 @@ VARIANTS = 5
 
 def check():
     said = []
-    assert len(MECHANISMS) == 18
+    assert len(MECHANISMS) == 19
     said.append("The summary lists 15 mechanisms with an evidence level each.")
     levels = [m[1] for m in MECHANISMS]
     assert levels.count("verified") == 4
