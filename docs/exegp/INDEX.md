@@ -225,6 +225,7 @@ Target ROM:
      (corrected by ram-restore.md)
    - [notes/ram-restore.md](notes/ram-restore.md) — Round 3: four live rows, not one (correction)
    - [notes/ram-live-map.md](notes/ram-live-map.md) — Round 3: the full live-row map (8 live, 6 inert)
+   - [notes/row-marker.md](notes/row-marker.md) — Round 3: no byte in a row decides whether it is live
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -338,6 +339,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_ram_live.py` for notes/ram-live-chip.md,
 `python3 scripts/exegp_ram_restore.py` for notes/ram-restore.md,
 `python3 scripts/exegp_ram_map.py` for notes/ram-live-map.md,
+`python3 scripts/exegp_row_marker.py` for notes/row-marker.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
