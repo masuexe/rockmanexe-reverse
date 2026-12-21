@@ -14,6 +14,33 @@ python3 scripts/lc_text.py search --unresolved --limit 5
 
 Search is a literal, case-sensitive substring match including line breaks. Output is JSON Lines, limited to 20 matches by default. Omit the search term to list all languages for a known label and slot. Check the actual source before treating a parallel entry as a translation. In particular, Star Force often stores English separately under an `_ENG_` key. The lookup preserves those keys.
 
+## Look up a chip, card or other term
+
+[lc_terms.py](../../scripts/lc_terms.py) reads the same local index. It groups translations by version, original table and slot, so it works on an existing database without rebuilding. Results are JSON Lines. Each includes the source label and zero-based slot for use with `lc_text.py search`.
+
+```sh
+python3 scripts/lc_terms.py --game exe6 --kind pa --id 0x140
+python3 scripts/lc_terms.py --game exe3 --kind ncp --id 1
+python3 scripts/lc_terms.py --game exe5 --kind patch --id 111
+python3 scripts/lc_terms.py --kind move --field command --game exe5
+python3 scripts/lc_terms.py --game rr1 --kind card --label RR1_CHIPNAME_206
+python3 scripts/lc_terms.py --kind character "星河"
+python3 scripts/lc_terms.py --exact "Cannon" --field name
+python3 scripts/lc_terms.py --game exe1 --kind chip --id 1 --related
+```
+
+Use `--related` with one name to list exact name matches in other titles or variants. The `matched_on` array shows which languages agree after trimming outer whitespace. These are candidates for terminology review. Shared spelling alone cannot show that two items have the same effect. Use `--label` to select one bank when a number is ambiguous.
+
+| Group | How to interpret the number |
+| --- | --- |
+| EXE `chip`, `pa`, `extra` | Chip table ID, with 256 added for the second bank. PA ranges are 202–237, 272–303, 320–351 and 320–349 for EXE1, 2, 3 and 4–6 respectively. The tables include reserved and non-equippable entries. |
+| EXE `move` | Selected EXE3, 5 and 6 attack entries from chip tables. EXE5 also has a separate command list at slots 100–123, marked `field=command`. |
+| EXE `ncp`, `patch`, `effect` | Program number, modification card number or effect string slot respectively. An effect slot does not identify a card. Reader filenames give the numeric ID for `patch`, `bonus`, `gift` and `event`. Reader results are separate from the card title. |
+| Star Force `card`, `special`, `subcard`, `ability`, `character`, `weapon`, `powerup`, `map` | Numeric suffix of the original key, local to that bank. Some character strings are name fragments. Keep separate banks, English files, names and descriptions apart even when their suffixes agree. For instance RR1_CHIPNAME_206 and RR1_CHIPNAME_ENG_206 have different Japanese values. |
+| `battle`, `navi`, `item` | Original roster or item table slots. The battle tables can contain both enemies and allies. |
+
+The table selection covers 24,877 source entries and 79,319 localized strings on the tested install. The original full-text search also covers dialogue and unclassified tables. When updating addresses, compare every selected table across both variants at the same slot and language. EXE3–6 paired tables matched in this build. The shared reader data is indexed once per title.
+
 ## Coverage and evidence
 
 | Steam resources | Game filters | Nonblank rows in the tested install |
