@@ -17,8 +17,8 @@ def check():
     said.append("Both runs give the same event count on every row.")
     assert SAME[1] and SAME[4] and not SAME[13]
     said.append("On rows 1 and 4 the two runs give the same list, so a dead row equals a blank row.")
-    said.append("On row 13 the counts match but the presses differ, so blanking also clears the AP")
-    said.append("and SP fields and that changes the timing.")
+    said.append("On row 13 the counts match but the presses differ, and notes/w10-word.md shows")
+    said.append("the cause is the word at +0x0A, not the AP or the SP.")
     return said
 
 
@@ -39,8 +39,8 @@ CHUNKS = [
     "",
     "- **On rows 1 and 4 a dead row behaves like a blank row.** The HP check alone removes the",
     "  hit, so the other fields do not matter once the row is dead.",
-    "- **On row 13 the lists differ.** The counts match, but blanking also clears the AP and",
-    "  SP fields, and that moves the remaining events.",
+    "- **On row 13 the lists differ.** The counts match, and notes/w10-word.md shows the",
+    "  cause is the word at +0x0A. Clearing the AP or the SP alone leaves the list the same.",
     "- So a dead row and a blank row are not always the same, and the difference comes from",
     "  the other fields of the row.",
     "",
