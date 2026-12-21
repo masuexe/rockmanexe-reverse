@@ -403,6 +403,8 @@ Target ROM:
      determinism control groups (repeat, wait, L press, deck slot change) and 0x02004828
    - [notes/round5-samples.md](notes/round5-samples.md) — Round 5: the exegp-round5-sample-v1 file
      samples/round5/samples.json (R5-S01 with the three turn selections)
+   - [notes/round5-p1-leftover-events.md](notes/round5-p1-leftover-events.md) — Round 5: press 230
+     is the chip 200 AP attack; press 101 is not (separate)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
