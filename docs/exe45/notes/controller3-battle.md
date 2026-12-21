@@ -110,3 +110,24 @@ at `0x0800C554`. Intensity rises from 4 through 28 in steps of 4, holds at 31
 for two frames and falls symmetrically. The routine shifts that intensity
 left by 10 and calls the sprite color shader at `0x08002862`. Entering a
 stance does not restart the pulse.
+
+## 7. SELECT (PA input) gold pulse & absence of L/R/SELECT HUD icons (BR4J)
+
+Verified 2026-12-21. The player update calls `ApplyController3PaPulse`
+(`0x0801113A`) at `0x080146AC`, after `ApplyController3StancePulse`
+(`0x0801469C`), the paralysis blink (`0x080146A0`), and the counter flash
+(`0x080146A8`). The routine requires `IsFlag0x1E30Clear()` (`0x080083FC`),
+actor action `[r5 + 0x09] != 0` (not entry), and `op-state +0x50 != 0`
+(PA input mode active via `GetOperationState`).
+
+It takes the low five bits of the battle clock (`0x08008180 & 0x1F`) to
+index the 32-byte table at `0x08011174` (`0, 2, 4, …, 28, 30, 30, 28, …,
+4, 2, 0`), computes `v + (v << 5)` (equal 5-bit red and green channels,
+blue 0 — gold/yellow `0x0000..0x03DE`), and passes it to
+`SetSpriteColorShader` (`0x08002862`). Because it runs after the paralysis
+blink and writes even when `v == 0`, it overrides earlier tail shaders
+throughout PA input mode on both consoles.
+
+None of the 27 HUD draw routines in `0x080158D0` read `op-state +0x40`,
+`+0x41`, `+0x50`, or `+0x03`; the original game shows no HUD icon or pip
+indicator for L, R, or SELECT beyond the Navi's body pulse.

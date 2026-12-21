@@ -177,6 +177,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800FF70	BR4J	fn	ChipUseFallbackCell	r5=actor -> column, row	verified	docs/exe45/notes/chip-use.md	A counted panel other than the actor's cell, or the actor's own column and row
 0x0800FFBC	BR4J	fn	gColumnWalk	r0=col r1=row r2 r3=word r4=count	verified	docs/exe45/notes/chip-use.md	Walks a column from the given cell, counting masked panels
 0x080101D6	BR4J	func	gPanelRowScan	none	verified	docs/exe45/notes/chip-use.md	Walks each row from column 6 on side 0 and column 1 on side 1
+0x0801113A	BR4J	fn	ApplyController3PaPulse	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Gold pulse v+(v<<5) over 32 ticks at 0x080146AC when flag 0x1E30 clear, action!=0, and op-state+0x50!=0
+0x08011174	BR4J	table	gController3GoldPulse	u8[32]	verified	docs/exe45/notes/controller3-battle.md	Gold pulse channel intensity 0..30..0 indexed by battle time modulo 32
 0x080111B4	BR4J	fn	ActorState0	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 0: allocates the +0x54 block or unlinks the actor, then stores 4 at +8
 0x08011268	BR4J	fn	ActorDelay	r5=actor	verified	docs/exe45/notes/chip-use.md	Counts halfword +0x20 through the +0xA routines and then stores 8 at actor +8
 0x0801137C	BR4J	fn	ActorState8	r5=actor	verified	docs/exe45/notes/chip-use.md	Actor +8 offset 8: frees the +0x54 block, unlinks the actor, and decrements a game-state byte
