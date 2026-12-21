@@ -27,6 +27,7 @@ AP x 3 would give 318 at AP 106 and 327 at AP 109, but the measured amount is
 This is recorded as an open point, not explained away.
 
 - Solved later: notes/ap-quantize.md shows the amount is min(30 * floor(AP/10), 320).
+- Also: notes/hp-bound.md shows the 320 is the HP before the hit, not a cap.
 
 ## 4. What this does not give
 

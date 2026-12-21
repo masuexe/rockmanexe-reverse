@@ -61,6 +61,8 @@ CHUNKS = [
     "- So the cap must come from a per-chip value that is not AP, not the",
     "  multiplier, and not the fields excluded earlier.",
     "",
+    "CORRECTED: notes/hp-bound.md shows these are the HP before each hit, not caps.",
+    "",
     "## 4. What this does not give",
     "",
     "- **Where the per-chip cap lives.** Not read. The HP, SP, MB, kind and +0x0E/",
