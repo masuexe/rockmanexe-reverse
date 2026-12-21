@@ -21,6 +21,8 @@ The HP field was set to 0 on all 16 rows. The baseline has 17 events.
 - So the HP field is not a damage-row property only.
 - On row 11 HP 0 changes the amounts too: the new list has two -90 and new -40 and
   -20 values.
+- Rows 12 and 14 differ: HP 0 only drops zero events (3 and 2). Their other amounts
+  match the baseline. Row 11 is the only state row where HP 0 changes amounts.
 
 ## 3. What this does not give
 
