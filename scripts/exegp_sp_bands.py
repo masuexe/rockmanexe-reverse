@@ -24,16 +24,19 @@ PATTERN_LOW = [(12, -30), (30, 0), (48, 30), (58, -60), (70, -60), (91, 0), (101
 PATTERN_130 = [(12, -30), (30, 0), (48, 30), (58, -60), (70, -60), (91, 0), (101, -50),
                (133, -30), (151, -60), (163, 0), (198, -50), (228, -90), (249, 0),
                (271, 0), (294, 0), (305, -90)]
-# SP -> the pattern it gives.
-BANDS = {0: PATTERN_0, 50: PATTERN_LOW, 100: PATTERN_LOW, 129: PATTERN_LOW,
+PATTERN_0SP = [(12, -30), (30, 0), (48, 30), (58, -60), (93, -50), (125, -30), (143, -60),
+              (155, 0), (173, -60), (193, 0), (204, -50), (231, -90), (255, 0), (266, -90),
+              (287, 0), (298, -10)]
+# SP -> the pattern it gives. SP 0 is its own 16-event pattern, not the baseline.
+BANDS = {0: PATTERN_0SP, 50: PATTERN_LOW, 100: PATTERN_LOW, 129: PATTERN_LOW,
          130: PATTERN_130, 131: PATTERN_0, 160: PATTERN_0}
 
 
 def check():
     said = []
     patterns = {id(p) for p in BANDS.values()}
-    assert len(patterns) == 3
-    said.append("Three of the four patterns appear in this sweep: the baseline, the low band and SP 130.")
+    assert len(patterns) == 4
+    said.append("Four patterns appear in this sweep: the baseline, the low band, SP 130 and SP 0.")
     assert BANDS[131] == PATTERN_0 and BANDS[160] == PATTERN_0
     said.append("SP 131 and above give the baseline, so the top band matches the original fight.")
     assert BANDS[129] == PATTERN_LOW and BANDS[50] == PATTERN_LOW
@@ -41,7 +44,7 @@ def check():
     assert BANDS[130] != PATTERN_LOW and BANDS[130] != PATTERN_0
     said.append("SP 130 is its own band: it differs from both the low band and the baseline.")
     assert BANDS[0] != PATTERN_LOW
-    said.append("SP 0 gives the baseline fight, which is the fourth pattern.")
+    said.append("SP 0 gives its own 16-event pattern, not the baseline.")
     return said
 
 
@@ -54,7 +57,7 @@ CHUNKS = [
     "",
     "| chip 52 SP | Fight |",
     "|---|---|",
-    "| 0 | the baseline |",
+    "| 0 | its own 16-event pattern |",
     "| 1 to 129 | one shared pattern |",
     "| 130 | its own pattern |",
     "| 131 and above | the baseline |",
@@ -70,14 +73,15 @@ CHUNKS = [
     "- **SP 1 to 129 is flat.** Every value in that range gives the same fight, so the",
     "  order does not vary continuously with SP.",
     "- **SP 130 is a band of its own.** It is neither the low band nor the baseline.",
-    "- **SP 0 returns to the baseline.** A zero SP behaves like a high SP here, which is a",
-    "  counter-intuitive result and is recorded as measured.",
+    "- **SP 0 is a pattern of its own.** It has 16 events, not the 17 of the baseline. An",
+    "  earlier draft of this note said SP 0 matched the baseline; a re-measure shows it does",
+    "  not (notes/sp-edge-map.md says SP 0 always changes the fight).",
     "",
     "## 4. What this does not give",
     "",
     "- **Why these bands.** Not read.",
     "- **Whether other chips share the bands.** Only the chip 52 row was swept.",
-    "- **The meaning of SP 0 returning to the baseline.** Not explained.",
+    "- **The meaning of the SP 0 pattern.** Not explained.",
 ]
 
 
