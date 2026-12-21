@@ -80,6 +80,10 @@ sweeps (6 values), a bisect over the cap edge (5 values), the chip-usage control
 the heal tests (9 chips), the opponent swap (4 values) and the 5 no-miss
 variants. Each note names its own runs.
 
+After round 74 the table grew with many more runs: SP edge bisects (row 4 and 13, and
+the navi record), HP edge bisects (10 to 11, 30 to 31, the navi HP bands), the w6 and
++0x0A bit tests, table scans to index 20 and past, and the navi AP and SP sweeps.
+
 ## 5. Corrections this round made to its own work
 
 - AP 60 giving -60: a stale offset; the correct value is -180.
