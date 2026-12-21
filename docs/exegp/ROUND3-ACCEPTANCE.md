@@ -38,6 +38,7 @@ the linked note. Counts are current at round 83: 146 notes, 152 check scripts,
 ## D3. Hit and evasion
 
 - The hit-rate letter is description text, not a data field (hitrate-text).
+- Twelve repeats of one fight give one value, so no run differs (no-miss-repeat).
 - Five battle variants produce no miss at all; with this deck and opponent no
   probability can be measured from observation (no-miss).
 - Status: unknown; the only honest answer is that no sample can contain a miss.
