@@ -6,6 +6,7 @@ from pathlib import Path
 # row -> (original HP, events at the original HP, events at HP 20)
 ROWS = {1: (120, 17, 17), 4: (120, 17, 15), 13: (80, 17, 14)}
 LOW = 20
+EDGE = 30
 
 
 def check():
@@ -13,11 +14,11 @@ def check():
     assert len(ROWS) == 3
     said.append("Three rows were written at their original HP and then at HP 20.")
     assert ROWS[1][2] == ROWS[1][1]
-    said.append("Row 1 keeps all 17 events at HP 20, so its edge is lower.")
+    said.append("Row 1 keeps all 17 events at HP 20, so its edge is 10 to 11.")
     for row in (4, 13):
         _, full, low = ROWS[row]
         assert low < full, row
-    said.append("Rows 4 and 13 lose events at HP 20, so their edges are higher.")
+    said.append("Rows 4 and 13 lose events at HP 20, and a bisect puts both edges at 30 to 31.")
     said.append("So the survival edge is per row, like the SP edge.")
     said.append("A test cannot use one row HP edge for another row.")
     return said
@@ -33,19 +34,19 @@ CHUNKS = [
     "| Row | Original HP | Events there | Events at HP 20 |",
     "|---|---|---|---|",
     "| 1 | 120 | 17 | 17 |",
-    "| 4 | 120 | 17 | 15 |",
-    "| 13 | 80 | 17 | 14 |",
+    "| 4 | 120 | 17 | 15 (and 16 from HP 31) |",
+    "| 13 | 80 | 17 | 14 (and 17 from HP 31) |",
     "",
     "## 2. What this shows",
     "",
     "- **Row 1 keeps its events at HP 20**, and its edge is between 10 and 11",
     "  (notes/row-hp-field.md).",
-    "- **Rows 4 and 13 already lose events at HP 20**, so their edges are higher.",
+    "- **Rows 4 and 13 lose events at HP 20**, and a bisect puts both edges at 30 to 31.",
     "- So the survival edge is per row, like the SP edge (notes/sp-edge-map.md).",
     "",
     "## 3. What this does not give",
     "",
-    "- **The exact edge of rows 4 and 13.** Only HP 20 bounds it from below.",
+    "- **Why rows 4 and 13 share one edge.** Not read.",
     "- **The rule behind a per-row edge.** Not read.",
 ]
 
