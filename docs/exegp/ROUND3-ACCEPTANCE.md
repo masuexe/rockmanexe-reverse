@@ -1,8 +1,8 @@
 # EXEGP (A89J): round-3 acceptance summary
 
 This page answers the eight round-3 deliverables. The detail for each point is in
-the linked note. Counts are current: 201 notes, 207 check scripts,
-957 assertions.
+the linked note. Counts are current: 202 notes, 208 check scripts,
+961 assertions.
 
 ## D1. A repeatable route into the battle
 
