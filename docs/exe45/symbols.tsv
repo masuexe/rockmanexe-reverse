@@ -61,8 +61,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08007EB4	BR4J	fn	GetSideKeys	r0=side -> ptr	verified	docs/exe45/notes/side-keys.md	Returns 0x020356C0 + side*8, the side's 8-byte key record
 0x0800801C	BR4J	fn	CopyBattleFolderFlagSet	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 set: copy [r10+0x4C]+index*0x3C to 0x0203A2F0
 0x080080F4	BR4J	fn	CopyBattleFolder	void	verified	docs/exe45/notes/folder.md	Flag 0x1E30 clear: copy [r10+0x74]+navi*0x3C to 0x0203DB40, then maybe shuffle
+0x08008192	BR4J	fn	GetLaunchRecord	r0=id->ptr	verified	docs/exe45/notes/netbattle-stages.md	Returns 0x080C7598 + r0 * 12
 0x08008304	BR4J	fn	TacticsMenuTest	(void)->word	verified	docs/exe45/notes/tactics-menu.md	The UP/DOWN test: flag 0x1E30 clear, unpaused, no hand, neither side in PA mode
 0x0800834C	BR4J	fn	TacticsMenuSideKeys	r0=side -> bit	verified	docs/exe45/notes/tactics-menu.md	Returns 1<<(side*2+3) for DOWN and 1<<(side*2+2) for UP, 0 when bit 0x30 is set
+0x0800837C	BR4J	fn	InitLinkBattleStages	void	verified	docs/exe45/notes/netbattle-stages.md	Picks 4 (stage, bg) pairs via PickLinkStageAndBg into 0x02033540 at round 0
+0x080083B2	BR4J	fn	LoadLinkBattleStage	void	verified	docs/exe45/notes/netbattle-stages.md	Loads current round (stage, bg) from 0x02033540 and calls GetLaunchRecord
 0x080083FC	BR4J	fn	IsFlag0x1E30Clear	(void)->int	verified	docs/exe45/rom-map.md	TestEventFlag(0x1E, 0x30): 1 when the flag is clear, 0 when set
 0x08008532	BR4J	fn	GetBattleType	(void)->u8	verified	docs/exe45/notes/battle-type.md	Returns [[r10+0x18]+0xF], the battle type written at 0x08008014
 0x080085CE	BR4J	fn	GetSideStateByte	r0=index -> u8	verified	docs/exe45/notes/tactics-menu.md	Returns [[r10+0x18]+0x14+index], the per-side state byte
@@ -84,6 +87,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800A708	BR4J	fn	PanelWordAccept	r0=column, r1=row, r2=require, r3=exclude -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when the panel word is nonzero, lacks every exclude bit, and has every require bit
 0x0800A85C	BR4J	func	gPanelTestNoZero	r0 r1 r2 r3	verified	docs/exe45/notes/chip-use.md	The same two comparisons as 0x0800A708 but it does not reject a word of 0 first
 0x0800AC34	BR4J	func	gPanelCellLookup	r0=column r1=row	verified	docs/exe45/notes/stages.md	Returns 0x020386F0 + ((row << 3) + column) << 5; rejects column outside 1-6 and row outside 1-3
+0x0800AC80	BR4J	table	gPanelLayoutTable	106 x 18B	verified	docs/exe45/notes/netbattle-stages.md	106 panel layout records of 18 bytes each, byte-identical to EXE4 (0x0800A3F0/0x0800A424)
 0x0800B3C0	BR4J	fn	ActorPlace	r5=actor	verified	docs/exe45/notes/chip-use.md	Stores column*0x28 and row*0x18, shifted and biased, at actor +0x34 and +0x38
 0x0800B3E4	BR4J	fn	ActorSideSign	r5=actor -> r0=1-2*alliance	verified	docs/exe45/notes/navi-weapon-actions.md	Direction from actor +16, independent of sprite flip.
 0x0800B3EE	BR4J	fn	ActorSubHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Subtracts r0 from actor +0x24 and clamps the result at 0
@@ -423,6 +427,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080394A4	BR4J	table	gNaviSelectOrder	21 x u8	verified	docs/exe45/notes/folder-messages.md	Playable IDs in rows of 6, 7 and 8, skipping unused IDs 13 and 14
 0x0803C5A4	BR4J	fn	LoadFolderText	(void)	verified	docs/exe45/notes/folder-messages.md	LZ77-decompresses the current navi's folder-text archive to 0x0202BA7C
 0x0803C5BC	BR4J	table	gNaviFolderText	23 pointers	verified	docs/exe45/notes/folder-messages.md	Per-navi LZ77 archives of folder messages; navis 0, 13 and 14 share 0x086E1068
+0x0803C8A8	BR4J	fn	PickLinkStageAndBg	r0=pool_idx->(r0=stage,r1=bg)	verified	docs/exe45/notes/netbattle-stages.md	Rolls link stage (0x44/0x60) and remaps flag stages 76..87 to 0..11; rolls 24-entry bg from 0x0803C8E8
+0x0803C8E0	BR4J	table	gLinkStagePoolCounts	2 x u32	verified	docs/exe45/notes/netbattle-stages.md	Link stage pool sizes: 0x44 (single), 0x60 (triple)
+0x0803C8E8	BR4J	table	gLinkStageBgTable	24 x u8	verified	docs/exe45/notes/netbattle-stages.md	24 random link battle background IDs (identical to EXE4 0x0803AAA4)
 0x0803C944	BR4J	fn	FolderSpare	r0=n -> bool	verified	docs/exe45/notes/folder.md	1 unless the pack can spare n past 21 folders of 30
 0x0803E634	BR4J	fn	FolderOpenList	r5=screen	verified	docs/exe45/notes/folder.md	Loads the 30 folder slots into 0x02024000 and takes each from the pack
 0x0803EEE0	BR4J	fn	FolderCanPlace	r0=key, r1=id, r2=replaced	verified	docs/exe45/notes/folder.md	Class limits 3,1,1,0,0; class 1 group 5; class 2 group 1

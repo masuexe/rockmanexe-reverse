@@ -117,6 +117,8 @@ Target ROM:
 
 42. **Per-navi visual & attack offset tables** — [Barriers, auras, status marks, BugChain, BugCurse, and Elem flames](notes/navi-visual-offsets.md) (`0x080AB56C`, `0x080AB59A`, `0x080AB394`, `0x080AF9F4`, `0x080A427C`, `0x080B77EC`, `0x080B58B4`)
 
+43. **Netbattle stages & random stage pool** — [Panel layout table, actor list diffs vs EXE4, and flag-stage exclusion](notes/netbattle-stages.md) (`0x0800AC80`, `0x080C7598`, `0x0803C8A8`, `0x0803C8E0`, `0x0803C8E8`, `0x0800837C`, `0x080083B2`)
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
