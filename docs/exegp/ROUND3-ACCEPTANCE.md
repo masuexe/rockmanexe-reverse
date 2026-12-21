@@ -53,10 +53,15 @@ the linked note. Counts are current at round 83: 146 notes, 152 check scripts,
 ## D5. Program deck route
 
 - The deck record and the slot list are both ignored by this fight (deck-not-read).
-- A 12-byte table at 0x0200B84A mixes chip copies and battle state; live rows are
-  0, 1, 2, 4, 11, 12, 13 (heal) and 14 (row14-state).
+- A 12-byte table at 0x0200B84A is a work area, not a chip list. Four rows own an
+  amount (0: x1 press 292, 1: x3 press 48, 2: x1 press 309, 13: heal = AP), four
+  move the clock (4, 11, 12, 14), seven are inert and row 10 is the opponent HP
+  word (row-classes).
 - 3 of the 11 deck chips fire (chip-usage, repeatable). They sit in deck slots 1, 3
   and 6; that is a deck fact, not a proven route (route-map withdrawn).
+- The damage rows are spread over the three turns, so the fight uses a different
+  row each turn. Two chips (52 and 68) have two live records each: their ROM record
+  and a RAM row own different events (two-records, dual-record-scope).
 - Route rule, branch choice and per-turn reselection: unknown.
 
 ## D6. Effect classification
