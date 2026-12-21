@@ -83,7 +83,7 @@ CHUNKS = [
     "|---|---|---|---|",
 ]
 for name, level, note, ev in MECHANISMS:
-    CHUNKS.append('    "| %s | %s | %s | %s |",' % (name, level, note, ev))
+    CHUNKS.append('| %s | %s | %s | %s |' % (name, level, note, ev))
 CHUNKS += [
     "",
     "## 3. What stays open (after round 72)",
