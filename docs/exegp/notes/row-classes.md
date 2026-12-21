@@ -31,6 +31,18 @@ The 12-byte records continue past index 15. Index 20 is a live state row, and a
 pointer table starts at index 24 (notes/table-extra.md, table-end.md). A write past
 index 20 breaks a pointer and the fight ends early.
 
+## 2c. Two exceptions on the same rows
+
+Rows 0 and 2 differ from the rest in two separate tests:
+
+- They keep a RAM write across a turn start, while rows 1, 4 and 13 reload
+  (notes/turn3-write.md, row4-13-reload.md).
+- They ignore the HP field down to HP 0, while rows 1, 4 and 13 stop below their edge
+  (notes/hp-ignored.md, hp-edge-rows.md).
+
+Both exceptions fall on the same two rows, so these rows most likely follow a
+different path. The code is not read.
+
 ## 3. What this shows
 
 - **Five damage rows, three state rows, seven inert rows, one non-chip word.**
