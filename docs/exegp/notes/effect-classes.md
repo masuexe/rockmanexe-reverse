@@ -19,6 +19,10 @@ where notes/hit-multiplier.md measured a x 3 damage for one chip.
 | heal | 13 | 117 | restores navi chip HP |
 | pierce guard | 50 | 40 | passes through a guard |
 | break and delete | 9 | 46 | deletes a guard-type chip |
+| all chips | 59 | - | acts on every chip |
+| status | 15 | - | adds a state such as paralysis |
+| terrain | 14 | - | changes the field |
+| trap | 8 | - | sets a trap |
 
 ## 3. What this gives
 
