@@ -234,6 +234,8 @@ Target ROM:
      not a plain sort
    - [notes/threshold-scope.md](notes/threshold-scope.md) — Round 3: the 131 threshold is not global, and
      row 11 is not a chip record
+   - [notes/timeline-shift.md](notes/timeline-shift.md) — Round 3: a timeline shift marks a state field,
+     not a chip record
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -352,6 +354,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_sp_tie2.py` for notes/sp-tie-second.md,
 `python3 scripts/exegp_sp_threshold.py` for notes/sp-threshold.md,
 `python3 scripts/exegp_threshold_scope.py` for notes/threshold-scope.md,
+`python3 scripts/exegp_timeline_shift.py` for notes/timeline-shift.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
