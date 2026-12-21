@@ -57,6 +57,7 @@ CHUNKS = [
     "- A rebuild of the snapshots, a tool change or an accidental edit to the save must",
     "  leave this run unchanged. This page is the check for that.",
     "- It agrees with the round-2 figures: 17 changes, end HP 320 / 0.",
+    "- The run was replayed again after the late rounds and gave the same list.",
     "",
     "## 4. What this does not give",
     "",
