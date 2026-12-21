@@ -1,5 +1,7 @@
 # EXEGP (A89J): round-7 the SP action scheduler and the tie rule
 
+> **Correction.** The [live initiative experiments](round7-live-initiative.md) supersede the 0x4000 priority and draw-7 tie hypotheses below. The original report documents the R7 fixtures.
+
 ## 1. The rule
 
 The scheduler does not sort all selected records by SP. It processes three pairs.
