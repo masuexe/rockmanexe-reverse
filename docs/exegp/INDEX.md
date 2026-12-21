@@ -173,6 +173,8 @@ Target ROM:
    - [notes/rom-probe.md](notes/rom-probe.md) — Round 3: the reusable ROM-patch battle probe tool
    - [notes/usage-repeat.md](notes/usage-repeat.md) — Round 3: the chip-usage result repeats on a second
      run
+   - [notes/experiment-rebuild.md](notes/experiment-rebuild.md) — Round 3: the snapshots rebuild from the
+     save and reproduce the baseline
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -257,6 +259,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_heal_fixed.py` for notes/heal-fixed.md,
 `python3 scripts/exegp_rom_probe_note.py` for notes/rom-probe.md (the tool itself is `exegp_rom_probe.py`),
 `python3 scripts/exegp_usage_repeat.py` for notes/usage-repeat.md,
+`python3 scripts/exegp_rebuild.py` for notes/experiment-rebuild.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,

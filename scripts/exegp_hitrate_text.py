@@ -29,6 +29,21 @@ class Rom:
         self.data = rom_re.resolve_rom("exegp", None, "A89J").read_bytes()
         self.tbl = {}
         tbl_path = Path('/tmp/exegp-r3/fansrc/source/exebcgp-utf8.tbl')
+        if not tbl_path.exists():
+            # The work directory is disposable; take the table out of the fan source
+            # archive when it is still on disk. The archive is never copied into the
+            # knowledge base.
+            import os
+            zip_path = Path(os.environ.get('EXEGP_FANSRC_ZIP', ''))
+            if str(zip_path) and zip_path.is_file():
+                try:
+                    import zipfile
+                    tbl_path.parent.mkdir(parents=True, exist_ok=True)
+                    with zipfile.ZipFile(zip_path) as zf:
+                        data = zf.read('source/exebcgp-utf8.tbl')
+                    tbl_path.write_bytes(data)
+                except (KeyError, OSError, zipfile.BadZipFile):
+                    pass
         if tbl_path.exists():
             for line in tbl_path.read_text(encoding='utf-8').splitlines():
                 if '=' not in line:
