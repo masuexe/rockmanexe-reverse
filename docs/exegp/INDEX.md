@@ -255,6 +255,8 @@ Target ROM:
      nothing on either the ROM or the RAM side
    - [notes/defender-element.md](notes/defender-element.md) — Round 3: the defender element changes
      nothing either, so the element question is closed for this pair
+   - [notes/pred-chip68.md](notes/pred-chip68.md) — Round 3: the quantised damage formula holds for
+     chip 68 as well
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -385,6 +387,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_slotin_order.py` for notes/slot-in-order.md,
 `python3 scripts/exegp_attribute_absent.py` for notes/attribute-absent.md,
 `python3 scripts/exegp_defender_element.py` for notes/defender-element.md,
+`python3 scripts/exegp_pred68.py` for notes/pred-chip68.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
