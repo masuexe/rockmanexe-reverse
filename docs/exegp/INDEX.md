@@ -182,6 +182,8 @@ Target ROM:
    - [notes/cap-edge.md](notes/cap-edge.md) — Round 3: the cap binds between AP 109 and 110, and the
      amount stops at 300 just below it
    - [notes/step300.md](notes/step300.md) — Round 3: the 300 step is not a limit from the remaining HP
+   - [notes/cap-vs-navi-hp.md](notes/cap-vs-navi-hp.md) — Round 3: the 320 cap is not a fraction of the
+     opponent navi HP
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -272,6 +274,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_damage_cap.py` for notes/damage-cap.md,
 `python3 scripts/exegp_cap_edge.py` for notes/cap-edge.md,
 `python3 scripts/exegp_step300.py` for notes/step300.md,
+`python3 scripts/exegp_cap_hp.py` for notes/cap-vs-navi-hp.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
