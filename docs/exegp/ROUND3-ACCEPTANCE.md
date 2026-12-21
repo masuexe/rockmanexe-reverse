@@ -10,7 +10,8 @@ the linked note. Counts are current at round 83: 146 notes, 152 check scripts,
   and ends at 11020000; 18 A presses reach sub-state 5 (the chip folder); writing
   sub-state 4 reaches the battle at frame 834 with HP 500/500.
 - The snapshots rebuild from the one save and reproduce the round-2 baseline
-  (17 events, end HP 320/0) - notes/experiment-rebuild.md.
+  (17 events, end HP 320/0) - notes/experiment-rebuild.md. notes/regression.md keeps
+  that run as the check for a later change.
 - Tools: scripts/exegp_rom_probe.py (patch a ROM chip record and compare the HP
   events), plus the RAM chip table probe (notes/ram-chip-table.md).
 
