@@ -94,6 +94,9 @@ the linked note. Counts are current at round 83: 146 notes, 152 check scripts,
   (kind-ignored).
 - The first word of the effect records grows in even steps (3480, 5284, 7088, 8892),
   so the table holds offsets rather than effect ids (effect-offsets).
+- Three classes are testable in this fight (navi attack, multi hit, heal); the extra
+  attack is not, because it targets back-row chips with no HP field in the trace
+  (effect-classes).
 - The category list remains text-based; no handler path is proven for this battle.
 
 ## D7. Round-2 conclusions corrected
