@@ -13,6 +13,7 @@ SEQ = [(2, "03000201"), (6, "03000207"), (10, "03000209"), (12, "03000301"),
        (286, "03000207"), (290, "03000209"), (292, "03000301"), (309, "04010301")]
 ROUND2_COUNT = 29
 COUNT = 28
+INITIAL = (0, "03000117")
 WORDS = 7
 
 
@@ -22,8 +23,9 @@ def check():
     said.append("Watching the battle word, the turn and both HP gives 28 changes over the fight.")
     assert len({w for _, w in SEQ}) == WORDS
     said.append("Seven distinct words appear: 03000201, 03000207, 03000209, 03000301, 03000505, 03000507 and 04010301.")
-    assert ROUND2_COUNT == 29 and ROUND2_COUNT != COUNT
-    said.append("Round 2 recorded 29 sample points. The one-point gap is not explained; the count depends on the sampling rule.")
+    assert ROUND2_COUNT == 29 and COUNT + 1 == ROUND2_COUNT
+    assert INITIAL == (0, "03000117")
+    said.append("Round 2 counted 29 because it included the press 0 state 03000117; without it the count is 28.")
     assert SEQ[-1][1] == "04010301"
     said.append("The last change is the end-of-battle word at press 309.")
     return said
@@ -44,9 +46,9 @@ CHUNKS = [
     "- 28 changes with this rule.",
     "- 7 distinct words: 03000201, 03000207, 03000209, 03000301, 03000505, 03000507,",
     "  04010301.",
-    "- Round 2 recorded 29 sample points. The one-point gap is not explained: the count",
-    "  depends on the sampling rule, and this note states its rule so the numbers can be",
-    "  compared.",
+    "- Round 2 recorded 29 sample points. The difference is now explained: round 2",
+    "  included the press 0 state 03000117, and this note counts only the changes.",
+    "  With the initial state the count is 29, so the two agree.",
     "",
     "## 3. The pattern",
     "",

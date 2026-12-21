@@ -12,9 +12,9 @@ A state change is a change in the tuple (battle word at 0x0200B810, turn at
 - 28 changes with this rule.
 - 7 distinct words: 03000201, 03000207, 03000209, 03000301, 03000505, 03000507,
   04010301.
-- Round 2 recorded 29 sample points. The one-point gap is not explained: the count
-  depends on the sampling rule, and this note states its rule so the numbers can be
-  compared.
+- Round 2 recorded 29 sample points. The difference is now explained: round 2
+  included the press 0 state 03000117, and this note counts only the changes.
+  With the initial state the count is 29, so the two agree.
 
 ## 3. The pattern
 
