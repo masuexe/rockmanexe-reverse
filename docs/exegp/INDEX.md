@@ -315,6 +315,7 @@ Target ROM:
      the turn 2 event
    - [notes/turn3-write.md](notes/turn3-write.md) — Round 3: rows 0 and 2 keep a single write (the reload
      is per row)
+   - [notes/row4-13-reload.md](notes/row4-13-reload.md) — Round 3: rows 4 and 13 reload at a turn start
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -477,6 +478,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_ram_reload.py` for notes/ram-reload.md,
 `python3 scripts/exegp_rewrite_per_turn.py` for notes/rewrite-per-turn.md,
 `python3 scripts/exegp_turn3_write.py` for notes/turn3-write.md,
+`python3 scripts/exegp_row4_13_reload.py` for notes/row4-13-reload.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
