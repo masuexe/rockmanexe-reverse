@@ -27,6 +27,7 @@ and the round-3 w6 word.
 
 So the old row i is this record i+1. The old +0x0A word of a row is the next
 record tag (the field read from the old base is a slice through two records).
+The round-3 notes called it the w10 word; their w10 tests changed a tag word.
 
 ## 2. The deck slot to record map
 
