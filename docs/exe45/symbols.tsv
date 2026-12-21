@@ -271,6 +271,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801FE76	BR4J	fn	ApplyTacticsGaugeCost	r0=side	verified	docs/exe45/notes/tactics-menu.md	Subtracts 0x0A from the side's gauge once, when its per-side state byte has bit 1
 0x08020AB2	BR4J	fn	InitTacticsPortrait	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Loads portrait 0x08021AAC[navi] into gTacticsRecord+0xB0, sets [r5+9]|=1, anim=1 (idle), flags=6, init via 0x0800218E, pos=(28,46)
 0x08020B08	BR4J	fn	UpdateTacticsPortrait	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Called each frame at 0x0801FE30; when [r5+9]&1 is set, steps and renders gTacticsRecord+0xB0 via 0x080021AE/0x0800229C/0x080022F8/0x0800216C
+0x08020B48	BR4J	fn	DrawTacticsQuestion	r0=question index	verified	docs/exe45/notes/tactics-menu.md	Draw two rows of five 8x16 glyphs for the target or distance question at (56, 32) on BG3.
 0x08020C24	BR4J	fn	AppendTacticsObstacles	Thumb	verified	docs/exe45/notes/tactics-menu.md	Scan eight field slots for entries in 080218F8.
 0x08020C5A	BR4J	fn	GetTacticsObstacleText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Look up the object kind and parameter, including stage rocks.
 0x08020E7C	BR4J	fn	SaveTacticsTargetShaders	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Save up to twelve sprite shaders, then seed the target shader.
@@ -281,6 +282,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08021246	BR4J	fn	TacticsDistanceRight	r5=record	verified	docs/exe45/notes/tactics-menu.md	Decrements distance [r5+0x11] 5..1 wrapping 1->5 (closer) and plays SFX 0x7D
 0x080212C8	BR4J	fn	GetOperatorTacticsText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Resolve the question for the active navi and prompt index.
 0x08021464	BR4J	fn	ReturnFromTacticsCard	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Restore the parent and clear its substate.
+0x08021840	BR4J	table	gTacticsQuestionMap	5x4 tilemap	verified	docs/exe45/notes/tactics-menu.md	Map the ten question glyphs in palette A, each with its top tile followed by its bottom tile.
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
 0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
 0x08022F1C	BR4J	fn	CompareSideHalves	r0=side1, r1=side0, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores the two side halfwords and which side is larger
