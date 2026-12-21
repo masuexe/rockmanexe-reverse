@@ -261,6 +261,7 @@ Target ROM:
      (correction to heal-fixed.md)
    - [notes/heal-raw.md](notes/heal-raw.md) — Round 3: the heal is the raw AP, with no floor
    - [notes/row14-state.md](notes/row14-state.md) — Round 3: row 14 does not behave like a damage chip
+   - [notes/heal-names.md](notes/heal-names.md) — Round 3: the heal chip name carries its AP value
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -395,6 +396,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_heal_ap.py` for notes/heal-ap.md,
 `python3 scripts/exegp_heal_raw.py` for notes/heal-raw.md,
 `python3 scripts/exegp_row14_state.py` for notes/row14-state.md,
+`python3 scripts/exegp_heal_names.py` for notes/heal-names.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
