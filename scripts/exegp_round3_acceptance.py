@@ -70,6 +70,8 @@ CHUNKS = [
     "- Rows 0 and 4 show no edge up to SP 255 (sp-edges-more).",
     "- The navi record (chip 200) has its own edge at 49 to 50, and its AP drives the",
     "  press 230 hit with an x1 rule (navi-ap, navi-sp-band).",
+    "- The navi HP field does NOT work like a chip row HP: it selects timing bands and HP 0",
+    "  still hits (navi-hp-band). Only the AP and SP match the chip row shape.",
     "- A row that fires the last hit can hide an SP effect behind the HP bound; row 2",
     "  needed the raised HP to show it (row2-sp).",
     "",
