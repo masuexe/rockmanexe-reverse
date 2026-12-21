@@ -339,6 +339,7 @@ Target ROM:
      owner (negative)
    - [notes/row-hp-field.md](notes/row-hp-field.md) — Round 3: the row HP field is a survival value, not
      damage
+   - [notes/hp-edge-rows.md](notes/hp-edge-rows.md) — Round 3: the HP survival edge is per row
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -516,6 +517,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_table_end.py` for notes/table-end.md,
 `python3 scripts/exegp_row20_match.py` for notes/row20-match.md,
 `python3 scripts/exegp_row_hp_field.py` for notes/row-hp-field.md,
+`python3 scripts/exegp_hp_edge_rows.py` for notes/hp-edge-rows.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
