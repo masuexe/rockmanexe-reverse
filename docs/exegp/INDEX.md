@@ -271,7 +271,8 @@ Target ROM:
      the clamp sets HP to 500
    - [notes/left-hp-bound.md](notes/left-hp-bound.md) — Round 3: the HP bound also holds on the player
      HP side
-   - [notes/turn3-rows.md](notes/turn3-rows.md) — Round 3: rows 0 and 2 are turn-3 attack rows
+   - [notes/turn3-rows.md](notes/turn3-rows.md) — Round 3: the per-turn event map (corrected: row 1 owns
+     press 48, row 4 is a state row)
    - [notes/attribution-status.md](notes/attribution-status.md) — Round 3: which events have an owner and
      which four do not
    - [notes/task-chips-text.md](notes/task-chips-text.md) — Round 3: the numbers in the five task-chip
