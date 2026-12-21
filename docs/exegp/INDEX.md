@@ -243,6 +243,8 @@ Target ROM:
    - [notes/sp-bands.md](notes/sp-bands.md) — Round 3: the chip SP selects one of four bands (refines
      the 131 threshold)
    - [notes/bands-per-chip.md](notes/bands-per-chip.md) — Round 3: the band structure is per chip
+   - [notes/edge-vs-navi.md](notes/edge-vs-navi.md) — Round 3: the 131 edge does not depend on the navi
+     SP either
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -366,6 +368,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_threshold_fixed.py` for notes/threshold-fixed.md,
 `python3 scripts/exegp_sp_bands.py` for notes/sp-bands.md,
 `python3 scripts/exegp_bands_per_chip.py` for notes/bands-per-chip.md,
+`python3 scripts/exegp_edge_vs_navi.py` for notes/edge-vs-navi.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
