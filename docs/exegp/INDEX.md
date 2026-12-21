@@ -404,6 +404,7 @@ Target ROM:
      determinism control groups (repeat, wait, L press, deck slot change) and 0x02004828
    - [notes/round5-samples.md](notes/round5-samples.md) — Round 5: the exegp-round5-sample-v1 file
      samples/round5/samples.json (R5-S01 with the three turn selections)
+   - [notes/round5-turn2-ap.md](notes/round5-turn2-ap.md) — Single-record damage tests for seven turn-2 hits, including record 21 outside the selected list.
    - [notes/round5-p1-leftover-events.md](notes/round5-p1-leftover-events.md) — Round 5: press 230
      is the chip 200 AP attack; press 101 is not (separate)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
