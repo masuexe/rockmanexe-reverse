@@ -38,6 +38,10 @@ MECHANISMS = [
     ("chip HP is not durability", "observed", "chip-hp", "zeroing HP changes nothing"),
     ("attribute multiplier", "unknown", "element-rules, opponent-swap", "never observed on either side"),
     ("hit and miss", "unknown", "no-miss", "five variants, no miss at all"),
+    ("the state rows answer to four fields", "observed", "field-response-map, ap-all-rows, hp-all-rows, sp-all-rows, w6-all-rows", "11, 12 and 14 change at HP 0, AP 0, SP 0 and w6 0"),
+    ("state row SP bands", "observed", "state-row-sp-band, state-row-sp-band-2", "11 and 12 edge 180; 14 edge 160"),
+    ("state row HP bands", "observed", "state-row-11-hp-band, state-row-hp-bands-2", "11 and 12 start at 40; 14 at 70; several bands each"),
+    ("the w6 and +0x0A words are bit fields", "observed", "w6-word, w10-word, w6-rows, w10-all-rows", "0x4000 and 0x0100 bits on w6; 0x7300 vs 0x0005 on w10"),
 ]
 EXPERIMENTS = 34
 VARIANTS = 5
@@ -45,7 +49,7 @@ VARIANTS = 5
 
 def check():
     said = []
-    assert len(MECHANISMS) == 25
+    assert len(MECHANISMS) == 29
     said.append("The summary lists 15 mechanisms with an evidence level each.")
     levels = [m[1] for m in MECHANISMS]
     assert levels.count("verified") == 4
