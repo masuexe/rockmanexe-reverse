@@ -58,7 +58,8 @@ CHUNKS = [
     "",
     "## 3. What this does not give",
     "",
-    "- **Whether 320 is global or per chip.** Only chip 52 was pushed past the cap.",
+    "- **Whether 320 is global.** Later swept: it is not. See notes/cap-per-chip.md,"
+    "  where chip 4 caps at 350 and chip 68 at 260. 320 is the cap of chip 52.",
     "- **Whether the cap is on the damage or on the HP loss.** Not separated.",
     "- **The exact cap edge.** The sweep brackets it between AP 100 and 200, not at",
     "  the exact AP where it binds.",
