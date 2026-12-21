@@ -23,6 +23,7 @@ Target ROM:
    - **Round-5 acceptance summary**: [ROUND5-ACCEPTANCE.md](ROUND5-ACCEPTANCE.md)
    - **Round-6 acceptance summary** [ROUND6-ACCEPTANCE.md](ROUND6-ACCEPTANCE.md)
    - **Round-7 acceptance summary** [ROUND7-ACCEPTANCE.md](ROUND7-ACCEPTANCE.md)
+   - **Round-8 acceptance summary** [ROUND8-ACCEPTANCE.md](ROUND8-ACCEPTANCE.md)
 5. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
@@ -433,6 +434,12 @@ Target ROM:
      and R7-BL02, predictions, hit counts and first divergences
    - [notes/round7-samples.md](notes/round7-samples.md) — Round 7: the exegp-round7-sample-v1 file
      samples/round7/samples.json and the offline checker
+   - [notes/round8-live-initiative.md](notes/round8-live-initiative.md) — Round 8: element priority,
+     live-word tie, action draw model, navi records -1 and 11, continuous pair prediction
+   - [notes/round8-traces.md](notes/round8-traces.md) — Round 8: per-frame action tables, generator
+     call counts, rechecks BL02/U01/B03 and the local reproduction recipe
+   - [notes/round8-samples.md](notes/round8-samples.md) — Round 8: the exegp-round8-sample-v1 file
+     samples/round8/samples.json and the two-layer offline checker
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -644,6 +651,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_round4_acceptance.py` for ROUND4-ACCEPTANCE.md,
 `python3 scripts/exegp_round5_acceptance.py` for ROUND5-ACCEPTANCE.md,
 `python3 scripts/exegp_round7_check.py` checks samples/round7/samples.json (use `--tamper-test` for the tamper check),
+`python3 scripts/exegp_round8_check.py` checks samples/round8/samples.json (use `--tamper-test` for the tamper check),
 `python3 scripts/exegp_natural_entry.py` for notes/natural-entry.md,
 `python3 scripts/exegp_record_table_alignment.py` for notes/record-table-alignment.md,
 `python3 scripts/exegp_turn1_actions.py` for notes/turn1-actions.md,

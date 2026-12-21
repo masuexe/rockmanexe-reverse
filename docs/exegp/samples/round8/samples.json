@@ -1,0 +1,10889 @@
+{
+ "schema": "exegp-round8-sample-v1",
+ "sample_id": "R8-S01",
+ "rom_version": "A89J",
+ "rules": {
+  "elements": {
+   "0": "neutral",
+   "1": "fire",
+   "2": "water",
+   "3": "wood",
+   "4": "electric"
+  },
+  "element_beats": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "element_rule": "Every element beats neutral. Otherwise use the beats cycle. Equal elements and the diagonal pairs fire/electric and wood/water compare SP; higher SP goes first. Equal SP applies the live-word rule.",
+  "live_word_tie": "Take the live u16 at 0x020070F8 immediately before the action frame; apply the R6 update twice; the second result low bit selects player (0) or opponent (1).",
+  "eligibility": "HP>0 and SP>0; a single eligible record acts by itself.",
+  "pairing": "Pair i = player selected record i vs opponent path-node record i+1 (opponent list index 0 is the opponent navi root record 11).",
+  "action_draws": {
+   "ordinary": 1,
+   "tie_extra_first_actor": 1,
+   "per_chip_extra": {
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "8": 0,
+    "12": 0,
+    "16": 0,
+    "20": 0,
+    "30": 2,
+    "31": 2,
+    "52": 0,
+    "68": 0,
+    "119": 0,
+    "239": 1
+   }
+  },
+  "call_sites": {
+   "0x0802EDEB": "ordinary action resolution (mod 100 roll)",
+   "0x08029639": "tie comparison (second update of the pair tie)",
+   "0x0802F2E1": "conditional effect/chance roll (chips 30, 31, 239 and navi actions)",
+   "0x0802F1DB": "conditional effect roll (navi actions / charge frame)",
+   "0x0802F239": "conditional effect roll (navi actions / charge frame)",
+   "0x0802C8F9": "conditional effect roll mod 3 + 3 (chips 30 and 31)",
+   "0x0802C4AD": "KO / battle-end extra roll"
+  }
+ },
+ "records_table_note": "Record -1 at 0x0200B830 is the player navi (chip 200, HP at 0x0200B832); record 11 at 0x0200B8C0 is the opponent navi (chip 239, HP at 0x0200B8C2). Records 0..10 and 12..21 are deck records.",
+ "draw_count_table": [
+  {
+   "chip": 4,
+   "elem": 0,
+   "w6": "0x0010",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 5,
+   "elem": 0,
+   "w6": "0x0010",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 6,
+   "elem": 0,
+   "w6": "0x0010",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 8,
+   "elem": 2,
+   "w6": "0x2010",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 12,
+   "elem": 1,
+   "w6": "0x1010",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 16,
+   "elem": 0,
+   "w6": "0x0020",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 20,
+   "elem": 3,
+   "w6": "0x3020",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 30,
+   "elem": 2,
+   "w6": "0x2030",
+   "nontie_steps": 3,
+   "tie_steps": 4,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 31,
+   "elem": 4,
+   "w6": "0x4030",
+   "nontie_steps": 3,
+   "tie_steps": 4,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 52,
+   "elem": 0,
+   "w6": "0x000A",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 68,
+   "elem": 4,
+   "w6": "0x4010",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 119,
+   "elem": 0,
+   "w6": "0x00D0",
+   "nontie_steps": 1,
+   "tie_steps": 2,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  },
+  {
+   "chip": 239,
+   "elem": 0,
+   "w6": "0x0000",
+   "nontie_steps": 2,
+   "tie_steps": 3,
+   "nontie_first": [
+    0
+   ],
+   "tie_first": [
+    0
+   ]
+  }
+ ],
+ "call_count_checks": [
+  {
+   "scenario": "baseline_T1",
+   "frame": 2807,
+   "live_from": "0xB957",
+   "live_to": "0xCEB8",
+   "net_steps": 2,
+   "pc_calls": 2,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x08029639"
+   ]
+  },
+  {
+   "scenario": "baseline_T1",
+   "frame": 3355,
+   "live_from": "0xCEB8",
+   "live_to": "0x7CCD",
+   "net_steps": 1,
+   "pc_calls": 1,
+   "call_sites": [
+    "0x0802EDEB"
+   ]
+  },
+  {
+   "scenario": "baseline_T1",
+   "frame": 3913,
+   "live_from": "0x7CCD",
+   "live_to": "0xE533",
+   "net_steps": 1,
+   "pc_calls": 1,
+   "call_sites": [
+    "0x0802EDEB"
+   ]
+  },
+  {
+   "scenario": "baseline_T1",
+   "frame": 4285,
+   "live_from": "0xE533",
+   "live_to": "0xE33D",
+   "net_steps": 1,
+   "pc_calls": 1,
+   "call_sites": [
+    "0x0802EDEB"
+   ]
+  },
+  {
+   "scenario": "baseline_T1",
+   "frame": 4595,
+   "live_from": "0xE33D",
+   "live_to": "0x1534",
+   "net_steps": 1,
+   "pc_calls": 1,
+   "call_sites": [
+    "0x0802EDEB"
+   ]
+  },
+  {
+   "scenario": "baseline_T1",
+   "frame": 5251,
+   "live_from": "0x1534",
+   "live_to": "0xFAA6",
+   "net_steps": 4,
+   "pc_calls": 4,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F1DB",
+    "0x0802F239",
+    "0x0802F2E1"
+   ]
+  },
+  {
+   "scenario": "baseline_T1",
+   "frame": 5555,
+   "live_from": "0xFAA6",
+   "live_to": "0x19BB",
+   "net_steps": 3,
+   "pc_calls": 3,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F1DB",
+    "0x0802F239"
+   ]
+  },
+  {
+   "scenario": "baseline_T2",
+   "frame": 6558,
+   "live_from": "0x8F0F",
+   "live_to": "0xAFB1",
+   "net_steps": 2,
+   "pc_calls": 2,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x08029639"
+   ]
+  },
+  {
+   "scenario": "baseline_T2",
+   "frame": 9219,
+   "live_from": "0x70D1",
+   "live_to": "0xA656",
+   "net_steps": 4,
+   "pc_calls": 4,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F1DB",
+    "0x0802F239",
+    "0x0802F2E1"
+   ]
+  },
+  {
+   "scenario": "baseline_T2",
+   "frame": 9555,
+   "live_from": "0xA656",
+   "live_to": "0xF585",
+   "net_steps": 3,
+   "pc_calls": 3,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F1DB",
+    "0x0802F239"
+   ]
+  },
+  {
+   "scenario": "baseline_T3",
+   "frame": 11487,
+   "live_from": "0xF9A1",
+   "live_to": "0xA840",
+   "net_steps": 3,
+   "pc_calls": 3,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F2E1",
+    "0x0802C8F9"
+   ]
+  },
+  {
+   "scenario": "baseline_T3",
+   "frame": 12004,
+   "live_from": "0xA840",
+   "live_to": "0x2578",
+   "net_steps": 2,
+   "pc_calls": 2,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802C4AD"
+   ]
+  },
+  {
+   "scenario": "controlled_chip4_pair0",
+   "frame": 2807,
+   "live_from": "0xB957",
+   "live_to": "0x9762",
+   "net_steps": 1,
+   "pc_calls": 1,
+   "call_sites": [
+    "0x0802EDEB"
+   ]
+  },
+  {
+   "scenario": "controlled_chip31_pair0",
+   "frame": 2807,
+   "live_from": "0xB957",
+   "live_to": "0x7CCD",
+   "net_steps": 3,
+   "pc_calls": 3,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F2E1",
+    "0x0802C8F9"
+   ]
+  },
+  {
+   "scenario": "controlled_chip30_pair0",
+   "frame": 2807,
+   "live_from": "0xB957",
+   "live_to": "0x7CCD",
+   "net_steps": 3,
+   "pc_calls": 3,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F2E1",
+    "0x0802C8F9"
+   ]
+  },
+  {
+   "scenario": "controlled_chip68_pair0",
+   "frame": 2807,
+   "live_from": "0xB957",
+   "live_to": "0x9762",
+   "net_steps": 1,
+   "pc_calls": 1,
+   "call_sites": [
+    "0x0802EDEB"
+   ]
+  },
+  {
+   "scenario": "controlled_chip239_pair0",
+   "frame": 2807,
+   "live_from": "0xB957",
+   "live_to": "0xCEB8",
+   "net_steps": 2,
+   "pc_calls": 2,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F2E1"
+   ]
+  },
+  {
+   "scenario": "R7_BL02_root_record11",
+   "frame": 5251,
+   "live_from": "0xE33D",
+   "live_to": "0x609E",
+   "net_steps": 4,
+   "pc_calls": 4,
+   "call_sites": [
+    "0x0802EDEB",
+    "0x0802F1DB",
+    "0x0802F239",
+    "0x0802F2E1"
+   ]
+  }
+ ],
+ "continuous_scenarios": [
+  {
+   "id": "R8-C-BASELINE-T1",
+   "trace_id": "R8-TRACE-T1",
+   "kind": "natural_baseline",
+   "turn": 1,
+   "entry": "battle_start_snapshot_frame_2419",
+   "opening": {
+    "pre_selection_word": "0xE2EA",
+    "selection_draws": 8,
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "opening_records": {
+     "0": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "2": {
+      "chip": 52,
+      "hp": 120,
+      "sp": 160,
+      "ap": 20,
+      "w6": "0x000A",
+      "elem": 0,
+      "tag": "0x5934"
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "ap": 60,
+      "w6": "0x4010",
+      "elem": 4,
+      "tag": "0x5544"
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "ap": 50,
+      "w6": "0x00D0",
+      "elem": 0,
+      "tag": "0x6477"
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "ap": 0,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x0000"
+     }
+    },
+    "input": {
+     "press_unit": "A hold 1 frame + 30 blank",
+     "first_a_frame_relative_to_2419": 1,
+     "pre_selection_frame": 2265,
+     "selection_frame": 2266,
+     "battle_start_frame": 2419
+    }
+   },
+   "frozen_predictions": {
+    "turn": 1,
+    "pre_selection_word": "0xE2EA",
+    "post_selection_word": "0xB957",
+    "pairs": [
+     {
+      "pair_index": 0,
+      "player": 0,
+      "opponent": 12,
+      "pre_action_live": "0xB957",
+      "player_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": true,
+      "tie_two_updates": "0xCEB8",
+      "tie_low_bit": 0,
+      "first_actor": 0,
+      "predicted_actions": [
+       {
+        "record": 0,
+        "draws": 2,
+        "live_after": "0xCEB8"
+       },
+       {
+        "record": 12,
+        "draws": 1,
+        "live_after": "0x7CCD"
+       }
+      ]
+     },
+     {
+      "pair_index": 1,
+      "player": 2,
+      "opponent": 14,
+      "pre_action_live": "0x7CCD",
+      "player_state": {
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": false,
+      "first_actor": 2,
+      "predicted_actions": [
+       {
+        "record": 2,
+        "draws": 1,
+        "live_after": "0xE533"
+       },
+       {
+        "record": 14,
+        "draws": 1,
+        "live_after": "0xE33D"
+       }
+      ]
+     },
+     {
+      "pair_index": 2,
+      "player": 5,
+      "opponent": 18,
+      "pre_action_live": "0xE33D",
+      "player_state": {
+       "chip": 68,
+       "hp": 120,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent_state": {
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 5,
+      "predicted_actions": [
+       {
+        "record": 5,
+        "draws": 1,
+        "live_after": "0x1534"
+       }
+      ]
+     }
+    ],
+    "predicted_record_order_pairs_only": [
+     0,
+     12,
+     2,
+     14,
+     5
+    ],
+    "after_pairs_live": "0x1534",
+    "root": {
+     "record": 11,
+     "eligible_at_opening": true,
+     "draws": null,
+     "status": "unknown_root_draw_count_not_predicted"
+    },
+    "stopped": null
+   },
+   "observed_pair_actions": [
+    {
+     "frame": 2807,
+     "record": 0,
+     "live_from": "0xB957",
+     "live_to": "0xCEB8",
+     "draws": 2
+    },
+    {
+     "frame": 3355,
+     "record": 12,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1
+    },
+    {
+     "frame": 3913,
+     "record": 2,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1
+    },
+    {
+     "frame": 4285,
+     "record": 14,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1
+    },
+    {
+     "frame": 4595,
+     "record": 5,
+     "live_from": "0xE33D",
+     "live_to": "0x1534",
+     "draws": 1
+    }
+   ],
+   "metrics": {
+    "pairs_live_ok": 3,
+    "pairs_actor_ok": 3,
+    "pairs_total": 3,
+    "actions_ok": 5,
+    "actions_total": 5,
+    "first_deviation": null
+   },
+   "stop_note": "After pairs: opponent navi record 11 and player navi record -1 act; their draw counts are measured but not modelled. Slot-in and chip-HP deletion are outside this prediction."
+  },
+  {
+   "id": "R8-C-BASELINE-T2",
+   "trace_id": "R8-TRACE-T2",
+   "kind": "natural_baseline",
+   "turn": 2,
+   "entry": "battle_start_snapshot_frame_2419",
+   "opening": {
+    "pre_selection_word": "0x8B44",
+    "selection_draws": 8,
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     19
+    ],
+    "opening_records": {
+     "0": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "2": {
+      "chip": 52,
+      "hp": 120,
+      "sp": 160,
+      "ap": 20,
+      "w6": "0x000A",
+      "elem": 0,
+      "tag": "0x5934"
+     },
+     "5": {
+      "chip": 68,
+      "hp": 90,
+      "sp": 100,
+      "ap": 60,
+      "w6": "0x4010",
+      "elem": 4,
+      "tag": "0x5544"
+     },
+     "11": {
+      "chip": 239,
+      "hp": 350,
+      "sp": 50,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "13": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "15": {
+      "chip": 5,
+      "hp": 70,
+      "sp": 100,
+      "ap": 50,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7305"
+     },
+     "19": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "ap": 0,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x0000"
+     }
+    },
+    "input": {
+     "press_unit": "A hold 1 frame + 30 blank",
+     "first_a_frame_relative_to_2419": 1,
+     "pre_selection_frame": 6243,
+     "selection_frame": 6244,
+     "battle_start_frame": 2419
+    }
+   },
+   "frozen_predictions": {
+    "turn": 2,
+    "pre_selection_word": "0x8B44",
+    "post_selection_word": "0x8F0F",
+    "pairs": [
+     {
+      "pair_index": 0,
+      "player": 0,
+      "opponent": 13,
+      "pre_action_live": "0x8F0F",
+      "player_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": true,
+      "tie_two_updates": "0xAFB1",
+      "tie_low_bit": 1,
+      "first_actor": 13,
+      "predicted_actions": [
+       {
+        "record": 13,
+        "draws": 2,
+        "live_after": "0xAFB1"
+       },
+       {
+        "record": 0,
+        "draws": 1,
+        "live_after": "0x5932"
+       }
+      ]
+     },
+     {
+      "pair_index": 1,
+      "player": 2,
+      "opponent": 15,
+      "pre_action_live": "0x5932",
+      "player_state": {
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 5,
+       "hp": 70,
+       "sp": 100,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": false,
+      "first_actor": 2,
+      "predicted_actions": [
+       {
+        "record": 2,
+        "draws": 1,
+        "live_after": "0xDE81"
+       },
+       {
+        "record": 15,
+        "draws": 1,
+        "live_after": "0x691C"
+       }
+      ]
+     },
+     {
+      "pair_index": 2,
+      "player": 5,
+      "opponent": 19,
+      "pre_action_live": "0x691C",
+      "player_state": {
+       "chip": 68,
+       "hp": 90,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent_state": {
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 5,
+      "predicted_actions": [
+       {
+        "record": 5,
+        "draws": 1,
+        "live_after": "0x70D1"
+       }
+      ]
+     }
+    ],
+    "predicted_record_order_pairs_only": [
+     13,
+     0,
+     2,
+     15,
+     5
+    ],
+    "after_pairs_live": "0x70D1",
+    "root": {
+     "record": 11,
+     "eligible_at_opening": true,
+     "draws": null,
+     "status": "unknown_root_draw_count_not_predicted"
+    },
+    "stopped": null
+   },
+   "observed_pair_actions": [
+    {
+     "frame": 6558,
+     "record": 13,
+     "live_from": "0x8F0F",
+     "live_to": "0xAFB1",
+     "draws": 2
+    },
+    {
+     "frame": 7106,
+     "record": 0,
+     "live_from": "0xAFB1",
+     "live_to": "0x5932",
+     "draws": 1
+    },
+    {
+     "frame": 7664,
+     "record": 2,
+     "live_from": "0x5932",
+     "live_to": "0xDE81",
+     "draws": 1
+    },
+    {
+     "frame": 8036,
+     "record": 15,
+     "live_from": "0xDE81",
+     "live_to": "0x691C",
+     "draws": 1
+    },
+    {
+     "frame": 8594,
+     "record": 5,
+     "live_from": "0x691C",
+     "live_to": "0x70D1",
+     "draws": 1
+    }
+   ],
+   "metrics": {
+    "pairs_live_ok": 3,
+    "pairs_actor_ok": 3,
+    "pairs_total": 3,
+    "actions_ok": 5,
+    "actions_total": 5,
+    "first_deviation": null
+   },
+   "stop_note": "After pairs: opponent navi record 11 and player navi record -1 act; their draw counts are measured but not modelled. Slot-in and chip-HP deletion are outside this prediction."
+  },
+  {
+   "id": "R8-C-BUILD-A",
+   "trace_id": "R8-TRACE-BUILD-A",
+   "kind": "legal_slot_swap",
+   "turn": 1,
+   "entry": "battle_start_snapshot_frame_2419",
+   "opening": {
+    "pre_selection_word": "0xE2EA",
+    "selection_draws": 8,
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "opening_records": {
+     "0": {
+      "chip": 30,
+      "hp": 130,
+      "sp": 90,
+      "ap": 90,
+      "w6": "0x2030",
+      "elem": 2,
+      "tag": "0x451E"
+     },
+     "2": {
+      "chip": 52,
+      "hp": 120,
+      "sp": 160,
+      "ap": 20,
+      "w6": "0x000A",
+      "elem": 0,
+      "tag": "0x5934"
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "ap": 60,
+      "w6": "0x4010",
+      "elem": 4,
+      "tag": "0x5544"
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "ap": 50,
+      "w6": "0x00D0",
+      "elem": 0,
+      "tag": "0x6477"
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "ap": 0,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x0000"
+     }
+    },
+    "input": {
+     "press_unit": "A hold 1 frame + 30 blank",
+     "first_a_frame_relative_to_2419": 1,
+     "pre_selection_frame": 2265,
+     "selection_frame": 2266,
+     "battle_start_frame": 2419
+    }
+   },
+   "frozen_predictions": {
+    "turn": 1,
+    "pre_selection_word": "0xE2EA",
+    "post_selection_word": "0xB957",
+    "pairs": [
+     {
+      "pair_index": 0,
+      "player": 0,
+      "opponent": 12,
+      "pre_action_live": "0xB957",
+      "player_state": {
+       "chip": 30,
+       "hp": 130,
+       "sp": 90,
+       "elem": 2
+      },
+      "opponent_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": false,
+      "first_actor": 0,
+      "predicted_actions": [
+       {
+        "record": 0,
+        "draws": 3,
+        "live_after": "0x7CCD"
+       },
+       {
+        "record": 12,
+        "draws": 1,
+        "live_after": "0xE533"
+       }
+      ]
+     },
+     {
+      "pair_index": 1,
+      "player": 2,
+      "opponent": 14,
+      "pre_action_live": "0xE533",
+      "player_state": {
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": false,
+      "first_actor": 2,
+      "predicted_actions": [
+       {
+        "record": 2,
+        "draws": 1,
+        "live_after": "0xE33D"
+       },
+       {
+        "record": 14,
+        "draws": 1,
+        "live_after": "0x1534"
+       }
+      ]
+     },
+     {
+      "pair_index": 2,
+      "player": 5,
+      "opponent": 18,
+      "pre_action_live": "0x1534",
+      "player_state": {
+       "chip": 68,
+       "hp": 120,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent_state": {
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 5,
+      "predicted_actions": [
+       {
+        "record": 5,
+        "draws": 1,
+        "live_after": "0xE82D"
+       }
+      ]
+     }
+    ],
+    "predicted_record_order_pairs_only": [
+     0,
+     12,
+     2,
+     14,
+     5
+    ],
+    "after_pairs_live": "0xE82D",
+    "root": {
+     "record": 11,
+     "eligible_at_opening": true,
+     "draws": null,
+     "status": "unknown_root_draw_count_not_predicted"
+    },
+    "stopped": null,
+    "deck_slots": {
+     "1": 3,
+     "2": 4,
+     "3": 6,
+     "4": 1,
+     "5": 5,
+     "6": 7,
+     "7": 2,
+     "8": 0,
+     "9": 8,
+     "10": 9,
+     "11": 10
+    },
+    "opening_records": {
+     "0": {
+      "chip": 30,
+      "hp": 130,
+      "sp": 90,
+      "elem": 2
+     },
+     "2": {
+      "chip": 52,
+      "hp": 120,
+      "sp": 160,
+      "elem": 0
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "elem": 4
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "elem": 0
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "elem": 0
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "elem": 0
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "elem": 0
+     }
+    }
+   },
+   "observed_pair_actions": [
+    {
+     "frame": 2807,
+     "record": 0,
+     "live_from": "0xB957",
+     "live_to": "0x7CCD",
+     "draws": 3
+    },
+    {
+     "frame": 3324,
+     "record": 12,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1
+    },
+    {
+     "frame": 3882,
+     "record": 2,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1
+    },
+    {
+     "frame": 4254,
+     "record": 14,
+     "live_from": "0xE33D",
+     "live_to": "0x1534",
+     "draws": 1
+    },
+    {
+     "frame": 4564,
+     "record": 5,
+     "live_from": "0x1534",
+     "live_to": "0xE82D",
+     "draws": 1
+    }
+   ],
+   "metrics": {
+    "pairs_live_ok": 3,
+    "pairs_actor_ok": 3,
+    "pairs_total": 3,
+    "actions_ok": 5,
+    "actions_total": 5,
+    "first_deviation": null
+   },
+   "stop_note": "After pairs: opponent navi record 11 and player navi record -1 act; their draw counts are measured but not modelled. Slot-in and chip-HP deletion are outside this prediction."
+  },
+  {
+   "id": "R8-C-BUILD-B",
+   "trace_id": "R8-TRACE-BUILD-B",
+   "kind": "legal_slot_swap",
+   "turn": 1,
+   "entry": "battle_start_snapshot_frame_2419",
+   "opening": {
+    "pre_selection_word": "0xE2EA",
+    "selection_draws": 8,
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "opening_records": {
+     "0": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "2": {
+      "chip": 6,
+      "hp": 90,
+      "sp": 90,
+      "ap": 60,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7806"
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "ap": 60,
+      "w6": "0x4010",
+      "elem": 4,
+      "tag": "0x5544"
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "ap": 50,
+      "w6": "0x00D0",
+      "elem": 0,
+      "tag": "0x6477"
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "ap": 0,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x0000"
+     }
+    },
+    "input": {
+     "press_unit": "A hold 1 frame + 30 blank",
+     "first_a_frame_relative_to_2419": 1,
+     "pre_selection_frame": 2265,
+     "selection_frame": 2266,
+     "battle_start_frame": 2419
+    }
+   },
+   "frozen_predictions": {
+    "turn": 1,
+    "pre_selection_word": "0xE2EA",
+    "post_selection_word": "0xB957",
+    "pairs": [
+     {
+      "pair_index": 0,
+      "player": 0,
+      "opponent": 12,
+      "pre_action_live": "0xB957",
+      "player_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": true,
+      "tie_two_updates": "0xCEB8",
+      "tie_low_bit": 0,
+      "first_actor": 0,
+      "predicted_actions": [
+       {
+        "record": 0,
+        "draws": 2,
+        "live_after": "0xCEB8"
+       },
+       {
+        "record": 12,
+        "draws": 1,
+        "live_after": "0x7CCD"
+       }
+      ]
+     },
+     {
+      "pair_index": 1,
+      "player": 2,
+      "opponent": 14,
+      "pre_action_live": "0x7CCD",
+      "player_state": {
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": false,
+      "first_actor": 14,
+      "predicted_actions": [
+       {
+        "record": 14,
+        "draws": 1,
+        "live_after": "0xE533"
+       },
+       {
+        "record": 2,
+        "draws": 1,
+        "live_after": "0xE33D"
+       }
+      ]
+     },
+     {
+      "pair_index": 2,
+      "player": 5,
+      "opponent": 18,
+      "pre_action_live": "0xE33D",
+      "player_state": {
+       "chip": 68,
+       "hp": 120,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent_state": {
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 5,
+      "predicted_actions": [
+       {
+        "record": 5,
+        "draws": 1,
+        "live_after": "0x1534"
+       }
+      ]
+     }
+    ],
+    "predicted_record_order_pairs_only": [
+     0,
+     12,
+     14,
+     2,
+     5
+    ],
+    "after_pairs_live": "0x1534",
+    "root": {
+     "record": 11,
+     "eligible_at_opening": true,
+     "draws": null,
+     "status": "unknown_root_draw_count_not_predicted"
+    },
+    "stopped": null,
+    "deck_slots": {
+     "1": 0,
+     "2": 4,
+     "3": 1,
+     "4": 6,
+     "5": 5,
+     "6": 7,
+     "7": 2,
+     "8": 3,
+     "9": 8,
+     "10": 9,
+     "11": 10
+    },
+    "opening_records": {
+     "0": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "elem": 0
+     },
+     "2": {
+      "chip": 6,
+      "hp": 90,
+      "sp": 90,
+      "elem": 0
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "elem": 4
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "elem": 0
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "elem": 0
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "elem": 0
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "elem": 0
+     }
+    }
+   },
+   "observed_pair_actions": [
+    {
+     "frame": 2807,
+     "record": 0,
+     "live_from": "0xB957",
+     "live_to": "0xCEB8",
+     "draws": 2
+    },
+    {
+     "frame": 3355,
+     "record": 12,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1
+    },
+    {
+     "frame": 3913,
+     "record": 14,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1
+    },
+    {
+     "frame": 4223,
+     "record": 2,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1
+    },
+    {
+     "frame": 4847,
+     "record": 5,
+     "live_from": "0xE33D",
+     "live_to": "0x1534",
+     "draws": 1
+    }
+   ],
+   "metrics": {
+    "pairs_live_ok": 3,
+    "pairs_actor_ok": 3,
+    "pairs_total": 3,
+    "actions_ok": 5,
+    "actions_total": 5,
+    "first_deviation": null
+   },
+   "stop_note": "After pairs: opponent navi record 11 and player navi record -1 act; their draw counts are measured but not modelled. Slot-in and chip-HP deletion are outside this prediction."
+  },
+  {
+   "id": "R8-C-SWAP-1-7",
+   "trace_id": "R8-TRACE-SWAP-1-7",
+   "kind": "legal_slot_swap",
+   "turn": 1,
+   "entry": "battle_start_snapshot_frame_2419",
+   "opening": {
+    "pre_selection_word": "0xE2EA",
+    "selection_draws": 8,
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "opening_records": {
+     "0": {
+      "chip": 8,
+      "hp": 40,
+      "sp": 160,
+      "ap": 20,
+      "w6": "0x2010",
+      "elem": 2,
+      "tag": "0x7008"
+     },
+     "2": {
+      "chip": 52,
+      "hp": 120,
+      "sp": 160,
+      "ap": 20,
+      "w6": "0x000A",
+      "elem": 0,
+      "tag": "0x5934"
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "ap": 60,
+      "w6": "0x4010",
+      "elem": 4,
+      "tag": "0x5544"
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "ap": 50,
+      "w6": "0x00D0",
+      "elem": 0,
+      "tag": "0x6477"
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "ap": 0,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x0000"
+     }
+    },
+    "input": {
+     "press_unit": "A hold 1 frame + 30 blank",
+     "first_a_frame_relative_to_2419": 1,
+     "pre_selection_frame": 2265,
+     "selection_frame": 2266,
+     "battle_start_frame": 2419
+    }
+   },
+   "frozen_predictions": {
+    "turn": 1,
+    "pre_selection_word": "0xE2EA",
+    "post_selection_word": "0xB957",
+    "pairs": [
+     {
+      "pair_index": 0,
+      "player": 0,
+      "opponent": 12,
+      "pre_action_live": "0xB957",
+      "player_state": {
+       "chip": 8,
+       "hp": 40,
+       "sp": 160,
+       "elem": 2
+      },
+      "opponent_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": false,
+      "first_actor": 0,
+      "predicted_actions": [
+       {
+        "record": 0,
+        "draws": 1,
+        "live_after": "0x9762"
+       },
+       {
+        "record": 12,
+        "draws": 1,
+        "live_after": "0xCEB8"
+       }
+      ]
+     },
+     {
+      "pair_index": 1,
+      "player": 2,
+      "opponent": 14,
+      "pre_action_live": "0xCEB8",
+      "player_state": {
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": false,
+      "first_actor": 2,
+      "predicted_actions": [
+       {
+        "record": 2,
+        "draws": 1,
+        "live_after": "0x7CCD"
+       },
+       {
+        "record": 14,
+        "draws": 1,
+        "live_after": "0xE533"
+       }
+      ]
+     },
+     {
+      "pair_index": 2,
+      "player": 5,
+      "opponent": 18,
+      "pre_action_live": "0xE533",
+      "player_state": {
+       "chip": 68,
+       "hp": 120,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent_state": {
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 5,
+      "predicted_actions": [
+       {
+        "record": 5,
+        "draws": 1,
+        "live_after": "0xE33D"
+       }
+      ]
+     }
+    ],
+    "predicted_record_order_pairs_only": [
+     0,
+     12,
+     2,
+     14,
+     5
+    ],
+    "after_pairs_live": "0xE33D",
+    "root": {
+     "record": 11,
+     "eligible_at_opening": true,
+     "draws": null,
+     "status": "unknown_root_draw_count_not_predicted"
+    },
+    "stopped": null,
+    "deck_slots": {
+     "1": 2,
+     "2": 4,
+     "3": 6,
+     "4": 1,
+     "5": 5,
+     "6": 7,
+     "7": 0,
+     "8": 3,
+     "9": 8,
+     "10": 9,
+     "11": 10
+    },
+    "opening_records": {
+     "0": {
+      "chip": 8,
+      "hp": 40,
+      "sp": 160,
+      "elem": 2
+     },
+     "2": {
+      "chip": 52,
+      "hp": 120,
+      "sp": 160,
+      "elem": 0
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "elem": 4
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "elem": 0
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "elem": 0
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "elem": 0
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "elem": 0
+     }
+    }
+   },
+   "observed_pair_actions": [
+    {
+     "frame": 2807,
+     "record": 0,
+     "live_from": "0xB957",
+     "live_to": "0x9762",
+     "draws": 1
+    },
+    {
+     "frame": 3355,
+     "record": 12,
+     "live_from": "0x9762",
+     "live_to": "0xCEB8",
+     "draws": 1
+    },
+    {
+     "frame": 3913,
+     "record": 2,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1
+    },
+    {
+     "frame": 4285,
+     "record": 14,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1
+    },
+    {
+     "frame": 4595,
+     "record": 5,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1
+    }
+   ],
+   "metrics": {
+    "pairs_live_ok": 3,
+    "pairs_actor_ok": 3,
+    "pairs_total": 3,
+    "actions_ok": 5,
+    "actions_total": 5,
+    "first_deviation": null
+   },
+   "stop_note": "After pairs: opponent navi record 11 and player navi record -1 act; their draw counts are measured but not modelled. Slot-in and chip-HP deletion are outside this prediction."
+  },
+  {
+   "id": "R8-C-C1",
+   "trace_id": "R8-TRACE-C1",
+   "kind": "controlled_record_replace",
+   "turn": 1,
+   "entry": "battle_start_snapshot_frame_2419",
+   "opening": {
+    "pre_selection_word": "0xE2EA",
+    "selection_draws": 8,
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "opening_records": {
+     "0": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "2": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "ap": 50,
+      "w6": "0x00D0",
+      "elem": 0,
+      "tag": "0x6477"
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "ap": 60,
+      "w6": "0x4010",
+      "elem": 4,
+      "tag": "0x5544"
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "ap": 50,
+      "w6": "0x00D0",
+      "elem": 0,
+      "tag": "0x6477"
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "ap": 0,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x0000"
+     }
+    },
+    "input": {
+     "press_unit": "A hold 1 frame + 30 blank",
+     "first_a_frame_relative_to_2419": 1,
+     "pre_selection_frame": 2265,
+     "selection_frame": 2266,
+     "battle_start_frame": 2419
+    }
+   },
+   "frozen_predictions": {
+    "turn": 1,
+    "pre_selection_word": "0xE2EA",
+    "post_selection_word": "0xB957",
+    "pairs": [
+     {
+      "pair_index": 0,
+      "player": 0,
+      "opponent": 12,
+      "pre_action_live": "0xB957",
+      "player_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": true,
+      "tie_two_updates": "0xCEB8",
+      "tie_low_bit": 0,
+      "first_actor": 0,
+      "predicted_actions": [
+       {
+        "record": 0,
+        "draws": 2,
+        "live_after": "0xCEB8"
+       },
+       {
+        "record": 12,
+        "draws": 1,
+        "live_after": "0x7CCD"
+       }
+      ]
+     },
+     {
+      "pair_index": 1,
+      "player": 2,
+      "opponent": 14,
+      "pre_action_live": "0x7CCD",
+      "player_state": {
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": true,
+      "tie_two_updates": "0xE33D",
+      "tie_low_bit": 1,
+      "first_actor": 14,
+      "predicted_actions": [
+       {
+        "record": 14,
+        "draws": 2,
+        "live_after": "0xE33D"
+       },
+       {
+        "record": 2,
+        "draws": 1,
+        "live_after": "0x1534"
+       }
+      ]
+     },
+     {
+      "pair_index": 2,
+      "player": 5,
+      "opponent": 18,
+      "pre_action_live": "0x1534",
+      "player_state": {
+       "chip": 68,
+       "hp": 120,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent_state": {
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 5,
+      "predicted_actions": [
+       {
+        "record": 5,
+        "draws": 1,
+        "live_after": "0xE82D"
+       }
+      ]
+     }
+    ],
+    "predicted_record_order_pairs_only": [
+     0,
+     12,
+     14,
+     2,
+     5
+    ],
+    "after_pairs_live": "0xE82D",
+    "root": {
+     "record": 11,
+     "eligible_at_opening": true,
+     "draws": null,
+     "status": "unknown_root_draw_count_not_predicted"
+    },
+    "stopped": null
+   },
+   "observed_pair_actions": [
+    {
+     "frame": 2807,
+     "record": 0,
+     "live_from": "0xB957",
+     "live_to": "0xCEB8",
+     "draws": 2
+    },
+    {
+     "frame": 3355,
+     "record": 12,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1
+    },
+    {
+     "frame": 3913,
+     "record": 14,
+     "live_from": "0x7CCD",
+     "live_to": "0xE33D",
+     "draws": 2
+    },
+    {
+     "frame": 4223,
+     "record": 2,
+     "live_from": "0xE33D",
+     "live_to": "0x1534",
+     "draws": 1
+    },
+    {
+     "frame": 4533,
+     "record": 5,
+     "live_from": "0x1534",
+     "live_to": "0xE82D",
+     "draws": 1
+    }
+   ],
+   "metrics": {
+    "pairs_live_ok": 3,
+    "pairs_actor_ok": 3,
+    "pairs_total": 3,
+    "actions_ok": 5,
+    "actions_total": 5,
+    "first_deviation": null
+   },
+   "stop_note": "After pairs: opponent navi record 11 and player navi record -1 act; their draw counts are measured but not modelled. Slot-in and chip-HP deletion are outside this prediction."
+  },
+  {
+   "id": "R8-C-C2",
+   "trace_id": "R8-TRACE-C2",
+   "kind": "controlled_record_replace",
+   "turn": 1,
+   "entry": "battle_start_snapshot_frame_2419",
+   "opening": {
+    "pre_selection_word": "0xE2EA",
+    "selection_draws": 8,
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "opening_records": {
+     "0": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "2": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "ap": 50,
+      "w6": "0x00D0",
+      "elem": 0,
+      "tag": "0x6477"
+     },
+     "5": {
+      "chip": 68,
+      "hp": 120,
+      "sp": 100,
+      "ap": 60,
+      "w6": "0x4010",
+      "elem": 4,
+      "tag": "0x5544"
+     },
+     "11": {
+      "chip": 239,
+      "hp": 500,
+      "sp": 50,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "12": {
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "14": {
+      "chip": 119,
+      "hp": 80,
+      "sp": 130,
+      "ap": 50,
+      "w6": "0x00D0",
+      "elem": 0,
+      "tag": "0x6477"
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "ap": 0,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x0000"
+     }
+    },
+    "input": {
+     "press_unit": "A hold 1 frame + 30 blank",
+     "first_a_frame_relative_to_2419": 1,
+     "pre_selection_frame": 2265,
+     "selection_frame": 2266,
+     "battle_start_frame": 2419
+    }
+   },
+   "frozen_predictions": {
+    "turn": 1,
+    "pre_selection_word": "0xE2EA",
+    "post_selection_word": "0xB957",
+    "pairs": [
+     {
+      "pair_index": 0,
+      "player": 0,
+      "opponent": 12,
+      "pre_action_live": "0xB957",
+      "player_state": {
+       "chip": 239,
+       "hp": 500,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": true,
+      "tie_two_updates": "0xCEB8",
+      "tie_low_bit": 0,
+      "first_actor": 0,
+      "predicted_actions": [
+       {
+        "record": 0,
+        "draws": 3,
+        "live_after": "0x7CCD"
+       },
+       {
+        "record": 12,
+        "draws": 1,
+        "live_after": "0xE533"
+       }
+      ]
+     },
+     {
+      "pair_index": 1,
+      "player": 2,
+      "opponent": 14,
+      "pre_action_live": "0xE533",
+      "player_state": {
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": true,
+      "tie": true,
+      "tie_two_updates": "0x1534",
+      "tie_low_bit": 0,
+      "first_actor": 2,
+      "predicted_actions": [
+       {
+        "record": 2,
+        "draws": 2,
+        "live_after": "0x1534"
+       },
+       {
+        "record": 14,
+        "draws": 1,
+        "live_after": "0xE82D"
+       }
+      ]
+     },
+     {
+      "pair_index": 2,
+      "player": 5,
+      "opponent": 18,
+      "pre_action_live": "0xE82D",
+      "player_state": {
+       "chip": 68,
+       "hp": 120,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent_state": {
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 5,
+      "predicted_actions": [
+       {
+        "record": 5,
+        "draws": 1,
+        "live_after": "0xC54C"
+       }
+      ]
+     }
+    ],
+    "predicted_record_order_pairs_only": [
+     0,
+     12,
+     2,
+     14,
+     5
+    ],
+    "after_pairs_live": "0xC54C",
+    "root": {
+     "record": 11,
+     "eligible_at_opening": true,
+     "draws": null,
+     "status": "unknown_root_draw_count_not_predicted"
+    },
+    "stopped": null
+   },
+   "observed_pair_actions": [
+    {
+     "frame": 2807,
+     "record": 0,
+     "live_from": "0xB957",
+     "live_to": "0x7CCD",
+     "draws": 3
+    },
+    {
+     "frame": 3138,
+     "record": 12,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1
+    },
+    {
+     "frame": 3696,
+     "record": 2,
+     "live_from": "0xE533",
+     "live_to": "0x1534",
+     "draws": 2
+    },
+    {
+     "frame": 4006,
+     "record": 14,
+     "live_from": "0x1534",
+     "live_to": "0xE82D",
+     "draws": 1
+    },
+    {
+     "frame": 4316,
+     "record": 5,
+     "live_from": "0xE82D",
+     "live_to": "0xC54C",
+     "draws": 1
+    }
+   ],
+   "metrics": {
+    "pairs_live_ok": 3,
+    "pairs_actor_ok": 3,
+    "pairs_total": 3,
+    "actions_ok": 5,
+    "actions_total": 5,
+    "first_deviation": null
+   },
+   "stop_note": "After pairs: opponent navi record 11 and player navi record -1 act; their draw counts are measured but not modelled. Slot-in and chip-HP deletion are outside this prediction."
+  },
+  {
+   "id": "R8-C-BASELINE-T3",
+   "trace_id": "R8-TRACE-T3",
+   "kind": "natural_baseline",
+   "turn": 3,
+   "entry": "battle_start_snapshot_frame_2419_turn3_start_11199",
+   "opening": {
+    "pre_selection_word": "0xCF97",
+    "selection_draws": 8,
+    "player_records": [
+     1,
+     3,
+     7
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     18
+    ],
+    "opening_records": {
+     "1": {
+      "chip": 31,
+      "hp": 130,
+      "sp": 90,
+      "ap": 90,
+      "w6": "0x4030",
+      "elem": 4,
+      "tag": "0x441F"
+     },
+     "3": {
+      "chip": 6,
+      "hp": 90,
+      "sp": 90,
+      "ap": 60,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7806"
+     },
+     "7": {
+      "chip": 30,
+      "hp": 130,
+      "sp": 90,
+      "ap": 90,
+      "w6": "0x2030",
+      "elem": 2,
+      "tag": "0x451E"
+     },
+     "11": {
+      "chip": 239,
+      "hp": 150,
+      "sp": 50,
+      "ap": 30,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x46EF"
+     },
+     "13": {
+      "chip": 4,
+      "hp": 0,
+      "sp": 180,
+      "ap": 30,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7004"
+     },
+     "15": {
+      "chip": 5,
+      "hp": 0,
+      "sp": 100,
+      "ap": 50,
+      "w6": "0x0010",
+      "elem": 0,
+      "tag": "0x7305"
+     },
+     "18": {
+      "chip": 0,
+      "hp": 0,
+      "sp": 0,
+      "ap": 0,
+      "w6": "0x0000",
+      "elem": 0,
+      "tag": "0x0000"
+     }
+    }
+   },
+   "frozen_predictions": {
+    "turn": 3,
+    "pre_selection_word": "0xCF97",
+    "post_selection_word": "0xF9A1",
+    "pairs": [
+     {
+      "pair_index": 0,
+      "player": 1,
+      "opponent": 13,
+      "pre_action_live": "0xF9A1",
+      "player_state": {
+       "chip": 31,
+       "hp": 130,
+       "sp": 90,
+       "elem": 4
+      },
+      "opponent_state": {
+       "chip": 4,
+       "hp": 0,
+       "sp": 180,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 1,
+      "predicted_actions": [
+       {
+        "record": 1,
+        "draws": 3,
+        "live_after": "0xA840"
+       }
+      ]
+     },
+     {
+      "pair_index": 1,
+      "player": 3,
+      "opponent": 15,
+      "pre_action_live": "0xA840",
+      "player_state": {
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent_state": {
+       "chip": 5,
+       "hp": 0,
+       "sp": 100,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 3,
+      "predicted_actions": [
+       {
+        "record": 3,
+        "draws": 1,
+        "live_after": "0x240D"
+       }
+      ]
+     },
+     {
+      "pair_index": 2,
+      "player": 7,
+      "opponent": 18,
+      "pre_action_live": "0x240D",
+      "player_state": {
+       "chip": 30,
+       "hp": 130,
+       "sp": 90,
+       "elem": 2
+      },
+      "opponent_state": {
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      },
+      "player_eligible": true,
+      "opponent_eligible": false,
+      "tie": false,
+      "first_actor": 7,
+      "predicted_actions": [
+       {
+        "record": 7,
+        "draws": 3,
+        "live_after": "0x5FF2"
+       }
+      ]
+     }
+    ],
+    "predicted_record_order_pairs_only": [
+     1,
+     3,
+     7
+    ],
+    "after_pairs_live": "0x5FF2",
+    "root": {
+     "record": 11,
+     "eligible_at_opening": true,
+     "draws": null,
+     "status": "unknown_root_draw_count_not_predicted"
+    },
+    "stopped": null
+   },
+   "observed_pair_actions": [
+    {
+     "frame": 11487,
+     "record": 1,
+     "live_from": "0xF9A1",
+     "live_to": "0xA840",
+     "draws": 3
+    },
+    {
+     "frame": 12004,
+     "record": 3,
+     "live_from": "0xA840",
+     "live_to": "0x2578",
+     "draws": 2
+    }
+   ],
+   "ko_truncation": true,
+   "metrics": {
+    "pairs_live_ok": 2,
+    "pairs_actor_ok": 2,
+    "pairs_total": 2,
+    "actions_ok": 1,
+    "actions_total": 2,
+    "first_deviation": {
+     "pair": 1,
+     "record": 3,
+     "field": "action_draws",
+     "pred": 1,
+     "obs": 2,
+     "unknown_step": "KO extra generator call at 0x0802C4AD"
+    }
+   },
+   "stop_note": "Pair 0 (record 1) and pair 1 actor (record 3) predicted. The KO call at 0x0802C4AD adds one draw in the same frame; prediction stops at that unknown step before pair 2 (record 7) and the navi records."
+  }
+ ],
+ "heldout_same_path": {
+  "selection": "next 20 unsigned 16-bit words at stride 17 from 0 whose first six generator low bits are 000001 (indices 20..39; first 20 were used in round7-live-initiative)",
+  "cases": [
+   {
+    "state": "0x5544",
+    "bits8": "00000101",
+    "predicted_action_live": "0x0A47",
+    "predicted_tie_two_updates": "0xB72B",
+    "predicted_first_actor": 12,
+    "observed_action_live": "0x0A47",
+    "observed_first_actor": 12,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x5566",
+    "bits8": "00000110",
+    "predicted_action_live": "0x3BF8",
+    "predicted_tie_two_updates": "0x8F74",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0x3BF8",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x5896",
+    "bits8": "00000111",
+    "predicted_action_live": "0xF577",
+    "predicted_tie_two_updates": "0xAFD9",
+    "predicted_first_actor": 12,
+    "observed_action_live": "0xF577",
+    "observed_first_actor": 12,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x5940",
+    "bits8": "00000101",
+    "predicted_action_live": "0x4493",
+    "predicted_tie_two_updates": "0x6693",
+    "predicted_first_actor": 12,
+    "observed_action_live": "0x4493",
+    "observed_first_actor": 12,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x5FB1",
+    "bits8": "00000100",
+    "predicted_action_live": "0xE424",
+    "predicted_tie_two_updates": "0xFCBC",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0xE424",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x6611",
+    "bits8": "00000111",
+    "predicted_action_live": "0xD9B7",
+    "predicted_tie_two_updates": "0xF816",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0xD9B7",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x6633",
+    "bits8": "00000101",
+    "predicted_action_live": "0x0A69",
+    "predicted_tie_two_updates": "0xB77D",
+    "predicted_first_actor": 12,
+    "observed_action_live": "0x0A69",
+    "observed_first_actor": 12,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x6CE8",
+    "bits8": "00000100",
+    "predicted_action_live": "0xD89A",
+    "predicted_tie_two_updates": "0xDA46",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0xD89A",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x749C",
+    "bits8": "00000101",
+    "predicted_action_live": "0x2699",
+    "predicted_tie_two_updates": "0x782B",
+    "predicted_first_actor": 12,
+    "observed_action_live": "0x2699",
+    "observed_first_actor": 12,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x7A0E",
+    "bits8": "00000110",
+    "predicted_action_live": "0xFDBC",
+    "predicted_tie_two_updates": "0x7C97",
+    "predicted_first_actor": 12,
+    "observed_action_live": "0xFDBC",
+    "observed_first_actor": 12,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x7A96",
+    "bits8": "00000111",
+    "predicted_action_live": "0xCB85",
+    "predicted_tie_two_updates": "0x9538",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0xCB85",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x7B40",
+    "bits8": "00000100",
+    "predicted_action_live": "0x1A9C",
+    "predicted_tie_two_updates": "0x4C75",
+    "predicted_first_actor": 12,
+    "observed_action_live": "0x1A9C",
+    "observed_first_actor": 12,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x7D60",
+    "bits8": "00000101",
+    "predicted_action_live": "0xE8ED",
+    "predicted_tie_two_updates": "0x745E",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0xE8ED",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x8217",
+    "bits8": "00000101",
+    "predicted_action_live": "0x007F",
+    "predicted_tie_two_updates": "0xC2A2",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0x007F",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x84E1",
+    "bits8": "00000110",
+    "predicted_action_live": "0x2746",
+    "predicted_tie_two_updates": "0x8C10",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0x2746",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x85CF",
+    "bits8": "00000110",
+    "predicted_action_live": "0x3B56",
+    "predicted_tie_two_updates": "0x80A2",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0x3B56",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x88EE",
+    "bits8": "00000110",
+    "predicted_action_live": "0x09BC",
+    "predicted_tie_two_updates": "0xA898",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0x09BC",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x8BB8",
+    "bits8": "00000101",
+    "predicted_action_live": "0x2629",
+    "predicted_tie_two_updates": "0x6E3B",
+    "predicted_first_actor": 12,
+    "observed_action_live": "0x2629",
+    "observed_first_actor": 12,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x91B2",
+    "bits8": "00000111",
+    "predicted_action_live": "0xCB15",
+    "predicted_tie_two_updates": "0x8B48",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0xCB15",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   },
+   {
+    "state": "0x926D",
+    "bits8": "00000100",
+    "predicted_action_live": "0xF45A",
+    "predicted_tie_two_updates": "0x9104",
+    "predicted_first_actor": 0,
+    "observed_action_live": "0xF45A",
+    "observed_first_actor": 0,
+    "slotsP": "010306",
+    "slotsO": "010307"
+   }
+  ],
+  "metrics": {
+   "total": 20,
+   "success": 20,
+   "first_deviation": null
+  }
+ },
+ "local_cases": {
+  "element_matrix": [
+   {
+    "pc": 4,
+    "oc": 4,
+    "pelem": 0,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 4,
+    "pelem": 0,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 4,
+    "pelem": 0,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 4,
+    "pelem": 0,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 4,
+    "pelem": 0,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 4,
+    "oc": 4,
+    "pelem": 0,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 4,
+    "oc": 12,
+    "pelem": 0,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 12,
+    "pelem": 0,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 12,
+    "pelem": 0,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 12,
+    "pelem": 0,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 12,
+    "pelem": 0,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 12,
+    "pelem": 0,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 8,
+    "pelem": 0,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 8,
+    "pelem": 0,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 8,
+    "pelem": 0,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 8,
+    "pelem": 0,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 8,
+    "pelem": 0,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 8,
+    "pelem": 0,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 20,
+    "pelem": 0,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 20,
+    "pelem": 0,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 20,
+    "pelem": 0,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 20,
+    "pelem": 0,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 20,
+    "pelem": 0,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 20,
+    "pelem": 0,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 31,
+    "pelem": 0,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 31,
+    "pelem": 0,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 31,
+    "pelem": 0,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 31,
+    "pelem": 0,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 31,
+    "pelem": 0,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 4,
+    "oc": 31,
+    "pelem": 0,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 4,
+    "pelem": 1,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 4,
+    "pelem": 1,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 4,
+    "pelem": 1,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 4,
+    "pelem": 1,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 4,
+    "pelem": 1,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 4,
+    "pelem": 1,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 12,
+    "pelem": 1,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 12,
+    "pelem": 1,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 12,
+    "pelem": 1,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 12,
+    "pelem": 1,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 12,
+    "pelem": 1,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 12,
+    "oc": 12,
+    "pelem": 1,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 12,
+    "oc": 8,
+    "pelem": 1,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 8,
+    "pelem": 1,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 8,
+    "pelem": 1,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 8,
+    "pelem": 1,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 8,
+    "pelem": 1,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 8,
+    "pelem": 1,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 20,
+    "pelem": 1,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 20,
+    "pelem": 1,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 20,
+    "pelem": 1,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 20,
+    "pelem": 1,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 20,
+    "pelem": 1,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 20,
+    "pelem": 1,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 31,
+    "pelem": 1,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 31,
+    "pelem": 1,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 31,
+    "pelem": 1,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 31,
+    "pelem": 1,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 12,
+    "oc": 31,
+    "pelem": 1,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 12,
+    "oc": 31,
+    "pelem": 1,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 4,
+    "tie": true
+   },
+   {
+    "pc": 8,
+    "oc": 4,
+    "pelem": 2,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 4,
+    "pelem": 2,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 4,
+    "pelem": 2,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 4,
+    "pelem": 2,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 4,
+    "pelem": 2,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 4,
+    "pelem": 2,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 12,
+    "pelem": 2,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 12,
+    "pelem": 2,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 12,
+    "pelem": 2,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 12,
+    "pelem": 2,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 12,
+    "pelem": 2,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 12,
+    "pelem": 2,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 8,
+    "pelem": 2,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 8,
+    "pelem": 2,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 8,
+    "pelem": 2,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 8,
+    "pelem": 2,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 8,
+    "pelem": 2,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 8,
+    "oc": 8,
+    "pelem": 2,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 8,
+    "oc": 20,
+    "pelem": 2,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 20,
+    "pelem": 2,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 20,
+    "pelem": 2,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 20,
+    "pelem": 2,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 20,
+    "pelem": 2,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 8,
+    "oc": 20,
+    "pelem": 2,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 8,
+    "oc": 31,
+    "pelem": 2,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 31,
+    "pelem": 2,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 31,
+    "pelem": 2,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 31,
+    "pelem": 2,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 31,
+    "pelem": 2,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 8,
+    "oc": 31,
+    "pelem": 2,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 4,
+    "pelem": 3,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 4,
+    "pelem": 3,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 4,
+    "pelem": 3,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 4,
+    "pelem": 3,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 4,
+    "pelem": 3,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 4,
+    "pelem": 3,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 12,
+    "pelem": 3,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 12,
+    "pelem": 3,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 12,
+    "pelem": 3,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 12,
+    "pelem": 3,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 12,
+    "pelem": 3,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 12,
+    "pelem": 3,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 8,
+    "pelem": 3,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 8,
+    "pelem": 3,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 8,
+    "pelem": 3,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 8,
+    "pelem": 3,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 8,
+    "pelem": 3,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 20,
+    "oc": 8,
+    "pelem": 3,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 20,
+    "oc": 20,
+    "pelem": 3,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 20,
+    "pelem": 3,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 20,
+    "pelem": 3,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 20,
+    "pelem": 3,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 20,
+    "pelem": 3,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 20,
+    "oc": 20,
+    "pelem": 3,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 20,
+    "oc": 31,
+    "pelem": 3,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 31,
+    "pelem": 3,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 31,
+    "pelem": 3,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 31,
+    "pelem": 3,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 31,
+    "pelem": 3,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 20,
+    "oc": 31,
+    "pelem": 3,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 4,
+    "pelem": 4,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 4,
+    "pelem": 4,
+    "oelem": 0,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 4,
+    "pelem": 4,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 4,
+    "pelem": 4,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 4,
+    "pelem": 4,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 4,
+    "pelem": 4,
+    "oelem": 0,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 12,
+    "pelem": 4,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 12,
+    "pelem": 4,
+    "oelem": 1,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 12,
+    "pelem": 4,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 12,
+    "pelem": 4,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 12,
+    "pelem": 4,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 4,
+    "tie": true
+   },
+   {
+    "pc": 31,
+    "oc": 12,
+    "pelem": 4,
+    "oelem": 1,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 2,
+    "tie": true
+   },
+   {
+    "pc": 31,
+    "oc": 8,
+    "pelem": 4,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 8,
+    "pelem": 4,
+    "oelem": 2,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 8,
+    "pelem": 4,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 8,
+    "pelem": 4,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 8,
+    "pelem": 4,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 8,
+    "pelem": 4,
+    "oelem": 2,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 20,
+    "pelem": 4,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 20,
+    "pelem": 4,
+    "oelem": 3,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 20,
+    "pelem": 4,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 20,
+    "pelem": 4,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 20,
+    "pelem": 4,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 20,
+    "pelem": 4,
+    "oelem": 3,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 1,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 31,
+    "pelem": 4,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 31,
+    "pelem": 4,
+    "oelem": 4,
+    "psp": 60,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 31,
+    "pelem": 4,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 31,
+    "pelem": 4,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 60,
+    "live_before": "0x18AC",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 3,
+    "tie": false
+   },
+   {
+    "pc": 31,
+    "oc": 31,
+    "pelem": 4,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0xB957",
+    "observed_first": 0,
+    "predicted_first": 0,
+    "observed_draws": 4,
+    "tie": true
+   },
+   {
+    "pc": 31,
+    "oc": 31,
+    "pelem": 4,
+    "oelem": 4,
+    "psp": 180,
+    "osp": 180,
+    "live_before": "0x18AC",
+    "observed_first": 12,
+    "predicted_first": 12,
+    "observed_draws": 4,
+    "tie": true
+   }
+  ],
+  "selection_bit_counterexample": [
+   {
+    "state": "0xE2EA",
+    "bits8": "00000111",
+    "live_pre_action": "0xB957",
+    "two_updates": "0xCEB8",
+    "two_low_bit": 0,
+    "predicted_first": 0,
+    "observed_first": 0
+   },
+   {
+    "state": "0x0093",
+    "bits8": "00000100",
+    "live_pre_action": "0x18AC",
+    "two_updates": "0x1F05",
+    "two_low_bit": 1,
+    "predicted_first": 12,
+    "observed_first": 12
+   },
+   {
+    "state": "0x01CB",
+    "bits8": "00000100",
+    "live_pre_action": "0xD634",
+    "two_updates": "0x9E50",
+    "two_low_bit": 0,
+    "predicted_first": 0,
+    "observed_first": 0
+   }
+  ],
+  "trace_pair_action_inputs": [
+   {
+    "trace": "R8-TRACE-T1",
+    "frame": 2807,
+    "actor": 0,
+    "pair_index": 0,
+    "live_before": "0xB957",
+    "player": {
+     "record": 0,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T1",
+    "frame": 3355,
+    "actor": 12,
+    "pair_index": 0,
+    "live_before": "0xCEB8",
+    "player": {
+     "record": 0,
+     "chip": 4,
+     "hp": 40,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T1",
+    "frame": 3913,
+    "actor": 2,
+    "pair_index": 1,
+    "live_before": "0x7CCD",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 50,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T1",
+    "frame": 4285,
+    "actor": 14,
+    "pair_index": 1,
+    "live_before": "0xE533",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 50,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T1",
+    "frame": 4595,
+    "actor": 5,
+    "pair_index": 2,
+    "live_before": "0xE33D",
+    "player": {
+     "record": 5,
+     "chip": 68,
+     "hp": 90,
+     "sp": 100,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 18,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T2",
+    "frame": 6558,
+    "actor": 13,
+    "pair_index": 0,
+    "live_before": "0x8F0F",
+    "player": {
+     "record": 0,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 13,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T2",
+    "frame": 7106,
+    "actor": 0,
+    "pair_index": 0,
+    "live_before": "0xAFB1",
+    "player": {
+     "record": 0,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 13,
+     "chip": 4,
+     "hp": 40,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T2",
+    "frame": 7664,
+    "actor": 2,
+    "pair_index": 1,
+    "live_before": "0x5932",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 15,
+     "chip": 5,
+     "hp": 40,
+     "sp": 100,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T2",
+    "frame": 8036,
+    "actor": 15,
+    "pair_index": 1,
+    "live_before": "0xDE81",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 15,
+     "chip": 5,
+     "hp": 40,
+     "sp": 100,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T2",
+    "frame": 8594,
+    "actor": 5,
+    "pair_index": 2,
+    "live_before": "0x691C",
+    "player": {
+     "record": 5,
+     "chip": 68,
+     "hp": 10,
+     "sp": 100,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 19,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T3",
+    "frame": 11487,
+    "actor": 1,
+    "pair_index": 0,
+    "live_before": "0xF9A1",
+    "player": {
+     "record": 1,
+     "chip": 31,
+     "hp": 130,
+     "sp": 90,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 13,
+     "chip": 4,
+     "hp": 0,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-T3",
+    "frame": 12004,
+    "actor": 3,
+    "pair_index": 1,
+    "live_before": "0xA840",
+    "player": {
+     "record": 3,
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 15,
+     "chip": 5,
+     "hp": 0,
+     "sp": 100,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-A",
+    "frame": 2807,
+    "actor": 0,
+    "pair_index": 0,
+    "live_before": "0xB957",
+    "player": {
+     "record": 0,
+     "chip": 30,
+     "hp": 130,
+     "sp": 90,
+     "elem": 2
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-A",
+    "frame": 3324,
+    "actor": 12,
+    "pair_index": 0,
+    "live_before": "0x7CCD",
+    "player": {
+     "record": 0,
+     "chip": 30,
+     "hp": 130,
+     "sp": 0,
+     "elem": 2
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-A",
+    "frame": 3882,
+    "actor": 2,
+    "pair_index": 1,
+    "live_before": "0xE533",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-A",
+    "frame": 4254,
+    "actor": 14,
+    "pair_index": 1,
+    "live_before": "0xE33D",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-A",
+    "frame": 4564,
+    "actor": 5,
+    "pair_index": 2,
+    "live_before": "0x1534",
+    "player": {
+     "record": 5,
+     "chip": 68,
+     "hp": 90,
+     "sp": 100,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 18,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-B",
+    "frame": 2807,
+    "actor": 0,
+    "pair_index": 0,
+    "live_before": "0xB957",
+    "player": {
+     "record": 0,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-B",
+    "frame": 3355,
+    "actor": 12,
+    "pair_index": 0,
+    "live_before": "0xCEB8",
+    "player": {
+     "record": 0,
+     "chip": 4,
+     "hp": 40,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-B",
+    "frame": 3913,
+    "actor": 14,
+    "pair_index": 1,
+    "live_before": "0x7CCD",
+    "player": {
+     "record": 2,
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 50,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-B",
+    "frame": 4223,
+    "actor": 2,
+    "pair_index": 1,
+    "live_before": "0xE533",
+    "player": {
+     "record": 2,
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 50,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BUILD-B",
+    "frame": 4847,
+    "actor": 5,
+    "pair_index": 2,
+    "live_before": "0xE33D",
+    "player": {
+     "record": 5,
+     "chip": 68,
+     "hp": 90,
+     "sp": 100,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 18,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-SWAP-1-7",
+    "frame": 2807,
+    "actor": 0,
+    "pair_index": 0,
+    "live_before": "0xB957",
+    "player": {
+     "record": 0,
+     "chip": 8,
+     "hp": 40,
+     "sp": 160,
+     "elem": 2
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-SWAP-1-7",
+    "frame": 3355,
+    "actor": 12,
+    "pair_index": 0,
+    "live_before": "0x9762",
+    "player": {
+     "record": 0,
+     "chip": 8,
+     "hp": 40,
+     "sp": 0,
+     "elem": 2
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-SWAP-1-7",
+    "frame": 3913,
+    "actor": 2,
+    "pair_index": 1,
+    "live_before": "0xCEB8",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 60,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-SWAP-1-7",
+    "frame": 4285,
+    "actor": 14,
+    "pair_index": 1,
+    "live_before": "0x7CCD",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 60,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-SWAP-1-7",
+    "frame": 4595,
+    "actor": 5,
+    "pair_index": 2,
+    "live_before": "0xE533",
+    "player": {
+     "record": 5,
+     "chip": 68,
+     "hp": 90,
+     "sp": 100,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 18,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C1",
+    "frame": 2807,
+    "actor": 0,
+    "pair_index": 0,
+    "live_before": "0xB957",
+    "player": {
+     "record": 0,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C1",
+    "frame": 3355,
+    "actor": 12,
+    "pair_index": 0,
+    "live_before": "0xCEB8",
+    "player": {
+     "record": 0,
+     "chip": 4,
+     "hp": 40,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C1",
+    "frame": 3913,
+    "actor": 14,
+    "pair_index": 1,
+    "live_before": "0x7CCD",
+    "player": {
+     "record": 2,
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 50,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C1",
+    "frame": 4223,
+    "actor": 2,
+    "pair_index": 1,
+    "live_before": "0xE33D",
+    "player": {
+     "record": 2,
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 50,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C1",
+    "frame": 4533,
+    "actor": 5,
+    "pair_index": 2,
+    "live_before": "0x1534",
+    "player": {
+     "record": 5,
+     "chip": 68,
+     "hp": 90,
+     "sp": 100,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 18,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C2",
+    "frame": 2807,
+    "actor": 0,
+    "pair_index": 0,
+    "live_before": "0xB957",
+    "player": {
+     "record": 0,
+     "chip": 239,
+     "hp": 500,
+     "sp": 180,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C2",
+    "frame": 3138,
+    "actor": 12,
+    "pair_index": 0,
+    "live_before": "0x7CCD",
+    "player": {
+     "record": 0,
+     "chip": 239,
+     "hp": 500,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C2",
+    "frame": 3696,
+    "actor": 2,
+    "pair_index": 1,
+    "live_before": "0xE533",
+    "player": {
+     "record": 2,
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C2",
+    "frame": 4006,
+    "actor": 14,
+    "pair_index": 1,
+    "live_before": "0x1534",
+    "player": {
+     "record": 2,
+     "chip": 119,
+     "hp": 80,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-C2",
+    "frame": 4316,
+    "actor": 5,
+    "pair_index": 2,
+    "live_before": "0xE82D",
+    "player": {
+     "record": 5,
+     "chip": 68,
+     "hp": 90,
+     "sp": 100,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 18,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BL02",
+    "frame": 2807,
+    "actor": 12,
+    "pair_index": 0,
+    "live_before": "0xB957",
+    "player": {
+     "record": 0,
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BL02",
+    "frame": 3355,
+    "actor": 0,
+    "pair_index": 0,
+    "live_before": "0x9762",
+    "player": {
+     "record": 0,
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 12,
+     "chip": 4,
+     "hp": 40,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BL02",
+    "frame": 3944,
+    "actor": 2,
+    "pair_index": 1,
+    "live_before": "0xCEB8",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 20,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BL02",
+    "frame": 4316,
+    "actor": 14,
+    "pair_index": 1,
+    "live_before": "0x7CCD",
+    "player": {
+     "record": 2,
+     "chip": 52,
+     "hp": 120,
+     "sp": 0,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 14,
+     "chip": 119,
+     "hp": 20,
+     "sp": 130,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-BL02",
+    "frame": 4626,
+    "actor": 5,
+    "pair_index": 2,
+    "live_before": "0xE533",
+    "player": {
+     "record": 5,
+     "chip": 68,
+     "hp": 90,
+     "sp": 100,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 18,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-U01",
+    "frame": 11487,
+    "actor": 1,
+    "pair_index": 0,
+    "live_before": "0xF9A1",
+    "player": {
+     "record": 1,
+     "chip": 31,
+     "hp": 130,
+     "sp": 90,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 13,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-U01",
+    "frame": 12133,
+    "actor": 13,
+    "pair_index": 0,
+    "live_before": "0xA840",
+    "player": {
+     "record": 1,
+     "chip": 31,
+     "hp": 130,
+     "sp": 0,
+     "elem": 4
+    },
+    "opponent": {
+     "record": 13,
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-U01",
+    "frame": 12686,
+    "actor": 3,
+    "pair_index": 1,
+    "live_before": "0x240D",
+    "player": {
+     "record": 3,
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "elem": 0
+    },
+    "opponent": {
+     "record": 15,
+     "chip": 5,
+     "hp": 0,
+     "sp": 100,
+     "elem": 0
+    }
+   },
+   {
+    "trace": "R8-TRACE-U01",
+    "frame": 13342,
+    "actor": 7,
+    "pair_index": 2,
+    "live_before": "0x2578",
+    "player": {
+     "record": 7,
+     "chip": 30,
+     "hp": 100,
+     "sp": 90,
+     "elem": 2
+    },
+    "opponent": {
+     "record": 18,
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "elem": 0
+    }
+   }
+  ]
+ },
+ "traces": {
+  "R8-TRACE-T1": {
+   "kind": "natural_baseline",
+   "turn": 1,
+   "player_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_records": [
+    11,
+    12,
+    14,
+    18
+   ],
+   "opening_records": {
+    "0": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "2": {
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "ap": 20,
+     "w6": "0x000A",
+     "elem": 0,
+     "tag": "0x5934"
+    },
+    "5": {
+     "chip": 68,
+     "hp": 120,
+     "sp": 100,
+     "ap": 60,
+     "w6": "0x4010",
+     "elem": 4,
+     "tag": "0x5544"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "12": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "14": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 2807,
+     "press": 12,
+     "off": 15,
+     "live_from": "0xB957",
+     "live_to": "0xCEB8",
+     "draws": 2,
+     "sp_changes": [
+      [
+       0,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      0
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       80,
+       50
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       500,
+       470
+      ],
+      "left_delta": 0,
+      "right_delta": -30
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 0,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xB957",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3355,
+     "press": 30,
+     "off": 5,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1,
+     "sp_changes": [
+      [
+       12,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      12
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       120,
+       90
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       470
+      ],
+      "to": [
+       470,
+       470
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 12,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xCEB8",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 4,
+       "hp": 40,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3913,
+     "press": 48,
+     "off": 5,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1,
+     "sp_changes": [
+      [
+       2,
+       160,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      2
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [],
+     "navi_hp": {
+      "from": [
+       470,
+       470
+      ],
+      "to": [
+       470,
+       410
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 2,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x7CCD",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 50,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4285,
+     "press": 60,
+     "off": 5,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       14,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      14
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [],
+     "navi_hp": {
+      "from": [
+       470,
+       410
+      ],
+      "to": [
+       470,
+       460
+      ],
+      "left_delta": 0,
+      "right_delta": 50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 14,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE533",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 50,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4595,
+     "press": 70,
+     "off": 5,
+     "live_from": "0xE33D",
+     "live_to": "0x1534",
+     "draws": 1,
+     "sp_changes": [
+      [
+       5,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      5
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       50,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       460
+      ],
+      "to": [
+       470,
+       400
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 5,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE33D",
+      "pair_index": 2,
+      "player": {
+       "record": 5,
+       "chip": 68,
+       "hp": 90,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 18,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 5251,
+     "press": 91,
+     "off": 10,
+     "live_from": "0x1534",
+     "live_to": "0xFAA6",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       400
+      ],
+      "to": [
+       440,
+       400
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 11,
+     "classification": "attempt_hit",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0x1534",
+      "role": "opponent_navi_root_record_11"
+     }
+    },
+    {
+     "frame": 5555,
+     "press": 101,
+     "off": 4,
+     "live_from": "0xFAA6",
+     "live_to": "0x19BB",
+     "draws": 3,
+     "record_hp_changes": [
+      [
+       12,
+       40,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       440,
+       400
+      ],
+      "to": [
+       440,
+       350
+      ],
+      "left_delta": 0,
+      "right_delta": -50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "classification": "player_navi_record_-1_action"
+    },
+    {
+     "frame": 6243,
+     "press": 123,
+     "off": 10,
+     "live_from": "0x19BB",
+     "live_to": "0x8B44",
+     "draws": 1,
+     "sp_changes": [
+      [
+       0,
+       0,
+       180
+      ],
+      [
+       2,
+       0,
+       160
+      ],
+      [
+       5,
+       0,
+       100
+      ],
+      [
+       11,
+       0,
+       50
+      ],
+      [
+       12,
+       0,
+       180
+      ],
+      [
+       14,
+       0,
+       130
+      ]
+     ],
+     "sp_zeroed": [],
+     "sp_restored": [
+      0,
+      2,
+      5,
+      11,
+      12,
+      14
+     ],
+     "word": [
+      "03000000",
+      "02000000"
+     ],
+     "classification": "end_turn_update_sp_restore"
+    },
+    {
+     "frame": 6244,
+     "press": 123,
+     "off": 11,
+     "live_from": "0x8B44",
+     "live_to": "0x8F0F",
+     "draws": 8,
+     "turn_change": [
+      1,
+      2
+     ],
+     "word": [
+      "02000000",
+      "03000201"
+     ],
+     "classification": "selection_8_draws"
+    }
+   ]
+  },
+  "R8-TRACE-T2": {
+   "kind": "natural_baseline",
+   "turn": 2,
+   "player_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_records": [
+    11,
+    13,
+    15,
+    19
+   ],
+   "opening_records": {
+    "0": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "2": {
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "ap": 20,
+     "w6": "0x000A",
+     "elem": 0,
+     "tag": "0x5934"
+    },
+    "5": {
+     "chip": 68,
+     "hp": 90,
+     "sp": 100,
+     "ap": 60,
+     "w6": "0x4010",
+     "elem": 4,
+     "tag": "0x5544"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 350,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "13": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "15": {
+     "chip": 5,
+     "hp": 70,
+     "sp": 100,
+     "ap": 50,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7305"
+    },
+    "19": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 6558,
+     "press": 133,
+     "off": 15,
+     "live_from": "0x8F0F",
+     "live_to": "0xAFB1",
+     "draws": 2,
+     "sp_changes": [
+      [
+       13,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      13
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       90,
+       60
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       440,
+       350
+      ],
+      "to": [
+       410,
+       350
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 13,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x8F0F",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 13,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 7106,
+     "press": 151,
+     "off": 5,
+     "live_from": "0xAFB1",
+     "live_to": "0x5932",
+     "draws": 1,
+     "sp_changes": [
+      [
+       0,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      0
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       15,
+       70,
+       40
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       410,
+       350
+      ],
+      "to": [
+       410,
+       320
+      ],
+      "left_delta": 0,
+      "right_delta": -30
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 0,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xAFB1",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 13,
+       "chip": 4,
+       "hp": 40,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 7664,
+     "press": 169,
+     "off": 5,
+     "live_from": "0x5932",
+     "live_to": "0xDE81",
+     "draws": 1,
+     "sp_changes": [
+      [
+       2,
+       160,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      2
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [],
+     "navi_hp": {
+      "from": [
+       410,
+       320
+      ],
+      "to": [
+       410,
+       260
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 2,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x5932",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 15,
+       "chip": 5,
+       "hp": 40,
+       "sp": 100,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 8036,
+     "press": 181,
+     "off": 5,
+     "live_from": "0xDE81",
+     "live_to": "0x691C",
+     "draws": 1,
+     "sp_changes": [
+      [
+       15,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      15
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       60,
+       10
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       410,
+       260
+      ],
+      "to": [
+       360,
+       260
+      ],
+      "left_delta": -50,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 15,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xDE81",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 15,
+       "chip": 5,
+       "hp": 40,
+       "sp": 100,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 8594,
+     "press": 199,
+     "off": 5,
+     "live_from": "0x691C",
+     "live_to": "0x70D1",
+     "draws": 1,
+     "sp_changes": [
+      [
+       5,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      5
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       15,
+       40,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       360,
+       260
+      ],
+      "to": [
+       360,
+       200
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 5,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x691C",
+      "pair_index": 2,
+      "player": {
+       "record": 5,
+       "chip": 68,
+       "hp": 10,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 19,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 9219,
+     "press": 219,
+     "off": 10,
+     "live_from": "0x70D1",
+     "live_to": "0xA656",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       360,
+       200
+      ],
+      "to": [
+       330,
+       200
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 11,
+     "classification": "attempt_hit",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0x70D1",
+      "role": "opponent_navi_root_record_11"
+     }
+    },
+    {
+     "frame": 9555,
+     "press": 230,
+     "off": 5,
+     "live_from": "0xA656",
+     "live_to": "0xF585",
+     "draws": 3,
+     "record_hp_changes": [
+      [
+       13,
+       40,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       330,
+       200
+      ],
+      "to": [
+       330,
+       150
+      ],
+      "left_delta": 0,
+      "right_delta": -50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "classification": "player_navi_record_-1_action"
+    },
+    {
+     "frame": 10242,
+     "press": 252,
+     "off": 10,
+     "live_from": "0xF585",
+     "live_to": "0xAF37",
+     "draws": 2,
+     "word": [
+      "03000000",
+      "03000504"
+     ],
+     "classification": "slot_in_entry_event"
+    },
+    {
+     "frame": 10421,
+     "press": 258,
+     "off": 3,
+     "live_from": "0xAF37",
+     "live_to": "0xF72F",
+     "draws": 1,
+     "sp_changes": [
+      [
+       21,
+       40,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      21
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       0,
+       40,
+       30
+      ],
+      [
+       2,
+       120,
+       110
+      ],
+      [
+       5,
+       10,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       330,
+       150
+      ],
+      "to": [
+       320,
+       150
+      ],
+      "left_delta": -10,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 21,
+     "classification": "attempt_hit",
+     "role": "slot_in_record_21",
+     "predictor_input": {
+      "live_before": "0xAF37",
+      "role": "slot_in_record_21"
+     }
+    }
+   ]
+  },
+  "R8-TRACE-T3": {
+   "kind": "natural_baseline",
+   "turn": 3,
+   "player_records": [
+    1,
+    3,
+    7
+   ],
+   "opponent_records": [
+    11,
+    13,
+    15,
+    18
+   ],
+   "opening_records": {
+    "1": {
+     "chip": 31,
+     "hp": 130,
+     "sp": 90,
+     "ap": 90,
+     "w6": "0x4030",
+     "elem": 4,
+     "tag": "0x441F"
+    },
+    "3": {
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "ap": 60,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7806"
+    },
+    "7": {
+     "chip": 30,
+     "hp": 130,
+     "sp": 90,
+     "ap": 90,
+     "w6": "0x2030",
+     "elem": 2,
+     "tag": "0x451E"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 150,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "13": {
+     "chip": 4,
+     "hp": 0,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "15": {
+     "chip": 5,
+     "hp": 0,
+     "sp": 100,
+     "ap": 50,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7305"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 11487,
+     "press": 292,
+     "off": 15,
+     "live_from": "0xF9A1",
+     "live_to": "0xA840",
+     "draws": 3,
+     "sp_changes": [
+      [
+       1,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      1
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [],
+     "navi_hp": {
+      "from": [
+       320,
+       150
+      ],
+      "to": [
+       320,
+       60
+      ],
+      "left_delta": 0,
+      "right_delta": -90
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 1,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xF9A1",
+      "pair_index": 0,
+      "player": {
+       "record": 1,
+       "chip": 31,
+       "hp": 130,
+       "sp": 90,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 13,
+       "chip": 4,
+       "hp": 0,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 12004,
+     "press": 309,
+     "off": 5,
+     "live_from": "0xA840",
+     "live_to": "0x2578",
+     "draws": 2,
+     "sp_changes": [
+      [
+       3,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      3
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [],
+     "navi_hp": {
+      "from": [
+       320,
+       60
+      ],
+      "to": [
+       320,
+       0
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "04000301"
+     ],
+     "actor": 3,
+     "classification": "attempt_ko_truncation",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xA840",
+      "pair_index": 1,
+      "player": {
+       "record": 3,
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 15,
+       "chip": 5,
+       "hp": 0,
+       "sp": 100,
+       "elem": 0
+      }
+     }
+    }
+   ]
+  },
+  "R8-TRACE-BUILD-A": {
+   "kind": "legal_slot_swap",
+   "turn": 1,
+   "player_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_records": [
+    11,
+    12,
+    14,
+    18
+   ],
+   "opening_records": {
+    "0": {
+     "chip": 30,
+     "hp": 130,
+     "sp": 90,
+     "ap": 90,
+     "w6": "0x2030",
+     "elem": 2,
+     "tag": "0x451E"
+    },
+    "2": {
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "ap": 20,
+     "w6": "0x000A",
+     "elem": 0,
+     "tag": "0x5934"
+    },
+    "5": {
+     "chip": 68,
+     "hp": 120,
+     "sp": 100,
+     "ap": 60,
+     "w6": "0x4010",
+     "elem": 4,
+     "tag": "0x5544"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "12": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "14": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 2807,
+     "press": 12,
+     "off": 15,
+     "live_from": "0xB957",
+     "live_to": "0x7CCD",
+     "draws": 3,
+     "sp_changes": [
+      [
+       0,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      0
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       500,
+       410
+      ],
+      "left_delta": 0,
+      "right_delta": -90
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 0,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xB957",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 30,
+       "hp": 130,
+       "sp": 90,
+       "elem": 2
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3324,
+     "press": 29,
+     "off": 5,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1,
+     "sp_changes": [
+      [
+       12,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      12
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       120,
+       90
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       410
+      ],
+      "to": [
+       470,
+       410
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 12,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x7CCD",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 30,
+       "hp": 130,
+       "sp": 0,
+       "elem": 2
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3882,
+     "press": 47,
+     "off": 5,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       2,
+       160,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      2
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       410
+      ],
+      "to": [
+       470,
+       350
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 2,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE533",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4254,
+     "press": 59,
+     "off": 5,
+     "live_from": "0xE33D",
+     "live_to": "0x1534",
+     "draws": 1,
+     "sp_changes": [
+      [
+       14,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      14
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       350
+      ],
+      "to": [
+       470,
+       400
+      ],
+      "left_delta": 0,
+      "right_delta": 50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 14,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE33D",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4564,
+     "press": 69,
+     "off": 5,
+     "live_from": "0x1534",
+     "live_to": "0xE82D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       5,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      5
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       80,
+       20
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       400
+      ],
+      "to": [
+       470,
+       340
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 5,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x1534",
+      "pair_index": 2,
+      "player": {
+       "record": 5,
+       "chip": 68,
+       "hp": 90,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 18,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 5184,
+     "press": 89,
+     "off": 5,
+     "live_from": "0xE82D",
+     "live_to": "0x22A9",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       340
+      ],
+      "to": [
+       440,
+       340
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 11,
+     "classification": "attempt_hit",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0xE82D",
+      "role": "opponent_navi_root_record_11"
+     }
+    },
+    {
+     "frame": 5494,
+     "press": 99,
+     "off": 5,
+     "live_from": "0x22A9",
+     "live_to": "0x8B44",
+     "draws": 3,
+     "record_hp_changes": [
+      [
+       14,
+       20,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       440,
+       340
+      ],
+      "to": [
+       440,
+       290
+      ],
+      "left_delta": 0,
+      "right_delta": -50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "classification": "player_navi_record_-1_action"
+    }
+   ]
+  },
+  "R8-TRACE-BUILD-B": {
+   "kind": "legal_slot_swap",
+   "turn": 1,
+   "player_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_records": [
+    11,
+    12,
+    14,
+    18
+   ],
+   "opening_records": {
+    "0": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "2": {
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "ap": 60,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7806"
+    },
+    "5": {
+     "chip": 68,
+     "hp": 120,
+     "sp": 100,
+     "ap": 60,
+     "w6": "0x4010",
+     "elem": 4,
+     "tag": "0x5544"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "12": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "14": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 2807,
+     "press": 12,
+     "off": 15,
+     "live_from": "0xB957",
+     "live_to": "0xCEB8",
+     "draws": 2,
+     "sp_changes": [
+      [
+       0,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      0
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       80,
+       50
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       500,
+       470
+      ],
+      "left_delta": 0,
+      "right_delta": -30
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 0,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xB957",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3355,
+     "press": 30,
+     "off": 5,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1,
+     "sp_changes": [
+      [
+       12,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      12
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       120,
+       90
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       470
+      ],
+      "to": [
+       470,
+       470
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 12,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xCEB8",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 4,
+       "hp": 40,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3913,
+     "press": 48,
+     "off": 5,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1,
+     "sp_changes": [
+      [
+       14,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      14
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       470
+      ],
+      "to": [
+       470,
+       500
+      ],
+      "left_delta": 0,
+      "right_delta": 30
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 14,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x7CCD",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 50,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4223,
+     "press": 58,
+     "off": 5,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       2,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      2
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       50,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       500
+      ],
+      "to": [
+       470,
+       440
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 2,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE533",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 50,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4847,
+     "press": 78,
+     "off": 9,
+     "live_from": "0xE33D",
+     "live_to": "0x1534",
+     "draws": 1,
+     "sp_changes": [
+      [
+       5,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      5
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       12,
+       40,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       440
+      ],
+      "to": [
+       470,
+       380
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 5,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE33D",
+      "pair_index": 2,
+      "player": {
+       "record": 5,
+       "chip": 68,
+       "hp": 90,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 18,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 5529,
+     "press": 100,
+     "off": 9,
+     "live_from": "0x1534",
+     "live_to": "0xFAA6",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       380
+      ],
+      "to": [
+       440,
+       380
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 11,
+     "classification": "attempt_hit",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0x1534",
+      "role": "opponent_navi_root_record_11"
+     }
+    },
+    {
+     "frame": 5835,
+     "press": 110,
+     "off": 5,
+     "live_from": "0xFAA6",
+     "live_to": "0x19BB",
+     "draws": 3,
+     "navi_hp": {
+      "from": [
+       440,
+       380
+      ],
+      "to": [
+       440,
+       330
+      ],
+      "left_delta": 0,
+      "right_delta": -50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "classification": "player_navi_record_-1_action"
+    }
+   ]
+  },
+  "R8-TRACE-SWAP-1-7": {
+   "kind": "legal_slot_swap",
+   "turn": 1,
+   "player_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_records": [
+    11,
+    12,
+    14,
+    18
+   ],
+   "opening_records": {
+    "0": {
+     "chip": 8,
+     "hp": 40,
+     "sp": 160,
+     "ap": 20,
+     "w6": "0x2010",
+     "elem": 2,
+     "tag": "0x7008"
+    },
+    "2": {
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "ap": 20,
+     "w6": "0x000A",
+     "elem": 0,
+     "tag": "0x5934"
+    },
+    "5": {
+     "chip": 68,
+     "hp": 120,
+     "sp": 100,
+     "ap": 60,
+     "w6": "0x4010",
+     "elem": 4,
+     "tag": "0x5544"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "12": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "14": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 2807,
+     "press": 12,
+     "off": 15,
+     "live_from": "0xB957",
+     "live_to": "0x9762",
+     "draws": 1,
+     "sp_changes": [
+      [
+       0,
+       160,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      0
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       80,
+       60
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       500,
+       480
+      ],
+      "left_delta": 0,
+      "right_delta": -20
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 0,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xB957",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 8,
+       "hp": 40,
+       "sp": 160,
+       "elem": 2
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3355,
+     "press": 30,
+     "off": 5,
+     "live_from": "0x9762",
+     "live_to": "0xCEB8",
+     "draws": 1,
+     "sp_changes": [
+      [
+       12,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      12
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       120,
+       90
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       480
+      ],
+      "to": [
+       470,
+       480
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 12,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x9762",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 8,
+       "hp": 40,
+       "sp": 0,
+       "elem": 2
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3913,
+     "press": 48,
+     "off": 5,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1,
+     "sp_changes": [
+      [
+       2,
+       160,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      2
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       480
+      ],
+      "to": [
+       470,
+       420
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 2,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xCEB8",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 60,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4285,
+     "press": 60,
+     "off": 5,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1,
+     "sp_changes": [
+      [
+       14,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      14
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       420
+      ],
+      "to": [
+       470,
+       470
+      ],
+      "left_delta": 0,
+      "right_delta": 50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 14,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x7CCD",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 60,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4595,
+     "press": 70,
+     "off": 5,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       5,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      5
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       60,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       470
+      ],
+      "to": [
+       470,
+       410
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 5,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE533",
+      "pair_index": 2,
+      "player": {
+       "record": 5,
+       "chip": 68,
+       "hp": 90,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 18,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 5251,
+     "press": 91,
+     "off": 10,
+     "live_from": "0xE33D",
+     "live_to": "0x609E",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 11,
+     "classification": "attempt_zero_delta",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0xE33D",
+      "role": "opponent_navi_root_record_11"
+     }
+    },
+    {
+     "frame": 5679,
+     "press": 105,
+     "off": 4,
+     "live_from": "0x609E",
+     "live_to": "0x3171",
+     "draws": 3,
+     "record_hp_changes": [
+      [
+       12,
+       40,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       410
+      ],
+      "to": [
+       470,
+       360
+      ],
+      "left_delta": 0,
+      "right_delta": -50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "classification": "player_navi_record_-1_action"
+    }
+   ]
+  },
+  "R8-TRACE-C1": {
+   "kind": "controlled_record_replace",
+   "turn": 1,
+   "player_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_records": [
+    11,
+    12,
+    14,
+    18
+   ],
+   "opening_records": {
+    "0": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "2": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "5": {
+     "chip": 68,
+     "hp": 120,
+     "sp": 100,
+     "ap": 60,
+     "w6": "0x4010",
+     "elem": 4,
+     "tag": "0x5544"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "12": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "14": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 2807,
+     "press": 12,
+     "off": 15,
+     "live_from": "0xB957",
+     "live_to": "0xCEB8",
+     "draws": 2,
+     "sp_changes": [
+      [
+       0,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      0
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       80,
+       50
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       500,
+       470
+      ],
+      "left_delta": 0,
+      "right_delta": -30
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 0,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xB957",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3355,
+     "press": 30,
+     "off": 5,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1,
+     "sp_changes": [
+      [
+       12,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      12
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       120,
+       90
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       470
+      ],
+      "to": [
+       470,
+       470
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 12,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xCEB8",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 4,
+       "hp": 40,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3913,
+     "press": 48,
+     "off": 5,
+     "live_from": "0x7CCD",
+     "live_to": "0xE33D",
+     "draws": 2,
+     "sp_changes": [
+      [
+       14,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      14
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       470
+      ],
+      "to": [
+       470,
+       500
+      ],
+      "left_delta": 0,
+      "right_delta": 30
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 14,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x7CCD",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 50,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4223,
+     "press": 58,
+     "off": 5,
+     "live_from": "0xE33D",
+     "live_to": "0x1534",
+     "draws": 1,
+     "sp_changes": [
+      [
+       2,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      2
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       500
+      ],
+      "to": [
+       500,
+       500
+      ],
+      "left_delta": 30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 2,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE33D",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 50,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4533,
+     "press": 68,
+     "off": 5,
+     "live_from": "0x1534",
+     "live_to": "0xE82D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       5,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      5
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       50,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       500,
+       440
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 5,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x1534",
+      "pair_index": 2,
+      "player": {
+       "record": 5,
+       "chip": 68,
+       "hp": 90,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 18,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 5189,
+     "press": 89,
+     "off": 10,
+     "live_from": "0xE82D",
+     "live_to": "0x22A9",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       500,
+       440
+      ],
+      "to": [
+       470,
+       440
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 11,
+     "classification": "attempt_hit",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0xE82D",
+      "role": "opponent_navi_root_record_11"
+     }
+    },
+    {
+     "frame": 5524,
+     "press": 100,
+     "off": 4,
+     "live_from": "0x22A9",
+     "live_to": "0x8B44",
+     "draws": 3,
+     "record_hp_changes": [
+      [
+       12,
+       40,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       440
+      ],
+      "to": [
+       470,
+       390
+      ],
+      "left_delta": 0,
+      "right_delta": -50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "classification": "player_navi_record_-1_action"
+    }
+   ]
+  },
+  "R8-TRACE-C2": {
+   "kind": "controlled_record_replace",
+   "turn": 1,
+   "player_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_records": [
+    11,
+    12,
+    14,
+    18
+   ],
+   "opening_records": {
+    "0": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "2": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "5": {
+     "chip": 68,
+     "hp": 120,
+     "sp": 100,
+     "ap": 60,
+     "w6": "0x4010",
+     "elem": 4,
+     "tag": "0x5544"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "12": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "14": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 2807,
+     "press": 12,
+     "off": 15,
+     "live_from": "0xB957",
+     "live_to": "0x7CCD",
+     "draws": 3,
+     "sp_changes": [
+      [
+       0,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      0
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       500,
+       470
+      ],
+      "left_delta": 0,
+      "right_delta": -30
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 0,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xB957",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 239,
+       "hp": 500,
+       "sp": 180,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3138,
+     "press": 23,
+     "off": 5,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1,
+     "sp_changes": [
+      [
+       12,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      12
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       120,
+       90
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       470
+      ],
+      "to": [
+       470,
+       470
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 12,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x7CCD",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 239,
+       "hp": 500,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3696,
+     "press": 41,
+     "off": 5,
+     "live_from": "0xE533",
+     "live_to": "0x1534",
+     "draws": 2,
+     "sp_changes": [
+      [
+       2,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      2
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       470
+      ],
+      "to": [
+       500,
+       470
+      ],
+      "left_delta": 30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 2,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE533",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4006,
+     "press": 51,
+     "off": 5,
+     "live_from": "0x1534",
+     "live_to": "0xE82D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       14,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      14
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       500,
+       470
+      ],
+      "to": [
+       500,
+       500
+      ],
+      "left_delta": 0,
+      "right_delta": 30
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 14,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x1534",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 119,
+       "hp": 80,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 80,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4316,
+     "press": 61,
+     "off": 5,
+     "live_from": "0xE82D",
+     "live_to": "0xC54C",
+     "draws": 1,
+     "sp_changes": [
+      [
+       5,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      5
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       80,
+       20
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       500,
+       440
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 5,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE82D",
+      "pair_index": 2,
+      "player": {
+       "record": 5,
+       "chip": 68,
+       "hp": 90,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 18,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4936,
+     "press": 81,
+     "off": 5,
+     "live_from": "0xC54C",
+     "live_to": "0x3171",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 11,
+     "classification": "attempt_zero_delta",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0xC54C",
+      "role": "opponent_navi_root_record_11"
+     }
+    },
+    {
+     "frame": 5369,
+     "press": 95,
+     "off": 4,
+     "live_from": "0x3171",
+     "live_to": "0x387C",
+     "draws": 3,
+     "record_hp_changes": [
+      [
+       14,
+       20,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       440
+      ],
+      "to": [
+       500,
+       390
+      ],
+      "left_delta": 0,
+      "right_delta": -50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "classification": "player_navi_record_-1_action"
+    },
+    {
+     "frame": 5995,
+     "press": 115,
+     "off": 10,
+     "live_from": "0x387C",
+     "live_to": "0x50DE",
+     "draws": 1,
+     "sp_changes": [
+      [
+       0,
+       0,
+       50
+      ],
+      [
+       2,
+       0,
+       130
+      ],
+      [
+       5,
+       0,
+       100
+      ],
+      [
+       11,
+       0,
+       50
+      ],
+      [
+       12,
+       0,
+       180
+      ],
+      [
+       14,
+       0,
+       130
+      ]
+     ],
+     "sp_zeroed": [],
+     "sp_restored": [
+      0,
+      2,
+      5,
+      11,
+      12,
+      14
+     ],
+     "word": [
+      "03000000",
+      "02000000"
+     ],
+     "classification": "end_turn_update_sp_restore"
+    },
+    {
+     "frame": 5996,
+     "press": 115,
+     "off": 11,
+     "live_from": "0x50DE",
+     "live_to": "0xAFB1",
+     "draws": 8,
+     "word": [
+      "02000000",
+      "03000201"
+     ],
+     "classification": "live_update_other"
+    }
+   ]
+  },
+  "R8-TRACE-BL02": {
+   "kind": "legal_slot_swap",
+   "turn": 1,
+   "player_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_records": [
+    11,
+    12,
+    14,
+    18
+   ],
+   "opening_records": {
+    "0": {
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "ap": 60,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7806"
+    },
+    "2": {
+     "chip": 52,
+     "hp": 120,
+     "sp": 160,
+     "ap": 20,
+     "w6": "0x000A",
+     "elem": 0,
+     "tag": "0x5934"
+    },
+    "5": {
+     "chip": 68,
+     "hp": 120,
+     "sp": 100,
+     "ap": 60,
+     "w6": "0x4010",
+     "elem": 4,
+     "tag": "0x5544"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "12": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "14": {
+     "chip": 119,
+     "hp": 80,
+     "sp": 130,
+     "ap": 50,
+     "w6": "0x00D0",
+     "elem": 0,
+     "tag": "0x6477"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 2807,
+     "press": 12,
+     "off": 15,
+     "live_from": "0xB957",
+     "live_to": "0x9762",
+     "draws": 1,
+     "sp_changes": [
+      [
+       12,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      12
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       5,
+       120,
+       90
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       500,
+       500
+      ],
+      "to": [
+       470,
+       500
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 12,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xB957",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3355,
+     "press": 30,
+     "off": 5,
+     "live_from": "0x9762",
+     "live_to": "0xCEB8",
+     "draws": 1,
+     "sp_changes": [
+      [
+       0,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      0
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       80,
+       20
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       500
+      ],
+      "to": [
+       470,
+       440
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 0,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x9762",
+      "pair_index": 0,
+      "player": {
+       "record": 0,
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 12,
+       "chip": 4,
+       "hp": 40,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 3944,
+     "press": 49,
+     "off": 5,
+     "live_from": "0xCEB8",
+     "live_to": "0x7CCD",
+     "draws": 1,
+     "sp_changes": [
+      [
+       2,
+       160,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      2
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       440
+      ],
+      "to": [
+       470,
+       380
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 2,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xCEB8",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 160,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 20,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4316,
+     "press": 61,
+     "off": 5,
+     "live_from": "0x7CCD",
+     "live_to": "0xE533",
+     "draws": 1,
+     "sp_changes": [
+      [
+       14,
+       130,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      14
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       470,
+       380
+      ],
+      "to": [
+       470,
+       430
+      ],
+      "left_delta": 0,
+      "right_delta": 50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 14,
+     "classification": "attempt_recovery",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x7CCD",
+      "pair_index": 1,
+      "player": {
+       "record": 2,
+       "chip": 52,
+       "hp": 120,
+       "sp": 0,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 14,
+       "chip": 119,
+       "hp": 20,
+       "sp": 130,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 4626,
+     "press": 71,
+     "off": 5,
+     "live_from": "0xE533",
+     "live_to": "0xE33D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       5,
+       100,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      5
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       14,
+       20,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       430
+      ],
+      "to": [
+       470,
+       370
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 5,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xE533",
+      "pair_index": 2,
+      "player": {
+       "record": 5,
+       "chip": 68,
+       "hp": 90,
+       "sp": 100,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 18,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 5251,
+     "press": 91,
+     "off": 10,
+     "live_from": "0xE33D",
+     "live_to": "0x609E",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 11,
+     "classification": "attempt_zero_delta",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0xE33D",
+      "role": "opponent_navi_root_record_11"
+     }
+    },
+    {
+     "frame": 5679,
+     "press": 105,
+     "off": 4,
+     "live_from": "0x609E",
+     "live_to": "0x3171",
+     "draws": 3,
+     "record_hp_changes": [
+      [
+       12,
+       40,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       470,
+       370
+      ],
+      "to": [
+       470,
+       320
+      ],
+      "left_delta": 0,
+      "right_delta": -50
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "classification": "player_navi_record_-1_action"
+    }
+   ]
+  },
+  "R8-TRACE-U01": {
+   "kind": "controlled_turn3_hp_restore",
+   "turn": 3,
+   "player_records": [
+    1,
+    3,
+    7
+   ],
+   "opponent_records": [
+    11,
+    13,
+    15,
+    18
+   ],
+   "opening_records": {
+    "1": {
+     "chip": 31,
+     "hp": 130,
+     "sp": 90,
+     "ap": 90,
+     "w6": "0x4030",
+     "elem": 4,
+     "tag": "0x441F"
+    },
+    "3": {
+     "chip": 6,
+     "hp": 90,
+     "sp": 90,
+     "ap": 60,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7806"
+    },
+    "7": {
+     "chip": 30,
+     "hp": 130,
+     "sp": 90,
+     "ap": 90,
+     "w6": "0x2030",
+     "elem": 2,
+     "tag": "0x451E"
+    },
+    "11": {
+     "chip": 239,
+     "hp": 500,
+     "sp": 50,
+     "ap": 30,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x46EF"
+    },
+    "13": {
+     "chip": 4,
+     "hp": 40,
+     "sp": 180,
+     "ap": 30,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7004"
+    },
+    "15": {
+     "chip": 5,
+     "hp": 70,
+     "sp": 100,
+     "ap": 50,
+     "w6": "0x0010",
+     "elem": 0,
+     "tag": "0x7305"
+    },
+    "18": {
+     "chip": 0,
+     "hp": 0,
+     "sp": 0,
+     "ap": 0,
+     "w6": "0x0000",
+     "elem": 0,
+     "tag": "0x0000"
+    }
+   },
+   "events": [
+    {
+     "frame": 11487,
+     "press": 292,
+     "off": 15,
+     "live_from": "0xF9A1",
+     "live_to": "0xA840",
+     "draws": 3,
+     "sp_changes": [
+      [
+       1,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      1
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       15,
+       70,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       320,
+       500
+      ],
+      "to": [
+       320,
+       410
+      ],
+      "left_delta": 0,
+      "right_delta": -90
+     },
+     "actor": 1,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xF9A1",
+      "pair_index": 0,
+      "player": {
+       "record": 1,
+       "chip": 31,
+       "hp": 130,
+       "sp": 90,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 13,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 12133,
+     "press": 313,
+     "off": 10,
+     "live_from": "0xA840",
+     "live_to": "0x240D",
+     "draws": 1,
+     "sp_changes": [
+      [
+       13,
+       180,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      13
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       7,
+       130,
+       100
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       320,
+       410
+      ],
+      "to": [
+       290,
+       410
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "actor": 13,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xA840",
+      "pair_index": 0,
+      "player": {
+       "record": 1,
+       "chip": 31,
+       "hp": 130,
+       "sp": 0,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 13,
+       "chip": 4,
+       "hp": 40,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 12686,
+     "press": 331,
+     "off": 5,
+     "live_from": "0x240D",
+     "live_to": "0x2578",
+     "draws": 1,
+     "sp_changes": [
+      [
+       3,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      3
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [
+      [
+       13,
+       40,
+       0
+      ]
+     ],
+     "navi_hp": {
+      "from": [
+       290,
+       410
+      ],
+      "to": [
+       290,
+       350
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "actor": 3,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x240D",
+      "pair_index": 1,
+      "player": {
+       "record": 3,
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 15,
+       "chip": 5,
+       "hp": 0,
+       "sp": 100,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 13342,
+     "press": 352,
+     "off": 10,
+     "live_from": "0x2578",
+     "live_to": "0x9EA3",
+     "draws": 3,
+     "sp_changes": [
+      [
+       7,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      7
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       290,
+       350
+      ],
+      "to": [
+       290,
+       260
+      ],
+      "left_delta": 0,
+      "right_delta": -90
+     },
+     "actor": 7,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0x2578",
+      "pair_index": 2,
+      "player": {
+       "record": 7,
+       "chip": 30,
+       "hp": 100,
+       "sp": 90,
+       "elem": 2
+      },
+      "opponent": {
+       "record": 18,
+       "chip": 0,
+       "hp": 0,
+       "sp": 0,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 13863,
+     "press": 369,
+     "off": 4,
+     "live_from": "0x9EA3",
+     "live_to": "0xE50A",
+     "draws": 4,
+     "sp_changes": [
+      [
+       11,
+       50,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      11
+     ],
+     "sp_restored": [],
+     "navi_hp": {
+      "from": [
+       290,
+       260
+      ],
+      "to": [
+       260,
+       260
+      ],
+      "left_delta": -30,
+      "right_delta": 0
+     },
+     "actor": 11,
+     "classification": "attempt_hit",
+     "role": "opponent_navi_root_record_11",
+     "predictor_input": {
+      "live_before": "0x9EA3",
+      "role": "opponent_navi_root_record_11"
+     }
+    }
+   ]
+  }
+ },
+ "rechecks": {
+  "R8-BL02_record11_zero_hp": {
+   "description": "R7-BL02 root record 11 action has SP zeroed but no Navi HP change.",
+   "trace": "R8-TRACE-BL02",
+   "event": {
+    "frame": 5251,
+    "press": 91,
+    "off": 10,
+    "live_from": "0xE33D",
+    "live_to": "0x609E",
+    "draws": 4,
+    "sp_changes": [
+     [
+      11,
+      50,
+      0
+     ]
+    ],
+    "sp_zeroed": [
+     11
+    ],
+    "sp_restored": [],
+    "word": [
+     "03000000",
+     "03000301"
+    ],
+    "actor": 11,
+    "classification": "attempt_zero_delta",
+    "role": "opponent_navi_root_record_11",
+    "predictor_input": {
+     "live_before": "0xE33D",
+     "role": "opponent_navi_root_record_11"
+    }
+   },
+   "root_live_word_sweep": [
+    {
+     "live_before": "0x1534",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xE33D",
+     "steps": 4,
+     "left_delta": 0
+    },
+    {
+     "live_before": "0x0000",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x0805",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x100A",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x180F",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x2014",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x2819",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x301E",
+     "steps": 4,
+     "left_delta": 0
+    },
+    {
+     "live_before": "0x3823",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x4028",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x482D",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x5032",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x5837",
+     "steps": 4,
+     "left_delta": 0
+    },
+    {
+     "live_before": "0x603C",
+     "steps": 4,
+     "left_delta": 0
+    },
+    {
+     "live_before": "0x6841",
+     "steps": 4,
+     "left_delta": 0
+    },
+    {
+     "live_before": "0x7046",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x784B",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x8050",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x8855",
+     "steps": 4,
+     "left_delta": 0
+    },
+    {
+     "live_before": "0x905A",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x985F",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xA064",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xA869",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xB06E",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xB873",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xC078",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xC87D",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xD082",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xD887",
+     "steps": 4,
+     "left_delta": 0
+    },
+    {
+     "live_before": "0xE08C",
+     "steps": 4,
+     "left_delta": 0
+    },
+    {
+     "live_before": "0xE891",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xF096",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0xF89B",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x00A0",
+     "steps": 4,
+     "left_delta": -30
+    },
+    {
+     "live_before": "0x08A5",
+     "steps": 4,
+     "left_delta": 0
+    }
+   ],
+   "conclusion": "The action still consumes 4 draws at the same call sites. The damage switches between -30 and 0 with the pre-action live word; the effect roll is RNG-dependent, not a scheduler tie."
+  },
+  "R8-U01_record15_destroyed": {
+   "description": "R7-U01 turn 3: chip 31 record 1 action destroys opponent chip record 15 HP 70->0 before pair 1.",
+   "trace": "R8-TRACE-U01",
+   "event": {
+    "frame": 11487,
+    "press": 292,
+    "off": 15,
+    "live_from": "0xF9A1",
+    "live_to": "0xA840",
+    "draws": 3,
+    "sp_changes": [
+     [
+      1,
+      90,
+      0
+     ]
+    ],
+    "sp_zeroed": [
+     1
+    ],
+    "sp_restored": [],
+    "record_hp_changes": [
+     [
+      15,
+      70,
+      0
+     ]
+    ],
+    "navi_hp": {
+     "from": [
+      320,
+      500
+     ],
+     "to": [
+      320,
+      410
+     ],
+     "left_delta": 0,
+     "right_delta": -90
+    },
+    "actor": 1,
+    "classification": "attempt_hit",
+    "role": "pair_record",
+    "predictor_input": {
+     "live_before": "0xF9A1",
+     "pair_index": 0,
+     "player": {
+      "record": 1,
+      "chip": 31,
+      "hp": 130,
+      "sp": 90,
+      "elem": 4
+     },
+     "opponent": {
+      "record": 13,
+      "chip": 4,
+      "hp": 40,
+      "sp": 180,
+      "elem": 0
+     }
+    }
+   },
+   "chip31_live_word_sweep": [
+    {
+     "live_before": "0xF9A1",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       15,
+       70,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0xCF97",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       13,
+       40,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x1534",
+     "steps": 3,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0xE33D",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       13,
+       40,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x0000",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       15,
+       70,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x0805",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       15,
+       70,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x100A",
+     "steps": 3,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0x180F",
+     "steps": 3,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0x2014",
+     "steps": 3,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0x2819",
+     "steps": 3,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0x301E",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       13,
+       40,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x3823",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       13,
+       40,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x4028",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       15,
+       70,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x482D",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       15,
+       70,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x5032",
+     "steps": 2,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0x5837",
+     "steps": 3,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0x603C",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       15,
+       70,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x6841",
+     "steps": 3,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0x7046",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       13,
+       40,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x784B",
+     "steps": 2,
+     "opp_chip_hp_change": []
+    },
+    {
+     "live_before": "0x8050",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       15,
+       70,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x8855",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       15,
+       70,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x905A",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       13,
+       40,
+       0
+      ]
+     ]
+    },
+    {
+     "live_before": "0x985F",
+     "steps": 3,
+     "opp_chip_hp_change": [
+      [
+       13,
+       40,
+       0
+      ]
+     ]
+    }
+   ],
+   "observed_turn3_actions": [
+    11487,
+    12133,
+    12686,
+    13342,
+    13863
+   ],
+   "conclusion": "Chip 31 extra draws and the chip-HP destruction target depend on the live word: record 15, record 13 or none; draw count can be 2 or 3. The chip-HP deletion rule is unknown, so continuous prediction stops at this step."
+  },
+  "R8-B03_ko_truncation": {
+   "description": "Baseline turn 3 ends at record 3 (chip 6) with opponent HP 0 and state word 04000301.",
+   "trace": "R8-TRACE-T3",
+   "events": [
+    {
+     "frame": 11487,
+     "press": 292,
+     "off": 15,
+     "live_from": "0xF9A1",
+     "live_to": "0xA840",
+     "draws": 3,
+     "sp_changes": [
+      [
+       1,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      1
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [],
+     "navi_hp": {
+      "from": [
+       320,
+       150
+      ],
+      "to": [
+       320,
+       60
+      ],
+      "left_delta": 0,
+      "right_delta": -90
+     },
+     "word": [
+      "03000000",
+      "03000301"
+     ],
+     "actor": 1,
+     "classification": "attempt_hit",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xF9A1",
+      "pair_index": 0,
+      "player": {
+       "record": 1,
+       "chip": 31,
+       "hp": 130,
+       "sp": 90,
+       "elem": 4
+      },
+      "opponent": {
+       "record": 13,
+       "chip": 4,
+       "hp": 0,
+       "sp": 180,
+       "elem": 0
+      }
+     }
+    },
+    {
+     "frame": 12004,
+     "press": 309,
+     "off": 5,
+     "live_from": "0xA840",
+     "live_to": "0x2578",
+     "draws": 2,
+     "sp_changes": [
+      [
+       3,
+       90,
+       0
+      ]
+     ],
+     "sp_zeroed": [
+      3
+     ],
+     "sp_restored": [],
+     "record_hp_changes": [],
+     "navi_hp": {
+      "from": [
+       320,
+       60
+      ],
+      "to": [
+       320,
+       0
+      ],
+      "left_delta": 0,
+      "right_delta": -60
+     },
+     "word": [
+      "03000000",
+      "04000301"
+     ],
+     "actor": 3,
+     "classification": "attempt_ko_truncation",
+     "role": "pair_record",
+     "predictor_input": {
+      "live_before": "0xA840",
+      "pair_index": 1,
+      "player": {
+       "record": 3,
+       "chip": 6,
+       "hp": 90,
+       "sp": 90,
+       "elem": 0
+      },
+      "opponent": {
+       "record": 15,
+       "chip": 5,
+       "hp": 0,
+       "sp": 100,
+       "elem": 0
+      }
+     }
+    }
+   ],
+   "ko_call_site": "0x0802C4AD",
+   "conclusion": "The KO frame adds one draw at 0x0802C4AD; the remaining pair 2 record 7 and the navi actions are not observed (KO truncation)."
+  },
+  "navi_records": {
+   "player_navi_record": {
+    "record": -1,
+    "addr": "0x0200B830",
+    "chip": 200,
+    "hp_addr": "0x0200B832",
+    "opening_hp": 500,
+    "opening_sp": 30,
+    "elem": 0
+   },
+   "opponent_navi_record": {
+    "record": 11,
+    "addr": "0x0200B8C0",
+    "chip": 239,
+    "hp_addr": "0x0200B8C2",
+    "opening_hp": 500,
+    "opening_sp": 50,
+    "elem": 0
+   },
+   "observation": "At the baseline T1 frames 5251 and 5555 the SP of record 11 (50->0) and record -1 (30->0) both become zero. The press-101/press-230 charge shot is the record -1 action (chip 200, AP 50). Observed draws are 4 for record 11 and 3 for record -1 in both T1 and T2. Whether the two navi records are compared as a pair (SP 50>30 gives 11 then -1) or act by a separate rule is unknown."
+  }
+ },
+ "evidence": [
+  "docs/exegp/notes/round8-live-initiative.md",
+  "docs/exegp/notes/round8-samples.md"
+ ]
+}
