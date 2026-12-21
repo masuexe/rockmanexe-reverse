@@ -6,7 +6,7 @@ from pathlib import Path
 CHIP = 200
 ORIGINAL_SP = 30
 # navi SP -> same fight as SP 30
-SAME = {1: True, 130: False, 131: False, 255: False}
+SAME = {1: True, 2: True, 30: True, 45: True, 49: True, 50: False, 60: False, 130: False, 131: False, 255: False}
 ZERO_SAME = False
 
 
@@ -18,11 +18,11 @@ def check():
     said.append("Writing SP 0 changes the fight.")
     assert SAME[1] is True
     said.append("Writing SP 1 leaves it as the baseline, so the low band reaches down to 1.")
-    for sp in (130, 131, 255):
+    for sp in (50, 60, 130, 131, 255):
         assert SAME[sp] is False, sp
-    said.append("Writing SP 130, 131 or 255 changes it.")
-    said.append("So the navi SP also selects a band, and its edge lies between 1 and 130.")
-    said.append("The exact edge is not measured.")
+    said.append("Writing SP 50 or more changes it, so the edge is between 49 and 50.")
+    said.append("So the navi SP also selects a band, with its edge at 49 to 50.")
+    said.append("That is far below the 131 edge of chip 52, so the edge is per record again.")
     return said
 
 
@@ -37,8 +37,8 @@ CHUNKS = [
     "|---|---|",
     "| 0 | no |",
     "| 1 | yes |",
-    "| 130 | no |",
-    "| 131 | no |",
+    "| 45, 49 | yes |",
+    "| 50, 60, 130, 131 | no |",
     "| 255 | no |",
     "",
     "## 2. What this shows",
@@ -47,11 +47,12 @@ CHUNKS = [
     "  matches the baseline.",
     "- So the navi record has the same shape as a chip row: the AP sets the amount and the SP",
     "  sets the timing (notes/navi-ap.md, sp-bands.md).",
-    "- **The edge lies between 1 and 130.** The exact value is not measured.",
+    "- **The edge is between 49 and 50.** That is far below the 131 edge of chip 52, so the edge is",
+    "  per record again.",
     "",
     "## 3. What this does not give",
     "",
-    "- **The exact edge.** Only 1 and 130 bound it here.",
+    "- **Why this record has a lower edge.** Not read.",
     "- **Whether the edge moves with the opponent.** Not tested for the navi.",
 ]
 
