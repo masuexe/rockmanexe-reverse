@@ -323,8 +323,10 @@ Target ROM:
    - [notes/heal-once.md](notes/heal-once.md) — Round 3: the heal fires once per fight
    - [notes/sp-edge-map.md](notes/sp-edge-map.md) — Round 3: the SP edge map for this fight (131, 160, and
      three rows without an edge)
-   - [notes/multihit-partial.md](notes/multihit-partial.md) — Round 3: a three-hit chip settles in part when
-     the HP runs out
+   - [notes/multihit-partial.md](notes/multihit-partial.md) — Round 3: the last hit equals the HP before it
+     (corrects an earlier partial-hit reading)
+   - [notes/multihit-hp-bound.md](notes/multihit-hp-bound.md) — Round 3: the fine sweep behind that
+     correction
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -494,6 +496,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_heal_once.py` for notes/heal-once.md,
 `python3 scripts/exegp_sp_edge_map.py` for notes/sp-edge-map.md,
 `python3 scripts/exegp_multihit_partial.py` for notes/multihit-partial.md,
+`python3 scripts/exegp_multihit_hp_bound.py` for notes/multihit-hp-bound.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
