@@ -20,6 +20,12 @@
 4. **Local comparison with known live state:** element matrix 150/150 and trace
    pair-action inputs 46/46 matched. First deviation: none.
 
+## Freeze order
+
+The predictor wrote all scenario predictions to disk before the blind runs. The
+sample file keeps the frozen predictions apart from the observations, and the
+checker recomputes each prediction from the opening input only.
+
 ## Required counterexamples
 
 - **0x0093 vs 0x01CB:** both have 8 low bits 00000100. Action live words are
