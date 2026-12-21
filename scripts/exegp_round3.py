@@ -27,6 +27,7 @@ MECHANISMS = [
     ("battle determinism", "observed", "battle-determinism", "same snapshot gives the same fight"),
     ("hit-rate is text", "verified", "hitrate-text", "the letter is in the description block, not a field"),
     ("heal amount = the heal chip AP", "observed", "heal-ap, heal-raw", "AP 37 gives +37; no floor; HP ceiling 500"),
+    ("damage and heal clamp in opposite directions", "observed", "hp-bound, multihit-hp-bound, heal-ceiling", "damage stops at the HP before the hit; the heal stops at the ceiling"),
     ("chip HP is not durability", "observed", "chip-hp", "zeroing HP changes nothing"),
     ("attribute multiplier", "unknown", "element-rules, opponent-swap", "never observed on either side"),
     ("hit and miss", "unknown", "no-miss", "five variants, no miss at all"),
@@ -37,7 +38,7 @@ VARIANTS = 5
 
 def check():
     said = []
-    assert len(MECHANISMS) == 17
+    assert len(MECHANISMS) == 18
     said.append("The summary lists 15 mechanisms with an evidence level each.")
     levels = [m[1] for m in MECHANISMS]
     assert levels.count("verified") == 4
