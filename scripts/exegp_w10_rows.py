@@ -46,6 +46,7 @@ CHUNKS = [
     "- **Its meaning is not read.** This note records only where it acts.",
     "- notes/w10-word.md found the same word behind the row 13 difference between a dead row",
     "  and a blanked row.",
+    "- **A full 16-row sweep (notes/w10-all-rows.md) adds rows 9, 10 and 11.**",
     "",
     "## 3. What this does not give",
     "",

@@ -45,6 +45,7 @@ CHUNKS = [
     "- **The w6 word is live on four of the five damage rows.** Only row 2 ignores it.",
     "- **Row 4 gains a hit** when its w6 is zero (17 to 18 events).",
     "- This corrects notes/w6-word.md, which had tested only row 0 and row 2.",
+    "- **A full 16-row sweep (notes/w6-all-rows.md) adds rows 11, 12 and 14.**",
     "",
     "## 3. What this does not give",
     "",
