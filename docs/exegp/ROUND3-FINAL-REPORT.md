@@ -28,6 +28,9 @@ The round ran snapshot replays in batches. Each note names its own runs. See
 ROUND3-PROGRESS.md section 4 for the list: AP sweeps, cap bisects, SP edge bisects, HP
 edge bisects, the w6 and +0x0A bit tests, the 16-row field sweeps and the navi sweeps.
 
+Sizes: the AP sweep has 26 points plus 8 blind predictions, the field sweeps cover
+16 rows x 5 fields, and the no-miss check has 5 variants.
+
 ## 4. Evidence levels
 
 - **verified**: AP to damage, the damage formula, the chip 52 multiplier, hit-rate is text.
