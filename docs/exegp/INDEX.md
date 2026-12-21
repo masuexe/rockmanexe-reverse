@@ -415,6 +415,8 @@ Target ROM:
      selection rule (0x08028F44 + generator 0x0803FDC8, state 0x020070F8, 3 bits fill the grid)
    - [notes/round6-selection-vectors.md](notes/round6-selection-vectors.md) — Round 6: the three
      verified state -> path test vectors and the generator call counts
+   - [notes/round6-samples.md](notes/round6-samples.md) — Round 6: the exegp-round6-sample-v1 file
+     samples/round6/samples.json (R6-S01 with selection_state and executed_records)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
