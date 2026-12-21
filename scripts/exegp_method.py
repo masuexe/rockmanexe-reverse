@@ -17,13 +17,14 @@ RULES = [
     ("raise the opponent HP for a late row", "opponent HP 2000", "row 2 hid its SP behind the HP bound"),
     ("read the row back after a turn change", "the row values", "row 1 lost its write and the test measured the ROM record"),
     ("name the write path", "ROM record or RAM row", "the two paths own different events"),
+    ("do not trust a three-field match", "the chip record you tested", "chip 4 and chip 16 both match a row and neither record reaches it"),
 ]
 
 
 def check():
     said = []
-    assert len(RULES) == 6
-    said.append("Six method rules, each from a wrong reading this round.")
+    assert len(RULES) == 7
+    said.append("Seven method rules, each from a wrong reading this round.")
     for name, _, why in RULES:
         assert why, name
     said.append("Every rule names the wrong reading that produced it, so the reason stays visible.")
@@ -50,6 +51,7 @@ CHUNKS = [
     "| Raise the opponent HP for a late row | opponent HP 2000 | row 2 hid its SP behind the HP bound |",
     "| Read the row back after a turn change | the row values | row 1 lost its write; the test measured the ROM record |",
     "| Name the write path | ROM record or RAM row | the two paths own different events |",
+    "| Do not trust a three-field match | the chip record you tested | chip 4 and chip 16 both match a row and neither record reaches it |",
     "",
     "## 2. Why rule 3 needs rule 5",
     "",
