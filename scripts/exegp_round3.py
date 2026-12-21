@@ -16,11 +16,11 @@ MECHANISMS = [
     ("AP to damage", "verified", "ap-causal, rom-probe", "a patched AP changes the damage; the tool reproduces it"),
     ("chip 52 multiplier", "verified", "ap-linear", "eight AP values, exactly AP x 3"),
     ("chip 4 and 68 multiplier", "observed", "chip4-linear, chip68-linear", "three AP values each, AP x 1"),
-    ("damage bound = HP before the hit", "observed", "hp-bound", "320, 350, 260 equal the HP before the hit"),
-    ("cap is not from a data table", "disproved", "cap-source, cap-table20, effect-record-unused", "both tables and the effect record excluded"),
-    ("SP orders actions", "observed", "sp-order, navi-sp", "lowering or raising SP changes the event order"),
-    ("SP tie keeps order", "observed", "sp-tie-slotin", "one sample"),
-    ("slot-in changes the fight", "observed", "sp-tie-slotin", "17 events becomes 16"),
+    ("damage = min(30 * floor(AP/10), HP)", "verified", "ap-quantize, ap-quantize-predict, hp-bound", "26 points plus 8 blind predictions"),
+    ("no stored cap exists", "disproved", "cap-computed", "a literal search and a RAM search both failed"),
+    ("SP selects one of four bands", "observed", "sp-bands, bands-per-chip", "SP 0, 1-129, 130 and 131+; per chip"),
+    ("SP tie keeps order", "observed", "sp-tie-second", "two samples"),
+    ("slot-in changes the order", "observed", "slot-in-order", "a press at 20 changes the amounts; a press at 10 only shifts the clock"),
     ("chip usage in the fight", "observed", "chip-usage, usage-repeat", "3 of 11 deck chips fire; repeatable"),
     ("battle determinism", "observed", "battle-determinism", "same snapshot gives the same fight"),
     ("hit-rate is text", "verified", "hitrate-text", "the letter is in the description block, not a field"),
@@ -38,8 +38,8 @@ def check():
     assert len(MECHANISMS) == 15
     said.append("The summary lists 15 mechanisms with an evidence level each.")
     levels = [m[1] for m in MECHANISMS]
-    assert levels.count("verified") == 3
-    said.append("Three are verified: the AP link, the chip 52 multiplier, and the hit-rate letter being text.")
+    assert levels.count("verified") == 4
+    said.append("Four are verified: the AP link, the chip 52 multiplier, the damage formula, and the hit-rate letter being text.")
     assert levels.count("unknown") == 2
     said.append("Two stay unknown: the attribute multiplier and hit/miss.")
     assert EXPERIMENTS >= 30 and VARIANTS == 5
@@ -76,9 +76,10 @@ for name, level, note, ev in MECHANISMS:
     CHUNKS.append('    "| %s | %s | %s | %s |",' % (name, level, note, ev))
 CHUNKS += [
     "",
-    "## 3. What stays open (after round 40)",
+    "## 3. What stays open (after round 64)",
     "",
-    "- **The code that computes the damage.** The quantisation and the HP bound are",
+    "- **The code behind the SP bands.** The bands and the 131 edge are measured, but the",
+    "  code is not read, and a literal search for 131 was too noisy to help.",
     "  measured, but the code is not read.",
     "- **The attribute multiplier.** Patching the attacker attribute and the opponent",
     "  navi id never produced a clean multiplier.",
