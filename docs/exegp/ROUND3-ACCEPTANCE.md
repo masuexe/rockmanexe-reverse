@@ -28,6 +28,12 @@ the linked note. Counts are current at round 83: 146 notes, 152 check scripts,
 - Slot-in changes the order, and the press timing decides whether it does
   (slot-in-order).
 - A dead chip behaves like a zero-damage chip (dead-chip).
+- The edges are stable: chip 52 gives 131 at opponent HP 500, 1000 and 2000
+  (edge-vs-hp), and the heal chip gives 160 with the default HP and with 2000
+  (heal-band, sp-edges-more).
+- Rows 0 and 4 show no edge up to SP 255 (sp-edges-more).
+- A row that fires the last hit can hide an SP effect behind the HP bound; row 2
+  needed the raised HP to show it (row2-sp).
 
 ## D3. Hit and evasion
 
