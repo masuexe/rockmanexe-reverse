@@ -52,8 +52,8 @@ drives the choice.
 
 - The meaning of the other call sites (r3=1 at 0x0803040E/0x08030444/...); one
   branch there reads record +2 and +0xE and rng &3. Not decoded.
-- The second byte array 0x0200B95B ([1,3,7]) source.
-- Whether the generator state seeds from the save; the seed origin is not read.
+- Whether the generator state seeds from the save remains open.
+
 ## 6. The opponent list uses the next three bits (same formula)
 
 After the player's three bits the generator continues. Turn 1: the next three bits
@@ -63,13 +63,26 @@ observed. So both sides use the same formula on consecutive generator outputs.
 The turn-1 selection consumes 8 calls: 3 player, 3 opponent, then 2 more (meaning
 unknown). The 0x0200B95B byte array equals the opponent path: t1 [1,3,7], t3
 [2,4,7] (matches the opponent list).
-## 7. The turn-2 boundary also matches the same generator
 
-From the battle-start snapshot the generator state changes at the press-124 boundary
-from 0x19BB to 0x8F0F: 9 next() calls, bits 0,0,0,0,1,0,1,1,1. Player bits 0-2 =
-0,0,0 -> path 1-3-6 (same as turn 1, consistent). Opponent bits 4-6 = 1,0,1 ->
-path 2-4-8 -> 11+[2,4,8] = [11,13,15,19], the turn-2 opponent list. The 3 bits in
-between (index 3) are a call not used by this path (meaning unknown).
+## 7. Frame checks
 
-Similarly the turn-3 boundary from 0xCF97 to 0xF9A1: 7 calls, bits 1,0,1,1,0,0,1;
-player 1-3 = 1,0,1 -> 2-4-8; opponent 3-5 = 1,0,0 -> 2-4-7 -> [11,13,15,18].
+In mGBA with the R5-S01 input schedule, sample 0x020070F8 immediately
+before and after advancing one frame. Turn 1 uses the absolute frame number.
+Later frames are relative to the post-warm-up snapshot at frame 2419.
+
+| Turn | Frame advanced | Before | Player bits | Opponent bits | Other bits | After |
+|---|---|---|---|---|---|---|
+| 1 | 2266 | 0xE2EA | 000 | 001 | 11 | 0xB957 |
+| 2 | +3825 | 0x8B44 | 000 | 101 | 11 | 0x8F0F |
+| 3 | +8780 | 0xCF97 | 101 | 100 | 11 | 0xF9A1 |
+
+The preceding frames +3824 and +8779 advance the state once each
+(0x19BB → 0x8B44 and 0xF72F → 0xCF97). Starting one frame early
+obscures the boundary between the two paths. In turn 3 the seventh
+output is 0x92D1 and the eighth is 0xF9A1.
+
+For each frame restore the pre-frame snapshot, use the original word or
+replace it with each multiple of 1021 from 0 through 65344, then advance
+once with the same input. In all 198 trials both three-byte paths at
+0x0200B953 and 0x0200B95B matched draws 1–3 and 4–6 respectively, and
+the final word matched draw 8. This checks the sampled frames only.

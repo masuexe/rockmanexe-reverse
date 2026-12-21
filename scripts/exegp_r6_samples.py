@@ -11,11 +11,11 @@ CASES = [
     {"turn_index": 1, "chosen_path": "1-3-6", "state_before": "0xE2EA", "state_after": "0xB957",
      "bits": [0, 0, 0, 0, 0, 1, 1, 1], "player_bits": [0, 0, 0], "opponent_bits": [0, 0, 1],
      "opponent_path": "1-3-7", "executed_records": [0, 12, 2, 14, 5, 11]},
-    {"turn_index": 2, "chosen_path": "1-3-6", "state_before": "0x19BB", "state_after": "0x8F0F",
-     "bits": [0, 0, 0, 0, 1, 0, 1, 1, 1], "player_bits": [0, 0, 0], "opponent_bits": [1, 0, 1],
+    {"turn_index": 2, "chosen_path": "1-3-6", "state_before": "0x8B44", "state_after": "0x8F0F",
+     "bits": [0, 0, 0, 1, 0, 1, 1, 1], "player_bits": [0, 0, 0], "opponent_bits": [1, 0, 1],
      "opponent_path": "2-4-8", "executed_records": [13, 0, 2, 15, 5, 11, 21]},
     {"turn_index": 3, "chosen_path": "2-4-8", "state_before": "0xCF97", "state_after": "0xF9A1",
-     "bits": [1, 0, 1, 1, 0, 0, 1], "player_bits": [1, 0, 1], "opponent_bits": [1, 0, 0],
+     "bits": [1, 0, 1, 1, 0, 0, 1, 1], "player_bits": [1, 0, 1], "opponent_bits": [1, 0, 0],
      "opponent_path": "2-4-7", "executed_records": [1, 3]},
 ]
 CAND = ["1-3-6", "1-3-7", "1-4-7", "1-4-8", "2-4-7", "2-4-8", "2-5-8", "2-5-9"]

@@ -21,6 +21,7 @@ Target ROM:
    - **Round-3 final report**: [ROUND3-FINAL-REPORT.md](ROUND3-FINAL-REPORT.md)
    - **Round-4 acceptance summary**: [ROUND4-ACCEPTANCE.md](ROUND4-ACCEPTANCE.md)
    - **Round-5 acceptance summary**: [ROUND5-ACCEPTANCE.md](ROUND5-ACCEPTANCE.md)
+   - **Round-6 acceptance summary** [ROUND6-ACCEPTANCE.md](ROUND6-ACCEPTANCE.md)
 5. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
