@@ -290,9 +290,12 @@ Target ROM:
    - [notes/dual-record-scope.md](notes/dual-record-scope.md) — Round 3: only chips 52 and 68 have two live
      records; chip 4 has one
    - [notes/row-classes.md](notes/row-classes.md) — Round 3: the full classification of the 16 RAM rows
+     (five damage rows, three state rows)
    - [notes/state-sequence.md](notes/state-sequence.md) — Round 3: the state word sequence of the baseline
      fight (28 changes, 7 words)
    - [notes/chip4-press151.md](notes/chip4-press151.md) — Round 3: chip 4 owns press 151 with the x1 rule
+   - [notes/row4-press70.md](notes/row4-press70.md) — Round 3: RAM row 4 owns press 70 with the x1 rule
+     (corrects the state-row reading)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -444,6 +447,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_row_classes.py` for notes/row-classes.md,
 `python3 scripts/exegp_state_sequence.py` for notes/state-sequence.md,
 `python3 scripts/exegp_chip4_press151.py` for notes/chip4-press151.md,
+`python3 scripts/exegp_row4_press70.py` for notes/row4-press70.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,

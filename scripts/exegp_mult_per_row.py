@@ -24,8 +24,8 @@ def check():
             assert -amount == 30 * (chip_ap // 10), chip_ap
     said.append("Row 1 follows 30 * floor(AP/10) at press 48: the x3 rule.")
     assert SHIFT_ROW4
-    said.append("Row 4 at AP 10 to 45 moves the whole list 4 frames earlier; only AP 60 gives the baseline.")
-    said.append("So row 4 is a state row, not a damage row, and the multiplier is per row.")
+    said.append("Row 4 was read as a state row in this note; notes/row4-press70.md shows it owns press 70 with the x1 rule.")
+    said.append("So the multiplier is per row, and row 4 is a damage row that this note first misread.")
     return said
 
 
@@ -46,14 +46,15 @@ CHUNKS = [
     "",
     "## 2. Row 4",
     "",
-    "Row 4 at AP 10, 20, 30 or 45 moves the whole event list 4 frames earlier (147",
-    "instead of 151) and leaves every amount the same. At AP 60 it gives the baseline.",
-    "So row 4 is not a damage row.",
+    "Row 4 was read here as a state row: an AP write moved the whole list 4 frames",
+    "earlier. notes/row4-press70.md corrects that: row 4 owns press 70, and the amount",
+    "follows 10 * floor(AP/10). The shift was a consequence, not the effect.",
     "",
     "## 3. What this shows",
     "",
     "- **The multiplier is a per-row property.** Two rows use x1 and one uses x3.",
-    "- **Row 4 is a state row.** Its AP does not scale an amount; it shifts the clock.",
+    "- **Row 4 is a damage row.** It owns press 70; the shift this note saw was a",
+    "  consequence.",
     "- This corrects notes/turn3-rows.md, which read row 0 and row 2 as x1 by only the",
     "  multiple-of-ten points; the finer sweep confirms x1 and adds row 1 as x3.",
     "",
