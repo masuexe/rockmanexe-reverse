@@ -16,6 +16,7 @@ points that remain open. It does not repeat the detail of the linked notes.
 | [symbols.tsv](symbols.tsv) | the symbol register |
 | [ROUND2-ACCEPTANCE.md](ROUND2-ACCEPTANCE.md) | the round-2 acceptance summary |
 | [ROUND3-PROGRESS.md](ROUND3-PROGRESS.md) | the round-3 progress summary |
+| [ROUND3-ACCEPTANCE.md](ROUND3-ACCEPTANCE.md) | the round-3 acceptance summary (the eight deliverables) |
 
 ## 2. Milestone deliverables
 
@@ -81,12 +82,12 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the check scripts reported 672 assertions in all.
+the check scripts reported 674 assertions in all.
 ## 5. Size
 
 | Item | Count |
 |---|---|
 | Top level pages | 10 |
 | Notes | 141 |
-| Check scripts | 146 |
+| Check scripts | 147 |
 | Symbol rows | 322 |

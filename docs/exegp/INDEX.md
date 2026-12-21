@@ -17,6 +17,7 @@ Target ROM:
    - **Deliverable overview, one line per milestone**: [OVERVIEW.md](OVERVIEW.md)
    - **Round-2 acceptance summary (the 11 questions)**: [ROUND2-ACCEPTANCE.md](ROUND2-ACCEPTANCE.md)
    - **Round-3 progress summary (mechanisms and evidence)**: [ROUND3-PROGRESS.md](ROUND3-PROGRESS.md)
+   - **Round-3 acceptance summary (the eight deliverables)**: [ROUND3-ACCEPTANCE.md](ROUND3-ACCEPTANCE.md)
 5. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
@@ -401,6 +402,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_heal_names.py` for notes/heal-names.md,
 `python3 scripts/exegp_heal_band.py` for notes/heal-band.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
+`python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
