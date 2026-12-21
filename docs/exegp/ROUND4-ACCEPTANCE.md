@@ -57,7 +57,27 @@ R4-S01 baseline (17 events, 320 / 0), R4-S02 slot 1 entry 0 -> entry 6 (14, 360 
 R4-S03 slot 1 and 3 swapped (15, 330 / 0), R4-S04 slot 1 -> 0xFF (16, 310 / 0).
 See [notes/round4-samples.md](notes/round4-samples.md). A held-out deck (slot 2/4 swap) hit 17/17 (notes/round4-blind.md).
 
-## 3. Evidence levels
+## 3. Data contract for Rust
+
+Input JSON (exegp-round4-sample-v1): sample_id, entry, variant, config
+(player_navi, opponent_navi), deck_slots [{slot, entry, chip_id, record}],
+deck_slot_bytes [u8; 12], turn, next_turn_press, events []. Each event: order,
+press, frame_after_press, actor, record, source_slot, chip_id, chip_name, target,
+hp_before [2], hp_after [2], left_delta, right_delta, evidence []. Unknown is null.
+
+Read path after the setup: record i at 0x0200B83C + 12*i is six u16 (tag, hp, sp,
+ap, w6, w8). chip id = tag & 0xff. Slot i (1..11) is the byte at 0x0200746C + 2 + i;
+its entry is that byte; chip id = byte at 0x0200746C + 0x14 + 4*entry; record i-1
+is slot i.
+
+Minimal pseudocode: for i in 1..=11: e = mem8(0x0200746C + 2 + i); if e != 0xFF:
+record[i-1] = chip_record(entry[e]). The observed turn-1 event list (no computed
+rule yet): (12, player, record 0, chip 4), (30, opponent, record 12, chip 4),
+(48, player, record 2, chip 52), (60, opponent, record 14, chip 119),
+(70, player, record 5, chip 68), (91, opponent, record 11, chip 239),
+(101, player, record null, chip null = charge shot).
+
+## 4. Evidence levels
 
 | Claim | Level |
 |---|---|
