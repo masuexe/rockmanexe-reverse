@@ -44,3 +44,10 @@ used field, and the byte arrays are not the driver.
 - The rule that decides the next list is still unknown. Not read: who fills it,
   what the slot arrays mean, the meaning of the 4th opponent entry (18/19), the
   difference between player and opponent list lengths.
+## 5. A blank slot is not re-selected
+
+Clear deck slot 1 at the chip folder snapshot (0x0200746F = 0xFF). At the battle
+start the player pointer list is still records 0, 2, 5, and record 0 is now all
+zero. So a blank slot is not replaced; the same record pointer list holds the
+zero record. Slot 3 -> 0xFF is the same. The list and the slot arrays do not
+change after the blank.
