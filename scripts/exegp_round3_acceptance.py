@@ -86,6 +86,8 @@ CHUNKS = [
     "  hp-bound-lowered); no stored cap exists (cap-computed).",
     "- The heal is the AP of the heal chip, with no floor, capped by the HP ceiling",
     "  (heal-ap, heal-raw); the heal chip name carries the AP (heal-names).",
+    "- The three-hit settles in one frame (multihit), and the HP bound caps the whole hit:",
+    "  with 15 HP left the chip deals 15, not one 20 hit (multihit-hp-bound).",
     "- The three-hit settles in one frame (multihit). 追加 damage names the back-row",
     "  chips (followup-damage).",
     "- Element: null on both sides for this pair (attribute-absent, defender-element).",

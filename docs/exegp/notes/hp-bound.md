@@ -25,6 +25,11 @@ after the write is a -4410 drop, 4910 to 500.
 At a state where the HP is 360 the same AP gives different results: AP 110 gives
 330 and AP 200 gives 360. Both follow the HP, not a fixed chip value.
 
+## 3b. The bound acts on the whole hit
+
+A multi-hit chip is capped as one hit, not hit by hit. With 15 HP left chip 52 at
+AP 20 deals 15, not one 20 hit (notes/multihit-hp-bound.md).
+
 ## 4. The rule this leaves
     damage = min(30 * floor(AP / 10), HP before the hit)   for chip 52
 - This fits the quantised values below the HP and the 320, 350, 260 stops at it.
