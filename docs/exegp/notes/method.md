@@ -16,6 +16,7 @@ so a new test can avoid it.
 | Read the row back after a turn change | the row values | row 1 lost its write; the test measured the ROM record |
 | Name the write path | ROM record or RAM row | the two paths own different events |
 | Do not trust a three-field match | the chip record you tested | chip 4 and chip 16 both match a row and neither record reaches it |
+| Prove a null result both ways | a zero write and a high write | a zero write alone can hide a row that needs a high value |
 
 ## 2. Why rule 3 needs rule 5
 
