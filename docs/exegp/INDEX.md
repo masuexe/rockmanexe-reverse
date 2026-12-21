@@ -419,6 +419,8 @@ Target ROM:
      samples/round6/samples.json (R6-S01 with selection_state and executed_records)
    - [notes/round6-sp-schedule.md](notes/round6-sp-schedule.md) — Round 6: all three turns are
      non-increasing in SP; ties unresolved; charge shot position differs
+   - [notes/round6-blind-selection.md](notes/round6-blind-selection.md) — Round 6: selection-rule
+     blind check on the R4-S02 deck: predicted 1-3-6, observed 1-3-6 (1/1)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
