@@ -386,6 +386,8 @@ Target ROM:
      into battle, and the difference from the forced 469C write
    - [notes/record-table-alignment.md](notes/record-table-alignment.md) — Round 4: the record table
      starts at 0x0200B83C, and the deck slot to record map
+   - [notes/turn1-actions.md](notes/turn1-actions.md) — Round 4: the seven turn-1 events, the
+     screen-named chip, the record owner and the actor order
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -596,6 +598,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_round3_final_report.py` for ROUND3-FINAL-REPORT.md,
 `python3 scripts/exegp_natural_entry.py` for notes/natural-entry.md,
 `python3 scripts/exegp_record_table_alignment.py` for notes/record-table-alignment.md,
+`python3 scripts/exegp_turn1_actions.py` for notes/turn1-actions.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
