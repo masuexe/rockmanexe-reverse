@@ -11,6 +11,8 @@ Row 1 starts at HP 120, and its AP of 20 drives the press 48 hit.
 | 120 | 17 |
 | 60 | 17 |
 | 30 | 17 |
+| 20 | 17 |
+| 11 | 17 |
 | 10 | 16 |
 | 5 | 16 |
 | 1 | 16 |
@@ -22,9 +24,9 @@ Row 1 starts at HP 120, and its AP of 20 drives the press 48 hit.
   event disappears.
 - **It does not scale damage.** HP 60 and 30 give the same fight as 120, so the amount
   still comes from the AP.
-- The edge lies between 10 and 30.
+- The edge lies between 10 and 11: HP 10 drops one event and HP 11 keeps all 17.
 
 ## 3. What this does not give
 
-- **The exact edge.** Only 10 and 30 bound it here.
+- **The rule behind the edge.** Not read.
 - **Whether a low HP removes the row or the hit.** The event that vanishes was not named.
