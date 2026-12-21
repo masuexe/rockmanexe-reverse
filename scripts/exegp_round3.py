@@ -25,6 +25,8 @@ MECHANISMS = [
     ("two live records per chip", "observed", "two-records, dual-record-scope", "chips 52 and 68 each have a ROM record and a RAM row owning different events"),
     ("a RAM write lasts per row", "observed", "ram-reload, rewrite-per-turn, turn3-write, row4-13-reload", "rows 1, 4 and 13 reload at a turn start; rows 0 and 2 keep the write"),
     ("the chip rows end at index 20", "observed", "table-extra, table-end", "index 20 is a state row; a pointer table starts at 24"),
+    ("the inert rows are inert both ways", "observed", "inert-high-ap", "AP 0 and AP 200 both keep the 17 baseline events"),
+    ("the effect records hold offsets", "observed", "effect-offsets, effect-record-unused", "the first word grows in even steps; the fight does not read the table"),
     ("a row field has one job", "observed", "row-hp-field, mult-per-row, sp-edge-map", "HP: survival; AP: the amount; SP: the timing"),
     ("the HP edge is per row", "observed", "row-hp-field, hp-edge-rows", "row 1 gives 10 to 11; rows 4 and 13 give 30 to 31"),
     ("battle determinism", "observed", "battle-determinism", "same snapshot gives the same fight"),
@@ -41,7 +43,7 @@ VARIANTS = 5
 
 def check():
     said = []
-    assert len(MECHANISMS) == 21
+    assert len(MECHANISMS) == 23
     said.append("The summary lists 15 mechanisms with an evidence level each.")
     levels = [m[1] for m in MECHANISMS]
     assert levels.count("verified") == 4
