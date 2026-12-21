@@ -129,9 +129,9 @@
      "press": 30,
      "frame_after_press": 3380,
      "actor": "opponent",
-     "record": null,
+     "record": 12,
      "source_slot": null,
-     "chip_id": null,
+     "chip_id": 4,
      "chip_name": "ショットガン",
      "target": "player",
      "hp_before": [
@@ -146,7 +146,7 @@
      "right_delta": 0,
      "evidence": [
       "screen text (notes/turn1-actions.md)",
-      "screen text only"
+      "record AP 0 test"
      ]
     },
     {
@@ -229,9 +229,9 @@
      "press": 91,
      "frame_after_press": 5271,
      "actor": "opponent",
-     "record": null,
+     "record": 11,
      "source_slot": null,
-     "chip_id": null,
+     "chip_id": 239,
      "chip_name": "ノーマルスター",
      "target": "player",
      "hp_before": [
@@ -246,7 +246,7 @@
      "right_delta": 0,
      "evidence": [
       "screen text (notes/turn1-actions.md)",
-      "screen text only"
+      "record AP 0 test"
      ]
     },
     {

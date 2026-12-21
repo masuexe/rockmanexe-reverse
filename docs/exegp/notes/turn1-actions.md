@@ -12,11 +12,11 @@ order.
 | # | press | side | HP before | HP after | delta | record | chip id | screen name |
 |---:|---:|---|---:|---:|---:|---:|---:|---|
 | 1 | 12 | player | 500/500 | 500/470 | R -30 | 0 | 4 | ショットガン |
-| 2 | 30 | opponent | 500/470 | 470/470 | L -30 | | | ショットガン |
+| 2 | 30 | opponent | 500/470 | 470/470 | L -30 | 12 | 4 | ショットガン |
 | 3 | 48 | player | 470/470 | 470/410 | R -60 | 2 | 52 | トリプルニードル |
 | 4 | 60 | opponent | 470/410 | 470/460 | R +50 | 14 | 119 | リカバリー50 |
 | 5 | 70 | player | 470/460 | 470/400 | R -60 | 5 | 68 | サテライト3 |
-| 6 | 91 | opponent | 470/400 | 440/400 | L -30 | | | ノーマルスター |
+| 6 | 91 | opponent | 470/400 | 440/400 | L -30 | 11 | 239 | ノーマルスター |
 | 7 | 101 | player | 440/400 | 440/350 | R -50 | | | チャージショット |
 
 The actors alternate: player, opponent, player, opponent, player, opponent,
@@ -30,9 +30,13 @@ record 0 = chip 4 (slot 1), record 2 = chip 52 (slot 3), record 14 = chip 119,
 record 5 = chip 68 (slot 6). The record owners come from the AP 0 tests.
 Record 14 is not a deck slot record; its chip name is リカバリー50 (chip 119).
 
-The four record-owning actions have SP 180, 160, 130, 100 in time order. So a
+The record-owning actions have SP 180, 180, 160, 130, 100, 50 in time order. So a
 descending SP order is a candidate for the turn-1 order (notes/sp-order.md shows
 SP is causal for order). This is not tested here.
+
+The opponent uses the same record table: record 12 (chip 4) owns press 30 and
+record 11 (chip 239) owns press 91 (AP 0 removes that event). Record 14 (chip 119)
+owns press 60. So both sides read one table.
 
 ## 3. Screen evidence
 
@@ -51,5 +55,5 @@ The screen text seen at the sample presses:
 ## 4. What this does not give
 
 - **The turn-1 order rule.** The SP ordering is a candidate only.
-- **The owner of the opponent events.** No record is assigned to them.
+- **The owner of the press 101 event (charge shot).** No record is assigned.
 - **What the opponent side uses.** Its deck record is not found.
