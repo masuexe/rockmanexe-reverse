@@ -269,6 +269,8 @@ Target ROM:
      happens at a damage event (negative)
    - [notes/max-hp-search2.md](notes/max-hp-search2.md) — Round 3: the other five candidates fail too;
      the clamp sets HP to 500
+   - [notes/left-hp-bound.md](notes/left-hp-bound.md) — Round 3: the HP bound also holds on the player
+     HP side
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -407,6 +409,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_heal_band.py` for notes/heal-band.md,
 `python3 scripts/exegp_max_hp_search.py` for notes/max-hp-search.md,
 `python3 scripts/exegp_max_hp_search2.py` for notes/max-hp-search2.md,
+`python3 scripts/exegp_left_hp_bound.py` for notes/left-hp-bound.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
