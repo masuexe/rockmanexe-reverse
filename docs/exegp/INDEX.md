@@ -188,6 +188,8 @@ Target ROM:
      4: 350, 68: 260)
    - [notes/cap-source.md](notes/cap-source.md) — Round 3: no 16-byte record field carries the cap
      (negative)
+   - [notes/cap-table20.md](notes/cap-table20.md) — Round 3: the 20-byte table does not carry the cap
+     either (negative)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -281,6 +283,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_cap_hp.py` for notes/cap-vs-navi-hp.md,
 `python3 scripts/exegp_cap_perchip.py` for notes/cap-per-chip.md,
 `python3 scripts/exegp_cap_source.py` for notes/cap-source.md,
+`python3 scripts/exegp_cap_table20.py` for notes/cap-table20.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
