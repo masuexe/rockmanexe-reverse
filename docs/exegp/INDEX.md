@@ -259,6 +259,7 @@ Target ROM:
      chip 68 as well
    - [notes/heal-ap.md](notes/heal-ap.md) — Round 3: the heal amount is the AP of the heal chip
      (correction to heal-fixed.md)
+   - [notes/heal-raw.md](notes/heal-raw.md) — Round 3: the heal is the raw AP, with no floor
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -391,6 +392,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_defender_element.py` for notes/defender-element.md,
 `python3 scripts/exegp_pred68.py` for notes/pred-chip68.md,
 `python3 scripts/exegp_heal_ap.py` for notes/heal-ap.md,
+`python3 scripts/exegp_heal_raw.py` for notes/heal-raw.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
