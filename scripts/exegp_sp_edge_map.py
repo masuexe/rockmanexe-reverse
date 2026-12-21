@@ -47,6 +47,8 @@ CHUNKS = [
     "- **An edge is per row.** Two rows have one; three show none in the tested range.",
     "- **An edge does not move** with the opponent HP or with the row AP.",
     "- **SP 0 is outside every band**, so it always changes the fight.",
+    "- **State rows 11, 12 and 14 also respond to SP 0** (notes/sp-all-rows.md); row 10 is the",
+    "  opponent HP word.",
     "",
     "## 2b. The navi record",
     "",
