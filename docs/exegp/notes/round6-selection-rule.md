@@ -1,0 +1,56 @@
+# EXEGP (A89J): round-6 the automatic slot selection rule
+
+## 1. The generator 0x0803FDC8
+
+A 16-bit generator that is not documented before. It reads the u16 at the scene
+record 0x020070F0 + 8 (0x020070F8), and in one call:
+
+    t = (state + 0x8D94) * 5            (u32)
+    state = ((t & 0xFF) << 8) | ((t >> 8) & 0xFF)
+    return state                        (u16)
+
+The low bit of the return value is used by the chooser.
+
+## 2. The chooser 0x08028F44 (gBattleStageArrayInit)
+
+Called from the battle stage state-2 handler 0x08028865, two call sites:
+0x08028884 and 0x080288B0 (once per side), with r3 = 0. In that branch (at
+0x08028FCA) it loops r5 = 3, 4, 5 with prev = 0:
+
+    b = rng() & 1
+    slot = prev + (r5 - 2) + b
+    prev = slot
+    byte 0x0200B950 + r5 = slot          (slots: 0x0200B953..0x0200B955)
+    pointer 0x0200B960 + 4*r5 = 0x0200B830 + 12*slot   (record = slot-1)
+
+With slot = 1 the pointer is 0x0200B83C = record 0, so the record is slot-1.
+The formula admits exactly the eight candidate paths: after prev 1, r5=4 gives 3
+or 4; after prev 2 it gives 4 or 5; then r5=5 gives 6/7, 7/8 or 8/9.
+
+## 3. Checks from the emulator
+
+| selection | state 0x020070F8 before | generator outputs, low bits | path | observed |
+|---|---|---|---|---|
+| turn 1 (frame 2266) | 0xE2EA | 7632, DE12, 3E1A -> 0,0,0 | 1-3-6 | 1-3-6 |
+| turn 3 boundary | 0xCF97 | D7D1, F9FA, C6A5 -> 1,0,1 | 2-4-8 | 2-4-8 |
+
+Force test: at the turn-3 boundary, before the change, write state 0x020070F8 = 0;
+after one frame the slot array became 020508 (2-5-8) and the pointer list record
+1. 2-5-8 is the path for bits 1,0,1 from state 0 (as predicted). So the state
+drives the choice.
+
+## 4. What this gives
+
+- The choice is not a hidden table: it is 3 bits from the 16-bit generator state
+  at 0x020070F8, applied to the 2/3/4 branching grid.
+- The state is in the saved game state, so the choice is replayable: same state,
+  same path.
+- It is the same routine and the same formula at the turn boundary (verified at
+  turn 3) as at the battle start (turn 1).
+
+## 5. What this does not give
+
+- The meaning of the other call sites (r3=1 at 0x0803040E/0x08030444/...); one
+  branch there reads record +2 and +0xE and rng &3. Not decoded.
+- The second byte array 0x0200B95B ([1,3,7]) source.
+- Whether the generator state seeds from the save; the seed origin is not read.
