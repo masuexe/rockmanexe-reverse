@@ -119,6 +119,8 @@ Target ROM:
 
 43. **Netbattle stages & random stage pool** — [Panel layout table, actor list diffs vs EXE4, and flag-stage exclusion](notes/netbattle-stages.md) (`0x0800AC80`, `0x080C7598`, `0x0803C8A8`, `0x0803C8E0`, `0x0803C8E8`, `0x0800837C`, `0x080083B2`)
 
+44. **Native chip actions** — [Warp layers, Forte volleys, input branches and description archives](notes/chip-actions.md)
+
 ## Regenerating the tables
 
 `python3 scripts/exe45_tables.py` asserts what the three documents say of the ROMs and writes them; `--check`
