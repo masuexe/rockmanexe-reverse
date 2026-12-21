@@ -127,6 +127,8 @@ CHUNKS = [
     "- The effect-record table is reachable through the +0x0E byte but not used by this",
     "  fight (effect-record-unused); the kind word of a RAM copy is ignored",
     "  (kind-ignored).",
+    "- The first word of the effect records grows in even steps (3480, 5284, 7088, 8892),",
+    "  so the table holds offsets rather than effect ids (effect-offsets).",
     "- The category list remains text-based; no handler path is proven for this battle.",
     "",
     "## D7. Round-2 conclusions corrected",
