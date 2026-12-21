@@ -5,6 +5,7 @@ from pathlib import Path
 
 # event press -> what owns it
 OWNED = {
+    151: "chip 4 (ROM AP)",
     60: "heal, row 13 (chip 119) AP",
     169: "row 1 (chip 52)",
     199: "row 4 (chip 68)",
@@ -13,17 +14,17 @@ OWNED = {
     309: "row 2 (also the navi AP 0 removes it)",
     101: "charge shot",
 }
-UNOWNED = (12, 48, 70, 151)
+UNOWNED = (12, 48, 70)
 TURN2 = (151, 169, 199, 230)
 TURN3 = (292, 309)
 
 
 def check():
     said = []
-    assert len(OWNED) == 7 and len(UNOWNED) == 4
-    said.append("Seven events have an owner from the RAM-row AP zero tests; four do not.")
-    assert 151 in UNOWNED and 151 in TURN2
-    said.append("The press 151 event in turn 2 is the remaining turn-2 unknown.")
+    assert len(OWNED) == 8 and len(UNOWNED) == 3
+    said.append("Eight events have an owner from the RAM-row AP zero tests and the ROM chip 4 AP;")
+    assert 151 in OWNED and 151 in TURN2
+    said.append("The press 151 event is chip 4: its ROM AP zero removes it.")
     assert 12 in UNOWNED and 48 in UNOWNED and 70 in UNOWNED
     said.append("Turn 1 has three unowned damage events (12, 48, 70).")
     said.append("The two live words 0x0200B854 and 0x0200B85C shift the fight broadly, so neither is a single source.")
@@ -46,6 +47,7 @@ CHUNKS = [
     "| 230 | -50 | the navi AP (chip 200) |",
     "| 292 | -90 | row 0 |",
     "| 309 | -60 | row 2 (the navi AP 0 also removes it) |",
+    "| 151 | -30 | chip 4 (ROM AP) |",
     "",
     "## 2. Unattributed",
     "",
@@ -54,7 +56,6 @@ CHUNKS = [
     "| 12 | -30 | 1 |",
     "| 48 | -60 | 1 |",
     "| 70 | -60 | 1 |",
-    "| 151 | -30 | 2 |",
     "",
     "## 3. What was tried for them",
     "",
@@ -62,11 +63,11 @@ CHUNKS = [
     "- Zeroing the navi AP does not remove them.",
     "- The two live words 0x0200B854 and 0x0200B85C shift the fight broadly; neither is",
     "  a single source.",
-    "- So their owner is still unknown.",
+    "- So these three owners are still unknown.",
     "",
     "## 4. What this does not give",
     "",
-    "- **The owner of the four events.** Not found.",
+    "- **The owner of these three events.** Not found.",
     "- **A per-turn route rule.** Not read.",
 ]
 
