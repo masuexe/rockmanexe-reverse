@@ -417,6 +417,8 @@ Target ROM:
      verified state -> path test vectors and the generator call counts
    - [notes/round6-samples.md](notes/round6-samples.md) — Round 6: the exegp-round6-sample-v1 file
      samples/round6/samples.json (R6-S01 with selection_state and executed_records)
+   - [notes/round6-sp-schedule.md](notes/round6-sp-schedule.md) — Round 6: all three turns are
+     non-increasing in SP; ties unresolved; charge shot position differs
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
