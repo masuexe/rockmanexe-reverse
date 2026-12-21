@@ -21,6 +21,7 @@ def check():
     said.append("Clearing the word at +0x0A changes it.")
     said.append("So the difference between a dead row and a blanked row on row 13 comes from that word.")
     said.append("The meaning of the word is not read.")
+    said.append("Bit test: 0x7300 shifts the later presses and 0x0005 matches 0x0000.")
     return said
 
 
@@ -45,6 +46,18 @@ CHUNKS = [
     "- **The word at +0x0A is what makes a blanked row differ from a dead row on row 13.**",
     "- The AP, the SP and the w6 word do not explain it.",
     "- So this word carries information that survives the HP check.",
+    "",
+    "## 2b. The word bits on the live row",
+    "",
+    "Row 13 holds 0x7305 at +0x0A. Two halves were tried.",
+    "",
+    "| w10 written | Effect |",
+    "|---|---|",
+    "| 0x7305 (base) | baseline, 17 events |",
+    "| 0x7300 | 17 events, all later presses shift early |",
+    "| 0x0005 | 16 events, the same list as 0x0000 |",
+    "",
+    "So the high byte sets the timing and the low bits drop one event.",
     "",
     "## 3. What this does not give",
     "",

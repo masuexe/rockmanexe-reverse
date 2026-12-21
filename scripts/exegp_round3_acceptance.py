@@ -20,7 +20,7 @@ ITEMS = [
     "7. 第二轮旧结论中需要纠正的内容。",
     "8. 剩余研究问题及阻碍原因。",
 ]
-COUNTS = {"notes": 198, "scripts": 204, "assertions": 942}
+COUNTS = {"notes": 198, "scripts": 204, "assertions": 943}
 
 
 def check():
@@ -37,7 +37,7 @@ CHUNKS = [
     "",
     "This page answers the eight round-3 deliverables. The detail for each point is in",
     "the linked note. Counts are current at round 178: 198 notes, 204 check scripts,",
-    "942 assertions.",
+    "943 assertions.",
     "",
     "## D1. A repeatable route into the battle",
     "",
