@@ -27,3 +27,6 @@ Rows never changed by any of the five: 3, 5, 6, 7, 8, 15.
 
 - **What the change means on a state row.** Not read.
 - **A field that touches none of 3, 5, 6, 7, 8, 15.** None found.
+
+Band notes: state-row-sp-band, state-row-sp-band-2, state-row-11-hp-band,
+state-row-hp-bands-2.
