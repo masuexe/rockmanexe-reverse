@@ -91,7 +91,7 @@ CHUNKS = [
     "",
     "## 2d. The w6 word",
     "",
-    "The word at +6 is live on rows 0, 1, 4 and 13 and inert on row 2 (notes/w6-rows.md).",
+    "The word at +6 is live on rows 0, 1, 4, 11, 12, 13 and 14 (notes/w6-all-rows.md).",
     "Its bits act: 0x4000 moves the last hit, 0x0100 drops the last two events. The meaning is",
     "not read.",
     "",
