@@ -54,6 +54,11 @@ The word at +0x0A is live on rows 0, 1 and 13 and inert on rows 2 and 4
 (notes/w10-rows.md). On row 13 it is also what makes a blanked row differ from a dead
 one (notes/w10-word.md). The meaning is not read.
 
+## 2f. The inert rows were checked both ways
+
+The seven inert rows keep the 17 baseline events at AP 0 and at AP 200, so the inert
+reading is not an artefact of the value written (notes/inert-high-ap.md).
+
 ## 3. What this shows
 
 - **Five damage rows, three state rows, seven inert rows, one non-chip word.**
