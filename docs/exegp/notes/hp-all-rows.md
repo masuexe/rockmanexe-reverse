@@ -19,6 +19,8 @@ The HP field was set to 0 on all 16 rows. The baseline has 17 events.
   the damage rows.
 - Row 10 is the opponent HP word, not a chip row; HP 0 ends the fight at once.
 - So the HP field is not a damage-row property only.
+- On row 11 HP 0 changes the amounts too: the new list has two -90 and new -40 and
+  -20 values.
 
 ## 3. What this does not give
 
