@@ -139,6 +139,14 @@ The advice menu runs at `0x0801FA1C` and presents the two advice choices from `0
   computes the message number as six times NaviStats +23 plus that
   argument, in the archive at 0876C944. These prompts vary by operator.
   There is no random selection in either lookup.
+- BR4J, verified 2026-12-21. For both questions, 08020B48 passes a
+  width of five glyphs and a height of two lines to 080554A4. The
+  pointer at 08020B78 selects the same 8×16 font at 08619EF8 as the
+  chip card. The glyph tiles start at 06008A20. The call at 08020B6A
+  places the 5×4 tilemap at 08021840 on BG3 at column 7, row 4.
+  The two lines start at (56, 32) and (56, 48). Each cell uses a pair
+  of consecutive tiles in palette A, with indices 1 for the ground,
+  3 for the face and 4 for the shadow.
 - 08020B94 iterates three actor pointers and 08020C24 scans eight
   obstacle pointers at battle state +68. For each non-null entry,
   08020C5A checks pool byte 93 and looks up kind and parameter in
