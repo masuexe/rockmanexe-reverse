@@ -51,3 +51,10 @@ start the player pointer list is still records 0, 2, 5, and record 0 is now all
 zero. So a blank slot is not replaced; the same record pointer list holds the
 zero record. Slot 3 -> 0xFF is the same. The list and the slot arrays do not
 change after the blank.
+## 6. The list is read per action, not cached at the turn start
+
+After press 13 (word 03000301) write the player pointer list to records 1,3,7.
+The remaining turn-1 events change: (30, 0, -90), (51, 0, 50), (61, 0, -60), ...
+The same edit after press 20, 30 or 48 also changes the next events. So the list is
+read for each action, not taken once at the turn start. (A change at press 70
+still changes the later actions.)
