@@ -27,6 +27,7 @@ MECHANISMS = [
     ("the chip rows end at index 20", "observed", "table-extra, table-end", "index 20 is a state row; a pointer table starts at 24"),
     ("the inert rows are inert both ways", "observed", "inert-high-ap", "AP 0 and AP 200 both keep the 17 baseline events"),
     ("the effect records hold offsets", "observed", "effect-offsets, effect-record-unused", "the first word grows in even steps; the fight does not read the table"),
+    ("the extra attack is not observable here", "partial", "extra-attack, effect-classes", "it targets back-row chips, which have no HP field in the trace"),
     ("a row field has one job", "observed", "row-hp-field, mult-per-row, sp-edge-map", "HP: survival; AP: the amount; SP: the timing"),
     ("the HP edge is per row", "observed", "row-hp-field, hp-edge-rows", "row 1 gives 10 to 11; rows 4 and 13 give 30 to 31"),
     ("battle determinism", "observed", "battle-determinism", "same snapshot gives the same fight"),
@@ -43,7 +44,7 @@ VARIANTS = 5
 
 def check():
     said = []
-    assert len(MECHANISMS) == 23
+    assert len(MECHANISMS) == 24
     said.append("The summary lists 15 mechanisms with an evidence level each.")
     levels = [m[1] for m in MECHANISMS]
     assert levels.count("verified") == 4
