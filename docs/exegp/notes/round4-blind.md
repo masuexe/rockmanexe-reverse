@@ -37,3 +37,31 @@ first 15 same; (292, 0, -60); (309, 0, -90); total 17; end 320 / 0.
 
 - A prediction of the chosen path: the path is a record-owner map, not a rule.
 - A repeated random pick; the sample is one fixed input.
+
+## 5. Follow-up comparison at frame resolution
+
+Using disposable A89J and research save copies, repeat the natural entry
+for both decks. Apply the swap in the chip folder for R4-B01 only. After
+battle entry at absolute frame 2418 advance one warm-up frame, then press
+A for one frame and release for 30 frames, 310 times. Read both HP words
+after every frame. The following observations apply to this input schedule.
+
+Both runs give the same [pre-selection words](round6-selection-rule.md#7-frame-checks)
+at 0x020070F8 and the same two paths, including the empty opponent records.
+The paths were read from 0x0200B953 and 0x0200B95B after each selection
+and checked against the pointer lists at the ends of HP-changing cycles.
+
+| Selection frame | Word before | Player | Opponent |
+|---|---|---|---|
+| 2266 absolute | 0xE2EA | 1-3-6 | 1-3-7 |
+| +3825 | 0x8B44 | 1-3-6 | 2-4-8 |
+| +8780 | 0xCF97 | 2-4-8 | 2-4-7 |
+
+Both runs change HP at the same 17 frames relative to frame 2419.
+
+    388 936 1494 1866 2176 2832 3136 4139 4687
+    5245 5617 6175 6800 7136 8002 9068 9585
+
+At +9068 the baseline has 320 / 60 HP and R4-B01 has 320 / 90 HP.
+Both reach 320 / 0 at +9585. The two swapped chips have equal SP.
+These measurements establish the timing for this pair of decks only.
