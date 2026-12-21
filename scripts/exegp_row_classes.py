@@ -9,7 +9,7 @@ ROWS = {
     1: "damage, x3, press 48",
     2: "damage, x1, press 309",
     3: "inert",
-    4: "state: shifts the clock",
+    4: "damage, x1, press 70",
     5: "inert",
     6: "inert",
     7: "inert",
@@ -22,8 +22,8 @@ ROWS = {
     14: "state: shifts the clock",
     15: "inert",
 }
-DAMAGE = (0, 1, 2, 13)
-STATE = (4, 11, 12, 14)
+DAMAGE = (0, 1, 2, 4, 13)
+STATE = (11, 12, 14)
 INERT = (3, 5, 6, 7, 8, 9, 15)
 
 
@@ -31,10 +31,10 @@ def check():
     said = []
     assert len(ROWS) == 16
     said.append("All 16 rows of the table are classified.")
-    assert tuple(sorted(DAMAGE)) == (0, 1, 2, 13)
-    said.append("Four rows own an amount: rows 0, 1, 2 and 13.")
-    assert tuple(sorted(STATE)) == (4, 11, 12, 14)
-    said.append("Four rows move the clock: rows 4, 11, 12 and 14.")
+    assert tuple(sorted(DAMAGE)) == (0, 1, 2, 4, 13)
+    said.append("Five rows own an amount: rows 0, 1, 2, 4 and 13.")
+    assert tuple(sorted(STATE)) == (11, 12, 14)
+    said.append("Three rows move the clock: rows 11, 12 and 14.")
     assert tuple(sorted(INERT)) == (3, 5, 6, 7, 8, 9, 15)
     said.append("Seven rows are inert under an AP zero write.")
     assert ROWS[10].startswith("the opponent HP")
@@ -56,7 +56,7 @@ CHUNKS = [
     "| 1 | damage, x3, press 48 |",
     "| 2 | damage, x1, press 309 |",
     "| 3 | inert |",
-    "| 4 | state: shifts the clock |",
+    "| 4 | damage, x1, press 70 |",
     "| 5 to 9 | inert |",
     "| 10 | the opponent HP word, not a chip row |",
     "| 11 | state: shifts the clock |",
@@ -69,14 +69,14 @@ CHUNKS = [
     "",
     "1. Write AP 0. If the fight does not change, the row is inert.",
     "2. If an amount changes, it is a damage row; the amount tells the multiplier.",
-    "3. If only the timing moves, it is a state row.",
+    "3. If only the timing moves and no event vanishes, it is a state row.",
     "",
     "## 3. What this shows",
     "",
-    "- **Four damage rows, four state rows, seven inert rows, one non-chip word.**",
+    "- **Five damage rows, three state rows, seven inert rows, one non-chip word.**",
     "- The table is a work area, not a chip list: only four of its rows own an amount.",
     "- The damage rows are spread over the three turns (0 and 2 in turn 3, 1 in turn 2,",
-    "  13 in turn 1), so the fight uses a different row each turn.",
+    "  13 in turn 1, 4 in turn 1), so the fight uses a different row each turn.",
     "",
     "## 4. What this does not give",
     "",
