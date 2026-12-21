@@ -13,6 +13,7 @@ SOLVED = [
     "The damage cap is the HP before the hit, not a stored constant.",
     "The row table is a work area: 5 damage, 3 state, 7 inert and 1 non-chip word.",
     "The w6 word and the +0x0A word act by bits; the navi record has its own AP, SP and HP.",
+    "The state rows 11, 12 and 14 respond to HP, AP, SP and w6, and their HP and SP are banded.",
 ]
 OPEN = [
     "The source of the SP band edges (49, 131, 160, 180).",
@@ -31,8 +32,8 @@ EVIDENCE = {
 
 def check():
     said = []
-    assert len(SOLVED) == 6 and len(OPEN) == 5
-    said.append("The final report lists six solved items and five open items.")
+    assert len(SOLVED) == 7 and len(OPEN) == 5
+    said.append("The final report lists seven solved items and five open items.")
     assert set(EVIDENCE) == {"verified", "observed", "disproved", "unknown"}
     said.append("It also gives the four evidence levels.")
     return said
