@@ -113,6 +113,8 @@ CHUNKS = [
     "- A RAM write lasts only where the row keeps it: rows 1, 4 and 13 reload from the",
     "  ROM record at a turn start, rows 0 and 2 keep the write (ram-reload, rewrite-per-turn,",
     "  turn3-write, row4-13-reload).",
+    "- A three-field match (HP, SP, AP) does not name the row owner: chip 4 and chip 16",
+    "  both match a row and neither ROM record reaches the fight (row20-match).",
     "- Route rule, branch choice and per-turn reselection: unknown.",
     "",
     "## D6. Effect classification",
