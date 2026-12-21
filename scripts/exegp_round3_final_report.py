@@ -21,6 +21,8 @@ OPEN = [
     "Hit and miss; element rules for another pair.",
     "An absolute maximum above the HP bound (three searches failed).",
     "The meaning of the w6 and +0x0A words, the navi HP field, the state-row HP and SP bands.",
+    "The heal rule for chips 117 and 118 (only 119 was tested).",
+    "Guard and break: no chip of those classes fires in this fight.",
 ]
 EVIDENCE = {
     "verified": ("AP to damage", "the damage formula", "the chip 52 multiplier", "hit-rate is text"),
@@ -32,8 +34,8 @@ EVIDENCE = {
 
 def check():
     said = []
-    assert len(SOLVED) == 7 and len(OPEN) == 5
-    said.append("The final report lists seven solved items and five open items.")
+    assert len(SOLVED) == 7 and len(OPEN) == 7
+    said.append("The final report lists seven solved items and seven open items.")
     assert set(EVIDENCE) == {"verified", "observed", "disproved", "unknown"}
     said.append("It also gives the four evidence levels.")
     return said
