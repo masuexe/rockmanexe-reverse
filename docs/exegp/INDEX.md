@@ -373,6 +373,8 @@ Target ROM:
    - [notes/ap-all-rows.md](notes/ap-all-rows.md) — Round 3: AP 0 also changes state rows 11, 12 and 14
    - [notes/field-response-map.md](notes/field-response-map.md) — Round 3: which rows each field
      changes, 16-row sweep map
+   - [notes/state-row-sp-band.md](notes/state-row-sp-band.md) — Round 3: state row 11 has its own SP
+     bands
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -574,6 +576,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_sp_all_rows.py` for notes/sp-all-rows.md,
 `python3 scripts/exegp_ap_all_rows.py` for notes/ap-all-rows.md,
 `python3 scripts/exegp_field_response_map.py` for notes/field-response-map.md,
+`python3 scripts/exegp_state_row_sp_band.py` for notes/state-row-sp-band.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
