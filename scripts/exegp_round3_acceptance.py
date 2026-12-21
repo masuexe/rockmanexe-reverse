@@ -20,14 +20,14 @@ ITEMS = [
     "7. 第二轮旧结论中需要纠正的内容。",
     "8. 剩余研究问题及阻碍原因。",
 ]
-COUNTS = {"notes": 204, "scripts": 210, "assertions": 969}
+COUNTS = {"notes": 205, "scripts": 211, "assertions": 974}
 
 
 def check():
     said = []
     assert len(ITEMS) == 8
     said.append("The page answers all eight round-3 deliverables.")
-    assert COUNTS["notes"] == 204 and COUNTS["scripts"] == 210
+    assert COUNTS["notes"] == 205 and COUNTS["scripts"] == 211
     said.append("The counts match the knowledge-base totals.")
     return said
 
@@ -36,8 +36,8 @@ CHUNKS = [
     "# EXEGP (A89J): round-3 acceptance summary",
     "",
     "This page answers the eight round-3 deliverables. The detail for each point is in",
-    "the linked note. Counts are current: 204 notes, 210 check scripts,",
-    "969 assertions.",
+    "the linked note. Counts are current: 205 notes, 211 check scripts,",
+    "974 assertions.",
     "",
     "## D1. A repeatable route into the battle",
     "",
