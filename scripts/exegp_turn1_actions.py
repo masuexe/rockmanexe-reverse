@@ -14,14 +14,14 @@ from pathlib import Path
 # (press, side, hp_before, hp_after, delta, record, chip, screen name)
 EVENTS = [
     (12, "player", (500, 500), (500, 470), -30, 0, 4, "ショットガン"),
-    (30, "opponent", (500, 470), (470, 470), -30, None, None, "ショットガン"),
+    (30, "opponent", (500, 470), (470, 470), -30, 12, 4, "ショットガン"),
     (48, "player", (470, 470), (470, 410), -60, 2, 52, "トリプルニードル"),
     (60, "opponent", (470, 410), (470, 460), 50, 14, 119, "リカバリー50"),
     (70, "player", (470, 460), (470, 400), -60, 5, 68, "サテライト3"),
-    (91, "opponent", (470, 400), (440, 400), -30, None, None, "ノーマルスター"),
+    (91, "opponent", (470, 400), (440, 400), -30, 11, 239, "ノーマルスター"),
     (101, "player", (440, 400), (440, 350), -50, None, None, "チャージショット"),
 ]
-SP = [180, None, 160, 130, 100, None, None]
+SP = [180, 180, 160, 130, 100, 50, None]
 TURN2_PRESS = 122
 
 
@@ -36,12 +36,12 @@ def check():
             assert e[2] == EVENTS[i - 1][3]
         assert e[3][0] - e[2][0] + e[3][1] - e[2][1] == e[4]
     said.append("The before/after HP pairs chain and each difference equals the delta.")
-    assert [e[5] for e in EVENTS] == [0, None, 2, 14, 5, None, None]
-    said.append("The record owners are 0, 2, 14, 5 (corrected numbering, notes/record-table-alignment.md).")
-    assert [e[6] for e in EVENTS] == [4, None, 52, 119, 68, None, None]
-    said.append("The chip ids are 4, 52, 119, 68 where the screen name and the record agree.")
-    assert SP == [180, None, 160, 130, 100, None, None]
-    said.append("The four record owners have SP 180, 160, 130, 100, in time order.")
+    assert [e[5] for e in EVENTS] == [0, 12, 2, 14, 5, 11, None]
+    said.append("The record owners are 0, 12, 2, 14, 5, 11; the opponent shares the same record table.")
+    assert [e[6] for e in EVENTS] == [4, 4, 52, 119, 68, 239, None]
+    said.append("The chip ids are 4, 4, 52, 119, 68, 239; record 11 is chip 239, record 12 chip 4.")
+    assert SP == [180, 180, 160, 130, 100, 50, None]
+    said.append("The record owners have SP 180, 180, 160, 130, 100, 50 in time order.")
     assert TURN2_PRESS == 122
     said.append("Turn 2 opens at press 122 (03000201), so the 7 events are the whole of turn 1.")
     return said
@@ -62,11 +62,11 @@ CHUNKS = [
     "| # | press | side | HP before | HP after | delta | record | chip id | screen name |",
     "|---:|---:|---|---:|---:|---:|---:|---:|---|",
     "| 1 | 12 | player | 500/500 | 500/470 | R -30 | 0 | 4 | ショットガン |",
-    "| 2 | 30 | opponent | 500/470 | 470/470 | L -30 | | | ショットガン |",
+    "| 2 | 30 | opponent | 500/470 | 470/470 | L -30 | 12 | 4 | ショットガン |",
     "| 3 | 48 | player | 470/470 | 470/410 | R -60 | 2 | 52 | トリプルニードル |",
     "| 4 | 60 | opponent | 470/410 | 470/460 | R +50 | 14 | 119 | リカバリー50 |",
     "| 5 | 70 | player | 470/460 | 470/400 | R -60 | 5 | 68 | サテライト3 |",
-    "| 6 | 91 | opponent | 470/400 | 440/400 | L -30 | | | ノーマルスター |",
+    "| 6 | 91 | opponent | 470/400 | 440/400 | L -30 | 11 | 239 | ノーマルスター |",
     "| 7 | 101 | player | 440/400 | 440/350 | R -50 | | | チャージショット |",
     "",
     "The actors alternate: player, opponent, player, opponent, player, opponent,",
@@ -80,9 +80,13 @@ CHUNKS = [
     "record 5 = chip 68 (slot 6). The record owners come from the AP 0 tests.",
     "Record 14 is not a deck slot record; its chip name is リカバリー50 (chip 119).",
     "",
-    "The four record-owning actions have SP 180, 160, 130, 100 in time order. So a",
+    "The record-owning actions have SP 180, 180, 160, 130, 100, 50 in time order. So a",
     "descending SP order is a candidate for the turn-1 order (notes/sp-order.md shows",
     "SP is causal for order). This is not tested here.",
+    "",
+    "The opponent uses the same record table: record 12 (chip 4) owns press 30 and",
+    "record 11 (chip 239) owns press 91 (AP 0 removes that event). Record 14 (chip 119)",
+    "owns press 60. So both sides read one table.",
     "",
     "## 3. Screen evidence",
     "",
@@ -101,7 +105,7 @@ CHUNKS = [
     "## 4. What this does not give",
     "",
     "- **The turn-1 order rule.** The SP ordering is a candidate only.",
-    "- **The owner of the opponent events.** No record is assigned to them.",
+    "- **The owner of the press 101 event (charge shot).** No record is assigned.",
     "- **What the opponent side uses.** Its deck record is not found.",
 ]
 
