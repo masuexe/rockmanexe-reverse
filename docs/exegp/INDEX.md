@@ -377,6 +377,8 @@ Target ROM:
      bands
    - [notes/state-row-sp-band-2.md](notes/state-row-sp-band-2.md) — Round 3: state rows 12 and 14 have
      their own SP bands too
+   - [notes/state-row-11-hp-band.md](notes/state-row-11-hp-band.md) — Round 3: state row 11 HP also
+     selects bands
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -580,6 +582,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_field_response_map.py` for notes/field-response-map.md,
 `python3 scripts/exegp_state_row_sp_band.py` for notes/state-row-sp-band.md,
 `python3 scripts/exegp_state_row_sp_band2.py` for notes/state-row-sp-band-2.md,
+`python3 scripts/exegp_state_row_hp_band.py` for notes/state-row-11-hp-band.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
