@@ -7,7 +7,7 @@ from pathlib import Path
 ROWS = {
     0: (31, None, "SP 0 changes; 89, 91 and 255 match the baseline"),
     1: (52, 131, "SP 130 differs and 131 matches, at three opponent HP levels"),
-    2: (None, None, "SP 0 changes only when the fight lasts past the last hit"),
+    2: (None, None, "SP 0 changes; 89, 91, 130, 131, 160 and 255 match, with a longer fight"),
     4: (None, None, "SP 0 changes; 99, 101 and 255 match the baseline"),
     13: (119, 160, "SP 159 matches and 160 differs, at two HP levels"),
 }
@@ -22,7 +22,7 @@ def check():
     assert tuple(edges) == KNOWN
     said.append("Two edges are known: 131 for row 1 and 160 for row 13.")
     said.append("Rows 0 and 4 show no edge up to SP 255.")
-    said.append("Row 2 needs a longer fight before its SP shows at all.")
+    said.append("Row 2 also shows no edge up to 255 once the fight lasts past its last hit.")
     said.append("So an edge is per row, and some rows have none in the tested range.")
     return said
 
@@ -38,7 +38,7 @@ CHUNKS = [
     "|---|---|---|---|",
     "| 0 | 31 | none | SP 0 changes; 89, 91 and 255 match the baseline |",
     "| 1 | 52 | **131** | SP 130 differs and 131 matches, at three opponent HP levels |",
-    "| 2 | - | none | SP 0 changes only when the fight lasts past the last hit |",
+    "| 2 | - | none | SP 0 changes; 89, 91, 130, 131, 160 and 255 match, with a longer fight |",
     "| 4 | - | none | SP 0 changes; 99, 101 and 255 match the baseline |",
     "| 13 | 119 | **160** | SP 159 matches and 160 differs, at two HP levels |",
     "",
@@ -52,7 +52,8 @@ CHUNKS = [
     "",
     "- **The code behind 131 and 160.** Not read.",
     "- **An edge above 255.** Not tested.",
-    "- **Why rows 0, 2 and 4 show no edge.** Not read.",
+    "- **Why rows 0, 2 and 4 show no edge.** Not read. Row 2 needed the raised opponent HP",
+    "  before its SP showed at all (notes/row2-sp.md).",
 ]
 
 
