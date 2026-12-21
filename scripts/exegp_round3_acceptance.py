@@ -20,14 +20,14 @@ ITEMS = [
     "7. 第二轮旧结论中需要纠正的内容。",
     "8. 剩余研究问题及阻碍原因。",
 ]
-COUNTS = {"notes": 141, "scripts": 147, "assertions": 674}
+COUNTS = {"notes": 146, "scripts": 152, "assertions": 696}
 
 
 def check():
     said = []
     assert len(ITEMS) == 8
     said.append("The page answers all eight round-3 deliverables.")
-    assert COUNTS["notes"] == 141 and COUNTS["scripts"] == 147
+    assert COUNTS["notes"] == 146 and COUNTS["scripts"] == 152
     said.append("The counts match the knowledge-base totals at round 74.")
     return said
 
@@ -36,8 +36,8 @@ CHUNKS = [
     "# EXEGP (A89J): round-3 acceptance summary",
     "",
     "This page answers the eight round-3 deliverables. The detail for each point is in",
-    "the linked note. Counts are current at round 74: 141 notes, 147 check scripts,",
-    "674 assertions.",
+    "the linked note. Counts are current at round 83: 146 notes, 152 check scripts,",
+    "696 assertions.",
     "",
     "## D1. A repeatable route into the battle",
     "",
@@ -117,6 +117,14 @@ CHUNKS = [
     "- Hit and miss; an element rule for another pair.",
     "- An absolute maximum above the HP bound (the HP clamps at 500).",
     "- The heal rule for chips 117 and 118 (text suggests it; only 119 was tested).",
+    "",
+    "## Added after round 74",
+    "",
+    "- notes/heal-band.md: the heal chip has its own SP edge at 160.",
+    "- notes/left-hp-bound.md: the HP bound holds on the player HP side too.",
+    "- notes/turn3-rows.md: rows 0 and 2 are turn-3 attackers.",
+    "- notes/attribution-status.md: eight events have an owner; three do not.",
+    "- notes/max-hp-search.md, max-hp-search2.md: no max HP field found.",
     "",
     "## Dynamic experiments and evidence",
     "",
