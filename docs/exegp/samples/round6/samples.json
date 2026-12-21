@@ -1,0 +1,911 @@
+{
+ "schema": "exegp-round6-sample-v1",
+ "sample_id": "R6-S01",
+ "entry": "natural",
+ "experiment_type": "normal_game_input",
+ "player_navi": "ロックマン",
+ "opponent_navi": "ノーマルナビ",
+ "player_deck": [
+  null,
+  4,
+  31,
+  52,
+  6,
+  36,
+  68,
+  8,
+  30,
+  85,
+  4,
+  9
+ ],
+ "opponent_deck": null,
+ "initial_hp": [
+  500,
+  500
+ ],
+ "initial_state": {
+  "frame": 2419,
+  "word": "03000117",
+  "turn": 1
+ },
+ "input_log": {
+  "route": "exegp_dyn.replay -> 18 x (A 1,30) -> B,A,A -> wait 841 -> 310 x (A 1,30)",
+  "press_unit": "hold 1 frame + 30 blank"
+ },
+ "turns": [
+  {
+   "turn_index": 1,
+   "start_frame": 2512,
+   "end_frame": 6262,
+   "selected_slots": {
+    "player": [
+     1,
+     3,
+     6
+    ],
+    "opponent": null
+   },
+   "selected_records": {
+    "player": [
+     0,
+     2,
+     5
+    ],
+    "opponent": [
+     11,
+     12,
+     14,
+     18
+    ]
+   },
+   "candidate_slots": null,
+   "action_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "player_selected_slots": [
+    1,
+    3,
+    6
+   ],
+   "opponent_selected_slots": [
+    1,
+    3,
+    7
+   ],
+   "player_selected_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_selected_records": [
+    11,
+    12,
+    14,
+    18
+   ],
+   "candidate_paths": [
+    "1-3-6",
+    "1-3-7",
+    "1-4-7",
+    "1-4-8",
+    "2-4-7",
+    "2-4-8",
+    "2-5-8",
+    "2-5-9"
+   ],
+   "chosen_path": "1-3-6",
+   "selection_state": {
+    "generator_addr": "0x020070F8",
+    "state_before": "0xE2EA",
+    "state_after": "0xB957",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "player_bits": [
+     0,
+     0,
+     0
+    ],
+    "opponent_bits": [
+     0,
+     0,
+     1
+    ]
+   },
+   "action_queue": null,
+   "executed_records": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "remaining_records": null,
+   "turn_end_reason": null
+  },
+  {
+   "turn_index": 2,
+   "start_frame": 6263,
+   "end_frame": 11222,
+   "selected_slots": {
+    "player": [
+     1,
+     3,
+     6
+    ],
+    "opponent": null
+   },
+   "selected_records": {
+    "player": [
+     0,
+     2,
+     5
+    ],
+    "opponent": [
+     11,
+     13,
+     15,
+     19
+    ]
+   },
+   "candidate_slots": null,
+   "action_order": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "player_selected_slots": [
+    1,
+    3,
+    6
+   ],
+   "opponent_selected_slots": [
+    2,
+    4,
+    8
+   ],
+   "player_selected_records": [
+    0,
+    2,
+    5
+   ],
+   "opponent_selected_records": [
+    11,
+    13,
+    15,
+    19
+   ],
+   "candidate_paths": [
+    "1-3-6",
+    "1-3-7",
+    "1-4-7",
+    "1-4-8",
+    "2-4-7",
+    "2-4-8",
+    "2-5-8",
+    "2-5-9"
+   ],
+   "chosen_path": "1-3-6",
+   "selection_state": {
+    "generator_addr": "0x020070F8",
+    "state_before": "0x19BB",
+    "state_after": "0x8F0F",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "player_bits": [
+     0,
+     0,
+     0
+    ],
+    "opponent_bits": [
+     1,
+     0,
+     1
+    ]
+   },
+   "action_queue": null,
+   "executed_records": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11,
+    21
+   ],
+   "remaining_records": null,
+   "turn_end_reason": null
+  },
+  {
+   "turn_index": 3,
+   "start_frame": 11223,
+   "end_frame": 12029,
+   "selected_slots": {
+    "player": [
+     2,
+     4,
+     8
+    ],
+    "opponent": null
+   },
+   "selected_records": {
+    "player": [
+     1,
+     3,
+     7
+    ],
+    "opponent": [
+     11,
+     13,
+     15,
+     18
+    ]
+   },
+   "candidate_slots": null,
+   "action_order": [
+    15,
+    16
+   ],
+   "player_selected_slots": [
+    2,
+    4,
+    8
+   ],
+   "opponent_selected_slots": [
+    2,
+    4,
+    7
+   ],
+   "player_selected_records": [
+    1,
+    3,
+    7
+   ],
+   "opponent_selected_records": [
+    11,
+    13,
+    15,
+    18
+   ],
+   "candidate_paths": [
+    "1-3-6",
+    "1-3-7",
+    "1-4-7",
+    "1-4-8",
+    "2-4-7",
+    "2-4-8",
+    "2-5-8",
+    "2-5-9"
+   ],
+   "chosen_path": "2-4-8",
+   "selection_state": {
+    "generator_addr": "0x020070F8",
+    "state_before": "0xCF97",
+    "state_after": "0xF9A1",
+    "bits": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "player_bits": [
+     1,
+     0,
+     1
+    ],
+    "opponent_bits": [
+     1,
+     0,
+     0
+    ]
+   },
+   "action_queue": null,
+   "executed_records": [
+    1,
+    3
+   ],
+   "remaining_records": null,
+   "turn_end_reason": null
+  }
+ ],
+ "events": [
+  {
+   "event_index": 0,
+   "frame": 2822,
+   "press": 12,
+   "turn": 1,
+   "actor": "player",
+   "target": "opponent",
+   "record": 0,
+   "source_slot": 1,
+   "chip_id": 4,
+   "action_type": "damage",
+   "hp_before": [
+    500,
+    500
+   ],
+   "hp_after": [
+    500,
+    470
+   ],
+   "sp": 180,
+   "ap": 30,
+   "hit_result": null,
+   "damage": 30,
+   "recovery": null,
+   "evidence": [
+    "notes/turn1-actions.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 1,
+   "frame": 3380,
+   "press": 30,
+   "turn": 1,
+   "actor": "opponent",
+   "target": "player",
+   "record": 12,
+   "source_slot": null,
+   "chip_id": 4,
+   "action_type": "damage",
+   "hp_before": [
+    500,
+    470
+   ],
+   "hp_after": [
+    470,
+    470
+   ],
+   "sp": 180,
+   "ap": 30,
+   "hit_result": null,
+   "damage": 30,
+   "recovery": null,
+   "evidence": [
+    "notes/turn1-actions.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 2,
+   "frame": 3938,
+   "press": 48,
+   "turn": 1,
+   "actor": "player",
+   "target": "opponent",
+   "record": 2,
+   "source_slot": 3,
+   "chip_id": 52,
+   "action_type": "damage",
+   "hp_before": [
+    470,
+    470
+   ],
+   "hp_after": [
+    470,
+    410
+   ],
+   "sp": 160,
+   "ap": 20,
+   "hit_result": null,
+   "damage": 60,
+   "recovery": null,
+   "evidence": [
+    "notes/turn1-actions.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 3,
+   "frame": 4310,
+   "press": 60,
+   "turn": 1,
+   "actor": "opponent",
+   "target": "opponent",
+   "record": 14,
+   "source_slot": null,
+   "chip_id": 119,
+   "action_type": "recovery",
+   "hp_before": [
+    470,
+    410
+   ],
+   "hp_after": [
+    470,
+    460
+   ],
+   "sp": 130,
+   "ap": 50,
+   "hit_result": null,
+   "damage": null,
+   "recovery": 50,
+   "evidence": [
+    "notes/turn1-actions.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 4,
+   "frame": 4620,
+   "press": 70,
+   "turn": 1,
+   "actor": "player",
+   "target": "opponent",
+   "record": 5,
+   "source_slot": 6,
+   "chip_id": 68,
+   "action_type": "damage",
+   "hp_before": [
+    470,
+    460
+   ],
+   "hp_after": [
+    470,
+    400
+   ],
+   "sp": 100,
+   "ap": 60,
+   "hit_result": null,
+   "damage": 60,
+   "recovery": null,
+   "evidence": [
+    "notes/turn1-actions.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 5,
+   "frame": 5271,
+   "press": 91,
+   "turn": 1,
+   "actor": "opponent",
+   "target": "player",
+   "record": 11,
+   "source_slot": null,
+   "chip_id": 239,
+   "action_type": "damage",
+   "hp_before": [
+    470,
+    400
+   ],
+   "hp_after": [
+    440,
+    400
+   ],
+   "sp": 50,
+   "ap": 30,
+   "hit_result": null,
+   "damage": 30,
+   "recovery": null,
+   "evidence": [
+    "notes/turn1-actions.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 6,
+   "frame": 5581,
+   "press": 101,
+   "turn": 1,
+   "actor": "player",
+   "target": "opponent",
+   "record": null,
+   "source_slot": null,
+   "chip_id": null,
+   "action_type": "charge_shot",
+   "hp_before": [
+    440,
+    400
+   ],
+   "hp_after": [
+    440,
+    350
+   ],
+   "sp": null,
+   "ap": null,
+   "hit_result": null,
+   "damage": 50,
+   "recovery": null,
+   "evidence": [
+    "notes/turn1-actions.md"
+   ],
+   "selection_origin": "charge_shot",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 7,
+   "frame": 6573,
+   "press": 133,
+   "turn": 2,
+   "actor": "opponent",
+   "target": "player",
+   "record": 13,
+   "source_slot": null,
+   "chip_id": null,
+   "action_type": "damage",
+   "hp_before": [
+    440,
+    350
+   ],
+   "hp_after": [
+    410,
+    350
+   ],
+   "sp": 180,
+   "ap": 30,
+   "hit_result": null,
+   "damage": 30,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 8,
+   "frame": 7131,
+   "press": 151,
+   "turn": 2,
+   "actor": "player",
+   "target": "opponent",
+   "record": null,
+   "source_slot": null,
+   "chip_id": 4,
+   "action_type": "damage",
+   "hp_before": [
+    410,
+    350
+   ],
+   "hp_after": [
+    410,
+    320
+   ],
+   "sp": null,
+   "ap": null,
+   "hit_result": null,
+   "damage": 30,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 9,
+   "frame": 7689,
+   "press": 169,
+   "turn": 2,
+   "actor": "player",
+   "target": "opponent",
+   "record": null,
+   "source_slot": null,
+   "chip_id": 52,
+   "action_type": "damage",
+   "hp_before": [
+    410,
+    320
+   ],
+   "hp_after": [
+    410,
+    260
+   ],
+   "sp": null,
+   "ap": null,
+   "hit_result": null,
+   "damage": 60,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 10,
+   "frame": 8061,
+   "press": 181,
+   "turn": 2,
+   "actor": "opponent",
+   "target": "player",
+   "record": 15,
+   "source_slot": null,
+   "chip_id": null,
+   "action_type": "damage",
+   "hp_before": [
+    410,
+    260
+   ],
+   "hp_after": [
+    360,
+    260
+   ],
+   "sp": 100,
+   "ap": 50,
+   "hit_result": null,
+   "damage": 50,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 11,
+   "frame": 8619,
+   "press": 199,
+   "turn": 2,
+   "actor": "player",
+   "target": "opponent",
+   "record": null,
+   "source_slot": null,
+   "chip_id": 68,
+   "action_type": "damage",
+   "hp_before": [
+    360,
+    260
+   ],
+   "hp_after": [
+    360,
+    200
+   ],
+   "sp": null,
+   "ap": null,
+   "hit_result": null,
+   "damage": 60,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 12,
+   "frame": 9239,
+   "press": 219,
+   "turn": 2,
+   "actor": "opponent",
+   "target": "player",
+   "record": null,
+   "source_slot": null,
+   "chip_id": null,
+   "action_type": "damage",
+   "hp_before": [
+    360,
+    200
+   ],
+   "hp_after": [
+    330,
+    200
+   ],
+   "sp": null,
+   "ap": null,
+   "hit_result": null,
+   "damage": 30,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 13,
+   "frame": 9580,
+   "press": 230,
+   "turn": 2,
+   "actor": "player",
+   "target": "opponent",
+   "record": null,
+   "source_slot": null,
+   "chip_id": 200,
+   "action_type": "charge_shot",
+   "hp_before": [
+    330,
+    200
+   ],
+   "hp_after": [
+    330,
+    150
+   ],
+   "sp": null,
+   "ap": null,
+   "hit_result": null,
+   "damage": 50,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "charge_shot",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 14,
+   "frame": 10448,
+   "press": 258,
+   "turn": 2,
+   "actor": "opponent",
+   "target": "player",
+   "record": 21,
+   "source_slot": null,
+   "chip_id": null,
+   "action_type": "damage",
+   "hp_before": [
+    330,
+    150
+   ],
+   "hp_after": [
+    320,
+    150
+   ],
+   "sp": 40,
+   "ap": 10,
+   "hit_result": null,
+   "damage": 10,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "slot_in",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 15,
+   "frame": 11502,
+   "press": 292,
+   "turn": 3,
+   "actor": "player",
+   "target": "opponent",
+   "record": 1,
+   "source_slot": 2,
+   "chip_id": null,
+   "action_type": "damage",
+   "hp_before": [
+    320,
+    150
+   ],
+   "hp_after": [
+    320,
+    60
+   ],
+   "sp": 90,
+   "ap": 90,
+   "hit_result": null,
+   "damage": 90,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  },
+  {
+   "event_index": 16,
+   "frame": 12029,
+   "press": 309,
+   "turn": 3,
+   "actor": "player",
+   "target": "opponent",
+   "record": 3,
+   "source_slot": 4,
+   "chip_id": null,
+   "action_type": "damage",
+   "hp_before": [
+    320,
+    60
+   ],
+   "hp_after": [
+    320,
+    0
+   ],
+   "sp": 90,
+   "ap": 60,
+   "hit_result": null,
+   "damage": 60,
+   "recovery": null,
+   "evidence": [
+    "notes/round5-selected-record-lists.md"
+   ],
+   "selection_origin": "selected",
+   "chip_hp_before": null,
+   "chip_hp_after": null
+  }
+ ],
+ "final_hp": [
+  320,
+  0
+ ],
+ "result": "baseline 17 events",
+ "evidence": [
+  "docs/exegp/notes/turn1-actions.md",
+  "docs/exegp/notes/round5-selected-record-lists.md",
+  "docs/exegp/notes/round5-determinism-control.md",
+  "docs/exegp/notes/round6-selection-rule.md"
+ ],
+ "unknown_fields": [
+  "action_queue",
+  "action_type",
+  "candidate_slots",
+  "chip_hp_after",
+  "chip_hp_before",
+  "hit_result",
+  "opponent_deck",
+  "remaining_records",
+  "turn_end_reason",
+  "turns[].random_state_after",
+  "turns[].random_state_before",
+  "turns[].selected_slots.opponent"
+ ],
+ "rom_version": "A89J",
+ "player": {
+  "navi": "ロックマン"
+ },
+ "opponent": {
+  "navi": "ノーマルナビ"
+ },
+ "final_state": {
+  "hp": [
+   320,
+   0
+  ],
+  "turn": 3
+ }
+}
