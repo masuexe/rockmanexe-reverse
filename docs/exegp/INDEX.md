@@ -230,6 +230,8 @@ Target ROM:
      probe (AP and SP disagree on one row)
    - [notes/sp-tie-second.md](notes/sp-tie-second.md) — Round 3: a second sample that equal SP does not
      reorder
+   - [notes/sp-threshold.md](notes/sp-threshold.md) — Round 3: the chip SP has a threshold at 131; it is
+     not a plain sort
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -346,6 +348,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_row_marker.py` for notes/row-marker.md,
 `python3 scripts/exegp_probe_fields.py` for notes/probe-fields.md,
 `python3 scripts/exegp_sp_tie2.py` for notes/sp-tie-second.md,
+`python3 scripts/exegp_sp_threshold.py` for notes/sp-threshold.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
