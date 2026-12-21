@@ -589,6 +589,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_state_row_hp_band2.py` for notes/state-row-hp-bands-2.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
+`python3 scripts/exegp_round3_final_report.py` for ROUND3-FINAL-REPORT.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
