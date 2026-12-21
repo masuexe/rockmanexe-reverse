@@ -342,6 +342,8 @@ Target ROM:
    - [notes/hp-edge-rows.md](notes/hp-edge-rows.md) — Round 3: the HP survival edge is per row
    - [notes/hp-ignored.md](notes/hp-ignored.md) — Round 3: rows 0 and 2 ignore the HP field
    - [notes/w6-word.md](notes/w6-word.md) — Round 3: the w6 word is live on row 0 but not on row 2
+   - [notes/regression.md](notes/regression.md) — Round 3: the regression baseline (17 changes, end HP
+     320 / 0)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -522,6 +524,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_hp_edge_rows.py` for notes/hp-edge-rows.md,
 `python3 scripts/exegp_hp_ignored.py` for notes/hp-ignored.md,
 `python3 scripts/exegp_w6_word.py` for notes/w6-word.md,
+`python3 scripts/exegp_regression.py` for notes/regression.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
