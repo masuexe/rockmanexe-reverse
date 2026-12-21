@@ -1,0 +1,4708 @@
+{
+ "schema": "exegp-round7-sample-v1",
+ "sample_id": "R7-S01",
+ "rom_version": "A89J",
+ "generator": {
+  "addr": "0x020070F8",
+  "next": "t=(x+0x8D94)*5 (u32); state=((t&0xFF)<<8)|((t>>8)&0xFF)",
+  "draws_per_selection": 8,
+  "player_bits": "draws 1-3",
+  "opponent_bits": "draws 4-6",
+  "tie_bit": "draw 7 low bit (bits[6])",
+  "other_bit": "draw 8 low bit (bits[7]); no observed tie effect"
+ },
+ "rule": {
+  "name": "round7-sp-pair-rule-v1",
+  "summary": "The three pairs are the i-th player selected record and the i-th opponent path-node record. Skip a record if HP==0 or SP==0. Compare w6 bit 0x4000 first, then SP descending, then the tie rule. Append opponent root record 11 after the pairs.",
+  "tie": "player first iff tie_bit == ((turn + pair_index_0_based) & 1)",
+  "pair_index": "0,1,2 from the selection path order",
+  "charge_shot": "observed after the pairs and root record 11 in turns 1 and 2; not part of the record pairs",
+  "slot_in": "record 21 observed after the charge shot in turn 2; not in the selected list"
+ },
+ "samples": [
+  {
+   "id": "R7-B01",
+   "kind": "baseline",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 60,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md",
+    "docs/exegp/notes/turn1-actions.md"
+   ]
+  },
+  {
+   "id": "R7-B02",
+   "kind": "baseline",
+   "entry": "battle_start_snapshot",
+   "turn": 2,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 110
+   },
+   "selection": {
+    "state_before": "0x8B44",
+    "bits": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     8
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     19
+    ],
+    "state_after": "0x8F0F"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 90,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 350,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 100,
+     "hp": 70,
+     "w6": 16
+    },
+    "19": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_order": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-B03",
+   "kind": "baseline",
+   "entry": "battle_start_snapshot",
+   "turn": 3,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 90
+   },
+   "selection": {
+    "state_before": "0xCF97",
+    "bits": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     2,
+     4,
+     8
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     7
+    ],
+    "player_records": [
+     1,
+     3,
+     7
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     18
+    ],
+    "state_after": "0xF9A1"
+   },
+   "record_state": {
+    "1": {
+     "chip": 31,
+     "sp": 90,
+     "hp": 130,
+     "w6": 16432
+    },
+    "3": {
+     "chip": 6,
+     "sp": 90,
+     "hp": 90,
+     "w6": 16
+    },
+    "7": {
+     "chip": 30,
+     "sp": 90,
+     "hp": 130,
+     "w6": 8240
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 150,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 0,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 100,
+     "hp": 0,
+     "w6": 16
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    1,
+    3,
+    7,
+    11
+   ],
+   "observed_order": [
+    1,
+    3
+   ],
+   "truncated_by_ko": true,
+   "observed_events": [
+    {
+     "press_index": 8,
+     "actor": 1,
+     "left_delta": 0,
+     "right_delta": -90
+    },
+    {
+     "press_index": 25,
+     "actor": 3,
+     "left_delta": 0,
+     "right_delta": -60
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md",
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-T01",
+   "kind": "forced_selection_state",
+   "entry": "natural_route_to_frame_2265_then_state_write",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0xE2EA",
+    "frame_written": 2265,
+    "frame_selected": 2266
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T02",
+   "kind": "forced_selection_state",
+   "entry": "natural_route_to_frame_2265_then_state_write",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x0093",
+    "frame_written": 2265,
+    "frame_selected": 2266
+   },
+   "selection": {
+    "state_before": "0x0093",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "tie_bit": 0,
+    "other_bit": 0,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0x18AC"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T03",
+   "kind": "forced_selection_state",
+   "entry": "natural_route_to_frame_2265_then_state_write",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x007D",
+    "frame_written": 2265,
+    "frame_selected": 2266
+   },
+   "selection": {
+    "state_before": "0x007D",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "tie_bit": 1,
+    "other_bit": 0,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0x2954"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T04",
+   "kind": "forced_selection_state",
+   "entry": "natural_route_to_frame_2265_then_state_write",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x0145",
+    "frame_written": 2265,
+    "frame_selected": 2266
+   },
+   "selection": {
+    "state_before": "0x0145",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tie_bit": 0,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0x46FF"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T05",
+   "kind": "forced_selection_state",
+   "entry": "natural_route_to_frame_6243_then_state_write",
+   "turn": 2,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 170,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x8B44",
+    "frame_written": 6243,
+    "frame_selected": 6244
+   },
+   "selection": {
+    "state_before": "0x8B44",
+    "bits": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     8
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     19
+    ],
+    "state_after": "0x8F0F"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 90,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 350,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 100,
+     "hp": 70,
+     "w6": 16
+    },
+    "19": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_order": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T06",
+   "kind": "forced_selection_state",
+   "entry": "natural_route_to_frame_6243_then_state_write",
+   "turn": 2,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 170,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x0007",
+    "frame_written": 6243,
+    "frame_selected": 6244
+   },
+   "selection": {
+    "state_before": "0x0007",
+    "bits": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tie_bit": 0,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     8
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     19
+    ],
+    "state_after": "0x3445"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 90,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 350,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 100,
+     "hp": 70,
+     "w6": 16
+    },
+    "19": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    13,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    13,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T07",
+   "kind": "forced_selection_state",
+   "entry": "natural_route_to_frame_6243_then_state_write",
+   "turn": 2,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 170,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x001B",
+    "frame_written": 6243,
+    "frame_selected": 6244
+   },
+   "selection": {
+    "state_before": "0x001B",
+    "bits": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     8
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     19
+    ],
+    "state_after": "0x37DB"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 90,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 350,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 100,
+     "hp": 70,
+     "w6": 16
+    },
+    "19": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_order": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T08",
+   "kind": "forced_selection_state",
+   "entry": "natural_route_to_frame_6243_then_state_write",
+   "turn": 2,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 170,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x0009",
+    "frame_written": 6243,
+    "frame_selected": 6244
+   },
+   "selection": {
+    "state_before": "0x0009",
+    "bits": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "tie_bit": 0,
+    "other_bit": 0,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     8
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     19
+    ],
+    "state_after": "0x54D8"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 90,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 350,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 100,
+     "hp": 70,
+     "w6": 16
+    },
+    "19": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    13,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    13,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T09",
+   "kind": "forced_selection_state_plus_sp_write",
+   "entry": "natural_route_to_frame_6243_then_state_write",
+   "turn": 2,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 170,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x8B44",
+    "frame_written": 6243,
+    "frame_selected": 6244,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*15 + 4",
+      "field": "sp",
+      "record": 15,
+      "value": 160
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0x8B44",
+    "bits": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     8
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     19
+    ],
+    "state_after": "0x8F0F"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 90,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 350,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 160,
+     "hp": 70,
+     "w6": 16
+    },
+    "19": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_order": [
+    13,
+    0,
+    2,
+    15,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-T10",
+   "kind": "forced_selection_state_plus_sp_write",
+   "entry": "natural_route_to_frame_6243_then_state_write",
+   "turn": 2,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 170,
+    "forced_state_addr": "0x020070F8",
+    "forced_state_value": "0x0007",
+    "frame_written": 6243,
+    "frame_selected": 6244,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*15 + 4",
+      "field": "sp",
+      "record": 15,
+      "value": 160
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0x0007",
+    "bits": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tie_bit": 0,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     8
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     19
+    ],
+    "state_after": "0x3445"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 90,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 350,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 160,
+     "hp": 70,
+     "w6": 16
+    },
+    "19": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    13,
+    15,
+    2,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    13,
+    15,
+    2,
+    5,
+    11
+   ],
+   "observed_events": [],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-S-130-129",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 130
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 129
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 129,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 30
+    },
+    {
+     "press_index": 58,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-130-130",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 130
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 130
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 130,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 30
+    },
+    {
+     "press_index": 58,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-130-131",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 130
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 131
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 131,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 60,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-100-100",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 100
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 100
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 100,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 100,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 30
+    },
+    {
+     "press_index": 58,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-100-101",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 100
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 101
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 101,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 100,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 60,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-120-120",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 120
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 120
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 120,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 120,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 30
+    },
+    {
+     "press_index": 58,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-120-121",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 120
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 121
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 121,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 120,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 60,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-160-160",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 160
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 160
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 160,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 30
+    },
+    {
+     "press_index": 58,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-160-161",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 160
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 161
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 161,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 160,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 60,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-180-180",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 180
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 180
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 180,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 180,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    14,
+    2,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 30
+    },
+    {
+     "press_index": 58,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-S-180-181",
+   "kind": "adjacent_sp_boundary",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*14 + 4",
+      "field": "sp",
+      "record": 14,
+      "value": 180
+     },
+     {
+      "addr": "0x0200B83C + 12*2 + 4",
+      "field": "sp",
+      "record": 2,
+      "value": 181
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 181,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 180,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 30,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 48,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 60,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 101,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-bands.md"
+   ]
+  },
+  {
+   "id": "R7-C01",
+   "kind": "pair_model_counterexample",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*0 + 4",
+      "field": "sp",
+      "record": 0,
+      "value": 50
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 50,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "global_sp_sort_would_be": [
+    12,
+    2,
+    14,
+    5,
+    0,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 30,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 48,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 60,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": 0,
+     "right_delta": 0
+    },
+    {
+     "press_index": 105,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-P01",
+   "kind": "priority_flag",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*0 + 4",
+      "field": "sp",
+      "record": 0,
+      "value": 90
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 90,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 30,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 48,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 60,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 70,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": 0,
+     "right_delta": 0
+    },
+    {
+     "press_index": 105,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-P02",
+   "kind": "priority_flag",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*0 + 4",
+      "field": "sp",
+      "record": 0,
+      "value": 90
+     },
+     {
+      "addr": "0x0200B83C + 12*0 + 8",
+      "field": "w6",
+      "record": 0,
+      "value": 16384
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 90,
+     "hp": 40,
+     "w6": 16384
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 26,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 44,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 56,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 66,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 86,
+     "actor": 11,
+     "left_delta": 0,
+     "right_delta": 0
+    },
+    {
+     "press_index": 93,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-P03",
+   "kind": "priority_flag",
+   "entry": "battle_start_snapshot",
+   "turn": 1,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 108,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*12 + 8",
+      "field": "w6",
+      "record": 12,
+      "value": 16384
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16384
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 26,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -30
+    },
+    {
+     "press_index": 44,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 56,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 66,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 87,
+     "actor": 11,
+     "left_delta": 0,
+     "right_delta": 0
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-U01",
+   "kind": "turn3_hp_restore",
+   "entry": "battle_start_snapshot",
+   "turn": 3,
+   "input": {
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 90,
+    "ram_writes": [
+     {
+      "addr": "0x0200B83C + 12*13 + 2",
+      "field": "hp",
+      "record": 13,
+      "value": 40
+     },
+     {
+      "addr": "0x0200B83C + 12*15 + 2",
+      "field": "hp",
+      "record": 15,
+      "value": 70
+     },
+     {
+      "addr": "0x0200B8C2",
+      "field": "opponent_hp",
+      "record": null,
+      "value": 500
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xCF97",
+    "bits": [
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     2,
+     4,
+     8
+    ],
+    "opponent_slots": [
+     2,
+     4,
+     7
+    ],
+    "player_records": [
+     1,
+     3,
+     7
+    ],
+    "opponent_records": [
+     11,
+     13,
+     15,
+     18
+    ],
+    "state_after": "0xF9A1"
+   },
+   "record_state": {
+    "1": {
+     "chip": 31,
+     "sp": 90,
+     "hp": 130,
+     "w6": 16432
+    },
+    "3": {
+     "chip": 6,
+     "sp": 90,
+     "hp": 90,
+     "w6": 16
+    },
+    "7": {
+     "chip": 30,
+     "sp": 90,
+     "hp": 130,
+     "w6": 8240
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 150,
+     "w6": 0
+    },
+    "13": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "15": {
+     "chip": 5,
+     "sp": 100,
+     "hp": 0,
+     "w6": 16
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    1,
+    13,
+    3,
+    7,
+    11
+   ],
+   "observed_order": [
+    1,
+    13,
+    3,
+    7,
+    11
+   ],
+   "observed_events": [
+    {
+     "press_index": 8,
+     "actor": 1,
+     "left_delta": 0,
+     "right_delta": -90
+    },
+    {
+     "press_index": 29,
+     "actor": 13,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 47,
+     "actor": 3,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 68,
+     "actor": 7,
+     "left_delta": 0,
+     "right_delta": -90
+    },
+    {
+     "press_index": 85,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    }
+   ],
+   "evidence": [
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-BL01",
+   "kind": "blind_slot_swap",
+   "entry": "chip_folder_snapshot_slot1_slot2_swap",
+   "turn": 1,
+   "input": {
+    "route": "chip_folder -> B,A,A -> wait 841 -> battle_start",
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 120,
+    "deck_swap": [
+     {
+      "slot": 1,
+      "addr": "0x0200746F",
+      "from": 0,
+      "to": 4
+     },
+     {
+      "slot": 2,
+      "addr": "0x02007470",
+      "from": 4,
+      "to": 0
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 31,
+     "sp": 90,
+     "hp": 130,
+     "w6": 16432
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_actor_order": [
+    0,
+    12,
+    2,
+    14,
+    5,
+    11,
+    "charge"
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -90
+    },
+    {
+     "press_index": 29,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 47,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 59,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 69,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 89,
+     "actor": 11,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 99,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "pre_run_prediction": {
+    "actor_order": [
+     12,
+     0,
+     2,
+     14,
+     5,
+     11,
+     "charge"
+    ],
+    "deltas": [
+     [
+      12,
+      -30,
+      0
+     ],
+     [
+      0,
+      0,
+      -90
+     ],
+     [
+      2,
+      0,
+      -60
+     ],
+     [
+      14,
+      0,
+      50
+     ],
+     [
+      5,
+      0,
+      -60
+     ],
+     [
+      11,
+      -30,
+      0
+     ],
+     [
+      "charge",
+      0,
+      -50
+     ]
+    ],
+    "first_actor_divergence": 0,
+    "first_delta_divergence": 0,
+    "order_hits": 5,
+    "total": 7,
+    "delta_hits": 5,
+    "delta_total": 7,
+    "note": "SP-only prediction before the w6 0x4000 priority bit was found; corrected rule predicts observed_order"
+   },
+   "evidence": [
+    "docs/exegp/notes/round7-blind.md",
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  },
+  {
+   "id": "R7-BL02",
+   "kind": "blind_slot_swap",
+   "entry": "chip_folder_snapshot_slot1_slot4_swap",
+   "turn": 1,
+   "input": {
+    "route": "chip_folder -> B,A,A -> wait 841 -> battle_start",
+    "press_unit": "A hold 1 frame + 30 blank",
+    "presses": 120,
+    "deck_swap": [
+     {
+      "slot": 1,
+      "addr": "0x0200746F",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "slot": 4,
+      "addr": "0x02007472",
+      "from": 1,
+      "to": 0
+     }
+    ]
+   },
+   "selection": {
+    "state_before": "0xE2EA",
+    "bits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "tie_bit": 1,
+    "other_bit": 1,
+    "player_slots": [
+     1,
+     3,
+     6
+    ],
+    "opponent_slots": [
+     1,
+     3,
+     7
+    ],
+    "player_records": [
+     0,
+     2,
+     5
+    ],
+    "opponent_records": [
+     11,
+     12,
+     14,
+     18
+    ],
+    "state_after": "0xB957"
+   },
+   "record_state": {
+    "0": {
+     "chip": 6,
+     "sp": 90,
+     "hp": 90,
+     "w6": 16
+    },
+    "2": {
+     "chip": 52,
+     "sp": 160,
+     "hp": 120,
+     "w6": 10
+    },
+    "5": {
+     "chip": 68,
+     "sp": 100,
+     "hp": 120,
+     "w6": 16400
+    },
+    "11": {
+     "chip": 239,
+     "sp": 50,
+     "hp": 500,
+     "w6": 0
+    },
+    "12": {
+     "chip": 4,
+     "sp": 180,
+     "hp": 40,
+     "w6": 16
+    },
+    "14": {
+     "chip": 119,
+     "sp": 130,
+     "hp": 80,
+     "w6": 208
+    },
+    "18": {
+     "chip": 0,
+     "sp": 0,
+     "hp": 0,
+     "w6": 0
+    }
+   },
+   "predicted_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11
+   ],
+   "observed_actor_order": [
+    12,
+    0,
+    2,
+    14,
+    5,
+    11,
+    "charge"
+   ],
+   "observed_events": [
+    {
+     "press_index": 12,
+     "actor": 12,
+     "left_delta": -30,
+     "right_delta": 0
+    },
+    {
+     "press_index": 30,
+     "actor": 0,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 49,
+     "actor": 2,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 61,
+     "actor": 14,
+     "left_delta": 0,
+     "right_delta": 50
+    },
+    {
+     "press_index": 71,
+     "actor": 5,
+     "left_delta": 0,
+     "right_delta": -60
+    },
+    {
+     "press_index": 91,
+     "actor": 11,
+     "left_delta": 0,
+     "right_delta": 0
+    },
+    {
+     "press_index": 105,
+     "actor": null,
+     "left_delta": 0,
+     "right_delta": -50
+    }
+   ],
+   "pre_run_prediction": {
+    "actor_order": [
+     12,
+     0,
+     2,
+     14,
+     5,
+     11,
+     "charge"
+    ],
+    "deltas": [
+     [
+      12,
+      -30,
+      0
+     ],
+     [
+      0,
+      0,
+      -60
+     ],
+     [
+      2,
+      0,
+      -60
+     ],
+     [
+      14,
+      0,
+      50
+     ],
+     [
+      5,
+      0,
+      -60
+     ],
+     [
+      11,
+      -30,
+      0
+     ],
+     [
+      "charge",
+      0,
+      -50
+     ]
+    ],
+    "first_actor_divergence": null,
+    "first_delta_divergence": 5,
+    "order_hits": 7,
+    "total": 7,
+    "delta_hits": 6,
+    "delta_total": 7,
+    "note": "actor order 7/7; HP delta differs at record 11 (observed 0,0); damage rule unknown"
+   },
+   "evidence": [
+    "docs/exegp/notes/round7-blind.md",
+    "docs/exegp/notes/round7-sp-scheduler.md"
+   ]
+  }
+ ]
+}
