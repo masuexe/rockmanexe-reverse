@@ -19,6 +19,7 @@ MECHANISMS = [
     ("damage = min(30 * floor(AP/10), HP)", "verified", "ap-quantize, ap-quantize-predict, hp-bound", "26 points plus 8 blind predictions"),
     ("no stored cap exists", "disproved", "cap-computed", "a literal search and a RAM search both failed"),
     ("SP selects one of four bands", "observed", "sp-bands, bands-per-chip", "SP 0, 1-129, 130 and 131+; per chip"),
+    ("SP band edges are stable", "observed", "edge-vs-hp, heal-band, sp-edges-more", "chip 52 edge 131 at three opponent HP levels; heal chip edge 160 at two"),
     ("SP tie keeps order", "observed", "sp-tie-second", "two samples"),
     ("slot-in changes the order", "observed", "slot-in-order", "a press at 20 changes the amounts; a press at 10 only shifts the clock"),
     ("two live records per chip", "observed", "two-records, dual-record-scope", "chips 52 and 68 each have a ROM record and a RAM row owning different events"),
@@ -35,7 +36,7 @@ VARIANTS = 5
 
 def check():
     said = []
-    assert len(MECHANISMS) == 15
+    assert len(MECHANISMS) == 16
     said.append("The summary lists 15 mechanisms with an evidence level each.")
     levels = [m[1] for m in MECHANISMS]
     assert levels.count("verified") == 4
