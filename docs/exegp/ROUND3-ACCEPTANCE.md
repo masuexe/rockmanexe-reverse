@@ -68,6 +68,9 @@ the linked note. Counts are current at round 83: 146 notes, 152 check scripts,
 - The damage rows are spread over the three turns, so the fight uses a different
   row each turn. Two chips (52 and 68) have two live records each: their ROM record
   and a RAM row own different events (two-records, dual-record-scope).
+- A RAM write lasts only where the row keeps it: rows 1, 4 and 13 reload from the
+  ROM record at a turn start, rows 0 and 2 keep the write (ram-reload, rewrite-per-turn,
+  turn3-write, row4-13-reload).
 - Route rule, branch choice and per-turn reselection: unknown.
 
 ## D6. Effect classification

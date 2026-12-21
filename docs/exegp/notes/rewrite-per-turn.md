@@ -21,6 +21,10 @@ of AP 100 (300).
 
 ## 3. The rule for a RAM write test
 
+This rule holds for a row that reloads. notes/turn3-write.md shows that rows 0 and 2
+keep a write, so a test must read the row back before it applies the rule.
+
+
 1. Write the row.
 2. Write it again after each turn change.
 3. Read the event inside the turn you wrote.
