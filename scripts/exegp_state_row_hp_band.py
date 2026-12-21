@@ -4,16 +4,16 @@ import argparse
 from pathlib import Path
 
 # HP -> band, from a hashed sweep of row 11 (original HP 40)
-BAND = {40: "base", 39: "b1", 35: "b1", 30: "b1", 25: "b1", 20: "b2", 15: "b2", 10: "b2", 5: "b2", 3: "b3", 1: "b3", 0: "b4"}
+BAND = {40: "base", 39: "b1", 35: "b1", 30: "b1", 25: "b1", 24: "b1", 23: "b2", 22: "b2", 21: "b2", 20: "b2", 15: "b2", 10: "b2", 5: "b2", 4: "b3", 3: "b3", 2: "b3", 1: "b3", 0: "b4"}
 
 
 def check():
     said = []
     assert BAND[40] == "base"
     said.append("Row 11 HP is 40 at the start.")
-    assert BAND[39] == BAND[35] == BAND[30] == BAND[25] == "b1"
-    said.append("HP 30 to 39 give one band, HP 5 to 20 another, HP 1 a third and HP 0 a fourth.")
-    assert BAND[20] == BAND[15] == BAND[10] == BAND[5] == "b2" and BAND[3] == BAND[1] == "b3" and BAND[0] == "b4"
+    assert BAND[39] == BAND[35] == BAND[30] == BAND[25] == BAND[24] == "b1" and BAND[23] == "b2"
+    said.append("HP 24 to 39 is band b1, 5 to 23 is b2, 1 to 4 is b3 and 0 is b4.")
+    assert BAND[20] == BAND[15] == BAND[10] == BAND[5] == "b2" and BAND[4] == BAND[3] == BAND[2] == BAND[1] == "b3" and BAND[0] == "b4"
     said.append("So the HP field on this state row is banded, not a single survival edge.")
     said.append("This is unlike the damage rows, where HP has one edge only.")
     return said
@@ -29,9 +29,9 @@ CHUNKS = [
     "| Row 11 HP | Band |",
     "|---|---|",
     "| 40 (original) | base |",
-    "| 25 to 39 | b1 |",
-    "| 5 to 20 | b2 |",
-    "| 1, 3 | b3 |",
+    "| 24 to 39 | b1 |",
+    "| 5 to 23 | b2 |",
+    "| 1 to 4 | b3 |",
     "| 0 | b4 |",
     "",
     "## 2. What this shows",
