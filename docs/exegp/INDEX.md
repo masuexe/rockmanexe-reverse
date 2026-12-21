@@ -217,6 +217,8 @@ Target ROM:
      fight reads
    - [notes/deck-not-read.md](notes/deck-not-read.md) — Round 3: patching the deck record in RAM
      leaves the fight unchanged (correction)
+   - [notes/live-words.md](notes/live-words.md) — Round 3: two live RAM words at 0x0200B854 and
+     0x0200B85C; they are battle state, not chip fields
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -325,6 +327,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_ap_predict.py` for notes/ap-quantize-predict.md,
 `python3 scripts/exegp_route_map.py` for notes/route-map.md,
 `python3 scripts/exegp_deck_unused.py` for notes/deck-not-read.md,
+`python3 scripts/exegp_live_words.py` for notes/live-words.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
