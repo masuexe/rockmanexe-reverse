@@ -93,7 +93,7 @@ rule yet): (12, player, record 0, chip 4), (30, opponent, record 12, chip 4),
 | 0x02004828 is the battle random source | unknown |
 | Hit, miss, element for another pair | unknown |
 
-## 4. How to reproduce
+## 5. How to reproduce
 
 `python3 scripts/exegp_r4_replay.py --rom ROM --save SAVE --out trace.json --fight 310`
 runs the natural entry and writes the JSON trace; `--diff a.json b.json` shows the
@@ -106,7 +106,7 @@ Dynamic: many 310-press replays this session (baseline repeats, 4 deck variants,
 23-record AP0 sweep, 12 SP points, 4 RNG variants). They are not counted by the
 static assertions.
 
-## 5. What remains
+## 6. What remains
 
 - The rule that picks the turn-1 records and orders them: unknown (SP is a candidate).
 - A blind held-out deck is in notes/round4-blind.md (17/17 hits); the full chosen-path rule is still unknown.
