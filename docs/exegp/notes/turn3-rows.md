@@ -8,8 +8,8 @@ An earlier version of this note said row 1 owns the press 169 event and row 4 ow
 press 199. A finer sweep shows both readings were wrong:
 
 - Row 1 owns **press 48**, and at AP 60 that event becomes -180 (the x3 rule).
-- Row 4 is a **state row**: at AP 0 or at AP 10 to 45 it moves the whole list by a
-  few frames and keeps every amount.
+- Row 4 owns **press 70** with the x1 rule (notes/row4-press70.md). An earlier
+  reading called it a state row because an AP write also moved the clock.
 - Press 169 belongs to the **ROM record of chip 52**, not to row 1
   (notes/rom-vs-ram-path.md).
 
@@ -21,7 +21,8 @@ press 199. A finer sweep shows both readings were wrong:
 | 1 | press 48 | x3 |
 | 2 | press 309 | x1 |
 | 13 | press 60 | heal = AP |
-| 4, 11, 12, 14 | no amount | state: shifts the clock |
+| 4 | press 70 | x1 |
+| 11, 12, 14 | no amount | state: shifts the clock |
 
 ## 3. What this shows
 

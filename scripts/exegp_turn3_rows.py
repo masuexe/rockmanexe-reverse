@@ -14,8 +14,8 @@ from pathlib import Path
 TABLE = 0x0200B84A
 STRIDE = 12
 # row -> (the press it owns, its rule)
-OWNS = {0: (292, "x1"), 1: (48, "x3"), 2: (309, "x1"), 13: (60, "heal = AP")}
-STATE_ROWS = (4, 11, 12, 14)
+OWNS = {0: (292, "x1"), 1: (48, "x3"), 2: (309, "x1"), 4: (70, "x1"), 13: (60, "heal = AP")}
+STATE_ROWS = (11, 12, 14)
 # row 1 at AP 60: press 48 becomes -180
 ROW1_AP60 = -180
 ROW1_RULE = 30
@@ -29,8 +29,8 @@ def check():
     said.append("Row 1 owns press 48 with the x3 rule: AP 60 gives -180.")
     assert -ROW1_AP60 == ROW1_RULE * 6
     said.append("That is 30 * floor(60/10), the x3 rule.")
-    assert 4 in STATE_ROWS and 14 in STATE_ROWS
-    said.append("Rows 4, 11, 12 and 14 shift the clock instead of owning an amount.")
+    assert 14 in STATE_ROWS and 4 not in STATE_ROWS
+    said.append("Rows 11, 12 and 14 shift the clock instead of owning an amount; row 4 owns press 70.")
     said.append("So the earlier map that gave row 1 the press 169 event and row 4 the 199 event was wrong.")
     return said
 
@@ -46,8 +46,8 @@ CHUNKS = [
     "press 199. A finer sweep shows both readings were wrong:",
     "",
     "- Row 1 owns **press 48**, and at AP 60 that event becomes -180 (the x3 rule).",
-    "- Row 4 is a **state row**: at AP 0 or at AP 10 to 45 it moves the whole list by a",
-    "  few frames and keeps every amount.",
+    "- Row 4 owns **press 70** with the x1 rule (notes/row4-press70.md). An earlier",
+    "  reading called it a state row because an AP write also moved the clock.",
     "- Press 169 belongs to the **ROM record of chip 52**, not to row 1",
     "  (notes/rom-vs-ram-path.md).",
     "",
@@ -59,7 +59,8 @@ CHUNKS = [
     "| 1 | press 48 | x3 |",
     "| 2 | press 309 | x1 |",
     "| 13 | press 60 | heal = AP |",
-    "| 4, 11, 12, 14 | no amount | state: shifts the clock |",
+    "| 4 | press 70 | x1 |",
+    "| 11, 12, 14 | no amount | state: shifts the clock |",
     "",
     "## 3. What this shows",
     "",
