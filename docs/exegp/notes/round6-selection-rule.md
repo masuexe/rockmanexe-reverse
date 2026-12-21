@@ -54,3 +54,12 @@ drives the choice.
   branch there reads record +2 and +0xE and rng &3. Not decoded.
 - The second byte array 0x0200B95B ([1,3,7]) source.
 - Whether the generator state seeds from the save; the seed origin is not read.
+## 6. The opponent list uses the next three bits (same formula)
+
+After the player's three bits the generator continues. Turn 1: the next three bits
+are 0,0,1 -> path 1-3-7; 11 + [1,3,7] plus the root 11 gives [11,12,14,18], the
+opponent list. Turn 3: next bits 1,0,0 -> path 2-4-7 -> [11,13,15,18], also
+observed. So both sides use the same formula on consecutive generator outputs.
+The turn-1 selection consumes 8 calls: 3 player, 3 opponent, then 2 more (meaning
+unknown). The 0x0200B95B byte array equals the opponent path: t1 [1,3,7], t3
+[2,4,7] (matches the opponent list).
