@@ -43,6 +43,11 @@ Rows 0 and 2 differ from the rest in two separate tests:
 Both exceptions fall on the same two rows, so these rows most likely follow a
 different path. The code is not read.
 
+## 2d. The w6 word
+
+The word at +6 is live on row 0 (0x4030; writing 0x0000 shifts the fight) and inert on
+row 2 for the three values tried (notes/w6-word.md). The meaning is not read.
+
 ## 3. What this shows
 
 - **Five damage rows, three state rows, seven inert rows, one non-chip word.**
