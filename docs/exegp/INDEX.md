@@ -278,6 +278,8 @@ Target ROM:
      descriptions equal their AP
    - [notes/hitrate-dist.md](notes/hitrate-dist.md) — Round 3: the hit-rate letter distribution over the
      239 chip text lines
+   - [notes/rom-vs-ram-path.md](notes/rom-vs-ram-path.md) — Round 3: the ROM patch and the RAM patch hit
+     different events
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -421,6 +423,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_attribution_status.py` for notes/attribution-status.md,
 `python3 scripts/exegp_task_chips_text.py` for notes/task-chips-text.md,
 `python3 scripts/exegp_hitrate_dist.py` for notes/hitrate-dist.md,
+`python3 scripts/exegp_rom_vs_ram.py` for notes/rom-vs-ram-path.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
