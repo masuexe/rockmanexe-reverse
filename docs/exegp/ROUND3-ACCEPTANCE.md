@@ -127,6 +127,9 @@ the linked note. Counts are current: 209 notes, 215 check scripts,
 - The meaning of the navi HP field: it selects timing bands and HP 0 still hits
   (navi-hp-band).
 - Why the SP edges are per record (49, 131, 160). The source is not read.
+- The state rows 11, 12 and 14 respond to HP, AP, SP and w6, and their HP and SP are
+  banded per row; what they do is not read (field-response-map, state-row-sp-band).
+- Why HP is banded on a state row but has one edge on a damage row.
 
 ## Added after round 74
 
