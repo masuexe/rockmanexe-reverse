@@ -48,6 +48,12 @@ different path. The code is not read.
 The word at +6 is live on row 0 (0x4030; writing 0x0000 shifts the fight) and inert on
 row 2 for the three values tried (notes/w6-word.md). The meaning is not read.
 
+## 2e. The word at +0x0A
+
+The word at +0x0A is live on rows 0, 1 and 13 and inert on rows 2 and 4
+(notes/w10-rows.md). On row 13 it is also what makes a blanked row differ from a dead
+one (notes/w10-word.md). The meaning is not read.
+
 ## 3. What this shows
 
 - **Five damage rows, three state rows, seven inert rows, one non-chip word.**
