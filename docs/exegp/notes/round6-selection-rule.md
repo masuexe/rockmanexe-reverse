@@ -63,3 +63,13 @@ observed. So both sides use the same formula on consecutive generator outputs.
 The turn-1 selection consumes 8 calls: 3 player, 3 opponent, then 2 more (meaning
 unknown). The 0x0200B95B byte array equals the opponent path: t1 [1,3,7], t3
 [2,4,7] (matches the opponent list).
+## 7. The turn-2 boundary also matches the same generator
+
+From the battle-start snapshot the generator state changes at the press-124 boundary
+from 0x19BB to 0x8F0F: 9 next() calls, bits 0,0,0,0,1,0,1,1,1. Player bits 0-2 =
+0,0,0 -> path 1-3-6 (same as turn 1, consistent). Opponent bits 4-6 = 1,0,1 ->
+path 2-4-8 -> 11+[2,4,8] = [11,13,15,19], the turn-2 opponent list. The 3 bits in
+between (index 3) are a call not used by this path (meaning unknown).
+
+Similarly the turn-3 boundary from 0xCF97 to 0xF9A1: 7 calls, bits 1,0,1,1,0,0,1;
+player 1-3 = 1,0,1 -> 2-4-8; opponent 3-5 = 1,0,0 -> 2-4-7 -> [11,13,15,18].
