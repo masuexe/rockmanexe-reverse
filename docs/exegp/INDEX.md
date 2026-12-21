@@ -251,6 +251,8 @@ Target ROM:
    - [notes/sp-latch.md](notes/sp-latch.md) — Round 3: the SP value is latched at the battle start
    - [notes/slot-in-order.md](notes/slot-in-order.md) — Round 3: slot-in changes the order, and the
      press timing decides whether it does
+   - [notes/attribute-absent.md](notes/attribute-absent.md) — Round 3: the attribute nibble changes
+     nothing on either the ROM or the RAM side
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -379,6 +381,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_band_turn.py` for notes/band-turn.md,
 `python3 scripts/exegp_sp_latch.py` for notes/sp-latch.md,
 `python3 scripts/exegp_slotin_order.py` for notes/slot-in-order.md,
+`python3 scripts/exegp_attribute_absent.py` for notes/attribute-absent.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
