@@ -391,6 +391,8 @@ Target ROM:
      screen-named chip, the record owner and the actor order
    - [notes/round4-samples.md](notes/round4-samples.md) — Round 4: the machine-readable sample
      file samples/round4/samples.json (baseline and three deck variants)
+   - [notes/program-deck-grid.md](notes/program-deck-grid.md) — Round 4: the Program Deck grid
+     hypothesis from a public description (three columns 2/3/4, one path per turn)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
