@@ -8,6 +8,10 @@ See [REPORT.md](REPORT.md) for the short overall report on the EXE4.5 and EXEGP 
 
 ---
 
+## Legacy Collection text
+
+For official EXE and Star Force terminology, [search the local multilingual message index](docs/research/lc-text.md) with `python3 scripts/lc_text.py search "term"`. Keep the corpus in the private data directory.
+
 ## Directory Layout
 
 | Path | Contents |
