@@ -82,7 +82,7 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the check scripts reported 941 assertions in all.
+the check scripts reported 942 assertions in all.
 ## 5. Size
 
 | Item | Count |
