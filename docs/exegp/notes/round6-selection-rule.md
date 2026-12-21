@@ -36,7 +36,7 @@ or 4; after prev 2 it gives 4 or 5; then r5=5 gives 6/7, 7/8 or 8/9.
 
 Force test: at the turn-3 boundary, before the change, write state 0x020070F8 = 0;
 after one frame the slot array became 020508 (2-5-8) and the pointer list record
-1. 2-5-8 is the path for bits 1,0,1 from state 0 (as predicted). So the state
+1. 2-5-8 is the path for bits 1,1,0 from state 0 (as predicted). So the state
 drives the choice.
 
 ## 4. What this gives
