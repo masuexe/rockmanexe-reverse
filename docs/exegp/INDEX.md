@@ -345,6 +345,8 @@ Target ROM:
    - [notes/regression.md](notes/regression.md) — Round 3: the regression baseline (17 changes, end HP
      320 / 0)
    - [notes/dead-row.md](notes/dead-row.md) — Round 3: a dead row does not fire, whatever its AP
+   - [notes/blank-row.md](notes/blank-row.md) — Round 3: a dead row and a blanked row agree on two rows
+     of three
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -527,6 +529,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_w6_word.py` for notes/w6-word.md,
 `python3 scripts/exegp_regression.py` for notes/regression.md,
 `python3 scripts/exegp_dead_row.py` for notes/dead-row.md,
+`python3 scripts/exegp_blank_row.py` for notes/blank-row.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
