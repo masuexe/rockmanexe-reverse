@@ -178,6 +178,7 @@ Target ROM:
    - [notes/navi-sp.md](notes/navi-sp.md) — Round 3: the navi own SP also moves the fight
    - [notes/chip-hp.md](notes/chip-hp.md) — Round 3: the chip HP field does not act as durability in
      this fight
+   - [notes/damage-cap.md](notes/damage-cap.md) — Round 3: the damage of one chip caps at 320
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -265,6 +266,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_rebuild.py` for notes/experiment-rebuild.md,
 `python3 scripts/exegp_navi_sp.py` for notes/navi-sp.md,
 `python3 scripts/exegp_chip_hp.py` for notes/chip-hp.md,
+`python3 scripts/exegp_damage_cap.py` for notes/damage-cap.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
