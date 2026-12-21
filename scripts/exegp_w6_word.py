@@ -17,6 +17,7 @@ def check():
     said.append("On row 2, all three values leave the fight unchanged.")
     said.append("So the w6 word is live on row 0 and inert on row 2 in this test.")
     said.append("The word carries information, but this test does not name it.")
+    said.append("The bit test: 0x4000 moves the last hit to 306 and 0x0100 drops the last two.")
     return said
 
 
@@ -41,10 +42,23 @@ CHUNKS = [
     "- So the word is live on at least one row, and the effect is a timing shift rather than",
     "  an amount.",
     "",
+    "## 2b. The bit test",
+    "",
+    "| w6 written | Effect |",
+    "|---|---|",
+    "| 0x4030 (base) | baseline |",
+    "| 0x0000 | last event 309 to 303 |",
+    "| 0x4000 | last event 309 to 306 |",
+    "| 0x0100 | drops the last two events (292 and 309) |",
+    "| 0x0030, 0x0001, 0x0010 | baseline |",
+    "",
+    "So the word has a bit structure: the 0x4000 bit moves the last hit, and the 0x0100 bit",
+    "removes the last two. The other bits tried do nothing.",
+    "",
     "## 3. What this does not give",
     "",
     "- **The meaning of the word.** Not read.",
-    "- **Which bits matter on row 0.** Only three values were tried.",
+    "- **The meaning of the bits.** Not read.",
 ]
 
 

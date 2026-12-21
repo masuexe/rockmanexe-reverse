@@ -2,7 +2,7 @@
 
 This page answers the eight round-3 deliverables. The detail for each point is in
 the linked note. Counts are current at round 178: 198 notes, 204 check scripts,
-941 assertions.
+942 assertions.
 
 ## D1. A repeatable route into the battle
 
