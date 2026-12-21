@@ -5,14 +5,14 @@ from pathlib import Path
 
 # HP -> band, from a hashed sweep
 R12 = {40: "base", 39: "b1", 24: "b1", 23: "b2", 5: "b2", 4: "b3", 1: "b3", 0: "b4"}
-R14 = {70: "base", 69: "base", 35: "b1", 1: "b2", 0: "b3"}
+R14 = {70: "base", 69: "base", 52: "base", 44: "base", 40: "base", 36: "b1", 35: "b1", 32: "b1", 24: "b2", 20: "b2", 17: "b2", 12: "b2", 8: "b3", 4: "b3", 2: "b3", 1: "b3", 0: "b4"}
 
 
 def check():
     said = []
     assert R12[40] == "base" and R12[39] == R12[24] == "b1" and R12[23] == R12[5] == "b2" and R12[4] == R12[1] == "b3" and R12[0] == "b4"
     said.append("Row 12 HP 40 is the base and lower values give several different bands.")
-    assert R14[70] == R14[69] == "base" and R14[35] == "b1" and R14[1] == "b2" and R14[0] == "b3"
+    assert R14[70] == R14[40] == "base" and R14[36] == R14[32] == "b1" and R14[24] == R14[12] == "b2" and R14[8] == R14[1] == "b3" and R14[0] == "b4"
     said.append("Row 14 HP 69 still matches the base and 35, 1 and 0 give three bands.")
     said.append("So all three state rows have HP bands, with different edges per row.")
     return said
@@ -32,10 +32,11 @@ CHUNKS = [
     "| 12 | 5-23 | b2 |",
     "| 12 | 1-4 | b3 |",
     "| 12 | 0 | b4 |",
-    "| 14 | 70, 69 | base |",
-    "| 14 | 35 | b1 |",
-    "| 14 | 1 | b2 |",
-    "| 14 | 0 | b3 |",
+    "| 14 | 40-70 | base |",
+    "| 14 | 32-36 | b1 |",
+    "| 14 | 12-24 | b2 |",
+    "| 14 | 1-8 | b3 |",
+    "| 14 | 0 | b4 |",
     "",
     "## 2. What this shows",
     "",
