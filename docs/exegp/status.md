@@ -3,6 +3,9 @@
 This page records what each milestone has, and what it still lacks. It is a map, not a
 claim of completeness.
 
+Round 3 has its own pages: [ROUND3-ACCEPTANCE.md](ROUND3-ACCEPTANCE.md) (the eight
+deliverables) and [ROUND3-PROGRESS.md](ROUND3-PROGRESS.md) (mechanisms and evidence).
+
 ## M2.0 Dynamic validation
 
 Done: [notes/battle-flow.md](notes/battle-flow.md) records the screens on the save ->
