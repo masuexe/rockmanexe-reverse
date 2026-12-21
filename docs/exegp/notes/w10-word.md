@@ -19,6 +19,18 @@ Row 13 is set to HP 0. Then one more field is cleared and the list is compared.
 - The AP, the SP and the w6 word do not explain it.
 - So this word carries information that survives the HP check.
 
+## 2b. The word bits on the live row
+
+Row 13 holds 0x7305 at +0x0A. Two halves were tried.
+
+| w10 written | Effect |
+|---|---|
+| 0x7305 (base) | baseline, 17 events |
+| 0x7300 | 17 events, all later presses shift early |
+| 0x0005 | 16 events, the same list as 0x0000 |
+
+So the high byte sets the timing and the low bits drop one event.
+
 ## 3. What this does not give
 
 - **The meaning of the word.** Not read.
