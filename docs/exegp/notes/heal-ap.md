@@ -8,6 +8,12 @@ notes/heal-fixed.md reported a fixed heal of 50. That test patched the ROM recor
 chips 117 to 119, and the fight does not read the ROM record (notes/ram-chip-table.md).
 Writing the same field in the live RAM row 13 does move the heal.
 
+## 1b. Which side heals
+
+The heal is a right-side event: the press 60 gain of +50 shows in the right HP word
+(0x0200B8C2). A left-side read shows no gain, which once made the test look empty
+(notes/heal-recheck.md).
+
 ## 2. The numbers
 
 | Row 13 AP | Heal at press 60 |
