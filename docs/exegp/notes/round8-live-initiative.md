@@ -76,6 +76,11 @@ or act in a separate phase is unknown.
 
 ## 5. Continuous pair prediction
 
+Freeze order. The predictor wrote every scenario prediction to a JSON file
+before any blind run. The blind runs then executed the two legal builds, the
+legal 1/7 swap, C1, C2 and the held-out state batch. The committed sample stores
+the frozen predictions and the later observations in separate fields.
+
 From the pre-selection word, the 8 selection draws, opening records and the draw
 model above, the predictor computes for each pair: pre-action live word, eligible
 records, first actor and the action draw counts. On the baseline and seven frozen
