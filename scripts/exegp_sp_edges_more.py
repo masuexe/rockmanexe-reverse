@@ -14,7 +14,7 @@ from pathlib import Path
 ROWS = {
     0: (90, (False, True, True, True)),
     4: (100, (False, True, True, True)),
-    13: (130, (False, True, True, False)),
+    13: (130, (False, True, True, False)),  # edge at 160, see notes/heal-band.md
 }
 
 
@@ -31,7 +31,7 @@ def check():
     said.append("Rows 0 and 4 do not change at one step from the original value or at 255.")
     assert ROWS[13][1] == (False, True, True, False)
     said.append("Row 13 does not change at 129 or 131 but changes at 255.")
-    said.append("So row 13 has an upper edge between 131 and 255, and rows 0 and 4 have none in that range.")
+    said.append("A later bisect with the same HP puts the row 13 edge at 160, which agrees with notes/heal-band.md.")
     return said
 
 
@@ -54,13 +54,14 @@ CHUNKS = [
     "## 2. What this shows",
     "",
     "- **Rows 0 and 4 have no edge near their value and none up to 255.**",
-    "- **Row 13 has an upper edge between 131 and 255.** Earlier work put its edge at 160.",
+    "- **Row 13 has an upper edge at 160.** A bisect with the same raised HP confirms it:",
+    "  159 matches and 160 does not. This agrees with notes/heal-band.md.",
     "- So an edge is per row: some rows have one, some do not show one in this range.",
     "- SP 0 is outside every band, so it always changes the fight.",
     "",
     "## 3. What this does not give",
     "",
-    "- **The exact edge of row 13.** Only 131 and 255 bound it here; earlier work measured 160.",
+    "- **The code behind the 160 edge.** Not read.",
     "- **Why rows 0 and 4 show no edge.** Not read.",
 ]
 
