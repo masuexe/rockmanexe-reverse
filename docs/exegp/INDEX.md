@@ -361,6 +361,7 @@ Target ROM:
      AP
    - [notes/navi-ap.md](notes/navi-ap.md) — Round 3: the navi chip 200 AP drives the press 230 hit
    - [notes/navi-sp-band.md](notes/navi-sp-band.md) — Round 3: the navi SP selects a band too
+   - [notes/navi-hp-band.md](notes/navi-hp-band.md) — Round 3: the navi HP field selects timing bands
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -553,6 +554,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_inert_high_ap.py` for notes/inert-high-ap.md,
 `python3 scripts/exegp_navi_ap.py` for notes/navi-ap.md,
 `python3 scripts/exegp_navi_sp_band.py` for notes/navi-sp-band.md,
+`python3 scripts/exegp_navi_hp_band.py` for notes/navi-hp-band.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
