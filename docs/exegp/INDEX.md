@@ -320,6 +320,7 @@ Target ROM:
    - [notes/heal-recheck.md](notes/heal-recheck.md) — Round 3: the heal tracks the written AP (recheck after
      the reload work)
    - [notes/ap-vs-sp-edge.md](notes/ap-vs-sp-edge.md) — Round 3: the SP edge does not move with the row AP
+   - [notes/heal-once.md](notes/heal-once.md) — Round 3: the heal fires once per fight
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -486,6 +487,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_method.py` for notes/method.md,
 `python3 scripts/exegp_heal_recheck.py` for notes/heal-recheck.md,
 `python3 scripts/exegp_ap_vs_sp_edge.py` for notes/ap-vs-sp-edge.md,
+`python3 scripts/exegp_heal_once.py` for notes/heal-once.md,
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
