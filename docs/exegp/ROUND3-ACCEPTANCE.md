@@ -50,6 +50,8 @@ the linked note. Counts are current at round 83: 146 notes, 152 check scripts,
 - The cap is the HP before the hit, not a per-chip constant (hp-bound,
   hp-bound-lowered); no stored cap exists (cap-computed).
 - The heal is the AP of the heal chip, with no floor, capped by the HP ceiling
+  (heal-ap, heal-raw); the heal chip name carries the AP (heal-names); a larger AP
+  stops at the ceiling, so AP 200, 500 and 1000 all give the room left (heal-ceiling).
   (heal-ap, heal-raw); the heal chip name carries the AP (heal-names).
 - The three-hit settles in one frame (multihit), and the HP bound caps the whole hit:
   with 15 HP left the chip deals 15, not one 20 hit (multihit-hp-bound).
