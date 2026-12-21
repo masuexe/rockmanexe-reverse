@@ -109,6 +109,8 @@ CHUNKS = [
     "## 3. What this shows",
     "",
     "- **Five damage rows, three state rows, seven inert rows, one non-chip word.**",
+    "- The five field sweeps are on one page: notes/field-response-map.md. The state rows",
+    "  11, 12 and 14 respond to all of HP, AP, SP and w6.",
     "- The table is a work area, not a chip list: only four of its rows own an amount.",
     "- The damage rows are spread over the three turns (0 and 2 in turn 3, 1 in turn 2,",
     "  13 in turn 1, 4 in turn 1), so the fight uses a different row each turn.",
