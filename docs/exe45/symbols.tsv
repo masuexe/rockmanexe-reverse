@@ -284,6 +284,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08021246	BR4J	fn	TacticsDistanceRight	r5=record	verified	docs/exe45/notes/tactics-menu.md	Decrements distance [r5+0x11] 5..1 wrapping 1->5 (closer) and plays SFX 0x7D
 0x080212C8	BR4J	fn	GetOperatorTacticsText	Thumb	verified	docs/exe45/notes/tactics-menu.md	Resolve the question for the active navi and prompt index.
 0x08021464	BR4J	fn	ReturnFromTacticsCard	r5=menu	verified	docs/exe45/notes/tactics-menu.md	Restore the parent and clear its substate.
+0x08021628	BR4J	fn	DrawTacticsChipDescription	r0=chip_id	verified	docs/exe45/notes/tactics-menu.md	Renders chip description (9x3 glyphs) using gChipDescriptionArchives[id>=0x100] and gTacticsCardDescriptionFont
+0x0802165C	BR4J	table	gChipDescriptionArchives	2 ptrs	verified	docs/exe45/rom-map.md	Pointer pair to chip description text archives: 0x0876937C (0x000..0xFF) and 0x0876BC60 (0x100+)
 0x08021840	BR4J	table	gTacticsQuestionMap	5x4 tilemap	verified	docs/exe45/notes/tactics-menu.md	Map the ten question glyphs in palette A, each with its top tile followed by its bottom tile.
 0x08021BC4	BR4J	table	gProgramAdvanceList1	37 x ptr	verified	docs/exe45/rom-map.md	EXE4's recipe list, unchanged: 8 sequences and 29 code runs
 0x08021DB0	BR4J	table	gProgramAdvanceList2	34 x ptr	verified	docs/exe45/rom-map.md	EXE4.5's recipe list: 34 sequences reaching all 30 Program Advance chips
@@ -597,5 +599,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0872035C	BR4J	table	gOperationGaugePalettes	3 x 16 colors	verified	docs/exe45/notes/operation-gauge.md	Yellow, blue and red fill palettes for levels 1 to 3
 0x08765190	BR4J	table	gChipNameArchive0	u16[0x100]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x000..0xFF; a string is one byte a glyph and ends at 0xE5
 0x08765B18	BR4J	table	gChipNameArchive1	u16[0x89]	verified	docs/exe45/rom-map.md	Offsets to the names of chip ids 0x100 on; empty strings for 0x137, 0x138 and the souls' records
+0x0876937C	BR4J	data	gChipDescArchiveLo	u16 offsets + strings	verified	docs/exe45/rom-map.md	Chip description text archive for chip IDs 0x000..0xFF (referenced at 0x0802165C, 0x080D2B58, 0x080D4D0C)
+0x0876BC60	BR4J	data	gChipDescArchiveHi	u16 offsets + strings	verified	docs/exe45/rom-map.md	Chip description text archive for chip IDs 0x100+ (referenced at 0x08021660, 0x080D2B5C, 0x080D4D10, 0x080D50D8)
 0x0876E940	BR4J	data	gTacticsWaitTiles	0x280 bytes	verified	docs/exe45/notes/opening-banners.md	Twenty 4bpp tiles for サクセンヘンコウ中…
 0x08778A7A	BR4J	table	gNaviNames	23 strings	verified	docs/exe45/navis.md	The navis' names, one byte a glyph and ended by 0xE5: ids 0 to 22; 13 and 14 are XXXX
