@@ -17,6 +17,7 @@ points that remain open. It does not repeat the detail of the linked notes.
 | [ROUND2-ACCEPTANCE.md](ROUND2-ACCEPTANCE.md) | the round-2 acceptance summary |
 | [ROUND3-PROGRESS.md](ROUND3-PROGRESS.md) | the round-3 progress summary |
 | [ROUND3-ACCEPTANCE.md](ROUND3-ACCEPTANCE.md) | the round-3 acceptance summary (the eight deliverables) |
+| [ROUND3-FINAL-REPORT.md](ROUND3-FINAL-REPORT.md) | the round-3 final report |
 
 ## 2. Milestone deliverables
 
@@ -82,12 +83,12 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the check scripts reported 990 assertions in all.
+the check scripts reported 992 assertions in all.
 ## 5. Size
 
 | Item | Count |
 |---|---|
 | Top level pages | 10 |
 | Notes | 209 |
-| Check scripts | 215 |
+| Check scripts | 216 |
 | Symbol rows | 322 |
