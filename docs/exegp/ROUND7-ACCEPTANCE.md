@@ -1,5 +1,7 @@
 # EXEGP (A89J): round-7 acceptance summary
 
+> **Correction.** The [live initiative experiments](notes/round7-live-initiative.md) supersede the 0x4000 priority and draw-7 tie hypotheses below. The original report documents the R7 fixtures.
+
 ## Core question
 
 Given the selected records, the current state and SP, the next actor and record

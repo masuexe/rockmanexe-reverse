@@ -423,8 +423,10 @@ Target ROM:
      non-increasing in SP; ties unresolved; charge shot position differs
    - [notes/round6-blind-selection.md](notes/round6-blind-selection.md) — Round 6: selection-rule
      blind check on the R4-S02 deck: predicted 1-3-6, observed 1-3-6 (1/1)
-   - [notes/round7-sp-scheduler.md](notes/round7-sp-scheduler.md) — Round 7: the pair-based SP
-     scheduler, the w6 0x4000 priority bit and the draw-7 tie rule
+   - [notes/round7-live-initiative.md](notes/round7-live-initiative.md) — corrected element priority
+     and live tie sampling with independent counterexamples
+   - [notes/round7-sp-scheduler.md](notes/round7-sp-scheduler.md) — historical R7 pairing model
+     and superseded priority and tie hypotheses
    - [notes/round7-sp-bands.md](notes/round7-sp-bands.md) — Round 7: the chip 52 SP boundary moves
      with opponent record 14 SP; no fixed speed tiers
    - [notes/round7-blind.md](notes/round7-blind.md) — Round 7: held-out legal slot swaps R7-BL01
