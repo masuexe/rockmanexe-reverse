@@ -196,6 +196,7 @@ Target ROM:
      record changes nothing (negative)
    - [notes/cap-computed.md](notes/cap-computed.md) — Round 3: no stored cap found; it is most likely
      computed in the handler (negative)
+   - [notes/no-miss.md](notes/no-miss.md) — Round 3: five battle variants and no miss event (P2 blocker)
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
@@ -293,6 +294,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_effect_records.py` for notes/effect-record-index.md,
 `python3 scripts/exegp_effect_unused.py` for notes/effect-record-unused.md,
 `python3 scripts/exegp_cap_computed.py` for notes/cap-computed.md,
+`python3 scripts/exegp_no_miss.py` for notes/no-miss.md,
 `python3 scripts/exegp_battle_sfx.py` for notes/battle-sfx.md,
 `python3 scripts/exegp_battlestage.py` for notes/battle-stage.md,
 `python3 scripts/exegp_damage.py` for notes/damage-and-status.md,
