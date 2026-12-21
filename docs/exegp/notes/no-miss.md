@@ -23,6 +23,11 @@ lever to build five variants.
 - A hit-rate experiment needs a fight where an attack can fail. This deck and
   this opponent do not give one.
 
+## 2b. A second line of evidence
+
+Twelve repeats of one fight give the same value every time, with no miss and no
+variation (notes/no-miss-repeat.md). So the result is not an artefact of too few runs.
+
 ## 3. Why this matters for P2
 
 Without a miss, the hit-rate letter and any evasion rule stay untestable by
