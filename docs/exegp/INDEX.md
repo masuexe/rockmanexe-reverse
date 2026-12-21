@@ -19,6 +19,7 @@ Target ROM:
    - **Round-3 progress summary (mechanisms and evidence)**: [ROUND3-PROGRESS.md](ROUND3-PROGRESS.md)
    - **Round-3 acceptance summary (the eight deliverables)**: [ROUND3-ACCEPTANCE.md](ROUND3-ACCEPTANCE.md)
    - **Round-3 final report**: [ROUND3-FINAL-REPORT.md](ROUND3-FINAL-REPORT.md)
+   - **Round-4 acceptance summary**: [ROUND4-ACCEPTANCE.md](ROUND4-ACCEPTANCE.md)
 5. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
@@ -598,6 +599,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_round3.py` for ROUND3-PROGRESS.md,
 `python3 scripts/exegp_round3_acceptance.py` for ROUND3-ACCEPTANCE.md,
 `python3 scripts/exegp_round3_final_report.py` for ROUND3-FINAL-REPORT.md,
+`python3 scripts/exegp_round4_acceptance.py` for ROUND4-ACCEPTANCE.md,
 `python3 scripts/exegp_natural_entry.py` for notes/natural-entry.md,
 `python3 scripts/exegp_record_table_alignment.py` for notes/record-table-alignment.md,
 `python3 scripts/exegp_turn1_actions.py` for notes/turn1-actions.md,
