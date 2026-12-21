@@ -395,6 +395,8 @@ Target ROM:
      hypothesis from a public description (three columns 2/3/4, one path per turn)
    - [notes/round4-blind.md](notes/round4-blind.md) — Round 4: one held-out deck (slot 2/4 swap)
      prediction 17/17, first divergence none
+   - [notes/round5-slot-selection-probe.md](notes/round5-slot-selection-probe.md) — Round 5:
+     turn-1 selection is by slot position (1, 3, 6), not chip; pre-battle wait no effect
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
