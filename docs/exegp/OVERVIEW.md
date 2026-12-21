@@ -15,6 +15,7 @@ points that remain open. It does not repeat the detail of the linked notes.
 | [extract-map.md](extract-map.md) | the asset tables for an extractor |
 | [symbols.tsv](symbols.tsv) | the symbol register |
 | [ROUND2-ACCEPTANCE.md](ROUND2-ACCEPTANCE.md) | the round-2 acceptance summary |
+| [ROUND3-PROGRESS.md](ROUND3-PROGRESS.md) | the round-3 progress summary |
 
 ## 2. Milestone deliverables
 
@@ -80,12 +81,12 @@ that did not succeed, so the same search is not repeated.
 
 `python3 scripts/verify_kb.py` checks this page and every link and symbol row.
 Each note named here has a script that asserts its numbers with `--check`. On the last run
-the check scripts reported 513 assertions in all.
+the check scripts reported 517 assertions in all.
 ## 5. Size
 
 | Item | Count |
 |---|---|
-| Top level pages | 9 |
+| Top level pages | 10 |
 | Notes | 103 |
-| Check scripts | 107 |
+| Check scripts | 108 |
 | Symbol rows | 322 |
