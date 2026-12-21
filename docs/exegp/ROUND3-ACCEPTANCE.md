@@ -39,6 +39,8 @@ the linked note. Counts are current: 209 notes, 216 check scripts,
   still hits (navi-hp-band). Only the AP and SP match the chip row shape.
 - A row that fires the last hit can hide an SP effect behind the HP bound; row 2
   needed the raised HP to show it (row2-sp).
+- The state rows 11, 12 and 14 have SP bands too: 11 and 12 at 180, 14 at 160
+  (state-row-sp-band, state-row-sp-band-2).
 
 ## D3. Hit and evasion
 
