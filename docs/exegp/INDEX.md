@@ -399,6 +399,8 @@ Target ROM:
      turn-1 selection is by slot position (1, 3, 6), not chip; pre-battle wait no effect
    - [notes/round5-selected-record-lists.md](notes/round5-selected-record-lists.md) — Round 5:
      the selected-record pointer lists at 0x0200B96C (3) and 0x0200B984 (4) and their turn changes
+   - [notes/round5-determinism-control.md](notes/round5-determinism-control.md) — Round 5: the
+     determinism control groups (repeat, wait, L press, deck slot change) and 0x02004828
    - [notes/battle-sfx.md](notes/battle-sfx.md) — The battle SFX sound-id search: a negative scan
    - [notes/battle-stage.md](notes/battle-stage.md) — The battle stage record at `0x0200B810`: 12 literals,
      a 5 entry state table at `0x082A8394`, and the fields beside them
