@@ -108,6 +108,8 @@ CHUNKS = [
     "- The damage rows are spread over the three turns, so the fight uses a different",
     "  row each turn. Two chips (52 and 68) have two live records each: their ROM record",
     "  and a RAM row own different events (two-records, dual-record-scope).",
+    "- A row carries three separate fields: HP is a survival value with its edge at 10 to",
+    "  11, AP sets the amount, and SP sets the timing (row-hp-field, ap-vs-sp-edge).",
     "- The rows stop at index 20: index 20 is a state row, and a pointer table starts at",
     "  index 24, so a write there breaks a pointer and the fight ends early (table-end).",
     "- A RAM write lasts only where the row keeps it: rows 1, 4 and 13 reload from the",
