@@ -12,6 +12,11 @@ def digest(v):
     return hashlib.sha256(json.dumps(v, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+def check_mirror(doc):
+    import exegp_round14_mirror as M
+    return M.check()
+
+
 def check(doc):
     s = doc['slot_in']
     d = s['first_divergence']
@@ -111,6 +116,7 @@ def check(doc):
         g = o3[c['word']]
         if [g['b2'], g['b3'], int(g['after'], 16)] != [c['b2'], c['b3'], c['v2'] if c['entry'] else c['v1']]:
             raise ValueError('blind3')
+    check_mirror(doc)
     return len(s['outcome_by_word']), len(m['events']), len(doc['blind'])
 
 
