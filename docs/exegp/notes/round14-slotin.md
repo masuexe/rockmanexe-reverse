@@ -119,6 +119,14 @@ Key hold: at frame 3040 holding L for 1, 2, 3, 5 or 10 frames all give the
 same 3355 03000501 and player gauge -> 0.  Duration did not change
 this result in that range.  One frame is enough.
 
+### 3c. Suppression trial at 9740
+
+Load the mirror snapshot at 9740 (just before the 9741 success entry), set the
+opponent gauge 0x0200B99B to 0, and resume to 12650.  No 05xx or 04xx stage
+appears.  The 9741 entry is removed and the rest of the schedule changes.  This
+confirms the gauge gate at this point but does not explain the 12004
+counterexample; no general trigger predicate was found.
+
 ## 4. Slot-In success state chain
 
 Baseline turn 2, after the normal 9555 action: 10242 03000504, 10243

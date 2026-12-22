@@ -1781,6 +1781,12 @@
    "observed": "no 05xx stage; next event 12660 KO 04000301",
    "predicted_entry": true,
    "word_after": 5693
+  },
+  "trigger_suppression_probe": {
+   "note": "suppressing the 9741 success entry removes all later slot states; not a natural counterexample",
+   "observed": "no 05xx or 04xx stage through 12650",
+   "set_frame": 9740,
+   "set_opponent_gauge": 0
   }
  },
  "sub3_table_blind": {
