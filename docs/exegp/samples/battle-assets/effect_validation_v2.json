@@ -1,0 +1,68 @@
+{
+ "schema": "exegp-battle-assets-effect-validation-v2",
+ "status": "verified",
+ "effects": [
+  {
+   "name": "Shotgun hit (chip 4)",
+   "frame": 5925,
+   "descriptor": "0x083C7CE0",
+   "tile_source": "0x083C7F50",
+   "palette": "ROM 0x083C7D30 (bank 2)",
+   "oam_entries": 5,
+   "opaque": 114,
+   "matched": 114,
+   "mismatched": 0
+  },
+  {
+   "name": "Triple Needle (chip 52)",
+   "frame": 7065,
+   "descriptor": "0x083DDA84",
+   "tile_source": "0x083DDA98",
+   "palette": "block+12 / ROM bank 2",
+   "oam_entries": 6,
+   "opaque": 399,
+   "matched": 399,
+   "mismatched": 0
+  },
+  {
+   "name": "Charge Shot (navi attack)",
+   "frame": 8703,
+   "descriptor": "0x083FB7A4",
+   "tile_source": "0x083FCD84",
+   "palette": "ROM 0x083C7D30 (bank 2)",
+   "oam_entries": 5,
+   "opaque": 350,
+   "matched": 344,
+   "mismatched": 6,
+   "mismatch_pixels": [
+    [
+     48,
+     90
+    ],
+    [
+     56,
+     90
+    ],
+    [
+     56,
+     91
+    ],
+    [
+     56,
+     92
+    ],
+    [
+     74,
+     88
+    ],
+    [
+     81,
+     88
+    ]
+   ],
+   "mismatch_cause": "both covering OAM entries set the mosaic bit; no mosaic size reduced the difference; attributed to another layer at those points"
+  }
+ ],
+ "first_unexplained_difference": "6 pixels in the Charge Shot effect frame (8703)",
+ "note": "Only the effect OAM entries are compared here; the navi entries are excluded from the counts."
+}

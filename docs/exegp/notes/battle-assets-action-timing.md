@@ -95,3 +95,27 @@ matches the independent frame-5925 capture 114 of 114 (0 mismatched).
 The OAM record list itself is still taken from the captured frame (its
 static table was not found). The palette-bank base is a convention: the
 captured screen uses bank 2 for four parts and bank 6 for one part.
+
+## 6. Validated Triple Needle effect (frame 7065)
+
+The frame-7065 Triple Needle effect is descriptor 0x083DDA84: tile_offset
+0x14, tile_bytes 0x9A0, copy_flags word 0x00210160 (chunk 0x160), palette
+offset 0x9A8, palette_bytes 0x100. The six extra OAM entries 0..5 use tiles
+0x180/0x1A0/0x1C0/0x100/0x104. A decode from that record and the OAM entries
+paints 399 opaque pixels and matches the independent frame-7065 capture 399 of
+399 (0 mismatched). The palette block first palette is at block+12 and matches
+OBJ palette bank 2.
+
+## 7. Charge Shot effect (frame 8703), partly validated
+
+The frame-8703 Charge Shot effect is descriptor 0x083FB7A4 in the cluster at
+0x083FB740 (21 records): tile_offset 0x15E0, tile_bytes 0x600, chunk 0x600,
+palette offset 0x1BD4, palette_bytes 0x20. Its tile bank matches VRAM exactly.
+The five extra OAM entries 0..4 are decoded with palette bank 2 (ROM
+0x083C7D30). The effect layer alone gives 350 opaque pixels with 344 matched
+and 6 mismatched. All six differences are inside OAM entries 1 and 2 at
+(48,90), (56,90), (56,91), (56,92), (74,88) and (81,88). Those two entries
+have the OAM mosaic bit (a0 bit 12) set, and no mosaic size tried (1..5 in
+both axes) reduced the mismatch. The likely cause is a pixel written by
+another layer at those six points, not the effect art. This is the first
+unexplained difference and it is bounded to 6 pixels.
