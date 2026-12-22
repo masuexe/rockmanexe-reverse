@@ -95,9 +95,8 @@ six selected program HP set to zero at 2419 does not end the battle in
 `scripts/exegp_round14_mirror.py` predict the 200/200 mirror route from the
 frame-2419 install through the KO: all 19 actions match (actor, draws, word,
 HP), KO word E32D. The inserted record 22 is an input. A frozen seed 0x1B7D
-blind matched 16/16 actions; seed 0x6A51: action 5 (tail tie) and action 12 (sub3=1 ends the turn)
-were fixed, then the route stops at chip 36 because ids 36-38 are outside
-the verified neutral table.
+blind matched 16/16 actions; seed 0x6A51: after the tail tie, sub3=1 and chip 36-38 rules (incl. id 36
+damage = AP x turn) the predicted 15 actions match the observed 15.
 
 ## 5. Blind tests and checks
 
