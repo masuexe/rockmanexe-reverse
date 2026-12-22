@@ -434,6 +434,8 @@ Target ROM:
      and R7-BL02, predictions, hit counts and first divergences
    - [notes/round7-samples.md](notes/round7-samples.md) — Round 7: the exegp-round7-sample-v1 file
      samples/round7/samples.json and the offline checker
+   - [notes/round8-chip68-side.md](notes/round8-chip68-side.md) — R8 follow-up on opponent
+     chip 68, variable draws and continuous tie checks
    - [notes/round8-live-initiative.md](notes/round8-live-initiative.md) — Round 8: element priority,
      live-word tie, action draw model, navi records -1 and 11, continuous pair prediction
    - [notes/round8-traces.md](notes/round8-traces.md) — Round 8: per-frame action tables, generator

@@ -1,5 +1,7 @@
 # EXEGP (A89J): round-8 acceptance summary
 
+> **Follow-up.** [Two-sided draw tests](notes/round8-chip68-side.md) found an extra draw for opponent chip 68. Chips 30 and 31 have variable counts. Keep the fixed table below scoped to its recorded scenarios.
+
 ## Answers
 
 1. **Predict pair 2 and pair 3 pre-action random state, effective records and
