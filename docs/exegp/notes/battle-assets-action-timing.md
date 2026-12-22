@@ -64,3 +64,16 @@ state write. Do not treat the earlier negative PC observation as evidence.
   including text code; they are not resolved by id).
 - The writer of the HP change and all damage effect parameters.
 - The chip effect sprites; no new effect resource was decoded this round.
+
+## 4. Candidate effect descriptor lead (not validated)
+
+At frame 5925 the visible OAM rises from 10 to 12 entries and uses palette
+banks 2, 6 and 14. Those extra entries are effect sprites, not navi frames.
+A 20-byte record cluster with the same field shape starts at 0x083C7CA4 and
+has four records through 0x083C7CE0. For example record 0x083C7CE0 has
+tile_offset 0x270, tile_bytes 0xC0, copy_flags word 0x00210040, palette offset
+0x324 and palette_bytes 0x20. Record + 0x270 = 0x083C7F50, which is the
+ROM source of the tile at tile index 0x100 in the frame-5925 OAM.
+The palette size is 0x20 instead of the navi record's 0x100/0x140. This is a
+candidate lead for the Shotgun hit effect. The OAM part list that accompanies
+these records was not decoded and no pixel validation is claimed.

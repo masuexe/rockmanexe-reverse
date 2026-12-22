@@ -1,0 +1,19 @@
+{
+ "schema": "exegp-battle-assets-effect-candidate-v1",
+ "status": "unverified",
+ "frame": 5925,
+ "record_cluster": [
+  "0x083C7CA4",
+  "0x083C7CA8"
+ ],
+ "record_example": "0x083C7CE0",
+ "fields": [
+  624,
+  192,
+  2162752,
+  804,
+  32
+ ],
+ "tile_source": "0x083C7F50",
+ "note": "same 20-byte field shape as navi descriptor; palette block size 0x20; needs OAM part list"
+}
