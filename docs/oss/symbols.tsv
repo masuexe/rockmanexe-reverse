@@ -137,6 +137,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206EE86	B6XJ	fn	ClearSelfBarrierAura	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Clears active Barrier/Aura obj[+0x63] and spawns BblWrap pop FX
 0x0206EEC6	B6XJ	fn	DespawnNaviFieldSummon	(u8 side)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Despawns per-side field summon at NaviData+0x50 with [obj+5]=1, [obj+0]|=4
 0x0206F032	B6XJ	fn	ClearNaviChipQueueAndHud	(u8 side)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Clears NaviData+0x20/+0x07/+0x60..+0x69 chip/PA queues and hides chip/PA banners
+0x0206F086	B6XJ	fn	Act00_InvisTick	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Ticks navi[+0x0D] Invis/Dropdown/Popup, hides opponent sprite (obj[+0x00]&=~2 at 0x0206F0CC), blinks own sprite every 2nd frame
 0x0206F17C	B6XJ	fn	Act00_SetIronBody	(u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Activates 900f (0x0384) IronBody with (dmg+3)>>2 reduction
 0x0206F1C0	B6XJ	fn	Act00_SetDrain	(u8 side)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Sets the 600-tick Drain timer at navi+0x36, resets the step counter at obj+0x6B and sets obj+0x6C bit 0x02.
 0x0206F226	B6XJ	fn	ClearNaviIronBody	r5=Object*	verified	docs/oss/notes/link-and-display.md	[OV0] Clears IronBody timer (+0x34), obj+0x6C bit 0x40, obj+0x62 hit handler, and restores normal palette 0/4
