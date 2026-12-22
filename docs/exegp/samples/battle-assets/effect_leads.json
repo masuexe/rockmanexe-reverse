@@ -1,0 +1,60 @@
+{
+ "schema": "exegp-battle-assets-effect-leads-v1",
+ "status": "unverified",
+ "items": [
+  {
+   "frame": 7065,
+   "context": "R4-S01 Triple Needle episode, state 03000301, HP 470/410",
+   "visible_oam_count": 15,
+   "extra_entries": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "oam_a0_a1_a2": [
+    [
+     4147,
+     65,
+     9672
+    ],
+    [
+     4131,
+     16457,
+     9634
+    ],
+    [
+     20531,
+     73,
+     9608
+    ],
+    [
+     4154,
+     24649,
+     9634
+    ],
+    [
+     20530,
+     16473,
+     9476
+    ],
+    [
+     20530,
+     16473,
+     9472
+    ]
+   ],
+   "tile_first_rom_matches": [
+    "0x83de3d8",
+    "0x83de1b8",
+    "0x83de118",
+    "0x83de1b8",
+    "0x83ddb18",
+    "0x804e036"
+   ],
+   "note": "extra six OAM entries beyond the 9 navi entries; descriptor cluster not yet found; no pixel validation"
+  }
+ ]
+}
