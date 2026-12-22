@@ -21,20 +21,23 @@ KO.  The script is `scripts/exegp_round14_mirror.py`; the input records are
 - target rules from the main-branch neutral-programs note: ids 1-3 no chip
   target; 4-7 last positive; 16-19 all three; 23-25 and 30-31 use word%3
   with one extra target draw; 8/85 last positive.
-- ids 36-38 (effect words 0x0032/0x0033/0x0034) are not in that table.  A
-  controlled probe at frame 2806 (mirror install, opponent path set to id 19
-  with 300 HP and SP 0, only record 0 acts) measured them:
+- ids 36-38 (effect words 0x0032/0x0033/0x0034) are not in the neutral
+  table.  A controlled probe at frame 2806 (mirror install, opponent path
+  id 19 at 300 HP and SP 0, record 0 acts) measured these rules:
 
   | id | draws | Navi damage | chip target |
   |---:|---:|---:|---|
-  | 36 | 3 | 30 (= AP) | path index 2 only, if it has HP |
-  | 37 | 3 | 10 (= AP) | path index 2 only, if it has HP |
-  | 38 | 4 | 70 (fixed; AP 0, changing AP 0/30/60/90 did not move it) | path index 1 only, if it has HP |
+  | 36 | 3 | AP x turn | path index 2 only, if it has HP |
+  | 37 | 3 | AP | path index 2 only, if it has HP |
+  | 38 | 4 | 70 (fixed; AP 0; AP 0/30/60/90 did not change it) | path index 1 only, if it has HP |
 
-  The index is fixed, not word%3 and not last-positive: with path HP
+  The index is fixed, not word%3 and not last-positive.  With path HP
   (300,0,300) id 36 leaves index 1 alone and hits index 2; with (300,300,0)
-  nothing is hit.  A KO adds the usual extra draw (id 36 at opponent HP 30
-  took 4 draws and set stage 04000301).
+  nothing is hit.  A KO adds the usual extra draw.
+- **id 36 damage is AP x turn.**  Probe at frame 2806 with the turn counter
+  (0x0200B81C) set to 1..6: 30, 60, 90, 120, 180 for AP 30.  Only id 36
+  scales; ids 37, 38 and all other tested ids do not.  This explains the
+  0x6A51 frame 10918 hit: turn 3, 30 x 3 = 90 (HP 70 -> 0).
 - chip 200: 3 + tie draws for either actor (4 when first in a tie, 3
   otherwise); damage 50 and last positive chip target.
 - field 0 turn end: one settlement draw; SP restore for the selection and
@@ -61,16 +64,10 @@ The frozen prediction digest is
 
 - seed 0x1B7D: predicted 16 actions; all 16 matched the emulator, final HP
   200/0 (digest d609e8c9...).
-- seed 0x6A51: first frozen prediction missed at action 2 because chip 36's
-  0x0032 target draw was not modelled.  Next divergences: action 5 (tail pair
-  tie, fixed), action 12 (sub3=1 ends the turn without a record action;
-  fixed), then action 14.  The model now stops at chip 36 because ids 36-38
-  are outside the verified neutral table.  Observed at 10918: 4 draws
-  A087 -> 4FAE; the opponent Navi goes 70 -> 0 (KO); record 4 SP 30 -> 0.
-  The chip target rule for id 36 is not measured.  An earlier
-  round-14 attempt guessed a word%3 target draw for 36-38; that guess was
-  removed because it has no verified support.  This seed is a recorded
-  failure, not a success.
+- seed 0x6A51: after the chip 36-38 rules and the id 36 turn scaling, the
+  predicted 15 actions match the observed 15 (actor, word, HP) and the final
+  HP is 180/0.  Earlier failures during this round: action 5 (tail pair tie),
+  action 12 (sub3=1 ends the turn), and the id 36 damage (AP x turn).
 
 ## Coverage and missing
 

@@ -36,7 +36,7 @@ def defender_path(sp, so, side):
     return [x + 11 for x in so] if side == 0 else [x - 1 for x in sp]
 
 
-def act(recs, sp, so, field, word, actor, side, tied):
+def act(recs, sp, so, field, word, actor, side, tied, turn=1):
     r = recs[str(actor)]
     chip = r['chip']
     before_word = word
@@ -69,6 +69,10 @@ def act(recs, sp, so, field, word, actor, side, tied):
             hit = word % 99 + 1 <= limit
         if hit:
             damage = r['ap']
+            if chip == 36:
+                damage = r['ap'] * turn
+            elif chip == 38:
+                damage = 70
             navi(recs, 1 - side)['hp'] = max(0, navi(recs, 1 - side)['hp'] - damage)
             if chip in (4, 5, 6, 7, 8, 85):
                 path = defender_path(sp, so, side)
@@ -85,15 +89,19 @@ def act(recs, sp, so, field, word, actor, side, tied):
                 target = defender_path(sp, so, side)[word % 3]
                 if recs[str(target)]['hp'] > 0:
                     recs[str(target)]['hp'] = max(0, recs[str(target)]['hp'] - damage)
+            elif chip in (36, 37):
+                word = nxt(word); draws += 1
+                target = defender_path(sp, so, side)[2]
+                if recs[str(target)]['hp'] > 0:
+                    recs[str(target)]['hp'] = max(0, recs[str(target)]['hp'] - damage)
+            elif chip == 38:
+                word = nxt(word); draws += 2
+                target = defender_path(sp, so, side)[1]
+                if recs[str(target)]['hp'] > 0:
+                    recs[str(target)]['hp'] = max(0, recs[str(target)]['hp'] - damage)
             elif chip in (1, 2, 3):
                 pass
             else:
-                # Not modelled for target selection; the route check only uses
-                # the chips that occur in the committed sample.
-                # 0x0032/0x0033/0x0034 (ids 36-38) are not in the verified
-                # neutral-programs table.  The 0x6A51 seed shows id 36 at
-                # 10918: 4 draws, 70 damage to the Navi, no chip HP change.
-                # Do not guess; stop the route here.
                 raise ValueError('unmodelled chip ' + str(chip))
         else:
             damage = 0
@@ -156,7 +164,7 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                                                     recs[str(pr)]['sp'], recs[str(oo)]['sp'], live)
                         side = 0 if res == 'player' else 1
                     actor = pr if side == 0 else oo
-                    ev = act(recs, sp, so, field, live, actor, side, tied)
+                    ev = act(recs, sp, so, field, live, actor, side, tied, turn=turn)
                     events.append(ev)
                     live = ev['wa']
                     if ev['na'][0] == 0 or ev['na'][1] == 0:
@@ -172,7 +180,7 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                         live = s['v2']
                         if s['sub3'] == 1:
                             raise SlotAbort()
-                        ev = act(recs, sp, so, field, live, slot_record, 1, False)
+                        ev = act(recs, sp, so, field, live, slot_record, 1, False, turn=turn)
                         events.append(ev)
                         live = ev['wa']
                         g_p = min(99, g_p + 5)
@@ -194,7 +202,7 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                 tail = ()
             for actor, side, tied_tail in tail:
                 if recs[str(actor)]['hp'] > 0 and recs[str(actor)]['sp'] > 0:
-                    ev = act(recs, sp, so, field, live, actor, side, tied_tail)
+                    ev = act(recs, sp, so, field, live, actor, side, tied_tail, turn=turn)
                     events.append(ev)
                     live = ev['wa']
                     g_p = min(99, g_p + 5)
@@ -208,7 +216,7 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                         live = s['v2']
                         if s['sub3'] == 1:
                             raise SlotAbort()
-                        ev = act(recs, sp, so, field, live, slot_record, 1, False)
+                        ev = act(recs, sp, so, field, live, slot_record, 1, False, turn=turn)
                         events.append(ev)
                         live = ev['wa']
                         g_p = min(99, g_p + 5)

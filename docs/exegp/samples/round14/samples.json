@@ -1474,8 +1474,8 @@
   {
    "actions": 15,
    "digest": "d609e8c985c9a96df08451424bf1ffe992ab3348c3c1fd88d5aadb0a1f5bce2f",
-   "matched": false,
-   "observed": "progress: action2 chip36 (target draw unknown), action5 tail tie (fixed), action12 sub3=1 (fixed); stops at chip 36 because ids 36-38 are outside the verified table",
+   "matched": true,
+   "observed": "15 actions all matched, final 180/0 (after chip36 turn scaling, tail tie, sub3=1 fixes)",
    "seed": "0x6A51"
   }
  ],
@@ -1625,7 +1625,33 @@
     "target_rule": "all three (main note)"
    }
   ],
-  "setup": "mirror install; record 0 = tested id; opponent path 12/14/18 = id 19 at 300 HP and SP 0 so only record 0 acts"
+  "setup": "mirror install; record 0 = tested id; opponent path 12/14/18 = id 19 at 300 HP and SP 0 so only record 0 acts",
+  "turn_scaling": [
+   {
+    "id": 36,
+    "turn_damage": {
+     "1": 30,
+     "2": 60,
+     "3": 90,
+     "4": 120,
+     "6": 180
+    }
+   },
+   {
+    "id": 37,
+    "turn_damage": {
+     "1": 10,
+     "3": 10
+    }
+   },
+   {
+    "id": 38,
+    "turn_damage": {
+     "1": 70,
+     "3": 70
+    }
+   }
+  ]
  },
  "rom_version": "A89J",
  "sample_id": "R14-S01",
