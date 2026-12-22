@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""A89J round-15 offline checker: opponent automatic Slot-In and R/L gates."""
+import argparse, copy, hashlib, json
+from pathlib import Path
+from exegp_round8_check import adv, nxt
+
+ROOT = Path(__file__).resolve().parent.parent
+SAMPLE = ROOT / 'docs/exegp/samples/round15/samples.json'
+
+
+def digest(v):
+    return hashlib.sha256(json.dumps(v, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def check(doc):
+    ev = doc['events']
+    if digest(ev) != doc['observed_digest']:
+        raise ValueError('event digest')
+    if len(ev) != 30:
+        raise ValueError('event count')
+    by = {e['frame']: e for e in ev}
+    # Blind checkpoints.
+    b = doc['blind_observed']
+    if by[4693]['word_after'] != 0xFAA6 or by[4693]['hp_after'] != [370, 330]:
+        raise ValueError('step5')
+    if by[6580]['word_after'] != 0xDE81:
+        raise ValueError('step9')
+    e23 = by[11363]
+    if e23['word_after'] != 0x175C or e23['hp_after'] != [170, 20] or e23['gauges_after'][:2] != [75, 75]:
+        raise ValueError('step23')
+    if doc['blind_prediction']['step5']['word'] != 0xFAA6:
+        raise ValueError('blind pred')
+    if (b['step5']['word'], b['step5']['hp']) != (by[4693]['word_after'], by[4693]['hp_after']):
+        raise ValueError('blind obs step5')
+    if b['step9']['word'] != by[6580]['word_after']:
+        raise ValueError('blind obs step9')
+    if (b['step23']['word'], b['step23']['hp'], b['step23']['gauges']) != (by[11363]['word_after'], by[11363]['hp_after'], by[11363]['gauges_after'][:2]):
+        raise ValueError('blind obs step23')
+    # Empty opponent R/L: no Slot-In state at or after step 23.
+    if any('05' in e['stage_after'] for e in ev):
+        raise ValueError('unexpected slot stage')
+    # Next action after step 23 is record 11 (chip 200), not a Slot-In action.
+    nxt_e = by[11911]
+    if nxt_e['sp_changes'] != [[11, 30, 0]]:
+        raise ValueError('post-23 actor')
+    if nxt_e['gauges_after'][:2] != [80, 80] or nxt_e['word_after'] != 0xE8B0:
+        raise ValueError('post-23 state')
+    # Trigger arithmetic at step 23 says entry would be allowed; the gate blocks it.
+    s = doc['slot_in_at_step23']
+    if nxt(0x175C) % 100 != s['nxt_mod100'] or s['nxt_mod100'] >= 50:
+        raise ValueError('step23 roll')
+    # Chip 38 draw assertion.
+    c38 = doc['chip38_draw_assertion']
+    if adv(c38['word_before'], c38['draws']) != c38['word_after']:
+        raise ValueError('chip38 draws')
+    if [n for n in range(1, 8) if adv(c38['word_before'], n) == c38['word_after']] != [c38['draws']]:
+        raise ValueError('chip38 unique draws')
+    # R/L enable probe rows.
+    for r in doc['rl_enable_probe']:
+        if r['change'].startswith('player') and r['slot_seen']:
+            raise ValueError('player slot must not enable')
+        if r['change'] == 'none' and r['slot_seen']:
+            raise ValueError('empty must not enable')
+    return len(ev), len(doc['rl_enable_probe'])
+
+
+def tamper(doc):
+    paths = [('events', 0, 'word_after'), ('observed_digest',),
+             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws')]
+    for path in paths:
+        bad = copy.deepcopy(doc); item = bad
+        for k in path[:-1]: item = item[k]
+        if path[-1] == 'observed_digest': item['observed_digest'] = '0' * 64
+        else:
+            v = item[path[-1]]
+            if isinstance(v, list): v[0] += 1
+            else: item[path[-1]] = v ^ 1
+        try: check(bad)
+        except Exception: continue
+        raise AssertionError('tamper accepted ' + str(path))
+    print('Rejected four tampered expectations.')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--tamper-test', action='store_true')
+    a = ap.parse_args()
+    doc = json.loads(SAMPLE.read_text())
+    n, p = check(doc)
+    print('Matched round15 sample: %d events, %d R/L probe rows.' % (n, p))
+    if a.tamper_test: tamper(doc)
