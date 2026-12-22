@@ -296,8 +296,35 @@
     "sp_changes": []
    }
   ],
-  "conclusion": "not a fixed record index; selector not decoded",
-  "snapshot_frame": 10241
+  "conclusion": "record 21 is used in this route and needs SP > 0; not a fixed index and not highest-SP; 184 uses record 22; selector not decoded",
+  "other_candidates": {
+   "only_20_has_sp": "no inserted action",
+   "only_22_has_sp": "no inserted action",
+   "only_23_has_sp": "no inserted action"
+  },
+  "snapshot_frame": 10241,
+  "sp_requirement": [
+   {
+    "entry": "03000504 chain",
+    "inserted_action": null,
+    "record21_sp": 0
+   },
+   {
+    "action_frame": 10421,
+    "record21_sp": 1,
+    "sp_after": 0
+   },
+   {
+    "action_frame": 10421,
+    "record21_sp": 40,
+    "sp_after": 0
+   },
+   {
+    "action_frame": 10421,
+    "record21_sp": 150,
+    "sp_after": 0
+   }
+  ]
  },
  "mirror_route": {
   "events": [

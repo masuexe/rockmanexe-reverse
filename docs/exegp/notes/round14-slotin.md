@@ -193,11 +193,24 @@ Probe from the frame-10241 pre-entry snapshot (baseline, opponent gauge 70):
 | record 19 := chip 16 | 10242 | 10421, record 21 still used |
 | records 19..24 := chips 23..28 | 10242 | 10421, no record SP change and no damage |
 
-So the choice is not a fixed record index.  Record 21 is used in the
-baseline because of its contents.  When every candidate is a different
-chip, the inserted action does nothing.  The selector is not decoded.
-The 184 control uses record 22 (chip 1, SP 150) instead of record 21, so
-the selector also depends on battle state, not only on record contents.
+Follow-up probes on the same snapshot:
+
+| change | result |
+|---|---|
+| record 21 SP = 0 | entry still happens (03000504 chain); no inserted action |
+| record 21 SP = 1 | inserted action at 10421, SP 1 -> 0 |
+| record 21 SP = 40 (control) | inserted action at 10421, SP 40 -> 0 |
+| record 21 SP = 150 | inserted action at 10421, SP 150 -> 0 |
+| only record 20 or 22 or 23 has SP | no inserted action |
+
+So the inserted action always uses **record 21** in this route, and it needs
+record 21 SP > 0.  It is not a highest-SP or next-record choice.  The 184
+control uses record 22 (SP 150, chip 1); record 21 there has SP 40 but is not
+used.  The code that picks 21 in one route and 22 in the other is not decoded.
+The disassembly at 0x08033C58 reads the effect-word nibble of `[stage+0x194]`
+and `[stage+0x196]` and then calls 0x0800EAA8 with a table from
+0x082A8BF4[0..5]; those six tables hold text or record pointers and did not
+change the choice in the probes.
 
 
 ## 7. Open
