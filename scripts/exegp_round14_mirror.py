@@ -15,6 +15,10 @@ from exegp_round9_check import selection
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = ROOT / 'docs/exegp/samples/round14/samples.json'
+class SlotAbort(Exception):
+    pass
+
+
 DEFENSE = [89, 89]
 # 21-byte Slot-In sub3 table at 0x08150EBC, indexed by gauge // 5.
 THRESH = [0, 10, 20, 22, 25, 30, 38, 48, 59, 67, 73, 77, 81, 84, 88, 91, 93, 95, 96, 97, 100]
@@ -131,75 +135,82 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                    'slots_after': [sp[:], so[:]]})
     live = post
     while turn <= max_turns:
-        for i in range(3):
-            pr, oo = sp[i] - 1, so[i] + 11
-            for _ in range(2):
-                pok = recs[str(pr)]['hp'] > 0 and recs[str(pr)]['sp'] > 0
-                ook = recs[str(oo)]['hp'] > 0 and recs[str(oo)]['sp'] > 0
-                if not pok and not ook:
-                    break
-                if pok and not ook:
-                    side, tied = 0, False
-                elif ook and not pok:
-                    side, tied = 1, False
-                else:
-                    res, tied = element_compare(elem(recs[str(pr)]), elem(recs[str(oo)]),
-                                                recs[str(pr)]['sp'], recs[str(oo)]['sp'], live)
-                    side = 0 if res == 'player' else 1
-                actor = pr if side == 0 else oo
-                ev = act(recs, sp, so, field, live, actor, side, tied)
-                events.append(ev)
-                live = ev['wa']
-                if ev['na'][0] == 0 or ev['na'][1] == 0:
-                    return events, recs, live, ('ko', None)
-                g_p = min(99, g_p + 5)
-                g_o = min(99, g_o + 5)
-                s = slot_check(live, g_o)
-                if s is not None:
-                    if slot_record is None:
-                        return events, recs, live, ('slot record unknown', s)
-                    g_o = 0
-                    events.append({'kind': 'slot_entry', 'sub3': s['sub3'], 'wb': live, 'wa': s['v2']})
-                    live = s['v2']
-                    ev = act(recs, sp, so, field, live, slot_record, 1, False)
+        try:
+            for i in range(3):
+                pr, oo = sp[i] - 1, so[i] + 11
+                for _ in range(2):
+                    pok = recs[str(pr)]['hp'] > 0 and recs[str(pr)]['sp'] > 0
+                    ook = recs[str(oo)]['hp'] > 0 and recs[str(oo)]['sp'] > 0
+                    if not pok and not ook:
+                        break
+                    if pok and not ook:
+                        side, tied = 0, False
+                    elif ook and not pok:
+                        side, tied = 1, False
+                    else:
+                        res, tied = element_compare(elem(recs[str(pr)]), elem(recs[str(oo)]),
+                                                    recs[str(pr)]['sp'], recs[str(oo)]['sp'], live)
+                        side = 0 if res == 'player' else 1
+                    actor = pr if side == 0 else oo
+                    ev = act(recs, sp, so, field, live, actor, side, tied)
+                    events.append(ev)
+                    live = ev['wa']
+                    if ev['na'][0] == 0 or ev['na'][1] == 0:
+                        return events, recs, live, ('ko', None)
+                    g_p = min(99, g_p + 5)
+                    g_o = min(99, g_o + 5)
+                    s = slot_check(live, g_o)
+                    if s is not None:
+                        if slot_record is None:
+                            return events, recs, live, ('slot record unknown', s)
+                        g_o = 0
+                        events.append({'kind': 'slot_entry', 'sub3': s['sub3'], 'wb': live, 'wa': s['v2']})
+                        live = s['v2']
+                        if s['sub3'] == 1:
+                            raise SlotAbort()
+                        ev = act(recs, sp, so, field, live, slot_record, 1, False)
+                        events.append(ev)
+                        live = ev['wa']
+                        g_p = min(99, g_p + 5)
+                        g_o = min(99, g_o + 5)
+            # Tail pair: record 11 (opponent) and record -1 (player).  Both SP 30
+            # here, so element_compare returns a tie and adv(word,2)&1 picks first.
+            # The first tail actor takes the tie draw; the second does not.
+            te11 = recs['11']['hp'] > 0 and recs['11']['sp'] > 0
+            tem1 = recs['-1']['hp'] > 0 and recs['-1']['sp'] > 0
+            if te11 and tem1:
+                tres, ttied = element_compare(elem(recs['11']), elem(recs['-1']),
+                                               recs['11']['sp'], recs['-1']['sp'], live)
+                tail = ((11, 1, ttied), (-1, 0, False)) if tres == 'opponent' else ((-1, 0, ttied), (11, 1, False))
+            elif te11:
+                tail = ((11, 1, False),)
+            elif tem1:
+                tail = ((-1, 0, False),)
+            else:
+                tail = ()
+            for actor, side, tied_tail in tail:
+                if recs[str(actor)]['hp'] > 0 and recs[str(actor)]['sp'] > 0:
+                    ev = act(recs, sp, so, field, live, actor, side, tied_tail)
                     events.append(ev)
                     live = ev['wa']
                     g_p = min(99, g_p + 5)
                     g_o = min(99, g_o + 5)
-        # Tail pair: record 11 (opponent) and record -1 (player).  Both SP 30
-        # here, so element_compare returns a tie and adv(word,2)&1 picks first.
-        # The first tail actor takes the tie draw; the second does not.
-        te11 = recs['11']['hp'] > 0 and recs['11']['sp'] > 0
-        tem1 = recs['-1']['hp'] > 0 and recs['-1']['sp'] > 0
-        if te11 and tem1:
-            tres, ttied = element_compare(elem(recs['11']), elem(recs['-1']),
-                                           recs['11']['sp'], recs['-1']['sp'], live)
-            tail = ((11, 1, ttied), (-1, 0, False)) if tres == 'opponent' else ((-1, 0, ttied), (11, 1, False))
-        elif te11:
-            tail = ((11, 1, False),)
-        elif tem1:
-            tail = ((-1, 0, False),)
-        else:
-            tail = ()
-        for actor, side, tied_tail in tail:
-            if recs[str(actor)]['hp'] > 0 and recs[str(actor)]['sp'] > 0:
-                ev = act(recs, sp, so, field, live, actor, side, tied_tail)
-                events.append(ev)
-                live = ev['wa']
-                g_p = min(99, g_p + 5)
-                g_o = min(99, g_o + 5)
-                s = slot_check(live, g_o)
-                if s is not None:
-                    if slot_record is None:
-                        return events, recs, live, ('slot record unknown', s)
-                    g_o = 0
-                    events.append({'kind': 'slot_entry', 'sub3': s['sub3'], 'wb': live, 'wa': s['v2']})
-                    live = s['v2']
-                    ev = act(recs, sp, so, field, live, slot_record, 1, False)
-                    events.append(ev)
-                    live = ev['wa']
-                    g_p = min(99, g_p + 5)
-                    g_o = min(99, g_o + 5)
+                    s = slot_check(live, g_o)
+                    if s is not None:
+                        if slot_record is None:
+                            return events, recs, live, ('slot record unknown', s)
+                        g_o = 0
+                        events.append({'kind': 'slot_entry', 'sub3': s['sub3'], 'wb': live, 'wa': s['v2']})
+                        live = s['v2']
+                        if s['sub3'] == 1:
+                            raise SlotAbort()
+                        ev = act(recs, sp, so, field, live, slot_record, 1, False)
+                        events.append(ev)
+                        live = ev['wa']
+                        g_p = min(99, g_p + 5)
+                        g_o = min(99, g_o + 5)
+        except SlotAbort:
+            pass
         if recs['11']['hp'] == 0:
             return events, recs, live, ('ko', None)
         if field == 0:
