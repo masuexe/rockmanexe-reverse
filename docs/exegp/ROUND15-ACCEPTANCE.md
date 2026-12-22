@@ -19,6 +19,15 @@ At step 23 the v1 rule would allow an entry, but both opponent R/L records
 happen at 11911.  Filling player R does not.  HP 0 or SP 0 still enters but
 produces no inserted action.
 
+## 2b. The entry gate is the record tag
+
+A probe from the step-23 state shows the entry needs a non-zero tag in at
+least one opponent R/L record.  With both tags 0 the entry does not happen,
+even when record 21 has HP 100.  Clearing record 21 tag alone falls back to
+record 22.  HP 0 or SP 0 still enters but runs no inserted action.  The
+choice between two non-empty slots (21 in this route, 22 in the R14 184
+control) is still open.
+
 ## 3. Chip 38 fix
 
 Chip 38 advances the word 3 times (4 draws total).  The mirror predictor now
@@ -27,7 +36,7 @@ matches the probe at frame 2806 (B957 -> E533).
 ## 4. Open
 
 - The R/L record choice rule (21 vs 22).
-- The "non-empty" test for an R/L record.
+- The choice between two non-empty R/L slots (the non-empty test is the tag).
 - The 03000501 recovery comparison.
 - Two new frozen blind openings.
 

@@ -54,6 +54,28 @@ When both opponent R and L are valid, this route uses record 21.  The R14
 rule is therefore still open.  The R/L record number must not be an input to
 a predictor.
 
+### 3a. The "non-empty" test is the record tag
+
+Probe from the step-23 state with both R and L set to valid chips:
+
+| change | Slot-In | used record |
+|---|---|---|
+| none | yes | 21 |
+| record 21 tag := 0 | yes | 22 (L) |
+| record 21 tag := 1 | yes | 21 |
+| both tags := 0 | no | - |
+| both tags 0 but record 21 HP 100 | no | - |
+| record 21 HP := 0 | yes | none (no inserted action) |
+| record 21 SP := 0 | yes | none (no inserted action) |
+| record 21 w6 := 0 or AP := 0 | yes | 21 |
+
+So the entry gate is a non-zero **tag** (the first 16-bit word) in at least one
+opponent R/L record.  HP and SP decide whether the inserted action runs; they
+do not gate the entry.  The stage bytes at +0x150, +0x154, +0x164 and +0x1B0
+do not change the choice in these probes; the disassembly at 0x08033D76 and
+0x08033DE6 tests the nibble of [stage+0x194] and [stage+0x196] and then loads
+a pointer from a slot.  The record number is still not derived.
+
 ## 4. Chip 38 draws
 
 The round-14 mirror model advanced the word once for chip 38 while adding two
@@ -64,6 +86,7 @@ unchanged (B957 -> 7CCD, 3 draws).
 ## 5. Open
 
 - The R/L record choice rule (21 in the R15 probe, 22 in the R14 184 control).
-- The exact "non-empty" test for an R/L record.
+- The non-empty test is the record tag (section 3a); the choice between two
+  non-empty slots is open.
 - The 03000501 recovery rule comparison (188 10640, 6A51 short branch).
 - Two new frozen blind openings.

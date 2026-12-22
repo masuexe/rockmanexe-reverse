@@ -1420,5 +1420,63 @@
   },
   "rule_says_entry": true,
   "word": 5980
- }
+ },
+ "tag_gate_probe": [
+  {
+   "change": "none",
+   "slot_seen": true,
+   "used": [
+    21
+   ]
+  },
+  {
+   "change": "record 21 tag := 0",
+   "slot_seen": true,
+   "used": [
+    22
+   ]
+  },
+  {
+   "change": "record 21 tag := 1",
+   "slot_seen": true,
+   "used": [
+    21
+   ]
+  },
+  {
+   "change": "both tags := 0",
+   "slot_seen": false,
+   "used": []
+  },
+  {
+   "change": "both tags 0, record 21 HP 100",
+   "slot_seen": false,
+   "used": []
+  },
+  {
+   "change": "record 21 HP := 0",
+   "slot_seen": true,
+   "used": []
+  },
+  {
+   "change": "record 21 SP := 0",
+   "slot_seen": true,
+   "used": []
+  },
+  {
+   "change": "record 21 w6 := 0",
+   "slot_seen": true,
+   "used": [
+    21
+   ]
+  },
+  {
+   "change": "record 21 AP := 0",
+   "slot_seen": true,
+   "used": [
+    21
+   ]
+  }
+ ],
+ "tag_gate_rule": "entry needs tag != 0 in at least one opponent R/L record; HP and SP gate the inserted action only"
 }
