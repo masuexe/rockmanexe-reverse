@@ -448,6 +448,7 @@ Target ROM:
    - [notes/round14-end.md](notes/round14-end.md) — Round 14: KO and battle-end boundary
    - [notes/round14-mirror-predictor.md](notes/round14-mirror-predictor.md) — Round 14: full mirror-route predictor
    - [notes/round15-slot-in.md](notes/round15-slot-in.md) — Round 15: opponent automatic Slot-In and R/L gates
+   - [notes/round15-state-machine.md](notes/round15-state-machine.md) — Round 15: Rust-ready Slot-In rules
    - [notes/round13-continuity.md](notes/round13-continuity.md) — Round 13: continuous turn-1 to turn-3 selection path and random-state carry
    - [notes/round13-state-machine.md](notes/round13-state-machine.md) — Round 13: Rust-ready transition pseudocode
    - [notes/round11-fields.md](notes/round11-fields.md) — field programs and attacks blocked on holes
