@@ -119,3 +119,13 @@ have the OAM mosaic bit (a0 bit 12) set, and no mosaic size tried (1..5 in
 both axes) reduced the mismatch. The likely cause is a pixel written by
 another layer at those six points, not the effect art. This is the first
 unexplained difference and it is bounded to 6 pixels.
+
+## 8. Non-attack effect: Recovery 50 (negative result)
+
+The turn-1 order-4 event is ノーマルナビ using リカバリー50 (chip 119). The HP
+halfword 0x0200B8C2 changes from 410 to 460 at frame 7255. The visible OAM
+count is 10 both before and after, and the ten entries are the same two navi
+composites. The OBJ tile hash of 0x10000..0x12000 is unchanged. No recovery
+sprite was found in the OBJ layer for this event. This is a measured
+negative result, not a missing sample. A healing effect may be drawn by
+another layer (HUD, BG or a screen effect) and that layer was not decoded.

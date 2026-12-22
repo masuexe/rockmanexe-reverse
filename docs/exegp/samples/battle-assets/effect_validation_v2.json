@@ -64,5 +64,22 @@
   }
  ],
  "first_unexplained_difference": "6 pixels in the Charge Shot effect frame (8703)",
- "note": "Only the effect OAM entries are compared here; the navi entries are excluded from the counts."
+ "note": "Only the effect OAM entries are compared here; the navi entries are excluded from the counts.",
+ "non_attack_effect": {
+  "name": "Recovery 50 (chip 119)",
+  "frame": 7255,
+  "hp_before": [
+   470,
+   410
+  ],
+  "hp_after": [
+   470,
+   460
+  ],
+  "visible_oam_before": 10,
+  "visible_oam_after": 10,
+  "obj_tile_hash_changed": false,
+  "result": "negative: no OBJ sprite found for the heal",
+  "status": "measured"
+ }
 }
