@@ -59,7 +59,7 @@
    "actions": 11,
    "frozen_digest": "a7f055aa0e6fa07ebd602ac373a966d3c012d0f7e749546042410473304c2d9d",
    "match": true,
-   "note": "all 11 actions match including the KO action; model final word 2EE8",
+   "note": "all 11 actions match including KO; strict verification: actor, draws, word, HP, SP, chip HP, gauge",
    "seed": "0x9B21"
   },
   {
@@ -82,6 +82,20 @@
    "match": true,
    "note": "frozen prediction failed at action 10 because the model gave chip 85 a chip target; after removing the chip target all 11 actions match on actor, draws, word, HP, SP, chip HP and gauge",
    "seed": "0x8D43"
+  },
+  {
+   "actions": 15,
+   "frozen_digest": "abd796c4b3353d7d8f8a290c68c6e29ed5af8831bee16757b65ff7f14a6f537a",
+   "match": true,
+   "note": "all 15 actions match; post-selection Slot-In at 10805 word 64111->11282 stage 03000504",
+   "seed": "0x1000"
+  },
+  {
+   "actions": 18,
+   "frozen_digest": "abd796c4b3353d7d8f8a290c68c6e29ed5af8831bee16757b65ff7f14a6f537a",
+   "match": true,
+   "note": "all 18 actions match; post-selection Slot-In at 10867 word 52128->39643 stage 03000504",
+   "seed": "0x1014"
   }
  ],
  "chip38_draw_assertion": {

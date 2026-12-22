@@ -43,10 +43,11 @@ check consumes no draw; the next ordinary action draws from the same word.
 ## 3c. Post-selection Slot-In and blind openings
 
 Seed 0xC0DE showed a Slot-In right after a selection, before the first action
-of the turn (10247 03000504).  The predictor now checks after a selection.
-Frozen blind results: 0x9B21 11/11 match; 0xC0DE failed before the fix and
-15/15 after; 0x2F1B 11/11 all fields match; 0x8D43 action 10 chip 85 does
-not change the predicted chip target (open).
+of the turn (10247 03000504).  Seeds 0x1000 and 0x1014 confirm it (10805 and
+10867).  The predictor now checks after a selection.  Frozen blind results:
+0x9B21 11/11 match; 0xC0DE failed before the fix and 15/15 after; 0x2F1B
+11/11 all fields match; 0x8D43 action 10 chip 85 is fixed and 11/11 match;
+0x1000 15/15 and 0x1014 18/18 match.
 
 ## 4. Open
 
@@ -54,7 +55,7 @@ not change the predicted chip target (open).
   when tag(21) != 0; else 22 when tag(22) != 0; else no entry (section 3c).
 - Chip 85 has no chip target (measured); the 0x8D43 blind test matches
   after that fix.
-- More post-selection Slot-In seeds.
+
 
 ## 5. Checks
 
