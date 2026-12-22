@@ -54,6 +54,10 @@ run did not find a defeat tail at the limit.  Both-Navi-zero is the only
 observed defeat path (section 2).  The exact winner rule at the limit is not
 decoded.
 
+Do not use a 1 HP pair as a cap probe: HP 1 dies to the first hit (3138 when
+the player is 1 HP, 2807 when the opponent is 1 HP) and the tail is then the
+ordinary KO win path.
+
 The turn boundaries in this run are 2420 (1), 6549 (2), 10765 (3), 14366 (4),
 18670 (5), 21553 (6), 24379 (7), 27598 (8), 29830 (9), 32620 (10).
 
