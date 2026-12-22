@@ -159,3 +159,11 @@ So two effect formats exist:
 
 The direct-block path does not use the record's tile_offset field. This is a
 measured format difference, not a guess.
+
+## 10. Post-KO flow states (first look)
+
+After the 310-press route the state word is 04010301 at frame 15028 (HP 320/0).
+No input leaves it there for at least 400 frames. Further A presses advance
+it: 13 press units -> 04020606 at frame 15821 (OAM drops from 10 to 5, both
+navi script/token fields are 0, screenshot shows バスティングレ), then
+04020608, 0402060a. The victory pose / defeat pose is not identified.
