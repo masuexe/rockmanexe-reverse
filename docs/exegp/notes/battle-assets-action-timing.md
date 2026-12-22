@@ -83,3 +83,15 @@ r1=06012000 r2=00000010 r3=00000040, then 083C7F90 to 06012400, then
 083C7FD0 to 06012800. Record 083C7CE0's three 0x40 byte chunks fill OBJ
 tiles 0x100, 0x120 and 0x140. The static tile bank equals the VRAM bytes.
 The palette block and the OAM part list for this effect are still not matched.
+
+## 5. Validated Shotgun hit-effect frame (frame 5925)
+
+The frame-5925 OAM entries 0..4 are the Shotgun hit effect. They are drawn
+from the 0x083C7CE0 tile bank (tiles 0x100, 0x120, 0x140) after the record's
+three chunks (0x40 bytes each at 0x083C7F50/90/D0) and from palette bank 2
+(ROM 0x083C7D30) and bank 6 (ROM 0x08421DC4). A decode using those ROM
+bytes and the five observed OAM records produces 114 opaque pixels and
+matches the independent frame-5925 capture 114 of 114 (0 mismatched).
+The OAM record list itself is still taken from the captured frame (its
+static table was not found). The palette-bank base is a convention: the
+captured screen uses bank 2 for four parts and bank 6 for one part.
