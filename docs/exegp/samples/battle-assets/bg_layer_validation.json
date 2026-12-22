@@ -1,0 +1,39 @@
+{
+ "schema": "exegp-battle-assets-bg-layer-validation-v1",
+ "frame": 5418,
+ "regs": {
+  "DISPCNT": "0x3600",
+  "BG0CNT": "0xC008",
+  "BG1CNT": "0x0405",
+  "BG2CNT": "0x260E",
+  "BG3CNT": "0x4204"
+ },
+ "bg1": {
+  "char": "0x06004000",
+  "screen": "0x06002000",
+  "bpp": 4,
+  "scroll": "0,0",
+  "opaque": 20254,
+  "matched": 20254,
+  "mismatched": 0
+ },
+ "bg2": {
+  "char": "0x0600C000",
+  "screen": "0x06003000",
+  "bpp": 4,
+  "hblank_rows": "68-99 (8,156); else (0,0)",
+  "uncovered_pixels": 13761,
+  "matched": 13761,
+  "mismatched": 0,
+  "all_pixels": 38400,
+  "all_matched": 16640,
+  "tile_sources": [
+   "0x08738ABC",
+   "0x08738AFC",
+   "0x08738B3C",
+   "0x08738B7C"
+  ],
+  "map_source": "runtime-generated (no ROM map match)"
+ },
+ "method": "BG2 compared only on pixels not covered by BG1 opaque pixels or any OAM rectangle; BG1 compared on its opaque pixels"
+}
