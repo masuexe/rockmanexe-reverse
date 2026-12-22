@@ -33,6 +33,7 @@ Target ROM:
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
 5. **Deep-dive topic notes**:
+   - [Neutral program targets](notes/neutral-programs.md) — controlled hits, misses, empty slots and continuous traces for IDs 1–7, 16–19 and 23–25.
    - [notes/tasks.md](notes/tasks.md) — The cooperative task system: the 24-byte control blocks at `0x030023C8`,
      the 0xA00-byte stacks from `0x03000FA0`, and the context switch `0x08000300`
    - [notes/scene.md](notes/scene.md) — The 20 scene states, the mixed dispatch-and-data sub-tables (odd entry =
