@@ -1770,16 +1770,16 @@
     ]
    ]
   },
-  "trigger_counterexample": {
+  "trigger_12004_check": {
    "after_frame": 12004,
-   "gauge_after": [
+   "gauges_after": [
     90,
     25
    ],
-   "note": "gauge>=60 is necessary at 10639 but not sufficient in general",
+   "note": "opponent gauge 25 < 60: gate closed; not a counterexample",
    "nxt_mod100": 27,
    "observed": "no 05xx stage; next event 12660 KO 04000301",
-   "predicted_entry": true,
+   "opponent_gauge": 25,
    "word_after": 5693
   },
   "trigger_suppression_probe": {
