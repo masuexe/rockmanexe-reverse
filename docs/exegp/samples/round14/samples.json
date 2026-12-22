@@ -1479,6 +1479,154 @@
    "seed": "0x6A51"
   }
  ],
+ "program_target_probe": {
+  "frame": 2806,
+  "id": "R14-PROGRAM-TARGET-PROBE",
+  "path_cases": [
+   {
+    "after": [
+     300,
+     300,
+     270
+    ],
+    "id": 36,
+    "path": [
+     300,
+     300,
+     300
+    ]
+   },
+   {
+    "after": [
+     0,
+     300,
+     0
+    ],
+    "id": 36,
+    "path": [
+     0,
+     300,
+     0
+    ]
+   },
+   {
+    "after": [
+     0,
+     0,
+     270
+    ],
+    "id": 36,
+    "path": [
+     0,
+     0,
+     300
+    ]
+   },
+   {
+    "after": [
+     300,
+     0,
+     0
+    ],
+    "id": 36,
+    "path": [
+     300,
+     0,
+     0
+    ]
+   },
+   {
+    "after": [
+     300,
+     230,
+     300
+    ],
+    "id": 38,
+    "path": [
+     300,
+     300,
+     300
+    ]
+   },
+   {
+    "after": [
+     300,
+     0,
+     300
+    ],
+    "id": 38,
+    "path": [
+     300,
+     0,
+     300
+    ]
+   },
+   {
+    "after": [
+     0,
+     230,
+     0
+    ],
+    "id": 38,
+    "path": [
+     0,
+     300,
+     0
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "ap": 30,
+    "draws": 3,
+    "id": 36,
+    "navi_damage": 30,
+    "target_index": 2,
+    "target_rule": "index 2 only if HP>0"
+   },
+   {
+    "ap": 10,
+    "draws": 3,
+    "id": 37,
+    "navi_damage": 10,
+    "target_index": 2,
+    "target_rule": "index 2 only if HP>0"
+   },
+   {
+    "ap": 0,
+    "draws": 4,
+    "id": 38,
+    "navi_damage": 70,
+    "target_index": 1,
+    "target_rule": "index 1 only if HP>0; damage independent of AP"
+   },
+   {
+    "ap": 70,
+    "draws": 3,
+    "id": 23,
+    "navi_damage": 70,
+    "target_index": 2,
+    "target_rule": "word%3 family (main note)"
+   },
+   {
+    "ap": 30,
+    "draws": 1,
+    "id": 4,
+    "navi_damage": 30,
+    "target_index": 2,
+    "target_rule": "last positive (main note)"
+   },
+   {
+    "ap": 40,
+    "draws": 2,
+    "id": 19,
+    "navi_damage": 40,
+    "target_index": "all three",
+    "target_rule": "all three (main note)"
+   }
+  ],
+  "setup": "mirror install; record 0 = tested id; opponent path 12/14/18 = id 19 at 300 HP and SP 0 so only record 0 acts"
+ },
  "rom_version": "A89J",
  "sample_id": "R14-S01",
  "schema": "exegp-round14-sample-v1",

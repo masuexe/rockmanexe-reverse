@@ -20,8 +20,21 @@ KO.  The script is `scripts/exegp_round14_mirror.py`; the input records are
   appears (all neutral against a neutral Navi in this route).
 - target rules from the main-branch neutral-programs note: ids 1-3 no chip
   target; 4-7 last positive; 16-19 all three; 23-25 and 30-31 use word%3
-  with one extra target draw; 8/85 last positive.  Ids 36-38 (effect word
-  0x0032/33/34) are NOT in that verified table and are not modelled.
+  with one extra target draw; 8/85 last positive.
+- ids 36-38 (effect words 0x0032/0x0033/0x0034) are not in that table.  A
+  controlled probe at frame 2806 (mirror install, opponent path set to id 19
+  with 300 HP and SP 0, only record 0 acts) measured them:
+
+  | id | draws | Navi damage | chip target |
+  |---:|---:|---:|---|
+  | 36 | 3 | 30 (= AP) | path index 2 only, if it has HP |
+  | 37 | 3 | 10 (= AP) | path index 2 only, if it has HP |
+  | 38 | 4 | 70 (fixed; AP 0, changing AP 0/30/60/90 did not move it) | path index 1 only, if it has HP |
+
+  The index is fixed, not word%3 and not last-positive: with path HP
+  (300,0,300) id 36 leaves index 1 alone and hits index 2; with (300,300,0)
+  nothing is hit.  A KO adds the usual extra draw (id 36 at opponent HP 30
+  took 4 draws and set stage 04000301).
 - chip 200: 3 + tie draws for either actor (4 when first in a tie, 3
   otherwise); damage 50 and last positive chip target.
 - field 0 turn end: one settlement draw; SP restore for the selection and
