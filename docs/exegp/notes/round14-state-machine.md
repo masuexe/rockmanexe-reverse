@@ -27,17 +27,16 @@ fn player_slot_entry(g: &mut Round14) {
 
 // Opponent automatic entry at the measured 10640 example.  WORD is the
 // live 0x020070F8 word.  The two draws are at 0x0802EDEB and 0x08033C2B.
-fn opponent_slot_entry(g: &mut Round14, w: &mut u16) {
-    if g.gauge_opp < 60 { return; }
+// Returns the new stage byte +3 (0 = no entry; 1 = short branch; 4 = success).
+// Valid at opponent gauge 60; the sub3 cut point is gauge-dependent.
+fn opponent_slot_entry(g: &mut Round14, w: &mut u16) -> u8 {
+    if g.gauge_opp < 60 { return 0; }
     let v1 = nxt(*w);                 // 0x0802EDEB
+    if v1 % 100 >= 50 { *w = v1; return 0; }   // 03000301, one draw
     let v2 = nxt(v1);                 // 0x08033C2B
     *w = v2;
     g.gauge_opp = 0;
-    // Observed word classes at 10639 (do not generalize):
-    //   1D58, BEEF -> stage 03000501 -> 03000502 (sub3=1, no inserted action)
-    //   F585,92D1,1234,7777,1111 -> 03000504 ... success chain
-    //   0000,FAA6,AF37,D7D1,FFFF -> no entry (one draw only)
-    // The exact predicate is OPEN.  Match the measured table only.
+    if v2 % 100 <= 80 { 4 } else { 1 } // 03000504 ... or 03000501 -> 03000502
 }
 
 // A successful slot-in after the tail (baseline turn 2 record 21, 184 turn 2

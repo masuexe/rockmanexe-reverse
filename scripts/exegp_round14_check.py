@@ -2,7 +2,7 @@
 """A89J round-14 offline checker: turn-3 Slot-In facts, mirror route and blind data."""
 import argparse, copy, hashlib, json
 from pathlib import Path
-from exegp_round8_check import adv
+from exegp_round8_check import adv, nxt
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = ROOT / 'docs/exegp/samples/round14/samples.json'
@@ -26,10 +26,25 @@ def check(doc):
     if d['stage_after'] != '03000501':
         raise ValueError('slot stage')
     for row in s['outcome_by_word']:
-        if adv(row['word'], row['draws']) != row['after']:
-            raise ValueError('outcome word')
-        if row['sub2'] not in (3, 5):
-            raise ValueError('outcome sub2')
+        v1 = nxt(row['word']); v2 = nxt(v1)
+        if v1 != row['v1'] or v1 % 100 != row['r1'] or v2 != row['v2'] or v2 % 100 != row['r2']:
+            raise ValueError('outcome rolls')
+        if row['b2'] not in (3, 5):
+            raise ValueError('outcome b2')
+        if row['r1'] < 50:
+            if row['b2'] != 5 or row['draws'] != 2 or row['after'] != v2:
+                raise ValueError('entry')
+            if row['b3'] != (4 if row['r2'] <= 80 else 1):
+                raise ValueError('sub3 at gauge 60')
+        else:
+            if row['b2'] != 3 or row['b3'] != 1 or row['draws'] != 1 or row['after'] != v1:
+                raise ValueError('no entry')
+    for b in s['rule']['boundary_tests']:
+        v1 = nxt(b['word']); v2 = nxt(v1)
+        if (v1 % 100, v2 % 100) != (b['r1'], b['r2']):
+            raise ValueError('boundary rolls')
+        if (b['b2'], b['b3'], b['after']) != ((5, 4 if b['r2'] <= 80 else 1, v2) if b['r1'] < 50 else (3, 1, v1)):
+            raise ValueError('boundary result')
     for p, o, sub2, wa, ga, gb in s['gauge_probe']:
         if sub2 != (5 if o >= 60 else 3):
             raise ValueError('gauge threshold')
@@ -54,7 +69,7 @@ def check(doc):
     for b in doc['blind']:
         if digest(b['prediction']) != b['digest']:
             raise ValueError('blind digest ' + b['id'])
-    b1, b2 = doc['blind']
+    b1, b2 = doc['blind'][0], doc['blind'][1]
     if b1['observation'] != {'player_slots': b1['prediction']['player_slots'],
                              'opponent_slots': b1['prediction']['opponent_slots'],
                              'postword': b1['prediction']['postword']}:
@@ -64,6 +79,12 @@ def check(doc):
         g = obs2[c['opponent_gauge']]
         if g['stage'] != c['expect_stage'] or g['word'] != c['expect_word']:
             raise ValueError('blind2')
+    b3 = doc['blind'][2]
+    o3 = {o['word']: o for o in b3['observation']}
+    for c in b3['prediction']:
+        g = o3[c['word']]
+        if [g['b2'], g['b3'], int(g['after'], 16)] != [c['b2'], c['b3'], c['v2'] if c['entry'] else c['v1']]:
+            raise ValueError('blind3')
     return len(s['outcome_by_word']), len(m['events']), len(doc['blind'])
 
 

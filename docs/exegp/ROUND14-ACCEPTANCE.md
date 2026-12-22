@@ -18,10 +18,11 @@ record 16, 11414 record 4, 12071 record 8 (KO 20 -> 0).
 
 If the opponent gauge is 59 at 10639 the slot event disappears: 10640 is the
 ordinary 1D58 -> 9C56 action.  With 60 it appears.  Thus 60 is the automatic
-entry boundary in this probe.  The exact live-word branch remains open:
-twelve word values at 10639 gave three classes (no entry / sub3=1 entry /
-sub3=4 entry) and both entry classes use two draws.  The outcome table is
-in the sample.
+entry boundary in this probe.  The live-word rule is now decoded for gauge 60: v1 = nxt(word); no entry
+iff v1 % 100 >= 50 (one draw, word v1); otherwise entry with two draws and
+v2 = nxt(v1); sub3=4 iff v2 % 100 <= 80 else sub3=1.  All 26 measured words
+match, and four new boundary words confirm 49/50 and 80/81.  The sub3 cut
+is gauge-dependent (at gauge 70 the cut moves; full table not mapped).
 
 ## 2. Gauge and input
 
@@ -77,7 +78,7 @@ ordinary Normal Navi); no per-use choice was observed.
 
 ## 5. Blind tests and checks
 
-Two frozen-before-run tests:
+Three frozen-before-run tests:
 
 1. New seed 0x6A51: predicted slots [2,5,9]/[2,5,9], postword ABE8, digest
    a81cbcaee721a679099b01ea2c166f953f1bdacd86eb5708771f453212749ebf.  The
@@ -85,6 +86,10 @@ Two frozen-before-run tests:
 2. Gauge boundary new values: opponent gauge 57 -> stage 03000301 word 9C56;
    63 -> 03000501 word 92D1.  Digest a19d4bdebd25bd363c71c4bbd8448490e18d9387483edf33605b3fdc69ac64cf.
    Both matched.
+3. Slot-In rule boundary words: A5D4 -> b2 5, b3 1, E9EB; 72D4 -> 3, 1, 0802;
+   0C59 -> 5, 4, E9E8; 21AF -> 5, 1, 0051.  Digest
+   fc5acaccf36afb226a144cecbfa59617446deda5970e651e4ff0e00dd400e176.
+   All four matched.
 
 ```sh
 python3 -B scripts/exegp_round14_check.py
@@ -93,12 +98,12 @@ python3 -B scripts/exegp_round13_check.py --tamper-test
 python3 -B scripts/verify_kb.py
 ```
 
-The round-14 checker matches 12 outcome rows, 26 mirror events and 2 blind
+The round-14 checker matches 26 outcome rows, 26 mirror events and 3 blind
 records, and rejects five tampered expectations.  Round 13 still passes.
 
 ## 6. Open
 
-The exact live-word threshold for the three Slot-In classes is not decoded.
+The sub3 cut point is gauge-dependent; only the gauge-60 cut is mapped.
 The pointer choosing record 21 vs 22 is not decoded.  Key duration and the
 full frame-level input window were not measured.  No general Navi attack
 model exists beyond the 4693 probe.  The route is captured through battle
