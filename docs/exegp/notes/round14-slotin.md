@@ -92,12 +92,20 @@ two cut points: A5D4 (v1%100 49, v2%100 83) -> 03000501; 72D4 (50, 63) ->
 03000301; 0C59 (17, 80) -> 03000504; 21AF (32, 81) -> 03000501.  The same
 formula is in the sample with v1, v2, r1, r2 and b2/b3 for every word.
 
-The sub3 cut point is state-dependent.  At opponent gauge 60 it is 80/81.
-At gauge 70 word 1D58 (v2%100 85) gives sub3=4, and at gauge 120 the tested
-words give sub3=1.  The full gauge table is not mapped.  Do not use the
-80/81 cut outside gauge 60.  The second draw (0x08033C2B) leads to a 0-99
-roll at 0x0804DBF0 and the compare at 0x08033C38; the first draw is
-0x0802EDEB.
+The sub3 cut point depends on the opponent gauge.  A 21-byte table at
+0x08150EBC is loaded at stack+0xC (0x08033B50, length 0x15); the compare at
+0x08033C38 uses table[gauge/5]:
+
+[0,10,20,22,25,30,38,48,59,67,73,77,81,84,88,91,93,95,96,97,100]
+
+For gauge 60..109 sub3=4 iff v2%100 < table[gauge//5] (so at gauge 60 the
+cut is 81: r2<=80 is 4 and r2>=81 is 1).  This was frozen before a blind
+228-case grid (gauges 60..105, twelve r2 values): all 228 matched.  The
+gauge 0..59 range does not enter because the >=60 gate fails.  At gauge
+>=110 the decision turns erratic (110: almost all 1; 140: all 4; 200:
+large r2 1; 255: all 1); that range is not modelled.  The second draw
+(0x08033C2B) leads to a 0-99 roll at 0x0804DBF0 and the compare at
+0x08033C38; the first is 0x0802EDEB.
 
 ## 4. Slot-In success state chain
 
