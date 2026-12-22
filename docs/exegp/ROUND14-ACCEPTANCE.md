@@ -36,7 +36,8 @@ the first action, gauge 5).  The automatic boundary is 60 at the 10639 check (59
 allows) and does not depend on the player gauge.  It is not sufficient in
 general: after 12004 the gauge is 90 and word 163D satisfies the v1 rule
 but no entry occurs (next event is the KO at 12660).  Key hold 1,2,3,5,10
-frames at 3040 all give the same entry.
+frames at 3040 all give the same entry.  Setting the opponent gauge to 0 at
+9740 suppresses the 9741 entry and all later 05xx states to 12650.
 
 A one-frame L press at frame 3040 (A-press index 20) gives 3355
 03000501 -> 3356 03000502 -> 3426 03000000 -> 3427 03000301.  The player
