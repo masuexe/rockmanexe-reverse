@@ -40,5 +40,18 @@
   "matched": 38400,
   "mismatched": 0,
   "order": "BG2 -> BG1 opaque -> OBJ"
+ },
+ "action_frame_5927": {
+  "frame": 5927,
+  "state": "03000301",
+  "hp": [
+   500,
+   470
+  ],
+  "bg2_hblank": "rows 68-99 (h=4, v=156)",
+  "bg1_bg2_covered_pixels": 30767,
+  "bg1_bg2_matched": 30767,
+  "bg1_bg2_mismatched": 0,
+  "note": "BG1 and BG2 match fully outside the OAM rectangles on an action frame with the message box open. The navi OAM token decode in this same frame leaves 1574 mismatched pixels; those are the message box and the HP bar, which are drawn by another path and are not part of the BG layer."
  }
 }
