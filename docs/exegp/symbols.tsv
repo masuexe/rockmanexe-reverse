@@ -347,3 +347,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802D214	A89J	func	gScaleProgramDamage	attack, defending and acting elements, field, kind, AP -> damage	verified	docs/exegp/notes/round10-stage.md	Quantizes AP, adds element and field bonuses, rounds up to tens on measured program attacks
 0x0803F6B8	A89J	func	gProgramBlockedOnHoles	u16 effect -> bool	verified	docs/exegp/notes/round11-fields.md	Checks the effect word in the field-5 program branch before accuracy
 0x0200B82D	A89J	ram	gBattleField	u8	verified	docs/exegp/notes/round11-fields.md	Current field 0 through 6, writable by programs 184 through 190
+0x0802F684	A89J	func	gApplyFieldPhase	battle state in r0	verified	docs/exegp/ROUND12-ACCEPTANCE.md	Applies grass, lava or poison after the selected records and Navi attempts on the tested route
