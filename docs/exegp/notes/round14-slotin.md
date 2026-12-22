@@ -181,10 +181,31 @@ action after the normal tail (record 11 then -1); it does not replace a
 selected action and spends its own SP.  The primary turn-3 entry has no
 following record action; that class is recorded but not explained.
 
+### 6a. Which record the insertion uses
+
+Probe from the frame-10241 pre-entry snapshot (baseline, opponent gauge 70):
+
+| change | entry | inserted action |
+|---|---|---|
+| none | 10242 | 10421, record 21 (chip 16), SP 40 -> 0, 10 to player Navi and to records 0, 2, 5 |
+| record 21 := chip 23 | 10242 | 10421, record 21 SP -> 0, word CF97, no Navi damage |
+| record 22 := chip 16 | 10242 | 10421, record 21 (chip 16) still used |
+| record 19 := chip 16 | 10242 | 10421, record 21 still used |
+| records 19..24 := chips 23..28 | 10242 | 10421, no record SP change and no damage |
+
+So the choice is not a fixed record index.  Record 21 is used in the
+baseline because of its contents.  When every candidate is a different
+chip, the inserted action does nothing.  The selector is not decoded.
+The 184 control uses record 22 (chip 1, SP 150) instead of record 21, so
+the selector also depends on battle state, not only on record contents.
+
+
 ## 7. Open
 
 The sub3 cut point depends on gauge and its full table is not mapped.
-The exact pointer whose change selects record 21 vs 22 is not decoded.
+The record that the insertion uses is not decoded.  It is not a fixed index:
+changing record 21 changes the inserted action, and a full set of distinct
+chips suppresses it (section 6a).
 Key duration and frame-level windows for both buttons are only sampled.
 The 03000501 branch's 0x0200B959 = 0x0b and +0x1a4 values differ from the
 success baseline; their meaning is unknown.
