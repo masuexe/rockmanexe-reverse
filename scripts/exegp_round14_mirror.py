@@ -79,7 +79,7 @@ def act(recs, sp, so, field, word, actor, side, tied):
                 for x in defender_path(sp, so, side):
                     if recs[str(x)]['hp'] > 0:
                         recs[str(x)]['hp'] = max(0, recs[str(x)]['hp'] - damage)
-            elif chip in (23, 24, 25, 30, 31, 36, 37, 38):
+            elif chip in (23, 24, 25, 30, 31):
                 word = nxt(word)
                 draws += 1
                 target = defender_path(sp, so, side)[word % 3]
@@ -90,6 +90,10 @@ def act(recs, sp, so, field, word, actor, side, tied):
             else:
                 # Not modelled for target selection; the route check only uses
                 # the chips that occur in the committed sample.
+                # 0x0032/0x0033/0x0034 (ids 36-38) are not in the verified
+                # neutral-programs table.  The 0x6A51 seed shows id 36 at
+                # 10918: 4 draws, 70 damage to the Navi, no chip HP change.
+                # Do not guess; stop the route here.
                 raise ValueError('unmodelled chip ' + str(chip))
         else:
             damage = 0
