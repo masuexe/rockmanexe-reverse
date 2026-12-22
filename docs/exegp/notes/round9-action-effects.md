@@ -1,5 +1,7 @@
 # A89J — effect draws and record destruction
 
+> [Round 10](round10-stage.md) identifies the acting Navi element and the stage-2 damage bonus.
+
 ## One action
 
 Use the [R8 comparison](round8-live-initiative.md) with the current HP,

@@ -344,3 +344,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0200B9C2	A89J	ram	gEffectDispatchByte	u8	verified	docs/exegp/notes/effect-dispatch.md	The chip effect dispatch byte 0x0200B810+0x1B2: 0xFF at the battle start, 0xFE otherwise; the dispatcher is not reached
 0x0200746C	A89J	ram	gBattleDeckRecord	deck record	verified	docs/exegp/notes/battle-structures.md	The selected deck record ([0x020070A4]): +0x0E 160, +0x10 80, 11 filled entries
 0x0802F2A8	A89J	func	gCheckAttackMiss	u8 accuracy, defense, source, stage -> 0 hit / 1 miss	verified	docs/exegp/notes/round9-action-effects.md	Skips the accuracy draw at a limit of 100 or higher, otherwise compares a roll from 1 through 99
+0x0802D214	A89J	func	gScaleProgramDamage	attack, defending and acting elements, field, kind, AP -> damage	verified	docs/exegp/notes/round10-stage.md	Quantizes AP, adds element and field bonuses, rounds up to tens on measured program attacks
