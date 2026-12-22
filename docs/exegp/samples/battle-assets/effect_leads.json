@@ -54,7 +54,13 @@
     "0x83ddb18",
     "0x804e036"
    ],
-   "note": "extra six OAM entries beyond the 9 navi entries; descriptor cluster not yet found; no pixel validation"
+   "note": "three 0x160-byte chunks to OBJ tiles 0x180/0x1a0/0x1c0; descriptor record/cluster still unresolved; no pixel validation",
+   "upload_log": [
+    "083DE018 -> 06013000 (0x58 words, 0x160 bytes)",
+    "083DE178 -> 06013400 (0x58 words, 0x160 bytes)",
+    "083DE2D8 -> 06013800 (0x58 words, 0x160 bytes)"
+   ],
+   "upload_frame_window": "frame 7065 Triple Needle effect capture"
   }
  ]
 }
