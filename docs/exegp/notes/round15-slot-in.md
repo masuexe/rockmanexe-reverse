@@ -134,12 +134,29 @@ predictor now checks the opponent gauge after a selection as well.
 | 0x2F1B | 11 | all fields match: actor, draws, word, HP, SP, chip HP, gauge |
 | 0x8D43 | 11 | action 10 chip 85 matches actor, draws, word, HP, SP, gauge; predicted chip target 15 did not change |
 
-## 8. Open
+## 8. Chip 85 has no chip target
+
+A controlled probe at frame 2806 gives chip 85 the same path HP configurations
+as the earlier chip probes.  Chip 85 damages the opposing Navi (500 -> 380,
+120 damage, 2 draws) and leaves the path HP unchanged in every case:
+
+| path | after |
+|---|---|
+| [300,300,300] | [300,300,300] |
+| [0,0,0] | [0,0,0] |
+| [300,0,0] | [300,0,0] |
+| [0,300,0] | [0,300,0] |
+| [0,0,300] | [0,0,300] |
+| [300,300,0] | [300,300,0] |
+
+So chip 85 has no chip target.  The 0x8D43 blind test failed at action 10
+because the model gave chip 85 a last-positive chip target.  After the fix
+all 11 actions match.
+
+## 9. Open
 
 - The R/L record choice rule (21 in the R15 probe, 22 in the R14 184 control).
   The non-empty test is the record tag (3a); +0x198 is part of the branch
   state (3b); the choice between two non-empty slots is open.
-- The chip 85 target rule: the 0x8D43 action 10 hit the Navi for 90 but did
-  not change chip 15 HP 20.  The old "last positive" assumption is wrong.
 - The post-selection Slot-In is measured once (0xC0DE); more seeds are needed
   to confirm the exact trigger timing.

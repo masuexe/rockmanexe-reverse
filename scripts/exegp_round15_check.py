@@ -70,6 +70,15 @@ def check(doc):
         raise ValueError('hp/sp gate the action only')
     if not rows['record 21 tag := 1']['slot_seen']:
         raise ValueError('tag 1 must enter')
+    # Chip 85 has no chip target.
+    c85 = doc['chip85_probe']
+    if c85['draws'] != 2:
+        raise ValueError('chip85 draws')
+    for row in c85['path_cases']:
+        if row['after'] != row['path']:
+            raise ValueError('chip85 path')
+    if 'no chip target' not in c85['rule']:
+        raise ValueError('chip85 rule')
     # Phone recovery, draw accounting, post-selection slot and blind tests.
     pr = doc['phone_recovery']
     if pr['188_10640']['entry_frame'] != 10640 or pr['188_10640']['word_after'] != 0x92D1:
@@ -89,7 +98,7 @@ def check(doc):
         raise ValueError('blind 0xC0DE')
     if not bt['0x2F1B']['match'] or bt['0x2F1B']['actions'] != 11:
         raise ValueError('blind 0x2F1B')
-    if bt['0x8D43']['match'] or bt['0x8D43']['actions'] != 11:
+    if not bt['0x8D43']['match'] or bt['0x8D43']['actions'] != 11:
         raise ValueError('blind 0x8D43')
     # R/L enable probe rows.
     for r in doc['rl_enable_probe']:
@@ -102,7 +111,7 @@ def check(doc):
 
 def tamper(doc):
     paths = [('events', 0, 'word_after'), ('observed_digest',),
-             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws'), ('tag_gate_rule',), ('blind_tests', 0, 'match'), ('no_entry_draw_accounting', 'example', 'draws')]
+             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws'), ('tag_gate_rule',), ('blind_tests', 0, 'match'), ('no_entry_draw_accounting', 'example', 'draws'), ('chip85_probe', 'draws')]
     for path in paths:
         bad = copy.deepcopy(doc); item = bad
         for k in path[:-1]: item = item[k]
@@ -116,7 +125,7 @@ def tamper(doc):
         try: check(bad)
         except Exception: continue
         raise AssertionError('tamper accepted ' + str(path))
-    print('Rejected seven tampered expectations.')
+    print('Rejected eight tampered expectations.')
 
 
 if __name__ == '__main__':
