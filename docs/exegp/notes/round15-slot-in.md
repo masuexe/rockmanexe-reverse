@@ -147,6 +147,10 @@ turn: 10246 03000000, 10247 03000504 with word 0920 -> 995C and gauge 65 -> 0,
 then the chain 03000504..03000507 and the inserted action at 10390.  The
 predictor now checks the opponent gauge after a selection as well.
 
+Two more seeds confirm it.  Seed 0x1000 has a post-selection Slot-In at 10805
+(word 64111 -> 11282, stage 03000504); seed 0x1014 at 10867 (word 52128 ->
+39643, stage 03000504).  Both match the prediction on all actions.
+
 ## 7. Blind openings
 
 | seed | frozen actions | result |
@@ -155,6 +159,8 @@ predictor now checks the opponent gauge after a selection as well.
 | 0xC0DE | 15 | the frozen prediction failed at action 13 (missing post-selection Slot-In); after the fix all 15 match |
 | 0x2F1B | 11 | all fields match: actor, draws, word, HP, SP, chip HP, gauge |
 | 0x8D43 | 11 | action 10 chip 85 matches actor, draws, word, HP, SP, gauge; predicted chip target 15 did not change |
+| 0x1000 | 15 | all 15 actions match; post-selection Slot-In at 10805 |
+| 0x1014 | 18 | all 18 actions match; post-selection Slot-In at 10867 |
 
 ## 8. Chip 85 has no chip target
 
@@ -179,5 +185,5 @@ all 11 actions match.
 
 - The 21 vs 22 choice is the opponent gauge (3c); the non-empty test is the
   record tag (3a).
-- The post-selection Slot-In is measured once (0xC0DE); more seeds are needed
-  to confirm the exact trigger timing.
+- The post-selection Slot-In is now seen on 0xC0DE, 0x1000 and 0x1014; the
+  exact trigger timing is consistent with the after-selection check.

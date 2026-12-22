@@ -114,6 +114,10 @@ def check(doc):
         raise ValueError('blind 0x2F1B')
     if not bt['0x8D43']['match'] or bt['0x8D43']['actions'] != 11:
         raise ValueError('blind 0x8D43')
+    if not bt['0x1000']['match'] or bt['0x1000']['actions'] != 15:
+        raise ValueError('blind 0x1000')
+    if not bt['0x1014']['match'] or bt['0x1014']['actions'] != 18:
+        raise ValueError('blind 0x1014')
     # R/L enable probe rows.
     for r in doc['rl_enable_probe']:
         if r['change'].startswith('player') and r['slot_seen']:
