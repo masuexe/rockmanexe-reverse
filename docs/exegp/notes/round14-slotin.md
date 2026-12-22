@@ -107,13 +107,15 @@ large r2 1; 255: all 1); that range is not modelled.  The second draw
 (0x08033C2B) leads to a 0-99 roll at 0x0804DBF0 and the compare at
 0x08033C38; the first is 0x0802EDEB.
 
-### 3b. Trigger caveat and key duration
+### 3b. Trigger read correction and key duration
 
-Gauge >= 60 is necessary at the 10639 check, but not sufficient in general.
-After frame 12004 on the mirror route the gauge is 90 and the word 163D gives
-nxt(word)%100 = 27, which satisfies the v1 rule. No 05xx stage appears; the
-next event is the KO at 12660 (stage 04000301).  So another unknown state
-condition suppresses the check there.  Do not use gauge alone as a trigger.
+The gauge pair is [player, opponent].  After frame 12004 on the mirror
+route the pair is [90, 25]: the opponent gauge (0x0200B99B) is 25 < 60, so
+the automatic gate is closed.  This is not a counterexample.  An earlier
+round-14 note read the player gauge 90 by mistake; the 12004 observation
+is consistent with the opponent-gauge >= 60 gate.  Automatic entry therefore
+reads 0x0200B99B only (a probe with player gauge 4 and opponent 60 still
+enters; player 60 and opponent 4 does not).
 
 Key hold: at frame 3040 holding L for 1, 2, 3, 5 or 10 frames all give the
 same 3355 03000501 and player gauge -> 0.  Duration did not change
@@ -124,8 +126,7 @@ this result in that range.  One frame is enough.
 Load the mirror snapshot at 9740 (just before the 9741 success entry), set the
 opponent gauge 0x0200B99B to 0, and resume to 12650.  No 05xx or 04xx stage
 appears.  The 9741 entry is removed and the rest of the schedule changes.  This
-confirms the gauge gate at this point but does not explain the 12004
-counterexample; no general trigger predicate was found.
+confirms the opponent-gauge gate at this point.
 
 ## 4. Slot-In success state chain
 

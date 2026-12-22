@@ -33,9 +33,7 @@ press sets the player gauge to 0; an opponent automatic entry sets the
 opponent gauge to 0.  The gate in gBattleStageState3 at 0x08028A3C accepts a
 player press only after the byte is >4 (the first accepted press follows
 the first action, gauge 5).  The automatic boundary is 60 at the 10639 check (59 blocks, 60
-allows) and does not depend on the player gauge.  It is not sufficient in
-general: after 12004 the gauge is 90 and word 163D satisfies the v1 rule
-but no entry occurs (next event is the KO at 12660).  Key hold 1,2,3,5,10
+allows) and does not depend on the player gauge.  The pair at 12004 is [90,25] (player, opponent): the opponent gauge 25 < 60, so no entry is expected (an earlier reading used the player gauge).  Key hold 1,2,3,5,10
 frames at 3040 all give the same entry.  Setting the opponent gauge to 0 at
 9740 suppresses the 9741 entry and all later 05xx states to 12650.
 
