@@ -1,4 +1,5 @@
 {
+ "auto_slot_choice": "simulate(opening, seed, slot_record=None) now selects 21 if opponent gauge >= 70 else 22",
  "blind_observed": {
   "step23": {
    "frame": 11363,
@@ -1592,6 +1593,37 @@
   ],
   "rule": "an automatic Slot-In can trigger right after a selection, before the first action of the turn",
   "seed": "0xC0DE"
+ },
+ "rl_choice_rule": {
+  "boundary": {
+   "69": 22,
+   "70": 21
+  },
+  "matches": {
+   "184_9090_gauge60": 22,
+   "baseline_10242_gauge70": 21,
+   "mirror_9741_gauge65": 22,
+   "r15_step23_gauge75": 21
+  },
+  "note": "both R and L were valid in every probe; the tag gate is separate",
+  "rule": "opponent gauge 0x0200B99B < 70 selects the L record (22); >= 70 selects the R record (21)",
+  "snapshots": [
+   {
+    "gauge_60_69": 22,
+    "gauge_70_75": 21,
+    "name": "r15_step23"
+   },
+   {
+    "gauge_60_65_69": 22,
+    "gauge_70_75": 21,
+    "name": "184_pre_slot"
+   },
+   {
+    "gauge_65_69": 22,
+    "gauge_70_75": 21,
+    "name": "mirror_9740"
+   }
+  ]
  },
  "rl_enable_probe": [
   {

@@ -70,6 +70,15 @@ def check(doc):
         raise ValueError('hp/sp gate the action only')
     if not rows['record 21 tag := 1']['slot_seen']:
         raise ValueError('tag 1 must enter')
+    # Gauge-based R/L choice.
+    rc = doc['rl_choice_rule']
+    if rc['boundary'] != {'69': 22, '70': 21}:
+        raise ValueError('rl choice boundary')
+    for k, v in rc['matches'].items():
+        if v not in (21, 22):
+            raise ValueError('rl choice match')
+    if rc['matches']['baseline_10242_gauge70'] != 21 or rc['matches']['184_9090_gauge60'] != 22:
+        raise ValueError('rl choice recorded')
     # Chip 85 has no chip target.
     c85 = doc['chip85_probe']
     if c85['draws'] != 2:
@@ -111,7 +120,7 @@ def check(doc):
 
 def tamper(doc):
     paths = [('events', 0, 'word_after'), ('observed_digest',),
-             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws'), ('tag_gate_rule',), ('blind_tests', 0, 'match'), ('no_entry_draw_accounting', 'example', 'draws'), ('chip85_probe', 'draws')]
+             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws'), ('tag_gate_rule',), ('blind_tests', 0, 'match'), ('no_entry_draw_accounting', 'example', 'draws'), ('chip85_probe', 'draws'), ('rl_choice_rule', 'boundary', '69')]
     for path in paths:
         bad = copy.deepcopy(doc); item = bad
         for k in path[:-1]: item = item[k]
@@ -125,7 +134,7 @@ def tamper(doc):
         try: check(bad)
         except Exception: continue
         raise AssertionError('tamper accepted ' + str(path))
-    print('Rejected eight tampered expectations.')
+    print('Rejected nine tampered expectations.')
 
 
 if __name__ == '__main__':

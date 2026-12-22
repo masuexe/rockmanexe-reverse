@@ -74,7 +74,20 @@ opponent R/L record.  HP and SP decide whether the inserted action runs; they
 do not gate the entry.  The stage bytes at +0x150, +0x154, +0x164 and +0x1B0
 do not change the choice in these probes; the disassembly at 0x08033D76 and
 0x08033DE6 tests the nibble of [stage+0x194] and [stage+0x196] and then loads
-a pointer from a slot.  The record number is still not derived.
+a pointer from a slot.
+
+### 3c. The 21 vs 22 choice is the opponent gauge
+
+With both R and L valid, the opponent gauge (0x0200B99B) selects the record:
+
+- gauge < 70 selects the L record (22).
+- gauge >= 70 selects the R record (21).
+
+The boundary is 69 -> 22 and 70 -> 21 on the R15 step-23 snapshot.  The same
+boundary holds on the 184 pre-slot snapshot and the mirror 9740 snapshot.  It
+also matches every recorded entry: baseline 10242 (gauge 70) -> 21, 184 9090
+(gauge 60) -> 22, mirror 9741 (gauge 65) -> 22, R15 step 23 (gauge 75) -> 21.
+The predictor now uses this rule when slot_record is None.
 
 ### 3b. stage+0x198 changes the entry branch
 
@@ -155,8 +168,7 @@ all 11 actions match.
 
 ## 9. Open
 
-- The R/L record choice rule (21 in the R15 probe, 22 in the R14 184 control).
-  The non-empty test is the record tag (3a); +0x198 is part of the branch
-  state (3b); the choice between two non-empty slots is open.
+- The 21 vs 22 choice is the opponent gauge (3c); the non-empty test is the
+  record tag (3a).
 - The post-selection Slot-In is measured once (0xC0DE); more seeds are needed
   to confirm the exact trigger timing.
