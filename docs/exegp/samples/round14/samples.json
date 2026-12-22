@@ -1475,7 +1475,7 @@
    "actions": 15,
    "digest": "d609e8c985c9a96df08451424bf1ffe992ab3348c3c1fd88d5aadb0a1f5bce2f",
    "matched": false,
-   "observed": "first divergence at action 2 (chip 36 target draw, fixed); then action 5 (tail tie, fixed); then action 12",
+   "observed": "progress: action2 chip36 (fixed), action5 tail tie (fixed), action12 sub3=1 (fixed), then action14 divergence",
    "seed": "0x6A51"
   }
  ],

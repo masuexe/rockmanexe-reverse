@@ -31,7 +31,9 @@ KO.  The script is `scripts/exegp_round14_mirror.py`; the input records are
   the 0x6A51 seed.
 - after every action: if opponent gauge 0x0200B99B >= 60, evaluate
   v1=nxt(word)%100; entry if v1<50.  sub3 table: 0x08150EBC[gauge//5].
-  On success the opponent gauge becomes 0; the inserted record 22 acts next.
+  On success the opponent gauge becomes 0.  sub3=4: the inserted record 22
+  acts next.  sub3=1: no record action; the turn goes to its settlement draw
+  and the next selection (found from the 0x6A51 seed at 9462/9534/9535).
 - KO: one extra draw at 0x0802C4AD when HP reaches 0.
 
 ## Result
@@ -46,11 +48,10 @@ The frozen prediction digest is
 - seed 0x1B7D: predicted 16 actions; all 16 matched the emulator, final HP
   200/0 (digest d609e8c9...).
 - seed 0x6A51: first frozen prediction missed at action 2 because chip 36's
-  0x0032 target draw was not modelled.  After adding that, the next divergence
-  was action 5: the tail pair is a tie resolved by adv(word,2)&1 (fixed, and
-  chip 200 draws are 3+tied).  It now diverges at action index 12 (predicted
-  record 22, observed record 1).  This seed is a recorded failure, not a
-  success.
+  0x0032 target draw was not modelled.  Next divergences: action 5 (tail pair
+  tie, fixed), action 12 (sub3=1 ends the turn without a record action;
+  fixed), then action 14 (predicted actor 4: 41095->64431 HP 180/40; observed
+  41095->20398 HP 180/0).  This seed is a recorded failure, not a success.
 
 ## Coverage and missing
 
