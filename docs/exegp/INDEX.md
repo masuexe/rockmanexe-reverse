@@ -679,6 +679,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_round13_check.py` checks the round-13 cross-turn path (also supports `--tamper-test`),
 `python3 scripts/exegp_round14_check.py` checks the round-14 Slot-In and mirror sample (also supports `--tamper-test`),
 `python3 scripts/exegp_round14_mirror.py` checks the full mirror route predictor,
+`python3 scripts/exegp_round14_events.py` writes the round-14 mirror event stream JSONL,
 `python3 scripts/exegp_natural_entry.py` for notes/natural-entry.md,
 `python3 scripts/exegp_record_table_alignment.py` for notes/record-table-alignment.md,
 `python3 scripts/exegp_turn1_actions.py` for notes/turn1-actions.md,
