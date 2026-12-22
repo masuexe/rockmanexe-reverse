@@ -98,6 +98,15 @@ HP), KO word E32D. The inserted record 22 is an input. A frozen seed 0x1B7D
 blind matched 16/16 actions; seed 0x6A51: after the tail tie, sub3=1 and chip 36-38 rules (incl. id 36
 damage = AP x turn) the predicted 15 actions match the observed 15.
 
+## 4d. Machine-readable event stream
+
+`scripts/exegp_round14_events.py` writes one JSON object per line for the
+19 mirror actions: `frame`, `side`, `actor`, `chip`, `targets`, `hp_before`,
+`hp_after`, `sp_changes`, `field`, `word_before`, `word_after`, `draws`,
+`gauges_before`, `gauges_after`, `stage_before`, `stage_after`,
+`chip_hp_changes`, `damage`, `ko_draw`.  The rows cross-check the predictor
+against the observation.
+
 ## 5. Blind tests and checks
 
 Three frozen-before-run tests:
