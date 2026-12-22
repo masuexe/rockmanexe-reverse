@@ -1,5 +1,7 @@
 # EXEGP (A89J): round-8 action initiative and continuous pair prediction
 
+> **Follow-up.** [Two-sided draw tests](round8-chip68-side.md) found an extra draw for opponent chip 68. Chips 30 and 31 have variable counts. Keep the fixed table below scoped to its recorded scenarios.
+
 This note corrects the round-7 scheduler model and records the verified round-8
 rules. The round-7 fixture files and checker stay unchanged for regression.
 
