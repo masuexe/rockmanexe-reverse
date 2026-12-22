@@ -1,0 +1,279 @@
+{
+ "schema": "exegp-battle-assets-frame-v1",
+ "sample_id": "R4-S01",
+ "note": "R4-S01 is the round-4 baseline: player navi 200, opponent navi 239. Coordinates are 240x160 screen pixels. Hashes are from the local mGBA run, not a committed image.",
+ "capture": {
+  "core_frame_counter": 5418,
+  "idle_wait_frames": 3000,
+  "state_word": "03000117",
+  "hp": [
+   500,
+   500
+  ],
+  "screen_sha256": "8257d3cd74fe683d6fd5a4ab2280f74ca91c0fabd94be440fb3981d947715b7d",
+  "oam_sha256": "0f2f7c85233c576afbed00f243dd29bd9c5a5d68edaa2b72b59e6af2f656e4e1",
+  "vram_sha256": "a5405792193b2d2f09fe231ec9023d60f25bba51f6f27abbc60292cc8bddd4ee",
+  "palette_sha256": "cf00fbee987e5a4a56a8de8e350c51b5e574410c3ddbb743586ac0d3e2bd8380"
+ },
+ "ppu_registers": {
+  "DISPCNT": "0x3600",
+  "DISPSTAT": "0x29",
+  "BG0CNT": "0xc008",
+  "BG1CNT": "0x405",
+  "BG2CNT": "0x260e",
+  "BG3CNT": "0x4204",
+  "WININ": "0x3f",
+  "WINOUT": "0xa",
+  "BLDCNT": "0x3f3f",
+  "BLDALPHA": "0x60a"
+ },
+ "layers": {
+  "BG1": {
+   "screen_base": "0x06002000",
+   "char_base": "0x06004000",
+   "role": "HUD"
+  },
+  "BG2": {
+   "screen_base": "0x06003000",
+   "char_base": "0x0600C000",
+   "role": "battle background and floor"
+  },
+  "OBJ": {
+   "base": "0x06010000",
+   "role": "the two navi composites"
+  }
+ },
+ "navi_oam": {
+  "visible_entries": 10,
+  "origin_player": [
+   37,
+   36
+  ],
+  "origin_opponent": [
+   164,
+   36
+  ],
+  "entries": [
+   {
+    "oam_index": 0,
+    "attr0": 4140,
+    "attr1": 53,
+    "attr2": 1219,
+    "x": 53,
+    "y": 44,
+    "width": 8,
+    "height": 8,
+    "tile": 195,
+    "priority": 1,
+    "palette": 0,
+    "hflip": 0,
+    "vflip": 0,
+    "role": "player",
+    "navi_id": 200,
+    "rel_x": 16,
+    "rel_y": 8
+   },
+   {
+    "oam_index": 1,
+    "attr0": 4172,
+    "attr1": 37,
+    "attr2": 1218,
+    "x": 37,
+    "y": 76,
+    "width": 8,
+    "height": 8,
+    "tile": 194,
+    "priority": 1,
+    "palette": 0,
+    "hflip": 0,
+    "vflip": 0,
+    "role": "player",
+    "navi_id": 200,
+    "rel_x": 0,
+    "rel_y": 40
+   },
+   {
+    "oam_index": 2,
+    "attr0": 4132,
+    "attr1": 16445,
+    "attr2": 1216,
+    "x": 61,
+    "y": 36,
+    "width": 16,
+    "height": 16,
+    "tile": 192,
+    "priority": 1,
+    "palette": 0,
+    "hflip": 0,
+    "vflip": 0,
+    "role": "player",
+    "navi_id": 200,
+    "rel_x": 24,
+    "rel_y": 0
+   },
+   {
+    "oam_index": 3,
+    "attr0": 4148,
+    "attr1": 32813,
+    "attr2": 1024,
+    "x": 45,
+    "y": 52,
+    "width": 32,
+    "height": 32,
+    "tile": 0,
+    "priority": 1,
+    "palette": 0,
+    "hflip": 0,
+    "vflip": 0,
+    "role": "player",
+    "navi_id": 200,
+    "rel_x": 8,
+    "rel_y": 16
+   },
+   {
+    "oam_index": 4,
+    "attr0": 20552,
+    "attr1": 32810,
+    "attr2": 1152,
+    "x": 42,
+    "y": 72,
+    "width": 32,
+    "height": 16,
+    "tile": 128,
+    "priority": 1,
+    "palette": 0,
+    "hflip": 0,
+    "vflip": 0,
+    "role": "player",
+    "navi_id": 200,
+    "rel_x": 5,
+    "rel_y": 36
+   },
+   {
+    "oam_index": 5,
+    "attr0": 20549,
+    "attr1": 37031,
+    "attr2": 5204,
+    "x": 167,
+    "y": 69,
+    "width": 32,
+    "height": 16,
+    "tile": 84,
+    "priority": 1,
+    "palette": 1,
+    "hflip": 1,
+    "vflip": 0,
+    "role": "opponent",
+    "navi_id": 239,
+    "rel_x": 3,
+    "rel_y": 33
+   },
+   {
+    "oam_index": 6,
+    "attr0": 4172,
+    "attr1": 4292,
+    "attr2": 5268,
+    "x": 196,
+    "y": 76,
+    "width": 8,
+    "height": 8,
+    "tile": 148,
+    "priority": 1,
+    "palette": 1,
+    "hflip": 1,
+    "vflip": 0,
+    "role": "opponent",
+    "navi_id": 239,
+    "rel_x": 32,
+    "rel_y": 40
+   },
+   {
+    "oam_index": 7,
+    "attr0": 20548,
+    "attr1": 37028,
+    "attr2": 5140,
+    "x": 164,
+    "y": 68,
+    "width": 32,
+    "height": 16,
+    "tile": 20,
+    "priority": 1,
+    "palette": 1,
+    "hflip": 1,
+    "vflip": 0,
+    "role": "opponent",
+    "navi_id": 239,
+    "rel_x": 0,
+    "rel_y": 32
+   },
+   {
+    "oam_index": 8,
+    "attr0": 4132,
+    "attr1": 37028,
+    "attr2": 5136,
+    "x": 164,
+    "y": 36,
+    "width": 32,
+    "height": 32,
+    "tile": 16,
+    "priority": 1,
+    "palette": 1,
+    "hflip": 1,
+    "vflip": 0,
+    "role": "opponent",
+    "navi_id": 239,
+    "rel_x": 0,
+    "rel_y": 0
+   },
+   {
+    "oam_index": 9,
+    "attr0": 20550,
+    "attr1": 37029,
+    "attr2": 5264,
+    "x": 165,
+    "y": 70,
+    "width": 32,
+    "height": 16,
+    "tile": 144,
+    "priority": 1,
+    "palette": 1,
+    "hflip": 1,
+    "vflip": 0,
+    "role": "opponent",
+    "navi_id": 239,
+    "rel_x": 1,
+    "rel_y": 34
+   }
+  ]
+ },
+ "idle": {
+  "name": "settled battle idle",
+  "core_frame_counter": 5418,
+  "state_word": "03000117",
+  "hp": [
+   500,
+   500
+  ],
+  "navi_frame_index": 0,
+  "navi_oam": "same as navi_oam"
+ },
+ "shotgun": {
+  "name": "R4-S01 turn-1 order-1 Shotgun",
+  "core_frame_counter": 5744,
+  "state_word": "03000301",
+  "state_word_before": "03000000",
+  "hp_before": [
+   500,
+   500
+  ],
+  "hp_after": [
+   500,
+   470
+  ],
+  "navi_frame_index": 0,
+  "navi_oam": "same as navi_oam",
+  "trigger": "after 3000 blank frames: ten press(A,1,30), then press A once; first HP change is frame 5744",
+  "r4_sample_event": "order 1: chip_id 4 ショットガン, press 12, right HP 500 -> 470"
+ },
+ "ppu_registers_note": "busRead16 values. BGxHOFS/BGxVOFS are write-only and read 0x7838 (open bus), so they are excluded; the HBlank BG2HOFS sources are 0x02000ED0 and 0x02001ED0."
+}
