@@ -107,6 +107,18 @@ large r2 1; 255: all 1); that range is not modelled.  The second draw
 (0x08033C2B) leads to a 0-99 roll at 0x0804DBF0 and the compare at
 0x08033C38; the first is 0x0802EDEB.
 
+### 3b. Trigger caveat and key duration
+
+Gauge >= 60 is necessary at the 10639 check, but not sufficient in general.
+After frame 12004 on the mirror route the gauge is 90 and the word 163D gives
+nxt(word)%100 = 27, which satisfies the v1 rule. No 05xx stage appears; the
+next event is the KO at 12660 (stage 04000301).  So another unknown state
+condition suppresses the check there.  Do not use gauge alone as a trigger.
+
+Key hold: at frame 3040 holding L for 1, 2, 3, 5 or 10 frames all give the
+same 3355 03000501 and player gauge -> 0.  Duration did not change
+this result in that range.  One frame is enough.
+
 ## 4. Slot-In success state chain
 
 Baseline turn 2, after the normal 9555 action: 10242 03000504, 10243
