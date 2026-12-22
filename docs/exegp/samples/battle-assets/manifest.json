@@ -51,7 +51,8 @@
   "satellite3_effect_1796": "effect_pixel_validation.json: 1796/1796",
   "bg1_20254": "bg_layer_validation.json: 20254/20254",
   "bg2_13761": "bg_layer_validation.json: 13761/13761 after coverage mask",
-  "full_frame_38400": "bg_layer_validation.json composite: 38400/38400"
+  "full_frame_38400": "bg_layer_validation.json composite: 38400/38400",
+  "bg_action_frame_30767": "bg_layer_validation.json action_frame_5927: BG1+BG2 30767/30767 outside OAM"
  },
  "unfinished": [
   "chips 1,7,19,23,31,145,188",
