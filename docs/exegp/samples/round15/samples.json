@@ -1599,6 +1599,19 @@
    "69": 22,
    "70": 21
   },
+  "fallback": {
+   "only_L_valid": {
+    "gauge_60": 22,
+    "gauge_70": 22,
+    "gauge_75": 22
+   },
+   "only_R_valid": {
+    "gauge_60": "no entry",
+    "gauge_70": 21,
+    "gauge_75": 21
+   }
+  },
+  "formula": "choose 21 if opponent gauge >= 70 and tag(21) != 0; else choose 22 if tag(22) != 0; else no entry",
   "matches": {
    "184_9090_gauge60": 22,
    "baseline_10242_gauge70": 21,
@@ -1623,7 +1636,8 @@
     "gauge_70_75": 21,
     "name": "mirror_9740"
    }
-  ]
+  ],
+  "tag_gate": "both tags zero means no entry even with gauge >= 60 and the v1 rule"
  },
  "rl_enable_probe": [
   {
