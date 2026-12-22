@@ -1475,7 +1475,7 @@
    "actions": 15,
    "digest": "d609e8c985c9a96df08451424bf1ffe992ab3348c3c1fd88d5aadb0a1f5bce2f",
    "matched": false,
-   "observed": "progress: action2 chip36 (fixed), action5 tail tie (fixed), action12 sub3=1 (fixed), then action14 divergence",
+   "observed": "progress: action2 chip36 (target draw unknown), action5 tail tie (fixed), action12 sub3=1 (fixed); stops at chip 36 because ids 36-38 are outside the verified table",
    "seed": "0x6A51"
   }
  ],
