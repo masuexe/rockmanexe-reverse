@@ -8,6 +8,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x020380C0	A6BE	ram	gNavRcyclLastNavi	struct	verified	docs/exe3/chips.md	Global last Navi chip record {eff_id, param, boosted_dmg} written by 0x0800906E
 0x020389A0	A6BE	ram	gAttackObjPool	32x0xD4	verified	docs/exe3/rom-map.md	Pool 3 battle attack/obstacle objects (32 slots x 0xD4 B)
 0x03005E00	A6BE	iwram	IwramCodeBase	0x17AC B	verified	docs/exe3/rom-map.md	IWRAM hot code copied from 0x08235F00 (US) / 0x08235B00 (JP)
+0x03006068	A3XE	fn	PaletteTransform_ApplyIWRAM	r0=color,r2=mode,r6=bytes,r7=dst	verified	docs/exe3/notes/verified-chip-mechanics.md	IWRAM per-palette SWAR RGB555 saturated ADD (mode 0, 0x030060AC) / SUB (mode 4, 0x030060D0)
 0x03007020	A6BE	fn	IwramCollisionHitRegister	r0=atk_col,r1=tgt_col	verified	docs/exe3/rom-map.md	Collision & hit registration kernel (per-element buckets, max hit_mod 0..5, dual status bytes)
 0x030070C8	ALL	fn	IwramCollision_CheckInvisFlash	r0=tgt_mask,r1=atk_mask,r2=atk_f5,r3=tgt_f5	verified	docs/exe3/notes/style-change-and-barriers.md	Gates Flash/Invis (coll+0x05 & 0x03) against pierce-invis bit 0x01; zeroes mask before damage/flags/barrier intake (no raw barrier channel in EXE3)
 0x030070EA	ALL	fn	IwramCollision_CheckShadow	r0=tgt_mask,r1=atk_mask,r2=atk_f5,r3=tgt_f5	verified	docs/exe3/notes/style-change-and-barriers.md	Gates Shadow (coll+0x05 & 0x20) against Sword/anti-Shadow mask 0x28 before damage/flags/barrier intake
@@ -24,6 +25,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080016BC	A6BE	fn	GetRNG1	ret:u32	verified	docs/exe3/rom-map.md	System RNG1 generator
 0x08001E9C	A6BE	fn	BgScrollCallbacks	table	verified	docs/exe3/extract-map.md	Background scroll callback code base (JP: 0x08001E64)
 0x08001FA0	A6BE	fn	BgGfxAnimSetup	-	verified	docs/exe3/extract-map.md	Background tile/palette animation setup called by 30 BG handlers
+0x08002470	A3XE	fn	SetPaletteTransform	r0=mode,r1=color,r2=count,r3=slot,r4=dst	verified	docs/exe3/notes/verified-chip-mechanics.md	Write 12-byte palette transform slot (0..19) at [r10+0x64]; mode 0=saturated ADD, 4=SUB; clears slot when r1==0
+0x080024C8	A3XE	fn	ApplyPaletteTransforms	-	verified	docs/exe3/notes/verified-chip-mechanics.md	Copy BG/OBJ shadow palettes to active buffers and apply palette transform slots 0..19 in order via IWRAM 0x03006068
 0x08002700	A6BE	fn	LoadSprite	r0=cat,r1=idx	verified	docs/exe3/extract-map.md	Load battle sprite archive by category & index
 0x08002840	A6BE	fn	SetSpriteAnim	r0=anim	verified	docs/exe3/extract-map.md	Set active sprite animation index
 0x08002878	A6BE	fn	SetSpritePalette	r0=pal	verified	docs/exe3/extract-map.md	Set active sprite palette slot
@@ -371,6 +374,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EE128	A6BE	fn	BarrierVisualTick	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier visual position/depth sync: copies owner xyz, adds z_ofs (+0x03), subtracts 1 from y & z only when +0x06&1 (Auras behind MegaMan; Barriers in front)
 0x080EE198	A6BE	fn	BarrierVisualUpdate	r5=obj	verified	docs/exe3/notes/style-change-and-barriers.md	Barrier visual lifecycle (destroys immediately at 0x080EE1C0 when down_anim==0)
 0x080EE1EC	A6BE	fn	Effect_RisingPuff	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Pool 4 EffObj 0x05 rising puff (14-02 anim 1, +2 px/t; used by Magnum, Shake fallback, AntiDmg, AntiRecv)
+0x080EE5C8	A6BE	fn	EffectObj08_PaletteFlash	r5=obj	verified	docs/exe3/notes/verified-chip-mechanics.md	EffectObj 0x08 variant 0 palette flash (A3XE 0x080EE6B8, A3XJ 0x080EEFB0): slot 17 ADD 0x4210 (+16) on (timer&4)==0 and 0x6318 (+24) on (timer&4)!=0 over BG palettes 0..8
 0x080EE8B0	A6BE	fn	EffectObj_StageWind	r5=obj	verified	docs/exe3/notes/netbattle-stages.md	Eff 0x0A periodic 12t stage Wind/Fan hazard (spawns Atk 0x1E air gust via 0x080D926C with alliance=side^1, param=b0^1, sandstorm dmg=50)
 0x080EE9E4	A6BE	fn	Eff_JapanMan	r5=obj	verified	docs/exe3/chips.md	Dim `0x080FD9B0` (sub 78, eff `0x4A`, p=0) -> Actor `0x61` `0x080D391C`, Eff `0x0B` `0x080EE9E4`. Spr: `08-10` (anim 0/6/5 + spear overlay `7+anim`, shadow ON). SFX: `0x92`, `0x132
 0x080EED0C	A6BE	table	Eff0E_Table	4x 2B {simple_fx_row, sfx}	verified	docs/exe3/notes/battle-audio-and-deletion.md	Eff[0x0E] storm table; row 2 (Balance) = {0x2C (lightning 0c-2c), 0xBB}
