@@ -35,8 +35,8 @@ returns r1 one and takes a separate path.
   modifier 0, spark 0A and sprite category FF (no flight image). The
   muzzle attachment still uses NaviStats +23. Action 66 (080BD0B8) uses
   animations 4, 3, 7, 16. At 51 remaining of 60 it plays AB and calls
-  080A5E38. Attack 8F uses sprite 0C-09, height 16, collision 7/5,
-  modifier 3. Speed table 080A5DE0 starts at 4 pixels per tick. Paths at
+  080A5E38. Attack 8F uses sprite 0C-09, height 16, collision 7/5 (`slash` / `hits_navis`),
+  modifier 3, spark 6 (080A5C6E..080A5C7A). Speed table 080A5DE0 starts at 4 pixels per tick. Paths at
   080A5E04 depend on row. In the middle it continues straight offscreen.
   From an edge it reaches the far column, crosses to the opposite edge,
   then reverses horizontally. Action 68 highlights the next square four
@@ -61,11 +61,15 @@ returns r1 one and takes a separate path.
   Attack 72 variant 2 has a one-count delay, no warning, a solid-panel
   check, effect 57 (10-54), modifier 1 and sound BB. Action 8F (080C0D64)
   attaches row 1E animation 32, waits 20 ticks then travels for eight
-  ticks to (4-side,2). Occupancy mask 0F800000 cancels the blast. On
+  ticks to (4-side,2). Landing table 080C0E88 checks `require = 0` and
+  `exclude = 0F800000` (so occupancy cancels the blast, while broken/hole
+  panels do not). On
   success it plays FC, uses animation 15 and effect 59 (08-19 animation
   35), then returns after a 60-count hold. 080C0F5E starts one square
   beyond the landing panel and reads the six offsets via 08013030.
-  Each of the two far columns receives three 1705FF01 hits, modifier 3.
+  Each of the two far columns receives three 1705FF01 hits (`thrown_piercing_break`,
+  breaks guard and pierces invisible), modifier 3, each with hitbox timer `[r0+0x20] = 10`
+  (080C0FBC).
   0800A348 is skipped on already cracked panels.
 
 ### Additional projectile checks
