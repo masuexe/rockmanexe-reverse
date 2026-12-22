@@ -1421,6 +1421,41 @@
   "rule_says_entry": true,
   "word": 5980
  },
+ "state_198_probe": {
+  "before_entry": [
+   {
+    "entry_stage": "03000504",
+    "used": [
+     21
+    ],
+    "value": 0
+   },
+   {
+    "entry_stage": "03000501",
+    "used": [],
+    "value": 1
+   },
+   {
+    "entry_stage": "03000504",
+    "used": [
+     22
+    ],
+    "value": 2
+   },
+   {
+    "entry_stage": "03000504",
+    "used": [],
+    "value": 3
+   }
+  ],
+  "natural_entry_values": {
+   "184_9090": 2,
+   "baseline_10242": 32,
+   "mirror_9741": 2
+  },
+  "note": "stage+0x198 before the entry frame on the baseline snapshot",
+  "rule": "stage+0x198 is written during the entry frame and changes the branch; it is not a stable pre-entry selector"
+ },
  "tag_gate_probe": [
   {
    "change": "none",

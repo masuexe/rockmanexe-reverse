@@ -76,6 +76,26 @@ do not change the choice in these probes; the disassembly at 0x08033D76 and
 0x08033DE6 tests the nibble of [stage+0x194] and [stage+0x196] and then loads
 a pointer from a slot.  The record number is still not derived.
 
+### 3b. stage+0x198 changes the entry branch
+
+The byte at stage+0x198 is 0 before the entry and is written during the entry
+frame.  In the baseline entry (10242) it becomes 0x20; in the 184 entry (9090)
+it becomes 0x02; the mirror entry (9741) also becomes 0x02.
+
+If the byte is set before the entry frame on the baseline snapshot:
+
+| +0x198 before entry | entry stage | record used |
+|---:|---|---|
+| 0 | 03000504 | 21 |
+| 1 | 03000501 | (short branch) |
+| 2 | 03000504 | 22 |
+| 3 | 03000504 | not measured |
+
+So +0x198 is part of the branch/record state, not a simple R/L selector: the
+game itself writes it during the entry.  Which earlier state produces 0x20 vs
+0x02 is not decoded.  The slot path bytes and the player/opponent selection
+lists do not change the 21/22 choice.
+
 ## 4. Chip 38 draws
 
 The round-14 mirror model advanced the word once for chip 38 while adding two
@@ -86,7 +106,7 @@ unchanged (B957 -> 7CCD, 3 draws).
 ## 5. Open
 
 - The R/L record choice rule (21 in the R15 probe, 22 in the R14 184 control).
-- The non-empty test is the record tag (section 3a); the choice between two
-  non-empty slots is open.
+  The non-empty test is the record tag (3a); +0x198 is part of the branch
+  state (3b); the choice between two non-empty slots is open.
 - The 03000501 recovery rule comparison (188 10640, 6A51 short branch).
 - Two new frozen blind openings.
