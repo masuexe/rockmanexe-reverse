@@ -129,3 +129,33 @@ composites. The OBJ tile hash of 0x10000..0x12000 is unchanged. No recovery
 sprite was found in the OBJ layer for this event. This is a measured
 negative result, not a missing sample. A healing effect may be drawn by
 another layer (HUD, BG or a screen effect) and that layer was not decoded.
+
+## 9. Validated Satellite 3 effect (frame 7769, chip 68)
+
+The frame-7769 Satellite 3 effect draws 13 extra OAM entries 0..12 with
+palette bank 6. The tile data is not selected through a 20-byte descriptor
+record. The upload log shows 16 raw blocks of 0x160 bytes:
+
+    083D9028 -> 06013000    08426E48 -> 06013200
+    083D9188 -> 06013400    08426FA8 -> 06013600
+    083D92E8 -> 06013800    08427108 -> 06013A00
+    083D9448 -> 06013C00    08427268 -> 06013E00
+    084273C8 -> 06014200    08427528 -> 06014600
+    08427688 -> 06014A00    084277E8 -> 06014E00
+    08427948 -> 06015200    08427AA8 -> 06015600
+    08427C08 -> 06015A00    08427D68 -> 06015E00
+
+The palette comes from record 0x084268B4 palette block 0x08427EBC, first
+palette at block+12. A decode with those ROM tiles, that ROM palette and the
+captured OAM entries paints 1796 opaque pixels and matches the independent
+frame-7769 capture 1796 of 1796 (0 mismatched).
+
+So two effect formats exist:
+
+| Format | Example | Tile source |
+|---|---|---|
+| 20-byte descriptor record | Shotgun, Triple Needle, Charge Shot | record + tile_offset, chunked |
+| direct block upload | Satellite 3 | raw 0x160-byte ROM blocks |
+
+The direct-block path does not use the record's tile_offset field. This is a
+measured format difference, not a guess.

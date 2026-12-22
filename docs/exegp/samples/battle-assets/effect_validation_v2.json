@@ -61,6 +61,35 @@
     ]
    ],
    "mismatch_cause": "both covering OAM entries set the mosaic bit; no mosaic size reduced the difference; attributed to another layer at those points"
+  },
+  {
+   "name": "Satellite 3 set (chip 68)",
+   "frame": 7769,
+   "descriptor": "0x084268B4 (palette only)",
+   "format": "direct 0x160-byte block uploads",
+   "tile_sources": [
+    "0x083D9028",
+    "0x08426E48",
+    "0x083D9188",
+    "0x08426FA8",
+    "0x083D92E8",
+    "0x08427108",
+    "0x083D9448",
+    "0x08427268",
+    "0x084273C8",
+    "0x08427528",
+    "0x08427688",
+    "0x084277E8",
+    "0x08427948",
+    "0x08427AA8",
+    "0x08427C08",
+    "0x08427D68"
+   ],
+   "palette": "0x08427EBC + 12",
+   "oam_entries": 13,
+   "opaque": 1796,
+   "matched": 1796,
+   "mismatched": 0
   }
  ],
  "first_unexplained_difference": "6 pixels in the Charge Shot effect frame (8703)",
@@ -81,5 +110,6 @@
   "obj_tile_hash_changed": false,
   "result": "negative: no OBJ sprite found for the heal",
   "status": "measured"
- }
+ },
+ "format_note": "Two effect tile formats: 20-byte descriptor record (Shotgun, Triple Needle, Charge Shot) and direct 0x160-byte block upload (Satellite 3)."
 }
