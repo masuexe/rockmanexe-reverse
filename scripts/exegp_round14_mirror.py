@@ -90,12 +90,14 @@ def act(recs, sp, so, field, word, actor, side, tied, turn=1):
                 if recs[str(target)]['hp'] > 0:
                     recs[str(target)]['hp'] = max(0, recs[str(target)]['hp'] - damage)
             elif chip in (36, 37):
+                # Base 1 + accuracy 1 + target 1 = 3 total draws (measured).
                 word = nxt(word); draws += 1
                 target = defender_path(sp, so, side)[2]
                 if recs[str(target)]['hp'] > 0:
                     recs[str(target)]['hp'] = max(0, recs[str(target)]['hp'] - damage)
             elif chip == 38:
-                word = nxt(word); draws += 2
+                # Measured total 4 draws (base 1 + 3): the word advances 3 times.
+                word = nxt(nxt(nxt(word))); draws += 3
                 target = defender_path(sp, so, side)[1]
                 if recs[str(target)]['hp'] > 0:
                     recs[str(target)]['hp'] = max(0, recs[str(target)]['hp'] - damage)

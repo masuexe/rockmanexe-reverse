@@ -30,6 +30,7 @@ Target ROM:
    - **Round-12 field phase** [ROUND12-ACCEPTANCE.md](ROUND12-ACCEPTANCE.md)
    - **Round-13 continuity** [ROUND13-ACCEPTANCE.md](ROUND13-ACCEPTANCE.md)
    - **Round-14 Slot-In and mirror** [ROUND14-ACCEPTANCE.md](ROUND14-ACCEPTANCE.md)
+   - **Round-15 opponent automatic Slot-In** [ROUND15-ACCEPTANCE.md](ROUND15-ACCEPTANCE.md)
 5. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
@@ -446,6 +447,7 @@ Target ROM:
    - [notes/round14-state-machine.md](notes/round14-state-machine.md) — Round 14: Rust-ready Slot-In additions
    - [notes/round14-end.md](notes/round14-end.md) — Round 14: KO and battle-end boundary
    - [notes/round14-mirror-predictor.md](notes/round14-mirror-predictor.md) — Round 14: full mirror-route predictor
+   - [notes/round15-slot-in.md](notes/round15-slot-in.md) — Round 15: opponent automatic Slot-In and R/L gates
    - [notes/round13-continuity.md](notes/round13-continuity.md) — Round 13: continuous turn-1 to turn-3 selection path and random-state carry
    - [notes/round13-state-machine.md](notes/round13-state-machine.md) — Round 13: Rust-ready transition pseudocode
    - [notes/round11-fields.md](notes/round11-fields.md) — field programs and attacks blocked on holes
@@ -680,6 +682,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_round14_check.py` checks the round-14 Slot-In and mirror sample (also supports `--tamper-test`),
 `python3 scripts/exegp_round14_mirror.py` checks the full mirror route predictor,
 `python3 scripts/exegp_round14_events.py` writes the round-14 mirror event stream JSONL,
+`python3 scripts/exegp_round15_check.py` checks the round-15 Slot-In sample (also supports `--tamper-test`),
 `python3 scripts/exegp_natural_entry.py` for notes/natural-entry.md,
 `python3 scripts/exegp_record_table_alignment.py` for notes/record-table-alignment.md,
 `python3 scripts/exegp_turn1_actions.py` for notes/turn1-actions.md,
