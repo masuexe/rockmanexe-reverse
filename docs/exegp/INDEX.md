@@ -26,6 +26,7 @@ Target ROM:
    - **Round-8 acceptance summary** [ROUND8-ACCEPTANCE.md](ROUND8-ACCEPTANCE.md)
    - **Round-9 acceptance summary** [ROUND9-ACCEPTANCE.md](ROUND9-ACCEPTANCE.md)
    - **Round-10 acceptance summary** [ROUND10-ACCEPTANCE.md](ROUND10-ACCEPTANCE.md)
+   - **Round-11 acceptance summary** [ROUND11-ACCEPTANCE.md](ROUND11-ACCEPTANCE.md)
 5. **The chip tables**: [chips.md](chips.md) (the chip name pointer array `0x082A6248`, the
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
@@ -436,6 +437,7 @@ Target ROM:
      and R7-BL02, predictions, hit counts and first divergences
    - [notes/round7-samples.md](notes/round7-samples.md) — Round 7: the exegp-round7-sample-v1 file
      samples/round7/samples.json and the offline checker
+   - [notes/round11-fields.md](notes/round11-fields.md) — field programs and attacks blocked on holes
    - [notes/round10-stage.md](notes/round10-stage.md) — accuracy, defending stats and damage bonuses
    - [notes/round9-action-effects.md](notes/round9-action-effects.md) — chip 30/31 targeting,
      hit checks, chip 68 draw threshold and mid-turn destruction
@@ -661,6 +663,7 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_round8_check.py` checks samples/round8/samples.json (use `--tamper-test` for the tamper check),
 `python3 scripts/exegp_round9_check.py` checks samples/round9/samples.json (also supports `--tamper-test`),
 `python3 scripts/exegp_round10_check.py` checks the R9 stage-2 subset and R10 (also supports `--tamper-test`),
+`python3 scripts/exegp_round11_check.py` checks the R11 field trials (also supports `--tamper-test`),
 `python3 scripts/exegp_natural_entry.py` for notes/natural-entry.md,
 `python3 scripts/exegp_record_table_alignment.py` for notes/record-table-alignment.md,
 `python3 scripts/exegp_turn1_actions.py` for notes/turn1-actions.md,
