@@ -72,6 +72,9 @@ The frozen prediction digest is
 ## Coverage and missing
 
 Success: 200/200 mirror route from the frame-2419 install (seed E2EA) to the
-KO frame 12660 and its word E32D.  Not predicted: post-KO state machine
-(13396/13775 draws), reward/settlement text, turn limit, simultaneous KO.
-The slot record choice (21 vs 22) is an input, not predicted.
+KO frame 12660 and its word E32D.  The FIRST unpredicted frame is 12661.
+The missing rule is the post-KO state machine: the stage sequence that runs
+from 04010301 to 00000000 at 13522, the two word changes (13396: 3 draws;
+13775: 1 draw) and the reward and settlement text.  Also not predicted: the
+10-turn limit and a simultaneous lethal action hit.  The slot record choice
+(21 vs 22) is an input, not predicted.
