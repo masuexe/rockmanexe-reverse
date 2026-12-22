@@ -20,11 +20,11 @@ palette bank 15. No scroll. Result: 20254 opaque pixels, 20254 match,
 
 ## BG2 (field): 100% match after removing covered pixels
 
-BG2 uses the screen map at 0x06003000 and chars at 0x0600C000. The map is a
-repeating 4-tile pattern (tile indexes 85, 82, 83, 84 with the flip bit).
-Tiles 82..85 match a unique ROM block: 0x08738ABC, 0x08738AFC, 0x08738B3C,
-0x08738B7C. The map itself has no match in the 57 ROM background banks, so
-the map is written at run time.
+BG2 uses the screen map at 0x06003000 and chars at 0x0600C000. The visible
+map rows use a 4x4 tile pattern (tile indexes 82..97 with the flip bit).
+All 16 tiles match one 512-byte ROM block at 0x0878AB54 (tile 82 at +0).
+The map itself has no match in the 57 ROM background banks, so the map is
+written at run time; a 4x4 rule matches only the first visible rows.
 
 BG2 has a per-scanline scroll. HBlank DMA0 copies the 0x02000ED0 table to
 0x04000018. Rows 68..99 use (h=8, v=156), all other rows use (0,0). Render

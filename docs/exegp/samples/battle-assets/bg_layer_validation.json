@@ -28,12 +28,11 @@
   "all_pixels": 38400,
   "all_matched": 16640,
   "tile_sources": [
-   "0x08738ABC",
-   "0x08738AFC",
-   "0x08738B3C",
-   "0x08738B7C"
+   "0x0878AB54 (512 bytes, tiles 82..97)"
   ],
-  "map_source": "runtime-generated (no ROM map match)"
+  "map_source": "runtime-generated (no ROM map match)",
+  "tile_block": "0x0878AB54",
+  "tile_count": 16
  },
  "method": "BG2 compared only on pixels not covered by BG1 opaque pixels or any OAM rectangle; BG1 compared on its opaque pixels",
  "composite": {
