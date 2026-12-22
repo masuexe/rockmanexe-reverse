@@ -53,8 +53,8 @@ The frozen prediction digest is
   tie, fixed), action 12 (sub3=1 ends the turn without a record action;
   fixed), then action 14.  The model now stops at chip 36 because ids 36-38
   are outside the verified neutral table.  Observed at 10918: 4 draws
-  A087 -> 4FAE, 70 damage to the player Navi (180 -> 110? no: 180/70 ->
-  180/0 at the KO), record 4 SP 30 -> 0, record 11 HP 70 -> 0.  An earlier
+  A087 -> 4FAE; the opponent Navi goes 70 -> 0 (KO); record 4 SP 30 -> 0.
+  The chip target rule for id 36 is not measured.  An earlier
   round-14 attempt guessed a word%3 target draw for 36-38; that guess was
   removed because it has no verified support.  This seed is a recorded
   failure, not a success.
