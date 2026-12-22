@@ -1,0 +1,136 @@
+# A89J round 14 — Slot-In and the frame-10640 divergence
+
+The first round-13 divergence is a Slot-In entry.  At frame 10640 the stage
+word becomes 03000501, the word 1D58 goes to 92D1 after two draws, and the
+opponent gauge 0x0200B99B goes 60 -> 0.  HP and SP do not change.  This
+is not a fourth selected action and it is not a new damage source.
+
+## 1. The turn-3 state chain
+
+Primary 188+31 route, turn 3 after selection 3 at 9809:
+
+| frame | stage word | note |
+|---:|---|---|
+| 9809 | 03000201 | selection 3, word F585 -> 1DA5 |
+| 10123 | 03000301 | record 13 chip 4, one draw, 1DA5 -> 1D58 |
+| 10640 | 03000501 | Slot-In entry, two draws, 1D58 -> 92D1 |
+| 10641 | 03000502 | next frame |
+| 10711 | 03000000 | 70 frames of 03000502 end |
+| 10712 | 03000301 | record 1 chip 52, one draw, 92D1 -> F9A1 |
+| 11074 | 03000301 | record 16 chip 1, two draws, F9A1 -> 18F4 |
+| 11414 | 03000301 | record 4 chip 36, two draws, 18F4 -> 2578 |
+| 12071 | 04000301 | record 8 chip 85, opponent HP 20 -> 0 |
+
+The two entry draws have LR 0x0802EDEB and 0x08033C2B (the second is new;
+the first is the ordinary draw site).  They are two draws; the ordinary
+action that follows at 10712 is one draw.
+
+A no-slot control sets the opponent gauge byte at 0x0200B99B to 59 at frame
+10639 (before the frame).  The 10640 event disappears: stage stays 03000301
+and the word follows the R13 prediction 1D58 -> 9C56 (record 1, one draw).
+At 60 or more the slot branch appears.  This is a hard boundary from the
+intervention: 59/60 no, 60/60 yes, 59/59 no, 60/64 yes.
+
+## 2. Gauge storage and growth
+
+The two slot-in gauges are two adjacent bytes in the battle stage record:
+
+- 0x0200B99A = stage + 0x18A = player gauge.
+- 0x0200B99B = stage + 0x18B = opponent gauge.
+
+Both start at 0.  Each resolved action of either side adds 5 to both bytes.
+The field phase and selection do not change them.  The baseline sequence is
+0,5,10,15,20,25,30,35,40,45,50,55,60,65,70 over its first 14 actions.
+The 184 control is the same.  Values of 95 occur in the mirror route.
+
+- L or R press (player) reads the player gauge and sets 0x0200B99A to 0.
+  The press branch in gBattleStageState3 at 0x08028A3C checks the byte
+  against >4 before it accepts a press.  The first accepted press in our
+  scan was after the first action, when the gauge read 5; no press from
+  index 0 to 12 was accepted.
+- The automatic opponent entry sets 0x0200B99B to 0.  The boundary is at
+  least 60: an intervention at 10639 with 59 stops the entry and 60 starts
+  it.  This is not the same threshold as the player press branch.
+- Both operations reset a gauge to zero.  No subtract remains.  No other
+  state cost was seen at the entry frame itself.
+
+## 3. The entry has three observed live-word outcomes
+
+At frame 10639 the word is 1D58.  Changing only 0x020070F8 gives three
+results after one frame:
+
+| live word before | draws | word after | stage after | class |
+|---:|---:|---:|---|---|
+| 1D58 | 2 | 92D1 | 03000501 | entry, sub2 5, sub3 1 |
+| BEEF | 2 | 5A91 | 03000501 | entry, sub2 5, sub3 1 |
+| F585 | 2 | AF37 | 03000504 | entry, sub2 5, sub3 4 |
+| 92D1 | 2 | 09A4 | 03000504 | entry, sub2 5, sub3 4 |
+| 1234 | 2 | 7A4C | 03000504 | entry, sub2 5, sub3 4 |
+| 7777 | 2 | 61D7 | 03000504 | entry, sub2 5, sub3 4 |
+| 1111 | 2 | 61E1 | 03000504 | entry, sub2 5, sub3 4 |
+| 0000 | 1 | E4C3 | 03000301 | no entry |
+| FAA6 | 1 | 22A9 | 03000301 | no entry |
+| AF37 | 1 | F72F | 03000301 | no entry |
+| D7D1 | 1 | F9FA | 03000301 | no entry |
+| FFFF | 1 | DFC3 | 03000301 | no entry |
+
+The three classes are: no entry (one draw at 0x0802EDEB; the normal next
+action), an entry with sub3=1 (two draws), and an entry with sub3=4 (two
+draws; the baseline/184 success chain).  The exact threshold behind the
+sub3=1 vs sub3=4 branch is not decoded.  The second draw (0x08033C2B) is
+followed by a 0-99 roll at 0x0804DBF0 and a compare at 0x08033C38.  The
+observed outcomes only fix the boundary for the listed words.  Do not feed
+a measured second word into a predictor.
+
+## 4. Slot-In success state chain
+
+Baseline turn 2, after the normal 9555 action: 10242 03000504, 10243
+03000505, 10341 03000506, 10342 03000507, 10420 03000000, 10421 03000301
+(the record 21 action).  The 184 control: 9090 03000504, 9091 03000505,
+9163 03000506, 9164 03000507, 9242 03000000, 9243 03000301 (record 22).
+The primary turn-3 entry 10640 only reaches 03000501 -> 03000502 -> 03000000
+and returns to the ordinary action 10712.  So 03000501/03000502 is not the
+same sub-chain as the baseline 03000504...03000507.
+
+## 5. Player input L and R
+
+Tested on the baseline route at frame 3040 (A press index 20): press L for
+one frame in place of A.  The state becomes 03000501 at 3355, 03000502 at
+3356, 03000000 at 3426, 03000301 at 3427.  Player gauge 0x0200B99A falls
+5 -> 0; opponent gauge 0x0200B99B stays 5.  No new record HP or SP change
+appears.  The next ordinary action (record 12) is at 3427 instead of 3355.
+R at the same frame and L+R together give the same sequence and the same
+gauge change.  No priority between L and R was observed on this pair.
+
+A scan of A-press indices 0..70: 0..12 do not enter; 13..70 all enter the
+03000501 branch after the appropriate action.  This is a broad range in
+this schedule because the player gauge is already 5 after the first action.
+The old "short window" note used a different press convention.  Key hold
+duration was not fully swept; one-frame holds were used.  L/R entry in
+this test does not produce a subsequent extra record action.
+
+## 6. Records 20, 21 and 22 at frame 2419
+
+| record | tag | chip | HP | SP | AP | w6 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 20 | 0x5501 | 1 | 60 | 150 | 60 | 0x0000 |
+| 21 | 0x5910 | 16 | 120 | 40 | 10 | 0x0020 |
+| 22 | 0x5501 | 1 | 60 | 150 | 60 | 0x0000 |
+
+Baseline turn 2 uses record 21 (chip 16 MiniBomb).  Its action at 10421
+spends SP 40 -> 0 and does 10 to the player Navi and 10 to each selected
+player program (0: 40->30, 2: 120->110, 5: 10->0).  The 184 control uses
+record 22 (chip 1); its action at 9243 takes two draws, SP 150 -> 0 and
+does 60 to the player Navi with no chip HP change.  Record 20 was not the
+target of an observed insertion.  A successful insertion is an extra
+action after the normal tail (record 11 then -1); it does not replace a
+selected action and spends its own SP.  The primary turn-3 entry has no
+following record action; that class is recorded but not explained.
+
+## 7. Open
+
+The exact decision formula for the three live-word classes is not decoded.
+The exact pointer whose change selects record 21 vs 22 is not decoded.
+Key duration and frame-level windows for both buttons are only sampled.
+The 03000501 branch's 0x0200B959 = 0x0b and +0x1a4 values differ from the
+success baseline; their meaning is unknown.

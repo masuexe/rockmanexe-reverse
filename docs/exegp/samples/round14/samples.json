@@ -1,0 +1,1363 @@
+{
+ "blind": [
+  {
+   "digest": "a81cbcaee721a679099b01ea2c166f953f1bdacd86eb5708771f453212749ebf",
+   "id": "R14-BLIND-SELECT-0x6A51",
+   "match": true,
+   "observation": {
+    "opponent_slots": [
+     2,
+     5,
+     9
+    ],
+    "player_slots": [
+     2,
+     5,
+     9
+    ],
+    "postword": "0xabe8"
+   },
+   "prediction": {
+    "id": "R14-BLIND-SELECT-0x6A51",
+    "opponent_nodes": [
+     13,
+     16,
+     20
+    ],
+    "opponent_slots": [
+     2,
+     5,
+     9
+    ],
+    "player_records": [
+     1,
+     4,
+     8
+    ],
+    "player_slots": [
+     2,
+     5,
+     9
+    ],
+    "postword": "0xabe8",
+    "seed": "0x6A51"
+   }
+  },
+  {
+   "digest": "a19d4bdebd25bd363c71c4bbd8448490e18d9387483edf33605b3fdc69ac64cf",
+   "id": "R14-BLIND-GAUGE-THRESHOLD-2",
+   "observation": [
+    {
+     "opponent_gauge": 57,
+     "stage": "03000301",
+     "word": "0x9c56"
+    },
+    {
+     "opponent_gauge": 63,
+     "stage": "03000501",
+     "word": "0x92d1"
+    }
+   ],
+   "prediction": {
+    "cases": [
+     {
+      "expect_stage": "03000301",
+      "expect_word": "0x9c56",
+      "opponent_gauge": 57
+     },
+     {
+      "expect_stage": "03000501",
+      "expect_word": "0x92d1",
+      "opponent_gauge": 63
+     }
+    ],
+    "frame": 10639,
+    "id": "R14-BLIND-GAUGE-THRESHOLD-2"
+   }
+  }
+ ],
+ "mirror_route": {
+  "events": [
+   {
+    "chip_hp_changes": [],
+    "draws": 3,
+    "frame": 2807,
+    "gauges_after": [
+     5,
+     5
+    ],
+    "gauges_before": [
+     0,
+     0
+    ],
+    "hp_after": [
+     500,
+     440
+    ],
+    "hp_before": [
+     500,
+     500
+    ],
+    "sp_changes": [
+     [
+      0,
+      150,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 31949,
+    "word_before": 47447
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 2,
+    "frame": 3138,
+    "gauges_after": [
+     10,
+     10
+    ],
+    "gauges_before": [
+     5,
+     5
+    ],
+    "hp_after": [
+     440,
+     440
+    ],
+    "hp_before": [
+     500,
+     440
+    ],
+    "sp_changes": [
+     [
+      12,
+      150,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 58173,
+    "word_before": 31949
+   },
+   {
+    "chip_hp_changes": [
+     [
+      5,
+      300,
+      230
+     ]
+    ],
+    "draws": 2,
+    "frame": 3479,
+    "gauges_after": [
+     15,
+     15
+    ],
+    "gauges_before": [
+     10,
+     10
+    ],
+    "hp_after": [
+     370,
+     440
+    ],
+    "hp_before": [
+     440,
+     440
+    ],
+    "sp_changes": [
+     [
+      14,
+      80,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 59437,
+    "word_before": 58173
+   },
+   {
+    "chip_hp_changes": [
+     [
+      18,
+      40,
+      0
+     ]
+    ],
+    "draws": 1,
+    "frame": 4037,
+    "gauges_after": [
+     20,
+     20
+    ],
+    "gauges_before": [
+     15,
+     15
+    ],
+    "hp_after": [
+     370,
+     370
+    ],
+    "hp_before": [
+     370,
+     440
+    ],
+    "sp_changes": [
+     [
+      2,
+      80,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 50508,
+    "word_before": 59437
+   },
+   {
+    "chip_hp_changes": [
+     [
+      12,
+      60,
+      20
+     ],
+     [
+      14,
+      150,
+      110
+     ]
+    ],
+    "draws": 2,
+    "frame": 4693,
+    "gauges_after": [
+     25,
+     25
+    ],
+    "gauges_before": [
+     20,
+     20
+    ],
+    "hp_after": [
+     370,
+     330
+    ],
+    "hp_before": [
+     370,
+     370
+    ],
+    "sp_changes": [
+     [
+      5,
+      50,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 64166,
+    "word_before": 50508
+   },
+   {
+    "chip_hp_changes": [
+     [
+      5,
+      230,
+      180
+     ]
+    ],
+    "draws": 4,
+    "frame": 5432,
+    "gauges_after": [
+     30,
+     30
+    ],
+    "gauges_before": [
+     25,
+     25
+    ],
+    "hp_after": [
+     320,
+     330
+    ],
+    "hp_before": [
+     370,
+     330
+    ],
+    "sp_changes": [
+     [
+      11,
+      30,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 35652,
+    "word_before": 64166
+   },
+   {
+    "chip_hp_changes": [
+     [
+      14,
+      110,
+      60
+     ]
+    ],
+    "draws": 3,
+    "frame": 5990,
+    "gauges_after": [
+     35,
+     35
+    ],
+    "gauges_before": [
+     30,
+     30
+    ],
+    "hp_after": [
+     320,
+     280
+    ],
+    "hp_before": [
+     320,
+     330
+    ],
+    "sp_changes": [
+     [
+      -1,
+      30,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 14936,
+    "word_before": 35652
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 1,
+    "frame": 6579,
+    "gauges_after": [
+     35,
+     35
+    ],
+    "gauges_before": [
+     35,
+     35
+    ],
+    "hp_after": [
+     320,
+     280
+    ],
+    "hp_before": [
+     320,
+     280
+    ],
+    "sp_changes": [
+     [
+      -1,
+      0,
+      30
+     ],
+     [
+      0,
+      0,
+      150
+     ],
+     [
+      2,
+      0,
+      80
+     ],
+     [
+      5,
+      0,
+      50
+     ],
+     [
+      11,
+      0,
+      30
+     ],
+     [
+      12,
+      0,
+      150
+     ],
+     [
+      14,
+      0,
+      80
+     ]
+    ],
+    "stage_after": "02000000",
+    "stage_before": "03000000",
+    "word_after": 40167,
+    "word_before": 14936
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 8,
+    "frame": 6580,
+    "gauges_after": [
+     35,
+     35
+    ],
+    "gauges_before": [
+     35,
+     35
+    ],
+    "hp_after": [
+     320,
+     280
+    ],
+    "hp_before": [
+     320,
+     280
+    ],
+    "sp_changes": [
+     [
+      23,
+      1539,
+      2052
+     ]
+    ],
+    "stage_after": "03000201",
+    "stage_before": "02000000",
+    "word_after": 56961,
+    "word_before": 40167
+   },
+   {
+    "chip_hp_changes": [
+     [
+      7,
+      130,
+      100
+     ]
+    ],
+    "draws": 1,
+    "frame": 6868,
+    "gauges_after": [
+     40,
+     40
+    ],
+    "gauges_before": [
+     35,
+     35
+    ],
+    "hp_after": [
+     290,
+     280
+    ],
+    "hp_before": [
+     320,
+     280
+    ],
+    "sp_changes": [
+     [
+      13,
+      180,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 26908,
+    "word_before": 56961
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 2,
+    "frame": 7416,
+    "gauges_after": [
+     45,
+     45
+    ],
+    "gauges_before": [
+     40,
+     40
+    ],
+    "hp_after": [
+     290,
+     220
+    ],
+    "hp_before": [
+     290,
+     280
+    ],
+    "sp_changes": [
+     [
+      0,
+      150,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 63991,
+    "word_before": 26908
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 2,
+    "frame": 7757,
+    "gauges_after": [
+     50,
+     50
+    ],
+    "gauges_before": [
+     45,
+     45
+    ],
+    "hp_after": [
+     230,
+     220
+    ],
+    "hp_before": [
+     290,
+     220
+    ],
+    "sp_changes": [
+     [
+      16,
+      150,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 7514,
+    "word_before": 63991
+   },
+   {
+    "chip_hp_changes": [
+     [
+      20,
+      60,
+      0
+     ]
+    ],
+    "draws": 1,
+    "frame": 8097,
+    "gauges_after": [
+     55,
+     55
+    ],
+    "gauges_before": [
+     50,
+     50
+    ],
+    "hp_after": [
+     230,
+     160
+    ],
+    "hp_before": [
+     230,
+     220
+    ],
+    "sp_changes": [
+     [
+      3,
+      90,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 42582,
+    "word_before": 7514
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 2,
+    "frame": 8754,
+    "gauges_after": [
+     60,
+     60
+    ],
+    "gauges_before": [
+     55,
+     55
+    ],
+    "hp_after": [
+     230,
+     160
+    ],
+    "hp_before": [
+     230,
+     160
+    ],
+    "sp_changes": [
+     [
+      7,
+      90,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 62365,
+    "word_before": 42582
+   },
+   {
+    "chip_hp_changes": [
+     [
+      7,
+      100,
+      50
+     ]
+    ],
+    "draws": 4,
+    "frame": 9183,
+    "gauges_after": [
+     65,
+     65
+    ],
+    "gauges_before": [
+     60,
+     60
+    ],
+    "hp_after": [
+     180,
+     160
+    ],
+    "hp_before": [
+     230,
+     160
+    ],
+    "sp_changes": [
+     [
+      11,
+      30,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 63279,
+    "word_before": 62365
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 2,
+    "frame": 9741,
+    "gauges_after": [
+     65,
+     0
+    ],
+    "gauges_before": [
+     65,
+     65
+    ],
+    "hp_after": [
+     180,
+     160
+    ],
+    "hp_before": [
+     180,
+     160
+    ],
+    "sp_changes": [],
+    "stage_after": "03000504",
+    "stage_before": "03000000",
+    "word_after": 55249,
+    "word_before": 63279
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 2,
+    "frame": 9894,
+    "gauges_after": [
+     70,
+     5
+    ],
+    "gauges_before": [
+     65,
+     0
+    ],
+    "hp_after": [
+     120,
+     160
+    ],
+    "hp_before": [
+     180,
+     160
+    ],
+    "sp_changes": [
+     [
+      22,
+      150,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 50853,
+    "word_before": 55249
+   },
+   {
+    "chip_hp_changes": [
+     [
+      16,
+      60,
+      10
+     ]
+    ],
+    "draws": 3,
+    "frame": 10236,
+    "gauges_after": [
+     75,
+     10
+    ],
+    "gauges_before": [
+     70,
+     5
+    ],
+    "hp_after": [
+     120,
+     110
+    ],
+    "hp_before": [
+     120,
+     160
+    ],
+    "sp_changes": [
+     [
+      -1,
+      30,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 40022,
+    "word_before": 50853
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 1,
+    "frame": 10857,
+    "gauges_after": [
+     75,
+     10
+    ],
+    "gauges_before": [
+     75,
+     10
+    ],
+    "hp_after": [
+     120,
+     110
+    ],
+    "hp_before": [
+     120,
+     110
+    ],
+    "sp_changes": [
+     [
+      -1,
+      0,
+      30
+     ],
+     [
+      0,
+      0,
+      150
+     ],
+     [
+      3,
+      0,
+      90
+     ],
+     [
+      7,
+      0,
+      90
+     ],
+     [
+      11,
+      0,
+      30
+     ],
+     [
+      13,
+      0,
+      180
+     ],
+     [
+      16,
+      0,
+      150
+     ]
+    ],
+    "stage_after": "02000000",
+    "stage_before": "03000000",
+    "word_after": 37585,
+    "word_before": 40022
+   },
+   {
+    "chip_hp_changes": [
+     [
+      23,
+      256,
+      512
+     ]
+    ],
+    "draws": 8,
+    "frame": 10858,
+    "gauges_after": [
+     75,
+     10
+    ],
+    "gauges_before": [
+     75,
+     10
+    ],
+    "hp_after": [
+     120,
+     110
+    ],
+    "hp_before": [
+     120,
+     110
+    ],
+    "sp_changes": [
+     [
+      23,
+      2052,
+      1796
+     ]
+    ],
+    "stage_after": "03000200",
+    "stage_before": "02000000",
+    "word_after": 24562,
+    "word_before": 37585
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 3,
+    "frame": 11146,
+    "gauges_after": [
+     80,
+     15
+    ],
+    "gauges_before": [
+     75,
+     10
+    ],
+    "hp_after": [
+     120,
+     20
+    ],
+    "hp_before": [
+     120,
+     110
+    ],
+    "sp_changes": [
+     [
+      1,
+      90,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 13607,
+    "word_before": 24562
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 2,
+    "frame": 11663,
+    "gauges_after": [
+     85,
+     20
+    ],
+    "gauges_before": [
+     80,
+     15
+    ],
+    "hp_after": [
+     60,
+     20
+    ],
+    "hp_before": [
+     120,
+     20
+    ],
+    "sp_changes": [
+     [
+      12,
+      150,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 58634,
+    "word_before": 13607
+   },
+   {
+    "chip_hp_changes": [
+     [
+      6,
+      40,
+      0
+     ]
+    ],
+    "draws": 1,
+    "frame": 12004,
+    "gauges_after": [
+     90,
+     25
+    ],
+    "gauges_before": [
+     85,
+     20
+    ],
+    "hp_after": [
+     10,
+     20
+    ],
+    "hp_before": [
+     60,
+     20
+    ],
+    "sp_changes": [
+     [
+      15,
+      100,
+      0
+     ]
+    ],
+    "stage_after": "03000301",
+    "stage_before": "03000000",
+    "word_after": 5693,
+    "word_before": 58634
+   },
+   {
+    "chip_hp_changes": [
+     [
+      15,
+      70,
+      10
+     ]
+    ],
+    "draws": 2,
+    "frame": 12660,
+    "gauges_after": [
+     95,
+     30
+    ],
+    "gauges_before": [
+     90,
+     25
+    ],
+    "hp_after": [
+     10,
+     0
+    ],
+    "hp_before": [
+     10,
+     20
+    ],
+    "sp_changes": [
+     [
+      3,
+      90,
+      0
+     ]
+    ],
+    "stage_after": "04000301",
+    "stage_before": "03000000",
+    "word_after": 58157,
+    "word_before": 5693
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 3,
+    "frame": 13396,
+    "gauges_after": [
+     95,
+     30
+    ],
+    "gauges_before": [
+     95,
+     30
+    ],
+    "hp_after": [
+     10,
+     0
+    ],
+    "hp_before": [
+     10,
+     0
+    ],
+    "sp_changes": [],
+    "stage_after": "04020609",
+    "stage_before": "04020608",
+    "word_after": 62773,
+    "word_before": 58157
+   },
+   {
+    "chip_hp_changes": [],
+    "draws": 1,
+    "frame": 13775,
+    "gauges_after": [
+     95,
+     30
+    ],
+    "gauges_before": [
+     95,
+     30
+    ],
+    "hp_after": [
+     10,
+     0
+    ],
+    "hp_before": [
+     10,
+     0
+    ],
+    "sp_changes": [],
+    "stage_after": "00000000",
+    "stage_before": "00000000",
+    "word_after": 60813,
+    "word_before": 62773
+   }
+  ],
+  "id": "R14-MIRROR-200-200-neutral",
+  "inputs": {
+   "defense": [
+    89,
+    89
+   ],
+   "frame2419_note": "Set all 23 records; both Navi records -1 and 11 to catalog 200; defense bytes 0x0200B818=0x0200B819=89; install program records 0,2,5 from ids 1,7,19 and 12,14,18 from ids 1,7,23",
+   "navi_id": 200,
+   "pre_selection_word": 58090,
+   "program_ids": {
+    "0": 1,
+    "12": 1,
+    "14": 7,
+    "18": 23,
+    "2": 7,
+    "5": 19
+   }
+  },
+  "observed_digest": "69ce84858972ba36b69a27849f57c93996cfaea1e9bcaa3a165832c6dede4868"
+ },
+ "rom_version": "A89J",
+ "sample_id": "R14-S01",
+ "schema": "exegp-round14-sample-v1",
+ "slot_in": {
+  "first_divergence": {
+   "call_sites": [
+    "0802EDEB",
+    "08033C2B"
+   ],
+   "draws": 2,
+   "frame": 10640,
+   "gauge_after": [
+    60,
+    0
+   ],
+   "gauge_before": [
+    60,
+    60
+   ],
+   "hp_after": [
+    320,
+    170
+   ],
+   "hp_before": [
+    320,
+    170
+   ],
+   "note": "slot-in entry; no SP/chip HP change; next frame 10641 stage 03000502; 10711 03000000; 10712 next normal action record 1 at word 92D1->F9A1",
+   "stage_after": "03000501",
+   "stage_before": "03000000",
+   "word_after": 37585,
+   "word_before": 7512
+  },
+  "gauge_probe": [
+   [
+    60,
+    60,
+    5,
+    37585,
+    60,
+    0
+   ],
+   [
+    59,
+    60,
+    5,
+    37585,
+    59,
+    0
+   ],
+   [
+    60,
+    59,
+    3,
+    40022,
+    65,
+    64
+   ],
+   [
+    59,
+    59,
+    3,
+    40022,
+    64,
+    64
+   ],
+   [
+    4,
+    60,
+    5,
+    37585,
+    4,
+    0
+   ],
+   [
+    60,
+    4,
+    3,
+    40022,
+    65,
+    9
+   ],
+   [
+    5,
+    60,
+    5,
+    37585,
+    5,
+    0
+   ],
+   [
+    60,
+    5,
+    3,
+    40022,
+    65,
+    10
+   ],
+   [
+    64,
+    64,
+    5,
+    37585,
+    64,
+    0
+   ]
+  ],
+  "gauge_probe_columns": [
+   "player_gauge_before",
+   "opponent_gauge_before",
+   "sub2_after",
+   "word_after",
+   "player_gauge_after",
+   "opponent_gauge_after"
+  ],
+  "outcome_by_word": [
+   {
+    "after": 37585,
+    "draws": 2,
+    "sub2": 5,
+    "sub3": 1,
+    "word": 7512
+   },
+   {
+    "after": 44855,
+    "draws": 2,
+    "sub2": 5,
+    "sub3": 4,
+    "word": 62853
+   },
+   {
+    "after": 58563,
+    "draws": 1,
+    "sub2": 3,
+    "sub3": 1,
+    "word": 0
+   },
+   {
+    "after": 8873,
+    "draws": 1,
+    "sub2": 3,
+    "sub3": 1,
+    "word": 64166
+   },
+   {
+    "after": 63279,
+    "draws": 1,
+    "sub2": 3,
+    "sub3": 1,
+    "word": 44855
+   },
+   {
+    "after": 63994,
+    "draws": 1,
+    "sub2": 3,
+    "sub3": 1,
+    "word": 55249
+   },
+   {
+    "after": 2468,
+    "draws": 2,
+    "sub2": 5,
+    "sub3": 4,
+    "word": 37585
+   },
+   {
+    "after": 31308,
+    "draws": 2,
+    "sub2": 5,
+    "sub3": 4,
+    "word": 4660
+   },
+   {
+    "after": 57283,
+    "draws": 1,
+    "sub2": 3,
+    "sub3": 1,
+    "word": 65535
+   },
+   {
+    "after": 23185,
+    "draws": 2,
+    "sub2": 5,
+    "sub3": 1,
+    "word": 48879
+   },
+   {
+    "after": 25047,
+    "draws": 2,
+    "sub2": 5,
+    "sub3": 4,
+    "word": 30583
+   },
+   {
+    "after": 25057,
+    "draws": 2,
+    "sub2": 5,
+    "sub3": 4,
+    "word": 4369
+   }
+  ],
+  "player_input": {
+   "frame": 3040,
+   "held_keys": [
+    "L"
+   ],
+   "note": "L, R or L+R at that frame gives same 03000501 -> 03000502 -> 03000000 -> normal action path; player gauge 0x18A from 5 to 0, opponent gauge 0x18B stays 5; no new record action",
+   "press_index": 20,
+   "state_word_after_press": []
+  },
+  "record_slots": {
+   "20": {
+    "ap": 60,
+    "chip": 1,
+    "hp": 60,
+    "sp": 150,
+    "tag": 21761,
+    "w6": 0
+   },
+   "21": {
+    "ap": 10,
+    "chip": 16,
+    "hp": 120,
+    "sp": 40,
+    "tag": 22800,
+    "w6": 32
+   },
+   "22": {
+    "ap": 60,
+    "chip": 1,
+    "hp": 60,
+    "sp": 150,
+    "tag": 21761,
+    "w6": 0
+   },
+   "use": "baseline t2 success uses 21; 184 t2 success uses 22; primary t3 entry non-success uses no record action"
+  },
+  "state_sequences": {
+   "baseline_t2": [
+    [
+     10242,
+     "03000504"
+    ],
+    [
+     10243,
+     "03000505"
+    ],
+    [
+     10341,
+     "03000506"
+    ],
+    [
+     10342,
+     "03000507"
+    ],
+    [
+     10420,
+     "03000000"
+    ],
+    [
+     10421,
+     "03000301"
+    ]
+   ],
+   "control184_t2": [
+    [
+     9090,
+     "03000504"
+    ],
+    [
+     9091,
+     "03000505"
+    ],
+    [
+     9163,
+     "03000506"
+    ],
+    [
+     9164,
+     "03000507"
+    ],
+    [
+     9242,
+     "03000000"
+    ],
+    [
+     9243,
+     "03000301"
+    ]
+   ],
+   "primary_t3": [
+    [
+     10640,
+     "03000501"
+    ],
+    [
+     10641,
+     "03000502"
+    ],
+    [
+     10711,
+     "03000000"
+    ],
+    [
+     10712,
+     "03000301"
+    ]
+   ]
+  }
+ }
+}
