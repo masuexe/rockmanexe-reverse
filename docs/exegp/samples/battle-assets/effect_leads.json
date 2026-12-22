@@ -61,6 +61,21 @@
     "083DE2D8 -> 06013800 (0x58 words, 0x160 bytes)"
    ],
    "upload_frame_window": "frame 7065 Triple Needle effect capture"
+  },
+  {
+   "frame": 13587,
+   "context": "post mini-bomb window",
+   "queue_record": "0x083C6B28",
+   "fields": [
+    "0x208",
+    "0x80",
+    "0x210040",
+    "0x27c",
+    "0x20"
+   ],
+   "tile_base": "0x108",
+   "tile_match": "4/4 tiles match VRAM at base 0x108",
+   "note": "record loaded by queue to 0x12100 (OBJ tile 0x108); no visible OAM entry in this frame uses tile index 0x108 -> next-frame or OAM-animation lead; unvalidated"
   }
  ]
 }
