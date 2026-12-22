@@ -11,6 +11,9 @@ Machine-readable files are
 and [samples/battle-assets/animation_validation.json](../samples/battle-assets/animation_validation.json).
 The ROM-only reader is [scripts/exegp_battle_assets_anim.py](../../../scripts/exegp_battle_assets_anim.py).
 
+See [battle-assets-action-timing.md](battle-assets-action-timing.md) for the hit-stop
+writer and the first verified sound call.
+
 ## 1. The two state objects and their fields
 
 At 0x0200530C is the player navi state object and at 0x02005280 the opponent
