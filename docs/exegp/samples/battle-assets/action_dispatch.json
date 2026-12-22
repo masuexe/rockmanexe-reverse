@@ -1,0 +1,162 @@
+{
+ "schema": "exegp-battle-assets-action-dispatch-v1",
+ "turn": 1,
+ "source": "docs/exegp/notes/turn1-actions.md + animation_episodes.json + effect validations",
+ "entries": [
+  {
+   "order": 1,
+   "press": 12,
+   "side": "player",
+   "chip_id": 4,
+   "chip_name": "ショットガン",
+   "hp": [
+    500,
+    470
+   ],
+   "episode_start_frame": 5918,
+   "scripts": {
+    "200": [
+     11,
+     12,
+     13
+    ],
+    "239": [
+     3
+    ]
+   },
+   "effect_descriptor": "0x083C7CE0"
+  },
+  {
+   "order": 2,
+   "press": 30,
+   "side": "opponent",
+   "chip_id": 4,
+   "chip_name": "ショットガン",
+   "hp": [
+    470,
+    470
+   ],
+   "episode_start_frame": 6476,
+   "scripts": {
+    "239": [
+     11,
+     12,
+     13
+    ],
+    "200": [
+     3
+    ]
+   },
+   "effect_descriptor": "0x083C7CE0"
+  },
+  {
+   "order": 3,
+   "press": 48,
+   "side": "player",
+   "chip_id": 52,
+   "chip_name": "トリプルニードル",
+   "hp": [
+    470,
+    410
+   ],
+   "episode_start_frame": 7034,
+   "scripts": {
+    "200": [
+     11,
+     12,
+     13
+    ],
+    "239": [
+     3
+    ]
+   },
+   "effect_descriptor": "0x083DDA84"
+  },
+  {
+   "order": 4,
+   "press": 60,
+   "side": "opponent",
+   "chip_id": 119,
+   "chip_name": "リカバリー50",
+   "hp": [
+    470,
+    460
+   ],
+   "episode_start_frame": 7255,
+   "scripts": {},
+   "effect_descriptor": null,
+   "note": "non-attack; no OBJ sprite found (negative result)"
+  },
+  {
+   "order": 5,
+   "press": 70,
+   "side": "player",
+   "chip_id": 68,
+   "chip_name": "サテライト3",
+   "hp": [
+    470,
+    400
+   ],
+   "episode_start_frame": 7767,
+   "scripts": {
+    "239": [
+     3
+    ]
+   },
+   "effect_descriptor": null,
+   "note": "only the 239 hurt reaction token path is present in the scan"
+  },
+  {
+   "order": 6,
+   "press": 91,
+   "side": "opponent",
+   "chip_id": 239,
+   "chip_name": "ノーマルスター",
+   "hp": [
+    440,
+    400
+   ],
+   "episode_start_frame": 8367,
+   "scripts": {
+    "239": [
+     11,
+     12,
+     13
+    ],
+    "200": [
+     3
+    ]
+   },
+   "effect_descriptor": null
+  },
+  {
+   "order": 7,
+   "press": 101,
+   "side": "player",
+   "chip_id": null,
+   "chip_name": "チャージショット",
+   "hp": [
+    440,
+    350
+   ],
+   "episode_start_frame": 8677,
+   "scripts": {
+    "200": [
+     8,
+     9,
+     10
+    ],
+    "239": [
+     3
+    ]
+   },
+   "effect_descriptor": "0x083FB7A4",
+   "note": "chip id not assigned in turn1-actions.md"
+  }
+ ],
+ "observations": [
+  "script ids 11-13 are the generic attack pose: Shotgun, Triple Needle and Normal Star reuse them; the effect descriptor separates them.",
+  "script 3 is the shared hurt reaction.",
+  "charge shot uses script 8-10; mini bomb episode 13 uses 239 scripts 15,16; elec blade episode 15 uses 200 scripts 1,2,3,18,19."
+ ]
+}
