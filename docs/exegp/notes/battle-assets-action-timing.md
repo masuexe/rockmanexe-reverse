@@ -77,3 +77,9 @@ ROM source of the tile at tile index 0x100 in the frame-5925 OAM.
 The palette size is 0x20 instead of the navi record's 0x100/0x140. This is a
 candidate lead for the Shotgun hit effect. The OAM part list that accompanies
 these records was not decoded and no pixel validation is claimed.
+
+The frame-5925 upload log confirms the tile source link: SWI 0C r0=083C7F50
+r1=06012000 r2=00000010 r3=00000040, then 083C7F90 to 06012400, then
+083C7FD0 to 06012800. Record 083C7CE0's three 0x40 byte chunks fill OBJ
+tiles 0x100, 0x120 and 0x140. The static tile bank equals the VRAM bytes.
+The palette block and the OAM part list for this effect are still not matched.
