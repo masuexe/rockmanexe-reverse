@@ -1,0 +1,42 @@
+{
+ "schema": "exegp-battle-assets-animation-validation-v1",
+ "checks": [
+  {
+   "navi_id": 200,
+   "token": 4,
+   "record_index": 4,
+   "opaque_pixels": 809,
+   "matched": 809,
+   "mismatched": 0,
+   "bbox": [
+    43,
+    42,
+    88,
+    85
+   ]
+  },
+  {
+   "navi_id": 239,
+   "token": 7,
+   "record_index": 7,
+   "opaque_pixels": 778,
+   "matched": 778,
+   "mismatched": 0,
+   "bbox": [
+    152,
+    42,
+    196,
+    83
+   ]
+  }
+ ],
+ "total_opaque": 1587,
+ "total_matched": 1587,
+ "total_mismatch": 0,
+ "first_unexplained_difference": null,
+ "notes": [
+  "Rockman token 4: sample 5918, screen frameCounter 5919 (seqA_00 capture).",
+  "Normal Navi token 7: sample 6476, screen frameCounter 6477 (recshot_06477).",
+  "Comparison covers exactly decoded alpha=255 pixels."
+ ]
+}

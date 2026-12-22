@@ -1,0 +1,4819 @@
+{
+ "schema": "exegp-battle-assets-animation-episodes-v1",
+ "note": "R4-S01 baseline from the local mGBA route. frameCounter = after runFrame; state is the post-update value. Only frame/state/token metadata is stored; no screenshot is committed.",
+ "start_frame": 5418,
+ "navi_ids": {
+  "player": 200,
+  "opponent": 239
+ },
+ "episodes": [
+  {
+   "id": "ep00",
+   "start_frame": 5918,
+   "end_frame": 5953,
+   "label": "rockman_shotgun__turn1_order1",
+   "state_word": "03000301",
+   "hp": [
+    500,
+    470
+   ],
+   "transitions": [
+    {
+     "frame": 5918,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 4,
+      "script": 11,
+      "cursor": 0,
+      "record": 4
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 5919,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 34,
+      "script": 12,
+      "cursor": 0,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 5920,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 5924,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 5927,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 34,
+      "script": 13,
+      "cursor": 0,
+      "record": 30
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 5928,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 34,
+      "script": 13,
+      "cursor": 0,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 5929,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 35,
+      "script": 13,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 5930,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 35,
+      "script": 13,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 5931,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 4,
+      "script": 13,
+      "cursor": 2,
+      "record": 4
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 5932,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 4,
+      "script": 13,
+      "cursor": 2,
+      "record": 4
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 5934,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 13,
+      "cursor": 3,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 5935,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 5936,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 5938,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 5942,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 5946,
+     "state_word": "03000301",
+     "hp": [
+      500,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep01",
+   "start_frame": 6476,
+   "end_frame": 6506,
+   "label": "normalnavi_shotgun__turn1_order2",
+   "state_word": "03000301",
+   "hp": [
+    470,
+    470
+   ],
+   "transitions": [
+    {
+     "frame": 6476,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 11,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 6477,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 12,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 6478,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 25,
+      "script": 12,
+      "cursor": 1,
+      "record": 22
+     }
+    },
+    {
+     "frame": 6479,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 24,
+      "script": 12,
+      "cursor": 2,
+      "record": 21
+     }
+    },
+    {
+     "frame": 6480,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 6484,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 6487,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 6488,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 28,
+      "script": 13,
+      "cursor": 1,
+      "record": 7
+     }
+    },
+    {
+     "frame": 6489,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 2,
+      "record": 7
+     }
+    },
+    {
+     "frame": 6490,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 2,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 6492,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 3,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 6494,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 4,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 6496,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 5,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 6498,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 11,
+      "script": 3,
+      "cursor": 6,
+      "record": 10
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 6502,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 12,
+      "script": 3,
+      "cursor": 7,
+      "record": 11
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 6506,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      470
+     ],
+     "rock": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep02",
+   "start_frame": 7034,
+   "end_frame": 7102,
+   "label": "rockman_triple_needle__turn1_order3",
+   "state_word": "03000301",
+   "hp": [
+    470,
+    410
+   ],
+   "transitions": [
+    {
+     "frame": 7034,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 4,
+      "script": 11,
+      "cursor": 0,
+      "record": 4
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 7035,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 34,
+      "script": 12,
+      "cursor": 0,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 7036,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 7073,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 7077,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7079,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7081,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7083,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7085,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7087,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 7091,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 7095,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    },
+    {
+     "frame": 7098,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      410
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep03",
+   "start_frame": 7767,
+   "end_frame": 7796,
+   "label": "rockman_satellite3_set__turn1_order5",
+   "state_word": "03000301",
+   "hp": [
+    470,
+    400
+   ],
+   "transitions": [
+    {
+     "frame": 7767,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 7771,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7773,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7775,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7777,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7779,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 7781,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 7785,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 7789,
+     "state_word": "03000301",
+     "hp": [
+      470,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep04",
+   "start_frame": 8367,
+   "end_frame": 8397,
+   "label": "normalnavi_normal_star__turn1_order6",
+   "state_word": "03000301",
+   "hp": [
+    440,
+    400
+   ],
+   "transitions": [
+    {
+     "frame": 8367,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 11,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 8368,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 12,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 8369,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 25,
+      "script": 12,
+      "cursor": 1,
+      "record": 22
+     }
+    },
+    {
+     "frame": 8370,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 24,
+      "script": 12,
+      "cursor": 2,
+      "record": 21
+     }
+    },
+    {
+     "frame": 8371,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 8375,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 8378,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 8379,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 28,
+      "script": 13,
+      "cursor": 1,
+      "record": 7
+     }
+    },
+    {
+     "frame": 8380,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 2,
+      "record": 7
+     }
+    },
+    {
+     "frame": 8381,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 2,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8383,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 3,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8385,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 4,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8387,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 5,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8389,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 11,
+      "script": 3,
+      "cursor": 6,
+      "record": 10
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8393,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 12,
+      "script": 3,
+      "cursor": 7,
+      "record": 11
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8397,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      400
+     ],
+     "rock": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep05",
+   "start_frame": 8677,
+   "end_frame": 8750,
+   "label": "rockman_charge_shot__turn1_order7",
+   "state_word": "03000301",
+   "hp": [
+    440,
+    350
+   ],
+   "transitions": [
+    {
+     "frame": 8677,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 4,
+      "script": 8,
+      "cursor": 0,
+      "record": 4
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8717,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 4,
+      "script": 9,
+      "cursor": 0,
+      "record": 4
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8718,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 6,
+      "script": 9,
+      "cursor": 1,
+      "record": 6
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8719,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 5,
+      "script": 9,
+      "cursor": 2,
+      "record": 5
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8720,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 7,
+      "script": 10,
+      "cursor": 0,
+      "record": 7
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 8721,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 4,
+      "script": 10,
+      "cursor": 1,
+      "record": 4
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 8724,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 8725,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 8727,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 8729,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 8731,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 8733,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 8735,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 8739,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 8743,
+     "state_word": "03000301",
+     "hp": [
+      440,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep06",
+   "start_frame": 9669,
+   "end_frame": 9699,
+   "label": "normalnavi_shotgun__turn2",
+   "state_word": "03000301",
+   "hp": [
+    410,
+    350
+   ],
+   "transitions": [
+    {
+     "frame": 9669,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 11,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 9670,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 12,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 9671,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 25,
+      "script": 12,
+      "cursor": 1,
+      "record": 22
+     }
+    },
+    {
+     "frame": 9672,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 24,
+      "script": 12,
+      "cursor": 2,
+      "record": 21
+     }
+    },
+    {
+     "frame": 9673,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 9677,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 9680,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 9681,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 28,
+      "script": 13,
+      "cursor": 1,
+      "record": 7
+     }
+    },
+    {
+     "frame": 9682,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 2,
+      "record": 7
+     }
+    },
+    {
+     "frame": 9683,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 2,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 9685,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 3,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 9687,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 4,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 9689,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 5,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 9691,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 11,
+      "script": 3,
+      "cursor": 6,
+      "record": 10
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 9695,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 12,
+      "script": 3,
+      "cursor": 7,
+      "record": 11
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 9699,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      350
+     ],
+     "rock": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep07",
+   "start_frame": 10227,
+   "end_frame": 10262,
+   "label": "rockman_shotgun__turn2",
+   "state_word": "03000301",
+   "hp": [
+    410,
+    320
+   ],
+   "transitions": [
+    {
+     "frame": 10227,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 4,
+      "script": 11,
+      "cursor": 0,
+      "record": 4
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 10228,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 34,
+      "script": 12,
+      "cursor": 0,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 10229,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 10233,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 10236,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 34,
+      "script": 13,
+      "cursor": 0,
+      "record": 30
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 10237,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 34,
+      "script": 13,
+      "cursor": 0,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10238,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 35,
+      "script": 13,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10239,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 35,
+      "script": 13,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10240,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 4,
+      "script": 13,
+      "cursor": 2,
+      "record": 4
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10241,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 4,
+      "script": 13,
+      "cursor": 2,
+      "record": 4
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10243,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 0,
+      "script": 13,
+      "cursor": 3,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10244,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10245,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10247,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 10251,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 10255,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      320
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep08",
+   "start_frame": 10785,
+   "end_frame": 10853,
+   "label": "rockman_triple_needle__turn2",
+   "state_word": "03000301",
+   "hp": [
+    410,
+    260
+   ],
+   "transitions": [
+    {
+     "frame": 10785,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 4,
+      "script": 11,
+      "cursor": 0,
+      "record": 4
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 10786,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 34,
+      "script": 12,
+      "cursor": 0,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 10787,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 10824,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 10828,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10830,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10832,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10834,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10836,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 10838,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 10842,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 10846,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 35,
+      "script": 12,
+      "cursor": 1,
+      "record": 30
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    },
+    {
+     "frame": 10849,
+     "state_word": "03000301",
+     "hp": [
+      410,
+      260
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep09",
+   "start_frame": 11157,
+   "end_frame": 11194,
+   "label": "normalnavi_shotgun__turn2b",
+   "state_word": "03000301",
+   "hp": [
+    360,
+    260
+   ],
+   "transitions": [
+    {
+     "frame": 11157,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 11,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 11158,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 12,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 11159,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 25,
+      "script": 12,
+      "cursor": 1,
+      "record": 22
+     }
+    },
+    {
+     "frame": 11160,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 24,
+      "script": 12,
+      "cursor": 2,
+      "record": 21
+     }
+    },
+    {
+     "frame": 11161,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 11165,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 11168,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 11169,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 28,
+      "script": 13,
+      "cursor": 1,
+      "record": 7
+     }
+    },
+    {
+     "frame": 11170,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 2,
+      "record": 7
+     }
+    },
+    {
+     "frame": 11171,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 2,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11172,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11176,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11178,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 2,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11180,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 3,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11182,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 4,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11184,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 5,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11186,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 11,
+      "script": 3,
+      "cursor": 6,
+      "record": 10
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11190,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 12,
+      "script": 3,
+      "cursor": 7,
+      "record": 11
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 11194,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      260
+     ],
+     "rock": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep10",
+   "start_frame": 11766,
+   "end_frame": 11795,
+   "label": "normalnavi_hit_reaction__unlabelled",
+   "state_word": "03000301",
+   "hp": [
+    360,
+    200
+   ],
+   "transitions": [
+    {
+     "frame": 11766,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 11770,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 11772,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 11774,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 11776,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 11778,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 11780,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 11784,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 11788,
+     "state_word": "03000301",
+     "hp": [
+      360,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep11",
+   "start_frame": 12335,
+   "end_frame": 12365,
+   "label": "normalnavi_attack_script7__unlabelled",
+   "state_word": "03000301",
+   "hp": [
+    330,
+    200
+   ],
+   "transitions": [
+    {
+     "frame": 12335,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 11,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 12336,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 7,
+      "script": 12,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 12337,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 25,
+      "script": 12,
+      "cursor": 1,
+      "record": 22
+     }
+    },
+    {
+     "frame": 12338,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 24,
+      "script": 12,
+      "cursor": 2,
+      "record": 21
+     }
+    },
+    {
+     "frame": 12339,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 12343,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 26,
+      "script": 12,
+      "cursor": 3,
+      "record": 7
+     }
+    },
+    {
+     "frame": 12346,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 0,
+      "record": 7
+     }
+    },
+    {
+     "frame": 12347,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 28,
+      "script": 13,
+      "cursor": 1,
+      "record": 7
+     }
+    },
+    {
+     "frame": 12348,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 27,
+      "script": 13,
+      "cursor": 2,
+      "record": 7
+     }
+    },
+    {
+     "frame": 12349,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 2,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12351,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 3,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12353,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 4,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12355,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 5,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12357,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 11,
+      "script": 3,
+      "cursor": 6,
+      "record": 10
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12361,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 12,
+      "script": 3,
+      "cursor": 7,
+      "record": 11
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12365,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      200
+     ],
+     "rock": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep12",
+   "start_frame": 12676,
+   "end_frame": 12749,
+   "label": "rockman_charge_shot__turn2",
+   "state_word": "03000301",
+   "hp": [
+    330,
+    150
+   ],
+   "transitions": [
+    {
+     "frame": 12676,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 4,
+      "script": 8,
+      "cursor": 0,
+      "record": 4
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12716,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 4,
+      "script": 9,
+      "cursor": 0,
+      "record": 4
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12717,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 6,
+      "script": 9,
+      "cursor": 1,
+      "record": 6
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12718,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 5,
+      "script": 9,
+      "cursor": 2,
+      "record": 5
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12719,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 7,
+      "script": 10,
+      "cursor": 0,
+      "record": 7
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 12720,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 4,
+      "script": 10,
+      "cursor": 1,
+      "record": 4
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 12723,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 12724,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 12726,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 12728,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 12730,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 12732,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 12734,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 12738,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 12742,
+     "state_word": "03000301",
+     "hp": [
+      330,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep13",
+   "start_frame": 13544,
+   "end_frame": 13565,
+   "label": "normalnavi_mini_bomb",
+   "state_word": "03000301",
+   "hp": [
+    320,
+    150
+   ],
+   "transitions": [
+    {
+     "frame": 13544,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 9,
+      "script": 15,
+      "cursor": 0,
+      "record": 9
+     }
+    },
+    {
+     "frame": 13547,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 10,
+      "script": 15,
+      "cursor": 1,
+      "record": 10
+     }
+    },
+    {
+     "frame": 13550,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 11,
+      "script": 15,
+      "cursor": 2,
+      "record": 11
+     }
+    },
+    {
+     "frame": 13553,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 12,
+      "script": 16,
+      "cursor": 0,
+      "record": 12
+     }
+    },
+    {
+     "frame": 13559,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 16,
+      "cursor": 1,
+      "record": 3
+     }
+    },
+    {
+     "frame": 13565,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 16,
+      "cursor": 2,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep14",
+   "start_frame": 13585,
+   "end_frame": 13607,
+   "label": "rockman_hit_reaction__after_mini_bomb",
+   "state_word": "03000301",
+   "hp": [
+    320,
+    150
+   ],
+   "transitions": [
+    {
+     "frame": 13585,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 8,
+      "script": 3,
+      "cursor": 0,
+      "record": 8
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 13589,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 1,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 13591,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 2,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 13593,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 3,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 13595,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 10,
+      "script": 3,
+      "cursor": 4,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 13597,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 9,
+      "script": 3,
+      "cursor": 5,
+      "record": 9
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 13599,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 11,
+      "script": 3,
+      "cursor": 6,
+      "record": 10
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 13603,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 12,
+      "script": 3,
+      "cursor": 7,
+      "record": 11
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 13607,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      150
+     ],
+     "rock": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ep15",
+   "start_frame": 14598,
+   "end_frame": 14647,
+   "label": "rockman_elec_blade",
+   "state_word": "03000301",
+   "hp": [
+    320,
+    60
+   ],
+   "transitions": [
+    {
+     "frame": 14598,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 0,
+      "script": 2,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14599,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 3,
+      "script": 2,
+      "cursor": 1,
+      "record": 3
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14600,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 2,
+      "script": 2,
+      "cursor": 2,
+      "record": 2
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14601,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 1,
+      "script": 2,
+      "cursor": 3,
+      "record": 1
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14602,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 1,
+      "script": 1,
+      "cursor": 0,
+      "record": 1
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14603,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 2,
+      "script": 1,
+      "cursor": 1,
+      "record": 2
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14604,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 3,
+      "script": 1,
+      "cursor": 2,
+      "record": 3
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14605,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 0,
+      "script": 1,
+      "cursor": 3,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14606,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 13,
+      "script": 18,
+      "cursor": 0,
+      "record": 12
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14614,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 14,
+      "script": 18,
+      "cursor": 1,
+      "record": 13
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14616,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 15,
+      "script": 19,
+      "cursor": 0,
+      "record": 14
+     },
+     "normal": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     }
+    },
+    {
+     "frame": 14618,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 16,
+      "script": 19,
+      "cursor": 1,
+      "record": 15
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 0,
+      "record": 1
+     }
+    },
+    {
+     "frame": 14622,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 16,
+      "script": 19,
+      "cursor": 1,
+      "record": 15
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 1,
+      "record": 2
+     }
+    },
+    {
+     "frame": 14624,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 16,
+      "script": 19,
+      "cursor": 1,
+      "record": 15
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 2,
+      "record": 2
+     }
+    },
+    {
+     "frame": 14626,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 16,
+      "script": 19,
+      "cursor": 1,
+      "record": 15
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 3,
+      "record": 2
+     }
+    },
+    {
+     "frame": 14628,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 16,
+      "script": 19,
+      "cursor": 1,
+      "record": 15
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 14629,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 0,
+      "script": 2,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 20,
+      "script": 3,
+      "cursor": 4,
+      "record": 2
+     }
+    },
+    {
+     "frame": 14630,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 3,
+      "script": 2,
+      "cursor": 1,
+      "record": 3
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 14631,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 2,
+      "script": 2,
+      "cursor": 2,
+      "record": 2
+     },
+     "normal": {
+      "token": 2,
+      "script": 3,
+      "cursor": 5,
+      "record": 2
+     }
+    },
+    {
+     "frame": 14632,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 1,
+      "script": 2,
+      "cursor": 3,
+      "record": 1
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 14633,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 1,
+      "script": 1,
+      "cursor": 0,
+      "record": 1
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 14634,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 2,
+      "script": 1,
+      "cursor": 1,
+      "record": 2
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 14635,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 3,
+      "script": 1,
+      "cursor": 2,
+      "record": 3
+     },
+     "normal": {
+      "token": 1,
+      "script": 3,
+      "cursor": 6,
+      "record": 1
+     }
+    },
+    {
+     "frame": 14636,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 0,
+      "script": 1,
+      "cursor": 3,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 14637,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 3,
+      "script": 3,
+      "cursor": 7,
+      "record": 3
+     }
+    },
+    {
+     "frame": 14640,
+     "state_word": "03000301",
+     "hp": [
+      320,
+      60
+     ],
+     "rock": {
+      "token": 0,
+      "script": 0,
+      "cursor": 0,
+      "record": 0
+     },
+     "normal": {
+      "token": 0,
+      "script": 3,
+      "cursor": 8,
+      "record": 0
+     }
+    }
+   ]
+  }
+ ]
+}

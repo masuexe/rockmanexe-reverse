@@ -11,6 +11,9 @@ The observed R4-S01 frame is in
 The comparison result is in
 [samples/battle-assets/validation.json](../samples/battle-assets/validation.json).
 
+See [battle-assets-animation.md](battle-assets-animation.md) for the second-round
+navi animation state, script/token map and non-idle pixel checks.
+
 ## 1. Status
 
 | Item | Status |
