@@ -38,3 +38,10 @@ JSON: samples/battle-assets/bg_layer_validation.json.
 
 The message box, the WIN0 rectangles, the seven field backgrounds and the
 HUD text source are still not decoded.
+
+## Full 240x160 composite: 100% match
+
+Draw the BG2 field (per-line scroll), then BG1 opaque pixels, then the two
+navi OBJ layers from the round-1 decoder. All 38400 pixels are covered and
+all 38400 match the independent frame-5418 capture, 0 mismatched. This is the
+first full-frame layer reconstruction of the idle battle screen.

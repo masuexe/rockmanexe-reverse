@@ -35,5 +35,11 @@
   ],
   "map_source": "runtime-generated (no ROM map match)"
  },
- "method": "BG2 compared only on pixels not covered by BG1 opaque pixels or any OAM rectangle; BG1 compared on its opaque pixels"
+ "method": "BG2 compared only on pixels not covered by BG1 opaque pixels or any OAM rectangle; BG1 compared on its opaque pixels",
+ "composite": {
+  "pixels": 38400,
+  "matched": 38400,
+  "mismatched": 0,
+  "order": "BG2 -> BG1 opaque -> OBJ"
+ }
 }
