@@ -66,6 +66,16 @@ def check(doc):
         raise ValueError('mirror end')
     if len(m['events']) != 26:
         raise ValueError('mirror count')
+    tr = doc['slot_in']['trigger_rule_candidate']
+    for e in tr['observed_entries'] + tr['observed_non_entries']:
+        if nxt(e['word']) % 100 != e['n1']:
+            raise ValueError('trigger candidate roll')
+    for e in tr['observed_entries']:
+        if e['opp_gauge'] < 60 or e['n1'] >= 50:
+            raise ValueError('trigger candidate entry')
+    for e in tr['observed_non_entries']:
+        if e['opp_gauge'] >= 60 and e['n1'] < 50:
+            raise ValueError('trigger candidate nonentry')
     sb = doc['sub3_table_blind']
     if sb['cases'] != 228 or sb['matched'] != 228 or sb['table'] != [0,10,20,22,25,30,38,48,59,67,73,77,81,84,88,91,93,95,96,97,100]:
         raise ValueError('sub3 table blind')
