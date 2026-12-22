@@ -79,6 +79,11 @@ def check(doc):
             raise ValueError('rl choice match')
     if rc['matches']['baseline_10242_gauge70'] != 21 or rc['matches']['184_9090_gauge60'] != 22:
         raise ValueError('rl choice recorded')
+    fb = rc['fallback']
+    if fb['only_R_valid']['gauge_60'] != 'no entry' or fb['only_R_valid']['gauge_70'] != 21:
+        raise ValueError('rl fallback R')
+    if fb['only_L_valid']['gauge_60'] != 22 or fb['only_L_valid']['gauge_75'] != 22:
+        raise ValueError('rl fallback L')
     # Chip 85 has no chip target.
     c85 = doc['chip85_probe']
     if c85['draws'] != 2:

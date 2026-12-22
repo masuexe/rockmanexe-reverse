@@ -87,7 +87,16 @@ The boundary is 69 -> 22 and 70 -> 21 on the R15 step-23 snapshot.  The same
 boundary holds on the 184 pre-slot snapshot and the mirror 9740 snapshot.  It
 also matches every recorded entry: baseline 10242 (gauge 70) -> 21, 184 9090
 (gauge 60) -> 22, mirror 9741 (gauge 65) -> 22, R15 step 23 (gauge 75) -> 21.
-The predictor now uses this rule when slot_record is None.
+
+The full selection is:
+
+- If gauge >= 70 and tag(21) != 0, use record 21.
+- Else if tag(22) != 0, use record 22.
+- Else no entry.
+
+A single-valid-slot probe agrees: only R valid at gauge 60 gives no entry,
+only R at gauge 70/75 uses 21, and only L at gauge 60/70/75 uses 22.  The
+predictor now uses this rule when slot_record is None.
 
 ### 3b. stage+0x198 changes the entry branch
 

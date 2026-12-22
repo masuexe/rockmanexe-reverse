@@ -51,7 +51,7 @@ not change the predicted chip target (open).
 ## 4. Open
 
 - The 21 vs 22 choice is the opponent gauge: <70 selects 22, >=70 selects 21
-  (section 3c of the note); the non-empty test is the record tag.
+  when tag(21) != 0; else 22 when tag(22) != 0; else no entry (section 3c).
 - Chip 85 has no chip target (measured); the 0x8D43 blind test matches
   after that fix.
 - More post-selection Slot-In seeds.

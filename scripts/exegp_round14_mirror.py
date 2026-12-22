@@ -124,16 +124,27 @@ def act(recs, sp, so, field, word, actor, side, tied, turn=1):
             'target': target, 'ko_draw': 1 if ko else 0}
 
 
-def slot_check(word, gauge_opp):
-    """Opponent automatic Slot-In gate: gauge >= 60, then the v1 rule."""
+def slot_check(recs, word, gauge_opp):
+    """Opponent automatic Slot-In gate.
+
+    Gauge >= 60 is required.  The chosen record is 21 when the gauge is >= 70
+    and record 21 has a non-zero tag; otherwise record 22 when its tag is
+    non-zero.  With no valid R/L record there is no entry.
+    """
     if gauge_opp < 60:
+        return None
+    if gauge_opp >= 70 and int(recs['21']['tag']) != 0:
+        rec = 21
+    elif int(recs['22']['tag']) != 0:
+        rec = 22
+    else:
         return None
     v1 = nxt(word)
     if v1 % 100 >= 50:
         return None
     v2 = nxt(v1)
     cut = THRESH[min(gauge_opp // 5, 20)]
-    return {'v1': v1, 'v2': v2, 'sub3': 4 if v2 % 100 < cut else 1}
+    return {'v1': v1, 'v2': v2, 'sub3': 4 if v2 % 100 < cut else 1, 'record': rec}
 
 
 def simulate(opening, pre_word, slot_record, max_turns=20):
@@ -150,9 +161,9 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                    'slots_after': [sp[:], so[:]]})
     live = post
     # Slot-In can also trigger right after a selection, before the first action.
-    s0 = slot_check(live, g_o)
+    s0 = slot_check(recs, live, g_o)
     if s0 is not None:
-        slot_choice = slot_record if slot_record is not None else (21 if g_o >= 70 else 22)
+        slot_choice = slot_record if slot_record is not None else s0['record']
         g_o = 0
         events.append({'kind': 'slot_entry', 'sub3': s0['sub3'], 'wb': live, 'wa': s0['v2']})
         live = s0['v2']
@@ -185,9 +196,9 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                         return events, recs, live, ('ko', None)
                     g_p = min(99, g_p + 5)
                     g_o = min(99, g_o + 5)
-                    s = slot_check(live, g_o)
+                    s = slot_check(recs, live, g_o)
                     if s is not None:
-                        slot_choice = slot_record if slot_record is not None else (21 if g_o >= 70 else 22)
+                        slot_choice = slot_record if slot_record is not None else s['record']
                         g_o = 0
                         events.append({'kind': 'slot_entry', 'sub3': s['sub3'], 'wb': live, 'wa': s['v2']})
                         live = s['v2']
@@ -220,9 +231,9 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                     live = ev['wa']
                     g_p = min(99, g_p + 5)
                     g_o = min(99, g_o + 5)
-                    s = slot_check(live, g_o)
+                    s = slot_check(recs, live, g_o)
                     if s is not None:
-                        slot_choice = slot_record if slot_record is not None else (21 if g_o >= 70 else 22)
+                        slot_choice = slot_record if slot_record is not None else s['record']
                         g_o = 0
                         events.append({'kind': 'slot_entry', 'sub3': s['sub3'], 'wb': live, 'wa': s['v2']})
                         live = s['v2']
@@ -256,9 +267,9 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
         live = post
         sp, so = nsp, nso
         turn += 1
-        s0 = slot_check(live, g_o)
+        s0 = slot_check(recs, live, g_o)
         if s0 is not None:
-            slot_choice = slot_record if slot_record is not None else (21 if g_o >= 70 else 22)
+            slot_choice = slot_record if slot_record is not None else s0['record']
             g_o = 0
             events.append({'kind': 'slot_entry', 'sub3': s0['sub3'], 'wb': live, 'wa': s0['v2']})
             live = s0['v2']
