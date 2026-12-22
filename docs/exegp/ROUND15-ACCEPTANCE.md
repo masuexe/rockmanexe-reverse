@@ -50,8 +50,8 @@ not change the predicted chip target (open).
 
 ## 4. Open
 
-- The R/L record choice rule (21 vs 22).
-- The choice between two non-empty R/L slots (the non-empty test is the tag).
+- The 21 vs 22 choice is the opponent gauge: <70 selects 22, >=70 selects 21
+  (section 3c of the note); the non-empty test is the record tag.
 - Chip 85 has no chip target (measured); the 0x8D43 blind test matches
   after that fix.
 - More post-selection Slot-In seeds.

@@ -152,12 +152,11 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
     # Slot-In can also trigger right after a selection, before the first action.
     s0 = slot_check(live, g_o)
     if s0 is not None:
-        if slot_record is None:
-            return events, recs, live, ('slot record unknown', s0)
+        slot_choice = slot_record if slot_record is not None else (21 if g_o >= 70 else 22)
         g_o = 0
         events.append({'kind': 'slot_entry', 'sub3': s0['sub3'], 'wb': live, 'wa': s0['v2']})
         live = s0['v2']
-        ev0 = act(recs, sp, so, field, live, slot_record, 1, False, turn=turn)
+        ev0 = act(recs, sp, so, field, live, slot_choice, 1, False, turn=turn)
         events.append(ev0)
         live = ev0['wa']
         g_p = min(99, g_p + 5); g_o = min(99, g_o + 5)
@@ -188,14 +187,13 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                     g_o = min(99, g_o + 5)
                     s = slot_check(live, g_o)
                     if s is not None:
-                        if slot_record is None:
-                            return events, recs, live, ('slot record unknown', s)
+                        slot_choice = slot_record if slot_record is not None else (21 if g_o >= 70 else 22)
                         g_o = 0
                         events.append({'kind': 'slot_entry', 'sub3': s['sub3'], 'wb': live, 'wa': s['v2']})
                         live = s['v2']
                         if s['sub3'] == 1:
                             raise SlotAbort()
-                        ev = act(recs, sp, so, field, live, slot_record, 1, False, turn=turn)
+                        ev = act(recs, sp, so, field, live, slot_choice, 1, False, turn=turn)
                         events.append(ev)
                         live = ev['wa']
                         g_p = min(99, g_p + 5)
@@ -224,14 +222,13 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                     g_o = min(99, g_o + 5)
                     s = slot_check(live, g_o)
                     if s is not None:
-                        if slot_record is None:
-                            return events, recs, live, ('slot record unknown', s)
+                        slot_choice = slot_record if slot_record is not None else (21 if g_o >= 70 else 22)
                         g_o = 0
                         events.append({'kind': 'slot_entry', 'sub3': s['sub3'], 'wb': live, 'wa': s['v2']})
                         live = s['v2']
                         if s['sub3'] == 1:
                             raise SlotAbort()
-                        ev = act(recs, sp, so, field, live, slot_record, 1, False, turn=turn)
+                        ev = act(recs, sp, so, field, live, slot_choice, 1, False, turn=turn)
                         events.append(ev)
                         live = ev['wa']
                         g_p = min(99, g_p + 5)
@@ -261,12 +258,11 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
         turn += 1
         s0 = slot_check(live, g_o)
         if s0 is not None:
-            if slot_record is None:
-                return events, recs, live, ('slot record unknown', s0)
+            slot_choice = slot_record if slot_record is not None else (21 if g_o >= 70 else 22)
             g_o = 0
             events.append({'kind': 'slot_entry', 'sub3': s0['sub3'], 'wb': live, 'wa': s0['v2']})
             live = s0['v2']
-            ev0 = act(recs, sp, so, field, live, slot_record, 1, False, turn=turn)
+            ev0 = act(recs, sp, so, field, live, slot_choice, 1, False, turn=turn)
             events.append(ev0)
             live = ev0['wa']
             g_p = min(99, g_p + 5); g_o = min(99, g_o + 5)
