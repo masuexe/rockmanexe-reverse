@@ -20,10 +20,25 @@ and calls `0x0800FF70`. Neither branch advances the target.
 ## Marking
 
 Entry 15 at `0x080B5D94` calls `0x08024D58`, which stores 600 at operation-state `+0x16`.
-The idle dispatch reads this halfword when mode is 0xFF. `0x080B8570` gives a confirmed chip
-priority. Otherwise `0x080B85A8` seeks a forward step, then a vertical step toward the
-opposing navi's row. When aligned it runs the command from `+7`. The movement path at
-`0x080B8658` uses `GetCommandPause`.
+Each battle tick (`0x08024C70..0x08024C7E`), while `+0x16 > 0`, the timer decrements and
+calls `0x0800B8E8(2)`, refreshing the 2-tick invulnerability timer (`[collision + 0x1C] = 2`)
+and setting `f1::INVULNERABLE` (`0x8`) — granting complete damage immunity and the flashing
+green invulnerability shader (`0x08010D7C`) for the full 10-second duration.
+The idle dispatch (`0x08024FF4`) checks `+0x16 != 0` before R/L stance, returning behaviour
+index `0` (`0x080B8570`), so the blue stance pulse (`0x0800C51C`) does not overwrite the
+green invulnerability glow. `0x080B8570` gives a confirmed chip priority; otherwise
+`0x080B85A8` seeks a forward step when all 3 panels in the column ahead are owned
+(`0x0800AB1C(col + dir, side) >= 3`), then a vertical step toward the opposing navi's row.
+When aligned it runs the command from `+7`. The movement path at `0x080B8658` uses
+`GetCommandPause`.
+
+## Giga chip fixed damage (`RedSun` / `BlueMoonRay`)
+
+Formula entries 47 (`0x0801ADA7`, RedSun `0x130`) and 48 (`0x0801ADDF`, BlueMoonRay
+`0x135`) in `0x0801AB58` call `IsRealOperation()` (`0x08045280`), which unconditionally
+returns `1` (`Z=0`), skipping EXE4's rival-win scaling and always taking the `+200`
+branch: `0x0801ADD8` returns `200 + 100 = 300` for RedSun, and `0x0801AE10` returns
+`200 + 200 = 400` for BlueMoonRay.
 
 ## Time freeze
 
