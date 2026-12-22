@@ -103,10 +103,43 @@ draws.  The probe at frame 2806 shows B957 -> E533, which is 4 draws total
 (base 1 + 3).  The model now advances the word three times.  Chip 36/37 are
 unchanged (B957 -> 7CCD, 3 draws).
 
-## 5. Open
+## 5. The short branch recovery
+
+The 03000501 short branch returns to the current turn when actions
+remain.  It goes to the turn end when both navis have acted.
+
+| route | context | chain |
+|---|---|---|
+| 188 @ 10640 | mid-turn, after record 13 chip 4 | 10640 03000501, word 1D58 -> 92D1, gauge 60/0; 10641 03000502; 10711 03000000; 10712 record 1 chip 52, word 92D1 -> F9A1 (1 draw), HP 320/170 -> 320/110, gauge 65/5 |
+| 0x6A51 @ 9462 | after the tail pair | 9462 03000501, word 882E -> 00B8, gauge 60/0; 03000502; 9533 03000000; 9534 02000000, word 00B8 -> 7CC7 (1 draw); 9535 03000200, word 7CC7 -> 817C (8 draws); 9536 03000201 |
+
+A failed slot check consumes no draw.  The next ordinary action draws from the
+same word.  In the round-14 outcome table a row with r1 >= 50 has draws 1 and
+after = v1; that single draw is the ordinary action draw.  Do not count it
+twice.
+
+## 6. A Slot-In can trigger right after a selection
+
+The seed 0xC0DE blind test showed a Slot-In before the first action of a
+turn: 10246 03000000, 10247 03000504 with word 0920 -> 995C and gauge 65 -> 0,
+then the chain 03000504..03000507 and the inserted action at 10390.  The
+predictor now checks the opponent gauge after a selection as well.
+
+## 7. Blind openings
+
+| seed | frozen actions | result |
+|---|---:|---|
+| 0x9B21 | 11 | all 11 match (the KO action has stage 04000301) |
+| 0xC0DE | 15 | the frozen prediction failed at action 13 (missing post-selection Slot-In); after the fix all 15 match |
+| 0x2F1B | 11 | all fields match: actor, draws, word, HP, SP, chip HP, gauge |
+| 0x8D43 | 11 | action 10 chip 85 matches actor, draws, word, HP, SP, gauge; predicted chip target 15 did not change |
+
+## 8. Open
 
 - The R/L record choice rule (21 in the R15 probe, 22 in the R14 184 control).
   The non-empty test is the record tag (3a); +0x198 is part of the branch
   state (3b); the choice between two non-empty slots is open.
-- The 03000501 recovery rule comparison (188 10640, 6A51 short branch).
-- Two new frozen blind openings.
+- The chip 85 target rule: the 0x8D43 action 10 hit the Navi for 90 but did
+  not change chip 15 HP 20.  The old "last positive" assumption is wrong.
+- The post-selection Slot-In is measured once (0xC0DE); more seeds are needed
+  to confirm the exact trigger timing.
