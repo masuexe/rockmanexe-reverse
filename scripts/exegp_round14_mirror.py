@@ -48,7 +48,7 @@ def act(recs, sp, so, field, word, actor, side, tied):
     target = None
     if chip == 200:
         # Opponent Navi 200 action uses 4 draws, player Navi 200 uses 3.
-        draws = 4 if actor == 11 else 3
+        draws = 3 + int(tied)
         word = adv(before_word, draws)
         damage = r['ap']
         navi(recs, 1 - side)['hp'] = max(0, navi(recs, 1 - side)['hp'] - damage)
@@ -166,9 +166,24 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
                     live = ev['wa']
                     g_p = min(99, g_p + 5)
                     g_o = min(99, g_o + 5)
-        for actor, side in ((11, 1), (-1, 0)):
+        # Tail pair: record 11 (opponent) and record -1 (player).  Both SP 30
+        # here, so element_compare returns a tie and adv(word,2)&1 picks first.
+        # The first tail actor takes the tie draw; the second does not.
+        te11 = recs['11']['hp'] > 0 and recs['11']['sp'] > 0
+        tem1 = recs['-1']['hp'] > 0 and recs['-1']['sp'] > 0
+        if te11 and tem1:
+            tres, ttied = element_compare(elem(recs['11']), elem(recs['-1']),
+                                           recs['11']['sp'], recs['-1']['sp'], live)
+            tail = ((11, 1, ttied), (-1, 0, False)) if tres == 'opponent' else ((-1, 0, ttied), (11, 1, False))
+        elif te11:
+            tail = ((11, 1, False),)
+        elif tem1:
+            tail = ((-1, 0, False),)
+        else:
+            tail = ()
+        for actor, side, tied_tail in tail:
             if recs[str(actor)]['hp'] > 0 and recs[str(actor)]['sp'] > 0:
-                ev = act(recs, sp, so, field, live, actor, side, False)
+                ev = act(recs, sp, so, field, live, actor, side, tied_tail)
                 events.append(ev)
                 live = ev['wa']
                 g_p = min(99, g_p + 5)

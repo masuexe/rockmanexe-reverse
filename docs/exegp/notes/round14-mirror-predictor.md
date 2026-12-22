@@ -21,10 +21,14 @@ KO.  The script is `scripts/exegp_round14_mirror.py`; the input records are
 - target rules from the main-branch neutral-programs note: ids 1-3 no chip
   target; 4-7 last positive; 16-19 all three; 23-25, 30-31, 36-38 use word%3
   with one extra target draw; 8/85 last positive.
-- chip 200: 4 draws as record 11, 3 draws as record -1; damage 50 and last
-  positive chip target.
+- chip 200: 3 + tie draws for either actor (4 when first in a tie, 3
+  otherwise); damage 50 and last positive chip target.
 - field 0 turn end: one settlement draw; SP restore for the selection and
   navis; then 8-draw selection.
+- the tail pair ((record 11, opponent) then (record -1, player)) follows the
+  same element/SP tie rule: both SP 30 here, so adv(word,2)&1 picks the first
+  actor, and that first actor gets one tie draw.  This was found while fixing
+  the 0x6A51 seed.
 - after every action: if opponent gauge 0x0200B99B >= 60, evaluate
   v1=nxt(word)%100; entry if v1<50.  sub3 table: 0x08150EBC[gauge//5].
   On success the opponent gauge becomes 0; the inserted record 22 acts next.
@@ -42,9 +46,11 @@ The frozen prediction digest is
 - seed 0x1B7D: predicted 16 actions; all 16 matched the emulator, final HP
   200/0 (digest d609e8c9...).
 - seed 0x6A51: first frozen prediction missed at action 2 because chip 36's
-  0x0032 target draw was not modelled.  After adding it the model predicts 18
-  actions vs 15 observed and diverges at action 5 (attack order after record
-  11).  This seed is a recorded failure, not a success.
+  0x0032 target draw was not modelled.  After adding that, the next divergence
+  was action 5: the tail pair is a tie resolved by adv(word,2)&1 (fixed, and
+  chip 200 draws are 3+tied).  It now diverges at action index 12 (predicted
+  record 22, observed record 1).  This seed is a recorded failure, not a
+  success.
 
 ## Coverage and missing
 

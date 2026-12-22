@@ -96,7 +96,7 @@ six selected program HP set to zero at 2419 does not end the battle in
 frame-2419 install through the KO: all 19 actions match (actor, draws, word,
 HP), KO word E32D. The inserted record 22 is an input. A frozen seed 0x1B7D
 blind matched 16/16 actions; seed 0x6A51 failed at action 2 (chip 36 target
-draw, fixed) and then at action 5.
+draw, fixed), then action 5 (tail tie rule, fixed), then action 12.
 
 ## 5. Blind tests and checks
 
