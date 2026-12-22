@@ -53,6 +53,36 @@
    "word": 56961
   }
  },
+ "blind_tests": [
+  {
+   "actions": 11,
+   "frozen_digest": "a7f055aa0e6fa07ebd602ac373a966d3c012d0f7e749546042410473304c2d9d",
+   "match": true,
+   "note": "all 11 actions match including the KO action; model final word 2EE8",
+   "seed": "0x9B21"
+  },
+  {
+   "actions": 15,
+   "frozen_digest": "a7f055aa0e6fa07ebd602ac373a966d3c012d0f7e749546042410473304c2d9d",
+   "match": false,
+   "note": "frozen prediction failed at action 13 because the post-selection Slot-In was missing; after adding it 15/15 actions match",
+   "seed": "0xC0DE"
+  },
+  {
+   "actions": 11,
+   "frozen_digest": "7743c56e4b791a84bb545d41c2f0bd0619e257a7a5f562b8fdc84d11e9bf9bfe",
+   "match": true,
+   "note": "all fields match: actor, draws, word, HP, SP, chip HP, gauge",
+   "seed": "0x2F1B"
+  },
+  {
+   "actions": 11,
+   "frozen_digest": "7743c56e4b791a84bb545d41c2f0bd0619e257a7a5f562b8fdc84d11e9bf9bfe",
+   "match": false,
+   "note": "action 10 (chip 85) matches actor, draws, word, HP, SP and gauge but the predicted chip target 15 (20->0) did not change; chip 85 target rule is open",
+   "seed": "0x8D43"
+  }
+ ],
  "chip38_draw_assertion": {
   "draws": 4,
   "note": "chip 38 advances the word 3 times (base 1 + 3); the old mirror model advanced once with draws+=2",
@@ -1356,7 +1386,133 @@
    0
   ]
  },
+ "no_entry_draw_accounting": {
+  "example": {
+   "after": 58563,
+   "draws": 1,
+   "r1": 63,
+   "v1": 58563,
+   "word": 0
+  },
+  "rule": "a failed slot check consumes 0 draws; the next ordinary action draws from the same word. The single draw seen in the outcome row is the ordinary action draw (word becomes v1). Do not count it twice.",
+  "source": "samples/round14 slot_in.outcome_by_word rows with r1 >= 50"
+ },
  "observed_digest": "b8d44389b916a47c040b866b3310bf09a2caca1d4daeb19f65de83058bfe5038",
+ "phone_recovery": {
+  "188_10640": {
+   "after": "the next ordinary action runs in the same turn",
+   "chain": [
+    [
+     10641,
+     "03000502"
+    ],
+    [
+     10711,
+     "03000000"
+    ],
+    [
+     10712,
+     "03000301",
+     "record 1 chip 52",
+     "word 92D1->F9A1",
+     "1 draw",
+     "HP 320/170->320/110",
+     "gauge 65/5"
+    ]
+   ],
+   "context": "mid-turn, after the first action (record 13 chip 4)",
+   "entry_frame": 10640,
+   "gauge_after": [
+    60,
+    0
+   ],
+   "gauge_before": [
+    60,
+    60
+   ],
+   "word_after": 37585,
+   "word_before": 7512
+  },
+  "6a51": {
+   "after": "turn end restore and the next selection",
+   "chain": [
+    [
+     9463,
+     "03000502"
+    ],
+    [
+     9533,
+     "03000000"
+    ],
+    [
+     9534,
+     "02000000",
+     "word 00B8->7CC7",
+     "1 draw"
+    ],
+    [
+     9535,
+     "03000200",
+     "word 7CC7->817C",
+     "8 draws"
+    ],
+    [
+     9536,
+     "03000201"
+    ]
+   ],
+   "context": "after both navis acted (tail pair done)",
+   "entry_frame": 9462,
+   "gauge_after": [
+    60,
+    0
+   ],
+   "gauge_before": [
+    60,
+    60
+   ],
+   "word_after": 184,
+   "word_before": 34862
+  },
+  "rule": "the short branch returns to the current turn when actions remain; after the tail it goes to the turn-end restore and selection"
+ },
+ "post_selection_slot": {
+  "evidence": [
+   [
+    10246,
+    "03000209->03000000"
+   ],
+   [
+    10247,
+    "03000000->03000504",
+    "word 0920->995C",
+    "gauge 65->0"
+   ],
+   [
+    10248,
+    "03000504->03000505"
+   ],
+   [
+    10310,
+    "03000505->03000506"
+   ],
+   [
+    10311,
+    "03000506->03000507"
+   ],
+   [
+    10389,
+    "03000507->03000000"
+   ],
+   [
+    10390,
+    "03000000->03000301",
+    "record 22 chip 1 acts"
+   ]
+  ],
+  "rule": "an automatic Slot-In can trigger right after a selection, before the first action of the turn",
+  "seed": "0xC0DE"
+ },
  "rl_enable_probe": [
   {
    "change": "none",

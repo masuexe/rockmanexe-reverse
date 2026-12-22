@@ -70,6 +70,27 @@ def check(doc):
         raise ValueError('hp/sp gate the action only')
     if not rows['record 21 tag := 1']['slot_seen']:
         raise ValueError('tag 1 must enter')
+    # Phone recovery, draw accounting, post-selection slot and blind tests.
+    pr = doc['phone_recovery']
+    if pr['188_10640']['entry_frame'] != 10640 or pr['188_10640']['word_after'] != 0x92D1:
+        raise ValueError('phone 188')
+    if pr['6a51']['entry_frame'] != 9462 or pr['6a51']['word_after'] != 0x00B8:
+        raise ValueError('phone 6a51')
+    ne = doc['no_entry_draw_accounting']['example']
+    if ne['r1'] < 50 or ne['draws'] != 1 or ne['after'] != ne['v1']:
+        raise ValueError('no-entry draw accounting')
+    ps = doc['post_selection_slot']
+    if ps['evidence'][1][1] != '03000000->03000504':
+        raise ValueError('post-selection slot')
+    bt = {b['seed']: b for b in doc['blind_tests']}
+    if not bt['0x9B21']['match'] or bt['0x9B21']['actions'] != 11:
+        raise ValueError('blind 0x9B21')
+    if bt['0xC0DE']['match'] or bt['0xC0DE']['actions'] != 15:
+        raise ValueError('blind 0xC0DE')
+    if not bt['0x2F1B']['match'] or bt['0x2F1B']['actions'] != 11:
+        raise ValueError('blind 0x2F1B')
+    if bt['0x8D43']['match'] or bt['0x8D43']['actions'] != 11:
+        raise ValueError('blind 0x8D43')
     # R/L enable probe rows.
     for r in doc['rl_enable_probe']:
         if r['change'].startswith('player') and r['slot_seen']:
@@ -81,12 +102,13 @@ def check(doc):
 
 def tamper(doc):
     paths = [('events', 0, 'word_after'), ('observed_digest',),
-             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws'), ('tag_gate_rule',)]
+             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws'), ('tag_gate_rule',), ('blind_tests', 0, 'match'), ('no_entry_draw_accounting', 'example', 'draws')]
     for path in paths:
         bad = copy.deepcopy(doc); item = bad
         for k in path[:-1]: item = item[k]
         if path[-1] == 'observed_digest': item['observed_digest'] = '0' * 64
         elif path[-1] == 'tag_gate_rule': item['tag_gate_rule'] = 'wrong'
+        elif isinstance(item[path[-1]], bool): item[path[-1]] = not item[path[-1]]
         else:
             v = item[path[-1]]
             if isinstance(v, list): v[0] += 1
@@ -94,7 +116,7 @@ def tamper(doc):
         try: check(bad)
         except Exception: continue
         raise AssertionError('tamper accepted ' + str(path))
-    print('Rejected five tampered expectations.')
+    print('Rejected seven tampered expectations.')
 
 
 if __name__ == '__main__':

@@ -148,6 +148,18 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
     events.append({'kind': 'selection', 'turn': 1, 'draws': 8, 'wb': live, 'wa': post,
                    'slots_after': [sp[:], so[:]]})
     live = post
+    # Slot-In can also trigger right after a selection, before the first action.
+    s0 = slot_check(live, g_o)
+    if s0 is not None:
+        if slot_record is None:
+            return events, recs, live, ('slot record unknown', s0)
+        g_o = 0
+        events.append({'kind': 'slot_entry', 'sub3': s0['sub3'], 'wb': live, 'wa': s0['v2']})
+        live = s0['v2']
+        ev0 = act(recs, sp, so, field, live, slot_record, 1, False, turn=turn)
+        events.append(ev0)
+        live = ev0['wa']
+        g_p = min(99, g_p + 5); g_o = min(99, g_o + 5)
     while turn <= max_turns:
         try:
             for i in range(3):
@@ -246,6 +258,17 @@ def simulate(opening, pre_word, slot_record, max_turns=20):
         live = post
         sp, so = nsp, nso
         turn += 1
+        s0 = slot_check(live, g_o)
+        if s0 is not None:
+            if slot_record is None:
+                return events, recs, live, ('slot record unknown', s0)
+            g_o = 0
+            events.append({'kind': 'slot_entry', 'sub3': s0['sub3'], 'wb': live, 'wa': s0['v2']})
+            live = s0['v2']
+            ev0 = act(recs, sp, so, field, live, slot_record, 1, False, turn=turn)
+            events.append(ev0)
+            live = ev0['wa']
+            g_p = min(99, g_p + 5); g_o = min(99, g_o + 5)
     return events, recs, live, ('max turns', None)
 
 

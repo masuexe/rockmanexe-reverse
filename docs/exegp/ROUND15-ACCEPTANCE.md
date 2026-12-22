@@ -33,12 +33,27 @@ control) is still open.
 Chip 38 advances the word 3 times (4 draws total).  The mirror predictor now
 matches the probe at frame 2806 (B957 -> E533).
 
+## 3b. Short branch and draw accounting
+
+The 03000501 short branch resumes the current turn when actions
+remain (188 @ 10640 -> next action 10712) and goes to the turn end after the
+tail pair (0x6A51 @ 9462 -> restore 9534 -> selection 9535).  A failed slot
+check consumes no draw; the next ordinary action draws from the same word.
+
+## 3c. Post-selection Slot-In and blind openings
+
+Seed 0xC0DE showed a Slot-In right after a selection, before the first action
+of the turn (10247 03000504).  The predictor now checks after a selection.
+Frozen blind results: 0x9B21 11/11 match; 0xC0DE failed before the fix and
+15/15 after; 0x2F1B 11/11 all fields match; 0x8D43 action 10 chip 85 does
+not change the predicted chip target (open).
+
 ## 4. Open
 
 - The R/L record choice rule (21 vs 22).
 - The choice between two non-empty R/L slots (the non-empty test is the tag).
-- The 03000501 recovery comparison.
-- Two new frozen blind openings.
+- The chip 85 target rule.
+- More post-selection Slot-In seeds.
 
 ## 5. Checks
 
