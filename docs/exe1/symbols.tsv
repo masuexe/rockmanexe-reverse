@@ -855,6 +855,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0807B95C	AREJ	fn	Eff04_BombQuakeBlast	(Object* o)->void	verified	docs/exe1/chips.md	Pool 3 Effect 0x04 ColAttr[3] explosion pillar for Bombs and Quakes
 0x0807BA16	AREJ	fn	SpawnEff04_BombQuakeBlast	(u8 elem, s32 px, s32 py, s32 pz, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 3 Effect 0x04 explosion tile
 0x0807BA38	AREJ	table	Eff05_TrailCfg	u8[9][4]	verified	docs/exe1/chips.md	Elemental tower trail config {sfx, pad, u16 spr}; 3..5 = Fire/Aqua/Wood
+0x0807BA40	AREE	fn	Eff02_ActorHpDisplay	(Object* obj)->void	verified	docs/exe1/notes/combat-and-armors.md	Pool 3 Effect 0x02 actor overhead HP display; checks [owner+0x00]&0x02 at 0x0807BA5E and hides HP whenever owner is invisible
 0x0807BAC0	AREJ	fn	Eff05_TowerTrail	(Object* o)->void	verified	docs/exe1/chips.md	Pool 3 Effect 0x05 ColAttr[4] elemental tower trail handler
 0x0807BC00	AREE	fn	Eff04_BombQuakeBlast	(Object* o)->void	verified	docs/exe1/chips.md	Pool 3 Effect 0x04 ColAttr[3] explosion pillar for Bombs and Quakes
 0x0807BC10	AREJ	fn	SpawnEff05_TowerTrail	(u8 elem, s32 px, s32 py, s32 pz, u8 sub, u16 dmg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 3 Effect 0x05 tower trail segment

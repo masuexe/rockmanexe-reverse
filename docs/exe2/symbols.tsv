@@ -210,6 +210,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D5A8	AE2E	table	HudGaugeFrameMap	18x2 u16	verified	docs/exe2/extract-map.md	18x2 Custom Gauge frame tilemap (full-flash maps at 0x0800D610)
 0x0800D660	AE2J	table	HudHpBoxMap	6x2 u16	verified	docs/exe2/extract-map.md	6x2 HP box frame tilemap (JP)
 0x0800D7B4	AE2E	table	HudHpBoxMap	6x2 u16	verified	docs/exe2/extract-map.md	6x2 HP box frame tilemap
+0x0800DBA4	AE2E	fn	Hud_HideActorHpEntry	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Clears [entry+0x01] in 0x0200EFD0 to hide opponent overhead HP during link-battle Invis (called at 0x08085204)
+0x0800DBC8	AE2E	fn	Hud_ShowActorHpEntry	(r5: obj*) -> void	verified	docs/exe2/notes/combat-and-auras.md	Sets [entry+0x01]=1 in 0x0200EFD0 to show opponent overhead HP when not link-battle Invis (called at 0x0808520A)
 0x0800DDA0	AE2E	fn	CalcChipDamage_Muramasa	(void) -> u16	verified	docs/exe2/chips.md	Returns min(999, max_hp - cur_hp) for Muramasa (Chip 33)
 0x0800DDB0	AE2E	fn	CalcChipDamage_CustSwrd	(void) -> u16	verified	docs/exe2/chips.md	Piecewise Custom Gauge damage (10..32..128..256 for gauge>>7 in 0..127; 0 when full >=128) for CustSwrd (Chip 34)
 0x0800DDF0	AE2J	table	HudBannerCoords	14x2 u8	verified	docs/exe2/extract-map.md	(center_x, y) table for 12 battle banners + 2 dimming telops (JP)

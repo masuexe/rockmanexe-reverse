@@ -98,6 +98,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08010218	A6BE	fn	Hud_DrawWaitingLabel	-	verified	docs/exe3/extract-map.md	Draws blinking NetBattle waiting label on BG0 at col 18 row 3 (10x2 US, 7x2 JP at 0x08010194)
 0x08010268	A6BE	fn	Hud_DrawPauseOam	-	verified	docs/exe3/extract-map.md	Queues 2 OBJ entries (0x08010294: 8x16 + 32x16 at x=100,y=72, tiles 0x394..0x39D) for PAUSE
 0x080103F0	A6BE	fn	Hud_HideActorHpEntry	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Hides opponent overhead HP byte in 0x0200F8B0 during link-battle Invis (0x080B0574)
+0x08010414	A6BE	fn	Hud_ShowActorHpEntry	r5=obj	verified	docs/exe3/notes/standard-chips-audit-findings.md	Sets [entry+0x01]=1 in 0x0200F8B0 to show opponent overhead HP when not link-battle Invis (0x080B057A)
 0x08010496	A6BE	fn	Hud_ClearDefensiveMarks	-	verified	docs/exe3/extract-map.md	Clears 4x2 ???? defensive marks at BG0 col 0 row 2 (local) and col 26 row 2 (opponent)
 0x080104C0	A6BE	fn	BattleHud_SetZeta	r0=enable,r1=ticks,r2=pa_id	verified	docs/exe3/notes/chip-hit-and-timer-audit.md	Updates the local Zeta name and countdown fields
 0x08010690	A6BE	fn	StartBattleBanner	r0=chip_id,r1=side	verified	-	Draws dimming chip telop banner with chip name only (no damage/bonus number; blits via 0x08010732)
