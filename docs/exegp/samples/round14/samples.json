@@ -148,6 +148,93 @@
    ]
   }
  ],
+ "end_probe": {
+  "field_lethal": {
+   "cases": [
+    {
+     "end_frame": 7085,
+     "end_stage": "04000301",
+     "hp": [
+      5,
+      5
+     ],
+     "hp_after": [
+      0,
+      0
+     ],
+     "stage_after": "03000301",
+     "tail": "04010301 then 0402060b..."
+    },
+    {
+     "end_frame": 7085,
+     "end_stage": "04000301",
+     "hp": [
+      5,
+      100
+     ],
+     "hp_after": [
+      0,
+      80
+     ],
+     "stage_after": "03000301"
+    },
+    {
+     "end_frame": 7085,
+     "end_stage": "04000301",
+     "hp": [
+      100,
+      5
+     ],
+     "hp_after": [
+      80,
+      0
+     ],
+     "stage_after": "03000301"
+    }
+   ],
+   "note": "field phase reaches HP 0 at 6150 but stage stays 03000301; the end check occurs at 7085",
+   "set_frame": 6149
+  },
+  "id": "R14-END-PROBE",
+  "mirror_ko": {
+   "draws": 2,
+   "frame": 12660,
+   "hp_after": [
+    10,
+    0
+   ],
+   "next_frame": 12661,
+   "next_frame_stage": "04010301",
+   "stage_after": "04000301",
+   "word_after": 58157,
+   "zero_stage_frame": 13522
+  },
+  "post_ko_word_changes": [
+   [
+    13396,
+    3,
+    62773
+   ],
+   [
+    13775,
+    1,
+    60813
+   ]
+  ],
+  "program_wipe": {
+   "frame": 2419,
+   "observed": "no 04xx stage through frame 5000; stage 03000301",
+   "set_hp_zero": [
+    0,
+    2,
+    5,
+    12,
+    14,
+    18
+   ]
+  },
+  "result_record": "0x0200517C changes at 12660->12661 (byte +0x0A 0x19->0x1A); not decoded"
+ },
  "mirror_route": {
   "events": [
    {
@@ -1672,5 +1759,35 @@
     ]
    ]
   }
+ },
+ "sub3_table_blind": {
+  "cases": 228,
+  "digest": "17709a3b347a350c9462c554019a4a2cf7ebadc6c0c3cc8963804d8431842f06",
+  "id": "R14-BLIND-SUB3-TABLE",
+  "matched": 228,
+  "note": "frozen before the 228-case grid, all matched",
+  "table": [
+   0,
+   10,
+   20,
+   22,
+   25,
+   30,
+   38,
+   48,
+   59,
+   67,
+   73,
+   77,
+   81,
+   84,
+   88,
+   91,
+   93,
+   95,
+   96,
+   97,
+   100
+  ]
  }
 }

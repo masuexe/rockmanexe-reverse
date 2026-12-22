@@ -444,6 +444,7 @@ Target ROM:
    - [notes/round14-slotin.md](notes/round14-slotin.md) — Round 14: frame 10640 Slot-In, gauge and input
    - [notes/round14-mirror-navi.md](notes/round14-mirror-navi.md) — Round 14: 200/200 mirror, Navi ids and battle end
    - [notes/round14-state-machine.md](notes/round14-state-machine.md) — Round 14: Rust-ready Slot-In additions
+   - [notes/round14-end.md](notes/round14-end.md) — Round 14: KO and battle-end boundary
    - [notes/round13-continuity.md](notes/round13-continuity.md) — Round 13: continuous turn-1 to turn-3 selection path and random-state carry
    - [notes/round13-state-machine.md](notes/round13-state-machine.md) — Round 13: Rust-ready transition pseudocode
    - [notes/round11-fields.md](notes/round11-fields.md) — field programs and attacks blocked on holes

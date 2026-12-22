@@ -76,6 +76,17 @@ The first-actor order follows the element/SP comparison.  Damage equals the
 catalog AP here.  The action kind is fixed by id (200 charge-shot, 239
 ordinary Normal Navi); no per-use choice was observed.
 
+## 4b. Battle-end probes
+
+Normal KO: frame 12660, record 3 takes two draws 163D -> E32D, opponent HP
+20 -> 0, stage 03000301 -> 04000301 same frame, 12661 04010301.  Post-KO
+word changes at 13396 (3 draws) and 13775 (1 draw); end stage 00000000 at
+13522.  Field-phase lethal HP 5/5 -> 0/0 at 6150 does not end at 6150; the
+end stage 04000301 first appears at 7085 (next action loop) then 04010301
+at 7086.  Both-zero takes a defeat-like tail 0402060b, not 04020603.  All
+six selected program HP set to zero at 2419 does not end the battle in
+5000 frames.  See [round14-end.md](notes/round14-end.md).
+
 ## 5. Blind tests and checks
 
 Three frozen-before-run tests:

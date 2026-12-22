@@ -66,6 +66,22 @@ def check(doc):
         raise ValueError('mirror end')
     if len(m['events']) != 26:
         raise ValueError('mirror count')
+    sb = doc['sub3_table_blind']
+    if sb['cases'] != 228 or sb['matched'] != 228 or sb['table'] != [0,10,20,22,25,30,38,48,59,67,73,77,81,84,88,91,93,95,96,97,100]:
+        raise ValueError('sub3 table blind')
+    e = doc['end_probe']
+    k = e['mirror_ko']
+    if k['frame'] != 12660 or k['hp_after'] != [10, 0] or k['stage_after'] != '04000301' or k['next_frame_stage'] != '04010301' or k['zero_stage_frame'] != 13522:
+        raise ValueError('end ko')
+    if k['word_after'] != 0xE32D or k['draws'] != 2:
+        raise ValueError('end draws')
+    for c in e['field_lethal']['cases']:
+        if c['hp_after'] != [max(0, c['hp'][0] - 20), max(0, c['hp'][1] - 20)] and [5,100] != c['hp']:
+            raise ValueError('field hp')
+        if c['stage_after'] != '03000301' or c['end_frame'] != 7085 or c['end_stage'] != '04000301':
+            raise ValueError('field end')
+    if e['program_wipe']['observed'] != 'no 04xx stage through frame 5000; stage 03000301':
+        raise ValueError('program wipe')
     for b in doc['blind']:
         if digest(b['prediction']) != b['digest']:
             raise ValueError('blind digest ' + b['id'])

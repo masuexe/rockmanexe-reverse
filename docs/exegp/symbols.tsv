@@ -350,3 +350,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802F684	A89J	func	gApplyFieldPhase	battle state in r0	verified	docs/exegp/ROUND12-ACCEPTANCE.md	Applies grass, lava or poison after the selected records and Navi attempts on the tested route
 0x0200B99A	A89J	ram	gBattleGaugePlayer	u8	verified	docs/exegp/notes/round14-slotin.md	Player slot-in gauge: starts 0; gains 5 after every action; L or R entry sets it to 0
 0x0200B99B	A89J	ram	gBattleGaugeOpponent	u8	verified	docs/exegp/notes/round14-slotin.md	Opponent slot-in gauge: gains 5 after every action; auto entry at 10640 set 60 to 0; 59 blocks it and 60 allows it
+0x08150EBC	A89J	table	gSlotInThresholdTable	21 u8	verified	docs/exegp/notes/round14-slotin.md	Slot-In sub3 cut table: index gauge//5 for gauge 60..109
