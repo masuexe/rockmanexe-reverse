@@ -97,6 +97,16 @@ def check(doc):
             raise ValueError('field end')
     if e['program_wipe']['observed'] != 'no 04xx stage through frame 5000; stage 03000301':
         raise ValueError('program wipe')
+    tl = e['turn_limit']
+    if tl['turn_cap'] != 10 or tl['end_frame'] != 35068 or tl['win_tail_frame'] != 35407 or tl['zero_stage_frame'] != 35687:
+        raise ValueError('turn limit frames')
+    if len(tl['turn_boundary_frames']) != 10 or tl['turn_boundary_frames'][0] != 2420:
+        raise ValueError('turn limit boundaries')
+    if tl['tail'][0] != '04000301' or tl['tail'][-1] != '00000000' or '04010000' not in tl['tail']:
+        raise ValueError('turn limit tail')
+    for c in tl['hp_cases']:
+        if c['tail'] != 'win':
+            raise ValueError('turn limit hp case')
     for b in doc['blind']:
         if digest(b['prediction']) != b['digest']:
             raise ValueError('blind digest ' + b['id'])

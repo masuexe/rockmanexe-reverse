@@ -233,7 +233,67 @@
     18
    ]
   },
-  "result_record": "0x0200517C changes at 12660->12661 (byte +0x0A 0x19->0x1A); not decoded"
+  "result_record": "0x0200517C changes at 12660->12661 (byte +0x0A 0x19->0x1A); not decoded",
+  "turn_limit": {
+   "end_frame": 35068,
+   "hp_cases": [
+    {
+     "hp": [
+      30000,
+      30000
+     ],
+     "tail": "win"
+    },
+    {
+     "hp": [
+      30000,
+      20000
+     ],
+     "tail": "win"
+    },
+    {
+     "hp": [
+      20000,
+      30000
+     ],
+     "tail": "win"
+    }
+   ],
+   "note": "no defeat tail seen at the limit; winner rule not decoded",
+   "setup": "frame-2419 mirror snapshot; both Navi HP set to 30000",
+   "tail": [
+    "04000301",
+    "04010301",
+    "04010300",
+    "04010000",
+    "04020603",
+    "04020605",
+    "04020606",
+    "04020607",
+    "04020608",
+    "04020609",
+    "0402060a",
+    "04020000",
+    "04030000",
+    "04040000",
+    "00000000"
+   ],
+   "turn_boundary_frames": [
+    2420,
+    6549,
+    10765,
+    14366,
+    18670,
+    21553,
+    24379,
+    27598,
+    29830,
+    32620
+   ],
+   "turn_cap": 10,
+   "win_tail_frame": 35407,
+   "zero_stage_frame": 35687
+  }
  },
  "inserted_record_probe": {
   "cases": [

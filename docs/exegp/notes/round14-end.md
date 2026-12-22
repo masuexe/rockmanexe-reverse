@@ -38,6 +38,26 @@ At the frame-2419 baseline snapshot set HP to 0 in records 0, 2, 5, 12,
 03000301 and HP after 5000 frames is 380/430 (the Navi actions continue to
 change HP).  So chip/program HP zero alone is not a win condition.
 
+## 3b. The turn limit is 10
+
+With both Navi records set to 30000 HP at the frame-2419 mirror snapshot, the
+battle cannot end by damage.  The turn counter (0x0200B82C) advances 1, 2, ...,
+10 and the battle ends at frame 35068 (the 04010000 stage appears at 35407).
+The end path is the win tail: 04000301, 04010301, 04010300, 04010000,
+04020603, 04020605, 04020606, 04020607, 04020608, 04020609, 0402060a,
+04020000, 04030000, 04040000, 00000000 at 35687.
+
+The same tail appears for three HP pairs: 30000/30000, 30000/20000 and
+20000/30000.  The result record at 0x0200517C differs between them (the first
+four bytes are 94 6b, 84 44 and 94 6b), so the record carries state, but this
+run did not find a defeat tail at the limit.  Both-Navi-zero is the only
+observed defeat path (section 2).  The exact winner rule at the limit is not
+decoded.
+
+The turn boundaries in this run are 2420 (1), 6549 (2), 10765 (3), 14366 (4),
+18670 (5), 21553 (6), 24379 (7), 27598 (8), 29830 (9), 32620 (10).
+
+
 ## 4. Probes not yet made
 
 The turn-limit branch, a simultaneous lethal action hit, the reward and
