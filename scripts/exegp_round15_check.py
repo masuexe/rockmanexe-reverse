@@ -55,22 +55,38 @@ def check(doc):
         raise ValueError('chip38 draws')
     if [n for n in range(1, 8) if adv(c38['word_before'], n) == c38['word_after']] != [c38['draws']]:
         raise ValueError('chip38 unique draws')
+    # Tag gate probe.
+    tg = doc['tag_gate_probe']
+    if doc['tag_gate_rule'] != 'entry needs tag != 0 in at least one opponent R/L record; HP and SP gate the inserted action only':
+        raise ValueError('tag gate rule')
+    rows = {r['change']: r for r in tg}
+    if rows['both tags := 0']['slot_seen']:
+        raise ValueError('zero tags must not enter')
+    if rows['both tags 0, record 21 HP 100']['slot_seen']:
+        raise ValueError('zero tags with HP must not enter')
+    if not rows['record 21 tag := 0']['slot_seen'] or rows['record 21 tag := 0']['used'] != [22]:
+        raise ValueError('tag fallback to L')
+    if rows['record 21 HP := 0']['used'] != [] or rows['record 21 SP := 0']['used'] != []:
+        raise ValueError('hp/sp gate the action only')
+    if not rows['record 21 tag := 1']['slot_seen']:
+        raise ValueError('tag 1 must enter')
     # R/L enable probe rows.
     for r in doc['rl_enable_probe']:
         if r['change'].startswith('player') and r['slot_seen']:
             raise ValueError('player slot must not enable')
         if r['change'] == 'none' and r['slot_seen']:
             raise ValueError('empty must not enable')
-    return len(ev), len(doc['rl_enable_probe'])
+    return len(ev), len(doc['rl_enable_probe']), len(tg)
 
 
 def tamper(doc):
     paths = [('events', 0, 'word_after'), ('observed_digest',),
-             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws')]
+             ('blind_observed', 'step23', 'word'), ('chip38_draw_assertion', 'draws'), ('tag_gate_rule',)]
     for path in paths:
         bad = copy.deepcopy(doc); item = bad
         for k in path[:-1]: item = item[k]
         if path[-1] == 'observed_digest': item['observed_digest'] = '0' * 64
+        elif path[-1] == 'tag_gate_rule': item['tag_gate_rule'] = 'wrong'
         else:
             v = item[path[-1]]
             if isinstance(v, list): v[0] += 1
@@ -78,7 +94,7 @@ def tamper(doc):
         try: check(bad)
         except Exception: continue
         raise AssertionError('tamper accepted ' + str(path))
-    print('Rejected four tampered expectations.')
+    print('Rejected five tampered expectations.')
 
 
 if __name__ == '__main__':
@@ -86,6 +102,6 @@ if __name__ == '__main__':
     ap.add_argument('--tamper-test', action='store_true')
     a = ap.parse_args()
     doc = json.loads(SAMPLE.read_text())
-    n, p = check(doc)
-    print('Matched round15 sample: %d events, %d R/L probe rows.' % (n, p))
+    n, p, g = check(doc)
+    print('Matched round15 sample: %d events, %d R/L probe rows, %d tag-gate rows.' % (n, p, g))
     if a.tamper_test: tamper(doc)
