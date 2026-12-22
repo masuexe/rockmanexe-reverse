@@ -82,8 +82,9 @@ def render_bg(vram, pal, char, screen, bpp, scroll=None, entries=None):
 def check(rom):
     data = json.loads((HERE.parent / "docs" / "exegp" / "samples" / "battle-assets"
                        / "bg_layer_validation.json").read_text(encoding="utf-8"))
-    src = data["bg2"]["tile_sources"]
-    tiles = [rom[int(a, 16) - BASE:int(a, 16) - BASE + 32] for a in src]
+    block = int(data["bg2"]["tile_block"], 16)
+    count = data["bg2"]["tile_count"]
+    tiles = [rom[block - BASE + i * 32:block - BASE + i * 32 + 32] for i in range(count)]
     if any(not any(t) for t in tiles):
         raise AssertionError("a BG2 tile is empty")
     entries = generated_map()
