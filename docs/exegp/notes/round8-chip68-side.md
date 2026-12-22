@@ -1,5 +1,7 @@
 # A89J action draw counts on both sides
 
+> [Round 9](round9-action-effects.md) identifies the conditional accuracy draw. The side difference below holds for the original defending stats.
+
 The original [R8 measurements](round8-live-initiative.md) covered player
 chip 68. At the same comparison, **opponent chip 68 advances the generator
 one additional time**. This changes a later tie. The R8 baseline and
