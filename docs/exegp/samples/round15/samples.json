@@ -78,8 +78,8 @@
   {
    "actions": 11,
    "frozen_digest": "7743c56e4b791a84bb545d41c2f0bd0619e257a7a5f562b8fdc84d11e9bf9bfe",
-   "match": false,
-   "note": "action 10 (chip 85) matches actor, draws, word, HP, SP and gauge but the predicted chip target 15 (20->0) did not change; chip 85 target rule is open",
+   "match": true,
+   "note": "frozen prediction failed at action 10 because the model gave chip 85 a chip target; after removing the chip target all 11 actions match on actor, draws, word, HP, SP, chip HP and gauge",
    "seed": "0x8D43"
   }
  ],
@@ -89,6 +89,86 @@
   "probe_frame": 2806,
   "word_after": 58675,
   "word_before": 47447
+ },
+ "chip85_probe": {
+  "draws": 2,
+  "frame": 2806,
+  "path_cases": [
+   {
+    "after": [
+     300,
+     300,
+     300
+    ],
+    "path": [
+     300,
+     300,
+     300
+    ]
+   },
+   {
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "path": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "after": [
+     300,
+     0,
+     0
+    ],
+    "path": [
+     300,
+     0,
+     0
+    ]
+   },
+   {
+    "after": [
+     0,
+     300,
+     0
+    ],
+    "path": [
+     0,
+     300,
+     0
+    ]
+   },
+   {
+    "after": [
+     0,
+     0,
+     300
+    ],
+    "path": [
+     0,
+     0,
+     300
+    ]
+   },
+   {
+    "after": [
+     300,
+     300,
+     0
+    ],
+    "path": [
+     300,
+     300,
+     0
+    ]
+   }
+  ],
+  "result": "chip 85 has no chip target: path HP unchanged for all tested configurations; Navi 500->380 (120 damage), 2 draws",
+  "rule": "chip 85 (id 85, w6 0x0805) damages the opposing Navi only and has no chip target"
  },
  "events": [
   {

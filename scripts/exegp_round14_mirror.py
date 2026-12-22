@@ -74,7 +74,7 @@ def act(recs, sp, so, field, word, actor, side, tied, turn=1):
             elif chip == 38:
                 damage = 70
             navi(recs, 1 - side)['hp'] = max(0, navi(recs, 1 - side)['hp'] - damage)
-            if chip in (4, 5, 6, 7, 8, 85):
+            if chip in (4, 5, 6, 7, 8):
                 path = defender_path(sp, so, side)
                 target = next((x for x in path[::-1] if recs[str(x)]['hp'] > 0), None)
                 if target is not None:
@@ -101,7 +101,8 @@ def act(recs, sp, so, field, word, actor, side, tied, turn=1):
                 target = defender_path(sp, so, side)[1]
                 if recs[str(target)]['hp'] > 0:
                     recs[str(target)]['hp'] = max(0, recs[str(target)]['hp'] - damage)
-            elif chip in (1, 2, 3):
+            elif chip in (1, 2, 3, 85):
+                # Chip 85 has no chip target (probe: path HP unchanged, 2 draws).
                 pass
             else:
                 raise ValueError('unmodelled chip ' + str(chip))

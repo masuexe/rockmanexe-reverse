@@ -52,7 +52,8 @@ not change the predicted chip target (open).
 
 - The R/L record choice rule (21 vs 22).
 - The choice between two non-empty R/L slots (the non-empty test is the tag).
-- The chip 85 target rule.
+- Chip 85 has no chip target (measured); the 0x8D43 blind test matches
+  after that fix.
 - More post-selection Slot-In seeds.
 
 ## 5. Checks
