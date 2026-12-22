@@ -1324,6 +1324,17 @@
    "player_gauge_after",
    "opponent_gauge_after"
   ],
+  "key_duration": {
+   "frame": 3040,
+   "hold_frames": [
+    1,
+    2,
+    3,
+    5,
+    10
+   ],
+   "result": "all (3355, 03000501, player gauge 0)"
+  },
   "outcome_by_word": [
    {
     "after": 37585,
@@ -1758,6 +1769,18 @@
      "03000301"
     ]
    ]
+  },
+  "trigger_counterexample": {
+   "after_frame": 12004,
+   "gauge_after": [
+    90,
+    25
+   ],
+   "note": "gauge>=60 is necessary at 10639 but not sufficient in general",
+   "nxt_mod100": 27,
+   "observed": "no 05xx stage; next event 12660 KO 04000301",
+   "predicted_entry": true,
+   "word_after": 5693
   }
  },
  "sub3_table_blind": {
