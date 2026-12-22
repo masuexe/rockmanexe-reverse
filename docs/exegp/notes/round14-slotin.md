@@ -117,6 +117,14 @@ is consistent with the opponent-gauge >= 60 gate.  Automatic entry therefore
 reads 0x0200B99B only (a probe with player gauge 4 and opponent 60 still
 enters; player 60 and opponent 4 does not).
 
+Candidate trigger: after any action, if the opponent gauge is >= 60, run the
+v1 test on the current word.  This fits all four observed entries: 10640
+(opp 60, word 1D58, n1=22), baseline 10242 (opp 70, word F585, n1=43), 184
+9090 (opp 60, same word), mirror 9741 (opp 65, word F72F, n1=43).  It also
+fits the non-entries: mirror 8754 (opp 60, word F39D, n1=53) and 12004
+(opp 25).  After an entry the opponent gauge resets to 0 and grows again
+by 5 per action.
+
 Key hold: at frame 3040 holding L for 1, 2, 3, 5 or 10 frames all give the
 same 3355 03000501 and player gauge -> 0.  Duration did not change
 this result in that range.  One frame is enough.

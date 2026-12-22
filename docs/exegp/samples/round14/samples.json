@@ -1782,6 +1782,49 @@
    "opponent_gauge": 25,
    "word_after": 5693
   },
+  "trigger_rule_candidate": {
+   "condition": "after any action, if opponent gauge 0x0200B99B >= 60, evaluate v1=nxt(word)%100; entry iff v1<50",
+   "observed_entries": [
+    {
+     "frame": 10640,
+     "n1": 22,
+     "opp_gauge": 60,
+     "word": 57944
+    },
+    {
+     "frame": 10242,
+     "n1": 43,
+     "opp_gauge": 70,
+     "word": 62853
+    },
+    {
+     "frame": 9090,
+     "n1": 43,
+     "opp_gauge": 60,
+     "word": 62853
+    },
+    {
+     "frame": 9741,
+     "n1": 43,
+     "opp_gauge": 65,
+     "word": 63279
+    }
+   ],
+   "observed_non_entries": [
+    {
+     "frame": 8754,
+     "n1": 53,
+     "opp_gauge": 60,
+     "word": 62357
+    },
+    {
+     "frame": 12004,
+     "n1": 27,
+     "opp_gauge": 25,
+     "word": 5693
+    }
+   ]
+  },
   "trigger_suppression_probe": {
    "note": "suppressing the 9741 success entry removes all later slot states; not a natural counterexample",
    "observed": "no 05xx or 04xx stage through 12650",
