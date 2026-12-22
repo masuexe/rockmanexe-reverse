@@ -76,11 +76,28 @@ results after one frame:
 
 The three classes are: no entry (one draw at 0x0802EDEB; the normal next
 action), an entry with sub3=1 (two draws), and an entry with sub3=4 (two
-draws; the baseline/184 success chain).  The exact threshold behind the
-sub3=1 vs sub3=4 branch is not decoded.  The second draw (0x08033C2B) is
-followed by a 0-99 roll at 0x0804DBF0 and a compare at 0x08033C38.  The
-observed outcomes only fix the boundary for the listed words.  Do not feed
-a measured second word into a predictor.
+draws; the baseline/184 success chain).
+
+### 3a. Decoded live-word rule at gauge 60
+
+Let v1 = nxt(word) and v2 = nxt(v1).
+
+- No entry iff v1 % 100 >= 50.  One draw only; word becomes v1; stage 03000301.
+- Entry iff v1 % 100 < 50.  Two draws; word becomes v2; opponent gauge 0 -> 0.
+  - sub3 = 4 (stage 03000504) iff v2 % 100 <= 80.
+  - sub3 = 1 (stage 03000501) iff v2 % 100 >= 81.
+
+All 26 measured words match this rule.  Four new boundary words confirm the
+two cut points: A5D4 (v1%100 49, v2%100 83) -> 03000501; 72D4 (50, 63) ->
+03000301; 0C59 (17, 80) -> 03000504; 21AF (32, 81) -> 03000501.  The same
+formula is in the sample with v1, v2, r1, r2 and b2/b3 for every word.
+
+The sub3 cut point is state-dependent.  At opponent gauge 60 it is 80/81.
+At gauge 70 word 1D58 (v2%100 85) gives sub3=4, and at gauge 120 the tested
+words give sub3=1.  The full gauge table is not mapped.  Do not use the
+80/81 cut outside gauge 60.  The second draw (0x08033C2B) leads to a 0-99
+roll at 0x0804DBF0 and the compare at 0x08033C38; the first draw is
+0x0802EDEB.
 
 ## 4. Slot-In success state chain
 
@@ -129,7 +146,7 @@ following record action; that class is recorded but not explained.
 
 ## 7. Open
 
-The exact decision formula for the three live-word classes is not decoded.
+The sub3 cut point depends on gauge and its full table is not mapped.
 The exact pointer whose change selects record 21 vs 22 is not decoded.
 Key duration and frame-level windows for both buttons are only sampled.
 The 03000501 branch's 0x0200B959 = 0x0b and +0x1a4 values differ from the
