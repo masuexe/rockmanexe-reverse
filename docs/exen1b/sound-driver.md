@@ -77,21 +77,21 @@ Reads `0x00..=0x5F, dur` (triggers `drum_map[b + transpose]` from table `0x0CE3`
 
 All 16 BGM tracks share a 1-to-1 correspondence and ordering with *Rockman EXE Battle Chip GP* (`A89J` songs `1, 3..=17`). Slots `0x00` (silence), `0x01`, and `0x12..=0x1F` are empty/control slots; `0x20..=0x66` are sound effects.
 
-| Song ID | ROM Offset | Ticks (75.47 Hz) | Loops | Tracks Used | Battle Chip GP Counterpart |
-| :--- | :--- | ---: | :---: | :--- | :--- |
-| `0x02` | `0x37E77E` | 2358 (31.24s) | No | Ch 1–3 + Drum | Title Screen (GP `1`) |
-| `0x03` | `0x37F02E` | 2048 (27.14s) | Yes | Ch 1–3 + Drum | Announcement (GP `3`) |
-| `0x04` | `0x37F30F` | 2880 (38.16s) | Yes | Ch 1–4 (no drum) | Tender Moments (GP `4`) |
-| `0x05` | `0x37FD78` | 3808 (50.46s) | Yes | Ch 1–3 + Drum | Player Select (GP `5`) |
-| `0x06` | `0x3807D4` | 3520 (46.64s) | Yes | Ch 1–3 + Drum | Story (GP `6`) |
-| `0x07` | `0x380DA4` | 3840 (50.88s) | Yes | Ch 1–3 + Drum | Chip Shop (GP `7`) |
-| `0x08` | `0x3814FA` | 4608 (61.06s) | Yes | Ch 1–3 + Drum | Program Deck (GP `8`) |
-| `0x09` | `0x381B3D` | 2816 (37.31s) | Yes | Ch 1–3 + Drum | Tournament Select (GP `9`) |
-| `0x0A` | `0x382390` | 3456 (45.79s) | Yes | Ch 1–3 + Drum | Suspense (GP `10`) |
-| `0x0B` | `0x382B9B` | 2400 (31.80s) | Yes | Ch 1–3 + Drum | PET (GP `11`) |
-| `0x0C` | `0x3831CD` | 3552 (47.06s) | Yes | Ch 1–3 + Drum | Navi Battle (GP `12`) |
-| `0x0D` | `0x383CC3` | 3408 (45.16s) | Yes | Ch 1–3 + Drum | Rival Battle (GP `13`) |
-| `0x0E` | `0x384723` | 3132 (41.50s) | Yes | Ch 1–3 + Drum | Final Battle (GP `14`) |
-| `0x0F` | `0x385371` | 2816 (37.31s) | Yes | Ch 1–3 + Drum | Victory (GP `15`) |
-| `0x10` | `0x38598F` | 3600 (47.70s) | Yes | Ch 1–4 (no drum) | Celebration (GP `16`) |
-| `0x11` | `0x386020` | 3312 (43.88s) | Yes | Ch 1–3 + Drum | Credits (GP `17`) |
+| Song ID | ROM Offset | Ticks (75.47 Hz) | Loops | Tracks Used | Sound BOX Disc 6 (`6-17..6-32`) | Battle Chip GP Counterpart |
+| :--- | :--- | ---: | :---: | :--- | :--- | :--- |
+| `0x02` | `0x37E77E` | 2358 (31.24s) | No | Ch 1–3 + Drum | `6-17` メインテーマ（タイトル） | GP `1` (`6-1` メインテーマ（タイトル）) |
+| `0x03` | `0x37F02E` | 2048 (27.14s) | Yes | Ch 1–3 + Drum | `6-18` バトルチップGP開催/フリーバトル | GP `3` (`6-4` バトルチップGP開催) |
+| `0x04` | `0x37F30F` | 2880 (38.16s) | Yes | Ch 1–4 (no drum) | `6-20` インターネットエリア | GP `4` (`6-12` キャラクターBGM3（メイル）) |
+| `0x05` | `0x37FD78` | 3808 (50.46s) | Yes | Ch 1–3 + Drum | `6-19` メインメニュー | GP `5` (`6-2` キャラクターセレクト/メインメニュー) |
+| `0x06` | `0x3807D4` | 3520 (46.64s) | Yes | Ch 1–3 + Drum | `6-21` PETメニュー | GP `6` (`6-5` キャラクターBGM2（デカオ、マリィ）/PETメニュー) |
+| `0x07` | `0x380DA4` | 3840 (50.88s) | Yes | Ch 1–3 + Drum | `6-23` バトルチップショップ | GP `7` (`6-6` バトルチップショップ) |
+| `0x08` | `0x3814FA` | 4608 (61.06s) | Yes | Ch 1–3 + Drum | `6-25` プログラムデッキ | GP `8` (`6-8` プログラムデッキ) |
+| `0x09` | `0x381B3D` | 2816 (37.31s) | Yes | Ch 1–3 + Drum | `6-24` バトルチップGP会場 | GP `9` (`6-7` バトルチップGP会場) |
+| `0x0A` | `0x382390` | 3456 (45.79s) | Yes | Ch 1–3 + Drum | `6-22` フレンドバトル大会 | GP `10` (`6-3` キャラクターBGM1（熱斗、快太）) |
+| `0x0B` | `0x382B9B` | 2400 (31.80s) | Yes | Ch 1–3 + Drum | `6-28` フォルテ登場! | GP `11` (`6-13` キャラクターBGM4（炎山）) |
+| `0x0C` | `0x3831CD` | 3552 (47.06s) | Yes | Ch 1–3 + Drum | `6-26` バトルBGM1 | GP `12` (`6-10` バトルBGM1) |
+| `0x0D` | `0x383CC3` | 3408 (45.16s) | Yes | Ch 1–3 + Drum | `6-27` バトルBGM2（準決勝） | GP `13` (`6-11` バトルBGM2（決勝戦）) |
+| `0x0E` | `0x384723` | 3132 (41.50s) | Yes | Ch 1–3 + Drum | `6-29` バトルBGM3（決勝戦） | GP `14` (`6-14` バトルBGM3（ファイナルバトル、通信対戦）) |
+| `0x0F` | `0x385371` | 2816 (37.31s) | Yes | Ch 1–3 + Drum | `6-30` バトル勝利! | GP `15` (`6-9` 対戦カード/バトル勝利!) |
+| `0x10` | `0x38598F` | 3600 (47.70s) | Yes | Ch 1–4 (no drum) | `6-31` バトルチップGP優勝 | GP `16` (`6-15` バトルチップGP優勝) |
+| `0x11` | `0x386020` | 3312 (43.88s) | Yes | Ch 1–3 + Drum | `6-32` スタッフロール | GP `17` (`6-16` スタッフロール) |
