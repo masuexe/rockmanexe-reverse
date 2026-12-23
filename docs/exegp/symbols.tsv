@@ -351,3 +351,18 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0200B99C	A89J	ram	gPlayerSlotInSavedGauge	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Player L/R press saves the gauge here before clearing 0x0200B99A. The saved gauge determines the insertion cutoff.
 0x0200B9A4	A89J	ram	gPlayerSlotInRequest	u8	verified	docs/exegp/notes/round16-player-slot-in.md	At manual registration 0x10 selects R and 0x01 selects L. Changes again on entry.
 0x0200B9AC	A89J	ram	gPlayerSlotInButton	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Latched player slot choice in the first action window. R writes 0x10, L writes 0x01. Both pressed select L.
+0x08064154	A89E	table	ChipIconMap	249 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Four u16 tile indices per chip ID
+0x080649BC	A89E	data	ChipIconTiles	4bpp	verified	docs/exegp/notes/regional-graphics.md	Icon tile sheet with five 16-color palettes immediately before the sheet
+0x0817344C	A89E	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/regional-graphics.md	Absolute order pointer and frame count for the background descriptor sequence index
+0x083B7328	A89E	table	ShotGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Shot OBJ descriptor with separate palette
+0x083B7378	A89E	table	ShotChargePalette	16 x RGB555	verified	docs/exegp/notes/regional-graphics.md	Shared shot and charge OBJ palette
+0x083CD0CC	A89E	table	NeedlesGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Needles OBJ descriptor with embedded palette reference
+0x083EADEC	A89E	table	ChargeGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Charge OBJ descriptor with separate palette
+0x08415D50	A89E	data	SatelliteTiles	8 x 0x160 bytes	verified	docs/exegp/notes/regional-graphics.md	Satellite OBJ tile rows
+0x08416844	A89E	data	SatellitePaletteBlock	12-byte header + palette	verified	docs/exegp/notes/regional-graphics.md	Satellite OBJ palette at block +12
+0x0842F06C	A89E	table	Navi200ScriptPointers	23 x ptr	verified	docs/exegp/notes/regional-graphics.md	Navi 200 token and duration streams
+0x08431AF0	A89E	table	Navi239ScriptPointers	23 x ptr	verified	docs/exegp/notes/regional-graphics.md	Navi 239 token and duration streams
+0x08431C9C	A89E	table	Navi200Tokens	37 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 200 OBJ parts pointer, count and graphics index
+0x084443C0	A89E	table	Navi239Tokens	30 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 239 OBJ parts pointer, count and graphics index
+0x08444C10	A89E	table	Navi200Graphics	32 x 20 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 200 OBJ graphics and palette descriptors
+0x08551360	A89E	table	Navi239Graphics	23 x 20 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 239 OBJ graphics and palette descriptors

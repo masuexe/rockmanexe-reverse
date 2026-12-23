@@ -1,11 +1,14 @@
 # Battle Chip GP (`EXEGP`) Reverse-Engineering Index
 
-Target ROM:
+Target ROMs
+
 - `A89J` — Rockman EXE Battle Chip GP (JP)
+- `A89E` — Mega Man Battle Chip Challenge (US)
 
 ## Quick Lookup Order
 
-- **JP/US comparison**: [regions.md](regions.md) (only the JP ROM is at hand)
+- [JP/US comparison](regions.md)
+- [Regional name encoding, icons, Navi graphics and backgrounds](notes/regional-graphics.md)
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exegp <address or name>`)
 2. **The ROM against itself, from the boot down**: [rom-map.md](rom-map.md) (the ARM boot `0x080000C0`, the
