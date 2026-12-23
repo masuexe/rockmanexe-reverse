@@ -131,6 +131,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D504	BR4J	table	gNaviBodyElements	23 x u8	verified	docs/exe45/notes/controller3-navis.md	Null, Fire, Aqua, Elec or Wood for the actor and collision body
 0x0800D56C	BR4J	fn	ChipUseMark	r0=byte, r5=actor	verified	docs/exe45/notes/chip-use.md	Stores r0 at actor +9, 0 at +0xA, and 0 at AIData +0x70
 0x0800D57A	BR4J	func	gPanelTargetWrite	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Writes a chosen panel column and row at [AIData + 0x70] + 0x16 and +0x17, then the byte as a halfword at +0x18
+0x0800D5BC	BR4J	fn	EndAction_Clear603F	r5=actor	verified	docs/exe45/notes/controller3-battle.md	End chip/guard/IceMan action: BicAIData44(0x603F) wiping pending L/R activate bits, write lockout +0x3A, reset charge, return to Action 6
+0x0800D5EC	BR4J	fn	EndAction_Clear3F	r5=actor	verified	docs/exe45/notes/controller3-battle.md	End weapon action: BicAIData44(0x3F) preserving pending L/R bits, reset charge, return to Action 6
+0x0800D60E	BR4J	fn	EndAction_NoClear	r5=actor	verified	docs/exe45/notes/controller3-battle.md	End move/jump action (0x07/0x6A/0x7D): preserves AIData+0x44 and charge, returns to Action 6
 0x0800D624	BR4J	fn	StartChargedShot	(r5=actor)->int	verified	docs/exe45/navis.md	Jumps to the weapon routine AIData +0xF names
 0x0800D640	BR4J	table	gWeaponRoutines	ptr[]	verified	docs/exe45/navis.md	Weapon routines by id: 0 WeaponBuster, 1 WeaponChargedShot
 0x0800D7F2	BR4J	fn	WeaponBuster	(r5=actor, r7=attack block)->int	verified	docs/exe45/navis.md	Damage NaviStats +5 plus 1, the block zeroed, returns action 8
@@ -422,6 +425,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08027F6C	BR4J	fn	Controller3DefaultAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Default Controller-3 movement and hazard-avoidance AI (index 1 of gController3Behaviours)
 0x080280A8	BR4J	fn	Controller3AttackAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 L/R active attack stance AI (indexes 2 and 10 of gController3Behaviours)
 0x08028140	BR4J	table	gController3AttackActions	23 x 3 ptr	verified	docs/exe45/notes/controller3-navis.md	The action 0x080280A8 runs for each navi and slot; 0x080284A8 charges and clears the stance
+0x080284BC	BR4J	fn	ClearLRStance	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Clears op-state +0x40/+0x41 and BicAIData44(0x0003E000)
 0x080284D6	BR4J	fn	ScheduleController3Burst	r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Steps burst mode op-state +1 via 0x0802851C (0..2 -> attack after 1 tick; 3 -> pause 8 ticks)
 0x08028528	BR4J	fn	Controller3SlotReady	r5=actor -> int	verified	docs/exe45/notes/controller3-navis.md	Returns 0 when the slot's charge is non-zero and the actor's mode +0x0B is not 3
 0x08028546	BR4J	fn	GetController3AttackSlot	r5=actor, r7=op-state -> u8	verified	docs/exe45/notes/controller3-navis.md	Returns op-state +0x42 for behaviour 2 (R), +0x43 for behaviour 10 (L), else 0
