@@ -348,3 +348,6 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0803F6B8	A89J	func	gProgramBlockedOnHoles	u16 effect -> bool	verified	docs/exegp/notes/round11-fields.md	Checks the effect word in the field-5 program branch before accuracy
 0x0200B82D	A89J	ram	gBattleField	u8	verified	docs/exegp/notes/round11-fields.md	Current field 0 through 6, writable by programs 184 through 190
 0x0802F684	A89J	func	gApplyFieldPhase	battle state in r0	verified	docs/exegp/ROUND12-ACCEPTANCE.md	Applies grass, lava or poison after the selected records and Navi attempts on the tested route
+0x0200B99C	A89J	ram	gPlayerSlotInSavedGauge	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Player L/R press saves the gauge here before clearing 0x0200B99A. The saved gauge determines the insertion cutoff.
+0x0200B9A4	A89J	ram	gPlayerSlotInRequest	u8	verified	docs/exegp/notes/round16-player-slot-in.md	At manual registration 0x10 selects R and 0x01 selects L. Changes again on entry.
+0x0200B9AC	A89J	ram	gPlayerSlotInButton	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Latched player slot choice in the first action window. R writes 0x10, L writes 0x01. Both pressed select L.
