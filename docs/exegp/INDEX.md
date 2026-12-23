@@ -130,6 +130,7 @@ Target ROM:
    - [notes/slot-in.md](notes/slot-in.md) — The battle Slot-In entry: an L press sets a short
      window; the screen shows スロットインエントリー and the stage word 03000502
    - [notes/round16-player-slot-in.md](notes/round16-player-slot-in.md) — Player R/L timing, one-draw outcomes and full-gauge probes
+   - [notes/round17-neutral-navis.md](notes/round17-neutral-navis.md) — Five neutral-field matchups against 200, accuracy cutoffs and targets through KO
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
