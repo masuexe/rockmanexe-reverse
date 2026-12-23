@@ -135,6 +135,8 @@ Target ROMs
    - [notes/round16-player-slot-in.md](notes/round16-player-slot-in.md) — Player R/L timing, one-draw outcomes and full-gauge probes
    - [notes/round17-neutral-navis.md](notes/round17-neutral-navis.md) — Five neutral-field matchups against 200, accuracy cutoffs and targets through KO
    - [Round 18 Navi combat](notes/round18-navi-combat.md) — Elemental matchups, Barrier, opponent R entry and the turn-10 boundary
+   - [Round 20 sword chips](notes/round20-swords.md) — Chips 36–38 in slot 1 and first-action predictions for chip 36
+   - [Round 20 Navi combat](notes/round20-navis.md) — Navis 201 and 203 against 200 on both sides, with empty and sparse grids
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
