@@ -105,3 +105,52 @@ and set word 0C28. The two draws are AC00 and E41F (residues 32 and 99).
 At frame 17305 opponent gauge 95 gives 03000501 while 100 gives 03000504.
 Both reset only the opponent gauge. This distinguishes the final two rows
 of the cutoff table.
+
+## Registration and simultaneous entries
+
+Repeat the 3135 R input with player gauge 5 (short) or 100 (success).
+At frame 3531, a second R pulse leaves the gauge at 5 while L clears it.
+R also fails on fresh branches at 3651, 4641 and 7001. A short entry
+locks the socket even though record 9 retains SP 180.
+
+For the opponent, install chips 16 in records 21 and 22 and force 175C
+before the decision with gauge 60 or 75. This registers L or R respectively.
+Restore the resulting state at frame 3400 and supply 175C again. The
+following decisions distinguish prior registration from an unregistered
+record with no SP.
+
+| Registered | Second gauge | Next decision | Byte 0x0200B9A8 |
+|---|---|---|---|
+| L | 60 | ordinary action | 03 |
+| L | 75 | R entry | 23 |
+| R | 60 or 75 | L entry | 32 |
+
+When R was registered and L is empty, restoring R's record SP alone
+does not enable a second R entry. An initial short L entry at gauge 60
+and word 1D58 also blocks a second L at 60 and permits R at 75.
+
+To exercise both sides in one gap, give the player gauge 100, opponent
+gauge 75, press R at 3135 and set word 0002 at 3137. Player entry at
+3138 reaches EEC3. Opponent entry at 3384 reaches 0545 **before**
+either socket attacks. Compare the two R records by observing SP changes.
+
+| Player chip | Opponent chip | First spent | First word | Second word |
+|---|---|---|---|---|
+| 4 | 16 | player | 3DDE | 3AF9 |
+| 16 | 4 | opponent | 3DDE | 3AF9 |
+| 4 | 4 | opponent | 3AF9 | C1EA |
+| 16 | 16 | opponent | 3AF9 | C1EA |
+
+The faster chip acts first. Equal speeds on these neutral records add one
+draw to the first attack. In a control with player gauge 5 and chips 4/16,
+the short player entry still allows the opponent entry (3210, word 0545)
+and attack (3353, word 3DDE).
+
+## Fourth-turn control
+
+Use the opening above but copy the player sockets 4/9 to the opponent.
+The opponent L entry at 9999 reaches E32D. Its attack at 10142 reaches
+C533. After the player charge shot at 11198, HP is 140/70, gauges 75/15
+and word 5B07. A single R on 11199 resets only the player gauge. Entry at
+11756 reaches 078B and the attack at 12002 reaches 9BE9 with HP 140/40
+and gauges 5/20. Settlement at 12531 advances to 71CF.
