@@ -73,6 +73,44 @@ The single entry frame in the file's `slot_in_probe` summary refers to
 200/239. The traces do not establish L priority, player input or a socket
 attack into an active Barrier.
 
+## Mixed opponent R and L
+
+The [56 follow-up traces](../samples/round18/mixed-slots.json) cover 1,803
+word changes through first KO. Four repeat the E2EA controls above. Each
+trace includes the full grids and follows the event format above. Selection
+contains the actual paths and a lethal action retains its record number.
+
+Use the opening procedure above with 200 on the left and 239 or 210 on the
+right. Leave the player's sockets empty. For each pair run the opponent
+with empty R/L, R only (16), L only (1) and both (16/1). For E2EA, 428D
+and A731 test empty ordinary grids and matching sparse ordinary grids
+`[1, 0, 7, 0, 0, 19, 23, 0, 0]`. For 000F use empty ordinary grids.
+The last seed was selected to let both sockets reach gauge 70.
+
+All 41 entries use two draws and reset the right gauge. Of those, 13 lead
+to record 21 attacks and 20 to record 22 attacks. The other eight consume
+the entry without an inserted attack. A fresh watch on both socket records
+confirms that HP clears at the end of the turn **after** registration,
+including short entries. SP drops only on attack. There are 25 such clears
+in the traces. The remaining fights end before that settlement.
+
+| 200 vs 239, empty grid | Gauge | Entry frame | Next action | Socket HP clears |
+| --- | ---: | ---: | --- | ---: |
+| E2EA, both | 60 | 9710 | L at 9863, 60 damage | 11384 |
+| 000F, both | 70 | 10671 | R at 10824, 10 damage | 12500 |
+| 428D, L only | 60 | 9782 | Right Navi, L retains 150 SP | 11880 |
+| A731, R only | 70 | 10888 | SP restoration, R retains 40 SP | 12128 |
+
+With both sockets eligible at 70 the right side chooses R. Removing R
+alone makes L fire on 000F at the same entry frame. At 60 or 65 only L
+can enter. These results cover automatic entries with the indicated
+chip assignments. Neither manual controls nor active Barrier were involved.
+
+On the sparse A731 layout, 200/210 with R only inserts at 11599. The hit
+reduces left Navi HP from 50 to 40 and records 0 and 2 from 40/130 to
+30/120. With 200/239 and both sockets, the L hit at 9336 reduces left HP
+from 40 to 0 and ends the fight.
+
 ## Turn 10
 
 Follow-up captures used the same opening and watched 0x0200B810 and the
