@@ -104,6 +104,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800C1D0	BR4J	table	gNaviCopyLayerDispatch	23 pointers	verified	docs/exe45/notes/chip-actions.md	Temporary layer handlers indexed by NaviStats +0x23
 0x0800C318	BR4J	fn	gNaviSpritePairGet	r0=NaviStats idx	verified	docs/exe45/notes/chip-use.md	Reads the pair at gNaviSpritePairs for NaviStats +0x23
 0x0800C332	BR4J	fn	SoulIndexFromChip	r0=chip -> id-0x160 or record	verified	docs/exe45/notes/souls.md	Family 0xF returns the chip id minus 0x160; any other family returns the record pointer
+0x0800C39E	BR4J	fn	GetNaviBlackPalette	r5=actor -> u8	verified	docs/exe45/notes/operation-chips.md	Returns per-navi all-black silhouette palette index from [0x0800C3BD + NaviStats+0x23] (used by BlackWeapon 0x08091026)
 0x0800C3BC	BR4J	table	gNaviBusterLevel	24 x u8	verified	docs/exe45/navis.md	3 for navi 0 and 1 or 2 for the others; 0x0800C36C multiplies it by 3 under controller 1, by 0 otherwise
 0x0800C3D4	BR4J	fn	GetNaviElementPair	(void)->r0, r1	verified	docs/exe45/notes/controller3-navis.md	Returns the side's element pair from 0x0800C3F4
 0x0800C3F4	BR4J	table	gNaviElementPairs	23 x (s8, s8)	verified	docs/exe45/notes/controller3-navis.md	A signed byte pair a navi; 0x0801698C stores it at 0x02033C90 +0x1B and reloads the palette
@@ -342,6 +343,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024B94	BR4J	table	gCommandPause	23 x u8	verified	docs/exe45/navis.md	Added to (0x08001392() & 7) for the wait after a navi's command
 0x08024BAC	BR4J	fn	StartController3Move	r0=col, r1=row, r2=lag, r5=actor	verified	docs/exe45/notes/controller3-battle.md	Starts Controller-3 movement action 7 (0x080B48BC) to (col, row) with end_lag r2 (special actions 0x6A/0x7D for WoodMan/KnightMan)
 0x08024D04	BR4J	fn	StartOperatedMode	r4=mode, r5=actor	verified	docs/exe45/notes/mode-behaviours.md	Stores r4 at op-state +0xB and 0x1E0 or 0x168 at +0x2E, by flag 0x1E30
+0x08024D1E	BR4J	fn	CancelOperationOnInterrupt	r5=actor	verified	docs/exe45/notes/mode-behaviours.md	Called by Flinch/Paralysis/Drag (0x080113A0/0x0801142A/0x080114FE); clears +0xB=0xFF, +0x2E=0, +0xF=0, PA mode +0x50, and R/L stance
 0x08024D58	BR4J	fn	StartMarking	r5=actor	verified	docs/exe45/notes/operation-chips.md	Sets the marking timer to 600
 0x08024DC0	BR4J	fn	ConfirmOperatedChipController3	r0=side	verified	docs/exe45/notes/folder.md	Controller 3's confirm; same costs, CountChipUse for the cap
 0x08024F9E	BR4J	fn	CopyController3List	r0=side, r1=src	verified	docs/exe45/notes/controller3-queue.md	Fills the 0x1E list with 0xFFFF, then copies three halfwords and 0x36 bytes from src
@@ -416,6 +418,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08027ABC	BR4J	fn	ChipUseScanForward	r0=x, r1=y, r2,r3=masks	verified	docs/exe45/notes/operation-chips.md	Checks successive cells toward the enemy
 0x08027B10	BR4J	fn	ChipUseMagboltAim	r5=actor, r7=slot	verified	docs/exe45/notes/operation-chips.md	Category 47 uses the chip target row
 0x08027B72	BR4J	fn	MagboltAim	r0=column, r1=row, r2,r3=words -> r0=column, r1=row	verified	docs/exe45/notes/chip-use.md	Searches the object's row for a column and returns that pair
+0x08027EF8	BR4J	fn	FinalGunChargeMove	r5=actor	verified	docs/exe45/notes/mode-behaviours.md	FinalGun charging movement: draws GetCommandPause, steps 1 back via gPanelTestWords else vertical excluding ENEMY_ATTACK
 0x08027F6C	BR4J	fn	Controller3DefaultAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Default Controller-3 movement and hazard-avoidance AI (index 1 of gController3Behaviours)
 0x080280A8	BR4J	fn	Controller3AttackAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 L/R active attack stance AI (indexes 2 and 10 of gController3Behaviours)
 0x08028140	BR4J	table	gController3AttackActions	23 x 3 ptr	verified	docs/exe45/notes/controller3-navis.md	The action 0x080280A8 runs for each navi and slot; 0x080284A8 charges and clears the stance

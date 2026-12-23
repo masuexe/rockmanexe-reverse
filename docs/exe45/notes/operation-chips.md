@@ -24,13 +24,29 @@ Each battle tick (`0x08024C70..0x08024C7E`), while `+0x16 > 0`, the timer decrem
 calls `0x0800B8E8(2)`, refreshing the 2-tick invulnerability timer (`[collision + 0x1C] = 2`)
 and setting `f1::INVULNERABLE` (`0x8`) — granting complete damage immunity and the flashing
 green invulnerability shader (`0x08010D7C`) for the full 10-second duration.
-The idle dispatch (`0x08024FF4`) checks `+0x16 != 0` before R/L stance, returning behaviour
-index `0` (`0x080B8570`), so the blue stance pulse (`0x0800C51C`) does not overwrite the
-green invulnerability glow. `0x080B8570` gives a confirmed chip priority; otherwise
-`0x080B85A8` seeks a forward step when all 3 panels in the column ahead are owned
-(`0x0800AB1C(col + dir, side) >= 3`), then a vertical step toward the opposing navi's row.
-When aligned it runs the command from `+7`. The movement path at `0x080B8658` uses
-`GetCommandPause`.
+The idle dispatch (`0x08024FF4`) checks `+0x16 != 0` before PA mode (`+0x50`) and R/L stance
+(`+0x40`/`+0x41`), returning behaviour index `0` (`0x080B8570`), so neither PA behaviour 9
+nor R/L charge/stance pulse (`0x0800C51C`) runs while Marking is active.
+`0x080B8570` gives a confirmed chip priority (setting `+0xA = 4`, `+0xC = 0`, and calling
+`ResetChargeLevels`); otherwise it dispatches `+0xC` across a 3-state table at `0x080B859C`:
+- **State 0 (`0x080B85A8`)**: tests `0x0800AB1C(col + dir, side) >= 3` and
+  `PanelWordAccept(col + dir, row, gPanelTestWords())` (no threat filter); if both pass,
+  starts `StartController3Move(col + dir, row, lag=0)` and transitions `+0xC = 8`. Otherwise
+  loads the opposing navi via `RecordParent(side ^ 1)` (`0x0800CF82`):
+  - When `enemy.row == actor.row` (`0x080B85E8`), calls `OperatedCommand([op-state + 0x7], actor)`
+    (`0x080232A4`). With flag `0x1E30` clear (standard Real Operation), `op-state +0x7` is `0`
+    (only written by `0x080090D0` in EXE4-link advice), and all 23 entries of
+    `gCommandRoutinesKind0` (`0x080233B8`) point to `gCommandNothing` (`0x0802359D`, returning `0`)
+    with all 23 `gCommandFlags[0]` bytes (`0x08023556`) equal to `0` — so the navi stands idle
+    without firing buster or any R/L weapon and adds 0 gauge.
+  - When `enemy.row != actor.row` (`0x080B85F0`), tests `(col, row + sign(enemy.row - row))`
+    with `gPanelTestWords()`; if walkable, starts `StartController3Move(..., lag=0)` and sets
+    `+0xC = 8`, else sets `+0xC = 4`.
+- **State 4 (`0x080B8626`)**: picks a random walkable vertical neighbor from `0x080B8650`
+  (`(0,-1), (0,+1)`) via `0x08010078` + `gPanelTestWords()` (falling back to `(col, row)`),
+  starts `StartController3Move(..., lag=0)`, and sets `+0xC = 8`.
+- **State 8 (`0x080B8658`)**: loads `GetCommandPause()` into `+0x32` on first entry (`+0xD == 0`
+  -> `+0xD = 4`), then decrements `+0x32` through zero (`pause + 1` ticks) before resetting `+0xC = 0`.
 
 ## Giga chip fixed damage (`RedSun` / `BlueMoonRay`)
 
@@ -50,12 +66,19 @@ The dispatcher at `0x080B50DE` indexes `0x080230A8` by sub-action.
 | 0x4C | `0x080B3E82` | 0x7F | Four element powers |
 | 0x4D | `0x080B3F26` | 0x80 | Final Gun's internal 0x182 |
 
-BlackWeapon calls `0x08091094` at `0x080B3DB0`. The actor's two countdowns at
-`0x08091004` and `0x08091040` start at 60 and 30 and include zero. At `0x08091058`
+BlackWeapon calls `0x08091094` at `0x080B3DB0`. Its actor init (`0x08090F48`) suppresses
+ground shadow for JunkMan (`navi == 10`, `0x08090F72`) and sets `[layer + 0x6] = 1` on the
+overlay returned by `EquipNaviCopyLayer` (`0x08090FCC`). The actor's two countdowns at
+`0x08091004` and `0x08091040` start at 60 and 30 and include zero (61 + 31 = 92 ticks, no SFX).
+During the 61-tick countdown (`0x08091014..0x0809102E`), whenever `(timer & 2) != 0` it switches
+the copy's sprite palette (`0x0800272C`) to `GetNaviBlackPalette()` (`0x0800C39E` ->
+`[0x0800C3BD + navi]`, palette 1 or 2 — every playable navi's all-black silhouette palette),
+and restores the normal palette (`0x0800C9BC`) when `(timer & 2) == 0`. At `0x08091058`
 it writes NaviStats `+0x0E = 6`, `+0x2B = 1`, `+7 = 4` and `+6 = 4`.
-[The buster routines](buster-stats.md) use the second of these bytes. RockMan's
-`0x08023936` passes 0 to `0x08024270`, which returns 8 with the bit set.
-His charged shot at `0x080239C4` passes 1, preserving its usual damage.
+[The buster routines](buster-stats.md) use the second of these bytes: across all 29 callers
+of `AttackDamage` (`0x08024270`), only standard buster (`0x08023956`) and MetalMan's breaking
+buster (`0x08023D08`) pass `r0 = 0` (returning `8` when `+0x2B != 0`); all other 27 callers
+pass `r0 = 1`, preserving their usual damage.
 
 BugFix (chip 0x0CE, sub-action 0x1D) spawns controller 0x3B at `0x080AF5AC`.
 Its effect calls `NaviStatsInit` from `0x080AF590`. The stores at `0x080AF5CE`
@@ -80,8 +103,11 @@ and indexes `0x08024970`. The handlers below test the matching halfword.
 | Elec | 2 | `0x0802499C` | add 40 to bonus r2 |
 | Wood | 3 | `0x080249A8` | add 0x8000 to damage r1 |
 
-Final Gun uses `0x080249B6(0x182, 50, 0)`. Its controller calls `0x08091266`
-at `0x080B3F0C`. The actor starts with 12 shots at `0x080911A0`. Each shot uses
+Final Gun uses `0x080249B6(0x182, 50, 0)` (record `0x182` has family `0x09` summon,
+`+0x0A = 0x84` = 132 stamina, damage `50`). Its controller calls `0x08091266`
+at `0x080B3F0C`. The actor init (`0x080910E8`) suppresses ground shadow for JunkMan (`navi == 10`,
+`0x08091112`), skips `EquipNaviCopyLayer` for KnightMan (`navi == 17`, `0x0809115A`), sets
+initial animation `0x0A` (`0x08091122`), and initializes 12 shots at `0x080911A0`. Each shot uses
 animation 0x12. At timer 1 it plays sound 0x6A, looks up the opposing navi again,
 calls `0x08094BAE` (`SpawnDimmingHitbox`) on that panel with `r3 = 0x00100000`
 (Z = 16 px), `r4 = 0x06050501` (region `0x01`, hit spark `0x05`, target `0x05`,
