@@ -45,6 +45,32 @@ place. The other side can arm a separate barrier. Do not extrapolate this
 to 146 or 147. In separate controls, 31 against 146 and 12 against 147
 damaged the Navi and destroyed the barrier program itself.
 
+## Unused Barrier at the turn boundary
+
+Verified on A89J, field 0, 2026-12-23. A miss leaves 145 active for the
+rest of the turn. Protection expires at settlement even if no attack
+consumed it. A word-only recorder can mistake this event for battle end.
+
+Use the [neutral opening procedure](round17-neutral-navis.md#capture)
+with Navi 200 on the left, 145 in left slot 1, Navi 239 on the right and
+every other slot empty. Track changes to both the word and record SP on
+each frame. After arming at frame 2807, 239 misses at 3230 (cutoff 81).
+The shot from 200 at 3665 leaves HP at 500/450 and gauges at 15/15.
+
+| Seed | First roll | Word at 4223 | Word at 4236 | Second roll |
+| --- | ---: | --- | --- | ---: |
+| 000A | 83 | E85A | 3F0C | 31 |
+| 0013 | 98 | 064B | 51E1 | 45 |
+| 006C | 85 | 3FD7 | 7C1A | 53 |
+
+At frame 4223 the word advances once. HP, SP and gauges stay fixed and
+the bytes at 0x0200B810 are `03 00 03 01`. At 4235 the bytes become
+`02 00 00 00` and SP returns to 30, 200 and 50 for the two left records
+and the right Navi respectively. The word stays fixed. Selection at 4236
+uses eight draws and skips slot 1 on the left. At 4543 the second attack
+from 239 reduces left HP from 500 to 470 in all three runs. This establishes
+the behavior across turns without assuming an address for the shield flag.
+
 ## Reproduction
 
 Follow the [neutral probe setup](neutral-programs.md#reproduction-and-controls)
