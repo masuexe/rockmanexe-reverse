@@ -1,0 +1,208 @@
+{
+ "schema": "exegp-r20-swords-prediction-1",
+ "branch": "36 first action, empty grid, 200 vs 200",
+ "frozen_from": "seed only: adv(seed,8), paths_of(seed), round-6 path rule",
+ "predictions": [
+  {
+   "seed": "9E17",
+   "initial_word": "259D",
+   "initial_path": [
+    [
+     1,
+     4,
+     7
+    ],
+    [
+     2,
+     5,
+     9
+    ]
+   ],
+   "first_action": {
+    "frame": 2807,
+    "turn": 1,
+    "actor": 0,
+    "draws": 3,
+    "word_before": "259D",
+    "word_after": "AFA1",
+    "chip_hp": [
+     [
+      11,
+      500,
+      470
+     ]
+    ],
+    "chip_sp": [
+     [
+      0,
+      30,
+      0
+     ]
+    ],
+    "navi_hp": [
+     500,
+     470
+    ],
+    "gauge_after": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "seed": "1234",
+   "initial_word": "E314",
+   "initial_path": [
+    [
+     1,
+     3,
+     7
+    ],
+    [
+     1,
+     3,
+     6
+    ]
+   ],
+   "first_action": {
+    "frame": 2807,
+    "turn": 1,
+    "actor": 0,
+    "draws": 3,
+    "word_before": "E314",
+    "word_after": "C033",
+    "chip_hp": [
+     [
+      11,
+      500,
+      470
+     ]
+    ],
+    "chip_sp": [
+     [
+      0,
+      30,
+      0
+     ]
+    ],
+    "navi_hp": [
+     500,
+     470
+    ],
+    "gauge_after": [
+     5,
+     5
+    ]
+   }
+  }
+ ],
+ "comparison": {
+  "seeds": 2,
+  "matched": 2,
+  "coverage": "branch only: the first action of 36",
+  "rows": [
+   {
+    "seed": "9E17",
+    "actual": {
+     "initial_word": "259D",
+     "initial_path": [
+      [
+       1,
+       4,
+       7
+      ],
+      [
+       2,
+       5,
+       9
+      ]
+     ],
+     "first_action": {
+      "frame": 2807,
+      "turn": 1,
+      "actor": 0,
+      "draws": 3,
+      "word_before": "259D",
+      "word_after": "AFA1",
+      "chip_hp": [
+       [
+        11,
+        500,
+        470
+       ]
+      ],
+      "chip_sp": [
+       [
+        0,
+        30,
+        0
+       ]
+      ],
+      "navi_hp": [
+       500,
+       470
+      ],
+      "gauge_after": [
+       5,
+       5
+      ]
+     }
+    },
+    "differences": [],
+    "fields_compared": 12,
+    "fields_matched": 12
+   },
+   {
+    "seed": "1234",
+    "actual": {
+     "initial_word": "E314",
+     "initial_path": [
+      [
+       1,
+       3,
+       7
+      ],
+      [
+       1,
+       3,
+       6
+      ]
+     ],
+     "first_action": {
+      "frame": 2807,
+      "turn": 1,
+      "actor": 0,
+      "draws": 3,
+      "word_before": "E314",
+      "word_after": "C033",
+      "chip_hp": [
+       [
+        11,
+        500,
+        470
+       ]
+      ],
+      "chip_sp": [
+       [
+        0,
+        30,
+        0
+       ]
+      ],
+      "navi_hp": [
+       500,
+       470
+      ],
+      "gauge_after": [
+       5,
+       5
+      ]
+     }
+    },
+    "differences": [],
+    "fields_compared": 12,
+    "fields_matched": 12
+   }
+  ]
+ }
+}
