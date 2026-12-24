@@ -146,6 +146,7 @@ Target ROMs
    - [Round 24 sword and Barrier interactions](notes/round24-sword-barrier.md) — Accuracy boundaries for 36–38 and the missing target draw for shielded Navi 203 attacks
    - [Round 25 Roll and swords](notes/round25-roll-swords.md) — Recovery, intervening damage and sword accuracy against Barrier on both sides
    - [Round 26 Roll against ProtoMan](notes/round26-roll-blues.md) — Paired accuracy boundaries, spent and empty targets, shield expiry and Muramasa
+   - [Round 27 Navi mirrors](notes/round27-navi-mirrors.md) — Roll and ProtoMan tie order, accuracy, healing and slot targeting
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
