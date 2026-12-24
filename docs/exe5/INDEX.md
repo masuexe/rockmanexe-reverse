@@ -15,3 +15,4 @@ Target ROMs:
 4. **EXE5DS map & Party Battle System**: [ds-map.md](ds-map.md) (Double Team DS battle code map and DS-specific Party Battle additions)
 5. **Deep-dive topic notes**:
    - [notes/auto-battle-drive-duration.md](notes/auto-battle-drive-duration.md) — Auto-Battle Drive (ABD), DarkInvs, and Last Stand durations across GBA US/JP builds
+   - [notes/ds-sdat-opdemo.md](notes/ds-sdat-opdemo.md) — EXE5DS `sound_data.sdat` regional `STRM[0] OPdemo` layout (`A5TJ` *Be Somewhere* vs `A5TE`/`A5TP` opening stream)
