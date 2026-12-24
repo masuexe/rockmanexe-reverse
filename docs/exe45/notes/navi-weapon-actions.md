@@ -8,12 +8,12 @@ The initial timers here run **after** the command charge gate.
 
 | Action | Handler | Observed phase behavior |
 |---|---|---|
-| 0x2D | 0x080B8F16 | Animation 7, countdown 10 with a positive branch. The launch phase starts a 6-count timer and loads a height of 36. |
-| 0x44 | 0x080B99B2 | Animation 10. Start at 40, invoke 0x08097EB8 and 0x08094B72 at 20 on the square ahead. The latter uses 0x04050601 and r7 of 1 or 3 depending on flag 0x1E30. |
-| 0x46 | 0x080B9B5E | Animation 7. Start at 16, decrement through zero, then set the repetition count to 5. Each iteration starts at 10, checks for 7 before decrement, continues through zero and then decrements the repetition count. A nonzero variant calls 0x080AA5F6. |
-| 0x4B | 0x080BAE54 | Animation 15 during the countdown from block+0x10, then animation 10 for the flame. The argument word is 0x00F03C05, or 0x00F03C03 when the flag is clear and actor+0x0F is zero. |
-| 0x8B | 0x080BEE34 | Animation 16. The timer starts at 4 and decrements through zero. 0x080BEE86 looks up the target at launch, then the recovery timer is 16. |
-| 0x8D | 0x080C0BB4 | Animation 17, repetition count 8 in block+0x20. Two calls to 0x080A2498 per iteration, 8 ticks apart between iterations. The recovery reads block+0x18. |
+| 0x2D | 0x080B8F16 | Animation 7, counter window 20 at t=0, countdown 10 (t=0..9). At t=10 restarts animation 7, spawns Attack 0x0B row 6 (`0x08095A0C`, sprite 0C-10, collision 8/5 chip-destruction, mod 3, spark 9, highlight 1, range 8, speed 4 px/tick) at height 36 with sound 0x132, holds 6 ticks (t=10..15). At t=16 switches to animation 0 and exits at t=45. |
+| 0x44 | 0x080B99B2 | Animation 10, counter window 20 at t=0. Start at 40, invoke 0x08097EB8 and 0x08094B72 at t=20 on the square ahead. The latter uses 0x04050601 and r7 of 1 or 3 depending on flag 0x1E30. Switches to animation 0 at t=41 and exits at t=71; spawned falling rocks (Attack 0x1D) emit a 64-tick AI warning at `0x08097F84`. |
+| 0x46 | 0x080B9B5E | Animation 7 wind-up (t=0..16), counter window 20 at t=16. Sets repetition count to 5 (t=17..71, 11 ticks per shot). On each shot start (t=17, 28, 39, 50, 61) restarts animation 7 and emits a 10-tick region-6 AI warning (3 panels ahead, `0x080B9BD8`); 3 ticks later plays sound 0xA7 and spawns Attack 0xB6 (`0x080AA5F6`) when variant is nonzero. Switches to animation 0 and exits at t=82. |
+| 0x4B | 0x080BAE54 | Animation 15 during the countdown from block+0x10 (counter window 20 at t=0), then animation 10 for the flame. The argument word is 0x00F03C05, or 0x00F03C03 when the flag is clear and actor+0x0F is zero. Exits at t=72. |
+| 0x8B | 0x080BEE34 | Animation 16, no counter window. Timer starts at 4 (launches Attack 0xA5 at t=4 via `0x080BEE86` target lookup), then 16-tick recovery, switching to animation 0 and exiting at t=21. |
+| 0x8D | 0x080C0BB4 | Animation 17, counter window 20 at t=0, repetition count 8 in block+0x20. Two calls to 0x080A2498 per iteration, 8 ticks apart between iterations. The recovery reads block+0x18; exits at t=84. |
 
 The buster gauge table at `0x0802397C` is 2 for navi 0 and 1 for all
 other playable indices. MetalMan's separate routine uses 1 directly.
@@ -34,26 +34,38 @@ returns r1 one and takes a separate path.
   table at 080945DC to action 8. Its collision indices are 6 and 5,
   modifier 0, spark 0A and sprite category FF (no flight image). The
   muzzle attachment still uses NaviStats +23. Action 66 (080BD0B8) uses
-  animations 4, 3, 7, 16. At 51 remaining of 60 it plays AB and calls
-  080A5E38. Attack 8F uses sprite 0C-09, height 16, collision 7/5 (`slash` / `hits_navis`),
-  modifier 3, spark 6 (080A5C6E..080A5C7A). Speed table 080A5DE0 starts at 4 pixels per tick. Paths at
-  080A5E04 depend on row. In the middle it continues straight offscreen.
-  From an edge it reaches the far column, crosses to the opposite edge,
-  then reverses horizontally. Action 68 highlights the next square four
-  times and hits with 15050A01 at 56 remaining, calling 0800A44C on
-  solid panels in native mode.
+  animations 4, 3, 7, 16 (moving flag during t=0..7, counter window 15 at
+  t=34). At 51 remaining of 60 it plays AB and calls 080A5E38. Attack 8F
+  uses sprite 0C-09, height 16, collision 7/5 (`slash` / `hits_navis`),
+  modifier 3, spark 6 (080A5C6E..080A5C7A). On init (`080A5C92`), it calls
+  `080A1032` with `-26` (`-0x1A`), shifting X by `+facing * 26 px`, then
+  calls `0800B3D0` so the blade starts on `owner.panel_x + facing` (the
+  panel in front of MetalMan). Speed table 080A5DE0 starts at 4 pixels per
+  tick. Paths at 080A5E04 depend on row. In the middle it continues
+  straight offscreen. From an edge it reaches the far column, crosses to
+  the opposite edge, then reverses horizontally; waypoint arrival
+  (`080A5D78..080A5DC8`) tests `|target - pos| <= speed` and snaps to the
+  waypoint center before advancing to the next segment. Action 68
+  (counter window 10 at t=41) highlights the next square four times and
+  hits with 15050A01 at 56 remaining, calling 0800A44C on solid panels in
+  native mode.
 - **JunkMan**. Action 6F starts with 4, 3, 7 (40-count hold) then 10
   with sound 14A. Animation 15 spawns 08094194 in native mode. Attack 69
   uses sprite 10-3A, positioned 80 pixels ahead. The collision probe
   starts 48 pixels ahead and advances 10 pixels per update in the same
   row. It hits once on entering each new panel, 06050A01 with modifier 3.
   The later shake and A2 occur at 28 remaining of 50.
-- **ShadowMan**. Action 76 variant 1 (080BF068) vanishes with B1 for 15
-  ticks, emerges 48 pixels up with animation 3, switches to animation 16
-  and plays AB. 080BF168 reads the selected target at throw time. One
-  attack 5C (080A0B88) dives to that panel. Both 080A0AFE and 080A0B22
-  request sound 95 on the landing tick. The command passes zero as the
-  parameter governing panel cracking. Recovery uses 20 and 50 counts.
+- **ShadowMan**. Action 76 variant 1 (080BF068, no counter window)
+  spawns the vanish puff at `pos.z + 32` (`080BF0C8`), lifts ShadowMan to
+  height 160 (`0xA0_0000`) with sound B1, and skips the boss 15-tick wait
+  via `080BF09A` (`cmp r0, #0; bne 0x080BF10A`), so Phase 0 lasts only
+  **2 ticks** (t=0..1). On tick 2 he emerges at height 48 (`0x30_0000`)
+  with animation 3; on tick 6 he switches to animation 16, plays AB, and
+  reads the selected target via `080BF168`. One Attack 5C (`080A0B88`)
+  emits a 15-tick AI warning (`080A0AB4`) and dives to that panel; with
+  `param1 == 0`, `080A0ADA` skips the mid-air puff. Both 080A0AFE and
+  080A0B22 request sound 95 on the landing tick. ShadowMan lands at tick
+  43 (animation 0) and completes his 50-tick recovery at tick 93.
   Action 20 variant 3 calls 0800D258 with 120 ticks, flag 2 and sound 109.
 - **Forte**. For action 8D the first shot selects the target for 12 of
   16 draws when it is ahead, otherwise a cardinal neighbor. The second
@@ -78,17 +90,29 @@ returns r1 one and takes a separate path.
   launch at 080BB83C looks up the selected target for each of three
   bolts spaced 30 ticks apart. 080A2388 spawns attack 71 with parameter
   zero, so the bolt does not run through dimming or shatter the panel.
-- StarMan 8B calls 080A8286 with the panel and r4 = 20 hex. Attack A5
-  starts at a horizontal offset of minus 128 times the facing and height
-  160, with sprite 10-40 and sound 1CF. It waits eight ticks then moves
-  four pixels horizontally and descends five per tick. 080A82A8 creates
-  the hit on landing.
+- StarMan 8B calls 080A8286 with the panel and r4 = 20 hex (Confusion
+  status base `0x20`). Attack A5 emits a 40-tick AI warning on the target
+  panel (`080A81BC`), starts at a horizontal offset of minus 128 times
+  the facing and height 160, with sprite 10-40 and sound 1CF. It waits
+  eight ticks then moves four pixels horizontally and descends five per
+  tick. On landing (`080A82A8`..`080A82AE`), it spawns a single-panel
+  hitbox at height 5 with Confusion status `0x20` and spawns Effect 17
+  (`0x080ACAE4` via `0x080ACB24`), a 30-tick sparkle shower that emits
+  2–3 sprite 10-17 sparkles every 4 ticks around the landing point (no
+  fire burst).
 - Guts Machine Gun 46 uses its nonzero variant. 080B9C14 passes the next
-  panel's center at height 28 to 080AA5F6. Attack B6 reads 080AA4AC,
-  sprite 10-15, speed 19, limit two panels. The hammer 44 calls
-  08097EB8 with r4 = 100 hex, then a native hit with modifier 3.
-  08097AF6 selects the one-panel crack routine, waits 30 ticks and
-  uses 08097D4C for the normal operator's rocks.
+  panel's center at height 28 to 080AA5F6. Attack B6 (`0x080AA4BC`) reads
+  16-byte row 0 at `0x080AA4AC` (collision 4/5, mod 0, elem 0, spark 0,
+  sprite 10-15 anim 0, highlight 1, limit 2, shadow 0, speed 19 px/tick).
+  On init it stores its spawn column `start_x` at `+0x60` (`0x080AA530`);
+  when crossing a panel center (`0x080AA590`), it checks
+  `|panel_x - start_x| >= limit` (`0x080AA598..0x080AA5A8`), so rounds
+  cover all 3 panels ahead (`owner.x + 1..3`) before spawning effect row
+  0x56 and despawning at `start_x + 2 * facing`. Command `0x08023A6C`
+  computes damage as `(Attack + 1) * 2` (`0x08023A88: add r0, #1; add r1, r0, r0`).
+  The hammer 44 calls 08097EB8 with r4 = 100 hex, then a native hit with
+  modifier 3. 08097AF6 selects the one-panel crack routine, waits 30
+  ticks and uses 08097D4C for the normal operator's rocks.
 
 ### ElecMan Thunder Ball (action 89)
 
@@ -407,3 +431,34 @@ FireMan command 08023BC4 supplies 10 for the initial countdown at
 080BAE78. Flame starts on tick 11. 080BAEF4 plays sound A8 when
 the low nibble of the remaining count equals C, on ticks 11, 27,
 43 and 59. Return to idle on tick 72.
+
+### Counter windows and action durations across all 24 Controller-3 weapon actions
+
+Verified in BR4J (2026-12-24). Each entry records the exact tick (0-indexed from the first handler invocation) where the handler calls `0x0800B884` (`OpenCounterWindow(r0=ticks)`), the counter duration passed, and the tick where the handler calls `0x0800D5EC` (or `0x0800D5BC` for IceMan `0x88`) to return to idle. Actions with `none` never call `0x0800B884`.
+
+| Navi | Action | Handler | Counter window (`open_tick`, `duration`) | Exit tick | Exit routine |
+|---|---|---|---|---|---|
+| Roll | `0x2D` (Roll Arrow) | `0x080B8F16` | `(0, 20)` | 45 | `0x0800D5EC` |
+| GutsMan | `0x44` (Guts Hammer) | `0x080B99B2` | `(0, 20)` | 71 | `0x0800D5EC` |
+| GutsMan | `0x46` (Guts Machine Gun) | `0x080B9B5E` | `(16, 20)` | 82 | `0x0800D5EC` |
+| SearchMan | `0x3C` (Scope Gun) | `0x080BA7FE` | `(8, 20)` | 110 | `0x0800D5EC` |
+| FireMan | `0x4B` (Fire Arm) | `0x080BAE54` | `(0, 20)` | 72 | `0x0800D5EC` |
+| ThunderMan | `0x56` (Thunder Bolt) | `0x080BB724` | `(39, 10)` | 150 | `0x0800D5EC` |
+| NumberMan | `0x50` (Dice Bomb) | `0x080BC8A6` | `(0, 20)` | 51 | `0x0800D5EC` |
+| MetalMan | `0x66` (Metal Blade) | `0x080BD0B8` | `(34, 15)` | 94 | `0x0800D5EC` |
+| MetalMan | `0x68` (Metal Fist) | `0x080BD304` | `(41, 10)` | 109 | `0x0800D5EC` |
+| JunkMan | `0x6F` (Junk Press) | `0x080BD858` | `(55, 16)` | 105 | `0x0800D5EC` |
+| AquaMan | `0x52` (Aqua Shot) | `0x080BDBA6` | `(0, 16)` | 48 | `0x0800D5EC` |
+| WoodMan | `0x6B` (Wood Tower) | `0x080BE4B0` | `(68, 20)` | 89 | `0x0800D5EC` |
+| WoodMan | `0x6C` (Wood Machine Gun) | `0x080BE764` | `(0, 20)` | 56 | `0x0800D5EC` |
+| StarMan | `0x8B` (Shining Star) | `0x080BEE34` | none | 21 | `0x0800D5EC` |
+| ShadowMan | `0x76` (Shuriken) | `0x080BF068` | none | 93 | `0x0800D5EC` |
+| KnightMan | `0x7F` (Royal Wrecking Ball) | `0x080BF74E` | `(1, 16)` | 92 | `0x0800D5EC` |
+| KnightMan | `0x80` (Knight Crush) | `0x080BF826` | `(1, 16)` | 59 | `0x0800D5EC` |
+| NapalmMan | `0x8C` (Napalm Bomb) | `0x080BFCDC` | `(1, 16)` | 54 | `0x0800D5EC` |
+| NapalmMan | `0x8E` (Vulcan / Fire Bomb) | `0x080BFD42` | none | 49 | `0x0800D5EC` |
+| IceMan | `0x88` (Ice Wave / Bomb) | `0x080C01E0` | `(0, 16)` | 26 | `0x0800D5BC` |
+| ElecMan | `0x89` (Thunder Ball) | `0x080C02B8` | `(0, 16)` | 21 | `0x0800D5EC` |
+| PlantMan | `0x83` (Plant Vine) | `0x080C07E0` | `(13, 16)` | 56 | `0x0800D5EC` |
+| Forte | `0x8D` (Shooting Buster) | `0x080C0BB4` | `(0, 20)` | 84 | `0x0800D5EC` |
+| Forte | `0x8F` (Darkness Overload) | `0x080C0D64` | `(29, 20)` | 112 | `0x0800D5EC` |
