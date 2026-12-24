@@ -139,6 +139,9 @@ Target ROMs
    - [Round 20 Navi combat](notes/round20-navis.md) — Navis 201 and 203 against 200 on both sides, with empty and sparse grids
    - [Round 21 sword targeting](notes/round21-swords.md) — Chip 36 third-draw target selection, turn-scaled damage and two replay checks
    - [Round 21 Navi targeting](notes/round21-navis.md) — Navi 203 fifth-draw targeting on spent, destroyed and empty slots
+   - [Round 22 Roll](notes/round22-roll.md) — Navi 201 hit threshold, healing on misses and Barrier observations
+   - [Round 22 Muramasa](notes/round22-muramasa.md) — Chip 37 damage at full and reduced HP, path targeting and KO draws
+   - [Round 22 Variable Sword](notes/round22-variable.md) — Chip 38 damage branches, hit thresholds and targeting of empty, destroyed and spent slots
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
