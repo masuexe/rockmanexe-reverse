@@ -366,3 +366,6 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x084443C0	A89E	table	Navi239Tokens	30 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 239 OBJ parts pointer, count and graphics index
 0x08444C10	A89E	table	Navi200Graphics	32 x 20 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 200 OBJ graphics and palette descriptors
 0x08551360	A89E	table	Navi239Graphics	23 x 20 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 239 OBJ graphics and palette descriptors
+0x0200B814	A89J	ram	gBattleVerdict	u8	verified	docs/exegp/notes/round23-decision.md	Time-up verdict with winner in the high nibble and deciding criterion in the low nibble
+0x0802D32C	A89J	fn	RestoreTurnRecords	r0=stage	verified	docs/exegp/notes/round23-decision.md	Restores selected SP and applies pending socket HP clears before the turn-ten check
+0x0802E7BC	A89J	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round23-decision.md	After turn ten compare destroyed chips, then missing Navi HP, then the low bit of one extra draw
