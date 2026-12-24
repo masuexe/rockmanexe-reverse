@@ -507,12 +507,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08094A72	BR4J	fn	SpawnWeaponAttachment	r5=actor r4=params r7=link	verified	docs/exe45/notes/navi-layers.md	Spawn attack 2 and link to wearer
 0x08094B72	BR4J	fn	SpawnHitbox	r0=col, r1=row, r2=elem, r3=z, r4=packed, r6=dmg, r7=mod_status	verified	docs/exe45/notes/operation-chips.md	Spawns attack type 3 hitbox; r4 bytes are +4 region, +5 hit spark, +6 target, +7 self type
 0x08094BAE	BR4J	fn	SpawnDimmingHitbox	r0=col, r1=row, r2=elem, r3=z, r4=packed, r6=dmg, r7=mod_status	verified	docs/exe45/notes/operation-chips.md	Calls SpawnHitbox (0x08094B72) and ORs header flag 0x10 so the hitbox runs while dimmed
+0x08095A0C	BR4J	table	FlyingShotRow06_RollArrow	u8[16]	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 0x0B row 6 (Roll Arrow): collision 8/5 chip-destruction, mod 3, elem 0, spark 9, sprite 0C-10 anim 0, highlight 1, range 8, speed 0x40000
 0x0809892C	BR4J	fn	AquaShotAttack	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Arcing shot and two-panel burst.
 0x08098AC8	BR4J	fn	SpawnAquaShot	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 23 with element 2 at height 12.
 0x080999EE	BR4J	fn	SpawnThunderBall	Thumb	verified	docs/exe45/notes/navi-weapon-actions.md	Spawn attack 2A one panel forward.
 0x0809C12C	BR4J	table	gBurnerManPillarOffsets	2 x i32	verified	docs/exe45/notes/chip-actions.md	Signed x offsets in 16.16 units for the upper and lower pillars
 0x0809E620	BR4J	fn	TimeBombAttack	r5=attack	verified	docs/exe45/notes/chip-actions.md	Attack 0x4B plays the three countdown cues before the area blast
 0x0809EFEC	BR4J	fn	MagnumGunnerAttack	r5=attack	verified	docs/exe45/notes/chip-actions.md	Attack 0x50 uses the operator body and stores the sight column at +0x60
+0x080A1032	BR4J	fn	ActorOffsetXBySide	r0=neg_dx,r5=obj	verified	docs/exe45/notes/navi-weapon-actions.md	Adds -r0 (side 0) or +r0 (side 1) to actor integer X (+0x36); called with -26 by Metal Blade init at 0x080A5C92
 0x080A1700	BR4J	fn	ThunderManCloud	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 6A, sprite 10-2D, native mode paralyzes on contact and rearms on changing panels or after 100 ticks
 0x080A23B8	BR4J	fn	ForteShotAttack	r5=attack	verified	docs/exe45/notes/chip-actions.md	Attack 0x72 shares effect 0x57 between chip and rapid-fire variants
 0x080A427C	BR4J	table	gBugCurseOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Attack 0x80 (BugCurse) per-navi (dx, dz) offsets
@@ -527,6 +529,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A976C	BR4J	fn	IceManBomb	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack AF, 50 flight ticks then raise ice pillars.
 0x080A9964	BR4J	fn	IceManIcePillar	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack B0, freeze the panel on expiry for variant one.
 0x080AA330	BR4J	fn	InitPlantManVine	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Attack B5, solid panel check and 10-4F with status 10
+0x080AA4AC	BR4J	table	MachineRoundTable	u8[16][]	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 0xB6 16-byte variant table; row 0 (GutsMan Machine Gun): collision 4/5, mod 0, elem 0, spark 0, sprite 10-15 anim 0, highlight 1, limit 2, shadow 0, speed 0x130000
+0x080AA4BC	BR4J	fn	AttackB6_MachineRound	r5=obj	verified	docs/exe45/notes/navi-weapon-actions.md	Attack 0xB6 update handler; records spawn panel_x at +0x60 and terminates on panel-center crossing once |panel_x - start_x| >= limit, spawning effect row 0x56
+0x080AA5F6	BR4J	fn	SpawnMachineRound	r1=x,r2=y,r3=z,r4=variant,r5=owner,r6=dmg	verified	docs/exe45/notes/navi-weapon-actions.md	Spawns Attack 0xB6 copying owner alliance and damage word
 0x080AA628	BR4J	table	BattleEffectSpriteRows	u8[][4]	verified	docs/exe45/notes/navi-weapon-actions.md	Category, index, animation and palette for 080AA818.
 0x080AB010	BR4J	fn	AttackAlloc0	-	verified	docs/exe45/notes/chip-use.md	Type 3 actor. Stores the damage word at +0x2C and the packed chip word at +0x30
 0x080AB034	BR4J	table	gHitSparkTable	13x4B	verified	docs/exe45/notes/operation-chips.md	Hit spark table (cat, idx, anim, pal): row 5 is 14-04 anim 0 pal 0 (10 steps), row 7 is 14-01 anim 0 pal 0 (26 steps)
@@ -538,6 +543,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080AB394	BR4J	table	gStatusVisualOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Effect 6 (status visual) per-navi (dx, dz) offsets
 0x080AB56C	BR4J	table	gAuraVisualOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Effect 7 (barrier visual) per-navi (dx, dz) offsets for barrier types >= 6 (auras)
 0x080AB59A	BR4J	table	gBarrierVisualOffsets	23x(s8,s8)	verified	docs/exe45/notes/navi-visual-offsets.md	Effect 7 (barrier visual) per-navi (dx, dz) offsets for barrier types < 6
+0x080ACAE4	BR4J	fn	Effect17_StarSparkles	r5=obj	verified	docs/exe45/notes/navi-weapon-actions.md	Effect 0x17 update handler; 30-tick sparkle shower spawning 2-3 sprite 10-17 particles every 4 ticks around target position
+0x080ACB24	BR4J	fn	SpawnStarSparkles	r1=x,r2=y,r3=z,r5=owner	verified	docs/exe45/notes/navi-weapon-actions.md	Spawns Effect 0x17 sparkle shower (used on StarMan Attack 0xA5 landing at 0x080A82AE)
 0x080ACC48	BR4J	fn	ActorRecordStart	r5=actor	verified	docs/exe45/notes/chip-use.md	Group 4 index 25. Initializes 0x02035290 from actor+0x60, then on a nonzero dispatch stores byte +9 as 4
 0x080ACCD6	BR4J	fn	ActorRecordEnd	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears bit 0x04 of game-state halfword +0x32 and unlinks the actor
 0x080ACCE4	BR4J	fn	SpawnRecordActor	-	verified	docs/exe45/notes/chip-use.md	AllocTyped type 0x19. Copies the caller words to +0x60 and halfwords to +0x6C, then sets bit 0x04
