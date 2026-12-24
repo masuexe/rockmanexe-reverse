@@ -1,0 +1,173 @@
+{
+ "schema": "exegp-r22-roll-prediction-1",
+ "rom": "A89J",
+ "field": 0,
+ "model": "initial word = adv(seed, 8); paths from the seed; hit = roll <= 100 + accuracy - defense; a 145 arms only when the turn-1 path includes slot 1",
+ "runs": [
+  {
+   "id": "blind-A",
+   "kind": "nat200",
+   "seed_hex": "A7C3",
+   "initial_word": 24517,
+   "paths": [
+    [
+     1,
+     4,
+     8
+    ],
+    [
+     2,
+     4,
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "frame": 2807,
+     "actor": -1,
+     "word_before": 24517,
+     "word_after": 15372,
+     "draws": 3,
+     "cutoff": 102,
+     "roll": null,
+     "hit": true,
+     "damage": 50,
+     "target": 11,
+     "absorbed": false
+    },
+    {
+     "frame": 3355,
+     "actor": 11,
+     "word_before": 15372,
+     "word_after": 12643,
+     "draws": 4,
+     "cutoff": 90,
+     "roll": 71,
+     "hit": true,
+     "damage": 50,
+     "target": -1,
+     "absorbed": false,
+     "self_heal": 50,
+     "heal_cap": 400
+    }
+   ]
+  },
+  {
+   "id": "blind-B",
+   "kind": "nat201",
+   "seed_hex": "5D18",
+   "initial_word": 35627,
+   "paths": [
+    [
+     2,
+     4,
+     8
+    ],
+    [
+     2,
+     5,
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "frame": 2807,
+     "actor": 11,
+     "word_before": 35627,
+     "word_after": 1341,
+     "draws": 3,
+     "cutoff": 102,
+     "roll": null,
+     "hit": true,
+     "damage": 50,
+     "target": -1,
+     "absorbed": false
+    },
+    {
+     "frame": 3324,
+     "actor": -1,
+     "word_before": 1341,
+     "word_after": 25093,
+     "draws": 4,
+     "cutoff": 90,
+     "roll": 47,
+     "hit": true,
+     "damage": 50,
+     "target": 11,
+     "absorbed": false,
+     "self_heal": 50,
+     "heal_cap": 400
+    }
+   ]
+  },
+  {
+   "id": "blind-D",
+   "kind": "bar",
+   "seed_hex": "6B12",
+   "initial_word": 14983,
+   "paths": [
+    [
+     2,
+     4,
+     8
+    ],
+    [
+     1,
+     4,
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "frame": 2807,
+     "actor": 12,
+     "word_before": 14983,
+     "word_after": 34792,
+     "draws": 1,
+     "cutoff": 100,
+     "roll": null,
+     "hit": true,
+     "damage": 0,
+     "target": null,
+     "absorbed": false
+    },
+    {
+     "frame": 3230,
+     "actor": 11,
+     "word_before": 34792,
+     "word_after": 18863,
+     "draws": 3,
+     "cutoff": 102,
+     "roll": null,
+     "hit": true,
+     "damage": 50,
+     "target": -1,
+     "absorbed": false
+    },
+    {
+     "frame": 3758,
+     "actor": -1,
+     "word_before": 18863,
+     "word_after": 26096,
+     "draws": 4,
+     "cutoff": 90,
+     "roll": 60,
+     "hit": true,
+     "damage": 0,
+     "target": 11,
+     "absorbed": true,
+     "self_heal": 50,
+     "heal_cap": 400
+    }
+   ]
+  }
+ ],
+ "divergence": {
+  "id": "blind-C",
+  "seed_hex": "C4E7",
+  "predicted": "frame 2807 actor 12 draws 1 (145 arm)",
+  "actual": "frame 2807 actor 11 draws 3 (200 attack)",
+  "cause": "turn-1 right path [2,5,9] excludes slot 1; 145 is not selected in turn 1",
+  "fix": "add the path gate to the model and use blind-D"
+ }
+}
