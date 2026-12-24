@@ -137,6 +137,8 @@ Target ROMs
    - [Round 18 Navi combat](notes/round18-navi-combat.md) — Elemental matchups, Barrier, opponent R entry and the turn-10 boundary
    - [Round 20 sword chips](notes/round20-swords.md) — Chips 36–38 in slot 1 and first-action predictions for chip 36
    - [Round 20 Navi combat](notes/round20-navis.md) — Navis 201 and 203 against 200 on both sides, with empty and sparse grids
+   - [Round 21 sword targeting](notes/round21-swords.md) — Chip 36 third-draw target selection, turn-scaled damage and two replay checks
+   - [Round 21 Navi targeting](notes/round21-navis.md) — Navi 203 fifth-draw targeting on spent, destroyed and empty slots
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
