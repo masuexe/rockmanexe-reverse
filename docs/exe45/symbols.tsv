@@ -333,6 +333,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024870	BR4J	fn	ReadController3Chip	r5=actor -> r0=chip r1=damage r2=bonus	verified	docs/exe45/notes/hand-bonus.md	Reads the confirmed head, adding pending Atk+ for damage and Navi+ for damaging navi chips before elemental adjustment
 0x08024970	BR4J	table	gOperatedElementBonuses	5 x ptr	verified	docs/exe45/notes/operation-chips.md	Null through Wood handlers in ReadController3Chip
 0x080249B6	BR4J	fn	StartController3Chip	r0=chip r1=damage r2=bonus r5=actor	verified	docs/exe45/notes/hand-bonus.md	Writes the chip, damage and bonus into the attack block and starts the action
+0x08024A0E	BR4J	fn	StartOperatorChipAction	r0=chip, r1=damage, r2=bonus, r5=actor	verified	docs/exe45/notes/controller3-battle.md	Populates AIData +0x70 attack block from GetChipRecord(chip) with custom damage/bonus and starts the chip action via 0x0800D56C
 0x08024A4A	BR4J	fn	ClearOneOperation	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes one side: the whole 0x1D0 when flag 0x1E30 is set, else the first 0x60
 0x08024A8E	BR4J	fn	InitController3Slots	r4=op-state, r5=actor	verified	docs/exe45/notes/controller3-navis.md	Copies NaviStats +0x38 into op-state +0x42 and +0x39 into +0x43
 0x08024AC2	BR4J	fn	ClearBothOperationStates	(void)	verified	docs/exe45/notes/use-counts.md	Zeroes both operation states, including the use counts at +0x60
@@ -425,6 +426,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08027F6C	BR4J	fn	Controller3DefaultAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Default Controller-3 movement and hazard-avoidance AI (index 1 of gController3Behaviours)
 0x080280A8	BR4J	fn	Controller3AttackAI	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 L/R active attack stance AI (indexes 2 and 10 of gController3Behaviours)
 0x08028140	BR4J	table	gController3AttackActions	23 x 3 ptr	verified	docs/exe45/notes/controller3-navis.md	The action 0x080280A8 runs for each navi and slot; 0x080284A8 charges and clears the stance
+0x080283FA	BR4J	fn	Controller3AttackSnapToAim	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller3AttackAI state 0x0C: sets next state 8 and direct-moves to CannonAim if walkable under gPanelTestWords
+0x0802842C	BR4J	fn	Controller3AttackChipUse	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller3AttackAI state 0x10 (ProtoMan sword r1=1): runs DispatchChipUse on attack block +0x14 (chip 0x32 LongSwrd, up to 5 retries) then fires via 0x08024A0E
 0x080284BC	BR4J	fn	ClearLRStance	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Clears op-state +0x40/+0x41 and BicAIData44(0x0003E000)
 0x080284D6	BR4J	fn	ScheduleController3Burst	r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Steps burst mode op-state +1 via 0x0802851C (0..2 -> attack after 1 tick; 3 -> pause 8 ticks)
 0x08028528	BR4J	fn	Controller3SlotReady	r5=actor -> int	verified	docs/exe45/notes/controller3-navis.md	Returns 0 when the slot's charge is non-zero and the actor's mode +0x0B is not 3
