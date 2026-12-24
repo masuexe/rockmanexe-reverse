@@ -583,6 +583,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B6988	BR4J	fn	SlasherAction	r5=actor	verified	docs/exe45/notes/chip-actions.md	Immediate intrusion check followed by a held-A wait if clear
 0x080B7318	BR4J	table	gGunDelSolDurations	4 bytes	verified	docs/exe45/notes/chip-actions.md	Sun beam firing ticks by variant
 0x080B77EC	BR4J	table	gElemFlameOffsets	23x(s8,u8)	verified	docs/exe45/notes/navi-visual-offsets.md	Action 0x60 (Elem chips) per-navi (forward offset, z height) table
+0x080B7BAC	BR4J	fn	ZSaberAction	r5=actor	verified	docs/exe45/notes/chip-actions.md	Action 0x70 (Z-Saber): 3 slashes, plus 4th slash shockwave (attack 0x58 via 0x080A044E) if NaviStats+0x26 != 2 and held A + rising Left|B within 3-frame ring during 12-frame window after 3rd slash hitbox
+0x080B7F3E	BR4J	fn	ZSaberCommandInput	r0=buf, r1=rising_keys -> bool	verified	docs/exe45/notes/chip-actions.md	12-frame command window with 3-frame rising-edge ring buffer matching 0x22 (Left|B)
 0x080B7F90	BR4J	fn	OperatedIdle	(r5=actor)->void	verified	docs/exe45/navis.md	The one idle: r7 the operation state; a request with 0x600 starts the queued weapon, AIData +0x1C with 0x200 runs 0x080B8678, else the state at op-state +0xA
 0x080B7FEC	BR4J	table	gOperatedIdleStates	2 x ptr	verified	docs/exe45/navis.md	By op-state +0xA: 0x080B7FF4 and 0x080B867A
 0x080B7FF4	BR4J	fn	OperatedIdleState0	(r5=actor, r7=op-state)->void	verified	docs/exe45/navis.md	Runs 0x080248E0 (a chip waiting); else jumps by op-state +0xB (+6 when 0xFF) into gOperatedBehaviours
