@@ -153,6 +153,7 @@ Target ROMs
    - [Round 31 Swords between elemental Navis](notes/round31-elemental-matchups.md) — Six pairs, weakness vs SP order, Barrier and ElecMan path damage
    - [Round 32 Elemental Navi mirrors](notes/round32-elemental-mirrors.md) — Independent ties, empty grids, late shield expiry and chip losses before HP
    - [Round 33 Normal Navi vs elemental Navis](notes/round33-normal-elemental.md) — Priority, reply accuracy with four shield layouts and a win on HP lost
+   - [Round 34 Roll vs elemental Navis](notes/round34-roll-elemental.md) — Recovery on misses, shielded hits and KOs, skipped accuracy and net HP loss
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
