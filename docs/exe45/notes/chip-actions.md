@@ -85,6 +85,14 @@ archives at 0x08765190 and 0x08765B18 omit the prologue.
   and 0x0809E7E0, 0xE4 at 0x0809E804, and 0xBC at 0x0809E868.
   The countdown intervals after the three cues are 60, 60 and 30
   ticks. Removal at 0x0809E8A2 plays 0x70 only with zero HP.
+  Its dimming controller places via `0x080ADEBC` -> `0x080ADDA0` ->
+  `0x080ADE6C`: finds the opponent's frontmost solid column, filters
+  rows 3..1 with `0x0F880080` (side 0) / `0x0F8800A0` (side 1) at
+  `0x080ADE64` (falling back to any solid enemy panel in that column),
+  then checks `PanelWordAccept(x, y, 0x00010010, 0x0F800000)` at
+  `0x080ADEFE` (spawning attack `0x4B` at `0x0809E8D4`, or effect row
+  `2` puff at `0x080ADF1E` when occupied). `0x0809E720` re-checks
+  `0x00010010` / `0x0F880080` once the rise animation completes.
 * GigaCannon's body afterimage at 0x080B4FD0 uses the actual Navi
   and form via 0x0800C318. The arm uses the Navi index. The third
   afterimage at 0x080B5034 looks up only the form table 0x0801979C.
