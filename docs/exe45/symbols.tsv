@@ -97,6 +97,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800B4D4	BR4J	fn	SumBlockHalfwordsOnPanel	r5=actor	verified	docs/exe45/notes/chip-use.md	Same sum, halving each value when the actor's panel byte is 9
 0x0800B50C	BR4J	fn	SumBlockHalfwordsHalved	r5=actor	verified	docs/exe45/notes/chip-use.md	Sums (value+1)>>1 of the five halfwords into +0x28
 0x0800B540	BR4J	fn	ActorSide	r5=actor -> side	verified	docs/exe45/notes/chip-use.md	Returns the byte at actor +0x16
+0x0800B5C6	BR4J	fn	CanActorMove	r5=actor -> bool	verified	docs/exe45/notes/controller3-battle.md	Returns 1 unless flag1 & 0x5040 (immobilized/sliding/moving) or standing on panel type 0xA without FloatShoes
 0x0800B8C6	BR4J	fn	BlockClearDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears block halfwords +0x28 through +0x36 and bits 0x1FE of +0x68
 0x0800BED0	BR4J	fn	CopyParentHalf	-	verified	docs/exe45/notes/chip-use.md	Copies RecordParent's halfword +0x24 to game-state halfword +0x34 when the actor is nonzero
 0x0800BFC0	BR4J	fn	ApplyHandSoul	r5=actor	verified	docs/exe45/notes/souls.md	A soul chip in the confirmed hand stores id-0x160 at AIData +0x10; NaviStats +0x24 otherwise drives the timer
@@ -310,6 +311,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802359C	BR4J	fn	gCommandNothing	r0 -> 0	verified	docs/exe45/navis.md	"The ""nothing"" command routine: returns 0"
 0x080235A0	BR4J	fn	gCommandBuster	r0 -> 2	verified	docs/exe45/navis.md	The buster command routine: returns 2
 0x080235E0	BR4J	fn	gCommandGuard	r0 -> 1	verified	docs/exe45/navis.md	Guard: returns 1; +0x03 0x3, +0x0C 0x23C
+0x080237BC	BR4J	fn	FireController3ImpairedBuster	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Restores NaviStats +6 (Rapid) from NaviStatsSource +6, then fires MetalMan 0x08023CE8 or standard 0x08023936 buster
 0x080237E8	BR4J	fn	RunController3Attack	r0=slot, r5=actor	verified	docs/exe45/notes/controller3-battle.md	Dispatches per-navi Controller-3 attack from gController3AttackTables (0x08023814)
 0x08023814	BR4J	table	gController3AttackTables	3 x ptr -> 23 x ptr	verified	docs/exe45/notes/controller3-battle.md	Three per-navi attack tables (0x08023820, 0x0802387C, 0x080238D8) used by Controller-3 L/R commands
 0x08023820	BR4J	table	gController3AttackTableR	23 x ptr	verified	docs/exe45/notes/controller3-navis.md	Slot 0: the default R attack of each navi
@@ -369,6 +371,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080256DC	BR4J	fn	StepAdjacentUpDownBack	r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks a safe 1-panel orthogonal step in {Up, Down, Back} (0x08025710)
 0x08025718	BR4J	fn	StepAdjacent4Dir	r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks a safe 1-panel orthogonal step in {Up, Down, Left, Right} (0x08025758)
 0x08025764	BR4J	fn	StepTowardPanel	r0=tx, r1=ty, r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Picks 1 orthogonal step (sign(dx) or sign(dy)) toward (tx, ty) avoiding threats and lava
+0x08025908	BR4J	fn	PickController3ImpairedStep	r5=actor -> col, row	verified	docs/exe45/notes/controller3-battle.md	Checks CanActorMove (0x0800B5C6) and picks weighted orthogonal neighbor (0x08025988) via gPanelTestWords alone
+0x08025988	BR4J	table	gController3ImpairedStepWeights	4 x 3B	verified	docs/exe45/notes/controller3-battle.md	Weighted neighbor offsets (dx, dy, weight): (0,-1,6), (0,1,6), (1,0,2), (-1,0,2)
 0x080259AA	BR4J	fn	GetOpTarget	r0=side -> ptr	verified	docs/exe45/notes/tactics-menu.md	Returns op-state +0x44 target actor pointer for side
 0x080259C2	BR4J	fn	ValidateOpTargets	void	verified	docs/exe45/notes/tactics-menu.md	Reassigns op-state +0x44 for both sides when the current target actor is deleted
 0x08025AAC	BR4J	fn	ApplyLavaStepExclude	r3=forbid, r5=actor -> r3	verified	docs/exe45/notes/controller3-battle.md	ORs 0x1000 (lava) into step forbid mask unless FloatShoes (f1 & 0x20) or Fire element
@@ -595,6 +599,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080B8570	BR4J	fn	MarkingIdle	r5=actor, r7=op-state	verified	docs/exe45/notes/operation-chips.md	Checks the confirmed chip before the marking movement and attack
 0x080B87A4	BR4J	fn	Controller3Idle	r5=actor	verified	docs/exe45/notes/controller3-battle.md	Controller-3 battle idle; updates requests, dispatches op-state +0xA (0=behaviours, 4=chip use, 8=fallback)
 0x080B8838	BR4J	table	gController3Behaviours	11 x ptr	verified	docs/exe45/notes/controller3-battle.md	11 Controller-3 idle behaviour routines indexed by GetController3BehaviourIndex (0..=10)
+0x080B8864	BR4J	fn	Controller3ImpairedIdle	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Behaviours 7/8 (status & 0xA000): diverts confirmed chip to +0xA=8, else 4-state weighted step + 25% buster with 1..=8 tick pause
+0x080B8908	BR4J	fn	Controller3ImpairedChipUse	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	op-state +0xA==8: random own-panel move (0x0800FF70), max(1, rng&7) pause (sub #1; bgt), blind chip fire
 0x080B8990	BR4J	fn	Controller3ChipUse	r5=actor, r7=op-state	verified	docs/exe45/notes/controller3-battle.md	Controller-3 chip positioning/use (+0xA==4); after 5 failed retries (+0x13>=5) sets phase 4 (0x080B8A3A) to fire on next idle tick
 0x080B8F16	BR4J	fn	RollArrowAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 2D, bow wind-up and release
 0x080B99B2	BR4J	fn	GutsHammerAction	r5=actor	verified	docs/exe45/notes/navi-weapon-actions.md	Action 44, square ahead at countdown 20

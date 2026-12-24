@@ -50,11 +50,11 @@ Buttons are read from `GetSideKeys(side)` (`0x020356C0 + side*8`, rising edges a
   - `1`: `0x08027F6D` (default positioning & hazard-avoidance AI; checks `CannonAim` `0x08025528` and panel threat helpers)
   - `2`: `0x080280A9` (R-button attack state, `op-state +0x40 != 0`, reads weapon slot `op-state +0x42`)
   - `3..=6`: `0x08027BBD`, `0x08027CAD`, `0x08027DA9`, `0x08027E99` (Cannon / CannonBall / Sword / FinalGun modes when `+0x0B != 0xFF`)
-  - `7..=8`: `0x080B8865` (status-impaired movement when `0x080139EE & 0xA000`)
+  - `7..=8`: `0x080B8865` (`Controller3ImpairedIdle`: Blind/Confused wandering + 25% buster when `0x080139EE & 0xA000`; diverts confirmed chips to `+0x0A = 8`)
   - `9`: `0x08028651` (PA input countdown when `+0x50 != 0`)
   - `10`: `0x080280A9` (L-button attack state, `op-state +0x41 != 0`, reads weapon slot `op-state +0x43`)
 - `+0x0A == 4`: `0x080B8991` (chip positioning & execution via `DispatchChipUse`).
-- `+0x0A == 8`: `0x080B8909` (reposition fallback before returning to `+0x0A = 0`).
+- `+0x0A == 8`: `0x080B8909` (`Controller3ImpairedChipUse`: Blind/Confused chip use — random own-panel move via `0x0800FF70`, pause, blind fire, then return to `+0x0A = 0`).
 
 ### Controller-3 Navi Attack Tables (`0x080237E8` -> `0x08023814`)
 `0x080237E8(slot)` indexes 3 per-navi tables (`0x08023820`, `0x0802387C`, `0x080238D8`, 23 pointers each). For MegaMan (navi `0`):
@@ -158,3 +158,30 @@ Verified 2026-12-24 from `BR4J`:
   - **`0x08` (`0x080283BC`)**: Checks `Controller3SlotReady`; if unready returns to `0x00`. Otherwise zeroes `+0x4F` and calls `RunController3Attack` (`0x080237E8`). If `r1 != 0` (uniquely ProtoMan's charged Sword `0x08023C3E`, which stores chip `0x32` LongSwrd at `attack_block +0x14` and returns `r0 = 1, r1 = 1`), transitions to state `0x10` (`+0x0C = 0x0010`) without clearing stance or charge. Otherwise clears stance when `r0 != 0`, resets charge, and decrements `+0x32` (`1` shot from `ScheduleController3Burst` `0x080284D6`, returning to `0x00`).
   - **`0x0C` (`0x080283FA`, `Controller3AttackSnapToAim`)**: Sets `+0x0C = 8`, `+0x32 = 1`, calls `CannonAim`, and if `PanelWordAccept` succeeds under `gPanelTestWords`, calls `StartController3Move(col, row, 0)` directly to the formation cell.
   - **`0x10` (`0x0802842C`, `Controller3AttackChipUse`)**: Driven by sub-state `op-state +0x0D` (`0`, `4`, `8`). Sub `0` calls `BeginChipUse(chip=0x32 LongSwrd, GetOpTarget(side))`, sets `+0x0D = 4`, and falls through into Sub `4`. Sub `4` calls `DispatchChipUse` (category `0` `ChipUseShape`, reach list `9` = `{ {1, 0}, {2, 0} }`): if already in reach of a hittable target it advances to Sub `8` without moving; if reachable from a walkable own panel it warps directly via `0x0800D57A` (`Action 7`, `move_lag = 4`); otherwise it wanders randomly via `ChipUseFallbackCell` (`0x0800FF70` -> `0x0800D57A`) and increments `+0x4F`, advancing to Sub `8` once `+0x4F >= 5`. Sub `8` calls `ClearLRStance`, `ResetController3Charge`, and `StartOperatorChipAction` (`0x08024A0E`) with chip `0x32` and the computed damage `(Attack + 1) * 20 + 20`, then zeroes `+0x4F` and `+0x0C`.
+
+## 10. Status-Impaired Behaviour 7 (`0x080B8864`), Blind/Confused Chip Use (`+0xA == 8`, `0x080B8908`) & Buster Rapid (`BR4J`)
+
+Verified 2026-12-24 from `BR4J`:
+
+- **Priority (`GetController3BehaviourIndex` `0x08024FF4`)**: Checked strictly in order:
+  1. Operated modes (`op-state +0xB != 0xFF`) -> `3..=6`
+  2. Marking (`op-state +0x16 != 0`) -> `0`
+  3. **Blind or Confused (`0x080139EE & 0x0000A000 != 0`) -> `7`** (`0x080B8864`)
+  4. PA input mode (`op-state +0x50 != 0`) -> `9` (`0x08028650`)
+  5. R stance (`op-state +0x40 != 0`) -> `2` (`0x080280A8`)
+  6. L stance (`op-state +0x41 != 0`) -> `10` (`0x080280A8`)
+  7. Default AI -> `1` (`0x08027F6C`)
+  - Consequently, Blind (`0x2000`) and Confused (`0x8000`) preempt PA input mode (`pa_ticks` freezes while gold pulse `0x0801113A` continues because it checks `+0x50` directly), R/L stances (preserving `+0x40`/`+0x41` while suppressing stance pulse/charge/firing), and Default AI, while Operated Modes and Marking preempt Blind/Confused.
+  - `Controller3PadUpdate` (`0x0800C7F2`) does **not** invert LEFT/RIGHT chip cursor under Confusion (unlike Controller 0/1/2 at `0x0800C76C`).
+- **Behaviour 7/8 (`Controller3ImpairedIdle` `0x080B8864`)**:
+  - First calls `0x08024806` (peek confirmed hand; returns `0xFFFF` if `AIData +0x3A != 0` or `flag1 & 0x1000` sliding). If a chip is waiting, sets `op-state +0xA = 8`, `+0xC = 0`, calls `ResetController3Charge` (`0x08024FE0`), and returns.
+  - Otherwise dispatches `op-state +0xC` through `0x080B8894`:
+    - **`0` (`0x080B88A4`)**: Calls `PickController3ImpairedStep` (`0x08025908`), which checks `CanActorMove` (`0x0800B5C6`, rejecting `flag1 & 0x5040` or panel type `0xA` without FloatShoes `0x20`) and collects weighted walkable orthogonal neighbors using `gPanelTestWords` (`0x0800CF28`) alone (no lava, enemy-attack, or warning filters) from `gController3ImpairedStepWeights` (`0x08025988`, 4 × 3 bytes: Up `(0,-1)` weight 6, Down `(0,+1)` weight 6, Forward `(+dir,0)` weight 2, Backward `(-dir,0)` weight 2). If none (`r0 == 0`), returns without drawing RNG or firing buster. Otherwise rolls `((gRandomPick() >> 7) & 0xF) < 4` (25% -> `+0xC = 12` to fire buster after waiting; 75% -> `+0xC = 8` to step again), calls `StartController3Move(col, row, 0)`, and stores `GetController3MovePause()` (`0..=7`) at `+0x32`.
+    - **`4` (`0x080B88E0`)**: Calls `FireController3ImpairedBuster` (`0x080237BC`), which restores live `NaviStats +6` (Rapid) from `NaviStatsSource +6` (`0x0800E430` -> `0x0800E3BC`), then fires `0x08023CE8` for MetalMan (`NaviStats +0x23 == 9`, breaking shot row 16, gauge `+0x100`) or `0x08023936` for all other navis (plain buster row 0, gauge `+0x200` for MegaMan / `+0x100` for others), and resets `+0xC = 0`. By contrast, `RunController3Attack` (`0x080237E8` at `0x080237F4`) sets live `NaviStats +6 = 4` before executing L/R commands.
+    - **`8` (`0x080B88EC`) / `12` (`0x080B88FA`)**: Decrements `+0x32` with `sub #1; bge` (`pause + 1` = `1..=8` idle ticks), transitioning to `+0xC = 0` or `+0xC = 4` respectively.
+- **Blind/Confused Chip Use (`Controller3ImpairedChipUse` `+0xA == 8`, `0x080B8908`)**:
+  - Dispatches `op-state +0xC` through `0x080B891C` (`0`, `4`, `8`), never calling `DispatchChipUse` (`0x0800FBB8`) or testing chip record `+0x16` bit 7:
+    - **`0` (`0x080B8928`)**: Peeks confirmed hand via `0x08024806`; if `0xFFFF`, resets `+0xA = 0, +0xC = 0`. Else calls `ChipUseFallbackCell` (`0x0800FF70`), starts `StartController3Move(col, row, 0)`, stores `GetController3MovePause()` at `+0x32`, and enters `+0xC = 4` (or `+0xC = 8` if `r0 == 0`).
+    - **`4` (`0x080B895E`)**: Decrements `+0x32` with `sub #1; bgt` (`max(1, pause)` = `1..=7` idle ticks), then enters `+0xC = 8`.
+    - **`8` (`0x080B896C`)**: Calls `ReadController3Chip` (`0x08024870`, which does not gate on `SLIDING`), executes `StartController3Chip` (`0x080249B6`), pops the confirmed hand (`0x08024506`), zeroes `+0x36`/`+0x38`, and resets `+0xA = 0, +0xC = 0`.
+  - `CancelOperationOnInterrupt` (`0x08024D1E`) does not clear `+0xA` or `+0xC`.
