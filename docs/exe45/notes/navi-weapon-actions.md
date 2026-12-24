@@ -37,18 +37,22 @@ returns r1 one and takes a separate path.
   animations 4, 3, 7, 16 (moving flag during t=0..7, counter window 15 at
   t=34). At 51 remaining of 60 it plays AB and calls 080A5E38. Attack 8F
   uses sprite 0C-09, height 16, collision 7/5 (`slash` / `hits_navis`),
-  modifier 3, spark 6 (080A5C6E..080A5C7A). On init (`080A5C92`), it calls
-  `080A1032` with `-26` (`-0x1A`), shifting X by `+facing * 26 px`, then
-  calls `0800B3D0` so the blade starts on `owner.panel_x + facing` (the
-  panel in front of MetalMan). Speed table 080A5DE0 starts at 4 pixels per
-  tick. Paths at 080A5E04 depend on row. In the middle it continues
-  straight offscreen. From an edge it reaches the far column, crosses to
-  the opposite edge, then reverses horizontally; waypoint arrival
-  (`080A5D78..080A5DC8`) tests `|target - pos| <= speed` and snaps to the
-  waypoint center before advancing to the next segment. Action 68
-  (counter window 10 at t=41) highlights the next square four times and
-  hits with 15050A01 at 56 remaining, calling 0800A44C on solid panels in
-  native mode.
+  modifier 3, spark 6 (080A5C6E..080A5C7A). On init, it registers
+  collision on MetalMan's panel (`080A5C74..080A5C7E`) before calling
+  `080A1032` with `-26` (`-0x1A`) at `080A5C92` (shifting visual X by
+  `+facing * 26 px`); the first update (`080A5D0C` + `080A5CDA..080A5CDE`)
+  selects the first waypoint without moving and calls `0800B3D0` to
+  transfer collision onto `owner.panel_x + facing`. Speed table 080A5DE0
+  starts at 4 pixels per tick. Paths at 080A5E04 depend on row. In the
+  middle it continues straight offscreen. From an edge it reaches the far
+  column, crosses to the opposite edge, then reverses horizontally;
+  waypoint arrival (`080A5D78..080A5DC8`) tests `|target - pos| <= speed`,
+  snaps to the waypoint center, and resets `[r5+9] = 0` so the next update
+  runs `080A5D0C` to arm the next segment without advancing. Action 68
+  (080BD304: holds `moving` 0x40 from `080BD354` through `080BD4F2`,
+  captures the strike column at `080BD3C0`, counter window 10 at t=41)
+  highlights the captured square four times and hits with 15050A01 at 56
+  remaining, calling 0800A44C on solid panels in native mode.
 - **JunkMan**. Action 6F starts with 4, 3, 7 (40-count hold) then 10
   with sound 14A. Animation 15 spawns 08094194 in native mode. Attack 69
   uses sprite 10-3A, positioned 80 pixels ahead. The collision probe
