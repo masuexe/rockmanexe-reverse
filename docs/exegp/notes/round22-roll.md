@@ -167,7 +167,9 @@ value.
 
 `prediction.json` holds three rows.  The first frozen file also held seed
 C4E7.  That prediction failed (see below).  After the correction the file
-was frozen again with seed 6B12 as the new barrier seed.  The build step
+was frozen again using 6B12 for the Barrier check. [Round 18](../samples/round18/samples.json)
+already used this opening in `barrier_after_miss_routes` for 208 against
+239. Round 22 reuses the paths for a different matchup. The build step
 records the file SHA-256 in `samples.json` at `blind_test.sha256`.
 
 Model: initial word = adv(seed, 8); paths from the seed; a hit when roll <=
@@ -232,7 +234,9 @@ Inferred:
 
 - One layout family: Navi 200 against Navi 201.
 - Seven seeds: 1A2B, 2B3C, 3F40, A7C3, 5D18, 6B12 and 7704.
-- The 145 samples use slot 1 only.
+- The 145 samples use slot 1 only. The `blind-D` label identifies a
+  post-correction check with the previously observed 6B12 opening.
+  Only A7C3 and 5D18 count as successful first-pass blind predictions.
 - A same-turn follow-up after a 201 attack is not observable.  Navi 201 is
   the last actor of the turn.
 - Roll 91 rests on one natural control row (edge-7704); it is not a blind seed.

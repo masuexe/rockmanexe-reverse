@@ -125,9 +125,10 @@ chip_hp [], chip_sp [[0,10,0]], gauge [0,0]->[5,5], navi_hp
 1007 is also the non-full-HP case (HP 480).  Freeze hashes:
 1007 a17ab8e7eb150c04563935ccc15dfe98529a980e64ea8035fdfb4b58fce9ff2e,
 100B 7b8ba62e1eb661b0f94959cd7deec12a0a559ef2f3d3c9958a90654fa1f06646.
-The old 7B3D and 5E7B rows in historical_controls are old ordinary
-controls, not frozen predictions; their earlier path text used the
-attacker path.  The defender path is state paths[1]: [2,4,8] for 7B3D
+The historical controls 7B3D and 5E7B predate this freeze procedure.
+For both sets of runs, the model supplies the cutoff and roll. The
+actual rows report HP loss from the emulator and infer hits from draw
+counts. Earlier notes listed the attacker path for the controls.  The defender path is state paths[1]: [2,4,8] for 7B3D
 and [2,5,8] for 5E7B.  For an empty slot the target index computed as
 word_after%3 is algorithmic inference from the path, not an observed
 target.

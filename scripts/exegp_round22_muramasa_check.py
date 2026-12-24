@@ -158,6 +158,10 @@ def check(doc):
                  '%s hp bound' % pid)
             need(0 <= r[2] <= 255, '%s sp bound' % pid)
 
+def measured_fields(model):
+    return {k: v for k, v in model.items() if k not in ('cutoff', 'roll')}
+
+
 def check_prediction(path, freeze_dir):
     need(path.is_file(), 'prediction.json missing')
     pd = json.loads(path.read_text())
@@ -179,6 +183,8 @@ def check_prediction(path, freeze_dir):
         fb = fpath.read_bytes()
         need(hashlib.sha256(fb).hexdigest() == row.get('freeze_sha256'), 'freeze sha')
         fr = json.loads(fb)
+        need(set(fr) == {'schema', 'seed', 'state_frame', 'action_frame', 'state_before',
+                         'writes', 'state_after_write', 'prediction'}, 'freeze keys')
         need(fr.get('schema') == 'exegp-r22-muramasa-freeze-1', 'freeze schema')
         need(fr.get('action_frame') == 2807, 'freeze action_frame')
         need(fr.get('state_frame') == 2806, 'freeze state_frame')
@@ -201,10 +207,7 @@ def check_prediction(path, freeze_dir):
                   'chip_sp', 'gauge', 'navi_hp', 'targets'):
             need(pr.get(k) == em[k], 'prediction %s' % k)
         need(set(pr) == set(em), 'prediction fields')
-        ac_exp = {k: em[k] for k in ('frame', 'turn', 'actor', 'stage', 'hit', 'word_before',
-                                     'word_after', 'draws', 'damage', 'chip_hp', 'chip_sp',
-                                     'gauge', 'navi_hp', 'targets')}
-        need(ac == ac_exp, 'prediction actual')
+        need(ac == measured_fields(em), 'prediction actual')
         need(row.get('differences') == [], 'prediction differences')
         ev = row.get('actual_evidence')
         need(isinstance(ev, dict) and isinstance(ev.get('window_checks'), list), 'actual_evidence')
@@ -222,10 +225,11 @@ def check_prediction(path, freeze_dir):
             need(wb[0] == wa[0] and wb[-1] == wa[-1], 'actual_evidence neighbour')
     for h in hc:
         need(h.get('historical_control') is True and 'frozen_before_test' not in h, 'hist flag')
+        need(h.get('state_frame') == 2806, 'hist frame')
         need(digest(h['state_before']) == HIST_STATE_SHA[h['seed']], 'hist state_before')
         hem = model_event(h['state_before'], 500)
         need(h.get('prediction') == hem, 'hist prediction')
-        need(h.get('actual') == hem, 'hist actual')
+        need(h.get('actual') == measured_fields(hem), 'hist actual')
         need(h.get('differences') == [], 'hist differences')
 
 def _run_tamper(doc, pred_path, freeze_dir):
@@ -281,6 +285,19 @@ def _run_tamper(doc, pred_path, freeze_dir):
     def h_actor(p, fdir, wf):
         p['historical_controls'][0]['actual']['actor'] = 19
     pred_case('hist-actual-actor19', h_actor)
+    pred_case('hist-model-roll', lambda p, fdir, wf:
+              p['historical_controls'][0]['actual'].__setitem__('roll', 31))
+    pred_case('freeze-with-actual', lambda p, fdir, wf:
+              wf(fdir, p, '100B', lambda fr: fr.update(actual=p['rows'][1]['actual'])))
+
+    def fake_loss(p, fdir, wf):
+        def change(row):
+            row['state_after_write']['hp_sp'][12][1] = 510
+            row['prediction'].update(damage=10, chip_hp=[[11, 510, 500]], targets=[[1, 0]])
+        change(p['rows'][1])
+        p['rows'][1]['actual'].update(damage=10, chip_hp=[[11, 510, 500]], targets=[[1, 0]])
+        wf(fdir, p, '100B', change)
+    pred_case('fake-loss-without-write', fake_loss)
 
     def same_field(field, val):
         def f(p, fdir, wf):
