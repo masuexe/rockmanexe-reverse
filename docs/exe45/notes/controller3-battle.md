@@ -28,8 +28,8 @@ Buttons are read from `GetSideKeys(side)` (`0x020356C0 + side*8`, rising edges a
   - **PA input mode (`op-state +0x50 != 0`)**: requires gauge `>= 0x1500` (`0x08024ED2`), appends chip to `op-state +0x18` (up to 5 chips) and runs `TryProgramAdvance` (`0x0801F9C0`). On PA match, spawns PA sequence (`0x080ACCE4`), queues the resulting PA chip, calls `ClearOperationSlots` (`0x08024B4E`), and zeroes gauge `+0x28`. On no match, resets PA timeout `op-state +0x02 = 0xB4` (180 frames).
 - **B (`0x02`)** — `StartController3Shuffle` (`0x080253AE`, called from `0x0802514E` when unpaused):
   - Requires at least one non-empty slot (`0x08025446`), unpaused (`0x08007E20 == 0`), total remaining chips `> 2` (`0x080254DA`, else SFX `0x69`), and gauge `>= 0x1500`.
-  - Deducts `0x1500` from gauge and sets `op-state +0x4C = 1`, `+0x4D = 0`.
-  - `UpdateController3Shuffle` (`0x08025314`, called at the end of `ConfirmOperatedChipController3`) runs a 50-frame (`0x32`) countdown in `+0x4E`, calling the deck shuffle `0x08025270` + SFX `0x1D2` whenever `+0x4E % 10 == 9` (5 times), then clears `+0x4C`.
+  - Deducts `0x1500` from gauge and sets `op-state +0x4C = 1`, `+0x4D = 0`, playing **no** confirmation SFX on start.
+  - `UpdateController3Shuffle` (`0x08025314`, called at the end of `ConfirmOperatedChipController3` `0x08024F50` on the **same frame**) initializes `+0x4E = 50` (`0x32`) and immediately falls through to decrement it (`50 -> 49`), calling deck shuffle `0x08025270` + SFX `0x1D2` whenever `+0x4E % 10 == 9` (5 times: frames 0, 10, 20, 30, 40), then clears `+0x4C` on frame 50 (`0 -> -1`).
 - **SELECT (`0x04`)** — `0x0800C806` -> `0x0802508E`:
   - Requires gauge `>= 0x1500` (else SFX `0x69` + gauge flash).
   - Sets `AIData +0x44 |= 0x0100`; `UpdateController3Requests` (`0x08025044`) consumes it, sets `op-state +0x50 = 1` (PA input mode, gauge tick rate becomes `1`), and clears L/R stance (`0x080284BC`).

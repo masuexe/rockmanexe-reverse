@@ -551,6 +551,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080ACC48	BR4J	fn	ActorRecordStart	r5=actor	verified	docs/exe45/notes/chip-use.md	Group 4 index 25. Initializes 0x02035290 from actor+0x60, then on a nonzero dispatch stores byte +9 as 4
 0x080ACCD6	BR4J	fn	ActorRecordEnd	r5=actor	verified	docs/exe45/notes/chip-use.md	Clears bit 0x04 of game-state halfword +0x32 and unlinks the actor
 0x080ACCE4	BR4J	fn	SpawnRecordActor	-	verified	docs/exe45/notes/chip-use.md	AllocTyped type 0x19. Copies the caller words to +0x60 and halfwords to +0x6C, then sets bit 0x04
+0x080ADDA0	BR4J	fn	PickTimeBombPanel	r0=side -> r0=col, r1=row	verified	docs/exe45/notes/chip-actions.md	Picks a random free enemy front-column panel (forbid 0x0F880080/0x0F8800A0 at 0x080ADE64), falling back to any solid enemy panel in that column
+0x080ADE6C	BR4J	fn	FindEnemyFrontColumn	r0=side, r1=req, r2=forbid -> r0=col	verified	docs/exe45/notes/chip-actions.md	Scans columns from user back edge (1->6 or 6->1) for first column containing a matching panel
+0x080ADEBC	BR4J	fn	PlaceTimeBomb	r5=controller	verified	docs/exe45/notes/chip-actions.md	Calls PickTimeBombPanel; spawns TimeBomb attack 0x4B if PanelWordAccept(0x00010010, 0x0F800000) passes else puff effect row 2
 0x080AE0F8	BR4J	fn	ChipUseSpawn	r5=actor, r1..r3=actor+0x34, r4=packed sprite	verified	docs/exe45/notes/chip-use.md	Passes the step's words to 0x08002D1C and stores 0xFFE0 and 0x01010014 on the actor
 0x080AF5AC	BR4J	fn	SpawnBugFixController	r5=actor	verified	docs/exe45/notes/operation-chips.md	Dimming variant 0x1D spawns the controller that calls NaviStatsInit
 0x080AF5CE	BR4J	fn	NaviStatsInit	(r5=actor)->void	verified	docs/exe45/navis.md	Zeroes +0xD, +8, +0xE and +0xF, sets +0x1B to 0xFF and +0x0A from the first NaviStats array
