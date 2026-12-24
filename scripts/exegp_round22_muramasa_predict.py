@@ -77,6 +77,22 @@ def predict_from_state(sb, hp):
             'targets': targets}
 
 
+def measured_action(c, before, prediction):
+    """Compare the frame with the prediction, excluding model-only fields."""
+    ev = R21.event_after(c, before)
+    actual = {k: ev[k] for k in ('frame', 'turn', 'actor', 'stage', 'word_before',
+                                  'word_after', 'draws', 'chip_hp', 'chip_sp',
+                                  'navi_hp', 'targets')}
+    actual['damage'] = before['hp_sp'][12][1] - ev['navi_hp'][1]
+    actual['gauge'] = [ev['gauge_before'], ev['gauge_after']]
+    # A zero-damage hit still takes a third draw. KO adds a fourth.
+    actual['hit'] = ev['draws'] in (3, 4)
+    expected = {k: v for k, v in prediction.items() if k not in ('cutoff', 'roll')}
+    if actual != expected:
+        raise ValueError(('event mismatch', actual, expected))
+    return actual
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mode', choices=['freeze', 'verify'], required=True)
@@ -114,49 +130,49 @@ def main():
             rows = []
             for seed, hp in SEEDS:
                 fp = fdir / ('freeze-%s.json' % seed)
-                frz = json.loads(fp.read_text())
-                sb = frz['state_before']; aw = frz['state_after_write']; pr = frz['prediction']
-                c = dyn.Core(str(img), str(sav)); s0 = state_of(c, seed, rom)
-                assert s0 == sb, (seed, 'state')
+                raw = fp.read_bytes()
+                frz = json.loads(raw)
+                edits = edits_for(seed, hp)
+                identity = {'schema': 'exegp-r22-muramasa-freeze-1', 'seed': seed,
+                            'state_frame': 2806, 'action_frame': 2807, 'writes': edits}
+                if (set(frz) != set(identity) | {'state_before', 'state_after_write', 'prediction'}
+                        or any(frz[k] != v for k, v in identity.items())):
+                    raise ValueError((seed, 'freeze identity or writes'))
+                c = dyn.Core(str(img), str(sav))
+                sb = state_of(c, seed, rom)
+                if sb != frz['state_before']:
+                    raise ValueError((seed, 'state before'))
                 wev = []
-                if frz['writes']:
-                    for w in frz['writes']:
-                        wb = bytes(c.ebytes(w['addr'] - 1, w['width'] + 2))
-                        if w['width'] == 1:
-                            c.w8(w['addr'], w['to'])
-                        else:
-                            c.w16(w['addr'], w['to'])
-                        wa = bytes(c.ebytes(w['addr'] - 1, w['width'] + 2))
-                        assert int.from_bytes(wb[1:1 + w['width']], 'little') == w['before']
-                        assert int.from_bytes(wa[1:1 + w['width']], 'little') == w['to']
-                        assert wb[0] == wa[0] and wb[-1] == wa[-1]
-                        wev.append({'addr': w['addr'], 'width': w['width'], 'field': w['field'],
-                                    'before': w['before'], 'to': w['to'],
-                                    'window_frame': c.frames(), 'window_addr': w['addr'] - 1,
-                                    'window_width': w['width'] + 2,
-                                    'window_before': wb.hex(), 'window_after': wa.hex()})
-                    s1 = R21.snapshot(c); assert s1 == aw, (seed, 'after write state')
+                for w in edits:
+                    wb = bytes(c.ebytes(w['addr'] - 1, w['width'] + 2))
+                    if w['width'] == 1:
+                        c.w8(w['addr'], w['to'])
+                    else:
+                        c.w16(w['addr'], w['to'])
+                    wa = bytes(c.ebytes(w['addr'] - 1, w['width'] + 2))
+                    assert int.from_bytes(wb[1:1 + w['width']], 'little') == w['before']
+                    assert int.from_bytes(wa[1:1 + w['width']], 'little') == w['to']
+                    assert wb[0] == wa[0] and wb[-1] == wa[-1]
+                    wev.append({'addr': w['addr'], 'width': w['width'], 'field': w['field'],
+                                'before': w['before'], 'to': w['to'],
+                                'window_frame': c.frames(), 'window_addr': w['addr'] - 1,
+                                'window_width': w['width'] + 2,
+                                'window_before': wb.hex(), 'window_after': wa.hex()})
+                aw = R21.snapshot(c)
+                if aw != frz['state_after_write']:
+                    raise ValueError((seed, 'after write state'))
+                pr = frz['prediction']
+                if pr != predict_from_state(aw, hp):
+                    raise ValueError((seed, 'frozen prediction'))
                 f = c.frames() + 1
                 assert f == 2807
                 c.set_keys(1 if (f - 2420) % 31 == 0 else 0)
                 c.run(1)
-                ev = R21.event_after(c, aw)
-                ac = {'frame': ev['frame'], 'turn': ev['turn'], 'actor': ev['actor'],
-                      'stage': ev['stage'], 'word_before': ev['word_before'],
-                      'word_after': ev['word_after'], 'draws': ev['draws'],
-                      'damage': (aw['hp_sp'][12][1] - ev['navi_hp'][1]),
-                      'chip_hp': ev['chip_hp'], 'chip_sp': ev['chip_sp'],
-                      'gauge': [ev['gauge_before'], ev['gauge_after']],
-                      'navi_hp': ev['navi_hp'], 'targets': ev['targets'],
-                      'hit': ev['draws'] == 3}
-                # compare every predicted field that is part of the actual
-                for k in ('frame', 'turn', 'actor', 'stage', 'word_before', 'word_after',
-                          'draws', 'damage', 'chip_hp', 'chip_sp', 'gauge', 'navi_hp', 'targets', 'hit'):
-                    assert ac[k] == pr[k], (seed, k, ac[k], pr[k])
+                ac = measured_action(c, aw, pr)
                 rows.append({'seed': seed, 'state_frame': 2806,
                              'frozen_before_test': True,
                              'freeze_file': 'freeze-%s.json' % seed,
-                             'freeze_sha256': hashlib.sha256(fp.read_bytes()).hexdigest(),
+                             'freeze_sha256': hashlib.sha256(raw).hexdigest(),
                              'state_before': sb, 'writes': frz['writes'],
                              'state_after_write': aw, 'prediction': pr,
                              'actual': ac, 'differences': [],
@@ -166,16 +182,7 @@ def main():
                 c = dyn.Core(str(img), str(sav)); sbh = state_of(c, hs, rom)
                 prh = predict_from_state(sbh, None)
                 c.set_keys(1 if (2807 - 2420) % 31 == 0 else 0); c.run(1)
-                ev = R21.event_after(c, sbh)
-                ach = {'frame': ev['frame'], 'turn': ev['turn'], 'actor': ev['actor'],
-                       'stage': ev['stage'], 'hit': ev['draws'] == 3,
-                       'cutoff': prh['cutoff'], 'roll': prh['roll'],
-                       'word_before': ev['word_before'], 'word_after': ev['word_after'],
-                       'draws': ev['draws'], 'damage': 500 - ev['navi_hp'][1],
-                       'chip_hp': ev['chip_hp'], 'chip_sp': ev['chip_sp'],
-                       'gauge': [ev['gauge_before'], ev['gauge_after']],
-                       'navi_hp': ev['navi_hp'], 'targets': ev['targets']}
-                assert ach == prh, (hs, ach, prh)
+                ach = measured_action(c, sbh, prh)
                 hrows.append({'seed': hs, 'state_frame': 2806, 'state_before': sbh,
                               'prediction': prh, 'actual': ach, 'differences': [],
                               'historical_control': True})
