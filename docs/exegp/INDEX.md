@@ -150,6 +150,7 @@ Target ROMs
    - [Round 28 Roll and ProtoMan against Normal Navi](notes/round28-normal-navi.md) — Skipped accuracy draws, Muramasa against Barrier and fourth-draw targeting
    - [Round 29 Normal Navi swords and shields](notes/round29-normal-swords.md) — Sword limits, independent ties, interruption and lottery draws after shield expiry
    - [Round 30 Elemental Navi swords](notes/round30-elemental-swords.md) — MegaMan vs 208–211, WoodMan targeting at limit 101 and ElecMan after Barrier
+   - [Round 31 Swords between elemental Navis](notes/round31-elemental-matchups.md) — Six pairs, weakness vs SP order, Barrier and ElecMan path damage
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
