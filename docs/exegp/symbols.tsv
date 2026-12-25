@@ -373,3 +373,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080400A8	A89E	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x0803FDC8, verified for every initial word
 0x080291EC	A89E	fn	gBattleStageArrayInit	r0=pointers, r1=Navi, r2=slots, r3=mode	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x08028F44, automatic mode tested for every seed
 0x0802EA64	A89E	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round36-empty-grids.md	US counterpart of 0x0802E7BC, verified in 1920 decision tests per region
+0x08033B3C	A89J	fn	BattleSlotInStep	r0=stage	verified	docs/exegp/notes/round37-sockets.md	State 0 chooses player or opponent and resolves one Slot-In cutoff
+0x08033DE4	A89E	fn	BattleSlotInStep	r0=stage	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08033B3C, state 0 tested with 12600 controls
+0x08150EBC	A89J	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	Index by saved gauge divided by 5, insert below cutoff
+0x080F56B4	A89E	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08150EBC
+0x0200B99D	A89J	ram	gOpponentSlotInSavedGauge	u8	verified	docs/exegp/notes/round37-sockets.md	Stage +0x18D, consumed and cleared by the opponent Slot-In decision
+0x0200B9A8	A89J	ram	gOpponentSlotInRequest	u8	verified	docs/exegp/notes/round37-sockets.md	Opponent L in low nibble, R in high nibble, 2 requests the decision
