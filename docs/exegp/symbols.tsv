@@ -192,9 +192,13 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802D498	A89J	func	gBattleStageState4Sub2	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 2: increments the byte at +1
 0x0802D4A6	A89J	func	gBattleStageState4Sub3	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 3: tests bit 0x08 of the byte at +6
 0x0802D4BC	A89J	func	gBattleStageState4Sub4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 4: tests bit 0x08 of the byte at +6
+0x0802D8DC	A89J	fn	ResolveDefenseAndHit	r0=stage,r1=def_side,r2=dmg	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Resolves StoneBody, Invis/Mole, Barriers, Auras, Break shatter, Pierce, RockCube, Prism, Balloons, TimeBomb, Remobit, Anubis
+0x0802DF9C	A89J	fn	ResolveCounterOrTrap	r0=stage,r1=counter_side,r2=orig_atk_side	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Resolves counter/trap chips 0x3A0..0x43C0; reads stage[+0x08+counter_side] evasion byte
 0x0802E7BC	A89J	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round23-decision.md	After turn ten compare destroyed chips, then missing Navi HP, then the low bit of one extra draw
+0x0802E978	A89J	fn	BattleAiTurnStartSlotIn	r0=stage,r1=side	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Turn-start AI Slot-In hook (defensive/counter sockets; 2 RNG draws normally; skipped when stage[+0x06]&0x10)
 0x0802EA64	A89E	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round36-empty-grids.md	US counterpart of 0x0802E7BC, verified in 1920 decision tests per region
 0x0802EC7C	A89J	fn	BattleAiSlotInCheck	r0=battle_state,r1=side	verified	docs/exegp/notes/round42-fields.md	Evaluates AI R/L Slot-In eligibility, checking recovery HP<=20%, field setter dest!=field, hole suppression via 0x0803FC2C, and 60/70 gauge thresholds
+0x0802F0BC	A89J	fn	BattleAiPreNaviSlotIn	r0=stage,r1=side	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Pre-Navi AI Slot-In hook: R checks TimeBomb (0x0226), L checks 0x0803FB64 defensive sockets (+2 RNG draws)
 0x0802F2A8	A89J	func	gCheckAttackMiss	u8 accuracy, defense, source, stage -> 0 hit / 1 miss	verified	docs/exegp/notes/round9-action-effects.md	Skips the accuracy draw at a limit of 100 or higher, otherwise compares a roll from 1 through 99
 0x0802F684	A89J	func	gApplyFieldPhase	battle state in r0	verified	docs/exegp/ROUND12-ACCEPTANCE.md	Applies grass, lava or poison after the selected records and Navi attempts on the tested route
 0x0802FAC0	A89J	func	gBattleStageStep	r0	verified	docs/exegp/notes/battle-stage.md	Called by battle stage state 0; reads byte +3 as a sub state (0,1) and steps it
@@ -233,6 +237,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0803B4F6	A89J	func	gSubtractCaller4	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
 0x0803F6B8	A89J	func	gProgramBlockedOnHoles	u16 effect -> bool	verified	docs/exegp/notes/round11-fields.md	Checks the effect word in the field-5 program branch before accuracy
 0x0803F73C	A89J	fn	IsHoleGroundWaveEffect	r0=effect	verified	docs/exegp/notes/round42-fields.md	Returns 1 for ground-wave effects {0x0011, 0x0040, 0x1040, 0x13A0} always blocked by Hole even when float_flag==1
+0x0803FA88	A89J	fn	BattleEffectiveElement	r0=effect_word	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Maps 0x0025->Fire(1), 0x0012/0x2004->Elec(4), 0x0043->5, else effect_word>>12
 0x0803FC2C	A89J	fn	AiSlotInFieldGate	r0=effect,r1=field,r2=float_flag	verified	docs/exegp/notes/round42-fields.md	Returns 0=normal, 1=suppress AI Slot-In (e.g. gProgramBlockedOnHoles on field 5 without float_flag), 2=allow with 50% gate
 0x0803FDC8	A89J	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	Advance the battle word at 0x020070F8 and return it
 0x080400A8	A89E	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x0803FDC8, verified for every initial word
@@ -344,8 +349,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082AC6D0	A89J	table	gSceneSubState18	13 x word	verified	docs/exegp/notes/scene.md	State 18 sub-table: 13 routines and no records
 0x082AD098	A89J	table	gBattleNestedTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nested dispatch under state 12 entry 7, indexed by record +0x04
 0x082ADDA4	A89J	table	gSceneSubState6	6 x word	verified	docs/exegp/notes/scene.md	State 6 sub-table: 3 routines then 3 records
+0x08329430	A89E	table	StageFloorDescriptors	7 x 20 bytes	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of StageFloorDescriptors at JP 0x0832BB80
+0x0832AFDC	A89E	table	StageFloorTilemaps	7 x rel u32	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of StageFloorTilemaps at JP 0x08333B80
 0x0832B6C0	A89E	table	gChipEffectTable	174 x 20B	verified	docs/exegp/regions.md	US copy of gChipEffectTable at JP 0x08334380
+0x0832BB80	A89J	table	StageFloorDescriptors	7 x 20 bytes	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Battle stage floor 4bpp tile and 16-color RGB555 palette descriptors for fields 0..6
 0x0832C458	A89E	table	gChipEffectTableEnd	-	verified	docs/exegp/regions.md	US copy of gChipEffectTableEnd at JP 0x08335118
+0x08333B80	A89J	table	StageFloorTilemaps	7 x rel u32	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Slot-relative 30x4 GBA tilemaps (240x32 px) for battle stage floors 0..6
 0x08334380	A89J	table	gChipEffectTable	174 x 20B	verified	docs/exegp/notes/chip-effect-table.md	The 174 record table the chip data field +0x0E indexes (times 20)
 0x08335118	A89J	table	gChipEffectTableEnd	-	verified	docs/exegp/notes/chip-effect-table.md	The end of the 174 record chip effect table
 0x083A8D44	A89E	table	gAlphabetTable	-	verified	docs/exegp/regions.md	US copy of gAlphabetTable at JP 0x083B96A4
