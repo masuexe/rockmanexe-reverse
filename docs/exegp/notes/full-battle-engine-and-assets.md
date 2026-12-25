@@ -39,3 +39,12 @@ Fields `0..=6` (Normal, Lava, Ice, Grass, Aluminum, Hole, Poison) each supply a 
 | :--- | :--- | :--- | :--- |
 | Floor Graphics Descriptors (`7 × 20B`) | `0x0832BB80` | `0x08329430` | `[tile_rel_to_desc, tile_bytes (0x300 or 0x4C0), 0x00200100, pal_rel_to_desc_plus_12, 0x20]`. 16 RGB555 colors. |
 | Floor Tilemaps (`7 × u32`) | `0x08333B80` | `0x0832AFDC` | Slot-relative `u32` offsets to `u16[4] = (1, 1, 30, 4)` header followed by `120 × u16` GBA tilemap entries (10-bit tile index, bit 10 hflip, bit 11 vflip). |
+
+## 4. Battle Ribbon Banners, Card CRT Static & Dialogue Inks
+
+| Asset | `A89J` | `A89E` | Verified Layout |
+| :--- | :--- | :--- | :--- |
+| Battle Ribbon Banners (`11 × 20B`) | `0x08431548` | `0x0841FED0` | 11 contiguous 20-byte `0x21` OBJ descriptors (`[tile_rel, tile_bytes, 0x0021xxxx, pal_rel, 0x20]`): `0` `BATTLE START!` (`136×16`), `1` `NETNAVI CHANGE` (`144×16`), `2` `NETNAVI LOGOUT` (`144×16`), `3` `TURN START!` (`120×16`), `4` `HIT DAMAGE JUDGE` (`160×16`), `5` `FINAL TURN` (`128×16`), `6` `TIME UP` (`88×16`), `7` `WIN` (`56×16`), `8` `LOSE` (`64×16`), `9` `DRAW` (`64×16`), `10` `SLOT-IN` (`56×16`). Rendered at OAM `y = 53` sliding right-to-left with 2 semi-transparent (`mode=1`) trailing echoes and a brief center hold. |
+| Card CRT TV Static (`16 × 32B` + pal) | `0x08373CF8` | `0x0836B038` | 16 contiguous 4bpp grayscale CRT noise tiles (`0x200` bytes) immediately followed by their 16-color RGB555 palette at `+0x200` (`0x08373EF8` JP / `0x0836B238` US). Shown in the `64×56` card window on chip deletion and `NETNAVI LOGOUT`. |
+| Battle Dialogue Palettes (`BG_PAL[11..14]`) | `0x0805C664` | `0x0805C95C` | Four contiguous 32-byte RGB555 palettes: `+0x00` box frame + green 24-tick Chip HP bar (`#52F721`/`#21AD10`), `+0x20` yellow highlight, `+0x40` P1 (red side) / critical text ink (`color[3] = 0x14B6` `#B52929`), `+0x60` P2 (blue side) text ink (`color[3] = 0x58A5` `#2929B5`). |
+| Mirrored Card & Dialogue Box Layout | Both | Both | When P1 (Left) acts or is targeted, the `64×56` card + 24-tick HP bar occupy cols `0..8` (`x = 0..64`) and the 22-column dialogue box occupies cols `8..30` (`x = 64..240`); for P2 (Right), the dialogue box occupies cols `0..22` (`x = 0..176`) and the card occupies cols `22..30` (`x = 176..240`). BG2 spans the full `y = 0..152` height behind the floor so hiding or sliding the dialogue box reveals seamless scrolling BG2. |
