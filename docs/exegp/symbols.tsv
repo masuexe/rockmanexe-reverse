@@ -349,6 +349,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082AC6D0	A89J	table	gSceneSubState18	13 x word	verified	docs/exegp/notes/scene.md	State 18 sub-table: 13 routines and no records
 0x082AD098	A89J	table	gBattleNestedTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nested dispatch under state 12 entry 7, indexed by record +0x04
 0x082ADDA4	A89J	table	gSceneSubState6	6 x word	verified	docs/exegp/notes/scene.md	State 6 sub-table: 3 routines then 3 records
+0x0830D800	ALL	table	BattleTopHudTiles	96 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Battle top HUD tiles (TURN plate+digits, HP box+White/Blue/Red digits, PROGRAM label+12 pip states), identical in A89J/A89E
+0x0831CF40	A89E	table	BattleGaugeBarTiles	52 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleGaugeBarTiles (bar at 0x31CF40, digits/arrows/fill tail at 0x31D180)
+0x0831D0C0	A89J	table	BattleGaugeBarTiles	52 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Bottom Slot-In gauge bar tiles (sub-pixel red fill 1..8px, 0..9/% digits, animated >>>> arrows, R/L Slot-In banner)
 0x08329430	A89E	table	StageFloorDescriptors	7 x 20 bytes	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of StageFloorDescriptors at JP 0x0832BB80
 0x0832AFDC	A89E	table	StageFloorTilemaps	7 x rel u32	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of StageFloorTilemaps at JP 0x08333B80
 0x0832B6C0	A89E	table	gChipEffectTable	174 x 20B	verified	docs/exegp/regions.md	US copy of gChipEffectTable at JP 0x08334380
@@ -357,9 +360,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08333B80	A89J	table	StageFloorTilemaps	7 x rel u32	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Slot-relative 30x4 GBA tilemaps (240x32 px) for battle stage floors 0..6
 0x08334380	A89J	table	gChipEffectTable	174 x 20B	verified	docs/exegp/notes/chip-effect-table.md	The 174 record table the chip data field +0x0E indexes (times 20)
 0x08335118	A89J	table	gChipEffectTableEnd	-	verified	docs/exegp/notes/chip-effect-table.md	The end of the 174 record chip effect table
+0x083A7B24	A89E	table	BattleProgPortraitTiles	28 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleProgPortraitTiles at JP 0x083B8104
 0x083A8D44	A89E	table	gAlphabetTable	-	verified	docs/exegp/regions.md	US copy of gAlphabetTable at JP 0x083B96A4
 0x083B7328	A89E	table	ShotGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Shot OBJ descriptor with separate palette
 0x083B7378	A89E	table	ShotChargePalette	16 x RGB555	verified	docs/exegp/notes/regional-graphics.md	Shared shot and charge OBJ palette
+0x083B8104	A89J	table	BattleProgPortraitTiles	28 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	40x48 Mr. Prog battle dialogue portrait (5x6 grid; row 5 cols 3..4 reuse tile 4)
 0x083B9364	A89J	table	gTextGroupTable2	-	verified	docs/exegp/notes/text-groups.md	Text group table 2: record 0x083B96A0 points at the codes
 0x083B94D4	A89J	table	gTextListStart	-	verified	docs/exegp/notes/text-tables.md	The start of the list that entry 2 of the master text table points at
 0x083B96A4	A89J	table	gAlphabetTable	-	verified	docs/exegp/notes/alphabet.md	The alphabet/code list
