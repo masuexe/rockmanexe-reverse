@@ -26,6 +26,7 @@ For official EXE and Star Force terminology, [search the local multilingual mess
 | `docs/exegp/` | Battle Chip GP (`A89J`) — [INDEX](docs/exegp/INDEX.md), [OVERVIEW](docs/exegp/OVERVIEW.md), [symbols.tsv](docs/exegp/symbols.tsv), [rom-map.md](docs/exegp/rom-map.md), [regions.md](docs/exegp/regions.md), [chips.md](docs/exegp/chips.md), [extract-map.md](docs/exegp/extract-map.md), `notes/` |
 | `docs/exen1b/` | Rockman EXE N1 Battle (WSC) — [INDEX](docs/exen1b/INDEX.md), [sound-driver.md](docs/exen1b/sound-driver.md) |
 | `docs/exetm/` | Rockman EXE Transmission (`GREJ08`/`GREE08`, GameCube) — [INDEX](docs/exetm/INDEX.md), [audio.md](docs/exetm/audio.md) |
+| `docs/exews/` | Rockman EXE WS (WSC) — [INDEX](docs/exews/INDEX.md), [sound-driver.md](docs/exews/sound-driver.md) |
 | `docs/mobile/` | DoJa Mobile (*Phantom of Network* / *Legend of Network*) — [INDEX](docs/mobile/INDEX.md), [formats-and-protocol.md](docs/mobile/formats-and-protocol.md), [pon-vs-lon-bytecode.md](docs/mobile/pon-vs-lon-bytecode.md), `surveys/`, `symbols/` |
 | `docs/oss/` | Operate Shooting Star (`B6XJ`) — [INDEX](docs/oss/INDEX.md), [symbols.tsv](docs/oss/symbols.tsv), [rom-map.md](docs/oss/rom-map.md), [extract-map.md](docs/oss/extract-map.md), [diff-vs-exe1.md](docs/oss/diff-vs-exe1.md) |
 | `docs/context/` | ROM manifest, baseline audit, and `exe6f` (`BR6J`) matched battle function ranges |
