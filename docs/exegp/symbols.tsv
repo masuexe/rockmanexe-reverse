@@ -92,6 +92,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800BC90	A89J	func	gScreenSetup	none	verified	docs/exegp/notes/battle-loop.md	Called with (0x40, 0x80) in the battle setup
 0x0800BEE0	A89E	func	gScreenSetup	none	verified	docs/exegp/regions.md	US copy of gScreenSetup at JP 0x0800BC90 (same first 64 bytes)
 0x0800C000	A89J	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/notes/objects.md	Returns the kind unchanged at or below 0x3B, else the signed byte at 0x081CC438 + kind
+0x0800C1CC	A89J	fn	LoadSpecialBattleBg	r0=kind	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Uploads one of 6 special BG2 speedline/takeover descriptors from 0x08322B80 into BG2
 0x0800C230	A89J	data	gBattleObjectTables	2 x ptr	verified	docs/exegp/notes/objects.md	Names the vtable 0x081CC47C and the kind table 0x081CC438
 0x0800C250	A89E	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/regions.md	US copy of RemapObjectKind at JP 0x0800C000 (same first 20 bytes)
 0x0800C264	A89J	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/notes/objects.md	Tests bit 0x04 of the byte at 0x02003670 + 0x11AE
@@ -358,6 +359,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0830E420	ALL	data	BattleChipHpBarTiles	-	verified	-	7 contiguous 4bpp tiles ([ cap, 0..4 green HP ticks, ] cap) with BG_PAL[11] rendered at cols 22..30 row 18 beneath 64x56 chip card
 0x0831CF40	A89E	table	BattleGaugeBarTiles	52 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleGaugeBarTiles (bar at 0x31CF40, digits/arrows/fill tail at 0x31D180)
 0x0831D0C0	A89J	table	BattleGaugeBarTiles	52 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Bottom Slot-In gauge bar tiles (sub-pixel red fill 1..8px, 0..9/% digits, animated >>>> arrows, R/L Slot-In banner)
+0x08322B80	ALL	table	gSpecialBattleBgTable	6 x 20B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Six 0x20 BG2 descriptors at identical offset in A89J/A89E: index 1=blue speedlines (0x322B94), index 2=orange speedlines (0x322BA8)
 0x08329430	A89E	table	StageFloorDescriptors	7 x 20 bytes	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of StageFloorDescriptors at JP 0x0832BB80
 0x0832AFDC	A89E	table	StageFloorTilemaps	7 x rel u32	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of StageFloorTilemaps at JP 0x08333B80
 0x0832B6C0	A89E	table	gChipEffectTable	174 x 20B	verified	docs/exegp/regions.md	US copy of gChipEffectTable at JP 0x08334380
@@ -378,17 +380,21 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x083B96A4	A89J	table	gAlphabetTable	-	verified	docs/exegp/notes/alphabet.md	The alphabet/code list
 0x083CD0CC	A89E	table	NeedlesGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Needles OBJ descriptor with embedded palette reference
 0x083EADEC	A89E	table	ChargeGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Charge OBJ descriptor with separate palette
+0x083F2854	A89J	table	RockCubeGuardianVfxDesc	20B 0x21	verified	docs/exegp/notes/full-battle-engine-and-assets.md	56x56 OBJ sheet (2 pals; US 0x083E1E9C): 32x32 RockCube at (0,0) and 24x32 calm Guardian statue at (32,0)
+0x083F4B18	A89J	table	AngryGuardianVfxDesc	20B 0x21	verified	docs/exegp/notes/full-battle-engine-and-assets.md	88x64 OBJ sheet (US 0x083E4160): two 32x32 electrified counter Guardian/Ojizousan frames at (0,0) and (0,32)
 0x08415D50	A89E	data	SatelliteTiles	8 x 0x160 bytes	verified	docs/exegp/notes/regional-graphics.md	Satellite OBJ tile rows
 0x08416844	A89E	data	SatellitePaletteBlock	12-byte header + palette	verified	docs/exegp/notes/regional-graphics.md	Satellite OBJ palette at block +12
 0x0841FED0	A89E	table	BattleRibbonBanners	11 x 20B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleRibbonBanners at JP 0x08431548
 0x084233C8	A89E	table	BattleDamageDigits	10 x 32B 4bpp + 32B pal	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleDamageDigits at JP 0x08434A40 (palette at 0x0842351C)
 0x084235A4	A89E	data	BattleGuardBadgeTiles	-	verified	-	US A89E counterpart of BattleGuardBadgeTiles (byte-identical 4bpp tiles)
 0x084245E8	A89E	table	BattleOperatorCutIns	7 x 0x1834B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleOperatorCutIns at JP 0x08435C60 (-0x11678)
+0x0842B6B8	A89J	table	BarrierSphereVfxDesc	20B 0x21	verified	docs/exegp/notes/full-battle-engine-and-assets.md	80x112 OBJ sheet (US 0x0841A040): 32x32 patterned Barrier/Aura sphere at (32,0) plus expanding rings and sparkles
 0x0842F06C	A89E	table	Navi200ScriptPointers	23 x ptr	verified	docs/exegp/notes/regional-graphics.md	Navi 200 token and duration streams
 0x08431548	A89J	table	BattleRibbonBanners	11 x 20B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	11 GBA battle ribbon banners (BATTLE START!, NETNAVI CHANGE, NETNAVI LOGOUT, TURN START!, HIT DAMAGE JUDGE, FINAL TURN, TIME UP, WIN, LOSE, DRAW, SLOT-IN) with 0x21 OBJ descriptors and palettes
 0x08431AF0	A89E	table	Navi239ScriptPointers	23 x ptr	verified	docs/exegp/notes/regional-graphics.md	Navi 239 token and duration streams
 0x08431C9C	A89E	table	Navi200Tokens	37 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 200 OBJ parts pointer, count and graphics index
 0x08433C44	A89J	table	gTextListBand0Nine	9 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 9 groups
+0x0843460C	A89J	table	BattleReticleAndRingsDesc	20B 0x21	verified	docs/exegp/notes/full-battle-engine-and-assets.md	64x32 OBJ sheet (US 0x08422F94): colored orbs (y=0), 8x8 target lock-on corner at (56,8), and 4 16x16 quarter-circle rings (y=16)
 0x08434A40	A89J	table	BattleDamageDigits	10 x 32B 4bpp + 32B pal	verified	docs/exegp/notes/full-battle-engine-and-assets.md	20-byte 0x21 OBJ descriptor (t_len=0x140, copy=0x002100A0) for 10 floating battle damage digits 0..9 (5x2 tiles) + white-outlined palette at 0x08434B94
 0x08434C1C	A89J	data	BattleGuardBadgeTiles	-	verified	-	2D OBJ 4bpp tiles (stride 6) for active defense GUARD badge frame + GUARD text with OBJ_PAL[11]; 16x16 chip icon sits inside at (+3,+3)
 0x08435C60	A89J	table	BattleOperatorCutIns	7 x 0x1834B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	7 contiguous 64x160 full-height Operator Slot-In Cut-In OBJ descriptors+tiles+palettes (Lan, Mayl, Dex, Chaud, Kai, Mary, Bass), stride 0x1834

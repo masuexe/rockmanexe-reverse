@@ -65,3 +65,40 @@ Fields `0..=6` (Normal, Lava, Ice, Grass, Aluminum, Hole, Poison) each supply a 
 | Floating Battle Damage Digits (`10 × 32B` + pal) | `0x08434A40` | `0x084233C8` | 20-byte `0x21` OBJ descriptor (`t_len = 0x140`, `copy = 0x002100A0`, `p_len = 0x20`) decoding 10 white-outlined `8×8` pixel digits `0..=9` (5×2 grid; palette at `0x08434B94` JP / `0x0842351C` US). Adjacent UI/VFX OBJ descriptors in the same bank (`-0x11678` in `A89E`): `0x0842D7B4` smoke/explosion rings, `0x0842E748` yellow lightning, `0x0842EC7C` magenta shockwaves, `0x084301B0` green bursts, `0x0843460C` target lock-on corners & barrier arc. |
 | Navi 23 Animation Script Slots (`0..=22`) | `0x08440644` | `0x0842EFCC` | `0` idle, `1` appear/step-in, `2` vanish/step-back, `3` hurt/recoil, `4` guard/brace, `5` buff/recover/victory, `6` vanish/shadow sentinel, `7` paralyzed twitch loop, `8..=10` Navi signature attack, `11..=13` buster/shot, `15..=16` throw/bomb/summon, `18..=19` sword/melee, `21..=22` heavy/charge/area attack. |
 | Verified Battle M4A SFX IDs (`gPlaySound` `0x0804A080` / `m4aPlay` `0x08003030`) | `0x08160658` | — | `108` Slot-In Cut-In (`0x08033C5E`), `114` Program Deck route lock tick (`0x0800EE96..0x0800EF20`, 24-frame cadence), `118` gauge tick (`0x0800F8E4`), `127` shot/buster (`0x08015A42..`), `131` electric (`0x080121A8..`), `132` barrier/guard (`0x0801971E..`), `135` sword slash (`0x080149F6..`), `148` throw (`0x08013AC6`), `149` flame/meteor (`0x080144DC..`), `152` standard impact (`0x08012304..`), `159` heavy/break hit (`0x08017FD0..`), `160` heal/buff (`0x0801A634..`), `163` deck/Slot-In confirm (`0x0800EF72`, `0x08033D80`), `169` KO/logout (`0x08011D84`, `0x0801E38C`). |
+
+## 7. Special Battle Speedline BGs & Combat VFX OBJ Descriptors (Verified 2026-12-25)
+
+### Special BG2 Takeover Table (`0x08322B80` in both `A89J` and `A89E`)
+
+Loaded by `0x0800C1CC` (`A89J`, pointer pool at `0x0800C22C`; `A89E` pointer pool at `0x0800C47C`), which indexes six contiguous 20-byte `0x20` BG descriptors starting at `0x08322B80` and populates a procedural 32×28 linear BG2 tilemap (`0x0800C160`) scrolled per scanline:
+
+| Index | `A89J` / `A89E` (identical) | Tile Bytes | Copy Word | Palette | Content |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 0 | `0x08322B80` | `0x0400` | `0x00200020` | `0x08322FF8` | Gray/steel horizontal speedline strip (`256×8`) |
+| 1 | `0x08322B94` | `0x0400` | `0x00200100` | `0x08323418` | Cobalt-blue horizontal speedline strip (`256×8`, Slot-In / special BG takeover) |
+| 2 | `0x08322BA8` | `0x0400` | `0x00200100` | `0x08323838` | Orange-gold horizontal speedline strip (`256×8`, Meteors / heavy Fire takeover) |
+| 3–5 | `0x08322BBC..0x08322BE4` | `0x1380..0x2440` | `0x00200100` | `0x08324BD8..0x08328658` | Full dramatic battle BG takeovers |
+
+### Verified Combat VFX OBJ Sheets (`0x21` 20-byte Descriptors)
+
+All descriptors below have byte-identical 4bpp tile and 16-color palette payloads across `A89J` and `A89E` (regional delta `-0x109B8` in `0x3C0000..0x405000`, `-0x11678` in `0x410000..0x436000`):
+
+| Asset | `A89J` | `A89E` | Dimensions | Palettes | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Slash Wave (3-frame anime slash) | `0x083C6E70` | `0x083B64B8` | `112×64` | 1 | `32×32` frames at `(0,0)`, `(0,32)`, `(32,0)` |
+| Shot / Buster Muzzle Blast | `0x083C7CCC` | `0x083B7314` | `32×16` | 1 | Paired with Shot descriptor `0x083C7CE0` |
+| Sword Crescent Arc | `0x083CB840` | `0x083BAE88` | `64×64` | 9 | 9 elemental/chip sword palettes |
+| Falling Meteors | `0x083D6844` | `0x083C5E8C` | `64×64` | 1 | 4 `32×32` diagonal flaming meteor frames |
+| Yo-Yo Sawblade | `0x083D78AC` | `0x083C6EF4` | `72×64` | 3 | Red / Green / Blue palettes, 3 `32×32` spinning frames |
+| Aqua Wave & Water Orbs | `0x083E1924` | `0x083D0F6C` | `80×56` | 3 | `16×16` glossy bubbles at `(32..80, 0)` |
+| FireBreath / Flame Burst | `0x083EF550` | `0x083DEB98` | `64×64` | 1 | 4 `32×32` animated flame bursts |
+| ChargeSpark Electric Rings | `0x083F166C` | `0x083E0CB4` | `128×64` | 1 | 4 `32×32` crackling yellow rings at `(64,0)`, `(96,0)`, `(32,32)`, `(64,32)` |
+| RockCube & Calm Guardian | `0x083F2854` | `0x083E1E9C` | `56×56` | 2 | `32×32` RockCube at `(0,0)`; `24×32` calm stone Guardian/Ojizousan at `(32,0)` |
+| Prism Crystal | `0x083F3DE4` | `0x083E342C` | `104×64` | 1 | 4 `32×32` shimmering diamond frames |
+| Electrified Angry Guardian | `0x083F4B18` | `0x083E4160` | `88×64` | 1 | 2 `32×32` counterattack Guardian frames at `(0,0)` & `(0,32)` |
+| Barrier / Aura Sphere | `0x0842B6B8` | `0x0841A040` | `80×112` | 1 | `32×32` patterned sphere at `(32,0)` + expanding rings & sparkles |
+| Smoke / Explosion Cloud Rings | `0x0842D7B4` | `0x0841C13C` | `64×120` | 4 | Gray, Purple, Cyan, Pink; 4 `32×32` expanding cloud rings |
+| Jagged Yellow Lightning Bolts | `0x0842E748` | `0x0841D0D0` | `40×64` | 1 | `16×64` bolts at `x=0, 16` + `8×64` fork at `x=32` |
+| Magenta Shockwave & Plasma Orb | `0x0842EC7C` | `0x0841D604` | `96×112` | 1 | 3 `64×32` shockwave rings at `y=0, 32, 64` + `16×16` orb at `(80,64)` |
+| Elemental Hit-Splash / Recovery | `0x084301B0` | `0x0841EB38` | `64×128` | 4 | Wood Green, Elec Yellow, Aqua Blue, Fire Red palettes |
+| Target Reticle, Orbs & Quarter-Rings | `0x0843460C` | `0x08422F94` | `64×32` | 1 | 4+4 `8×8` orbs (`y=0`), `8×8` lock-on corner at `(56,8)`, 4 `16×16` quarter-rings (`y=16`) |
