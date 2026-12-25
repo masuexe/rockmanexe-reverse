@@ -372,3 +372,4 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0803FDC8	A89J	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	Advance the battle word at 0x020070F8 and return it
 0x080400A8	A89E	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x0803FDC8, verified for every initial word
 0x080291EC	A89E	fn	gBattleStageArrayInit	r0=pointers, r1=Navi, r2=slots, r3=mode	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x08028F44, automatic mode tested for every seed
+0x0802EA64	A89E	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round36-empty-grids.md	US counterpart of 0x0802E7BC, verified in 1920 decision tests per region

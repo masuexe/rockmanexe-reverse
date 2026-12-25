@@ -155,6 +155,7 @@ Target ROMs
    - [Round 33 Normal Navi vs elemental Navis](notes/round33-normal-elemental.md) — Priority, reply accuracy with four shield layouts and a win on HP lost
    - [Round 34 Roll vs elemental Navis](notes/round34-roll-elemental.md) — Recovery on misses, shielded hits and KOs, skipped accuracy and net HP loss
    - [Round 35 ProtoMan vs elemental Navis](notes/round35-blues-elemental.md) — Fourth or fifth draw for targeting, spent slots and JP/US automatic selection
+   - [Round 36 empty grids](notes/round36-empty-grids.md) — All 64 ordered pairings and the US time-up decision
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
