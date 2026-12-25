@@ -1,0 +1,41 @@
+# Battle Chip GP — Complete Battle Engine, AI Slot-In, Navi Sprites & Stage Floors
+
+- **Verified ROMs**: `A89J` (Japan, SHA-256 `6c3ac853...ef025`), `A89E` (US)
+- **Catalog parity**: All 190 Program Chips (`1..=190`) and 49 Navis (`200..=248`) share byte-identical 16-byte stat records between `A89J` (`0x082A1AE0`) and `A89E` (`0x0822740C`).
+
+## 1. Battle Engine & Subtle ROM Mechanics (`A89J`)
+
+| Address | Function / Role | Verified Behavior |
+| :--- | :--- | :--- |
+| `0x08028864` | Turn-Start Selection & AI Hook | Runs 3 selection draws per side with `(aux[0] & 0x80) == 0`; MindControl (`0x0003`) sets `aux[0] |= 0x80` to skip next turn's path selection and clears `0x80`. Calls `0x0802E978(stage, 1)` afterward. |
+| `0x080292C8` | Initiative Compare | Compares availability (`hp > 0 && sp > 0`, except Slot-6 active defense entries which have live `sp = 0`), then `effective_element` (`0x0803FA88`), then live `sp`, then `BattleRandom16() & 1` tie-break. |
+| `0x08029654` | `ExecuteBattleAction` | Full dispatch across all 84 low-12-bit chip/Navi effect codes (`0x000..0x821`), buffs (`Atk+`, `Elem+40`, `Navi+`), `SlowGauge`/`FastGauge`, `PanelGrab`/`AreaGrab`, `AirShoes`, `Undershirt`, `Wind`/`Fan`, `BadMed`, `Candle`, `Delete`, `Jealousy`, `MindControl`, `Poltergeist`, `Collect`, multi-hit (`gScaleProgramDamage` scales per-hit AP first, then multiplies by hit count), `Meteors`, `GaiaSword`, `Break`, `Pierce`, obstacles, barriers, auras, counters, and traps. |
+| `0x0802BF94` | `PanelGrab` (`0x00D5`) / `AreaGrab` (`0x00D6`) | Adds `+10` / `+20` directly to `state[+0x08 + def_side]` (clamped `0..=200`). |
+| `0x0802BEEE` | `Candle` (`0x00D9`, chips `126..=128`) | Heals Navi and clears paralysis (`aux &= ~0x20`). Does **not** trigger `BadMed` (`0x0060`); only `0x00D0` Recover triggers `BadMed`. |
+| `0x0802C118` / `0x0802C218` | `Wind` (`0x00DA`, 132) / `Fan` (`0x00DB`, 133) | Clears defender's active defense slot, adjusts attacker's sword slots (`2..5` matching `0x0803F7EC`) accuracy by `+10` / `-10`, and adjusts attacker's evasion byte by `-10` / `+10` (clamped `0..=200`). |
+| `0x0802C534` | Damage Commit & `Undershirt` / `Prism` / `Balloons` | `Undershirt` (`0x00D3`) preserves Navi at `10` HP on lethal hits without consuming the flag; `Prism` (`0x0271`) accumulates attacker's dealt damage; `Balloons` (`0x1200`/`0x2201`/`0x4201`) accumulate absorbed/non-break damage into `+0x0A` and retain it across `RestoreTurnRecords`. |
+| `0x0802D8DC` | `ResolveDefenseAndHit` | Resolves `StoneBody` (forces 10 dmg), `Invis`/`DropDown`/`PopUp`, `Barrier`/`Barrier100`/`Barrier200`, elemental & `LifeAura` (threshold pierce + elemental weakness shatter), `Break` (`0x0800..0x0821` shatters defense and pierces to Navi), `Pierce` (`0x0040..0x4040` pierces non-`StoneBody` defenses), `RockCube`/`Prism`/`Balloons`/`TimeBomb`/`Remobit`/`Anubis`. |
+| `0x0802DF9C` | `ResolveCounterOrTrap` | Handles all counter/trap codes (`0x3A0..0x43C0`). **ROM quirk**: accuracy check reads `counter_side`'s own evasion byte (`stage[+0x08 + counter_side]`), not `orig_atk_side`'s. `Sensor`/`Guardian` self-destruct (`hp = 0`) on trigger; traps consume their active slot without zeroing chip HP. |
+| `0x0802E978` | Turn-Start AI Slot-In Hook | Draws 1 RNG for R socket; if R does not trigger, draws 1 RNG for L socket (total 2 draws normally). Eligible for defensive/counter Slot-In chips; bypassed when `stage[+0x06] & 0x10 != 0` (Link / PvP mode). |
+| `0x0802EC7C` | Regular AI Slot-In Hook | Runs after action steps (skipped when `stage[+0x06] & 0x04 != 0` after separate `Field` or `stage[+0x06] & 0x10 != 0` in Link/PvP). Checks Recovery when Navi HP <= 20%, Field setters, and eligible attack sockets (skipping Hole-blocked chips on field 5). |
+| `0x0802F0BC` | Pre-Navi AI Slot-In Hook | Runs immediately before Slot 2 (Navi) resolution: draws 1 RNG for R socket (**only** matches `0x0226` `TimeBomb`), then 1 RNG for L socket (matches `0x0803FB64` defensive/barrier/aura/invis/obstacle/ball/trap chips). Explains the +2 base draws before Navi actions. |
+| `0x0803FA88` | `effective_element` | Overrides elemental table for `0x0025` (TurboMan `204` / BassGS `206` -> `1` Fire), `0x0012` (Ring `205`) & `0x2004` (ToadMan `224`) -> `4` Elec, `0x0043` -> `5` (`+3` vs Fire/Wood); otherwise `effect_word >> 12`. |
+
+## 2. All 40 Navi OBJ Sprite Tables (`200..=248`)
+
+All 49 playable Navis map to 40 sprite slots via `slot = min(navi_id - 200, 39)` (`240..=248` share slot `39` with NormalNavi `239`).
+
+| Table | `A89J` | `A89E` | Layout |
+| :--- | :--- | :--- | :--- |
+| Animation Scripts (`40 × u32`) | `0x08440644` | `0x0842EFCC` | Absolute ROM pointers to `23 × u32` per-Navi script pointer tables. Each script is `(token: u8, duration: u8)` pairs terminated by `(0, 0xFF)` or `(_, 0xFE)`. ProtoMan (`203`, slot 3) script 6 holds `(19, 0)` as an unused zero-duration sentinel. |
+| Pose Tokens (`40 × u32`) | `0x08443644` | `0x08431BFC` | Absolute ROM pointers to `token_count × 8B` entries (`parts_ptr: u32`, `part_count: u8`, `record_idx: u8`, `u16`). Exact `token_count = (first_parts_ptr - tokens_base) / 8` (up to 44 tokens; max `part_count = 21` on KnightMan `220`). |
+| Tile/Palette Records (`40 × u32`) | `0x08457644` | `0x08444B70` | **Slot-relative** `u32` offsets (`records_tbl + slot * 4 + rel`) to arrays of 20-byte `0x21` OBJ graphics+palette descriptors. |
+
+## 3. All 7 Battle Stage Floor Strips (`field = 0..=6`)
+
+Fields `0..=6` (Normal, Lava, Ice, Grass, Aluminum, Hole, Poison) each supply a `240 × 32` px (30×4 tiles, 4bpp, palette index 0 transparent) floor strip:
+
+| Table | `A89J` | `A89E` | Layout |
+| :--- | :--- | :--- | :--- |
+| Floor Graphics Descriptors (`7 × 20B`) | `0x0832BB80` | `0x08329430` | `[tile_rel_to_desc, tile_bytes (0x300 or 0x4C0), 0x00200100, pal_rel_to_desc_plus_12, 0x20]`. 16 RGB555 colors. |
+| Floor Tilemaps (`7 × u32`) | `0x08333B80` | `0x0832AFDC` | Slot-relative `u32` offsets to `u16[4] = (1, 1, 30, 4)` header followed by `120 × u16` GBA tilemap entries (10-bit tile index, bit 10 hflip, bit 11 vflip). |
