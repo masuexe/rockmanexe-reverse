@@ -159,6 +159,7 @@ Target ROMs
    - [Round 37 socket-only mirrors](notes/round37-sockets.md) — Manual and automatic R/L entries, simultaneous attacks and JP/US cutoffs
    - [Round 38 manual Slot-In windows](notes/round38-slot-windows.md) — Post-selection, post-inserted-attack and post-short windows plus JP/US registration parity
    - [Round 39 all-Navi neutral sockets](notes/round39-all-navi-sockets.md) — Neutral R/L Slot-In across all 64 pairings, Barrier/sword interaction and RestoreTurnRecords socket cleanup timing
+   - [Round 40 elemental single-hit programs](notes/round40-elemental-programs.md) — Additive same-element and weakness scaling across all 23 elemental IDs in ordinary slots and R/L sockets
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
