@@ -282,6 +282,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0805C95C	A89E	table	BattleDialogPalettes	4 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleDialogPalettes at JP 0x0805C664
 0x08064154	A89E	table	ChipIconMap	249 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Four u16 tile indices per chip ID
 0x080649BC	A89E	data	ChipIconTiles	4bpp	verified	docs/exegp/notes/regional-graphics.md	Icon tile sheet with five 16-color palettes immediately before the sheet
+0x0806AFC4	A89J	table	BattleProgramDeckPalettes	5 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Metallic PROGRAM DECK mini-board palettes (orange +0x00, blue +0x20, pink +0x40, green +0x60, silver +0x80)
+0x0806B2BC	A89E	table	BattleProgramDeckPalettes	5 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleProgramDeckPalettes at JP 0x0806AFC4
 0x080F1D38	A89E	data	gTaskStateTrailingWord2	none	verified	docs/exegp/regions.md	US copy of gTaskStateTrailingWord2 at JP 0x0814DBA4
 0x080F56B4	A89E	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08150EBC
 0x08105D70	A89E	table	gTileIndexMap	13 x 12 bytes	verified	docs/exegp/regions.md	US copy of gTileIndexMap at JP 0x0815F5F8
@@ -351,6 +353,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082AC6D0	A89J	table	gSceneSubState18	13 x word	verified	docs/exegp/notes/scene.md	State 18 sub-table: 13 routines and no records
 0x082AD098	A89J	table	gBattleNestedTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nested dispatch under state 12 entry 7, indexed by record +0x04
 0x082ADDA4	A89J	table	gSceneSubState6	6 x word	verified	docs/exegp/notes/scene.md	State 6 sub-table: 3 routines then 3 records
+0x0830D0C0	ALL	table	BattleProgramDeckTiles	48 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	48 4bpp tiles (0x13D..=0x16C) for the dual 14x10 battle PROGRAM DECK mini-boards (y=72..152, identical in A89J and A89E)
 0x0830D800	ALL	table	BattleTopHudTiles	96 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Battle top HUD tiles (TURN plate+digits, HP box+White/Blue/Red digits, PROGRAM label+12 pip states), identical in A89J/A89E
 0x0830E420	ALL	data	BattleChipHpBarTiles	-	verified	-	7 contiguous 4bpp tiles ([ cap, 0..4 green HP ticks, ] cap) with BG_PAL[11] rendered at cols 22..30 row 18 beneath 64x56 chip card
 0x0831CF40	A89E	table	BattleGaugeBarTiles	52 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleGaugeBarTiles (bar at 0x31CF40, digits/arrows/fill tail at 0x31D180)
@@ -379,12 +382,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08416844	A89E	data	SatellitePaletteBlock	12-byte header + palette	verified	docs/exegp/notes/regional-graphics.md	Satellite OBJ palette at block +12
 0x0841FED0	A89E	table	BattleRibbonBanners	11 x 20B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleRibbonBanners at JP 0x08431548
 0x084235A4	A89E	data	BattleGuardBadgeTiles	-	verified	-	US A89E counterpart of BattleGuardBadgeTiles (byte-identical 4bpp tiles)
+0x084245E8	A89E	table	BattleOperatorCutIns	7 x 0x1834B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleOperatorCutIns at JP 0x08435C60 (-0x11678)
 0x0842F06C	A89E	table	Navi200ScriptPointers	23 x ptr	verified	docs/exegp/notes/regional-graphics.md	Navi 200 token and duration streams
 0x08431548	A89J	table	BattleRibbonBanners	11 x 20B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	11 GBA battle ribbon banners (BATTLE START!, NETNAVI CHANGE, NETNAVI LOGOUT, TURN START!, HIT DAMAGE JUDGE, FINAL TURN, TIME UP, WIN, LOSE, DRAW, SLOT-IN) with 0x21 OBJ descriptors and palettes
 0x08431AF0	A89E	table	Navi239ScriptPointers	23 x ptr	verified	docs/exegp/notes/regional-graphics.md	Navi 239 token and duration streams
 0x08431C9C	A89E	table	Navi200Tokens	37 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 200 OBJ parts pointer, count and graphics index
 0x08433C44	A89J	table	gTextListBand0Nine	9 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 9 groups
 0x08434C1C	A89J	data	BattleGuardBadgeTiles	-	verified	-	2D OBJ 4bpp tiles (stride 6) for active defense GUARD badge frame + GUARD text with OBJ_PAL[11]; 16x16 chip icon sits inside at (+3,+3)
+0x08435C60	A89J	table	BattleOperatorCutIns	7 x 0x1834B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	7 contiguous 64x160 full-height Operator Slot-In Cut-In OBJ descriptors+tiles+palettes (Lan, Mayl, Dex, Chaud, Kai, Mary, Bass), stride 0x1834
 0x08440644	A89J	table	gTextListBand0Pair1	2 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 2 groups
 0x084443C0	A89E	table	Navi239Tokens	30 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 239 OBJ parts pointer, count and graphics index
 0x08444B70	A89E	table	gTextGroup2Table	none	verified	docs/exegp/regions.md	US copy of gTextGroup2Table at JP 0x08457644
