@@ -194,6 +194,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802D4BC	A89J	func	gBattleStageState4Sub4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 4: tests bit 0x08 of the byte at +6
 0x0802E7BC	A89J	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round23-decision.md	After turn ten compare destroyed chips, then missing Navi HP, then the low bit of one extra draw
 0x0802EA64	A89E	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round36-empty-grids.md	US counterpart of 0x0802E7BC, verified in 1920 decision tests per region
+0x0802EC7C	A89J	fn	BattleAiSlotInCheck	r0=battle_state,r1=side	verified	docs/exegp/notes/round42-fields.md	Evaluates AI R/L Slot-In eligibility, checking recovery HP<=20%, field setter dest!=field, hole suppression via 0x0803FC2C, and 60/70 gauge thresholds
 0x0802F2A8	A89J	func	gCheckAttackMiss	u8 accuracy, defense, source, stage -> 0 hit / 1 miss	verified	docs/exegp/notes/round9-action-effects.md	Skips the accuracy draw at a limit of 100 or higher, otherwise compares a roll from 1 through 99
 0x0802F684	A89J	func	gApplyFieldPhase	battle state in r0	verified	docs/exegp/ROUND12-ACCEPTANCE.md	Applies grass, lava or poison after the selected records and Navi attempts on the tested route
 0x0802FAC0	A89J	func	gBattleStageStep	r0	verified	docs/exegp/notes/battle-stage.md	Called by battle stage state 0; reads byte +3 as a sub state (0,1) and steps it
@@ -231,6 +232,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0803AB84	A89J	func	gSceneState18	none	verified	docs/exegp/notes/scene.md	Scene state 18 routine: dispatches on +0x01 through 0x082AC6D0
 0x0803B4F6	A89J	func	gSubtractCaller4	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
 0x0803F6B8	A89J	func	gProgramBlockedOnHoles	u16 effect -> bool	verified	docs/exegp/notes/round11-fields.md	Checks the effect word in the field-5 program branch before accuracy
+0x0803F73C	A89J	fn	IsHoleGroundWaveEffect	r0=effect	verified	docs/exegp/notes/round42-fields.md	Returns 1 for ground-wave effects {0x0011, 0x0040, 0x1040, 0x13A0} always blocked by Hole even when float_flag==1
+0x0803FC2C	A89J	fn	AiSlotInFieldGate	r0=effect,r1=field,r2=float_flag	verified	docs/exegp/notes/round42-fields.md	Returns 0=normal, 1=suppress AI Slot-In (e.g. gProgramBlockedOnHoles on field 5 without float_flag), 2=allow with 50% gate
 0x0803FDC8	A89J	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	Advance the battle word at 0x020070F8 and return it
 0x080400A8	A89E	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x0803FDC8, verified for every initial word
 0x080427E4	A89J	func	gBattleState12Entry7	none	verified	docs/exegp/notes/battle-loop.md	Scene state 12 entry 7: dispatches through 0x082AD098 on the record byte
