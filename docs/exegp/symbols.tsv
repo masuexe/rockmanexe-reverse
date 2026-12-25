@@ -3,12 +3,40 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02002F50	A89J	ram	gButtonMask	u16	verified	docs/exegp/notes/state4.md	The pressed-button mask: idle 0xFC00, plus the bit of each button held (Start is bit 3)
 0x020030A0	A89J	ram	gTextRenderState	4 bytes an index	verified	docs/exegp/notes/text.md	The render state: the glyph pointer and the code word for each index
 0x020031E4	A89J	ram	gVramBankSelect	u16	verified	docs/exegp/rom-map.md	Its low two bits select one of four VRAM banks at 0x06007800
+0x02003230	A89J	ram	gTaskBlock2	-	verified	docs/exegp/notes/tasks.md	One of the task blocks cleared by the task init (also +0x0E gets 0xFF)
 0x02003250	A89J	ram	gFrameState	offset table at +0x414	verified	docs/exegp/rom-map.md	The frame state record; +0x414 holds the u16 offset list 0x081C7B9C
 0x02003670	A89J	ram	gBattleObjectState	+0x11AE a flag byte	verified	docs/exegp/notes/objects.md	The battle object state record; 0x0800C264 tests bit 0x04 of +0x11AE
+0x02004828	A89J	ram	gRandomHalfword	halfword	verified	docs/exegp/extract-map.md	The signed halfword that RandomHalfword 0x08005294 reads
+0x02004830	A89J	ram	gBattleSubState	+0x265 spawn guard	verified	docs/exegp/notes/battle-loop.md	The battle subsystem state block; +0x265 stops object spawning
+0x02004CE0	A89J	ram	gBattleSettings	+0x28 +0x2A +0x2C	verified	docs/exegp/notes/battle-loop.md	The battle settings record written when the battle opens
 0x02004E40	A89J	ram	gSceneFlags	+0x04 the gate byte	verified	docs/exegp/notes/gate.md	Its byte +4 is tested for a zero low nibble by two routines; a polling drive read it as 0x00 (open)
+0x02004E44	A89J	ram	gGateByte	byte	verified	docs/exegp/notes/gate.md	The low-nibble gate byte; its writer is unidentified
+0x02004E48	A89J	ram	gState6SignedByte	byte	verified	docs/exegp/notes/state6.md	The signed byte the state 6 switch 2 branches on
+0x02004F40	A89J	ram	gNextAnchorAfterSettings	-	verified	docs/exegp/notes/battle-loop.md	The next known anchor after the settings array
 0x02004F80	A89J	ram	gFadeState	u8 x3	verified	docs/exegp/notes/savefile.md	+0 = (level<<7)|0x40, +1 = busy flag waited on for zero, +2 = 1 or 2; written by 0x08004E18 and 0x0800D150
+0x02005130	A89J	ram	gSceneBlock02005130	+0x14 state byte +0xC +0xE	verified	docs/exegp/notes/battle-loop.md	44 literals; +0x14 a state byte (6, 12, 13 skip a copy); +0xC and +0xE halfwords
+0x02005168	A89J	ram	gSceneBlock02005168	+0x14	verified	docs/exegp/notes/battle-loop.md	47 literals; receives the copy from 0x02005130 +0xC and +0xE
+0x0200517C	A89J	ram	gBattleResultRecord	bytes	verified	docs/exegp/notes/battle-loop.md	31 literals; the settle result record the settle phase reads
+0x020070A4	A89J	ram	gDeckArrayPointer	ptr	verified	docs/exegp/notes/program-deck.md	Pointer to the deck array; plus 0x1B0 reaches the selected deck
+0x020070CC	A89J	ram	gSlotList	bytes	verified	docs/exegp/notes/program-deck.md	The slot byte list that deck lookup kind 4 reads, bounded at index 9
 0x020070F0	A89J	ram	gSceneState	state at +0x00	verified	docs/exegp/notes/tasks.md	The scene record: +0x00 state, +0x10..+0x13 the four counters
+0x0200746C	A89J	ram	gBattleDeckRecord	deck record	verified	docs/exegp/notes/battle-structures.md	The selected deck record ([0x020070A4]): +0x0E 160, +0x10 80, 11 filled entries
 0x0200B7A8	A89J	ram	gState6Step	u8	verified	docs/exegp/notes/transitions.md	The step counter state 6 sub 1 advances from 0; it reached 2 in the drive
+0x0200B7A9	A89J	ram	gState6SwitchByte	byte	verified	docs/exegp/notes/state6.md	The byte the 7 entry switch at 0x08046810 reads
+0x0200B7B2	A89J	ram	gState6Word	halfword	verified	docs/exegp/notes/state6.md	The halfword checked by 0x08046AC0 in state 6 step 1
+0x0200B810	A89J	ram	gBattleStageRecord	+0 state +4 +6 +7 +0xA	verified	docs/exegp/notes/battle-stage.md	The battle stage record the phase dispatcher and battle update take; 12 literals
+0x0200B814	A89J	ram	gBattleVerdict	u8	verified	docs/exegp/notes/round23-decision.md	Time-up verdict with winner in the high nibble and deciding criterion in the low nibble
+0x0200B82C	A89J	ram	gBattleTurnCounter	u16	verified	docs/exegp/notes/turn-resolution.md	The turn counter: battle stage 0x0200B810 +0x1C; 1 at the battle start, 2 at press 122, 3 at press 282
+0x0200B82D	A89J	ram	gBattleField	u8	verified	docs/exegp/notes/round11-fields.md	Current field 0 through 6, writable by programs 184 through 190
+0x0200B832	A89J	ram	gBattleHpLeft	u16	verified	docs/exegp/notes/battle-structures.md	The left (player) HP: battle stage 0x0200B810 +0x22; 500 (0x01F4) at the battle start
+0x0200B8C2	A89J	ram	gBattleHpRight	u16	verified	docs/exegp/notes/battle-structures.md	The right (opponent) HP: battle stage 0x0200B810 +0xB2; 500 (0x01F4) at the battle start
+0x0200B99C	A89J	ram	gPlayerSlotInSavedGauge	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Player L/R press saves the gauge here before clearing 0x0200B99A. The saved gauge determines the insertion cutoff.
+0x0200B99D	A89J	ram	gOpponentSlotInSavedGauge	u8	verified	docs/exegp/notes/round37-sockets.md	Stage +0x18D, consumed and cleared by the opponent Slot-In decision
+0x0200B9A4	A89J	ram	gPlayerSlotInRequest	u8	verified	docs/exegp/notes/round16-player-slot-in.md	At manual registration 0x10 selects R and 0x01 selects L. Changes again on entry.
+0x0200B9A8	A89J	ram	gOpponentSlotInRequest	u8	verified	docs/exegp/notes/round37-sockets.md	Opponent L in low nibble, R in high nibble, 2 requests the decision
+0x0200B9AC	A89J	ram	gPlayerSlotInButton	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Latched player slot choice in the first action window. R writes 0x10, L writes 0x01. Both pressed select L.
+0x0200B9C2	A89J	ram	gEffectDispatchByte	u8	verified	docs/exegp/notes/effect-dispatch.md	The chip effect dispatch byte 0x0200B810+0x1B2: 0xFF at the battle start, 0xFE otherwise; the dispatcher is not reached
+0x0200BD20	A89J	ram	gCoreBattleRecord	+0x7E state +0xA1 result	verified	docs/exegp/notes/battle-loop.md	The core battle record: +0x7E is a nine-state machine, +0xA1 is the settle result
 0x03000400	A89J	ram	gIwramState	callbacks at +0x165 and +0x1AE	verified	docs/exegp/rom-map.md	The IWRAM state block the entry writes the two frame callbacks into
 0x03000FA0	A89J	ram	gTaskStacks	0xA00 bytes a task	verified	docs/exegp/notes/tasks.md	The first task stack; task n starts at 0x03000FA0 + n*0xA00
 0x030023C8	A89J	ram	gTaskTable	24 bytes a task	verified	docs/exegp/notes/tasks.md	The task control blocks: +0x00 state, +0x02 priority, +0x04 entry, +0x08 stack
@@ -19,6 +47,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800033C	A89J	fn	ThumbEntry	(void)	verified	docs/exegp/rom-map.md	Runs 15 subsystem initialisers, clears 0x800 bytes at 0x02000000 and calls 0x0800453C
 0x08000410	A89J	table	gSceneTable	2 x ptr	verified	docs/exegp/notes/tasks.md	The words 0x08000419 and 0x080004FD: the scene tick and its companion
 0x08000418	A89J	fn	SceneTick	(void)	verified	docs/exegp/notes/tasks.md	The scene tick, registered as task 1; guarded by the one-shot byte at 0x03000400 + 0x165
+0x08000419	A89J	func	gSceneTickThumb	none	verified	docs/exegp/notes/tasks.md	The scene tick 0x08000418 with its Thumb bit (a word in 0x08000410)
+0x080004FD	A89J	func	gSceneTickCompanion	none	verified	docs/exegp/notes/tasks.md	The companion word after 0x08000419 in 0x08000410
 0x08000624	A89J	fn	VBlankCallback	(void)	verified	docs/exegp/rom-map.md	Calls 0x08002F34 and returns through r0
 0x08000630	A89J	fn	HBlankCallback	(void)	verified	docs/exegp/rom-map.md	Calls 0x08002F40 and returns through r0
 0x0800063C	A89J	fn	InitInterrupts	(void)	verified	docs/exegp/rom-map.md	Writes 0x45B7 to the interrupt enable register 0x04000204
@@ -26,7 +56,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08000E04	A89J	fn	TaskStart	r0=block, r1=priority	verified	docs/exegp/notes/tasks.md	Stores the priority at +0x02 and 4 at +0x00, then hands +0x04 and +0x08 to the context switch
 0x08000E64	A89J	fn	TaskArm	r0=task	verified	docs/exegp/notes/tasks.md	Stores 1 at the control block +0x00 when it is not already 1
 0x08000E80	A89J	fn	TaskHandOff	r0=entry	verified	docs/exegp/notes/tasks.md	The tick hands the scene entry 0x080264A5 to this routine
+0x08001BE4	A89J	func	gLinkTransferStart	none	verified	docs/exegp/notes/link-battle.md	Starts a transfer: writes SIOCNT 0x04000128 bit 7 and 0x0400012A
+0x08001C04	A89J	func	gLinkBusyPoll	none	verified	docs/exegp/notes/link-battle.md	Reads SIOCNT and tests bit 6 with the mask 0x40
 0x08002910	A89J	fn	RandomMix	r2=multiplier, r3=state	verified	docs/exegp/rom-map.md	Mixes four state words: AND with the input, multiply, shift right by 5, OR
+0x080029F8	A89J	func	gTaskInitialiser	none	verified	docs/exegp/notes/tasks.md	An initialiser in the task system
 0x08002B20	A89J	fn	TextRenderer	r8=index	verified	docs/exegp/notes/text.md	Resolves the glyph and the code list for an index and stores both at 0x020030A0 + index*4
 0x08002F34	A89J	fn	VBlankBody	(void)	verified	docs/exegp/rom-map.md	The VBlank work 0x08000624 calls
 0x08002F40	A89J	fn	HBlankBody	(void)	verified	docs/exegp/rom-map.md	The HBlank work 0x08000630 calls
@@ -34,45 +67,236 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800453C	A89J	fn	FrameInit	r0=scene	verified	docs/exegp/rom-map.md	Stores the scene at 0x02003250 and 0x081C7B9C at +0x414
 0x08004560	A89J	fn	FrameSceneSetup	(void)	verified	docs/exegp/rom-map.md	Copies 0x200 bytes from 0x08055844 to 0x06007800+bank*0x1000 and 8 bytes to 0x03002420
 0x080045A0	A89J	fn	FrameTimerList	(void)	verified	docs/exegp/rom-map.md	Builds an 80-entry list at 0x02003250+0x410 from countdown 0x37E, stepping down by 2
+0x08004DF0	A89J	func	gFadeLevelSet	none	verified	docs/exegp/notes/battle-loop.md	Called with the fade byte +2 in the battle setup
 0x08004E00	A89J	fn	FadeStateEquals	r0=n -> bool	verified	docs/exegp/notes/savefile.md	Returns 1 when the byte at 0x02004F80 + 1 equals r0
 0x08004E18	A89J	fn	FadeSetup	r0=n	verified	docs/exegp/notes/savefile.md	Writes 0x02004F80 + 0 as (n<<7)|0x40 and +2 as 1 or 2
+0x08004E38	A89J	func	gFadeClear	none	verified	docs/exegp/notes/battle-loop.md	The fade clear call; the fade state is 0x02004F80
+0x08004F0C	A89J	func	gBattleSetupSub1Call	none	verified	docs/exegp/notes/battle-loop.md	Called by sub-sub 1 of the battle setup
 0x08005294	A89J	fn	RandomHalfword	(void)->u16	verified	docs/exegp/extract-map.md	Reads the signed halfword at 0x02004828, multiplies by 0xB, adds the result of the signed divide 0x0804DA10 and returns the absolute value
+0x080052C8	A89J	data	gRandomStateLiteral	none	verified	docs/exegp/rom-map.md	The only dword literal of 0x02004828 (outside the battle code)
+0x080068E4	A89J	func	gSpawnObject	r0	verified	docs/exegp/notes/battle-loop.md	Spawns an object with five arguments; guarded by 0x02004830 + 0x265
+0x08006968	A89J	func	gSpawnObjectInner	r0	verified	docs/exegp/notes/battle-loop.md	Fills a spawn template and calls 0x08008434
+0x08007E9C	A89J	func	gBattleSetupCall3	none	verified	docs/exegp/notes/battle-loop.md	Called with 0 in the battle setup
+0x08009160	A89J	func	gBattleSettingsTick	r0	verified	docs/exegp/notes/battle-loop.md	Reads one 0x34-byte settings record by index and dispatches through 0x081CB428
+0x080091B1	A89J	func	gBattleSettingsMove	word	verified	docs/exegp/notes/battle-loop.md	Handler 0: moves the position at +0x20 and +0x24 toward +0x28 and +0x2A
+0x08009271	A89J	func	gSettingsHandler12	none	verified	docs/exegp/notes/battle-loop.md	Settings handler 1 and 2: writes record +0x1A from 0x081CB438 or 0x081CB43A
+0x0800932D	A89J	func	gSettingsHandler3	none	verified	docs/exegp/notes/battle-loop.md	Settings handler 3: the same flow as handler 0
+0x08009434	A89J	func	gEaseStep	word	verified	docs/exegp/notes/battle-loop.md	Easing step used by the settings handlers with rate 0x1000
 0x0800AF20	A89J	fn	SceneSetupA	r0=1, r1=0x85, r2=1	verified	docs/exegp/notes/gate.md	State 6 step 0 calls it; it tests the low nibble of 0x02004E44 at 0x0800AF3A
+0x0800B08C	A89J	func	gGateCheck2	none	verified	docs/exegp/notes/state6.md	State 6 step 3: reads the gate byte at 0x02004E40 + 4
+0x0800B0B0	A89J	func	gState6GateCheck	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 1: gate & 0x8F == 0x80
 0x0800B0E0	A89J	fn	State6Gate	(void)->bool	verified	docs/exegp/notes/transitions.md	Returns 1 only when the low nibble of 0x02004E44 is zero; state 6 step 2 waits on it
+0x0800B2B4	A89E	func	gGateCheck2	none	verified	docs/exegp/regions.md	US copy of gGateCheck2 at JP 0x0800B08C (same first 80 bytes, shift 0x228)
+0x0800B2D8	A89E	func	gState6GateCheck	none	verified	docs/exegp/regions.md	US copy of gState6GateCheck at JP 0x0800B0B0 (same first 80 bytes, shift 0x228)
+0x0800B308	A89E	fn	State6Gate	(void)->bool	verified	docs/exegp/regions.md	US copy of State6Gate at JP 0x0800B0E0 (same first 60 bytes, shift 0x228)
+0x0800BC90	A89J	func	gScreenSetup	none	verified	docs/exegp/notes/battle-loop.md	Called with (0x40, 0x80) in the battle setup
+0x0800BEE0	A89E	func	gScreenSetup	none	verified	docs/exegp/regions.md	US copy of gScreenSetup at JP 0x0800BC90 (same first 64 bytes)
 0x0800C000	A89J	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/notes/objects.md	Returns the kind unchanged at or below 0x3B, else the signed byte at 0x081CC438 + kind
 0x0800C230	A89J	data	gBattleObjectTables	2 x ptr	verified	docs/exegp/notes/objects.md	Names the vtable 0x081CC47C and the kind table 0x081CC438
+0x0800C250	A89E	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/regions.md	US copy of RemapObjectKind at JP 0x0800C000 (same first 20 bytes)
 0x0800C264	A89J	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/notes/objects.md	Tests bit 0x04 of the byte at 0x02003670 + 0x11AE
+0x0800C4B4	A89E	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/regions.md	US copy of BattleObjectFlagTest at JP 0x0800C264 (same first 32 bytes)
 0x0800C714	A89J	fn	InitBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Load the map and initialize the sequence for the ID at +0x14
 0x0800C7C0	A89J	fn	StepBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Subtract half-pixel steps and advance the sequence on a zero countdown
 0x0800C848	A89J	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/notes/battle-backgrounds.md	Write scanline offsets and apply pending graphics frame
 0x0800C920	A89J	fn	UploadBattleBgFrame	r0=obj, r1=frame	verified	docs/exegp/notes/battle-backgrounds.md	Select the 20-byte frame record from the BG2 bank
+0x0800C964	A89E	fn	InitBattleBackground	r0=obj	verified	docs/exegp/regions.md	US copy of InitBattleBackground at JP 0x0800C714 (same first 32 bytes)
+0x0800CA10	A89E	fn	StepBattleBackground	r0=obj	verified	docs/exegp/regions.md	US copy of StepBattleBackground at JP 0x0800C7C0 (same first 32 bytes)
+0x0800CA98	A89E	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/regions.md	US copy of WriteBattleBgOffsets at JP 0x0800C848 (same first 32 bytes)
+0x0800CB70	A89E	fn	UploadBattleBgFrame	r0=obj, r1=frame	verified	docs/exegp/regions.md	US copy of UploadBattleBgFrame at JP 0x0800C920 (same first 32 bytes)
+0x0800D150	A89J	func	gSaveStructWrite	none	verified	docs/exegp/notes/savefile.md	Writes the save struct from a level and a count (neither writes +1)
+0x0800D1D0	A89J	func	gFadeClearLoop	none	verified	docs/exegp/notes/savefile.md	Loads 0x02004F80 and clears byte +1 in a loop
+0x0800D3A0	A89E	func	gSaveStructWrite	none	verified	docs/exegp/regions.md	US copy of gSaveStructWrite at JP 0x0800D150 (same first 64 bytes)
+0x0800D420	A89E	func	gFadeClearLoop	none	verified	docs/exegp/regions.md	US copy of gFadeClearLoop at JP 0x0800D1D0 (same first 64 bytes)
 0x0800D490	A89J	fn	DrawTextId	r0=record, r1=id16, r2=byte	verified	docs/exegp/notes/dispatch.md	Masks the id to 16 bits and the byte to 8, then calls the text formatter; the single call site the trace caught
 0x0800D5B0	A89J	fn	FormatText	r0=record, r1=byte, r2=id16	verified	docs/exegp/notes/dispatch.md	Formats a text id: the high byte is the group and the low byte the index, verified by an mGBA trace
 0x0800D5F0	A89J	fn	DrawText	r4=group, r2=index	verified	docs/exegp/notes/text-tables.md	Two-index text reader: scales each index by 4 and calls 0x08004238 with the string pointer
+0x0800D6E0	A89E	fn	DrawTextId	r0=record, r1=id16, r2=byte	verified	docs/exegp/regions.md	US copy of DrawTextId at JP 0x0800D490 (same first 32 bytes)
+0x0800D800	A89E	fn	FormatText	r0=record, r1=byte, r2=id16	verified	docs/exegp/regions.md	US copy of FormatText at JP 0x0800D5B0 (same first 32 bytes)
+0x0800D840	A89E	fn	DrawText	r4=group, r2=index	verified	docs/exegp/regions.md	US copy of DrawText at JP 0x0800D5F0 (same first 12 bytes)
+0x0800E7FC	A89J	func	gBattlePhaseHelper	none	verified	docs/exegp/notes/battle-loop.md	The setup phase calls it: reads 0x02005130 + 0x14 and copies +0xC and +0xE
 0x08011A40	A89J	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081D3CC0 + index*0x20, or 0 when the index is out of range
 0x08011A5C	A89J	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081CD2A8 + index*4, or 0 when the index is 0
 0x08011A74	A89J	fn	GetTopTwoBitsPointer	r0=16-bit value -> word	verified	docs/exegp/notes/objects.md	Keeps the top two bits of r0 and loads the word at 0x08265280 + that: one of four pointers
+0x08011C90	A89E	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord20 at JP 0x08011A40 (same first 16 bytes)
+0x08011CAC	A89E	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord4 at JP 0x08011A5C (same first 16 bytes)
+0x08011CC4	A89E	fn	GetTopTwoBitsPointer	r0=16-bit value -> word	verified	docs/exegp/regions.md	US copy of GetTopTwoBitsPointer at JP 0x08011A74 (same first 12 bytes)
 0x0801B6B0	A89J	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/notes/dispatch.md	Calls 0x0804D9D8 with the handler, then calls 0x0801B6CC
 0x0801B6CC	A89J	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/notes/dispatch.md	Reads the record byte +0x10, indexes 0x082A0EB4 and calls 0x0804D9D8; no bounds check
+0x0801B900	A89E	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/regions.md	US copy of ObjectDispatchOuter at JP 0x0801B6B0 (same first 4 bytes)
+0x0801B91C	A89E	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/regions.md	US copy of ObjectDispatchInner at JP 0x0801B6CC (same first 18 bytes)
 0x0801D700	A89J	fn	AssetTableReader	r4=record	verified	docs/exegp/extract-map.md	Reads the table first halfword, scales 0x020031E4, and fills the record +0x12, +0x13 and +0x60
+0x08023F5C	A89J	func	gChipFieldLookupB	r0	verified	docs/exegp/notes/chip-records.md	Sibling typed accessor: kind 3 reads chip record byte +1; 46 call sites
+0x0802400C	A89J	func	gDeckFieldLookup	r0	verified	docs/exegp/notes/program-deck.md	Typed field accessor: the key top nibble selects kind 1 to 4 and the low 12 bits the index
+0x08024198	A89J	func	gChipNameIndexLookup	r0	verified	docs/exegp/notes/chip-records.md	Kind 3 reads the +0x10 halfword and indexes the name pointer array 0x082A6094
+0x08024214	A89J	func	gChipFieldLookupD	r0	verified	docs/exegp/notes/chip-records.md	Kind 3 reads chip record byte +0xF
+0x080242C0	A89J	func	gChipDataGetter00	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x00 getter (u16)
+0x080242DC	A89J	func	gChipDataGetter04	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x04 getter (u16)
+0x080242F8	A89J	func	gChipDataGetter02	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x02 getter (u16)
+0x08024314	A89J	func	gChipDataGetter08a	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x08 getter (u16)
+0x08024330	A89J	func	gChipDataGetter0A	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0A getter (u8)
+0x0802434C	A89J	func	gChipDataGetter08b	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x08 getter (u16)
+0x08024368	A89J	func	gChipDataGetter0C	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0C getter (u8)
+0x08024384	A89J	func	gChipDataGetter0D	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0D getter (u8)
+0x080243D4	A89J	func	gChipEffectIdGetter	r0	verified	docs/exegp/notes/chip-effect-table.md	Getter for the chip data +0x0E field; five call sites scale the value by 20
+0x080243F0	A89J	func	gChipDataGetter0F	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0F getter (u8)
+0x08025358	A89J	func	gDeckClear	none	verified	docs/exegp/notes/program-deck.md	Clear one deck record: slots 0xFF, +0x0E 0, +0x10 20, +0x01 0
+0x0802539C	A89J	func	gDeckSlotSet	none	verified	docs/exegp/notes/program-deck.md	Write one slot byte by slot index 0 to 11
+0x080253B8	A89J	func	gDeckSlotGet	r0	verified	docs/exegp/notes/program-deck.md	Read one slot byte by slot index 0 to 11
+0x080253E0	A89J	func	gDeckFreeSlot	r0	verified	docs/exegp/notes/program-deck.md	Find a free slot: scan 1 to 9, then 10 and 11, else 0
+0x08025480	A89J	func	gDeckSetNavi	none	verified	docs/exegp/notes/program-deck.md	Writes a navi chip id (200 to 248) to +0x01 and a byte to +0x00
+0x08025494	A89J	func	gDeckSlotChip	r0	verified	docs/exegp/notes/program-deck.md	Chip id in a slot through the 30-entry table, 0 when empty
+0x080254B8	A89J	func	gDeckSumField6	r0	verified	docs/exegp/notes/program-deck.md	Sum of chip data field +6 over slots 1 to 9
+0x080254F4	A89J	func	gDeckCapacity	r0	verified	docs/exegp/notes/program-deck.md	+0x0E plus chip data field +6 of the chip in slot 0
+0x08025560	A89J	func	gDeckSetLimit	none	verified	docs/exegp/notes/program-deck.md	Set +0x10 to v unless slot 10 or 11 has a bigger field +6
+0x080255A0	A89J	func	gDeckGuard	r0	verified	docs/exegp/notes/program-deck.md	Return 1 when sum(1..9) + b - a is above 0x080254F4
+0x0802576C	A89J	func	gDeckByte1Getter	r0	verified	docs/exegp/notes/chip-records.md	ldrb r0,[r0,#1]; bx lr - the tail of the sibling accessor kind 1
+0x08025E04	A89J	func	gDeckArrayInit	none	verified	docs/exegp/notes/program-deck.md	Initialise the three 0x90-byte deck records and the deck index
+0x08025E6C	A89J	func	gDeckSelect	none	verified	docs/exegp/notes/program-deck.md	Set the selected deck index at base + 0x1B0, clamped to 2
+0x08026454	A89J	func	gChipDataGetter06	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x06 getter (u16); 18 call sites
+0x08026464	A89J	func	gChipDataNaviBound	r0=chip id	verified	docs/exegp/notes/chip-data.md	Returns 1 when the chip id is over 199
+0x08026474	A89J	func	gChipDataGetter0B	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0B getter (u8); 6 call sites
 0x080264A4	A89J	fn	SceneEntry	r0=scene	verified	docs/exegp/notes/tasks.md	A 20-state machine on the record at 0x020070F0, dispatched through the table 0x082A7E94
+0x080264A5	A89J	data	gSceneEntryWord	none	verified	docs/exegp/notes/tasks.md	The word handed to 0x08000E80 at the end of the scene tick
+0x08026524	A89J	func	gSceneState1	none	verified	docs/exegp/notes/scene.md	Scene state 1 routine: not read
+0x0802655C	A89J	func	gSceneState0	none	verified	docs/exegp/notes/scene.md	Scene state 0 routine: calls 0x080267AC, clears the record's four counters at +0x10..+0x13, then calls 0x08026518 with 1
+0x080267E8	A89J	func	gSceneState2	none	verified	docs/exegp/notes/scene.md	Scene state 2 routine: branches on +0x01 and calls 0x08004E38
+0x08026864	A89J	func	gSceneState3	none	verified	docs/exegp/notes/scene.md	Scene state 3 routine: not read
 0x080268C4	A89J	table	gState3Sub1Jump	6 x addr	verified	docs/exegp/notes/drive-log.md	State 3 substate 1 jump table on +0x02; six even addresses used with mov pc,r0 so no Thumb bit
+0x08026944	A89J	func	gSavefileListEntry	none	verified	docs/exegp/notes/savefile.md	One of the six entries at 0x080268C4
+0x08026DFC	A89J	func	gSceneState4	none	verified	docs/exegp/notes/scene.md	Scene state 4 routine: reads 0x02002F50 and branches on +0x01 up to 0x0C
 0x08026E20	A89J	table	gState4Jump	13 x ptr	verified	docs/exegp/notes/scene.md	State 4 jump table on its own byte +0x01, 13 entries
 0x08026F48	A89J	fn	State4Sub8	r4=record, r5=0x02002F50 halfword	verified	docs/exegp/notes/scene.md	State 4 substate 8: tests bit 8 of the halfword at 0x02002F50
+0x08027040	A89J	func	gSceneState5	none	verified	docs/exegp/notes/scene.md	Scene state 5 routine: not read
+0x08027350	A89J	func	gSceneState7	none	verified	docs/exegp/notes/scene.md	Scene state 7 routine: reads 0x02002F50 and branches on +0x01
+0x08027470	A89J	func	gSceneState8	none	verified	docs/exegp/notes/savefile.md	Scene state 8: dispatches on +0x01 through 0x082A8218
+0x08027F48	A89J	func	gSceneState9	none	verified	docs/exegp/notes/scene.md	Scene state 9 routine: branches on +0x01 and advances it
+0x08027F9C	A89J	func	gSceneState10	none	verified	docs/exegp/notes/scene.md	Scene state 10 routine: not read
+0x08027FE4	A89J	func	gSceneState11	none	verified	docs/exegp/notes/savefile.md	Scene state 11: a 13 entry jump table on +0x01 at 0x08028000
+0x08028494	A89J	func	gSceneState19	none	verified	docs/exegp/notes/scene.md	Scene state 19 routine: reads +0x02 and branches, then indexes 0x082A8370 by +0x01
+0x08028658	A89J	func	gBattleStageLoad	r0	verified	docs/exegp/notes/battle-stage.md	Reads the record byte +0, indexes 0x082A8394 and calls the sub dispatch 0x0804D9D8
+0x080286C9	A89J	func	gBattleStageState0	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 0: reads byte +6 and tests bits 0x08 and 0x20
+0x0802871D	A89J	func	gBattleStageState1	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 1: clears +4 and +0x1C then reads byte +6
+0x08028865	A89J	func	gBattleStageState2	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 2: reads halfword +0x2A, bit 0x80
+0x08028A3D	A89J	func	gBattleStageState3	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 3: reads byte +2
+0x08028CE4	A89E	fn	gBattleStageState3	r0=stage	verified	docs/exegp/notes/round38-slot-windows.md	US counterpart of 0x08028A3C; player Slot-In input check at 0x08028D28..0x08028E72 matches A89J across 5184 states
+0x08028D44	A89J	fn	BattleStage0Dispatch	r0=stage	verified	docs/exegp/notes/round38-slot-windows.md	Stage-0 dispatcher: handles pending Slot-In requests before AI check 0x08029008 and turn/verdict settlement
+0x08028F44	A89J	func	gBattleStageArrayInit	r0	verified	docs/exegp/notes/battle-stage.md	State 2 helper: initialises the 7 entry arrays (a pointer array, a word field, a byte array)
+0x080291EC	A89E	fn	gBattleStageArrayInit	r0=pointers, r1=Navi, r2=slots, r3=mode	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x08028F44, automatic mode tested for every seed
+0x0802D214	A89J	func	gScaleProgramDamage	attack, defending and acting elements, field, kind, AP -> damage	verified	docs/exegp/notes/round10-stage.md	Quantizes AP, adds element and field bonuses, rounds up to tens on measured program attacks
+0x0802D32C	A89J	fn	RestoreTurnRecords	r0=stage	verified	docs/exegp/notes/round23-decision.md	Restores selected SP and applies pending socket HP clears before the turn-ten check
+0x0802D439	A89J	func	gBattleStageState4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4: reads byte +1, bound 4, inner table 0x0802D450
+0x0802D450	A89J	table	gBattleStageState4Table	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry inner table of battle stage state 4
+0x0802D464	A89J	func	gBattleStageState4Sub0	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 0: increments the byte at +1
+0x0802D46A	A89J	func	gBattleStageState4Sub1	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 1: tests bit 0x08 of the byte at +6
+0x0802D498	A89J	func	gBattleStageState4Sub2	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 2: increments the byte at +1
+0x0802D4A6	A89J	func	gBattleStageState4Sub3	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 3: tests bit 0x08 of the byte at +6
+0x0802D4BC	A89J	func	gBattleStageState4Sub4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 4: tests bit 0x08 of the byte at +6
+0x0802E7BC	A89J	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round23-decision.md	After turn ten compare destroyed chips, then missing Navi HP, then the low bit of one extra draw
+0x0802EA64	A89E	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round36-empty-grids.md	US counterpart of 0x0802E7BC, verified in 1920 decision tests per region
+0x0802F2A8	A89J	func	gCheckAttackMiss	u8 accuracy, defense, source, stage -> 0 hit / 1 miss	verified	docs/exegp/notes/round9-action-effects.md	Skips the accuracy draw at a limit of 100 or higher, otherwise compares a roll from 1 through 99
+0x0802F684	A89J	func	gApplyFieldPhase	battle state in r0	verified	docs/exegp/ROUND12-ACCEPTANCE.md	Applies grass, lava or poison after the selected records and Navi attempts on the tested route
+0x0802FAC0	A89J	func	gBattleStageStep	r0	verified	docs/exegp/notes/battle-stage.md	Called by battle stage state 0; reads byte +3 as a sub state (0,1) and steps it
+0x0802FAF8	A89J	func	gBattlePhaseDispatch	none	verified	docs/exegp/notes/battle-loop.md	The battle phase dispatcher: reads the byte at 0x0200B810 +0 and indexes the 5 entry table 0x082A8394
+0x0802FB5C	A89J	func	gBattlePhaseTableDispatch	none	verified	docs/exegp/notes/battle-loop.md	The phase dispatcher: the byte at record +2 (bound 8) indexes the 9 entry table 0x0802FB70
+0x0802FB70	A89J	table	gBattlePhaseTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Battle phase table indexed by the byte at +0x02; entry 4 calls the battle update
+0x0802FB74	A89J	func	gBattlePhaseEntry0	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 0
+0x0802FB98	A89J	func	gBattlePhaseEntry2	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 2
+0x0802FBA0	A89J	func	gBattlePhaseEntry3	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 3
+0x0802FBB0	A89J	func	gBattlePhaseDispatchEntry4	none	verified	docs/exegp/notes/battle-loop.md	Phase dispatcher entry 4: calls the battle update 0x0803082C with the record
+0x0802FBB8	A89J	func	gBattlePhaseEntry6	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 6
+0x0802FBDC	A89J	func	gBattlePhaseEntry8	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 8
+0x0802FC38	A89J	func	gBattlePhaseEntry7	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 7
+0x0802FC88	A89J	func	gBattlePhaseWait	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 1 and 5 and the out of range target
+0x0803082C	A89J	func	gBattleUpdate	none	verified	docs/exegp/notes/battle-loop.md	The battle update: five registers, 0x50 stack bytes, reads one record at r10; fields at +0x1A4, +0x1A8, +0x1B3
+0x080309B0	A89J	func	gChipEffectDispatch	none	verified	docs/exegp/notes/chip-effects.md	Takes a byte id, subtracts 1, bounds it at 254 and tail jumps through 0x080309C4
+0x080309C4	A89J	table	gChipEffectTable	255 x ptr	verified	docs/exegp/notes/chip-effects.md	255 chip effect handlers; 94 distinct; out of range target 0x080335CC
+0x080335CC	A89J	func	gChipEffectFallback	none	verified	docs/exegp/notes/chip-effects.md	The fallback target of the 162 empty entries of the 255 entry chip effect dispatch
+0x0803362E	A89J	func	gBattlePhaseSetup	none	verified	docs/exegp/notes/battle-loop.md	The setup phase helper: calls 0x0800E7FC and writes 3 to the phase byte at +0x02
+0x0803364C	A89J	func	gBattlePhaseInput	none	verified	docs/exegp/notes/battle-loop.md	The input phase helper: reads +0x19C or +0x1A0 through 0x0804A0F8 then splits the nibbles
+0x080336BA	A89J	func	gBattlePhaseSettle	none	verified	docs/exegp/notes/battle-loop.md	The settle phase helper: calls 0x0804AA08 and handles the -2 and -1 sentinels
+0x0803380A	A89J	func	gBattlePhaseExit	none	verified	docs/exegp/notes/battle-loop.md	The shared exit: reloads 0x50 stack bytes and restores five registers
+0x08033B3C	A89J	fn	BattleSlotInStep	r0=stage	verified	docs/exegp/notes/round37-sockets.md	State 0 chooses player or opponent and resolves one Slot-In cutoff
+0x08033DE4	A89E	fn	BattleSlotInStep	r0=stage	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08033B3C, state 0 tested with 12600 controls
+0x08035B44	A89J	func	gSceneState12	none	verified	docs/exegp/notes/scene.md	Scene state 12 routine: dispatches on +0x01 through 0x082A9080
+0x08036344	A89J	func	gSceneState13	none	verified	docs/exegp/notes/scene.md	Scene state 13 routine: dispatches on +0x01 through 0x082AA4F0
+0x08036368	A89J	func	gSceneState14	none	verified	docs/exegp/notes/scene.md	Scene state 14 routine: dispatches on +0x01 through 0x082AA4F0
+0x0803638C	A89J	func	gSceneState15	none	verified	docs/exegp/notes/scene.md	Scene state 15 routine: dispatches on +0x01 through 0x082AA4F0
+0x080368F4	A89J	func	gSceneSubStateHandler	none	verified	docs/exegp/notes/damage-and-status.md	One of the 13 scene sub state handlers (table 0x082AA4F0); calls the subtract routine
+0x08036990	A89J	func	gSubtractCaller1	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (reads the value from 0x082AA258)
+0x08036A92	A89J	func	gSubtractCaller2	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80
+0x080376AC	A89J	func	gSceneState17	none	verified	docs/exegp/notes/scene.md	Scene state 17 routine: dispatches on +0x01 through 0x082AB174
+0x08038BC8	A89J	func	gSceneState16	none	verified	docs/exegp/notes/scene.md	Scene state 16 routine: dispatches on +0x01 through 0x082AB474
+0x0803930C	A89J	func	gSubtractCaller3	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
+0x0803AB84	A89J	func	gSceneState18	none	verified	docs/exegp/notes/scene.md	Scene state 18 routine: dispatches on +0x01 through 0x082AC6D0
+0x0803B4F6	A89J	func	gSubtractCaller4	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
+0x0803F6B8	A89J	func	gProgramBlockedOnHoles	u16 effect -> bool	verified	docs/exegp/notes/round11-fields.md	Checks the effect word in the field-5 program branch before accuracy
+0x0803FDC8	A89J	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	Advance the battle word at 0x020070F8 and return it
+0x080400A8	A89E	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x0803FDC8, verified for every initial word
+0x080427E4	A89J	func	gBattleState12Entry7	none	verified	docs/exegp/notes/battle-loop.md	Scene state 12 entry 7: dispatches through 0x082AD098 on the record byte
+0x08042864	A89J	func	gBattleOpen	none	verified	docs/exegp/notes/battle-loop.md	Nested sub-state 1: opens the battle and writes the settings record
+0x08042A84	A89J	func	gBattleSetupSub1Branch	none	verified	docs/exegp/notes/battle-loop.md	Called by sub-sub 1; returns the byte it branches on
+0x080465C8	A89J	func	gSceneState6	none	verified	docs/exegp/notes/scene.md	Scene state 6 routine: dispatches on +0x01 through 0x082ADDA4
 0x0804663C	A89J	fn	State6Sub1	r0=scene record	verified	docs/exegp/notes/transitions.md	State 6 sub 1: a four-step machine on the byte at 0x0200B7A8
+0x0804663D	A89J	func	gTransitionListEntry1	none	verified	docs/exegp/notes/transitions.md	Transitions list 0x082ADDA4 entry 1 routine
+0x0804678C	A89J	func	gState6Step3	none	verified	docs/exegp/notes/state6.md	State 6 step 3: a switch on the switch byte (0 to 0x0804679A, 1 to 0x080467E8)
 0x08046810	A89J	fn	State6Sub2Step2	r0=0x0200B7A8	verified	docs/exegp/notes/state6.md	Called by state 6 sub-state 2 step 2; not followed
+0x08046848	A89J	func	gState6Entry0	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 0: calls SceneSetupA(1, 0x85, 1)
+0x08046854	A89J	func	gState6Entry1	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 1
+0x080468F0	A89J	func	gState6Switch2	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 2: 0x0800B0E0 gate low nibble zero then 0x02004E48
+0x0804691E	A89J	func	gState6Switch3	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 3 (not reached)
+0x08046930	A89J	func	gState6Switch4	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 4 (not reached)
+0x08046936	A89J	func	gState6Switch5	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 5: calls 0x0800B08C
+0x08046948	A89J	func	gState6Switch6	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 6: calls 0x0800B0C8 and reads 0x0200B7AA
 0x08046AC0	A89J	fn	HalfwordEquals	r0=ptr, r1=value -> bool	verified	docs/exegp/notes/state6.md	Returns 1 when the halfword at [r0+6] equals r1; state 6 sub-state 2 step 1 calls it with 0x8004
+0x08047A6E	A89J	func	gDamageCandidateSub	none	verified	docs/exegp/notes/damage-and-status.md	A sub then store site: evaluates (value * 8 - value) * 16 + 32
+0x0804A080	A89J	func	gPlaySound	r0	verified	docs/exegp/notes/battle-loop.md	Wraps 0x08003030, which calls the M4A play routine 0x0804C3BC
+0x0804A0F8	A89J	func	gInputPlayerSelect	none	verified	docs/exegp/notes/battle-loop.md	The input phase helper calls it: zero reads +0x19C, else +0x1A0
+0x0804A9B4	A89J	func	gCoreBattleInit	none	verified	docs/exegp/notes/damage-and-status.md	Writes 300 to the halfword at 0x0200BD20 + 0xA2 and calls the state machine
+0x0804AA08	A89J	func	gBattleSettleResult	none	verified	docs/exegp/notes/battle-loop.md	The settle routine: returns the byte at 0x0200BD20 + 0xA1 when 0x0804AA84 returns zero
+0x0804AA84	A89J	func	gCoreBattleStateDispatch	none	verified	docs/exegp/notes/battle-loop.md	The core battle record nine-state machine dispatcher (table 0x0804AAB8)
+0x0804AAB8	A89J	table	gCoreBattleStateTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nine-state table for the core battle record, indexed by +0x7E
+0x0804AADC	A89J	func	gCoreBattleState0	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 0 handler
+0x0804AB52	A89J	func	gCoreBattleState16	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 1 and 6 handler
+0x0804AB66	A89J	func	gCoreBattleState27	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 2 and 7 handler
+0x0804AB88	A89J	func	gCoreBattleState3	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 3 handler
+0x0804ABB0	A89J	func	gCoreBattleState5	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 5 handler
+0x0804ABF4	A89J	func	gCoreBattleState48	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 4 and 8 handler
 0x0804C3BC	A89J	fn	M4APlaySong	r0=song id	verified	docs/exegp/notes/sfx.md	Indexes the song table by id, reads the player at +0x04 and scales it by 12 into the player table
+0x0804D82C	A89J	func	gMemCopyHelper	none	verified	docs/exegp/rom-map.md	The copy helper for 0x08055844 to 0x06007800 and 0x0804E024 to 0x03002420
 0x0804D9D8	A89J	fn	SceneDispatch	r0=record, r1=handler	verified	docs/exegp/notes/scene.md	The one tail call every scene sub-dispatch uses
+0x0804DA10	A89J	func	gSignedDivide	none	verified	docs/exegp/extract-map.md	The signed divide called by RandomHalfword 0x08005294
 0x0804DD86	A89J	table	gFixedPointCurve	128 x s16	verified	docs/exegp/notes/curve.md	Starts 103, peaks at 256 at index 47, falls through zero to about -97; a second copy at 0x0804DF86
+0x0804E024	A89J	data	gIwramTemplate	8 bytes	verified	docs/exegp/rom-map.md	8 bytes copied to IWRAM 0x03002420
+0x08056844	A89J	data	gAssetBlockStart	-	verified	docs/exegp/notes/asset-records.md	The start of the 0x0805 asset block (to 0x0805C392)
+0x08056B3C	A89E	data	gAssetBlockStart	-	verified	docs/exegp/regions.md	US copy of gAssetBlockStart at JP 0x08056844
+0x08064154	A89E	table	ChipIconMap	249 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Four u16 tile indices per chip ID
+0x080649BC	A89E	data	ChipIconTiles	4bpp	verified	docs/exegp/notes/regional-graphics.md	Icon tile sheet with five 16-color palettes immediately before the sheet
+0x080F1D38	A89E	data	gTaskStateTrailingWord2	none	verified	docs/exegp/regions.md	US copy of gTaskStateTrailingWord2 at JP 0x0814DBA4
+0x080F56B4	A89E	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08150EBC
+0x08105D70	A89E	table	gTileIndexMap	13 x 12 bytes	verified	docs/exegp/regions.md	US copy of gTileIndexMap at JP 0x0815F5F8
+0x08106514	A89E	data	gRegionB	(resource)	verified	docs/exegp/regions.md	US copy of gRegionB at JP 0x08160000
+0x08106D7C	A89E	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/regions.md	US copy of M4APlayerTable at JP 0x08160604
 0x08140000	A89J	data	gRegionA	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
+0x0814D6F4	A89J	data	gTaskStateTrailingWord1	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
+0x0814DBA4	A89J	data	gTaskStateTrailingWord2	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
+0x08150EBC	A89J	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	Index by saved gauge divided by 5, insert below cutoff
 0x0815F5F8	A89J	table	gTileIndexMap	13 x 12 bytes	verified	docs/exegp/notes/tile-map.md	Runs of 12 ascending tile indices, each run starting 16 lower: 192 down to 0
 0x08160000	A89J	data	gRegionB	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
 0x08160604	A89J	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/notes/battle-backgrounds.md	Player zero is the music player
 0x08160658	A89J	table	M4ASongTable	8 bytes x 170	verified	docs/exegp/notes/battle-backgrounds.md	Player zero songs 1 and 3 through 17
+0x0816E314	A89E	table	gFrameStateOffsets	u16 list	verified	docs/exegp/regions.md	US copy of gFrameStateOffsets at JP 0x081C7B9C
+0x0817313C	A89E	table	gBattleObjectKindTable	s8 per kind	verified	docs/exegp/regions.md	US copy of gBattleObjectKindTable at JP 0x081CC438
+0x08173180	A89E	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/regions.md	US copy of the battle object vtable at JP 0x081CC47C
+0x081731E0	A89E	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/regions.md	US copy of BattleBgDescriptors at JP 0x081CC4DC
+0x0817344C	A89E	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/regional-graphics.md	Absolute order pointer and frame count for the background descriptor sequence index
+0x08173FAC	A89E	table	gRecords4	4-byte records	verified	docs/exegp/regions.md	US copy of gRecords4 at JP 0x081CD2A8
+0x08186D04	A89E	data	gRegionD	(resource)	verified	docs/exegp/regions.md	US copy of gRegionD at JP 0x081E0000
 0x081C0000	A89J	data	gRegionC	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names
 0x081C7B9C	A89J	table	gFrameStateOffsets	u16 list	verified	docs/exegp/rom-map.md	A list of u16 offsets the frame state holds at +0x414; it starts 0x00FF, 0, 0, 2, 10, 17
 0x081C9E38	A89J	table	gAssetTable	header + 200 x ptr	verified	docs/exegp/extract-map.md	Header 0x12, 0x24, 0x38, 0 then 200 even pointers into 0x08050000-0x08060000
+0x081C9E40	A89J	table	gAssetPointerTable	200 x ptr	verified	docs/exegp/notes/asset-records.md	The 200 pointer table to the 0x0805 asset block
+0x081CB428	A89J	table	gBattleSettingsHandler	4 x ptr	verified	docs/exegp/notes/battle-loop.md	Settings handler table indexed by bits 6 to 9 of record +0x2C
 0x081CC334	A89J	table	gResourceDescriptors	38 x ptr	verified	docs/exegp/notes/resources.md	14 code pointers and 24 data bases across four regions; the Thumb bit tells which
 0x081CC438	A89J	table	gBattleObjectKindTable	s8 per kind	verified	docs/exegp/notes/objects.md	Kinds above 0x3B are remapped through this signed-byte table
 0x081CC47C	A89J	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/notes/objects.md	8 methods by 3 variants; method 2 holds the background setup, method 4 the step and method 7 the offset write
@@ -82,280 +306,51 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081CD2A8	A89J	table	gRecords4	4-byte records	verified	docs/exegp/notes/objects.md	The 4-byte record table 0x08011A5C indexes; it holds records, not pointers
 0x081D3CC0	A89J	table	gRecords20	0x20-byte records	verified	docs/exegp/notes/objects.md	The 0x20-byte record table 0x08011A40 indexes
 0x081D939C	A89J	table	gBaseList55	55 x 0x20 bytes	verified	docs/exegp/notes/chunk-directory.md	55 ascending records whose word 0 is a multiple of 0x10000; purpose unknown
+0x081D93DC	A89J	table	gChunkDirectory	none	verified	docs/exegp/notes/e1e-table.md	The chunk directory; holds a record with word 0 = 0x081E0000
 0x081E0000	A89J	data	gRegionD	(resource)	verified	docs/exegp/notes/resources.md	The region holding the 0x20-stride record tables, named once as a base
+0x081E0894	A89J	table	gE1ETable	453 x 0x20	verified	docs/exegp/notes/e1e-table.md	453 records of 0x20 bytes; the halfword at +0 is a contiguous id
+0x081EEA1A	A89J	table	gCardsTable	148 records	verified	docs/exegp/notes/cards.md	The 148-record card table
+0x08226720	A89E	table	gTextIdMap	bytes	verified	docs/exegp/regions.md	US copy of gTextIdMap at JP 0x082A0DE0
+0x0822740C	A89E	table	gChipData	249 x 16B	verified	docs/exegp/regions.md	US copy of gChipData at JP 0x082A1AE0
+0x08229828	A89E	table	gTextArray49	49 x ptr	verified	docs/exegp/regions.md	US copy of the 49-entry attack and SP name array at JP 0x082A3EFC; entry 0 is ChgShot
+0x082298F0	A89E	table	gChipRecordTable	249 x 20B	verified	docs/exegp/regions.md	US copy of gChipRecordTable at JP 0x082A3FC4
+0x0822B9DC	A89E	table	gNamePointerArray	609 x ptr	verified	docs/exegp/regions.md	US copy of the 609-word name pointer group array at JP 0x082A6094; 108/249/249 groups
+0x0822BB8C	A89E	table	gChipNamePointer	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip and navi name pointer array at JP 0x082A6248
+0x0822C35C	A89E	table	gChipDescMaster	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip description master at JP 0x082A6A18
 0x08265280	A89J	table	gTopTwoBitPointers	4 x ptr	verified	docs/exegp/notes/objects.md	The 4-entry pointer table 0x08011A74 indexes; the words are 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0
 0x082A0DE0	A89J	table	gTextIdMap	bytes	verified	docs/exegp/notes/dispatch.md	A byte map the dispatch routine 0 indexes by the record +0x11
 0x082A0E84	A89J	table	gObjectDispatch	29 x ptr	verified	docs/exegp/notes/dispatch.md	29 distinct Thumb routines: a text-and-message dispatcher, not chip effects
 0x082A0EB4	A89J	table	gObjectDispatchWindow	17 x ptr	verified	docs/exegp/notes/dispatch.md	Entry 12 of 0x082A0E84, used as its own base: a window, not a second table; the texts a record may choose
-0x082A7E94	A89J	table	gSceneStates	20 x ptr	verified	docs/exegp/notes/tasks.md	The scene state routines; the two words after them are not states
-0x082A8218	A89J	table	gSceneSubState8	40 x word	verified	docs/exegp/notes/scene.md	State 8 sub-table: 5 routines then 35 records
-0x082A8370	A89J	table	gSceneSubState19	bytes	verified	docs/exegp/notes/scene.md	State 19 indexes this by +0x01; it holds no ROM pointers, so it is not a routine table
-0x082A9080	A89J	table	gSceneSubState12	17 x word	verified	docs/exegp/notes/scene.md	State 12 sub-table: 14 routines then 3 records
-0x082AA4F0	A89J	table	gSceneSubStates13to15	14 x word	verified	docs/exegp/notes/scene.md	States 13, 14 and 15 share this sub-table: 13 routines then 1 record
-0x082AB174	A89J	table	gSceneSubState17	15 x word	verified	docs/exegp/notes/scene.md	State 17 sub-table: 13 routines then 2 records
-0x082AB474	A89J	table	gSceneSubState16	5 x word	verified	docs/exegp/notes/scene.md	State 16 sub-table: 5 routines and no records
-0x082AC6D0	A89J	table	gSceneSubState18	13 x word	verified	docs/exegp/notes/scene.md	State 18 sub-table: 13 routines and no records
-0x082ADDA4	A89J	table	gSceneSubState6	6 x word	verified	docs/exegp/notes/scene.md	State 6 sub-table: 3 routines then 3 records
-0x08433C44	A89J	table	gTextListBand0Nine	9 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 9 groups
-0x08440644	A89J	table	gTextListBand0Pair1	2 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 2 groups
-0x08572BB8	A89J	table	gTextListBand0Eight	8 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 8 groups
-0x08708280	A89J	table	gFontTable	51 x word-relative offset	verified	docs/exegp/notes/sample-bank.md	A text font: each record is a bitmap of rows by span pixels, size 4 + span * rows * 2
-0x08709A80	A89J	table	gEncodingTable	51 x ptr	verified	docs/exegp/notes/text.md	Absolute pointers to records of one pointer word, u16 codes and a 0xFE00 terminator
-0x08709F80	A89J	table	gTextListBand2TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
-0x08720F80	A89J	table	gTextListBand1TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
-0x08723F80	A89J	table	gTextListBand0TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
-0x0873AB98	A89J	table	gTextListBand2Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 2 list shared by 11 groups
-0x08753A28	A89J	table	gTextListBand1Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 1 list shared by 11 groups
-0x08754490	A89J	table	gTextListBand0Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 11 groups
-0x087566EC	A89J	table	BattleBgMaps	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to map headers with width and height at +4 and +6
-0x0875E318	A89J	table	BattleBgGraphics	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to banks of 20-byte graphics frame records
+0x082A1AE0	A89J	table	gChipData	249 x 16B	verified	docs/exegp/notes/chip-data.md	Per chip data record table: 249 records of 16 bytes, read by twelve field getters
+0x082A3EFC	A89J	table	gTextArray49	49 x ptr	verified	docs/exegp/regions.md	49 ascending pointers to attack and SP name strings; entry 0 is ChgShot
+0x082A3FC4	A89J	table	gChipRecordTable	249 x 20B	verified	docs/exegp/notes/program-deck.md	The 20-byte chip record table the deck lookup kind 3 indexes
 0x082A6094	A89J	table	gNamePointerArray	609 x ptr	verified	docs/exegp/notes/names.md	Three name pointer groups: 108 player names, 249 chip and navi names, 249 records
 0x082A6248	A89J	table	gChipNamePointer	249 x ptr	verified	docs/exegp/notes/names.md	Chip and navi name pointer array indexed by chip id
 0x082A6A18	A89J	table	gChipDescMaster	249 x ptr	verified	docs/exegp/notes/chip-descriptions.md	One pointer per chip id to that chip's description group at 0x082A6DFC
 0x082A6DFC	A89J	table	gChipDescGroups	1062 x ptr	verified	docs/exegp/notes/chip-descriptions.md	249 groups of description text pointers, one per chip id
-0x082A1AE0	A89J	table	gChipData	249 x 16B	verified	docs/exegp/notes/chip-data.md	Per chip data record table: 249 records of 16 bytes, read by twelve field getters
-0x08025358	A89J	func	gDeckClear	none	verified	docs/exegp/notes/program-deck.md	Clear one deck record: slots 0xFF, +0x0E 0, +0x10 20, +0x01 0
-0x080253B8	A89J	func	gDeckSlotGet	r0	verified	docs/exegp/notes/program-deck.md	Read one slot byte by slot index 0 to 11
-0x0802539C	A89J	func	gDeckSlotSet	none	verified	docs/exegp/notes/program-deck.md	Write one slot byte by slot index 0 to 11
-0x080253E0	A89J	func	gDeckFreeSlot	r0	verified	docs/exegp/notes/program-deck.md	Find a free slot: scan 1 to 9, then 10 and 11, else 0
-0x08025494	A89J	func	gDeckSlotChip	r0	verified	docs/exegp/notes/program-deck.md	Chip id in a slot through the 30-entry table, 0 when empty
-0x080254B8	A89J	func	gDeckSumField6	r0	verified	docs/exegp/notes/program-deck.md	Sum of chip data field +6 over slots 1 to 9
-0x080254F4	A89J	func	gDeckCapacity	r0	verified	docs/exegp/notes/program-deck.md	+0x0E plus chip data field +6 of the chip in slot 0
-0x080255A0	A89J	func	gDeckGuard	r0	verified	docs/exegp/notes/program-deck.md	Return 1 when sum(1..9) + b - a is above 0x080254F4
-0x08025560	A89J	func	gDeckSetLimit	none	verified	docs/exegp/notes/program-deck.md	Set +0x10 to v unless slot 10 or 11 has a bigger field +6
-0x08025E04	A89J	func	gDeckArrayInit	none	verified	docs/exegp/notes/program-deck.md	Initialise the three 0x90-byte deck records and the deck index
-0x08025E6C	A89J	func	gDeckSelect	none	verified	docs/exegp/notes/program-deck.md	Set the selected deck index at base + 0x1B0, clamped to 2
-0x082AD098	A89J	table	gBattleNestedTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nested dispatch under state 12 entry 7, indexed by record +0x04
-0x08042864	A89J	func	gBattleOpen	none	verified	docs/exegp/notes/battle-loop.md	Nested sub-state 1: opens the battle and writes the settings record
-0x02004CE0	A89J	ram	gBattleSettings	+0x28 +0x2A +0x2C	verified	docs/exegp/notes/battle-loop.md	The battle settings record written when the battle opens
-0x08009160	A89J	func	gBattleSettingsTick	r0	verified	docs/exegp/notes/battle-loop.md	Reads one 0x34-byte settings record by index and dispatches through 0x081CB428
-0x081CB428	A89J	table	gBattleSettingsHandler	4 x ptr	verified	docs/exegp/notes/battle-loop.md	Settings handler table indexed by bits 6 to 9 of record +0x2C
-0x080091B1	A89J	func	gBattleSettingsMove	word	verified	docs/exegp/notes/battle-loop.md	Handler 0: moves the position at +0x20 and +0x24 toward +0x28 and +0x2A
-0x08009434	A89J	func	gEaseStep	word	verified	docs/exegp/notes/battle-loop.md	Easing step used by the settings handlers with rate 0x1000
-0x080068E4	A89J	func	gSpawnObject	r0	verified	docs/exegp/notes/battle-loop.md	Spawns an object with five arguments; guarded by 0x02004830 + 0x265
-0x08006968	A89J	func	gSpawnObjectInner	r0	verified	docs/exegp/notes/battle-loop.md	Fills a spawn template and calls 0x08008434
-0x0804A080	A89J	func	gPlaySound	r0	verified	docs/exegp/notes/battle-loop.md	Wraps 0x08003030, which calls the M4A play routine 0x0804C3BC
-0x02004830	A89J	ram	gBattleSubState	+0x265 spawn guard	verified	docs/exegp/notes/battle-loop.md	The battle subsystem state block; +0x265 stops object spawning
-0x080309B0	A89J	func	gChipEffectDispatch	none	verified	docs/exegp/notes/chip-effects.md	Takes a byte id, subtracts 1, bounds it at 254 and tail jumps through 0x080309C4
-0x080309C4	A89J	table	gChipEffectTable	255 x ptr	verified	docs/exegp/notes/chip-effects.md	255 chip effect handlers; 94 distinct; out of range target 0x080335CC
-0x0802FB70	A89J	table	gBattlePhaseTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Battle phase table indexed by the byte at +0x02; entry 4 calls the battle update
-0x0803082C	A89J	func	gBattleUpdate	none	verified	docs/exegp/notes/battle-loop.md	The battle update: five registers, 0x50 stack bytes, reads one record at r10; fields at +0x1A4, +0x1A8, +0x1B3
-0x0200BD20	A89J	ram	gCoreBattleRecord	+0x7E state +0xA1 result	verified	docs/exegp/notes/battle-loop.md	The core battle record: +0x7E is a nine-state machine, +0xA1 is the settle result
-0x0804AAB8	A89J	table	gCoreBattleStateTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nine-state table for the core battle record, indexed by +0x7E
-0x0804A9B4	A89J	func	gCoreBattleInit	none	verified	docs/exegp/notes/damage-and-status.md	Writes 300 to the halfword at 0x0200BD20 + 0xA2 and calls the state machine
-0x0802400C	A89J	func	gDeckFieldLookup	r0	verified	docs/exegp/notes/program-deck.md	Typed field accessor: the key top nibble selects kind 1 to 4 and the low 12 bits the index
-0x082A3FC4	A89J	table	gChipRecordTable	249 x 20B	verified	docs/exegp/notes/program-deck.md	The 20-byte chip record table the deck lookup kind 3 indexes
-0x020070A4	A89J	ram	gDeckArrayPointer	ptr	verified	docs/exegp/notes/program-deck.md	Pointer to the deck array; plus 0x1B0 reaches the selected deck
-0x020070CC	A89J	ram	gSlotList	bytes	verified	docs/exegp/notes/program-deck.md	The slot byte list that deck lookup kind 4 reads, bounded at index 9
-0x08023F5C	A89J	func	gChipFieldLookupB	r0	verified	docs/exegp/notes/chip-records.md	Sibling typed accessor: kind 3 reads chip record byte +1; 46 call sites
-0x08024198	A89J	func	gChipNameIndexLookup	r0	verified	docs/exegp/notes/chip-records.md	Kind 3 reads the +0x10 halfword and indexes the name pointer array 0x082A6094
-0x08024214	A89J	func	gChipFieldLookupD	r0	verified	docs/exegp/notes/chip-records.md	Kind 3 reads chip record byte +0xF
-0x0802576C	A89J	func	gDeckByte1Getter	r0	verified	docs/exegp/notes/chip-records.md	ldrb r0,[r0,#1]; bx lr - the tail of the sibling accessor kind 1
-0x08334380	A89J	table	gChipEffectTable	174 x 20B	verified	docs/exegp/notes/chip-effect-table.md	The 174 record table the chip data field +0x0E indexes (times 20)
-0x080243D4	A89J	func	gChipEffectIdGetter	r0	verified	docs/exegp/notes/chip-effect-table.md	Getter for the chip data +0x0E field; five call sites scale the value by 20
-0x0200B810	A89J	ram	gBattleStageRecord	+0 state +4 +6 +7 +0xA	verified	docs/exegp/notes/battle-stage.md	The battle stage record the phase dispatcher and battle update take; 12 literals
-0x0200B832	A89J	ram	gBattleHpLeft	u16	verified	docs/exegp/notes/battle-structures.md	The left (player) HP: battle stage 0x0200B810 +0x22; 500 (0x01F4) at the battle start
-0x0200B8C2	A89J	ram	gBattleHpRight	u16	verified	docs/exegp/notes/battle-structures.md	The right (opponent) HP: battle stage 0x0200B810 +0xB2; 500 (0x01F4) at the battle start
-0x0200B82C	A89J	ram	gBattleTurnCounter	u16	verified	docs/exegp/notes/turn-resolution.md	The turn counter: battle stage 0x0200B810 +0x1C; 1 at the battle start, 2 at press 122, 3 at press 282
-0x082A8394	A89J	table	gBattleStageTable	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry state table indexed by the byte at 0x0200B810 +0
-0x08028658	A89J	func	gBattleStageLoad	r0	verified	docs/exegp/notes/battle-stage.md	Reads the record byte +0, indexes 0x082A8394 and calls the sub dispatch 0x0804D9D8
-0x080286C9	A89J	func	gBattleStageState0	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 0: reads byte +6 and tests bits 0x08 and 0x20
-0x0802871D	A89J	func	gBattleStageState1	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 1: clears +4 and +0x1C then reads byte +6
-0x08028865	A89J	func	gBattleStageState2	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 2: reads halfword +0x2A, bit 0x80
-0x08028A3D	A89J	func	gBattleStageState3	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 3: reads byte +2
-0x0802D439	A89J	func	gBattleStageState4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4: reads byte +1, bound 4, inner table 0x0802D450
-0x0802D450	A89J	table	gBattleStageState4Table	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry inner table of battle stage state 4
-0x0802FAC0	A89J	func	gBattleStageStep	r0	verified	docs/exegp/notes/battle-stage.md	Called by battle stage state 0; reads byte +3 as a sub state (0,1) and steps it
-0x08028F44	A89J	func	gBattleStageArrayInit	r0	verified	docs/exegp/notes/battle-stage.md	State 2 helper: initialises the 7 entry arrays (a pointer array, a word field, a byte array)
-0x0802D464	A89J	func	gBattleStageState4Sub0	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 0: increments the byte at +1
-0x0802D46A	A89J	func	gBattleStageState4Sub1	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 1: tests bit 0x08 of the byte at +6
-0x0802D498	A89J	func	gBattleStageState4Sub2	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 2: increments the byte at +1
-0x0802D4A6	A89J	func	gBattleStageState4Sub3	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 3: tests bit 0x08 of the byte at +6
-0x0802D4BC	A89J	func	gBattleStageState4Sub4	r0	verified	docs/exegp/notes/battle-stage.md	Battle stage state 4 sub 4: tests bit 0x08 of the byte at +6
-0x02005130	A89J	ram	gSceneBlock02005130	+0x14 state byte +0xC +0xE	verified	docs/exegp/notes/battle-loop.md	44 literals; +0x14 a state byte (6, 12, 13 skip a copy); +0xC and +0xE halfwords
-0x02005168	A89J	ram	gSceneBlock02005168	+0x14	verified	docs/exegp/notes/battle-loop.md	47 literals; receives the copy from 0x02005130 +0xC and +0xE
-0x0200517C	A89J	ram	gBattleResultRecord	bytes	verified	docs/exegp/notes/battle-loop.md	31 literals; the settle result record the settle phase reads
-0x0802FAF8	A89J	func	gBattlePhaseDispatch	none	verified	docs/exegp/notes/battle-loop.md	The battle phase dispatcher: reads the byte at 0x0200B810 +0 and indexes the 5 entry table 0x082A8394
-0x0802FBB0	A89J	func	gBattlePhaseDispatchEntry4	none	verified	docs/exegp/notes/battle-loop.md	Phase dispatcher entry 4: calls the battle update 0x0803082C with the record
-0x0803362E	A89J	func	gBattlePhaseSetup	none	verified	docs/exegp/notes/battle-loop.md	The setup phase helper: calls 0x0800E7FC and writes 3 to the phase byte at +0x02
-0x0803364C	A89J	func	gBattlePhaseInput	none	verified	docs/exegp/notes/battle-loop.md	The input phase helper: reads +0x19C or +0x1A0 through 0x0804A0F8 then splits the nibbles
-0x080336BA	A89J	func	gBattlePhaseSettle	none	verified	docs/exegp/notes/battle-loop.md	The settle phase helper: calls 0x0804AA08 and handles the -2 and -1 sentinels
-0x0803380A	A89J	func	gBattlePhaseExit	none	verified	docs/exegp/notes/battle-loop.md	The shared exit: reloads 0x50 stack bytes and restores five registers
-0x080427E4	A89J	func	gBattleState12Entry7	none	verified	docs/exegp/notes/battle-loop.md	Scene state 12 entry 7: dispatches through 0x082AD098 on the record byte
-0x0804AA08	A89J	func	gBattleSettleResult	none	verified	docs/exegp/notes/battle-loop.md	The settle routine: returns the byte at 0x0200BD20 + 0xA1 when 0x0804AA84 returns zero
-0x0804AA84	A89J	func	gCoreBattleStateDispatch	none	verified	docs/exegp/notes/battle-loop.md	The core battle record nine-state machine dispatcher (table 0x0804AAB8)
-0x0802FB5C	A89J	func	gBattlePhaseTableDispatch	none	verified	docs/exegp/notes/battle-loop.md	The phase dispatcher: the byte at record +2 (bound 8) indexes the 9 entry table 0x0802FB70
-0x0802FB74	A89J	func	gBattlePhaseEntry0	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 0
-0x0802FB98	A89J	func	gBattlePhaseEntry2	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 2
-0x0802FBA0	A89J	func	gBattlePhaseEntry3	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 3
-0x0802FBB8	A89J	func	gBattlePhaseEntry6	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 6
-0x0802FC38	A89J	func	gBattlePhaseEntry7	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 7
-0x0802FBDC	A89J	func	gBattlePhaseEntry8	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 8
-0x0802FC88	A89J	func	gBattlePhaseWait	none	verified	docs/exegp/notes/battle-loop.md	Phase table entry 1 and 5 and the out of range target
-0x080242C0	A89J	func	gChipDataGetter00	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x00 getter (u16)
-0x080242DC	A89J	func	gChipDataGetter04	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x04 getter (u16)
-0x080242F8	A89J	func	gChipDataGetter02	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x02 getter (u16)
-0x08024314	A89J	func	gChipDataGetter08a	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x08 getter (u16)
-0x08024330	A89J	func	gChipDataGetter0A	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0A getter (u8)
-0x0802434C	A89J	func	gChipDataGetter08b	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x08 getter (u16)
-0x08024368	A89J	func	gChipDataGetter0C	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0C getter (u8)
-0x08024384	A89J	func	gChipDataGetter0D	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0D getter (u8)
-0x080243F0	A89J	func	gChipDataGetter0F	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0F getter (u8)
-0x08026454	A89J	func	gChipDataGetter06	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x06 getter (u16); 18 call sites
-0x08026474	A89J	func	gChipDataGetter0B	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0B getter (u8); 6 call sites
-0x08026464	A89J	func	gChipDataNaviBound	r0=chip id	verified	docs/exegp/notes/chip-data.md	Returns 1 when the chip id is over 199
-0x08009271	A89J	func	gSettingsHandler12	none	verified	docs/exegp/notes/battle-loop.md	Settings handler 1 and 2: writes record +0x1A from 0x081CB438 or 0x081CB43A
-0x0800932D	A89J	func	gSettingsHandler3	none	verified	docs/exegp/notes/battle-loop.md	Settings handler 3: the same flow as handler 0
-0x08025480	A89J	func	gDeckSetNavi	none	verified	docs/exegp/notes/program-deck.md	Writes a navi chip id (200 to 248) to +0x01 and a byte to +0x00
-0x0804AADC	A89J	func	gCoreBattleState0	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 0 handler
-0x0804AB52	A89J	func	gCoreBattleState16	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 1 and 6 handler
-0x0804AB66	A89J	func	gCoreBattleState27	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 2 and 7 handler
-0x0804AB88	A89J	func	gCoreBattleState3	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 3 handler
-0x0804ABF4	A89J	func	gCoreBattleState48	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 4 and 8 handler
-0x0804ABB0	A89J	func	gCoreBattleState5	none	verified	docs/exegp/notes/battle-loop.md	Core battle record state 5 handler
-0x081C9E40	A89J	table	gAssetPointerTable	200 x ptr	verified	docs/exegp/notes/asset-records.md	The 200 pointer table to the 0x0805 asset block
-0x081E0894	A89J	table	gE1ETable	453 x 0x20	verified	docs/exegp/notes/e1e-table.md	453 records of 0x20 bytes; the halfword at +0 is a contiguous id
-0x081EEA1A	A89J	table	gCardsTable	148 records	verified	docs/exegp/notes/cards.md	The 148-record card table
-0x083B9364	A89J	table	gTextGroupTable2	-	verified	docs/exegp/notes/text-groups.md	Text group table 2: record 0x083B96A0 points at the codes
-0x08056844	A89J	data	gAssetBlockStart	-	verified	docs/exegp/notes/asset-records.md	The start of the 0x0805 asset block (to 0x0805C392)
+0x082A7E94	A89J	table	gSceneStates	20 x ptr	verified	docs/exegp/notes/tasks.md	The scene state routines; the two words after them are not states
+0x082A8218	A89J	table	gSceneSubState8	40 x word	verified	docs/exegp/notes/scene.md	State 8 sub-table: 5 routines then 35 records
 0x082A8344	A89J	table	gTextRenderTable	-	verified	docs/exegp/notes/text-render.md	The byte table read at record + 7 in text rendering
-0x08001BE4	A89J	func	gLinkTransferStart	none	verified	docs/exegp/notes/link-battle.md	Starts a transfer: writes SIOCNT 0x04000128 bit 7 and 0x0400012A
-0x08001C04	A89J	func	gLinkBusyPoll	none	verified	docs/exegp/notes/link-battle.md	Reads SIOCNT and tests bit 6 with the mask 0x40
-0x08004E38	A89J	func	gFadeClear	none	verified	docs/exegp/notes/battle-loop.md	The fade clear call; the fade state is 0x02004F80
-0x08027470	A89J	func	gSceneState8	none	verified	docs/exegp/notes/savefile.md	Scene state 8: dispatches on +0x01 through 0x082A8218
-0x08027FE4	A89J	func	gSceneState11	none	verified	docs/exegp/notes/savefile.md	Scene state 11: a 13 entry jump table on +0x01 at 0x08028000
-0x0800D1D0	A89J	func	gFadeClearLoop	none	verified	docs/exegp/notes/savefile.md	Loads 0x02004F80 and clears byte +1 in a loop
-0x080029F8	A89J	func	gTaskInitialiser	none	verified	docs/exegp/notes/tasks.md	An initialiser in the task system
-0x0200B7B2	A89J	ram	gState6Word	halfword	verified	docs/exegp/notes/state6.md	The halfword checked by 0x08046AC0 in state 6 step 1
-0x0800B08C	A89J	func	gGateCheck2	none	verified	docs/exegp/notes/state6.md	State 6 step 3: reads the gate byte at 0x02004E40 + 4
-0x0200B7A9	A89J	ram	gState6SwitchByte	byte	verified	docs/exegp/notes/state6.md	The byte the 7 entry switch at 0x08046810 reads
-0x08046848	A89J	func	gState6Entry0	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 0: calls SceneSetupA(1, 0x85, 1)
-0x08046854	A89J	func	gState6Entry1	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 1
-0x0802655C	A89J	func	gSceneState0	none	verified	docs/exegp/notes/scene.md	Scene state 0 routine: calls 0x080267AC, clears the record's four counters at +0x10..+0x13, then calls 0x08026518 with 1
-0x08026524	A89J	func	gSceneState1	none	verified	docs/exegp/notes/scene.md	Scene state 1 routine: not read
-0x080267E8	A89J	func	gSceneState2	none	verified	docs/exegp/notes/scene.md	Scene state 2 routine: branches on +0x01 and calls 0x08004E38
-0x08026864	A89J	func	gSceneState3	none	verified	docs/exegp/notes/scene.md	Scene state 3 routine: not read
-0x08026DFC	A89J	func	gSceneState4	none	verified	docs/exegp/notes/scene.md	Scene state 4 routine: reads 0x02002F50 and branches on +0x01 up to 0x0C
-0x08027040	A89J	func	gSceneState5	none	verified	docs/exegp/notes/scene.md	Scene state 5 routine: not read
-0x080465C8	A89J	func	gSceneState6	none	verified	docs/exegp/notes/scene.md	Scene state 6 routine: dispatches on +0x01 through 0x082ADDA4
-0x08027350	A89J	func	gSceneState7	none	verified	docs/exegp/notes/scene.md	Scene state 7 routine: reads 0x02002F50 and branches on +0x01
-0x08027F48	A89J	func	gSceneState9	none	verified	docs/exegp/notes/scene.md	Scene state 9 routine: branches on +0x01 and advances it
-0x08027F9C	A89J	func	gSceneState10	none	verified	docs/exegp/notes/scene.md	Scene state 10 routine: not read
-0x08035B44	A89J	func	gSceneState12	none	verified	docs/exegp/notes/scene.md	Scene state 12 routine: dispatches on +0x01 through 0x082A9080
-0x08036344	A89J	func	gSceneState13	none	verified	docs/exegp/notes/scene.md	Scene state 13 routine: dispatches on +0x01 through 0x082AA4F0
-0x08036368	A89J	func	gSceneState14	none	verified	docs/exegp/notes/scene.md	Scene state 14 routine: dispatches on +0x01 through 0x082AA4F0
-0x0803638C	A89J	func	gSceneState15	none	verified	docs/exegp/notes/scene.md	Scene state 15 routine: dispatches on +0x01 through 0x082AA4F0
-0x08038BC8	A89J	func	gSceneState16	none	verified	docs/exegp/notes/scene.md	Scene state 16 routine: dispatches on +0x01 through 0x082AB474
-0x080376AC	A89J	func	gSceneState17	none	verified	docs/exegp/notes/scene.md	Scene state 17 routine: dispatches on +0x01 through 0x082AB174
-0x0803AB84	A89J	func	gSceneState18	none	verified	docs/exegp/notes/scene.md	Scene state 18 routine: dispatches on +0x01 through 0x082AC6D0
-0x08028494	A89J	func	gSceneState19	none	verified	docs/exegp/notes/scene.md	Scene state 19 routine: reads +0x02 and branches, then indexes 0x082A8370 by +0x01
-0x0800B0B0	A89J	func	gState6GateCheck	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 1: gate & 0x8F == 0x80
-0x080468F0	A89J	func	gState6Switch2	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 2: 0x0800B0E0 gate low nibble zero then 0x02004E48
-0x0804691E	A89J	func	gState6Switch3	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 3 (not reached)
-0x08046930	A89J	func	gState6Switch4	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 4 (not reached)
-0x08046936	A89J	func	gState6Switch5	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 5: calls 0x0800B08C
-0x08046948	A89J	func	gState6Switch6	none	verified	docs/exegp/notes/state6.md	State 6 switch entry 6: calls 0x0800B0C8 and reads 0x0200B7AA
-0x02004E48	A89J	ram	gState6SignedByte	byte	verified	docs/exegp/notes/state6.md	The signed byte the state 6 switch 2 branches on
-0x0804678C	A89J	func	gState6Step3	none	verified	docs/exegp/notes/state6.md	State 6 step 3: a switch on the switch byte (0 to 0x0804679A, 1 to 0x080467E8)
-0x08335118	A89J	table	gChipEffectTableEnd	-	verified	docs/exegp/notes/chip-effect-table.md	The end of the 174 record chip effect table
-0x08709F40	A89J	table	gTextTailTable	-	verified	docs/exegp/notes/text-tail.md	The encoding lists the text tables end with
-0x080368F4	A89J	func	gSceneSubStateHandler	none	verified	docs/exegp/notes/damage-and-status.md	One of the 13 scene sub state handlers (table 0x082AA4F0); calls the subtract routine
-0x02004F40	A89J	ram	gNextAnchorAfterSettings	-	verified	docs/exegp/notes/battle-loop.md	The next known anchor after the settings array
-0x083B96A4	A89J	table	gAlphabetTable	-	verified	docs/exegp/notes/alphabet.md	The alphabet/code list
+0x082A8370	A89J	table	gSceneSubState19	bytes	verified	docs/exegp/notes/scene.md	State 19 indexes this by +0x01; it holds no ROM pointers, so it is not a routine table
+0x082A8394	A89J	table	gBattleStageTable	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry state table indexed by the byte at 0x0200B810 +0
+0x082A9080	A89J	table	gSceneSubState12	17 x word	verified	docs/exegp/notes/scene.md	State 12 sub-table: 14 routines then 3 records
 0x082AA258	A89J	table	gPriceTable	u16[]	verified	docs/exegp/notes/damage-and-status.md	The u16 table the subtract caller 0x08036990 indexes; starts with price pairs 300/3000, 500/5000, 1500/15000
-0x08004DF0	A89J	func	gFadeLevelSet	none	verified	docs/exegp/notes/battle-loop.md	Called with the fade byte +2 in the battle setup
-0x0800BC90	A89J	func	gScreenSetup	none	verified	docs/exegp/notes/battle-loop.md	Called with (0x40, 0x80) in the battle setup
-0x08007E9C	A89J	func	gBattleSetupCall3	none	verified	docs/exegp/notes/battle-loop.md	Called with 0 in the battle setup
-0x08004F0C	A89J	func	gBattleSetupSub1Call	none	verified	docs/exegp/notes/battle-loop.md	Called by sub-sub 1 of the battle setup
-0x08042A84	A89J	func	gBattleSetupSub1Branch	none	verified	docs/exegp/notes/battle-loop.md	Called by sub-sub 1; returns the byte it branches on
-0x0804663D	A89J	func	gTransitionListEntry1	none	verified	docs/exegp/notes/transitions.md	Transitions list 0x082ADDA4 entry 1 routine
-0x08026944	A89J	func	gSavefileListEntry	none	verified	docs/exegp/notes/savefile.md	One of the six entries at 0x080268C4
-0x083B94D4	A89J	table	gTextListStart	-	verified	docs/exegp/notes/text-tables.md	The start of the list that entry 2 of the master text table points at
-0x02003230	A89J	ram	gTaskBlock2	-	verified	docs/exegp/notes/tasks.md	One of the task blocks cleared by the task init (also +0x0E gets 0xFF)
-0x08036990	A89J	func	gSubtractCaller1	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (reads the value from 0x082AA258)
-0x08036A92	A89J	func	gSubtractCaller2	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80
-0x0803930C	A89J	func	gSubtractCaller3	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
-0x0803B4F6	A89J	func	gSubtractCaller4	none	verified	docs/exegp/notes/damage-and-status.md	A call site of the subtract-if-enough routine 0x0803FD80 (indexes by record +0x469A)
-0x081D93DC	A89J	table	gChunkDirectory	none	verified	docs/exegp/notes/e1e-table.md	The chunk directory; holds a record with word 0 = 0x081E0000
-0x08457644	A89J	table	gTextGroup2Table	none	verified	docs/exegp/notes/text-groups.md	Text group table 2 third word
-0x0814D6F4	A89J	data	gTaskStateTrailingWord1	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
-0x0814DBA4	A89J	data	gTaskStateTrailingWord2	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
-0x02004E44	A89J	ram	gGateByte	byte	verified	docs/exegp/notes/gate.md	The low-nibble gate byte; its writer is unidentified
-0x080335CC	A89J	func	gChipEffectFallback	none	verified	docs/exegp/notes/chip-effects.md	The fallback target of the 162 empty entries of the 255 entry chip effect dispatch
-0x0800D150	A89J	func	gSaveStructWrite	none	verified	docs/exegp/notes/savefile.md	Writes the save struct from a level and a count (neither writes +1)
-0x02004828	A89J	ram	gRandomHalfword	halfword	verified	docs/exegp/extract-map.md	The signed halfword that RandomHalfword 0x08005294 reads
-0x0804A0F8	A89J	func	gInputPlayerSelect	none	verified	docs/exegp/notes/battle-loop.md	The input phase helper calls it: zero reads +0x19C, else +0x1A0
-0x0800E7FC	A89J	func	gBattlePhaseHelper	none	verified	docs/exegp/notes/battle-loop.md	The setup phase calls it: reads 0x02005130 + 0x14 and copies +0xC and +0xE
-0x08000419	A89J	func	gSceneTickThumb	none	verified	docs/exegp/notes/tasks.md	The scene tick 0x08000418 with its Thumb bit (a word in 0x08000410)
-0x080004FD	A89J	func	gSceneTickCompanion	none	verified	docs/exegp/notes/tasks.md	The companion word after 0x08000419 in 0x08000410
-0x0804DA10	A89J	func	gSignedDivide	none	verified	docs/exegp/extract-map.md	The signed divide called by RandomHalfword 0x08005294
-0x080052C8	A89J	data	gRandomStateLiteral	none	verified	docs/exegp/rom-map.md	The only dword literal of 0x02004828 (outside the battle code)
-0x08047A6E	A89J	func	gDamageCandidateSub	none	verified	docs/exegp/notes/damage-and-status.md	A sub then store site: evaluates (value * 8 - value) * 16 + 32
-0x080264A5	A89J	data	gSceneEntryWord	none	verified	docs/exegp/notes/tasks.md	The word handed to 0x08000E80 at the end of the scene tick
-0x0804D82C	A89J	func	gMemCopyHelper	none	verified	docs/exegp/rom-map.md	The copy helper for 0x08055844 to 0x06007800 and 0x0804E024 to 0x03002420
-0x0804E024	A89J	data	gIwramTemplate	8 bytes	verified	docs/exegp/rom-map.md	8 bytes copied to IWRAM 0x03002420
-0x08105D70	A89E	table	gTileIndexMap	13 x 12 bytes	verified	docs/exegp/regions.md	US copy of gTileIndexMap at JP 0x0815F5F8
-0x08106514	A89E	data	gRegionB	(resource)	verified	docs/exegp/regions.md	US copy of gRegionB at JP 0x08160000
-0x08106D7C	A89E	table	M4APlayerTable	12 bytes x 7	verified	docs/exegp/regions.md	US copy of M4APlayerTable at JP 0x08160604
-0x0816E314	A89E	table	gFrameStateOffsets	u16 list	verified	docs/exegp/regions.md	US copy of gFrameStateOffsets at JP 0x081C7B9C
-0x0817313C	A89E	table	gBattleObjectKindTable	s8 per kind	verified	docs/exegp/regions.md	US copy of gBattleObjectKindTable at JP 0x081CC438
-0x081731E0	A89E	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/regions.md	US copy of BattleBgDescriptors at JP 0x081CC4DC
-0x08173FAC	A89E	table	gRecords4	4-byte records	verified	docs/exegp/regions.md	US copy of gRecords4 at JP 0x081CD2A8
-0x08186D04	A89E	data	gRegionD	(resource)	verified	docs/exegp/regions.md	US copy of gRegionD at JP 0x081E0000
-0x08226720	A89E	table	gTextIdMap	bytes	verified	docs/exegp/regions.md	US copy of gTextIdMap at JP 0x082A0DE0
-0x087264E4	A89E	table	gTextListBand2Eleven	11 x ptr	verified	docs/exegp/regions.md	US copy of gTextListBand2Eleven at JP 0x0873AB98
-0x08741784	A89E	table	BattleBgMaps	u32[51]	verified	docs/exegp/regions.md	US copy of BattleBgMaps at JP 0x087566EC
-0x087493B0	A89E	table	BattleBgGraphics	u32[51]	verified	docs/exegp/regions.md	US copy of BattleBgGraphics at JP 0x0875E318
-0x0822740C	A89E	table	gChipData	249 x 16B	verified	docs/exegp/regions.md	US copy of gChipData at JP 0x082A1AE0
-0x082298F0	A89E	table	gChipRecordTable	249 x 20B	verified	docs/exegp/regions.md	US copy of gChipRecordTable at JP 0x082A3FC4
+0x082AA4F0	A89J	table	gSceneSubStates13to15	14 x word	verified	docs/exegp/notes/scene.md	States 13, 14 and 15 share this sub-table: 13 routines then 1 record
+0x082AB174	A89J	table	gSceneSubState17	15 x word	verified	docs/exegp/notes/scene.md	State 17 sub-table: 13 routines then 2 records
+0x082AB474	A89J	table	gSceneSubState16	5 x word	verified	docs/exegp/notes/scene.md	State 16 sub-table: 5 routines and no records
+0x082AC6D0	A89J	table	gSceneSubState18	13 x word	verified	docs/exegp/notes/scene.md	State 18 sub-table: 13 routines and no records
+0x082AD098	A89J	table	gBattleNestedTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nested dispatch under state 12 entry 7, indexed by record +0x04
+0x082ADDA4	A89J	table	gSceneSubState6	6 x word	verified	docs/exegp/notes/scene.md	State 6 sub-table: 3 routines then 3 records
 0x0832B6C0	A89E	table	gChipEffectTable	174 x 20B	verified	docs/exegp/regions.md	US copy of gChipEffectTable at JP 0x08334380
-0x08486A5C	A89E	table	gCardsTable	148 records	verified	docs/exegp/regions.md	US copy of gCardsTable at JP 0x081EEA1A
-0x08056B3C	A89E	data	gAssetBlockStart	-	verified	docs/exegp/regions.md	US copy of gAssetBlockStart at JP 0x08056844
 0x0832C458	A89E	table	gChipEffectTableEnd	-	verified	docs/exegp/regions.md	US copy of gChipEffectTableEnd at JP 0x08335118
+0x08334380	A89J	table	gChipEffectTable	174 x 20B	verified	docs/exegp/notes/chip-effect-table.md	The 174 record table the chip data field +0x0E indexes (times 20)
+0x08335118	A89J	table	gChipEffectTableEnd	-	verified	docs/exegp/notes/chip-effect-table.md	The end of the 174 record chip effect table
 0x083A8D44	A89E	table	gAlphabetTable	-	verified	docs/exegp/regions.md	US copy of gAlphabetTable at JP 0x083B96A4
-0x08444B70	A89E	table	gTextGroup2Table	none	verified	docs/exegp/regions.md	US copy of gTextGroup2Table at JP 0x08457644
-0x080F1D38	A89E	data	gTaskStateTrailingWord2	none	verified	docs/exegp/regions.md	US copy of gTaskStateTrailingWord2 at JP 0x0814DBA4
-0x0822B9DC	A89E	table	gNamePointerArray	609 x ptr	verified	docs/exegp/regions.md	US copy of the 609-word name pointer group array at JP 0x082A6094; 108/249/249 groups
-0x0822BB8C	A89E	table	gChipNamePointer	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip and navi name pointer array at JP 0x082A6248
-0x0822C35C	A89E	table	gChipDescMaster	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip description master at JP 0x082A6A18
-0x08173180	A89E	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/regions.md	US copy of the battle object vtable at JP 0x081CC47C
-0x082A3EFC	A89J	table	gTextArray49	49 x ptr	verified	docs/exegp/regions.md	49 ascending pointers to attack and SP name strings; entry 0 is ChgShot
-0x08229828	A89E	table	gTextArray49	49 x ptr	verified	docs/exegp/regions.md	US copy of the 49-entry attack and SP name array at JP 0x082A3EFC; entry 0 is ChgShot
-0x0800C250	A89E	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/regions.md	US copy of RemapObjectKind at JP 0x0800C000 (same first 20 bytes)
-0x0800C4B4	A89E	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/regions.md	US copy of BattleObjectFlagTest at JP 0x0800C264 (same first 32 bytes)
-0x0800C964	A89E	fn	InitBattleBackground	r0=obj	verified	docs/exegp/regions.md	US copy of InitBattleBackground at JP 0x0800C714 (same first 32 bytes)
-0x0800CA10	A89E	fn	StepBattleBackground	r0=obj	verified	docs/exegp/regions.md	US copy of StepBattleBackground at JP 0x0800C7C0 (same first 32 bytes)
-0x0800CA98	A89E	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/regions.md	US copy of WriteBattleBgOffsets at JP 0x0800C848 (same first 32 bytes)
-0x0800CB70	A89E	fn	UploadBattleBgFrame	r0=obj, r1=frame	verified	docs/exegp/regions.md	US copy of UploadBattleBgFrame at JP 0x0800C920 (same first 32 bytes)
-0x0800D6E0	A89E	fn	DrawTextId	r0=record, r1=id16, r2=byte	verified	docs/exegp/regions.md	US copy of DrawTextId at JP 0x0800D490 (same first 32 bytes)
-0x0800D800	A89E	fn	FormatText	r0=record, r1=byte, r2=id16	verified	docs/exegp/regions.md	US copy of FormatText at JP 0x0800D5B0 (same first 32 bytes)
-0x08011C90	A89E	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord20 at JP 0x08011A40 (same first 16 bytes)
-0x08011CAC	A89E	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord4 at JP 0x08011A5C (same first 16 bytes)
-0x08011CC4	A89E	fn	GetTopTwoBitsPointer	r0=16-bit value -> word	verified	docs/exegp/regions.md	US copy of GetTopTwoBitsPointer at JP 0x08011A74 (same first 12 bytes)
-0x0800BEE0	A89E	func	gScreenSetup	none	verified	docs/exegp/regions.md	US copy of gScreenSetup at JP 0x0800BC90 (same first 64 bytes)
-0x0800D3A0	A89E	func	gSaveStructWrite	none	verified	docs/exegp/regions.md	US copy of gSaveStructWrite at JP 0x0800D150 (same first 64 bytes)
-0x0800D420	A89E	func	gFadeClearLoop	none	verified	docs/exegp/regions.md	US copy of gFadeClearLoop at JP 0x0800D1D0 (same first 64 bytes)
-0x0800D840	A89E	fn	DrawText	r4=group, r2=index	verified	docs/exegp/regions.md	US copy of DrawText at JP 0x0800D5F0 (same first 12 bytes)
-0x0801B91C	A89E	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/regions.md	US copy of ObjectDispatchInner at JP 0x0801B6CC (same first 18 bytes)
-0x0801B900	A89E	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/regions.md	US copy of ObjectDispatchOuter at JP 0x0801B6B0 (same first 4 bytes)
-0x0800B2B4	A89E	func	gGateCheck2	none	verified	docs/exegp/regions.md	US copy of gGateCheck2 at JP 0x0800B08C (same first 80 bytes, shift 0x228)
-0x0800B2D8	A89E	func	gState6GateCheck	none	verified	docs/exegp/regions.md	US copy of gState6GateCheck at JP 0x0800B0B0 (same first 80 bytes, shift 0x228)
-0x0800B308	A89E	fn	State6Gate	(void)->bool	verified	docs/exegp/regions.md	US copy of State6Gate at JP 0x0800B0E0 (same first 60 bytes, shift 0x228)
-0x0200B9C2	A89J	ram	gEffectDispatchByte	u8	verified	docs/exegp/notes/effect-dispatch.md	The chip effect dispatch byte 0x0200B810+0x1B2: 0xFF at the battle start, 0xFE otherwise; the dispatcher is not reached
-0x0200746C	A89J	ram	gBattleDeckRecord	deck record	verified	docs/exegp/notes/battle-structures.md	The selected deck record ([0x020070A4]): +0x0E 160, +0x10 80, 11 filled entries
-0x0802F2A8	A89J	func	gCheckAttackMiss	u8 accuracy, defense, source, stage -> 0 hit / 1 miss	verified	docs/exegp/notes/round9-action-effects.md	Skips the accuracy draw at a limit of 100 or higher, otherwise compares a roll from 1 through 99
-0x0802D214	A89J	func	gScaleProgramDamage	attack, defending and acting elements, field, kind, AP -> damage	verified	docs/exegp/notes/round10-stage.md	Quantizes AP, adds element and field bonuses, rounds up to tens on measured program attacks
-0x0803F6B8	A89J	func	gProgramBlockedOnHoles	u16 effect -> bool	verified	docs/exegp/notes/round11-fields.md	Checks the effect word in the field-5 program branch before accuracy
-0x0200B82D	A89J	ram	gBattleField	u8	verified	docs/exegp/notes/round11-fields.md	Current field 0 through 6, writable by programs 184 through 190
-0x0802F684	A89J	func	gApplyFieldPhase	battle state in r0	verified	docs/exegp/ROUND12-ACCEPTANCE.md	Applies grass, lava or poison after the selected records and Navi attempts on the tested route
-0x0200B99C	A89J	ram	gPlayerSlotInSavedGauge	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Player L/R press saves the gauge here before clearing 0x0200B99A. The saved gauge determines the insertion cutoff.
-0x0200B9A4	A89J	ram	gPlayerSlotInRequest	u8	verified	docs/exegp/notes/round16-player-slot-in.md	At manual registration 0x10 selects R and 0x01 selects L. Changes again on entry.
-0x0200B9AC	A89J	ram	gPlayerSlotInButton	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Latched player slot choice in the first action window. R writes 0x10, L writes 0x01. Both pressed select L.
-0x08064154	A89E	table	ChipIconMap	249 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Four u16 tile indices per chip ID
-0x080649BC	A89E	data	ChipIconTiles	4bpp	verified	docs/exegp/notes/regional-graphics.md	Icon tile sheet with five 16-color palettes immediately before the sheet
-0x0817344C	A89E	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/regional-graphics.md	Absolute order pointer and frame count for the background descriptor sequence index
 0x083B7328	A89E	table	ShotGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Shot OBJ descriptor with separate palette
 0x083B7378	A89E	table	ShotChargePalette	16 x RGB555	verified	docs/exegp/notes/regional-graphics.md	Shared shot and charge OBJ palette
+0x083B9364	A89J	table	gTextGroupTable2	-	verified	docs/exegp/notes/text-groups.md	Text group table 2: record 0x083B96A0 points at the codes
+0x083B94D4	A89J	table	gTextListStart	-	verified	docs/exegp/notes/text-tables.md	The start of the list that entry 2 of the master text table points at
+0x083B96A4	A89J	table	gAlphabetTable	-	verified	docs/exegp/notes/alphabet.md	The alphabet/code list
 0x083CD0CC	A89E	table	NeedlesGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Needles OBJ descriptor with embedded palette reference
 0x083EADEC	A89E	table	ChargeGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Charge OBJ descriptor with separate palette
 0x08415D50	A89E	data	SatelliteTiles	8 x 0x160 bytes	verified	docs/exegp/notes/regional-graphics.md	Satellite OBJ tile rows
@@ -363,19 +358,26 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0842F06C	A89E	table	Navi200ScriptPointers	23 x ptr	verified	docs/exegp/notes/regional-graphics.md	Navi 200 token and duration streams
 0x08431AF0	A89E	table	Navi239ScriptPointers	23 x ptr	verified	docs/exegp/notes/regional-graphics.md	Navi 239 token and duration streams
 0x08431C9C	A89E	table	Navi200Tokens	37 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 200 OBJ parts pointer, count and graphics index
+0x08433C44	A89J	table	gTextListBand0Nine	9 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 9 groups
+0x08440644	A89J	table	gTextListBand0Pair1	2 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 2 groups
 0x084443C0	A89E	table	Navi239Tokens	30 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 239 OBJ parts pointer, count and graphics index
+0x08444B70	A89E	table	gTextGroup2Table	none	verified	docs/exegp/regions.md	US copy of gTextGroup2Table at JP 0x08457644
 0x08444C10	A89E	table	Navi200Graphics	32 x 20 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 200 OBJ graphics and palette descriptors
+0x08457644	A89J	table	gTextGroup2Table	none	verified	docs/exegp/notes/text-groups.md	Text group table 2 third word
+0x08486A5C	A89E	table	gCardsTable	148 records	verified	docs/exegp/regions.md	US copy of gCardsTable at JP 0x081EEA1A
 0x08551360	A89E	table	Navi239Graphics	23 x 20 bytes	verified	docs/exegp/notes/regional-graphics.md	Navi 239 OBJ graphics and palette descriptors
-0x0200B814	A89J	ram	gBattleVerdict	u8	verified	docs/exegp/notes/round23-decision.md	Time-up verdict with winner in the high nibble and deciding criterion in the low nibble
-0x0802D32C	A89J	fn	RestoreTurnRecords	r0=stage	verified	docs/exegp/notes/round23-decision.md	Restores selected SP and applies pending socket HP clears before the turn-ten check
-0x0802E7BC	A89J	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round23-decision.md	After turn ten compare destroyed chips, then missing Navi HP, then the low bit of one extra draw
-0x0803FDC8	A89J	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	Advance the battle word at 0x020070F8 and return it
-0x080400A8	A89E	fn	BattleRandom16	(void) -> u16	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x0803FDC8, verified for every initial word
-0x080291EC	A89E	fn	gBattleStageArrayInit	r0=pointers, r1=Navi, r2=slots, r3=mode	verified	docs/exegp/notes/round35-blues-elemental.md	US counterpart of 0x08028F44, automatic mode tested for every seed
-0x0802EA64	A89E	fn	BattleTimeUpDecision	r0=stage -> packed verdict	verified	docs/exegp/notes/round36-empty-grids.md	US counterpart of 0x0802E7BC, verified in 1920 decision tests per region
-0x08033B3C	A89J	fn	BattleSlotInStep	r0=stage	verified	docs/exegp/notes/round37-sockets.md	State 0 chooses player or opponent and resolves one Slot-In cutoff
-0x08033DE4	A89E	fn	BattleSlotInStep	r0=stage	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08033B3C, state 0 tested with 12600 controls
-0x08150EBC	A89J	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	Index by saved gauge divided by 5, insert below cutoff
-0x080F56B4	A89E	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08150EBC
-0x0200B99D	A89J	ram	gOpponentSlotInSavedGauge	u8	verified	docs/exegp/notes/round37-sockets.md	Stage +0x18D, consumed and cleared by the opponent Slot-In decision
-0x0200B9A8	A89J	ram	gOpponentSlotInRequest	u8	verified	docs/exegp/notes/round37-sockets.md	Opponent L in low nibble, R in high nibble, 2 requests the decision
+0x08572BB8	A89J	table	gTextListBand0Eight	8 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 8 groups
+0x08708280	A89J	table	gFontTable	51 x word-relative offset	verified	docs/exegp/notes/sample-bank.md	A text font: each record is a bitmap of rows by span pixels, size 4 + span * rows * 2
+0x08709A80	A89J	table	gEncodingTable	51 x ptr	verified	docs/exegp/notes/text.md	Absolute pointers to records of one pointer word, u16 codes and a 0xFE00 terminator
+0x08709F40	A89J	table	gTextTailTable	-	verified	docs/exegp/notes/text-tail.md	The encoding lists the text tables end with
+0x08709F80	A89J	table	gTextListBand2TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
+0x08720F80	A89J	table	gTextListBand1TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
+0x08723F80	A89J	table	gTextListBand0TwentyNine	29 x ptr	verified	docs/exegp/notes/text-groups.md	A 29-string list shared by 29 groups in its band; bands 0 and 1 hold pointers, band 2 offsets
+0x087264E4	A89E	table	gTextListBand2Eleven	11 x ptr	verified	docs/exegp/regions.md	US copy of gTextListBand2Eleven at JP 0x0873AB98
+0x0873AB98	A89J	table	gTextListBand2Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 2 list shared by 11 groups
+0x08741784	A89E	table	BattleBgMaps	u32[51]	verified	docs/exegp/regions.md	US copy of BattleBgMaps at JP 0x087566EC
+0x087493B0	A89E	table	BattleBgGraphics	u32[51]	verified	docs/exegp/regions.md	US copy of BattleBgGraphics at JP 0x0875E318
+0x08753A28	A89J	table	gTextListBand1Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 1 list shared by 11 groups
+0x08754490	A89J	table	gTextListBand0Eleven	11 x ptr	verified	docs/exegp/notes/text-groups.md	Band 0 list shared by 11 groups
+0x087566EC	A89J	table	BattleBgMaps	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to map headers with width and height at +4 and +6
+0x0875E318	A89J	table	BattleBgGraphics	u32[51]	verified	docs/exegp/notes/battle-backgrounds.md	Word-relative offsets to banks of 20-byte graphics frame records
