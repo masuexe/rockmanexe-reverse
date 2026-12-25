@@ -157,6 +157,7 @@ Target ROMs
    - [Round 35 ProtoMan vs elemental Navis](notes/round35-blues-elemental.md) — Fourth or fifth draw for targeting, spent slots and JP/US automatic selection
    - [Round 36 empty grids](notes/round36-empty-grids.md) — All 64 ordered pairings and the US time-up decision
    - [Round 37 socket-only mirrors](notes/round37-sockets.md) — Manual and automatic R/L entries, simultaneous attacks and JP/US cutoffs
+   - [Round 38 manual Slot-In windows](notes/round38-slot-windows.md) — Post-selection, post-inserted-attack and post-short windows plus JP/US registration parity
    - [notes/battle-hud.md](notes/battle-hud.md) — The battle HUD elements and the bottom gauge
      (0% at the start, 30% at press 121)
    - [notes/battle-animation.md](notes/battle-animation.md) — The battle waits for input (3000 idle
