@@ -75,9 +75,11 @@ Loaded by `0x0800C1CC` (`A89J`, pointer pool at `0x0800C22C`; `A89E` pointer poo
 | Index | `A89J` / `A89E` (identical) | Tile Bytes | Copy Word | Palette | Content |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 0 | `0x08322B80` | `0x0400` | `0x00200020` | `0x08322FF8` | Gray/steel horizontal speedline strip (`256×8`) |
-| 1 | `0x08322B94` | `0x0400` | `0x00200100` | `0x08323418` | Cobalt-blue horizontal speedline strip (`256×8`, Slot-In / special BG takeover) |
-| 2 | `0x08322BA8` | `0x0400` | `0x00200100` | `0x08323838` | Orange-gold horizontal speedline strip (`256×8`, Meteors / heavy Fire takeover) |
+| 1 | `0x08322B94` | `0x0400` | `0x00200100` | `0x08323418` | Cobalt-blue horizontal speedline strip (`256×8`, BG ID `0x3D` — Left/P1 Slot-In BG takeover, `0x0801CC88` / `0x0801CD3C`) |
+| 2 | `0x08322BA8` | `0x0400` | `0x00200100` | `0x08323838` | Orange-gold horizontal speedline strip (`256×8`, BG ID `0x3E` — Right/P2 Slot-In BG takeover, `0x0801CC88` / `0x0801CD3C`) |
 | 3–5 | `0x08322BBC..0x08322BE4` | `0x1380..0x2440` | `0x00200100` | `0x08324BD8..0x08328658` | Full dramatic battle BG takeovers |
+
+> Slot-In speedline lifecycle (`A89J` `0x0801CC88`, `0x0801CD3C`, `0x0803420E → 0x0800E9A0`): speedlines are exclusive to Slot-In (normal Program/Navi attacks never switch BG2); P1 (`side == 0`) loads `0x3D` (blue) and P2 (`side == 1`) loads `0x3E` (orange), persisting through the remainder of the turn until `0x0803420E` restores the saved stage BG2 (`[0x02005130 + 0x2]`).
 
 ### Verified Combat VFX OBJ Sheets (`0x21` 20-byte Descriptors)
 
