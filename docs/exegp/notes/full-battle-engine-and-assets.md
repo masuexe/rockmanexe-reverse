@@ -128,7 +128,7 @@ All descriptors below have byte-identical 4bpp tile and 16-color palette payload
 | `2` | `0x08012025` | `4..=15` (`ShotGun..HeatShot`), `239` | `11 → 12 → 13 → 0` at home | `164` (`0x080120C8`) |
 | `3` | `0x0801213D` | `22` throw/bomb/elec/raton chips | `15 → 16 → 0` at home | `131` (`0x080121A8`), `146` (`0x080121FA`) |
 | `4` | `0x080122B5` | `20..=22` (`JungleBomb1..3`) | `2` → warp `-40px` (`x_rel = -100`) → `15 → 16` → `2` → home `1 → 0` | `152` (warp), `131` (throw) |
-| `5` | `0x080123FD` | `21` Sword chips (`23..=32, 36..=37, 39, 141..=143, 160, 175, 177..=179`) | `2` → warp `+54px` (`x_rel = -6`) → `1 → 18 → 19` → `2` → home `1 → 0` | `152` (warp), `135` (slash) |
+| `5` | `0x080123FD` | `21` Sword chips (`23..=32, 36..=37, 39, 141..=143, 160, 175, 177..=179`) | `2` → warp `+54px` (`x_rel = -6`) → `1 → 18 → 19` → `2` → home `1 → 0` | `152` (warp), `129` (sword slash in `gBattleImpactScripts[30..=40,115..=118]`) |
 | `6` | `0x08012571` | `67` Support/Barrier/Recover/Field/Buff chips | `0` (idle at home while VFX plays) | `132` (barrier), `160` (heal/buff), `159`/`150` |
 | `7` | `0x08012631` | `7` Heavy melee chips (`46..=47, 81..=82, 84..=86`) | `2` → warp `+54px` (`x_rel = -6`) → `1 → 21 → 22` → `2` → home `1 → 0` | `152` (warp), `159` |
 | `8` | `0x080127A9` | All 49 Navis (`200..=248`) | Dispatches `gNaviAttackHandlers` (`0x0829E42C`): standard `8 → 9 → 10 → 0`; warpers: `201` Roll `+64px` (`+4.0`, `152`), `202` GutsMan `+54px` (`152`/`123`), `206` BassGS `+40px` (`-20.0`), `220` KnightMan `+54px` (`152`), `232` MetalMan `+54px` (`152`/`135`), `233` KingMan (`162`/`135`/`152`); special scripts: `208` `15→16`, `223` `8→9`, `230/236/247` `11→9→10`, `237/246` `11→12`, `238/245` `11→12→13` (`164`); `200/248` charge `166` + buster `122` | Per-Navi (`122`/`123`/`135`/`144`/`148`/`149`/`152`/`162`/`163`/`164`/`165`/`166`) |
@@ -142,3 +142,38 @@ All descriptors below have byte-identical 4bpp tile and 16-color palette payload
 ### Hit/Impact Timeline Scripts (`gBattleImpactScripts` at `A89J 0x082A0808`)
 
 `0x08017420` reads 139 impact timeline scripts (`12B` per step, `u16` M4A SFX ID at `+0xA` played at `0x080175C4`). Primary hit impact SFX IDs are **`155`** (532 references), **`123`** (411 references), and **`130`** (160 references), while **`152`** is exclusively the Navi warp/teleport sound (not a hit impact). Per-Navi VFX spawn anchors live at `0x0829E598` (`49 × 4B` signed 8.8 `dx, dy`) paired with head/muzzle anchors at `0x0829E65C`.
+
+## 9. Unified Battle OBJ Meta-Sprite Categories, `gBattleImpactScripts` Runtime & Active Defenses (Verified 2026-12-26)
+
+### Master OBJ Sprite Category Tables (`A89J` / `A89E`)
+
+`0x0800D5B0` loads every battle OBJ sprite from three parallel 67-category pointer tables (`scripts` / `tokens` / `records`, all sharing the exact Navi meta-sprite format):
+
+| Category | Count | `A89J` (`scripts / tokens / records`) | `A89E` (`scripts / tokens / records`) | Role |
+| :--- | :--- | :--- | :--- | :--- |
+| `0 / 1` | `40` | `0x08440644 / 0x08443644 / 0x08457644` | `0x0842EFCC / 0x08431BFC / 0x08444B70` | All 49 Navis (`200..=248`) |
+| `2 / 8` | `92` | `0x083B9364 / 0x083BA020 / 0x083C2808` | `0x083A8A04 / 0x083A96C0 / 0x083B1E50` | Attack / projectile / weapon / `obj[15]` VFX |
+| `3 / 9` | `20` | `0x08408770 / 0x08408AA0 / 0x0840B908` | `0x083F70F8 / 0x083F7428 / 0x083FA290` | Active defense / barrier / aura / `obj[5]` VFX |
+| `4` | `19` | `0x08417E94 / 0x08418134 / 0x0841B124` | `0x0840681C / 0x08406ABC / 0x08409AAC` | Hit / impact / explosion / `obj[14]` VFX |
+| `5 / 10 / 11` | `5` | `0x08433C44 / 0x08433E44 / 0x08434444` | `0x084225CC / 0x084227CC / 0x08422DCC` | Battle UI / reticles / damage digits |
+| `6` | `1` | `0x08431244 / 0x084312C4 / 0x08431544` | `0x0841FBCC / 0x0841FC4C / 0x0841FECC` | Battle ribbon banners |
+| `7` | `7` | `0x08435444 / 0x08435544 / 0x08435C44` | `0x08423DCC / 0x08423ECC / 0x084245CC` | Operator cut-in portraits |
+
+- Master category bases: `A89J` `0x081CC844 / 0x081CC950 / 0x081CCA5C`, `A89E` `0x08173548 / 0x08173654 / 0x08173760`.
+- **OAM part record (`12B`, read by `0x08003370`)**: `dx_fp: i16`, `dy_fp: i16`, `shape: u8`, `size: u8`, `tile_idx: u16`, **`p[8]: u8` per-part HFLIP** (OAM Attr1 bit 12), **`p[9]: u8` per-part VFLIP** (OAM Attr1 bit 13), `p[10..12]`.
+- **Blank/blink frame tokens**: 6 `cat 2` tokens (`(2,0,11)`, `(2,5,0)`, `(2,22,10)`, `(2,38,5)`, `(2,55,15)`, `(2,56,8)`) encode empty frames via `t_len == 0, chunk == 0` (`copy == 0x00210000`).
+- **Multi-palette records**: Each 20-byte `0x21` record carries `p_len / 32` palettes (`1..=9`), selected by `[obj+0x1F] >> 4`.
+
+### `gBattleImpactScripts` (`obj[3]`), `obj[14]`, `obj[15]`, `obj[4]`, `obj[5]`, `obj[7]`, `obj[9]`
+
+All tables below are **100% byte-identical** between `A89J` and `A89E` (constant delta `-0x7A6C0` in `A89E` for `0x0829Exxx..0x082A1xxx`):
+
+| Table | `A89J` | `A89E` | Verified Format & Semantics |
+| :--- | :--- | :--- | :--- |
+| `gBattleImpactScripts` (`139 × ptr`) | `0x082A0808` | `0x08226148` | Sequence of `12B` steps `{ flags, signal, kind, effect_id, z_prio: i8, delay, x_fp: i16, y_fp: i16, sfx: u16 }` terminating when `(flags & 3) != 0`. Sync gating (`flags >> 4`): `bit 4` skips if `missed` (`sync bit 0`), `bit 5` skips if `guarded` (`sync bit 1`), `(flags>>4)&7 == 4` runs **only** if `guarded`. Position mode `(flags >> 2) & 3`: `0` absolute, `1` `base + pos`, `2` `pos - def_anchor.x`, `3` `base + pos - def_anchor.x`. `z_prio > 0` renders behind Navis, `z_prio <= 0` in front. `kind == 0` spawns `obj[14]`, `kind == 1` spawns `obj[15]`. |
+| `gObj14ImpactSprites` (`20 × 3B`) | `0x082A11AC` | `0x08226AEC` | `(cat4_sub, script_id, pal)` one-shot `cat 4` impact/explosion/guard-spark sprites. |
+| `gObj15VfxSequences` (`65 × ptr`) | `0x082A1344` | `0x08226C84` | Multi-step `4B` `{ flags, cat2_sub, script_id, hold_frames }` sequences (`pal = flags >> 4`; `bit 2` inverts HFLIP on Right side; `bit 1` waits for script end before `hold_frames`; `bit 0` terminal). |
+| `gObj7ToImpact` (`50 × u8`) | `0x082A0D98` | `0x082266D8` | Maps `obj[7]` IDs to `gBattleImpactScripts` indices for Action 3 `sub 16..=18` (`0x0829E404`), Action 5 Swords (`0x08146068` / US `0x080E9BE4`, `15B`), Action 6 Support/Waves/Counters (`0x0829E413`, `23B`), Action 7 Heavy (`0x08146077` / US `0x080E9BF3`, `7B`), and Action 14 `FlameCrash` (`obj7 = 48 -> impact 136`). |
+| `gObj4ShotImpactIds` (`12 × u8`) | `0x082A0A48` | `0x08226388` | Action 2 ShotGun/Bubbler/HeatShot muzzle (`cat 2 sub 5`) spawns `gBattleImpactScripts[2..=13]` at `(+60.0, -22.0)` 2 frames after launch. |
+| `gObj9BombTables` (`16×2B + 16B`) | `0x082A0EF8` | `0x08226838` | Arcing `obj[9]` bombs (`vx = +848/256`, `vy0 = -6.0`, `ay = +0.5` until `y > -15.0`) using `cat 2` sprites at `0x082A0EF8` and landing impact IDs at `0x082A0F18` (or `impact 14` when guarded). |
+| `gObj5DefenseVisuals` (`32 × 16B`) | `0x082A0A68` | `0x082263A8` | All 32 `def_action == 2` active defenses (`cat 3`): `{ pal_idle, cat3_sub, scr_idle, scr_hit, scr_break, sfx_init, pal_hit, pal_break, dx_fp, dy_fp, flags }`. Indexed via `gDefSubToObj5Map` (`0x0829E574`, `32B`); mapped value `23` selects size-matched shield `[23, 24, 25]` from `0x0829E594` using `gNaviShieldSizeClass` (`0x0829E720`, `49B`). `flags & 1 != 0` positions absolutely at `(dx_fp, dy_fp)`; otherwise relative to `(-55.0 + navi_vfx_anchor.x, navi_vfx_anchor.y)`. |
