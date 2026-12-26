@@ -113,6 +113,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D5B0	A89J	fn	FormatText	r0=record, r1=byte, r2=id16	verified	docs/exegp/notes/dispatch.md	Formats a text id: the high byte is the group and the low byte the index, verified by an mGBA trace
 0x0800D5F0	A89J	fn	DrawText	r4=group, r2=index	verified	docs/exegp/notes/text-tables.md	Two-index text reader: scales each index by 4 and calls 0x08004238 with the string pointer
 0x0800D6E0	A89E	fn	DrawTextId	r0=record, r1=id16, r2=byte	verified	docs/exegp/regions.md	US copy of DrawTextId at JP 0x0800D490 (same first 32 bytes)
+0x0800D79C	A89J	fn	SetObjAnimScript	r0=obj,r1=script_id	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Sets a battle OBJ animation script index (0..=22 for Navis); completion polled via 0x08011D00
 0x0800D800	A89E	fn	FormatText	r0=record, r1=byte, r2=id16	verified	docs/exegp/regions.md	US copy of FormatText at JP 0x0800D5B0 (same first 32 bytes)
 0x0800D840	A89E	fn	DrawText	r4=group, r2=index	verified	docs/exegp/regions.md	US copy of DrawText at JP 0x0800D5F0 (same first 12 bytes)
 0x0800E7FC	A89J	func	gBattlePhaseHelper	none	verified	docs/exegp/notes/battle-loop.md	The setup phase calls it: reads 0x02005130 + 0x14 and copies +0xC and +0xE
@@ -122,6 +123,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08011C90	A89E	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord20 at JP 0x08011A40 (same first 16 bytes)
 0x08011CAC	A89E	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord4 at JP 0x08011A5C (same first 16 bytes)
 0x08011CC4	A89E	fn	GetTopTwoBitsPointer	r0=16-bit value -> word	verified	docs/exegp/regions.md	US copy of GetTopTwoBitsPointer at JP 0x08011A74 (same first 12 bytes)
+0x08016C34	A89J	fn	StartNaviAction	r0=navi,r1=act,r2=sub,r3=target	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Starts an attacker Navi battle action (0..=14) and sub-index from gChipBattleAnimTable
 0x0801B6B0	A89J	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/notes/dispatch.md	Calls 0x0804D9D8 with the handler, then calls 0x0801B6CC
 0x0801B6CC	A89J	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/notes/dispatch.md	Reads the record byte +0x10, indexes 0x082A0EB4 and calls 0x0804D9D8; no bounds check
 0x0801B900	A89E	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/regions.md	US copy of ObjectDispatchOuter at JP 0x0801B6B0 (same first 4 bytes)
@@ -303,6 +305,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08173180	A89E	table	gBattleObjectVTable	24 x ptr	verified	docs/exegp/regions.md	US copy of the battle object vtable at JP 0x081CC47C
 0x081731E0	A89E	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/regions.md	US copy of BattleBgDescriptors at JP 0x081CC4DC
 0x0817344C	A89E	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/regional-graphics.md	Absolute order pointer and frame count for the background descriptor sequence index
+0x08173A08	A89E	table	gChipBattleAnimTable	249 x 4B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of gChipBattleAnimTable (byte-identical to A89J 0x081CCD04)
 0x08173FAC	A89E	table	gRecords4	4-byte records	verified	docs/exegp/regions.md	US copy of gRecords4 at JP 0x081CD2A8
 0x08186D04	A89E	data	gRegionD	(resource)	verified	docs/exegp/regions.md	US copy of gRegionD at JP 0x081E0000
 0x081C0000	A89J	data	gRegionC	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names
@@ -316,6 +319,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081CC4DC	A89J	table	BattleBgDescriptors	8 bytes x 57	verified	docs/exegp/notes/battle-backgrounds.md	Map and graphics bank, sequence, delay, auxiliary ID, height and signed steps
 0x081CC748	A89J	table	BattleBgSequences	8 bytes per sequence	verified	docs/exegp/notes/battle-backgrounds.md	Pointer to frame indices and u32 sequence length
 0x081CC844	A89J	table	gTextMaster	201 x ptr	verified	docs/exegp/notes/text-tables.md	The master text table: one pointer a group, each at a list of string pointers
+0x081CCD04	A89J	table	gChipBattleAnimTable	249 x 4B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Master 4-byte-per-chip battle animation dispatch table [atk_action (0..=14), atk_sub, def_action, def_sub] read at 0x0800E2F8; byte-identical to A89E 0x08173A08
 0x081CD2A8	A89J	table	gRecords4	4-byte records	verified	docs/exegp/notes/objects.md	The 4-byte record table 0x08011A5C indexes; it holds records, not pointers
 0x081D3CC0	A89J	table	gRecords20	0x20-byte records	verified	docs/exegp/notes/objects.md	The 0x20-byte record table 0x08011A40 indexes
 0x081D939C	A89J	table	gBaseList55	55 x 0x20 bytes	verified	docs/exegp/notes/chunk-directory.md	55 ascending records whose word 0 is a multiple of 0x10000; purpose unknown
@@ -331,6 +335,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0822BB8C	A89E	table	gChipNamePointer	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip and navi name pointer array at JP 0x082A6248
 0x0822C35C	A89E	table	gChipDescMaster	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip description master at JP 0x082A6A18
 0x08265280	A89J	table	gTopTwoBitPointers	4 x ptr	verified	docs/exegp/notes/objects.md	The 4-entry pointer table 0x08011A74 indexes; the words are 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0
+0x0829E3C8	A89J	table	gNaviActionHandlers	15 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	15 attacker Navi battle action state machines (0..=14) dispatched by 0x08011EA0 (1=Cannon, 2=Shot, 3=Throw, 4=JungleBomb rear warp -40px, 5=Sword warp +54px, 6=Support idle, 7=Heavy warp +54px, 8=49-Navi table, 9..13=obj6/obj10 VFX, 11=DashAtk vanish, 14=FlameCrash warp +80px)
+0x0829E42C	A89J	table	gNaviAttackHandlers	49 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	49 per-Navi signature attack handlers (200..=248) dispatched by Action 8 at 0x080127A8
+0x0829E598	A89J	table	gNaviVfxAnchors	49 x 4B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	49 signed 8.8 (dx, dy) per-Navi VFX spawn anchors; paired with head/muzzle anchor table at 0x0829E65C
+0x082A0808	A89J	table	gBattleImpactScripts	139 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	139 hit/impact timeline script pointers (12-byte steps, +0xA u16 M4A SFX ID; primary hit SFX 155/123/130) played by 0x08017420
+0x082A0C84	A89J	table	gChipVfxHandlers	68 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	68 chip VFX init/tick handlers dispatched by object type 6 (0x0801A75C / spawner 0x0801A820)
 0x082A0DE0	A89J	table	gTextIdMap	bytes	verified	docs/exegp/notes/dispatch.md	A byte map the dispatch routine 0 indexes by the record +0x11
 0x082A0E84	A89J	table	gObjectDispatch	29 x ptr	verified	docs/exegp/notes/dispatch.md	29 distinct Thumb routines: a text-and-message dispatcher, not chip effects
 0x082A0EB4	A89J	table	gObjectDispatchWindow	17 x ptr	verified	docs/exegp/notes/dispatch.md	Entry 12 of 0x082A0E84, used as its own base: a window, not a second table; the texts a record may choose

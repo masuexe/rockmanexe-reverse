@@ -104,3 +104,41 @@ All descriptors below have byte-identical 4bpp tile and 16-color palette payload
 | Magenta Shockwave & Plasma Orb | `0x0842EC7C` | `0x0841D604` | `96×112` | 1 | 3 `64×32` shockwave rings at `y=0, 32, 64` + `16×16` orb at `(80,64)` |
 | Elemental Hit-Splash / Recovery | `0x084301B0` | `0x0841EB38` | `64×128` | 4 | Wood Green, Elec Yellow, Aqua Blue, Fire Red palettes |
 | Target Reticle, Orbs & Quarter-Rings | `0x0843460C` | `0x08422F94` | `64×32` | 1 | 4+4 `8×8` orbs (`y=0`), `8×8` lock-on corner at `(56,8)`, 4 `16×16` quarter-rings (`y=16`) |
+
+## 8. Battle Animation Dispatch, Stage Alignment & Verified M4A SFX Map (Verified 2026-12-26)
+
+### Stage Floor Vertical Alignment & OAM Mirror Pivot
+
+- **BG1 Stage Floor (`240×32` px)**: Rendered at screen **`y = 68..100`** (`y = 68..=99`; top border `68..70`, cyan panel interior `71..88`, lower front wall `89..99`). The bottom battle dialogue box opens at `y = 88`, sitting flush against the bottom of the cyan panel interior.
+- **Navi OAM Anchors**: Left Navi at `(60, 80)` (`x_rel = -60` from screen center `120`, `0xFFFFC400` in signed 8.8), Right Navi at `(180, 80)` with OAM HFLIP pivoting around `180` (`screen_x = 180 - dx`).
+
+### Master Chip/Navi Battle Animation Table (`gChipBattleAnimTable`)
+
+- **`A89J`**: `0x081CCD04` (`249 × 4B` = `996` bytes, read at `0x0800E2F8`)
+- **`A89E`**: `0x08173A08` (`249 × 4B` = `996` bytes, **100% byte-identical** to `A89J`)
+- Layout per `chip_id (0..=248)`: `[atk_action (0..=14), atk_sub, def_action, def_sub]`.
+- `0x0800E354` calls `StartNaviAction(0x08016C34)` with `(atk_action, atk_sub)` and `0x0800E368` calls `StartNaviReaction(0x08016CAC)` with `(def_action, def_sub)`. `SetObjAnimScript(0x0800D79C)` starts a Navi script (`0..=22`) and `0x08011D00` polls completion.
+
+### All 15 Attacker Action Handlers (`gNaviActionHandlers` at `A89J 0x0829E3C8`)
+
+| Action | Handler (`A89J`) | Chip Coverage | Navi Script Sequence & Warp Offset (from home `x_rel = -60`) | Primary SFX IDs |
+| :--- | :--- | :--- | :--- | :--- |
+| `0` | `0x08011EB9` | `38` (`VarSwrd`, dynamic), `115` | `0` (idle at home) | — |
+| `1` | `0x08011F41` | `1..=3` (`Cannon`), `116`, `155` | `11 → 12 → 13 → 0` at home | `128` (`obj6[22]` `0x080199FE`) |
+| `2` | `0x08012025` | `4..=15` (`ShotGun..HeatShot`), `239` | `11 → 12 → 13 → 0` at home | `164` (`0x080120C8`) |
+| `3` | `0x0801213D` | `22` throw/bomb/elec/raton chips | `15 → 16 → 0` at home | `131` (`0x080121A8`), `146` (`0x080121FA`) |
+| `4` | `0x080122B5` | `20..=22` (`JungleBomb1..3`) | `2` → warp `-40px` (`x_rel = -100`) → `15 → 16` → `2` → home `1 → 0` | `152` (warp), `131` (throw) |
+| `5` | `0x080123FD` | `21` Sword chips (`23..=32, 36..=37, 39, 141..=143, 160, 175, 177..=179`) | `2` → warp `+54px` (`x_rel = -6`) → `1 → 18 → 19` → `2` → home `1 → 0` | `152` (warp), `135` (slash) |
+| `6` | `0x08012571` | `67` Support/Barrier/Recover/Field/Buff chips | `0` (idle at home while VFX plays) | `132` (barrier), `160` (heal/buff), `159`/`150` |
+| `7` | `0x08012631` | `7` Heavy melee chips (`46..=47, 81..=82, 84..=86`) | `2` → warp `+54px` (`x_rel = -6`) → `1 → 21 → 22` → `2` → home `1 → 0` | `152` (warp), `159` |
+| `8` | `0x080127A9` | All 49 Navis (`200..=248`) | Dispatches `gNaviAttackHandlers` (`0x0829E42C`): standard `8 → 9 → 10 → 0`; warpers: `201` Roll `+64px` (`+4.0`, `152`), `202` GutsMan `+54px` (`152`/`123`), `206` BassGS `+40px` (`-20.0`), `220` KnightMan `+54px` (`152`), `232` MetalMan `+54px` (`152`/`135`), `233` KingMan (`162`/`135`/`152`); special scripts: `208` `15→16`, `223` `8→9`, `230/236/247` `11→9→10`, `237/246` `11→12`, `238/245` `11→12→13` (`164`); `200/248` charge `166` + buster `122` | Per-Navi (`122`/`123`/`135`/`144`/`148`/`149`/`152`/`162`/`163`/`164`/`165`/`166`) |
+| `9` | `0x08015231` | `17` chips (`0x0829E4F0` → `obj6`) | `0` (idle at home) | `159`, `141` (aqua), `132` |
+| `10` | `0x080152E9` | `7` chips (`75..=77` Yo-Yo, `107..=109`, `159`; `0x0829E512` → `obj6`) | `11 → 12 → 13 → 0` at home | `163`, `159` |
+| `11` | `0x080153F5` | `48` (`DashAtk`; `0x0829E520` → `obj6[9]`) | `2` (vanish) → hidden during dash sweep → `1 → 0` | `150` |
+| `12` | `0x080154DD` | `10` chips (`51..=54`, `59..=61`, `63..=65`; `0x0829E522` → `obj10`) | `11 → 12 → 0` at home | `159`, `146` |
+| `13` | `0x080155C9` | `15` chips (`91..=94`, `98..=100`, `104..=106`, `112`, `132..=133`, `180..=181`; `0x0829E536` → `obj10`) | `0` (idle at home) | `159`, `138` (wind), `132`/`135` |
+| `14` | `0x0801568D` | `62` (`FlameCrash`) | `2` → warp `+80px` (`+20.0`) → `1 → 15 → 16` → `2` → home `1 → 0` | `149` |
+
+### Hit/Impact Timeline Scripts (`gBattleImpactScripts` at `A89J 0x082A0808`)
+
+`0x08017420` reads 139 impact timeline scripts (`12B` per step, `u16` M4A SFX ID at `+0xA` played at `0x080175C4`). Primary hit impact SFX IDs are **`155`** (532 references), **`123`** (411 references), and **`130`** (160 references), while **`152`** is exclusively the Navi warp/teleport sound (not a hit impact). Per-Navi VFX spawn anchors live at `0x0829E598` (`49 × 4B` signed 8.8 `dx, dy`) paired with head/muzzle anchors at `0x0829E65C`.
