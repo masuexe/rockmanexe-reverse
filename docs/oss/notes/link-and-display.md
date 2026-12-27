@@ -2,6 +2,15 @@
 
 Verified on B6XJ Japanese revision 0, 2026-12-13. Addresses below are Thumb code or data in OV0 unless specified. All overlay file numbers are physical OVT9 IDs. Resolve logical IDs through `gOverlayMap` first.
 
+## NetBattle positions and rocks
+
+Verified 2026-12-27 on B6XJ revision 0. The initialization at OV0 `0x0206B3E0` stores a 0–11 arena index in `[r5+0x0D]`. At `0x0206B440..0x0206B448` it reads the first halfword of the structure pointed to by `[r10+0x48]`, divides by 12 via `0x0205CF18` (ARM9 `0x0200052E`, SWI 9) and stores the remainder.
+
+`SpawnBattleSide` at OV0 `0x0206B328` takes the link branch for mode `>= 9`. The index selects both tables below. All 12 position rows and every ordered list of rocks match the [EXE1 arena table](../../exe1/notes/netbattle-arenas.md) in AREE and AREJ revision 0. Only rock order differs within each of the pairs 2/3, 4/5 and 6/7, giving nine distinct visible arrangements.
+
+- `0x02082C3C` holds 12 rows of four bytes (left x/y, right x/y). The first side comes from `[r5+0x1A] != 0`, and the second is its opposite. The calls to `SpawnBattleMegaMan` are at `0x0206B370` and `0x0206B380`.
+- `0x02082C6C` holds 12 pointers to lists of four-byte records (x, y, variant, HP). The loop at `0x0206B396..0x0206B3C8` stops on x = `0xFF`, expands zero HP to 500 and passes 200 damage to `0x021AC43A`. The two variants used are 4 (1 HP) and 5 (500 HP).
+
 ## Turn 16 and FINAL MATCH (MAX MODE)
 
 `0x0206BFDE` tests mode (`+0x0F >= 9`) and turn (`+0x0C == 16`). Its three battle callers do not declare a draw. `0x0206723C` bypasses the next Custom selection without opening the Custom window, fills six bytes at `+0x78` with `0xFF` and calls `0x02067818`. `0x0206CB36` skips the normal Custom Gauge (`0x02069148`), chip-name HUD (`0x02069288`), and `+0x09 |= 2` (`0x0206C29C`) setup. `0x0206CC06` bypasses the addition to the gauge at `+0x3E`, keeping the gauge hidden and frozen at 0 for the rest of the match.

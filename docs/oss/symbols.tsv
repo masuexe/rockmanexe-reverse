@@ -87,6 +87,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206B004	B6XJ	fn	RefreshDimmingActiveFlag	(void)->u8	verified	docs/oss/diff-vs-exe1.md	[OV0] Computes (gDimController[0].active || gDimController[1].active) and caches in gBattleState[+0x8E]
 0x0206B1C8	B6XJ	fn	TestChipSortBit8	(u16 chip_id)->u32	verified	docs/oss/rom-map.md	[OV0] Calls GetChipData and returns (ChipEntry[+0x0B] & 1)
 0x0206B2F8	B6XJ	fn	StageFieldTilesLoader	(u8 stage_id)->void	verified	docs/oss/extract-map.md	[OV0] Loads OV239..246 via 0x02082BF4 and applies 12-B transfers from StageFieldTiles (0x02082B1C)
+0x0206B328	B6XJ	fn	SpawnBattleSide	r5=battle state	verified	docs/oss/notes/link-and-display.md	[OV0] For mode >= 9 uses the arena index at +0x0D for both Navi positions and ordered rocks
 0x0206B53A	B6XJ	fn	InstallBattleBackgroundAnimations	(void)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Dispatch animation handlers for BG index at [r10+8]+0x0B.
 0x0206B760	B6XJ	fn	SpawnBattleMegaMan	(u8 x,u8 y,u8 side)->Object*	verified	docs/oss/diff-vs-exe1.md	[OV0] Spawns Act00_MegaMan and sets obj+0x26=1 (0x0206B788) so damage intake runs live during dimming
 0x0206BC82	B6XJ	fn	AddChipToStock	(u8 id,u8 code,u8 count)->u32	verified	docs/oss/notes/main-save.md	[OV0] Sets library flag, increments count up to 99 and updates acquisition order.
@@ -175,6 +176,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02082A14	B6XJ	table	BannerSlideOutScales	u8[9]	verified	docs/oss/notes/link-and-display.md	[OV0] Banner bounce + zoom-out scale table [14,12,12,14,16,32,48,64,0xFF]
 0x02082B1C	B6XJ	table	StageFieldTiles	DmaDesc[18]*12B	verified	docs/oss/notes/link-and-display.md	[OV0] Stage field tile DMA descriptors referencing OV239..246 at 0x022B49E0
 0x02082BF4	B6XJ	table	StageOverlayTable	u32[18]	verified	docs/oss/notes/link-and-display.md	[OV0] Logical overlay IDs (747..754 -> OVT9 239..246) per battle stage
+0x02082C3C	B6XJ	table	NetBattleNaviPositions	12 x 4B	verified	docs/oss/notes/link-and-display.md	[OV0] Left x/y and right x/y per NetBattle arena
+0x02082C6C	B6XJ	table	NetBattleRockLists	12 x ptr	verified	docs/oss/notes/link-and-display.md	[OV0] Ordered lists of x, y, variant, HP. Zero HP means 500, x=0xFF ends the list.
 0x02082D38	B6XJ	table	BattleBackgroundAnimHandlers	(fn*[18])	verified	docs/oss/notes/link-and-display.md	[OV0] Eighteen handlers installing tile, palette and scroll scripts via ITCM.
 0x02082E44	B6XJ	table	ChipTable	ChipEntry[240]	verified	docs/oss/rom-map.md	[OV0] 0x20-byte chip definitions (0..239; adds '*' code=27, +0x0C lock_on_cat, and +0x12 art_overlay_id)
 0x02084C44	B6XJ	table	NewGameFolder	u8[30][2]	verified	docs/oss/notes/main-save.md	[OV0] Initial folder copied to 0x02024C3C by 0x0206BA52.

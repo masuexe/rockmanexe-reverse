@@ -6,7 +6,7 @@ Verified on `BR4J` (`exe45.gba`) against `B4WJ` (`exe4.gba`) and `B4WE` (`bn4.gb
 
 | Address (`BR4J`) | EXE4 (`B4WE` / `B4WJ`) | Kind | Description |
 | --- | --- | --- | --- |
-| `0x0800AC80` | `0x0800A424` / `0x0800A3F0` | table | Panel layout table (106 entries × 18 bytes). Referenced by `0x080099F8` and `0x08009A48`. |
+| `0x0800AC80` | `0x0800A424` / `0x0800A3F0` | table | Panel layout table (148 entries × 12 bytes). The decoder reads the pointer at `0x08009A48`. |
 | `0x080C7598` | `0x080FC138` / `0x080FC00C` | table | `gLaunchRecords`: 100 battle settings records × 12 bytes (records `0..95` are link battle stages; `96..99` are special/practice records). |
 | `0x08008192` | — | fn | `GetLaunchRecord(r0=id) -> ptr`: returns `0x080C7598 + id * 12`. |
 | `0x0803C8A8` | `0x0803AA6C` | fn | `PickLinkStageAndBg(r0=pool_idx) -> (r0=stage_id, r1=bg_id)`: rolls random stage record and background ID. |
@@ -19,7 +19,10 @@ Verified on `BR4J` (`exe45.gba`) against `B4WJ` (`exe4.gba`) and `B4WE` (`bn4.gb
 
 ### 2.1 Panel layout table (`0x0800AC80`)
 
-All 106 entries (`0..105`, 18 bytes each) are **100% byte-identical** to EXE4 (`B4WJ` `0x0800A3F0` / `B4WE` `0x0800A424`).
+Verified 2026-12-27 on BR4J, B4WJ and B4WE. All 148 entries (`0..147`, 12 bytes each) are byte-identical across the three builds. On BR4J the table spans `0x0800AC80..0x0800B36F`, followed by Thumb code at `0x0800B370`. Link battles use layout IDs up to `0x84`.
+
+`InitPanelGrid` calls `LoadPanelLayout` at `0x080099B6`. The latter multiplies the layout ID by 12 at `0x08009A20..0x08009A22`. Each of three rows occupies a little-endian word. The loop at `0x08009A2A..0x08009A44` extracts six panel types per row, low nibble first, skipping the high byte. For zero-based column x and row y the panel is `(row_word[y] >> (4*x)) & 15`. The destination starts at `0x02038810` with a cell stride of `0x20` and row stride of `0x100`.
+
 All 96 link battle records (`0..95`) reference the exact same panel layout ID (`+1`) as in EXE4.
 
 ### 2.2 Link battle music (`+3`)

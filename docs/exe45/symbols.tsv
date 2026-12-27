@@ -83,13 +83,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08009486	BR4J	fn	PassAttackDamage	r5=actor	verified	docs/exe45/notes/chip-use.md	Passes halfword +0x2C when record +0x09 bit 0x04 is set, otherwise passes 0
 0x0800963C	BR4J	fn	PassAttackDamage171	r5=actor	verified	docs/exe45/notes/chip-use.md	Same pass as 0x08009486, but chip 0x171 and zero halfwords when byte +7 is 1 or 0x080085E6 is nonzero
 0x0800992E	BR4J	fn	StoreAttackResult	r0=side r2=actor	verified	docs/exe45/notes/chip-use.md	Writes r2 at 0x0203A400 + side*0x50 word +8
+0x0800997C	BR4J	fn	InitPanelGrid	r0=layout ID	verified	docs/exe45/notes/netbattle-stages.md	Clears and initializes the panel grid and calls LoadPanelLayout at 0x080099B6
+0x08009A18	BR4J	fn	LoadPanelLayout	r0=layout ID	verified	docs/exe45/notes/netbattle-stages.md	Decodes 3 packed words at 0x0800AC80 + ID * 12 into the visible 6 x 3 panels
 0x0800A2E2	BR4J	func	gPanelWordRead	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Reads the panel word at a column and row
 0x0800A318	BR4J	func	gPanelCellLookupThunk	r0 r1	verified	docs/exe45/notes/stages.md	Jumps to 0x0800AC34
 0x0800A6F4	BR4J	func	gPanelOnField	r0=column r1=row	verified	docs/exe45/notes/chip-use.md	Returns nonzero when the cell is on the field
 0x0800A708	BR4J	fn	PanelWordAccept	r0=column, r1=row, r2=require, r3=exclude -> 0 or 1	verified	docs/exe45/notes/chip-use.md	Returns 1 when the panel word is nonzero, lacks every exclude bit, and has every require bit
 0x0800A85C	BR4J	func	gPanelTestNoZero	r0 r1 r2 r3	verified	docs/exe45/notes/chip-use.md	The same two comparisons as 0x0800A708 but it does not reject a word of 0 first
 0x0800AC34	BR4J	func	gPanelCellLookup	r0=column r1=row	verified	docs/exe45/notes/stages.md	Returns 0x020386F0 + ((row << 3) + column) << 5; rejects column outside 1-6 and row outside 1-3
-0x0800AC80	BR4J	table	gPanelLayoutTable	106 x 18B	verified	docs/exe45/notes/netbattle-stages.md	106 panel layout records of 18 bytes each, byte-identical to EXE4 (0x0800A3F0/0x0800A424)
+0x0800AC80	BR4J	table	gPanelLayoutTable	148 x 12B	verified	docs/exe45/notes/netbattle-stages.md	Three packed rows per layout, six low-first nibbles per word. Matches B4WJ and B4WE.
 0x0800B3C0	BR4J	fn	ActorPlace	r5=actor	verified	docs/exe45/notes/chip-use.md	Stores column*0x28 and row*0x18, shifted and biased, at actor +0x34 and +0x38
 0x0800B3E4	BR4J	fn	ActorSideSign	r5=actor -> r0=1-2*alliance	verified	docs/exe45/notes/navi-weapon-actions.md	Direction from actor +16, independent of sprite flip.
 0x0800B3EE	BR4J	fn	ActorSubHalf	r0=amount, r5=actor	verified	docs/exe45/notes/chip-use.md	Subtracts r0 from actor +0x24 and clamps the result at 0

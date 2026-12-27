@@ -192,6 +192,13 @@ NetBattle selects visuals and battlefield layout independently:
        - `type 6`: `Guardian` (`0x080AC906`, Attack `0x37`, `200` Elec punish dmg)
        - `type 7`: `BombCube` (`0x080AB288`, Attack `0x2F`, `150` dmg)
 
+### Distinct NetBattle layouts
+
+Verified 2026-12-27 on AE2E and AE2J revision 0. All 64 entries agree across regions after resolving pointers. They reference 17 panel patterns. Counting the panel grid and ordered spawn list gives 58 distinct records. Ignoring spawn order while preserving every actor's type, side or parameter and position gives **29 arenas**.
+
+- Indices 0–55 form 28 pairs. Each pair shares one layout and actor set. Thirty of these 56 entries include obstacles. Spawn types 2, 3, 4, 5 and 6 occur in 6, 8, 4, 8 and 4 entries respectively. No link entry uses type 7.
+- Indices 56–63 all use normal panels with just the two Navis at (2,2) and (5,2). Even indices spawn side 0 first and odd indices spawn side 1 first. This arena therefore has probability 8/64, compared with 2/64 for each other arena.
+
 ## Save File (`0x3A78` Bytes) & Link (`SIO`) Packet Formats
 
 ### Save Buffer (`0x02000000..0x02003A77`, `14,968` Bytes)
