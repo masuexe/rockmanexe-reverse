@@ -123,7 +123,12 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08011C90	A89E	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord20 at JP 0x08011A40 (same first 16 bytes)
 0x08011CAC	A89E	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/regions.md	US copy of GetRecord4 at JP 0x08011A5C (same first 16 bytes)
 0x08011CC4	A89E	fn	GetTopTwoBitsPointer	r0=16-bit value -> word	verified	docs/exegp/regions.md	US copy of GetTopTwoBitsPointer at JP 0x08011A74 (same first 12 bytes)
+0x08011F40	A89J	fn	TickCannonAction	r0=navi	verified	docs/exegp/notes/life-aura.md	Spawn obj6[22] after script 11, play 12 then 13 and return to idle when sync exceeds 6
+0x08015AA4	A89J	fn	TickNaviDefenseAction2	r0=navi	verified	docs/exegp/notes/life-aura.md	Map def_sub and spawn obj[5] relative to the per-Navi VFX anchor with a -55 px base X
 0x08016C34	A89J	fn	StartNaviAction	r0=navi,r1=act,r2=sub,r3=target	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Starts an attacker Navi battle action (0..=14) and sub-index from gChipBattleAnimTable
+0x08017224	A89J	fn	GetBattleAnimSync	r0=sync_record -> u8	verified	docs/exegp/notes/life-aura.md	Return the shared animation sync byte at +0x11
+0x0801791C	A89J	fn	TickObj5Defense	r0=obj	verified	docs/exegp/notes/life-aura.md	Switch script on animation completion or sync, count down 25 ticks, then wait for sync above 6 before dismissing
+0x08017AB0	A89J	fn	SpawnObj5Defense	r0=descriptor,r1=side,r2=x_fp,r3=y_fp,stack=sync	verified	docs/exegp/notes/life-aura.md	Allocate obj[5], set mirrored coordinates and retain the sync pointer at +0x2C
 0x0801B6B0	A89J	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/notes/dispatch.md	Calls 0x0804D9D8 with the handler, then calls 0x0801B6CC
 0x0801B6CC	A89J	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/notes/dispatch.md	Reads the record byte +0x10, indexes 0x082A0EB4 and calls 0x0804D9D8; no bounds check
 0x0801B900	A89E	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/regions.md	US copy of ObjectDispatchOuter at JP 0x0801B6B0 (same first 4 bytes)
