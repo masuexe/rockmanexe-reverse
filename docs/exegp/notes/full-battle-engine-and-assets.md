@@ -177,3 +177,24 @@ All tables below are **100% byte-identical** between `A89J` and `A89E` (constant
 | `gObj4ShotImpactIds` (`12 × u8`) | `0x082A0A48` | `0x08226388` | Action 2 ShotGun/Bubbler/HeatShot muzzle (`cat 2 sub 5`) spawns `gBattleImpactScripts[2..=13]` at `(+60.0, -22.0)` 2 frames after launch. |
 | `gObj9BombTables` (`16×2B + 16B`) | `0x082A0EF8` | `0x08226838` | Arcing `obj[9]` bombs (`vx = +848/256`, `vy0 = -6.0`, `ay = +0.5` until `y > -15.0`) using `cat 2` sprites at `0x082A0EF8` and landing impact IDs at `0x082A0F18` (or `impact 14` when guarded). |
 | `gObj5DefenseVisuals` (`32 × 16B`) | `0x082A0A68` | `0x082263A8` | All 32 `def_action == 2` active defenses (`cat 3`): `{ pal_idle, cat3_sub, scr_idle, scr_hit, scr_break, sfx_init, pal_hit, pal_break, dx_fp, dy_fp, flags }`. Indexed via `gDefSubToObj5Map` (`0x0829E574`, `32B`); mapped value `23` selects size-matched shield `[23, 24, 25]` from `0x0829E594` using `gNaviShieldSizeClass` (`0x0829E720`, `49B`). `flags & 1 != 0` positions absolutely at `(dx_fp, dy_fp)`; otherwise relative to `(-55.0 + navi_vfx_anchor.x, navi_vfx_anchor.y)`. |
+
+### `obj[6]`, `obj[10]`/`obj[8]`, Action `3/9/10/11/12/13` & 49-Navi VFX Dispatch (Verified 2026-12-27)
+
+All dispatch pair tables below are **100% byte-identical** between `A89J` and `A89E` (`delta = -0x7A6C0`):
+
+| Table | `A89J` | `A89E` | Entries & Target |
+| :--- | :--- | :--- | :--- |
+| `gAct3Obj6Table` | `0x0829E407` | `0x08223D47` | `6 × (obj6_id, param)` for Action 3 `sub 19..=24` (`obj6[7..=8]`, `pal = param`). |
+| `gAct9Obj6Table` | `0x0829E4F0` | `0x08223E30` | `17 × (obj6_id, param)` for Action 9 (`obj6` `4, 6, 10, 11, 12, 13, 25, 26, 27`). |
+| `gAct10Obj6Table` | `0x0829E512` | `0x08223E52` | `7 × (obj6_id, param)` for Action 10 (`obj6` `5` Yo-Yo1..3, `14`, `28`). |
+| `gAct11Obj6Entry` | `0x0829E520` | `0x08223E60` | `1 × (9, 0)` for Action 11 (`DashAtk` → `obj6[9]`, `cat 2 sub 34` → `impact 65`). |
+| `gAct12Obj10Table` | `0x0829E522` | `0x08223E62` | `10 × (obj10_id, param)` for Action 12 (`obj10` `0` Vulcan `51..=54`, `1` `63..=65`, `2` Tornado `59..=61`). |
+| `gAct13Obj10Table` | `0x0829E536` | `0x08223E76` | `15 × (obj10_id, param)` for Action 13 (`obj10` `3..=10`: Meteors `91..=94`, overhead, sky-drop, Wind `132`, Fan `133`). |
+| `gObj6InitTable` / `gObj6TickTable` | `0x082A0C84` / `0x082A0D04` | `0x082265C4` / `0x08226644` | `32` `obj[6]` handlers (`0..=31`) using `cat 2/8` sprites (parabolic, horizontal, boomerang, diagonal-drop, and stationary emitters) feeding `gBattleImpactScripts`. Note: `obj6[24]` (HeatGuts) feeds arena-relative `impact 95` (`base = (0, 0)`). |
+| `gObj10InitTable` / `gObj10TickTable` | `0x082A103C` / `0x082A106C` | `0x0822697C` / `0x082269AC` | `12` `obj[10]` caster/spawner handlers (`0..=11`) paired with `obj[8]` (`0x082A0E84` init / `0x082A0EB4` tick) projectiles (horizontal volleys, diagonal meteor rain, sky drops, overhead strike). Single-strike impact scripts (`67`, `74`, `75`, `100`, `101`, `120`, `131`) fire once per landed projectile; multi-strike scripts (`71..=73`, `76..=78`, `121`, `122`, `128`) encode all hits internally. |
+
+- **`obj[5]` Active Defense Visibility (`0x08017AB0` / `0x08015AA5`)**: All `def_action == 2` active defenses (including `LifeAura 154`, `Barrier`, `Invis`, `StoneBody`) only spawn `obj[5]` during `StartNaviReaction` when an incoming attack or defense trigger resolves (3-stage appear → absorb hold → dismiss). While idle between attacks, only the corner `GUARD` badge is shown on screen.
+- **All 49 Navis (`200..=248`)**:
+  - Direct `gBattleImpactScripts` Navis: `200`/`248` MegaMan/HubStyle (`obj15[63]` 25t+15t charge + `impact 135`), `201` Roll (`impact 61` + `cat 2 sub 91` heal heart), `202` GutsMan (`138`), `207` Bass (`133`), `209` FireMan (`91`), `210` ElecMan (`94`, hit at tick 33), `211` WoodMan (`85`, hit at tick 35), `214` CutMan (`71`), `217` FreezeMan (`obj15[33]` + `86`), `218` SharkMan (`126`), `222` BubbleMan (`87`, hit at tick 31), `224` ToadMan (`88`, hit at tick 25), `225` HeatMan (`90`), `227` FlashMan (`129`), `228` BeastMan (`130`), `231` FlameMan (`125`), `232` MetalMan (`132`), `233` KingMan (`127`), `234` DarkMan (`97`).
+  - `obj[6]` Navis: `203` ProtoMan (`1`), `204` TurboMan (`0`), `205` Ring (`2`, ×2), `206` BassGS (`31`), `208` IceMan (`15`), `212` NumberMan (`16`), `213` QuickMan (`obj15[36]` + `20`), `215` ShadowMan (`17`), `216` MagnetMan (`18`), `219` SkullMan (`30`, ×3), `220` KnightMan (`21`), `221` ThunderMan (`19`), `223` PlantMan (`23`), `226` GateMan (`29`), `235`/`244` HeatGuts (`24`).
+  - `obj[10]` / `obj[8]` / `obj[4]` Navis: `229` DrillMan (`3× cat 2 sub 87` + `impact 131`), `230` BowlMan (`obj10[11]`), `236`/`247` ElecTeam (`obj10[1]`), `237`/`246` WoodShield (`obj10[2]` param 1), `238`/`245` AquaCustom (`obj4[4]`), `239..=243` NormalNavis (ROM anim `[2, 0, 0, 0]` → Action 2 `obj4[0]` muzzle `cat 2 sub 5` + `impact 2`, SFX `164`).

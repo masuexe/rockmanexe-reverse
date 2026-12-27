@@ -338,19 +338,28 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0822C35C	A89E	table	gChipDescMaster	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip description master at JP 0x082A6A18
 0x08265280	A89J	table	gTopTwoBitPointers	4 x ptr	verified	docs/exegp/notes/objects.md	The 4-entry pointer table 0x08011A74 indexes; the words are 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0
 0x0829E3C8	A89J	table	gNaviActionHandlers	15 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	15 attacker Navi battle action state machines (0..=14) dispatched by 0x08011EA0 (1=Cannon, 2=Shot, 3=Throw, 4=JungleBomb rear warp -40px, 5=Sword warp +54px, 6=Support idle, 7=Heavy warp +54px, 8=49-Navi table, 9..13=obj6/obj10 VFX, 11=DashAtk vanish, 14=FlameCrash warp +80px)
+0x0829E407	A89J	table	gAct3Obj6Table	6 x 2B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 3 sub 19..=24 (obj6_id, param) pairs; US 0x08223D47 (byte-identical)
 0x0829E42C	A89J	table	gNaviAttackHandlers	49 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	49 per-Navi signature attack handlers (200..=248) dispatched by Action 8 at 0x080127A8
+0x0829E4F0	A89J	table	gAct9Obj6Table	17 x 2B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 9 sub 0..=16 (obj6_id, param) pairs; US 0x08223E30 (byte-identical)
+0x0829E512	A89J	table	gAct10Obj6Table	7 x 2B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 10 sub 0..=6 (Yo-Yo/Substitute) (obj6_id, param) pairs; US 0x08223E52 (byte-identical)
+0x0829E520	A89J	table	gAct11Obj6Entry	1 x 2B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 11 DashAtk (obj6_id=9, param=0); US 0x08223E60 (byte-identical)
+0x0829E522	A89J	table	gAct12Obj10Table	10 x 2B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 12 sub 0..=9 (Vulcan/Tornado) (obj10_id, param) pairs; US 0x08223E62 (byte-identical)
+0x0829E536	A89J	table	gAct13Obj10Table	15 x 2B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 13 sub 0..=14 (Meteors/Wind/Fan) (obj10_id, param) pairs; US 0x08223E76 (byte-identical)
 0x0829E574	A89J	table	gDefSubToObj5Map	32B + 4B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	32-byte def_sub -> obj[5] remap table plus 4-byte Navi-size shield override at 0x0829E594 (US 0x08223EB4)
 0x0829E598	A89J	table	gNaviVfxAnchors	49 x 4B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	49 signed 8.8 (dx, dy) per-Navi VFX spawn anchors; paired with head/muzzle anchor table at 0x0829E65C
 0x0829E720	A89J	table	gNaviShieldSizeClass	49 x u8	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Per-Navi (200..=248) shield size class 0..=2 indexing 0x0829E594 (US 0x08224060)
 0x082A0808	A89J	table	gBattleImpactScripts	139 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	139 hit/impact timeline script pointers (12-byte steps, +0xA u16 M4A SFX ID; primary hit SFX 155/123/130) played by 0x08017420
 0x082A0A48	A89J	table	gObj4ShotImpactIds	12 x u8	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 2 obj[4] ShotGun/Bubbler/HeatShot sub 0..11 to gBattleImpactScripts IDs [2..=13] (US 0x08226388, delta -0x7A6C0)
 0x082A0A68	A89J	table	gObj5DefenseVisuals	32 x 16B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	All 32 obj[5] active defense/barrier/aura/obstacle cat 3 sprite descriptors for def_action==2 (US 0x082263A8, delta -0x7A6C0)
-0x082A0C84	A89J	table	gChipVfxHandlers	68 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	68 chip VFX init/tick handlers dispatched by object type 6 (0x0801A75C / spawner 0x0801A820)
+0x082A0C84	A89J	table	gObj6InitTable	32 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	32 obj[6] projectile/attack VFX init handlers (cat 2/8); US 0x082265C4
+0x082A0D04	A89J	table	gObj6TickTable	32 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	32 obj[6] projectile/attack VFX tick handlers; US 0x08226644
 0x082A0D98	A89J	table	gObj7ToImpact	50 x u8	verified	docs/exegp/notes/full-battle-engine-and-assets.md	50-byte obj[7] -> gBattleImpactScripts mapping used by Actions 3/5/6/7/14 (US 0x082266D8)
 0x082A0DE0	A89J	table	gTextIdMap	bytes	verified	docs/exegp/notes/dispatch.md	A byte map the dispatch routine 0 indexes by the record +0x11
 0x082A0E84	A89J	table	gObjectDispatch	29 x ptr	verified	docs/exegp/notes/dispatch.md	29 distinct Thumb routines: a text-and-message dispatcher, not chip effects
 0x082A0EB4	A89J	table	gObjectDispatchWindow	17 x ptr	verified	docs/exegp/notes/dispatch.md	Entry 12 of 0x082A0E84, used as its own base: a window, not a second table; the texts a record may choose
 0x082A0EF8	A89J	table	gObj9BombTables	16x2B + 16B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Arcing obj[9] bomb cat 2 sprites (16x2B) and landing impact script IDs at 0x082A0F18 (US 0x08226838)
+0x082A103C	A89J	table	gObj10InitTable	12 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	12 obj[10] caster/spawner VFX init handlers (cat 2/8, paired with obj[8]); US 0x0822697C
+0x082A106C	A89J	table	gObj10TickTable	12 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	12 obj[10] caster/spawner VFX tick handlers; US 0x082269AC
 0x082A11AC	A89J	table	gObj14ImpactSprites	20 x 3B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	20 one-shot cat 4 impact sprite entries (cat4_sub, script, pal) spawned by gBattleImpactScripts kind==0 (US 0x08226AEC)
 0x082A1344	A89J	table	gObj15VfxSequences	65 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	65 multi-step 4B cat 2 VFX sequences spawned by gBattleImpactScripts kind==1 (US 0x08226C84)
 0x082A1AE0	A89J	table	gChipData	249 x 16B	verified	docs/exegp/notes/chip-data.md	Per chip data record table: 249 records of 16 bytes, read by twelve field getters
