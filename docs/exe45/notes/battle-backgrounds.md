@@ -42,3 +42,25 @@ eight reprise the corresponding EXE4 sequences. Comparing note and wait
 events identifies reprises even when the underlying bytes differ. ID 68 is
 a short opening cue. IDs 89, 98 and 99 are looping battle tracks. In
 particular, 99 is a valid song with five tracks. Entry 0 has no tracks.
+
+## Tournament music by round
+
+Verified by static inspection of BR4J on 2026-12-27. The eight-player
+bracket uses the same track for the first round and semifinals, then
+switches tracks for the final.
+
+| Round index at `[r5+8]` | Matches in round | Song ID |
+| --- | --- | --- |
+| 0 | 4 | 89 (Tournament Battle) |
+| 1 | 2 | 89 (Tournament Battle) |
+| 2 | 1 | 99 (Fighter's Soul) |
+
+At `0x08049F4E` the game indexes the byte table at `0x08049F6C` by
+`[r5+8]`. When the match count at `[r5+9]` reaches that value, it advances
+the round and clears the count. This identifies index 2 as the final.
+
+The battle setup routine at `0x08049B64` selects song 89 at `0x08049B94`
+and changes it to 99 only when the round index equals 2. The call at
+`0x08049BBE` passes that ID in r2 to `0x08008210`, which writes it to
+byte 3 of the dynamic battle record at `0x02010A70`. The choice depends
+on the round even when the background stays the same.

@@ -69,7 +69,7 @@ Target ROM:
     through `0x08024870` and clears both pending bonuses after starting the chip)
 27. **Root pointer**: [notes/r10.md](notes/r10.md) (`r10` is one of 32 addresses at `0x08000628`; index `0x1F` is
     `0x02017D00`)
-28. **Battle backgrounds and music**: [notes/battle-backgrounds.md](notes/battle-backgrounds.md) (35 background IDs and player 31 song ranges)
+28. **Battle backgrounds and music**: [notes/battle-backgrounds.md](notes/battle-backgrounds.md) (35 background IDs, player 31 song ranges and tournament music by round)
 29. **Controller-3 battle loop, inputs & idle**: [notes/controller3-battle.md](notes/controller3-battle.md) (`Controller3Idle` `0x080B87A4`, `gController3Behaviours` `0x080B8838`, L/R/A/B/SELECT/D-pad bindings, shuffle countdown, PA mode `+0x50`, and per-navi attack tables `0x08023814`)
     - [Playable navi HP](notes/navi-hp.md) covers HP growth and limits by navi.
     - [Weapon action phases](notes/navi-weapon-actions.md) covers move timings after charging.
