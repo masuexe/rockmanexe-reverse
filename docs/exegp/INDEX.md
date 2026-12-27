@@ -35,6 +35,7 @@ Target ROMs
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
 5. **Deep-dive topic notes**:
+   - [Battle dialogue and attack sequence](notes/battle-launch.md) — Input-controlled timing for Barrier, Cannon, Sword and two Navi attacks.
    - [LifeAura and Cannon timing](notes/life-aura.md) — KnightMan mirror match, sphere coordinates, opacity, misses and sync timing.
    - [Neutral program targets](notes/neutral-programs.md) — controlled hits, misses, empty slots and continuous traces for IDs 1–7, 16–19 and 23–25.
    - [Elemental programs and Barrier](notes/elemental-programs.md) — field changes, multi-hit attacks, recovery and one-use protection.

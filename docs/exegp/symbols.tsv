@@ -116,6 +116,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800D79C	A89J	fn	SetObjAnimScript	r0=obj,r1=script_id	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Sets a battle OBJ animation script index (0..=22 for Navis); completion polled via 0x08011D00
 0x0800D800	A89E	fn	FormatText	r0=record, r1=byte, r2=id16	verified	docs/exegp/regions.md	US copy of FormatText at JP 0x0800D5B0 (same first 32 bytes)
 0x0800D840	A89E	fn	DrawText	r4=group, r2=index	verified	docs/exegp/regions.md	US copy of DrawText at JP 0x0800D5F0 (same first 12 bytes)
+0x0800DFA0	A89J	fn	SetBattlePresentationState	r0=state	verified	docs/exegp/notes/battle-launch.md	Set the presentation state at +0x14 and reset +0x15 through +0x17
+0x0800E270	A89J	fn	DispatchBattleAnimationPair	none	verified	docs/exegp/notes/battle-launch.md	State 6 starts attacker and defender from +0x27 and +0x28 in one update
+0x0800E5B8	A89J	fn	WaitForBattleDialogue	none	verified	docs/exegp/notes/battle-launch.md	State 12 keeps +0x18 busy until the dialogue poll returns 1
 0x0800E7FC	A89J	func	gBattlePhaseHelper	none	verified	docs/exegp/notes/battle-loop.md	The setup phase calls it: reads 0x02005130 + 0x14 and copies +0xC and +0xE
 0x08011A40	A89J	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081D3CC0 + index*0x20, or 0 when the index is out of range
 0x08011A5C	A89J	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081CD2A8 + index*4, or 0 when the index is 0
@@ -326,6 +329,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x081CC844	A89J	table	gObjAnimScriptsCats	67 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Master 67-category OBJ animation script pointer table (cat 0/1=40 Navis, 2/8=92 attack VFX, 3/9=20 defense VFX, 4=19 impact VFX, 5=5 UI, 6=1 banners, 7=7 cut-ins; US 0x08173548)
 0x081CC950	A89J	table	gObjPoseTokensCats	67 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Master 67-category OBJ pose token pointer table (12B OAM parts with p[8]=hflip, p[9]=vflip; US 0x08173654)
 0x081CCA5C	A89J	table	gObjRecordsCats	67 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Master 67-category relative-offset 0x21 OBJ tile+palette record table (US 0x08173760)
+0x081CCCB8	A89J	table	gBattlePresentationHandlers	18 Thumb pointers	verified	docs/exegp/notes/battle-launch.md	Indexed by the scene state at 0x02005144, including 12 for dialogue and 6 for action and reaction
 0x081CCD04	A89J	table	gChipBattleAnimTable	249 x 4B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Master 4-byte-per-chip battle animation dispatch table [atk_action (0..=14), atk_sub, def_action, def_sub] read at 0x0800E2F8; byte-identical to A89E 0x08173A08
 0x081CD2A8	A89J	table	gRecords4	4-byte records	verified	docs/exegp/notes/objects.md	The 4-byte record table 0x08011A5C indexes; it holds records, not pointers
 0x081D3CC0	A89J	table	gRecords20	0x20-byte records	verified	docs/exegp/notes/objects.md	The 0x20-byte record table 0x08011A40 indexes
