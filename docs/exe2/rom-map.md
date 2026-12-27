@@ -185,7 +185,7 @@ NetBattle selects visuals and battlefield layout independently:
      - **`PanelPatternTable`** (`0x08008DEC` US / `0x08008CAC` JP, stride **`24` bytes** = `3` rows × `8` columns written to `0x0200ECA0`, with columns `1..=6` forming the `6×3` grid; NetBattle uses patterns `0` Normal, `6` Grass, `7` Ice, `8..10` Grass+Poison, `11..13` Normal+Lava, `14..17` Normal+Magnet, `18` All-Cracked, `19..21` Missing-panel arenas).
      - **`spawn_list`** (`4` B/entry `{u8 param, u8 x, u8 y, u8 spawn_type}` terminated by `0xFF`, dispatched via `0x08004EEC` US):
        - `type 0`: Player MegaMan (`param` = side `0`/`1`, starting at `(2,2)`/`(5,2)`, `(1,2)`/`(6,2)`, `(3,1)`/`(4,3)`, or `(1,1)`/`(6,1)`)
-       - `type 2`: `BlkBomb` (`0x080A6CD8`, Attack `0x0B`, `500` HP, `100` Fire dmg)
+       - `type 2`: stationary boulder (`0x080A6CD8`, Attack `0x0B`, `500` HP, `100` damage parameter, element 0)
        - `type 3`: `RockCube` (`0x080A7880`, Attack `0x12` `sub=1`, `200` HP, `200` push dmg)
        - `type 4`: Heavy Cube (`0x080A7880`, Attack `0x12` `sub=2`, `500` HP, `200` push dmg)
        - `type 5`: `IceCube` (`0x080A7880`, Attack `0x12` `sub=3`, `200` HP, `200` push dmg)
@@ -198,6 +198,19 @@ Verified 2026-12-27 on AE2E and AE2J revision 0. All 64 entries agree across reg
 
 - Indices 0–55 form 28 pairs. Each pair shares one layout and actor set. Thirty of these 56 entries include obstacles. Spawn types 2, 3, 4, 5 and 6 occur in 6, 8, 4, 8 and 4 entries respectively. No link entry uses type 7.
 - Indices 56–63 all use normal panels with just the two Navis at (2,2) and (5,2). Even indices spawn side 0 first and odd indices spawn side 1 first. This arena therefore has probability 8/64, compared with 2/64 for each other arena.
+
+### NetBattle obstacle variants
+
+Verified on AE2E revision 0, 2026-12-27. For each of the 32 pairs, the second entry reverses the two player spawns and keeps the subsequent obstacles in their original order. Obstacle ownership follows panel flag `0x20` at the spawn coordinates.
+
+- The type 2 handler at `0x08004FBC` passes element 0 and damage 100 to `0x080A6CD8`. Attack `0x0B` at `0x080A6B98` loads sprite `10-15` animation 0, sets 500 HP and a 6000-frame lifetime, and uses `ObstacleHitIntakeNoCrushCheck` and `ObstacleDispatchWithPoltrgst`. Its idle action at `0x080A6C60` returns immediately. Destruction at zero HP spawns debris and plays sound `0x95`. The BlkBomb chip uses a separate attack (`0x8B`).
+- Types 3, 4 and 5 call `0x080A7880` with cube variants 1, 2 and 3. The initialization at `0x080A7698` loads sprite `10-0E` animation 0 and clears the element byte even for the ice cube. It reads the eight-byte row at `0x080A7650 + variant * 8`. Byte 0 gives the idle animation, halfwords at +4 and +6 give HP and slide damage. The break sound is a separate halfword at `0x080A7864 + variant * 2`.
+
+| Spawn type | Cube | Idle animation | HP | Slide damage | Break sound |
+| --- | --- | ---: | ---: | ---: | --- |
+| 3 | Rock | 2 | 200 | 200 | `0x95` |
+| 4 | Heavy | 3 | 500 | 200 | `0x95` |
+| 5 | Ice | 4 | 200 | 200 | `0x125` |
 
 ## Save File (`0x3A78` Bytes) & Link (`SIO`) Packet Formats
 

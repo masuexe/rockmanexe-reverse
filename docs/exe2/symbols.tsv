@@ -533,9 +533,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080A6684	AE2E	fn	Atk08_GroundWave	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x08: creeping ground shockwave (10-00, SFX 0x7A, pierces actors/obstacles, stops on holes; sub 4..6 = 15/10/6f)
 0x080A69B4	AE2E	fn	Atk0A_Meteor	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x0A: Meteor9..18/Meteors falling Fire meteor (10-07, 30f Eff06 blink warn, SFX 0xE1 + 16f fall, CameraShake(1,15) + 14-06 blast on solid/occupied)
 0x080A6A44	AE2J	fn	Atk0C_Flamethrower	(r5: obj*) -> void	verified	docs/exe2/chips.md	Heat Style Flamethrower segment (JP): 6f startup with hitbox off, chains 3 panels ahead, calls PanelHighlight(x,y) while col_ptr[+0x01] != 0
+0x080A6B98	AE2E	fn	Atk0B_Boulder	r5=attack	verified	docs/exe2/rom-map.md	Stationary NetBattle boulder, sprite 10-15, 500 HP, 6000 frames, supports Poltrgst
+0x080A6CD8	AE2E	fn	SpawnBoulderObstacle	r0=element,r1=x,r2=y,r3=side,r6=damage	verified	docs/exe2/rom-map.md	Allocates Attack 0x0B and registers it in class 0. NetBattle type 2 passes element 0 and damage 100.
 0x080A6D0C	AE2E	fn	Atk0C_Flamethrower	(r5: obj*) -> void	verified	docs/exe2/chips.md	Heat Style Flamethrower segment: 6f startup with hitbox off, chains 3 panels ahead, calls PanelHighlight(x,y) while col_ptr[+0x01] != 0
 0x080A7020	AE2E	fn	Atk0E_GateCannonBall	(r5: obj*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x0E: Row-advancing cannonball (sub=1: 10-57 anim 1, 6f/panel, SFX 0x74, flies over holes)
+0x080A7650	AE2E	table	CubeVariants	5 x 8B	verified	docs/exe2/rom-map.md	Attack 0x12 idle animation at +0, HP at +4, slide damage at +6
 0x080A7678	AE2E	fn	Atk12_CubeObstacle	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x12: RockCube / IceCube Class-0 obstacle (10-0e, 200 HP, 6000f, slides at 10px/f for 200 Null Break)
+0x080A7864	AE2E	table	CubeBreakSounds	5 x u16	verified	docs/exe2/rom-map.md	Attack 0x12 break sound by variant, 0x95 for 0..2 and 0x125 for 3..4
+0x080A7880	AE2E	fn	SpawnCubeObstacle	r1=x,r2=y,r3=side,r4=variant	verified	docs/exe2/rom-map.md	Allocates Attack 0x12 and registers it in class 0. NetBattle types 3..5 select variants 1..3.
 0x080A7BAC	AE2E	fn	Atk15_ZetaCannonHit	((r5: obj*) -> void)	verified	docs/exe2/chips.md	Pool 3 Attack 0x15: Z-Canon1..3 and O-Canon1..3 row shot dealing 3 hits on impact panel at 0f, +8f, +16f (14-04)
 0x080A7D14	AE2E	fn	Atk16_ZapRing	(r5: Attack*) -> void	verified	docs/exe2/chips.md	Pool 3 Attack 0x16: ZapRing1..3 projectile (10-06, self_idx=0x0F = 90f Paralyze, hit_mod=0)
 0x080A8A90	AE2E	table	gAtk1CElemBallTable	3 x 4B	verified	docs/exe2/chips.md	Aqua/Elec/HeatBall {destroy_eff00_id, destroy_sfx, eff1a_idx, pad}
