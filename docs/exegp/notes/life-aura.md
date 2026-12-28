@@ -72,3 +72,49 @@ same update and requests impact 1 and SFX 128 on expiry. The first visible
 impact is 16 frames after the Cannon sprite starts. KnightMan's script 11
 lasts 18 frames. All 40 script 11 lengths agree across the A89J and A89E
 pointer tables at `0x08440644` and `0x0842EFCC`.
+
+## FireMan lowers his hand while Cannon is still visible
+
+Verified on 2026-12-27 by stepping A89J in libmgba 0.10.2 with FireMan
+(209, slot 9) on each side. A89E has the same anchor and the same three
+Navi scripts and weapon script in the cartridge data.
+
+The Cannon is a separate object. At `0x08011F98` the action handler reads
+the signed 8.8 pair at `0x0829E598 + 4 * slot`. FireMan has (0, −2) pixels.
+The call at `0x08011FB0` passes it to `0x0801A820` for obj6[22].
+The initializer at `0x08019914` starts category 2, sprite 0, script 0 and
+applies (−60, 0) at `0x0801996C`. Before screen shake the origin is
+(60, 78) on the left or (180, 78) on the right. The tick handler at
+`0x0801998C` does not track FireMan's wrist. Recoil is drawn in the
+weapon frames.
+
+Count from the start of script 12 and Cannon script 0, after six ticks
+of script 11. The two animations advance independently.
+
+| Tick | FireMan | Cannon |
+| --- | --- | --- |
+| 0–4 | Script 12, arm extended | Blank token 11 |
+| 5–11 | Script 12 | Weapon appears |
+| 12–17 | Script 13, token 18, arm extended | Flash at +14, impact at +16 |
+| 18–20 | Token 9, hand down | Recoiling in front of the torso |
+| 21–26 | Token 10, hand down | Weapon still visible |
+| 27–28 | Hand down | Blank token 11 |
+
+This leaves **nine frames** with the hand down and the weapon still on
+screen. At +20 the right-side blue barrel covers x=153–175, y=45–61.
+The cyan wave to its left is part of the weapon sprite.
+
+| Script | A89J | A89E |
+| --- | --- | --- |
+| FireMan 11 | `0x08441200` | `0x0842FB88` |
+| FireMan 12 | `0x08441204` | `0x0842FB8C` |
+| FireMan 13 | `0x0844120E` | `0x0842FB96` |
+| Cannon 0 | `0x083B94D8` | `0x083A8B78` |
+
+For the right-side capture use the [round 17 opening](round17-neutral-navis.md#capture)
+with seed 3F52. During frame 2265 set both right-side sprite selectors
+at `0x02005137` and `0x02005135` to 9 as they are initialized, before the
+Navi objects load. At frame 2419 install 200 vs 209 with Cannon (1) in
+slots 1–9 and empty sockets. Pulse A every 31 frames starting at 2420.
+The first (6,1) dispatch sample is 2981. Tick 0 is displayed at 2988,
+the hand drops at 3006 and the weapon disappears at 3015.

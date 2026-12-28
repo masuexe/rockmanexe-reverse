@@ -36,7 +36,7 @@ Target ROMs
    the navi id range is in [navis.md](navis.md)
 5. **Deep-dive topic notes**:
    - [Battle dialogue and attack sequence](notes/battle-launch.md) — Input-controlled timing for Barrier, Cannon, Sword and two Navi attacks.
-   - [LifeAura and Cannon timing](notes/life-aura.md) — KnightMan mirror match, sphere coordinates, opacity, misses and sync timing.
+   - [LifeAura and Cannon timing](notes/life-aura.md) — KnightMan mirror match, sphere coordinates, misses, sync timing and FireMan’s nine-frame Cannon overlap.
    - [Neutral program targets](notes/neutral-programs.md) — controlled hits, misses, empty slots and continuous traces for IDs 1–7, 16–19 and 23–25.
    - [Elemental programs and Barrier](notes/elemental-programs.md) — field changes, multi-hit attacks, recovery and one-use protection.
    - [notes/tasks.md](notes/tasks.md) — The cooperative task system: the 24-byte control blocks at `0x030023C8`,

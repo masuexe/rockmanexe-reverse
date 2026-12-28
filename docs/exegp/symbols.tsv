@@ -132,6 +132,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08017224	A89J	fn	GetBattleAnimSync	r0=sync_record -> u8	verified	docs/exegp/notes/life-aura.md	Return the shared animation sync byte at +0x11
 0x0801791C	A89J	fn	TickObj5Defense	r0=obj	verified	docs/exegp/notes/life-aura.md	Switch script on animation completion or sync, count down 25 ticks, then wait for sync above 6 before dismissing
 0x08017AB0	A89J	fn	SpawnObj5Defense	r0=descriptor,r1=side,r2=x_fp,r3=y_fp,stack=sync	verified	docs/exegp/notes/life-aura.md	Allocate obj[5], set mirrored coordinates and retain the sync pointer at +0x2C
+0x08019914	A89J	fn	InitCannonObject	r0=obj	verified	docs/exegp/notes/life-aura.md	Start obj6[22] sprite 2/0 script 0 and apply the arena offset of (-60, 0) to the Navi anchor
+0x0801998C	A89J	fn	TickCannonObject	r0=obj	verified	docs/exegp/notes/life-aura.md	Update obj6[22] independently of the arm, launch impact 1 and sound 128, then wait for animation and sync
 0x0801B6B0	A89J	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/notes/dispatch.md	Calls 0x0804D9D8 with the handler, then calls 0x0801B6CC
 0x0801B6CC	A89J	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/notes/dispatch.md	Reads the record byte +0x10, indexes 0x082A0EB4 and calls 0x0804D9D8; no bounds check
 0x0801B900	A89E	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/regions.md	US copy of ObjectDispatchOuter at JP 0x0801B6B0 (same first 4 bytes)
