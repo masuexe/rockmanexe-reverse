@@ -60,6 +60,35 @@ LifeAur3 use page prints at +14 and +15, and the placement report prints
 at +14, +15 and +16. The first line of the next actor page starts at +21.
 The delay before printing can change even within one turn.
 
+### Card changes, prompts and switching modes
+
+In the same automatic run on both versions, compare the first complete
+line at y=96 with the final line image before the prompt disappears.
+
+| Card transition | First text | Example |
+| --- | ---: | --- |
+| Window opens | +11 | First IceMan action after Mr. Prog |
+| Same card | +5 | Second placement report to third action, guard to no damage |
+| New card on the same side | +14 | IceMan to LifeAur3 and back |
+| Other side | +21 | First placement report to second action, BigBomb to opposing guard |
+
+The timing above covers pages without HP loss. With Navis 200 and 239
+and nine Cannons each, the first 60 HP damage report prints at +30 and
++31 on both versions. The following actor page reuses the damaged Navi's
+card and prints its first line at +5.
+
+Sample the small green prompt in the bottom-right 16×16 pixels of the
+window. In automatic mode the first actor, chip and placement pages
+show it for ten frames beginning one frame after the last line. In
+manual mode the first actor prompt starts at +72 on A89J and +92 on
+A89E with no A during printing, or at +18 on both with A at +16.
+
+* Enter the first actor page in manual mode using the A pulses through
+  frame 2761. Press B once at +18. The first line completes at +19 and
+  A89E adds the second at +20. The prompt again lasts ten frames.
+* With B at 2420, press B again at +15 on the first actor page. Both
+  versions keep the full text and prompt through +200 without input.
+
 ## Selecting the text
 
 | Resource | A89J | A89E |
