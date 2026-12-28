@@ -72,10 +72,22 @@ line at y=96 with the final line image before the prompt disappears.
 | New card on the same side | +14 | IceMan to LifeAur3 and back |
 | Other side | +21 | First placement report to second action, BigBomb to opposing guard |
 
-The timing above covers pages without HP loss. With Navis 200 and 239
-and nine Cannons each, the first 60 HP damage report prints at +30 and
-+31 on both versions. The following actor page reuses the damaged Navi's
-card and prints its first line at +5.
+The timing above covers pages without HP loss. For a damage report,
+install Navis 200 and 239 and give both sides nine copies of the same
+chip. Keep automatic mode on. Count the lit segments in the 48-pixel
+green bar at y=148, starting at x=8 or 184. Both versions display the
+pre-hit bar at +17, remove the first segment at +21 and remove one more
+every three frames. The first line appears three frames after the last
+segment disappears. The following Cannon actor page reuses the damaged
+Navi's card and starts printing at +5.
+
+| Chip ID | First hit | HP bar | First line |
+| ---: | ---: | ---: | ---: |
+| 4 | 30 | 24 → 22 | +27 |
+| 1 | 60 | 24 → 21 | +30 |
+| 2 | 80 | 24 → 20 | +33 |
+| 54 | 90 | 24 → 19 | +36 |
+| 3 | 120 | 24 → 18 | +39 |
 
 Sample the small green prompt in the bottom-right 16×16 pixels of the
 window. In automatic mode the first actor, chip and placement pages
