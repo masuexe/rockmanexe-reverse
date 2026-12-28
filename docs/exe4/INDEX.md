@@ -6,6 +6,8 @@ Target ROMs:
 - `B4WJ` — Rockman EXE 4: Tournament Red Sun (JP)
 - `B4BJ` — Rockman EXE 4: Tournament Blue Moon (JP)
 
+[Cannon hit reactions by target](../exe3/notes/cannon-hit-reactions.md) compares player and virus damage handling across EXE1–6, EXE4.5 and OSS.
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exe4 <query>`)

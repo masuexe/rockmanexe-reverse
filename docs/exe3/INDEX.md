@@ -6,6 +6,8 @@ Target ROMs (Legacy Collection Vol. 1 & standalone GBA):
 - `A6BJ` — Rockman EXE 3 White (JP)
 - `A3XJ` — Rockman EXE 3 Black (JP)
 
+[Cannon hit reactions by target](notes/cannon-hit-reactions.md) compares player and virus damage handling across EXE1–6, EXE4.5 and OSS.
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exe3 <query>`)

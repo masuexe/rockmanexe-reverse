@@ -146,6 +146,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0206F304	B6XJ	fn	ResetNaviDefensiveState	(u8 side)->void	verified	docs/oss/notes/link-and-display.md	[OV0] Clears mercy flash, barrier/stealth timers, Barrier/Aura (0x0206EE86), IronBody (0x0206F226), Drain (0x0206F254), restores visibility
 0x0206F3C0	B6XJ	fn	GetPlayerSpriteId	(u8 side)->u16	verified	docs/oss/diff-vs-exe1.md	[OV0] Returns 0 (EXE MegaMan) or 0x74 (SS MegaMan) from navi+0x10; used by 7 OV9 PA/chip actors
 0x0206F3E4	B6XJ	fn	Act00_LockOnUse	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Dispatches SS Lock-On warp for lock_on_cat 2..4 vs in-place Cat 1
+0x0206F734	B6XJ	fn	Act00_CannonFire	r5=actor	verified	docs/exe3/notes/cannon-hit-reactions.md	[OV0] Fires Atk12 using obj+0x61 subtype and navi+0x1E damage
 0x0206FA30	B6XJ	fn	Act00_Chip06_Guard	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Handles SS Y-Shield (8f/60f/15f/80f CD) and Chip Guard
 0x02070962	B6XJ	fn	Act00_LockOnToggleInput	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV0] Toggles navi[+0x12] Lock-On reticle on X button (0x2000)
 0x020709C0	B6XJ	fn	Act00_PlayChipVoice	(u16 exe_id,u16 ss_id,Object* r5)->void	verified	docs/oss/notes/battle-voices.md	[OV0] Selects r0 (EXE) or r1 (SS via [[r5+0x74]+0x10]) and calls RequestSound; 17 Act00 chip-action callers
@@ -277,6 +278,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021B7A88	B6XJ	fn	DimSetup53_SSRockman	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] SS Rockman dim controller (wait=60, hold=10, SFX 0xDE)
 0x021B7D94	B6XJ	fn	DimSetup56_Rogue	(Object* r5)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Rogue dim controller (wait=60, hold=10, SFX 0xDE)
 0x021B8090	B6XJ	fn	SignalAnubisPoison	(u8* counter,u8 side)->void	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Raises the enemy poison bit when counter modulo 8 equals 7
+0x021B8D04	B6XJ	fn	Act02_Active	r5=actor	verified	docs/exe3/notes/cannon-hit-reactions.md	[OV9] Entity IDs 4 to 6 retain their current action after ordinary shot damage
+0x021B9894	B6XJ	fn	Act04_Active	r5=actor	verified	docs/exe3/notes/cannon-hit-reactions.md	[OV9] Mettaur family continues action dispatch after surviving ordinary shot damage
 0x021C023C	B6XJ	fn	Act1D_IceMan	(Object* r5)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Spawns linked Atk00 (spr 0x96 anim 4) during 120f anim 4, holds anim 5 for 60f
 0x021C0430	B6XJ	fn	Act1E_StoneMan	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Three 161-tick rock volleys followed by a combined hit and a 30-tick hold.
 0x021C0668	B6XJ	fn	StoneManSubmitHits	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Uses per-panel counts at +0x60 plus column and row stride 8 to scale the damage.
@@ -293,6 +296,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x021CCB1C	B6XJ	fn	DoubleHeroSubmitHits	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Both versions sweep occupied panels ahead at the start of the volley.
 0x021CCB84	B6XJ	fn	Act79_DoubleHero2	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] Double Hero 2 PA (SS MegaMan + Rogue) 450-dmg field slash handler
 0x021CCF9C	B6XJ	fn	HvyStampLand	r5=Object*	verified	docs/oss/notes/chips-and-dispatch.md	[OV9] Checks descent, triggers the landing effects and submits the hit in the same update.
+0x021CD706	B6XJ	fn	Act52_DamageIntake	r5=actor	verified	docs/exe3/notes/cannon-hit-reactions.md	[OV9] Entity 0x5E takes 1 damage from an ordinary nonzero hit and selects action 0x0C on survival
 0x021CD78C	B6XJ	fn	Act83_ClockMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 boss AI with back-clock countdown and Atk_A..Atk_D
 0x021CE228	B6XJ	fn	Act84_ClockManChip	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] ClockMan1..3 Navi chip handler (120/140/160 Null)
 0x021CE3B4	B6XJ	fn	Act85_SSMegaMan	(Object* obj)->void	verified	docs/oss/diff-vs-exe1.md	[OV9] SS MegaMan boss AI (700 HP, 70 shot, 80f Shield, 200 Lock-On Sword, 100 blast)

@@ -15,6 +15,8 @@ See also [Quake landing, splash and despawn timing](notes/chips-and-dispatch.md#
 
 See also [Y shield, mosquito recovery and Remobit movement damage](notes/chips-and-dispatch.md#y-shield-against-drain-and-remobit).
 
+[Cannon hit reactions by target](../exe3/notes/cannon-hit-reactions.md) compares player and virus damage handling across EXE1–6, EXE4.5 and OSS.
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup oss <query>` or `python3 scripts/oss_re.py disasm <target> <addr>`)

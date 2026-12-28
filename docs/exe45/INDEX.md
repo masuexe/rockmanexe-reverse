@@ -3,6 +3,8 @@
 Target ROM:
 - `BR4J` — Rockman EXE 4.5 (JP, header title `ROCKEXE4.5RO`, 8 MiB), built on EXE4's engine (docs/research/engine-lineage.md)
 
+[Cannon hit reactions by target](../exe3/notes/cannon-hit-reactions.md) compares player and virus damage handling across EXE1–6, EXE4.5 and OSS.
+
 ## Quick Lookup Order
 
 0. **Deliverable overview, one line per milestone**: [OVERVIEW.md](OVERVIEW.md)

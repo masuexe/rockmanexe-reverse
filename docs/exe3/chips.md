@@ -138,7 +138,7 @@ Only chips with `ChipData+0x0B` bit `0x40` set (families `0x0C`, `0x14`, `0x1F`,
   - `AttackObj #1` (`0x080D5D28`, spawner `0x080D5E28`, variant table `0x080D5CE4[0x00]`): initializes `[obj+0x20] = 1` (`0x080D5D5E`); every tick (`0x080D5DCC`) decrements `1 -> 0`, resets to `1`, and advances `panel_x += dir` (**1 panel/1t**).
   - Action timing: `[player+0x22] = 0x0F` (`0x080B1250`), decrements starting next tick (`0x080B1262`), fires on **tick 15** with SFX `0x74` (`0x080B1298`), waits for `00-00` anim `0x20` (27t) flag `0x80` (`0x080B12AA`), lowers with `0x21` (5t) -> **32t total**.
   - On raise (`0x080B1242..0x080B124C`): spawns SimpleEffect `#0` `0x08` (`0x080EDD90`, `0x080EDB88[0x08]` = `0c-01` anim 1, 28t) at MegaMan's coords with `side << 15` flip.
-  - `hit_mod = 2` (`0x080D5CE4[0]`): flinch+flash (`3`) vs players (`0x080AF3B6`), no flinch/flash (`0`) vs viruses (`0x080AF3B0`).
+  - [`hit_mod = 2`](notes/cannon-hit-reactions.md) (variant 0, byte +2 at `0x080D5CE6`): flinch+flash (`3`) vs players (`0x080AF3B6`), no flinch/flash (`0`) vs viruses (`0x080AF3B0`).
 - **AirShot Family (`0x004`–`0x006`, Fam 25 `0x080B2558..0x080B25F1`)**:
   - MegaMan anim `0x38` (10t total: `f0:1t, f1:1t(0x01), f2:2t, f3:3t, f4:2t, f5:1t(0x80)`); fires & plays SFX `0x74` (`0x080B25B8`) on **tick 2** (frame 1 flag `0x01`), ends on **tick 10** (`0x080B25E2`, no extra recovery).
   - Spawns `AttackObj #1` (`0x080D5E28`) variant `0x0C` (`0x080D5D14`: `[0x00, 0x0B, 0x04, 0x07]`) at `(me.panel_x + dir, me.panel_y)`, `z = 0x18_0000` (`0x080B25C8`), traveling **1 panel/tick**.

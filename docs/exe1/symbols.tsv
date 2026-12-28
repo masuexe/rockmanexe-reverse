@@ -461,6 +461,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0805937C	AREJ	fn	Act01_WoodManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	WoodMan summon sub-handler (drops z=120, jumps once, sweeps WoodTowr columns)
 0x080593A6	AREE	fn	Act_WoodMan_Spawn	(u8 sub, u8 side)->Actor*	verified	docs/exe1/chips.md	Spawns WoodMan summon actor (variant=1, dmg from ChipData[169+sub])
 0x080595D4	AREE	fn	Act01_WoodManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	WoodMan summon sub-handler (drops z=120, jumps once, sweeps WoodTowr columns)
+0x08059990	AREE	fn	Act02_Active	r5=actor	verified	docs/exe3/notes/cannon-hit-reactions.md	Entity IDs 4 to 6 retain their current action after ordinary shot damage
+0x0805A604	AREE	fn	Act04_Active	r5=actor	verified	docs/exe3/notes/cannon-hit-reactions.md	Mettaur family continues action dispatch after surviving ordinary shot damage
 0x0805BCE8	AREJ	fn	Act0B_PwrCanon	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x0B: PwrCanon anim 16 and sprite 0x80 overlay (134f), SFX 0xE4 after 25 ticks, SFX 0x74 + Atk16 beam on frame 81
 0x0805BF40	AREE	fn	Act0B_PwrCanon	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x0B: PwrCanon anim 16 and sprite 0x80 overlay (134f), SFX 0xE4 after 25 ticks, SFX 0x74 + Atk16 beam on frame 81
 0x0805F740	AREJ	fn	Act16_FireManSummon	(Actor* a)->void	verified	docs/exe1/chips.md	Summoned FireMan Navi actor (full-row FireBeam hold 120f)
@@ -597,6 +599,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0806EE6C	AREE	fn	Act51_BloodSuk	(Object* o)->void	verified	docs/exe1/chips.md	Actor 0x51: Spawns 3 row-sweeping Atk5A curtains (rows 1..3) with SFX 0x94 for BloodSuk
 0x0806F234	AREJ	fn	Atk00	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 2 Kind 0 base Attack handler
 0x0806F320	AREJ	fn	SpawnAtk00_BusterOverlay	(u8 side, s32 px, s32 py, s32 pz, u32 cfg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x00 chip-weapon visual overlay attached to parent actor
+0x0806F432	AREE	fn	Act52_DamageIntake	r5=actor	verified	docs/exe3/notes/cannon-hit-reactions.md	Entity 0x5E takes 1 damage from an ordinary nonzero hit and selects action 0x0C on survival
 0x0806F4B8	AREE	fn	Atk00	(Object* obj)->void	verified	docs/exe1/rom-map.md	Pool 2 Kind 0 base Attack handler
 0x0806F574	AREJ	fn	Atk02_WoodTowr	(Attack* atk)->void	verified	docs/exe1/chips.md	WoodMan rising wood tower attack (19f/30f lifetime + Atk[0x18] burst)
 0x0806F5A4	AREE	fn	SpawnAtk00_BusterOverlay	(u8 side, s32 px, s32 py, s32 pz, u32 cfg)->Object*	verified	docs/exe1/chips.md	Spawns Pool 2 Attack 0x00 chip-weapon visual overlay attached to parent actor

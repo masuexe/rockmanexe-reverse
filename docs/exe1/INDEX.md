@@ -4,6 +4,8 @@ Target ROMs (Legacy Collection Vol. 1 & standalone GBA):
 - `AREE` — Mega Man Battle Network (US, rev 0, `ROCKMAN_EXE`) — **primary US baseline**
 - `AREJ` — Rockman EXE (JP, rev 0, `ROCKMAN_EXE`) — **primary JP baseline**
 
+[Cannon hit reactions by target](../exe3/notes/cannon-hit-reactions.md) compares player and virus damage handling across EXE1–6, EXE4.5 and OSS.
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exe1 <query>`)

@@ -4,6 +4,8 @@ Primary address baselines:
 - `BR6E` — Mega Man Battle Network 6 Cybeast Falzar (US) — `engine/` specs
 - `BR6J` — Rockman EXE 6 Dennoujuu Falzar (JP) — `../context/exe6f-*` & `../research/exe6f-*`
 
+[Cannon hit reactions by target](../exe3/notes/cannon-hit-reactions.md) compares player and virus damage handling across EXE1–6, EXE4.5 and OSS.
+
 ## Engine Specifications (`engine/`)
 - [battle-flow.md](engine/battle-flow.md) — Battle state machine, turns, round end, link handshake
 - [objects-and-player.md](engine/objects-and-player.md) — Object pools, `BattleObject` layout, player update

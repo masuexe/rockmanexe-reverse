@@ -4,6 +4,8 @@ Target ROMs (Legacy Collection Vol. 1 & standalone GBA):
 - `AE2E` — Mega Man Battle Network 2 (US, rev 0, `MEGAMAN_EXE2`) — **primary US baseline**
 - `AE2J` — Rockman EXE 2 (JP, rev 0, `ROCKMAN_EXE2`) — **primary JP baseline**
 
+[Cannon hit reactions by target](../exe3/notes/cannon-hit-reactions.md) compares player and virus damage handling across EXE1–6, EXE4.5 and OSS.
+
 ## Quick Lookup Order
 
 1. **Machine-readable symbols & tables**: [symbols.tsv](symbols.tsv) (use `python3 scripts/rom_re.py lookup exe2 <query>`)
