@@ -1,8 +1,8 @@
 # Cannon chip records in Phantom of Network and Legend of Network
 
 Verified 2026-12-28 with the Japanese DoJa builds PoN 1.00.00 and LoN 1.00.01.
-These are static library, regular memory and PA recipe values. They do not
-establish drop availability, action timing, blast area or hit reactions.
+The library and recipe data below are independent of drop availability.
+The timing trace covers the three standard chips in normal standing use only.
 
 ## Standard chips
 
@@ -15,6 +15,44 @@ therefore correspond to internal IDs 2–4 in both builds. All three have
 | 001 Cannon | 40 | ABC* | 8 | ABC* | 8 |
 | 002 HiCannon | 80 | CDE* | 26 | LMN* | 24 |
 | 003 M-Cannon | 120 | EFG* | 42 | RST* | 40 |
+
+## Standard shot timing
+
+Count the update that accepts the chip as tick 0. For Cannon, HiCannon and
+M-Cannon in **both** Japanese builds, the shot spawns on **tick 4**, the
+character returns to idle on **tick 8** and another chip can start on **tick 9**.
+The action occupies eight animation ticks (0 through 7). The idle transition
+occurs after the input check on tick 8. Travel and impact timing are separate.
+
+| JVM method or data | PoN | LoN |
+|---|---|---|
+| `CpCanvas.SetUp` opens entry 24 / calls `Waza` constructor | 593 / 624 | 467 / 496 |
+| `Waza[0]` move ID | 5 (byte 3) | 7 (first word & 511) |
+| `Waza[0]` wait | 4 (byte 0 & 63) | 4 (second word & 31) |
+| `CpCanvas.BattleMain` calls `Rock.Action(0)`, `Rock.Move`, `CharaDraw(1)` | 3943, 4808, 5210 | 3884, 4816, 5239 |
+| `Rock.Move` tests wait / calls `Attack.Set` / writes decremented wait | 523 / 550 / 638 | 532 / 559 / 647 |
+| `Rock.Draw` calls `AniSet(0)` at animation end | 112 | 114 |
+
+To reproduce, queue two identical chips, start from idle without movement or
+hit pause, call `Rock.Action(0)` once and advance `Rock.Move()` then
+`Rock.Draw(1)` each update. In both builds `Rock.Action` starts the animation
+at offset 90 and writes `waza_wait` at 111. The test precedes the decrement.
+Traces for each of IDs 2, 3 and 4 in both games gave the same sequence.
+
+| Tick | Observation |
+|---|---|
+| 0–3 | Wait starts at 4, 3, 2, 1 respectively. The pending chip stays queued. |
+| 4 | Wait starts at zero. The shot is created and `waza_flg` clears to −1. |
+| 5–7 | The firing animation continues. |
+| 8 | Animation index 8 reaches the end marker. `joutai` changes to zero in the draw step. |
+| 9 | A second `Rock.Action(0)` succeeds at the start of this update. |
+
+The [native loop](../formats-and-protocol.md) in `CpCanvas.exe` sets local 2
+to 15 at offsets 2–4. The elapsed-time check at 232–251 (PoN) or 203–222
+(LoN) uses integer division, `1000 / (15 + 1) = 62` ms. This is a minimum
+update interval. At that interval four ticks take 248 ms and eight take
+496 ms. Device load can extend either duration. Display interpolation does
+not change the counts.
 
 ## GigaCannon
 

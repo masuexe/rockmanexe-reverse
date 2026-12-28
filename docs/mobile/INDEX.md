@@ -23,4 +23,4 @@ Target titles (NTT DoCoMo DoJa / i-mode Java ME):
 
 ## BattleChip data
 
-[Cannon and GigaCannon](notes/cannon-chip-data.md) covers power, regular memory, codes and PA recipes in the Japanese builds, with the entry 20–23 record layouts.
+[Cannon and GigaCannon](notes/cannon-chip-data.md) covers power, regular memory, codes, PA recipes and standard shot timing in the Japanese builds (entries 20–24).
