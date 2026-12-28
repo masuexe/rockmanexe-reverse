@@ -8,6 +8,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02003670	A89J	ram	gBattleObjectState	+0x11AE a flag byte	verified	docs/exegp/notes/objects.md	The battle object state record; 0x0800C264 tests bit 0x04 of +0x11AE
 0x02004828	A89J	ram	gRandomHalfword	halfword	verified	docs/exegp/extract-map.md	The signed halfword that RandomHalfword 0x08005294 reads
 0x02004830	A89J	ram	gBattleSubState	+0x265 spawn guard	verified	docs/exegp/notes/battle-loop.md	The battle subsystem state block; +0x265 stops object spawning
+0x02004C58	A89J	ram	gBattlePromptMapCell	u16	verified	docs/exegp/notes/turn-callout.md	Top left tilemap cell of the turn prompt, updated one frame before display
 0x02004CE0	A89J	ram	gBattleSettings	+0x28 +0x2A +0x2C	verified	docs/exegp/notes/battle-loop.md	The battle settings record written when the battle opens
 0x02004E40	A89J	ram	gSceneFlags	+0x04 the gate byte	verified	docs/exegp/notes/gate.md	Its byte +4 is tested for a zero low nibble by two routines; a polling drive read it as 0x00 (open)
 0x02004E44	A89J	ram	gGateByte	byte	verified	docs/exegp/notes/gate.md	The low-nibble gate byte; its writer is unidentified
@@ -292,12 +293,15 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08056844	A89J	data	gAssetBlockStart	-	verified	docs/exegp/notes/asset-records.md	The start of the 0x0805 asset block (to 0x0805C392)
 0x08056B3C	A89E	data	gAssetBlockStart	-	verified	docs/exegp/regions.md	US copy of gAssetBlockStart at JP 0x08056844
 0x0805C664	A89J	table	BattleDialogPalettes	4 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	BG_PAL[11..14]: box/green chip HP bar (+0x00), yellow highlight (+0x20), P1 red text ink #B52929 (+0x40), P2 blue text ink #2929B5 (+0x60)
+0x0805C704	A89J	table	BattleDialogueGlyphs	8x16, 64B/glyph	verified	docs/exegp/notes/turn-callout.md	Stacked 4bpp tiles indexed by glyph code, ink at palette index 3
 0x0805C95C	A89E	table	BattleDialogPalettes	4 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleDialogPalettes at JP 0x0805C664
+0x0805C9FC	A89E	table	BattleDialogueGlyphs	8x16, 64B/glyph	verified	docs/exegp/notes/turn-callout.md	Stacked 4bpp tiles indexed by glyph code, ink at palette index 3
 0x08064154	A89E	table	ChipIconMap	249 x 8 bytes	verified	docs/exegp/notes/regional-graphics.md	Four u16 tile indices per chip ID
 0x080649BC	A89E	data	ChipIconTiles	4bpp	verified	docs/exegp/notes/regional-graphics.md	Icon tile sheet with five 16-color palettes immediately before the sheet
 0x0806AFC4	A89J	table	BattleProgramDeckPalettes	5 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Metallic PROGRAM DECK mini-board palettes (orange +0x00, blue +0x20, pink +0x40, green +0x60, silver +0x80)
 0x0806B2BC	A89E	table	BattleProgramDeckPalettes	5 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleProgramDeckPalettes at JP 0x0806AFC4
 0x080F1D38	A89E	data	gTaskStateTrailingWord2	none	verified	docs/exegp/regions.md	US copy of gTaskStateTrailingWord2 at JP 0x0814DBA4
+0x080F38DA	A89E	data	BattleTurnCallout	u16[]	verified	docs/exegp/notes/turn-callout.md	Mr. Prog turn announcement after the banner, with 0x0200 for the decimal turn number
 0x080F56B4	A89E	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08150EBC
 0x08105D70	A89E	table	gTileIndexMap	13 x 12 bytes	verified	docs/exegp/regions.md	US copy of gTileIndexMap at JP 0x0815F5F8
 0x08106514	A89E	data	gRegionB	(resource)	verified	docs/exegp/regions.md	US copy of gRegionB at JP 0x08160000
@@ -305,6 +309,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08140000	A89J	data	gRegionA	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
 0x0814D6F4	A89J	data	gTaskStateTrailingWord1	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
 0x0814DBA4	A89J	data	gTaskStateTrailingWord2	none	verified	docs/exegp/notes/tasks.md	One of the two even words after the 20 state task table
+0x0814F5A8	A89J	data	BattleTurnCallout	u16[]	verified	docs/exegp/notes/turn-callout.md	Mr. Prog turn announcement after the banner, with 0x0200 for the decimal turn number
 0x08150EBC	A89J	table	gSlotInCutoffs	u8[21]	verified	docs/exegp/notes/round37-sockets.md	Index by saved gauge divided by 5, insert below cutoff
 0x0815F5F8	A89J	table	gTileIndexMap	13 x 12 bytes	verified	docs/exegp/notes/tile-map.md	Runs of 12 ascending tile indices, each run starting 16 lower: 192 down to 0
 0x08160000	A89J	data	gRegionB	(resource)	verified	docs/exegp/notes/resources.md	A data region the descriptor table names, with an offset-8 view
@@ -396,6 +401,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0830D0C0	ALL	table	BattleProgramDeckTiles	48 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	48 4bpp tiles (0x13D..=0x16C) for the dual 14x10 battle PROGRAM DECK mini-boards (y=72..152, identical in A89J and A89E)
 0x0830D800	ALL	table	BattleTopHudTiles	96 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Battle top HUD tiles (TURN plate+digits, HP box+White/Blue/Red digits, PROGRAM label+12 pip states), identical in A89J/A89E
 0x0830E420	ALL	data	BattleChipHpBarTiles	-	verified	-	7 contiguous 4bpp tiles ([ cap, 0..4 green HP ticks, ] cap) with BG_PAL[11] rendered at cols 22..30 row 18 beneath 64x56 chip card
+0x0830E6A0	ALL	table	BattlePromptArrowTiles	3 x 4 tiles	verified	docs/exegp/notes/turn-callout.md	High, middle and low 2x2 prompt frames at (224,136)
 0x0831CF40	A89E	table	BattleGaugeBarTiles	52 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleGaugeBarTiles (bar at 0x31CF40, digits/arrows/fill tail at 0x31D180)
 0x0831D0C0	A89J	table	BattleGaugeBarTiles	52 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Bottom Slot-In gauge bar tiles (sub-pixel red fill 1..8px, 0..9/% digits, animated >>>> arrows, R/L Slot-In banner)
 0x08322B80	ALL	table	gSpecialBattleBgTable	6 x 20B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Six 0x20 BG2 descriptors at identical offset in A89J/A89E: index 1=blue speedlines (0x322B94), index 2=orange speedlines (0x322BA8)
@@ -409,11 +415,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08335118	A89J	table	gChipEffectTableEnd	-	verified	docs/exegp/notes/chip-effect-table.md	The end of the 174 record chip effect table
 0x0836B038	A89E	data	BattleCardStaticTiles	16 x 32B 4bpp + 32B pal	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleCardStaticTiles at JP 0x08373CF8 (palette at 0x0836B238)
 0x08373CF8	A89J	data	BattleCardStaticTiles	16 x 32B 4bpp + 32B pal	verified	docs/exegp/notes/full-battle-engine-and-assets.md	16 4bpp CRT TV static noise tiles + 5-shade grayscale palette at +0x200 (0x08373EF8) for deleted chip / logged-out Navi 64x56 cards
-0x083A7B24	A89E	table	BattleProgPortraitTiles	28 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleProgPortraitTiles at JP 0x083B8104
+0x083A7B24	A89E	table	BattleProgPortraitTiles	40 x 32B 4bpp	verified	docs/exegp/notes/turn-callout.md	40x48 Mr. Prog portrait uses 28 base tiles, cells 28 and 29 reuse tile 4, tiles 37-39 animate the mouth
 0x083A8D44	A89E	table	gAlphabetTable	-	verified	docs/exegp/regions.md	US copy of gAlphabetTable at JP 0x083B96A4
 0x083B7328	A89E	table	ShotGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Shot OBJ descriptor with separate palette
 0x083B7378	A89E	table	ShotChargePalette	16 x RGB555	verified	docs/exegp/notes/regional-graphics.md	Shared shot and charge OBJ palette
-0x083B8104	A89J	table	BattleProgPortraitTiles	28 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	40x48 Mr. Prog battle dialogue portrait (5x6 grid; row 5 cols 3..4 reuse tile 4)
+0x083B8104	A89J	table	BattleProgPortraitTiles	40 x 32B 4bpp	verified	docs/exegp/notes/turn-callout.md	40x48 Mr. Prog portrait uses 28 base tiles, cells 28 and 29 reuse tile 4, tiles 37-39 animate the mouth
 0x083B9364	A89J	table	gTextGroupTable2	-	verified	docs/exegp/notes/text-groups.md	Text group table 2: record 0x083B96A0 points at the codes
 0x083B94D4	A89J	table	gTextListStart	-	verified	docs/exegp/notes/text-tables.md	The start of the list that entry 2 of the master text table points at
 0x083B96A4	A89J	table	gAlphabetTable	-	verified	docs/exegp/notes/alphabet.md	The alphabet/code list
