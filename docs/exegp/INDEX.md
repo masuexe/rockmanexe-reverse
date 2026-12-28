@@ -35,6 +35,7 @@ Target ROMs
    description master `0x082A6A18`, the 16-byte chip data record at `0x082A1AE0`, and the id space);
    the navi id range is in [navis.md](navis.md)
 5. **Deep-dive topic notes**:
+   - [Battle message pages](notes/battle-pages.md) — Actor cards, program dispatch, glyph indices, field reports and judgment.
    - [Mr. Prog’s turn announcement](notes/turn-callout.md) — Timing after path selection, native 8×16 text, mouth animation and prompt phase.
    - [Battle dialogue and attack sequence](notes/battle-launch.md) — Input-controlled timing for Barrier, Cannon, Sword and two Navi attacks.
    - [LifeAura and Cannon timing](notes/life-aura.md) — KnightMan mirror match, sphere coordinates, misses, sync timing and FireMan’s nine-frame Cannon overlap.

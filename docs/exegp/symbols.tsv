@@ -214,6 +214,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802EC7C	A89J	fn	BattleAiSlotInCheck	r0=battle_state,r1=side	verified	docs/exegp/notes/round42-fields.md	Evaluates AI R/L Slot-In eligibility, checking recovery HP<=20%, field setter dest!=field, hole suppression via 0x0803FC2C, and 60/70 gauge thresholds
 0x0802F0BC	A89J	fn	BattleAiPreNaviSlotIn	r0=stage,r1=side	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Pre-Navi AI Slot-In hook: R checks TimeBomb (0x0226), L checks 0x0803FB64 defensive sockets (+2 RNG draws)
 0x0802F2A8	A89J	func	gCheckAttackMiss	u8 accuracy, defense, source, stage -> 0 hit / 1 miss	verified	docs/exegp/notes/round9-action-effects.md	Skips the accuracy draw at a limit of 100 or higher, otherwise compares a roll from 1 through 99
+0x0802F340	A89J	table	BattleProgramMessageDispatch	190 x ptr	verified	docs/exegp/notes/battle-pages.md	Chip ID minus one selects the Thumb handler that loads the launch message number into r1
+0x0802F5E8	A89E	table	BattleProgramMessageDispatch	190 x ptr	verified	docs/exegp/notes/battle-pages.md	Chip ID minus one selects the Thumb handler that loads the launch message number into r1
 0x0802F684	A89J	func	gApplyFieldPhase	battle state in r0	verified	docs/exegp/ROUND12-ACCEPTANCE.md	Applies grass, lava or poison after the selected records and Navi attempts on the tested route
 0x0802FAC0	A89J	func	gBattleStageStep	r0	verified	docs/exegp/notes/battle-stage.md	Called by battle stage state 0; reads byte +3 as a sub state (0,1) and steps it
 0x0802FAF8	A89J	func	gBattlePhaseDispatch	none	verified	docs/exegp/notes/battle-loop.md	The battle phase dispatcher: reads the byte at 0x0200B810 +0 and indexes the 5 entry table 0x082A8394
@@ -292,6 +294,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0804E024	A89J	data	gIwramTemplate	8 bytes	verified	docs/exegp/rom-map.md	8 bytes copied to IWRAM 0x03002420
 0x08056844	A89J	data	gAssetBlockStart	-	verified	docs/exegp/notes/asset-records.md	The start of the 0x0805 asset block (to 0x0805C392)
 0x08056B3C	A89E	data	gAssetBlockStart	-	verified	docs/exegp/regions.md	US copy of gAssetBlockStart at JP 0x08056844
+0x0805C264	A89J	table	BattleDialogueGlyphIndices	512 x u16	verified	docs/exegp/notes/battle-pages.md	Map dialogue code to the 64-byte glyph index used by the battle window
+0x0805C55C	A89E	table	BattleDialogueGlyphIndices	512 x u16	verified	docs/exegp/notes/battle-pages.md	Map dialogue code to the 64-byte glyph index used by the battle window
 0x0805C664	A89J	table	BattleDialogPalettes	4 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	BG_PAL[11..14]: box/green chip HP bar (+0x00), yellow highlight (+0x20), P1 red text ink #B52929 (+0x40), P2 blue text ink #2929B5 (+0x60)
 0x0805C704	A89J	table	BattleDialogueGlyphs	8x16, 64B/glyph	verified	docs/exegp/notes/turn-callout.md	Stacked 4bpp tiles indexed by glyph code, ink at palette index 3
 0x0805C95C	A89E	table	BattleDialogPalettes	4 x 32B RGB555	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleDialogPalettes at JP 0x0805C664
@@ -352,6 +356,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0822B9DC	A89E	table	gNamePointerArray	609 x ptr	verified	docs/exegp/regions.md	US copy of the 609-word name pointer group array at JP 0x082A6094; 108/249/249 groups
 0x0822BB8C	A89E	table	gChipNamePointer	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip and navi name pointer array at JP 0x082A6248
 0x0822C35C	A89E	table	gChipDescMaster	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip description master at JP 0x082A6A18
+0x0822DF3C	A89E	table	BattleActorLines	ptr[]	verified	docs/exegp/notes/battle-pages.md	Actor message group used for the Navi card before a program launch
 0x08265280	A89J	table	gTopTwoBitPointers	4 x ptr	verified	docs/exegp/notes/objects.md	The 4-entry pointer table 0x08011A74 indexes; the words are 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0
 0x0829E3C8	A89J	table	gNaviActionHandlers	15 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	15 attacker Navi battle action state machines (0..=14) dispatched by 0x08011EA0 (1=Cannon, 2=Shot, 3=Throw, 4=JungleBomb rear warp -40px, 5=Sword warp +54px, 6=Support idle, 7=Heavy warp +54px, 8=49-Navi table, 9..13=obj6/obj10 VFX, 11=DashAtk vanish, 14=FlameCrash warp +80px)
 0x0829E407	A89J	table	gAct3Obj6Table	6 x 2B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 3 sub 19..=24 (obj6_id, param) pairs; US 0x08223D47 (byte-identical)
@@ -390,6 +395,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082A8344	A89J	table	gTextRenderTable	-	verified	docs/exegp/notes/text-render.md	The byte table read at record + 7 in text rendering
 0x082A8370	A89J	table	gSceneSubState19	bytes	verified	docs/exegp/notes/scene.md	State 19 indexes this by +0x01; it holds no ROM pointers, so it is not a routine table
 0x082A8394	A89J	table	gBattleStageTable	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry state table indexed by the byte at 0x0200B810 +0
+0x082A84C4	A89J	table	BattleActorLines	ptr[]	verified	docs/exegp/notes/battle-pages.md	Actor message group used for the Navi card before a program launch
 0x082A9080	A89J	table	gSceneSubState12	17 x word	verified	docs/exegp/notes/scene.md	State 12 sub-table: 14 routines then 3 records
 0x082AA258	A89J	table	gPriceTable	u16[]	verified	docs/exegp/notes/damage-and-status.md	The u16 table the subtract caller 0x08036990 indexes; starts with price pairs 300/3000, 500/5000, 1500/15000
 0x082AA4F0	A89J	table	gSceneSubStates13to15	14 x word	verified	docs/exegp/notes/scene.md	States 13, 14 and 15 share this sub-table: 13 routines then 1 record
@@ -398,6 +404,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082AC6D0	A89J	table	gSceneSubState18	13 x word	verified	docs/exegp/notes/scene.md	State 18 sub-table: 13 routines and no records
 0x082AD098	A89J	table	gBattleNestedTable	9 x ptr	verified	docs/exegp/notes/battle-loop.md	Nested dispatch under state 12 entry 7, indexed by record +0x04
 0x082ADDA4	A89J	table	gSceneSubState6	6 x word	verified	docs/exegp/notes/scene.md	State 6 sub-table: 3 routines then 3 records
+0x0830CAA0	ALL	table	BattleCardLeftBorder	6 x 32 bytes	verified	docs/exegp/notes/battle-pages.md	Left border tiles for the 22-column battle message window beside an active card
 0x0830D0C0	ALL	table	BattleProgramDeckTiles	48 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	48 4bpp tiles (0x13D..=0x16C) for the dual 14x10 battle PROGRAM DECK mini-boards (y=72..152, identical in A89J and A89E)
 0x0830D800	ALL	table	BattleTopHudTiles	96 x 32B 4bpp	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Battle top HUD tiles (TURN plate+digits, HP box+White/Blue/Red digits, PROGRAM label+12 pip states), identical in A89J/A89E
 0x0830E420	ALL	data	BattleChipHpBarTiles	-	verified	-	7 contiguous 4bpp tiles ([ cap, 0..4 green HP ticks, ] cap) with BG_PAL[11] rendered at cols 22..30 row 18 beneath 64x56 chip card

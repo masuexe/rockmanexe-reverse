@@ -59,7 +59,7 @@ The templates read `{n}ターン!! ファイト!` and `Turn {n}!! Fight!`.
 The little-endian word `0x0200` expands to the turn number, with digit
 codes 1 through 10 for 0 through 9. The length markers are `0x800C` and
 `0x800F`. Text starts at (64,96). Each glyph occupies two stacked 4bpp
-tiles at the font base plus 64 times its code. Color index 3 is the ink.
+tiles at the font base plus 64 times its [mapped index](battle-pages.md#card-window-and-glyphs). Color index 3 is the ink.
 
 The box spans x=0–239, y=88–151. Mr. Prog occupies a 5×6 tile grid at
 (8,96). The first 28 cells use tiles 0–27 in order. The last two reuse
