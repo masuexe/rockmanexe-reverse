@@ -10,7 +10,7 @@ See [REPORT.md](REPORT.md) for the short overall report on the EXE4.5 and EXEGP 
 
 ## Legacy Collection text
 
-For official EXE and Star Force terminology, [search the local multilingual message index](docs/research/lc-text.md) with `python3 scripts/lc_text.py search "term"`. For categorized names and IDs, use `python3 scripts/lc_terms.py --game exe1 --kind chip --id 1`. Keep the corpus in the private data directory.
+For official EXE and Star Force terminology, [search the local multilingual message index](docs/research/lc-text.md) with `python3 scripts/lc_text.py search "term"`. For categorized names and IDs, use `python3 scripts/lc_terms.py --game exe1 --kind chip --id 1`. For [gallery images and printed IDs](docs/research/lc-gallery.md), run `python3 scripts/lc_gallery.py --game exe4 --number 021`. Keep the corpus and exported images in the private data directory.
 
 ## Directory Layout
 
