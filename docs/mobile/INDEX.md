@@ -20,3 +20,7 @@ Target titles (NTT DoCoMo DoJa / i-mode Java ME):
    - [lon_jp_symbols.toml](symbols/lon_jp_symbols.toml) / [lon_symbols.toml](symbols/lon_symbols.toml)
 5. **Analysis Tooling**:
    - `scripts/mobile/survey_doja.py` — Zero-dependency Python 3 DoJa `.jar` / `.sp` / `.jam` bytecode & resource survey generator
+
+## BattleChip data
+
+[Cannon and GigaCannon](notes/cannon-chip-data.md) covers power, regular memory, codes and PA recipes in the Japanese builds, with the entry 20–23 record layouts.
