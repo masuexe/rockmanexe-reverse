@@ -25,13 +25,40 @@ The first Cannon attack on A89J goes through these states.
 | 6 | 2981 | Attack dispatch |
 | 12 | 3024 | Damage report |
 
-On the actor page the first two glyphs appear at +11 and +16. A completes
-the text at +17. The prompt is visible from +18 through +48 inclusive.
+With this input sequence the first two glyphs appear at +11 and +16.
+The A pulse at +16 completes the text at +17. The prompt is visible
+from +18 through +48 inclusive.
 
 For an R insertion, install chip 4 in R, write 100 to `0x0200B99A`, and
 also pulse R at 2699 + 4k through 3099. State 7 starts at 2808. State 12
 shows the inserted chip at 2953, its user at 3043 and the launch at 3136.
 State 6 begins at 3229.
+
+## Text reveal speed
+
+Verified on A89J and A89E with libmgba 0.10.2 on 2026-12-28. Use the
+[capture setup](#capture) with IceMan (208) on both sides, LifeAur3 (154)
+in slot 1 and BigBomb (19) in slots 2–9. Count +0 from the first sample
+of each state 12. Compare the 8×16 cells against the completed page to
+find the frame on which each glyph becomes visible.
+
+| Input | First IceMan action page on A89J | Same page on A89E |
+| --- | --- | --- |
+| Manual, no A during printing | +11, +16, +21, …, +66 | +11 through +46, second line +56 through +86 |
+| A every 31 frames from 2420, landing at +16 | Two glyphs, remainder at +17 | Same, including line 2 |
+| First A on this page at +24 | Three glyphs, remainder at +25 | Same, including line 2 |
+| B at 2420 only, automatic | Whole line at +11 | Whole lines at +11 and +12 |
+
+In manual mode each glyph takes five frames. Spaces and line breaks
+each consume one such interval. A during printing fills the rest of the
+page on the next frame. On the LifeAur3 use page the first glyphs appear
+at +14, +19 and +24. A at +24 fills both lines at +25 on both versions.
+
+In [automatic mode](turn-callout.md#automatic-confirmation-and-the-lower-gauge-arrows)
+each successive frame reveals one complete line. On both versions the
+LifeAur3 use page prints at +14 and +15, and the placement report prints
+at +14, +15 and +16. The first line of the next actor page starts at +21.
+The delay before printing can change even within one turn.
 
 ## Selecting the text
 

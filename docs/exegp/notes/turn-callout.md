@@ -44,6 +44,9 @@ A pulses above on turn 1 of both versions.
 The duration depends on input. With A released before the page starts on
 A89J, glyphs appear every five frames from +11 through +66, including a
 space at +41. The prompt appears at +72 and waits for input.
+In automatic mode the entire first turn announcement appears at +11
+on both versions. See [text reveal speed](battle-pages.md#text-reveal-speed)
+for the input sequence and the following action pages.
 
 ## Automatic confirmation and the lower gauge arrows
 
