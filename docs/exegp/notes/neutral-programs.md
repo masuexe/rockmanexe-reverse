@@ -26,6 +26,25 @@ draws. When all three defender slots are dead or empty, the Navi still takes
 damage on a hit. A random target still consumes a draw. The +8 word alone
 does not establish these rules for any other ID.
 
+## Cannon family speed
+
+Checked 2026-12-28 against both [regional catalogs](../regions.md). Read four
+little-endian halfwords from `gChipData + 16 × ID` at base `0x082A1AE0` (A89J)
+or `0x0822740C` (A89E). Both builds give the following base values.
+
+| ID | Chip | HP (+0) | SP (+2) | AP (+4) | MB (+6) |
+|---|---|---:|---:|---:|---:|
+| 1 | Cannon | 60 | 150 | 60 | 10 |
+| 2 | HiCannon | 90 | 140 | 80 | 20 |
+| 3 | M-Cannon | 150 | 110 | 120 | 40 |
+
+The catalog SP at +2 becomes the initial SP at +4 of the 12-byte battle
+record. Under the [ordinary pair comparison](round8-live-initiative.md),
+these three neutral chips compare current SP when paired against each other.
+With both records eligible and base speeds unchanged, Cannon precedes
+HiCannon and HiCannon precedes M-Cannon. This ordering follows from the
+catalog and the verified comparison rule.
+
 ## Reproduction and controls
 
 Use temporary copies and the [R9 probe procedure](round9-action-effects.md#reproduction).
