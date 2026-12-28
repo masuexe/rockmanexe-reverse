@@ -27,6 +27,14 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0802F068	B4WJ	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Chip id 0 blanks the row's name area, else draws the chip's name; ids from 0x137 take a save's archive
 0x0802F154	B4WE	fn	DrawChipName	(u16* dst, u8 chip_id, r7=row)->void	verified	docs/exe45/rom-map.md	Entry of the US name getter; its ldr of the first archive is at 0x0802F180
 0x0803174C	B4WE	fn	MenuChipDamageClassify	r0=chip_id	verified	-	Menu chip damage helper: returns r1=1 (variable/???) when chip damage > 999; else r1=0 and r0=damage (or 5 if flags&2==0)
+0x080421A0	B4WJ	fn	ApplyCard039_AirShot	()->void	verified	docs/exe4/notes/reader-039-068.md	Sets NaviStats +0x0C to weapon 0x5F for B+Left AirShot
+0x080421A8	B4BJ	fn	ApplyCard039_AirShot	()->void	verified	docs/exe4/notes/reader-039-068.md	Sets NaviStats +0x0C to weapon 0x5F for B+Left AirShot
+0x08042298	B4WE	fn	ApplyCard039_AirShot	()->void	verified	docs/exe4/notes/reader-039-068.md	Sets NaviStats +0x0C to weapon 0x5F for B+Left AirShot
+0x080422A0	B4BE	fn	ApplyCard039_AirShot	()->void	verified	docs/exe4/notes/reader-039-068.md	Sets NaviStats +0x0C to weapon 0x5F for B+Left AirShot
+0x08042374	B4WJ	fn	ApplyCard068_MegEnBom	()->void	verified	docs/exe4/notes/reader-039-068.md	Sets NaviStats +0x0C to weapon 0x4F for B+Left MegEnBom
+0x0804237C	B4BJ	fn	ApplyCard068_MegEnBom	()->void	verified	docs/exe4/notes/reader-039-068.md	Sets NaviStats +0x0C to weapon 0x4F for B+Left MegEnBom
+0x0804246C	B4WE	fn	ApplyCard068_MegEnBom	()->void	verified	docs/exe4/notes/reader-039-068.md	Sets NaviStats +0x0C to weapon 0x4F for B+Left MegEnBom
+0x08042474	B4BE	fn	ApplyCard068_MegEnBom	()->void	verified	docs/exe4/notes/reader-039-068.md	Sets NaviStats +0x0C to weapon 0x4F for B+Left MegEnBom
 0x080CD2B1	B4WE	data	CannonProjectileRow	9 bytes	verified	docs/exe3/notes/cannon-hit-reactions.md	Projectile row 1 has hit modifier flags 0x03 at byte +2
 0x080D5024	B4WE	fn	BoyBombUpdate	r5=obj	verified	docs/exe4/notes/boybomb.md	Attack object 0x3E update calls the obstacle receiver at 0x080D504E
 0x080D5312	B4WE	fn	BoyBombStartCountdown	r5=obj	verified	docs/exe4/notes/boybomb.md	Sets a 60-tick fuse, clears moving, marks move complete and aligns destination with the current panel
