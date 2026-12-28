@@ -48,3 +48,17 @@ The counter at offset `1Eh` starts at 4 (`08061CEC` / `08061A94`) and is decreme
 - `0x00180000` (any actor, no obstacle): `FireMan` (`Atk11` `0x0807106C`), `ColorMan` (`Atk10` `0x08070E98`), `BgStrait` (`Act31` `0x0806807A`, `Atk41` `0x080774F8`).
 - `[0x00100020, 0x00080010]` (opposing actor only): `IceMan` (`Atk2B` `0x080742B8`).
 - `SharkMan` (`Act3D` `0x0806A57E` + `0x0806A5C4`) explicitly terminates a fin on obstacle bit `0x0800` (`bne 0x0806A5B0`) and tests `[0x00100000, 0x00080000]` before striking.
+
+## Navi summon positions and broken panels
+
+Verified on AREE and AREJ on 2026-12-28.
+
+- **Unconditional summon / warp onto holes (no `panel_flags & 1` check)**:
+  - `ColorMan` (`Dim23_ColorMan` `0x0809A84E` / `0x0809A572`): spawns `Act3A` at `([1, 6][field^side], 2)` and both `Act3B` ColorBalls at rows `3` and `1` without testing solidity.
+  - `Roll` (`Roll_FindFrontTarget` `0x08067F16` / `0x08067C92`) and `ProtoMan` (`ProtoMan_FindFrontTarget` `0x0806A2E6` / `0x0806A062`): warp to `(enemy_col - dir, enemy_row)` or `(enemy_col - dir, 2)` via `Panel_GetEnemyFront` without testing solidity.
+  - `ShadoMan` (`Dim2B_ShadoMan` `0x0809B27A` / `0x0809AF7E`): spawns all three clones at `(edge_col, 1..3, z=24)` without testing solidity.
+- **Solid-panel checks on summon or attack**:
+  - `ColorMan` `Atk10` (`0x08070E82` / `0x08070BEA`): bit 7 (`0x84` Fire, `0x85` Aqua) skips the standard-tower solid check (`0x08070EC0` / `0x08070C28`) and tests only `1 <= col <= 6 && 1 <= row <= 3` (`0x08000E8C` / `0x08000E7C` -> `0x08000E88`), so **both ColorMan towers cross holes**.
+  - `GutsMan` (`Dim07` `0x08098B8A` / `0x080988D6`): requires a solid caster-owned panel on the caster's row for spawn, and requires `(col + dir, row)` to be solid on slam (`0x080604D2` / `0x0806027A`); once launched, `Atk0E` sub `0` waves cross holes.
+  - `SharkMan` (`Dim25` / `Act3D`): extra fins require `flags & 1` and `!(flags & 0x800)` at spawn, and all fins sink on broken panels or obstacles.
+  - `WoodMan` (`Atk02`), `IceMan` (`Atk2B`), `StoneMan` (`StoneMan_EnemyMask`), `NumbrMan` (`PickFrontEnemyTile`), `PharoMan` (`PharoMan_PanelMask`), and `BombMan` (`Atk57` landing + `Eff4A` spread) require `flags & 1`; `FireMan` (`Atk11`), `MagicMan` (`Atk56`), `Bass` (`Atk58`), `PharoMan` laser, and `NumbrMan` `Eff11` waves cross holes.

@@ -81,6 +81,13 @@ The effect uses sprite 315, waits six ticks and invokes `0x021A7C60`. The x posi
 
 Both Rogue (`0x021CFDC0`) and SS MegaMan (`0x021CF830`) call OV0 `0x0206DA6C`. It enumerates actor slots via `0x0206DA38`, checking opposite side, nonzero HP and exact panel coordinates. Attack-pool earth and steel blocks cannot attract the lock. The area damage routines still process their panels.
 
+None of the three OSS-exclusive Navi chips require solid ground for actor placement or attack traversal (verified on B6XJ rev 0, 2026-12-28):
+
+- `ClockMan` (`Act84` `0x021CE356`, `Eff57` `0x021A8284`): both `0x021D4760` and `0x021D06F8` use `[req=2, excl=0]` / `[req=0, excl=2]` (panel ownership only, no `solid` bit 0), so ClockMan can appear on a hole in row 2 and its two-column beam strikes across holes.
+- `SS MegaMan` (`Act86` `0x021CF730`): `0x021D4AD0` uses `[req=0, excl=2]` / `[req=2, excl=0]` (ownership only, no `solid` bit 0) for its initial row-2 spawn, and `0x021CF8E0` warps directly to `(target_x - facing, target_y)` without testing solidity.
+- `Rogue` (`Act115` `0x021CFDA8`): `RogueSelectTarget` stores `(target_x - facing, target_y)` without testing solidity, and `Atk61` (`0x021B47C6`) tests only `IsObjInFieldBounds` (`0x0205EF78`), crossing holes.
+- `ColorMan` (`Dim23` `0x021B6892`, `Atk10` `0x021A9CAE..0x021A9D14`): retains EXE1's unconditional hole-agnostic spawn at `([1, 6], 1..3)` and bit-7 (`0x84`/`0x85`) `Atk10` bypass of the `GetPanelFlags & 1` check (`0x021A9CF0`), calling `0x0205EF78` (`1 <= x <= 6 && 1 <= y <= 3`) so both Fire and Aqua towers cross holes.
+
 War-Rock is an attack object (Atk5D) at height 20 with a ground shadow. Act86 at `0x021CF59C` skips the two four-tick warp animations if there is no target or the destination equals the current panel. Animation 39 holds for 15 ticks. Body animation 6 and sword sprite 121 start together at `0x021CF612`. The hit flag follows six ticks of startup. After the 22-tick swing, `0x021CF6B4` releases the sword and leaves the body on its final frame for 30 ticks before switching to animation 3.
 
 ## Field chip timing (B6XJ)
