@@ -45,6 +45,31 @@ The duration depends on input. With A released before the page starts on
 A89J, glyphs appear every five frames from +11 through +66, including a
 space at +41. The prompt appears at +72 and waits for input.
 
+## Automatic confirmation and the lower gauge arrows
+
+Verified with A89J and A89E in libmgba 0.10.2 on 2026-12-28.
+
+The four arrows between the two Slot-In gauges show the confirmation
+mode. Green means manual and red means automatic. Press B to switch.
+Holding B through the opening, deck, banner and first attacks changes
+the mode only once. A advances the current manual prompt without changing
+the arrow color. The small arrow inside a message window is separate.
+
+Use the [Cannon setup](battle-pages.md#capture) on both versions. Replace
+the A pulses with the inputs below. Frame +0 is 2420. Sample the scene
+byte at `0x02005144` after each frame and compare red and green intensity
+inside x=110–129, y=153–158 of the framebuffer.
+
+| Input | A89J | A89E |
+| --- | --- | --- |
+| B at +0, then release | Red +1, deck +33, turn banner +116, attack +332 | Red +1, deck +25, turn banner +108, attack +325 |
+| B at +0, +60 and +270 | Green +61, holds deck until red +271, banner +280 | Same |
+| B at +0 and +338 | Green +339 during attack, holds damage page from +375 | Green +339 during attack, holds damage page from +368 |
+
+With no input after the second press in the last row the damage page
+was still present at +619. The attack completed while the arrows were
+green. The same attack and report both had red arrows with only B at +0.
+
 ## Text and portrait
 
 | Resource | A89J | A89E |
