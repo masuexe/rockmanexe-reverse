@@ -28,5 +28,6 @@ Target titles (NTT DoCoMo DoJa / i-mode Java ME):
 ## BattleChip data
 
 - [LoN JP battle tables](notes/lon-battle-tables.md) covers folder codes, advance recipes, packed stats, attacks, patterns and trajectories (entries 20–25 and 39).
+- [LoN JP player and Custom Screen](notes/lon-player-updates.md) covers movement, charge and flinch timing, folder words, Trance, palettes and StoneCube.
 - [Cannon and GigaCannon](notes/cannon-chip-data.md) covers power, regular memory, codes, PA recipes and standard shot timing in the Japanese builds (entries 20–24).
 - [Shot chip action timings](notes/shot-chip-timings.md) covers `rock_mo` / `wait_data` / `g_data` / `waza_kouka` decoding and verified spawn/idle tick timings for Spreader, Vulcan1–3 / SuperVulcan, and LoN TankCannon1–3 (entries 0, 24–26, 36, 41).
