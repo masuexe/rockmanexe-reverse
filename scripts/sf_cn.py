@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Private Star Force 1/2 NDS fan translation lookup. See docs/research/sf-cn.md."""
+"""Private Star Force NDS fan translation lookup. See docs/research/sf-cn.md."""
 
 import argparse
 import csv
@@ -356,6 +356,119 @@ def populate(db, lc, g, mods, originals):
         raise ValueError(f"missing NDS banks: {expected - seen}")
 
 
+# Red Joker fan text is an existing JSON export. No ROM parsing is needed.
+RED_JOKER = "流星洛克人3_红色鬼牌_完全汉化版_text/text_data.json"
+RR3_TABLES = (
+    "KEYWORD",
+    "REASONNAME",
+    "TEAMNAME",
+    "MANNAME",
+    "EMNAME",
+    "NICKNAME",
+    "AREANAME",
+    "G_AREANAME",
+    "KEYITEMNAME",
+    "WEAPONNAME",
+    "SUBCARDNAME",
+    "POWERUPNAME",
+    "FOLDERNAME",
+    "ABILITYNAME",
+    "POPUPNAME",
+    "CARDNAME",
+    "SPCARDNAME",
+    "SSERVERNAME",
+    "NOISE_CHG_NAME",
+)
+RR3_FILES = {
+    "battle",
+    "check",
+    "field",
+    "game",
+    "lock",
+    "npc",
+    "static",
+    "sub",
+    "subevent",
+    "talk",
+    *(f"ch{i}" for i in range(1, 9)),
+}
+
+
+def rr3_names(lc):
+    groups = defaultdict(lambda: defaultdict(dict))
+    for label, lang, text in lc.execute(
+        "SELECT label,lang,text FROM corpus WHERE game='rr3' AND lang IN ('ja','zh-Hans')"
+    ):
+        prefix, _, suffix = label.rpartition("_")
+        category = prefix.removeprefix("RR3_")
+        if category in RR3_TABLES and suffix.isdecimal():
+            groups[category][int(suffix)][lang] = text
+    return groups
+
+
+def rr3_static(block, category, names):
+    # Only these two banks drop their initial blank in the LC.
+    shift = int(category in ("REASONNAME", "TEAMNAME"))
+    occupied = {e["index"] - shift for e in block if e["text"].strip()}
+    if not occupied or occupied != names.keys():
+        raise ValueError(f"Red Joker slot mismatch: {category}")
+    for entry in block:
+        slot = entry["index"]
+        fan = entry["text"].strip()
+        if not fan:
+            continue
+        ident = slot - shift
+        translations = names[ident]
+        # The export's clean field removes glyph tags, including version suffixes.
+        flagged = any(c in fan for c in "{�") or "<REPLACE" in translations["zh-Hans"]
+        yield (
+            slot,
+            category,
+            fan,
+            translations["ja"],
+            f"RR3_{category}_{ident}",
+            translations["zh-Hans"],
+            int(flagged),
+        )
+
+
+def import_red_joker(db, lc, path):
+    doc = json.loads(path.read_text("utf-8-sig"))
+    if "红色鬼牌" not in Path(doc["rom"]).name:
+        raise ValueError("Expected the Red Joker text export")
+    files = doc["files"]
+    if set(files) != {f"mess_{part}.bin" for part in RR3_FILES}:
+        raise ValueError("Unexpected Red Joker message file set")
+    if len(files["mess_static.bin"]["blocks"]) != len(RR3_TABLES):
+        raise ValueError("Unexpected Red Joker static table count")
+    groups = rr3_names(lc)
+    for file in sorted(files):
+        part = file[5:-4]
+        blocks = files[file]["blocks"]
+        if not blocks:
+            raise ValueError(f"Missing blocks: {file}")
+        for number, block in enumerate(blocks):
+            bank = f"redjoker/{part}/{number}"
+            entries = block["entries"]
+            if block["count"] != len(entries) or any(
+                e["index"] != i for i, e in enumerate(entries)
+            ):
+                raise ValueError(f"Invalid entry numbering in {bank}")
+            if part == "static":
+                category = RR3_TABLES[number]
+                rows = rr3_static(entries, category, groups[category])
+            else:
+                rows = (
+                    (e["index"], None, clean, None, None, None, int("�" in clean))
+                    for e in entries
+                    if (clean := e["clean"].strip())
+                )
+            db.executemany(
+                "INSERT INTO fan VALUES(3,?,?,?,?,?,?,?,?)",
+                ((bank, *row) for row in rows),
+            )
+
+
 def build(args):
     LOCAL.mkdir(mode=0o700, exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=LOCAL) as directory:
@@ -371,6 +484,19 @@ def build(args):
                           PRIMARY KEY(game,bank,slot))""")
             for g in VERSIONS:
                 populate(db, lc, g, args.mods, args.originals)
+            source3 = args.rr3_json or args.mods / RED_JOKER
+            if source3.is_file() or args.rr3_json:
+                import_red_joker(db, lc, source3)
+            elif (LOCAL / "index.sqlite").exists():
+                with closing(
+                    sqlite3.connect(
+                        (LOCAL / "index.sqlite").as_uri() + "?mode=ro", uri=True
+                    )
+                ) as old:
+                    if old.execute("SELECT 1 FROM fan WHERE game=3 LIMIT 1").fetchone():
+                        raise FileNotFoundError(
+                            f"Existing index includes Red Joker. Supply --rr3-json: {source3}"
+                        )
             db.commit()
             for row in db.execute(
                 "SELECT game,count(*),count(category),count(official),sum(unresolved) FROM fan GROUP BY game"
@@ -396,7 +522,8 @@ def search(args):
     if args.aliases:
         query += """ AND unresolved=0 AND official IS NOT NULL AND folded(fan)!=folded(official)
                      AND fan NOT LIKE '%未定%' AND fan NOT LIKE '%⟨%' AND official NOT LIKE '%<REPLACE%'
-                     AND official NOT LIKE '%_CMD%' AND official NOT LIKE '%待定%'"""
+                     AND official NOT LIKE '%_CMD%' AND official NOT LIKE '%待定%'
+                     AND NOT (game=3 AND ja='あき' AND official='空')"""
     if args.term:
         columns = ("fan", "ja", "official")
         query += (
@@ -410,6 +537,13 @@ def search(args):
         sqlite3.connect((LOCAL / "index.sqlite").as_uri() + "?mode=ro", uri=True)
     ) as db:
         db.create_function("folded", 1, lambda s: key(s) if s else "")
+        if (
+            args.game == 3
+            and not db.execute("SELECT 1 FROM fan WHERE game=3 LIMIT 1").fetchone()
+        ):
+            raise SystemExit(
+                "No Red Joker text in the local index. Rebuild with --rr3-json."
+            )
         db.row_factory = sqlite3.Row
         for row in db.execute(query, params + [args.limit]):
             print(
@@ -444,7 +578,12 @@ def verify(args):
                 if len(records) != 1:
                     raise ValueError(ref)
                 fan, ja, official, source_label = records[0]
-                if (fan.replace("　", ""), ja, official, source_label) != (
+                if (
+                    fan.replace("　", ""),
+                    ja,
+                    official.replace("　", ""),
+                    source_label,
+                ) != (
                     row["fan"],
                     row["ja"],
                     row["official"],
@@ -474,10 +613,15 @@ def main():
     b = sub.add_parser("build")
     b.add_argument("--mods", type=Path, default=Path.home() / "roms/nds/mods")
     b.add_argument("--originals", type=Path, default=Path.home() / "projects/nds/roms")
+    b.add_argument(
+        "--rr3-json",
+        type=Path,
+        help="Red Joker text_data.json, auto-detected under --mods",
+    )
     b.set_defaults(run=build)
     s = sub.add_parser("search")
     s.add_argument("term", nargs="?")
-    s.add_argument("--game", type=int, choices=VERSIONS)
+    s.add_argument("--game", type=int, choices=(*VERSIONS, 3))
     s.add_argument("--category")
     s.add_argument("--names", action="store_true")
     s.add_argument(

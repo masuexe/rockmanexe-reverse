@@ -58,6 +58,98 @@ class TestFanIndex(unittest.TestCase):
         self.assertEqual(sf.key("甲_CMD_insert_attackstar()"), "甲")
         self.assertNotEqual(sf.key("甲[EX]"), sf.key("甲[SP]"))
 
+    def test_red_joker_shift_and_sparse_slots(self):
+        names = {0: {"ja": "甲", "zh-Hans": "乙"}}
+        entries = [{"index": 0, "text": "　"}, {"index": 1, "text": "丙"}]
+        for group in ("TEAMNAME", "REASONNAME"):
+            (row,) = sf.rr3_static(entries, group, names)
+            self.assertEqual(row, (1, group, "丙", "甲", f"RR3_{group}_0", "乙", 0))
+        with self.assertRaisesRegex(ValueError, "slot mismatch"):
+            list(sf.rr3_static(entries, "CARDNAME", names))
+        (row,) = sf.rr3_static(entries, "CARDNAME", {1: names[0]})
+        self.assertEqual(row[4], "RR3_CARDNAME_1")
+
+    def test_red_joker_does_not_drop_suffixes(self):
+        entries = [
+            {"index": 0, "text": "甲{25c7}", "clean": "甲"},
+            {"index": 1, "text": "乙嵐", "clean": "乙嵐"},
+        ]
+        names = {
+            i: {"ja": "例", "zh-Hans": name}
+            for i, name in enumerate(["甲", "乙<REPLACE  RR3_V2>"])
+        }
+        rows = list(sf.rr3_static(entries, "EMNAME", names))
+        self.assertEqual([row[2] for row in rows], ["甲{25c7}", "乙嵐"])
+        self.assertTrue(all(row[-1] for row in rows))
+
+    def test_red_joker_import_uses_clean_dialogue_and_lc_name(self):
+        import json
+        from contextlib import closing
+
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            closing(sqlite3.connect(":memory:")) as db,
+        ):
+            db.execute("create table corpus(game,label,lang,text)")
+            db.executemany(
+                "insert into corpus values ('rr3',?,?,?)",
+                [
+                    ("RR3_CARDNAME_0", "ja", "例"),
+                    ("RR3_CARDNAME_0", "zh-Hans", "乙"),
+                    ("RR3_CARDNAME_ENG_0", "ja", "別"),
+                ],
+            )
+            db.execute(
+                "create table fan(game,bank,slot,category,fan,ja,label,official,unresolved)"
+            )
+            path = Path(tmp) / "text_data.json"
+            block = {
+                "count": 1,
+                "entries": [{"index": 0, "text": "甲", "clean": "正文"}],
+            }
+            files = {
+                f"mess_{name}.bin": {"blocks": [block]} for name in ("battle", "static")
+            }
+            with (
+                patch.object(sf, "RR3_FILES", {"battle", "static"}),
+                patch.object(sf, "RR3_TABLES", ("CARDNAME",)),
+            ):
+                path.write_text(json.dumps({"rom": "红色鬼牌.nds", "files": files}))
+                sf.import_red_joker(db, db, path)
+                self.assertEqual(
+                    db.execute(
+                        "select bank,fan,label from fan order by bank"
+                    ).fetchall(),
+                    [
+                        ("redjoker/battle/0", "正文", None),
+                        ("redjoker/static/0", "甲", "RR3_CARDNAME_0"),
+                    ],
+                )
+                path.write_text(json.dumps({"rom": "黑色王牌.nds", "files": files}))
+                with self.assertRaisesRegex(ValueError, "Red Joker"):
+                    sf.import_red_joker(db, db, path)
+
+    def test_red_joker_missing_on_rebuild_keeps_previous_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            local = root / "sf-cn"
+            local.mkdir()
+            old = sqlite3.connect(local / "index.sqlite")
+            old.execute("create table fan(game)")
+            old.execute("insert into fan values(3)")
+            old.commit()
+            old.close()
+            sqlite3.connect(root / "index.sqlite").close()
+            previous = (local / "index.sqlite").read_bytes()
+            with (
+                patch.object(sf, "ROOT", root),
+                patch.object(sf, "LOCAL", local),
+                patch.object(sf, "populate"),
+                self.assertRaisesRegex(FileNotFoundError, "--rr3-json"),
+            ):
+                sf.build(SimpleNamespace(mods=root, originals=root, rr3_json=None))
+            self.assertEqual((local / "index.sqlite").read_bytes(), previous)
+
     def test_failed_build_preserves_previous_index(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
