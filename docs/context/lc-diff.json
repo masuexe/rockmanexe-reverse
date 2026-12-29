@@ -1,0 +1,91 @@
+[
+  {
+    "game": "exe2", "id": "battle-mode-calls", "layer": "rom", "kind": "code",
+    "status": "located", "build": "12489466",
+    "title": "BattleModeMain / 战斗主循环",
+    "summary": "AE2J retail Rev 1 to LC. Three Thumb BL destinations differ. The callees may have moved. No behavior change established.",
+    "sites": {
+      "AE2J": [
+        ["0x0800581C", 2, "dispatcher entry"],
+        ["0x08005822", 4, "BL 0x08006620 → 0x0800661C"],
+        ["0x08005830", 4, "BL 0x080111B0 → 0x08011074"],
+        ["0x08005852", 4, "BL 0x08007D58 → 0x08007C24"]
+      ]
+    },
+    "source": "docs/research/lc-diff.md"
+  },
+  {
+    "game": "exe4", "id": "reader-039-068", "layer": "resource", "kind": "text",
+    "status": "verified", "build": "21550575",
+    "title": "B+Left 039 / 068 改造卡 AirShot / MegEnBom",
+    "summary": "Both Chinese reader messages name AirShot for 068. Japanese and English distinguish the cards. This finding concerns reader.dat only.",
+    "sites": {},
+    "source": "docs/exe4/notes/reader-039-068.md"
+  },
+  {
+    "game": "exe4", "id": "card-039-068", "layer": "rom", "kind": "code",
+    "status": "unchanged", "build": "21550575",
+    "title": "B+Left 039 / 068 改造卡 AirShot / MegEnBom",
+    "summary": "039 selects weapon 0x5F (AirShot), 068 selects 0x4F (MegEnBom). The packaged handlers and weapon routines match the corresponding GBA images. Live reader behavior untested.",
+    "sites": {
+      "B4WJ": [["0x080421A0",12,"039"],["0x08042374",12,"068"],["0x0800D2D8",10,"AirShot"],["0x0800D1D0",10,"MegEnBom"]],
+      "B4BJ": [["0x080421A8",12,"039"],["0x0804237C",12,"068"],["0x0800D2D8",10,"AirShot"],["0x0800D1D0",10,"MegEnBom"]],
+      "B4WE": [["0x08042298",12,"039"],["0x0804246C",12,"068"],["0x0800D328",10,"AirShot"],["0x0800D220",10,"MegEnBom"]],
+      "B4BE": [["0x080422A0",12,"039"],["0x08042474",12,"068"],["0x0800D328",10,"AirShot"],["0x0800D220",10,"MegEnBom"]]
+    },
+    "source": "docs/exe4/notes/reader-039-068.md"
+  },
+  {
+    "game": "exe6", "id": "tornado-damage", "layer": "rom", "kind": "code",
+    "status": "unchanged", "build": "21550575",
+    "title": "Tornado トルネード 龙卷风 龍捲風 / WhiteCapsule / Uninstall",
+    "summary": "Each packaged image matches its regional cartridge fingerprint. On special panels JP shifts the full damage word, US preserves flags with 0xF800. This regional difference predates LC.",
+    "sites": {
+      "BR5J": [["0x080CF0F8",2,"entry"],["0x080CF114",6,"shift full word"]],
+      "BR6J": [["0x080CD898",2,"entry"],["0x080CD8B4",6,"shift full word"]],
+      "BR5E": [["0x080CB808",2,"entry"],["0x080CB824",16,"preserve flags"]],
+      "BR6E": [["0x080C9F98",2,"entry"],["0x080C9FB4",16,"preserve flags"]]
+    },
+    "source": "docs/exe6/engine/jp-differences.md"
+  },
+  {
+    "game": "exe6", "id": "tornado-host", "layer": "host", "kind": "bugfix",
+    "status": "verified", "build": "21550575",
+    "title": "Tornado トルネード 龙卷风 龍捲風 / WhiteCapsule / Uninstall",
+    "summary": "Steam special-panel doubling uses (D & 0xE000) | ((D & 0x1FFF) << 1). For base 20, WhiteCapsule gives 0x4028 and Uninstall 0x2028. Confirmed for the arithmetic only. No live battle tested.",
+    "module": "MMBN_LC2.exe",
+    "native": {
+      "BR5J": {"entry": "0x01E96A20", "rva": "0x01E96BC3", "size": 17},
+      "BR6J": {"entry": "0x028A3820", "rva": "0x028A39C3", "size": 17}
+    },
+    "sites": {
+      "BR5J": [["0x080CF0F8",2,"Gregar JP entry"],["0x080CF114",6,"GBA doubling"]],
+      "BR6J": [["0x080CD898",2,"Falzar JP entry"],["0x080CD8B4",6,"GBA doubling"]]
+    },
+    "source": "docs/research/lc-exe6-tornado.md"
+  },
+  {
+    "game": "exe6", "id": "tornado-effects", "layer": "runtime", "kind": "bugfix",
+    "status": "reported", "build": null,
+    "title": "Tornado トルネード 龙卷风 龍捲風 / WhiteCapsule / Uninstall",
+    "summary": "Reported battle fix on grass, ice and volcano panels. See tornado-host for the confirmed arithmetic. Damage dealt and effects on the target still need live tests.",
+    "sites": {},
+    "source": "docs/research/lc-diff.md"
+  },
+  {
+    "game": "exe6", "id": "elecpulse2", "layer": "runtime", "kind": "timing",
+    "status": "reported", "build": null,
+    "title": "ElecPulse2 / ElcPuls2 / エレキパルス2 电力脉冲2 電力脈衝2",
+    "summary": "Reported action lock duration change. Compare the first actionable frame with ElcPuls1 and ElcPuls3. LC code unknown.",
+    "sites": {},
+    "source": "docs/research/lc-diff.md"
+  },
+  {
+    "game": "exe6", "id": "deltaray", "layer": "runtime", "kind": "movement",
+    "status": "reported", "build": null,
+    "title": "DeltaRay / Delta Ray / デルタレイエッジ 三角刀锋 三角刀鋒",
+    "summary": "Reported change to movement blocking. Check obstacles, holes and occupied panels on both sides. LC code unknown.",
+    "sites": {},
+    "source": "docs/research/lc-diff.md"
+  }
+]

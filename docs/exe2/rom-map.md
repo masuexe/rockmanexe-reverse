@@ -9,6 +9,8 @@ Every address, table layout, struct offset, and formula below has been verified 
 | US | `MEGAMAN_EXE2` | `AE2E` | `08` | `0` | `8,388,608` B (`0x800000`) | `601b5012f77001d2c5c11b31304afafc45a70d0b` | `exe2j/rom_e.srl` |
 | JP | `ROCKMAN_EXE2` | `AE2J` | `08` | `0` | `8,388,608` B (`0x800000`) | `7f6e770282718813f1115b29ec502f77422ac300` | `exe2j/rom.srl` |
 
+The JP addresses here refer to the packaged AE2J image. Its revision byte is 0, but its SHA-1 differs from both retail revisions. See the [Rev 1 comparison of BattleModeMain](../research/lc-diff.md#exe2-japanese-battle-dispatcher).
+
 ## Boot IWRAM Overlay & Global Manager Table (`r10`)
 
 At boot (`0x0800018E..0x08000210`, identical in `AE2E` and `AE2J`), the engine copies `0x15B8` bytes from ROM `0x081E5800` into IWRAM `0x03006300..0x030078B8`. All hot-path collision grid insertion/removal, panel flag lookups, and hit registration execute from this IWRAM block.

@@ -8,6 +8,10 @@ See [REPORT.md](REPORT.md) for the short overall report on the EXE4.5 and EXEGP 
 
 ---
 
+## Legacy Collection differences
+
+[Compare GBA and Steam builds](docs/research/lc-diff.md) with `python3 scripts/lc_diff.py stats`, `python3 scripts/lc_diff.py lookup exe2 BattleModeMain` or `python3 scripts/lc_diff.py search exe6 Tornado`. Use `roms --check` to validate local Steam images. A ROM fingerprint only describes the packaged image.
+
 ## Legacy Collection text
 
 For official EXE and Star Force terminology, [search the local multilingual message index](docs/research/lc-text.md) with `python3 scripts/lc_text.py search "term"`. For categorized names and IDs, use `python3 scripts/lc_terms.py --game exe1 --kind chip --id 1`. For [gallery images and printed IDs](docs/research/lc-gallery.md), run `python3 scripts/lc_gallery.py --game exe4 --number 021`. Keep the corpus and exported images in the private data directory.
