@@ -10,6 +10,7 @@ Target titles (NTT DoCoMo DoJa / i-mode Java ME):
 
 1. **Formats, ScratchPad TOC, Audio & Capcom i-mode Protocol**:
    - [formats-and-protocol.md](formats-and-protocol.md) — `.sp` binary TOC, `sdat` PK chunks, CP932 text tables, MFi2/MFi3/MFi5 (Yamaha MA-3/MA-5), Capcom HTTP endpoints (`dataget.php`, `isr.php`, `iexe_score.php`)
+   - [Sprite tables and panel coordinates](notes/sprite-tables.md) covers entry 0, motion layers, mirrored placement and the static panel pass.
 2. **PoN vs LoN Bytecode, Combat Engine & Trance Mechanics**:
    - [pon-vs-lon-bytecode.md](pon-vs-lon-bytecode.md) — Class/method differences, `Attack`/`Ene`/`Tip`/`Folder` field layout shifts, chip/skill counts, LoN `Trance` (`Arm`) exact frame timeline (`arm_cnt = 1..55` & `100..120`), JP vs EN differences
 3. **DoJa Bytecode Survey Reports** (`surveys/`):
