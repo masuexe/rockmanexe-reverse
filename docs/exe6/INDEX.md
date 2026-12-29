@@ -23,3 +23,6 @@ Primary address baselines:
 ## JP Falzar (`BR6J`) Specific Context & Research
 - [../context/exe6f-battle-ranges.tsv](../context/exe6f-battle-ranges.tsv) & [../context/exe6f-battle-functions.json](../context/exe6f-battle-functions.json)
 - [../research/exe6f-battle-buster.md](../research/exe6f-battle-buster.md) & [../research/exe6f-input-update.md](../research/exe6f-input-update.md)
+
+## Topic Notes (`notes/`)
+- [notes/slashcross-acharge-sonicboom.md](notes/slashcross-acharge-sonicboom.md) — SlashCross A-charge (`action 0x41`), 19-entry SonicBoom descriptor table (`T3 #0x96`), OOB behavior & `sub 0x0B` stack quirk
