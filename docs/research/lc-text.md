@@ -14,6 +14,8 @@ python3 scripts/lc_text.py search --unresolved --limit 5
 
 Search is a literal, case-sensitive substring match including line breaks. Output is JSON Lines, limited to 20 matches by default. Omit the search term to list all languages for a known label and slot. Check the actual source before treating a parallel entry as a translation. In particular, Star Force often stores English separately under an `_ENG_` key. The lookup preserves those keys.
 
+For Star Force 1 and 2 NDS Chinese fan names and dialogue, use the [separate local fan index](sf-cn.md). It does not modify the official corpus.
+
 ## Look up a chip, card or other term
 
 [lc_terms.py](../../scripts/lc_terms.py) reads the same local index. It groups translations by version, original table and slot, so it works on an existing database without rebuilding. Results are JSON Lines. Each includes the source label and zero-based slot for use with `lc_text.py search`.
