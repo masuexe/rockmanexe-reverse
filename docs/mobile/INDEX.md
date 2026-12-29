@@ -13,6 +13,7 @@ Target titles (NTT DoCoMo DoJa / i-mode Java ME):
    - [Sprite tables and panel coordinates](notes/sprite-tables.md) covers entry 0, motion layers, mirrored placement and the static panel pass.
    - [PoN player updates](notes/pon-player-updates.md) covers movement checks, buster release, queued fire and recovery after a normal hit.
    - [PoN straight shots and damage](notes/pon-shot-contacts.md) covers projectile timing, level scaling, flinch and deletion.
+   - [PoN folders and selection](notes/pon-folders.md) records folder limits, draw order, advances and sword reach.
 2. **PoN vs LoN Bytecode, Combat Engine & Trance Mechanics**:
    - [pon-vs-lon-bytecode.md](pon-vs-lon-bytecode.md) — Class/method differences, `Attack`/`Ene`/`Tip`/`Folder` field layout shifts, chip/skill counts, LoN `Trance` (`Arm`) exact frame timeline (`arm_cnt = 1..55` & `100..120`), JP vs EN differences
 3. **DoJa Bytecode Survey Reports** (`surveys/`):
