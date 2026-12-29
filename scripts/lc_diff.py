@@ -91,6 +91,18 @@ def search(row, query):
     return any(query.casefold() in value.casefold() for value in fields)
 
 
+def check_executable(row, steam):
+    volume = 1 if row["game"] in GAMES[:3] else 2
+    path = (
+        steam
+        / f"MegaMan_BattleNetwork_LegacyCollection_Vol{volume}"
+        / "exe"
+        / row["module"]
+    )
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    return {"installed_exe_sha256": digest, "matches_exe": digest == row["exe_sha256"]}
+
+
 def check_image(row, steam, rom=None):
     volume = 1 if row["game"] in GAMES[:3] else 2
     package = row["member"].split("/")[0] + ".dat"
@@ -156,12 +168,19 @@ def main(argv=None):
             p.add_argument("game", nargs="?", choices=GAMES)
         if cmd != "stats":
             p.add_argument("--code", type=str.upper, help="restrict to a GBA game code")
+        if cmd in ("roms", "lookup"):
+            p.add_argument(
+                "--steam", type=Path, default=STEAM, help="steamapps/common directory"
+            )
+        if cmd == "lookup":
+            p.add_argument(
+                "--check",
+                action="store_true",
+                help="require a matching installed executable for native results",
+            )
         if cmd == "roms":
             p.add_argument(
                 "--check", action="store_true", help="verify installed Steam images"
-            )
-            p.add_argument(
-                "--steam", type=Path, default=STEAM, help="steamapps/common directory"
             )
             p.add_argument(
                 "--rom",
@@ -219,6 +238,9 @@ def main(argv=None):
             )
         return 0
 
+    check_native = args.command == "lookup" and args.check
+    matched = False
+    failed = False
     for row in rows:
         if args.status and row["status"] != args.status:
             continue
@@ -232,8 +254,22 @@ def main(argv=None):
             continue
         if args.command == "search" and not search(row, args.query):
             continue
+        if check_native:
+            if "native" not in row:
+                continue
+            try:
+                row.update(check_executable(row, args.steam))
+            except OSError as err:
+                parser.error(str(err))
+            if not row["matches_exe"]:
+                failed = True
+                del row["native"]
+                row["warning"] = (
+                    "Executable differs from recorded build. RVAs withheld pending revalidation."
+                )
+        matched = True
         emit(row)
-    return 0
+    return int(check_native and (failed or not matched))
 
 
 if __name__ == "__main__":

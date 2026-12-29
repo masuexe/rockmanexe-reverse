@@ -54,6 +54,7 @@
     "title": "Tornado トルネード 龙卷风 龍捲風 / WhiteCapsule / Uninstall",
     "summary": "Steam special-panel doubling uses (D & 0xE000) | ((D & 0x1FFF) << 1). For base 20, WhiteCapsule gives 0x4028 and Uninstall 0x2028. Confirmed for the arithmetic only. No live battle tested.",
     "module": "MMBN_LC2.exe",
+    "exe_sha256": "5ef80a954fb5d47cf9d3e79f8e37ed8c5629d02d1667975babdaae2fec25f369",
     "native": {
       "BR5J": {"entry": "0x01E96A20", "rva": "0x01E96BC3", "size": 17},
       "BR6J": {"entry": "0x028A3820", "rva": "0x028A39C3", "size": 17}
@@ -73,10 +74,40 @@
     "source": "docs/research/lc-diff.md"
   },
   {
+    "game": "exe6", "id": "elecpulse2-hold", "layer": "host", "kind": "timing",
+    "status": "verified", "build": "21550575",
+    "title": "ElecPulse2 / ElcPuls2 / エレキパルス2 电力脉冲2 電氣脈衝2",
+    "summary": "The hold counter starts at 60 instead of 5. Counting the raise as tick 0, the isolated handler calls exit on tick 67 instead of 12. ElcPuls1 and ElcPuls3 exit on 62 in both. Input acceptance in battle is unmeasured.",
+    "module": "MMBN_LC2.exe",
+    "exe_sha256": "5ef80a954fb5d47cf9d3e79f8e37ed8c5629d02d1667975babdaae2fec25f369",
+    "native": {
+      "BR5J": {"entry": "0x02103F90", "rva": "0x021040C1", "size": 232},
+      "BR6J": {"entry": "0x02AD9D80", "rva": "0x02AD9EB1", "size": 232}
+    },
+    "sites": {
+      "BR5J": [["0x080F5278",2,"Gregar JP fire entry"],["0x080F5292",14,"GBA hold selection"]],
+      "BR6J": [["0x080F3F48",2,"Falzar JP fire entry"],["0x080F3F62",14,"GBA hold selection"]]
+    },
+    "source": "docs/research/lc-exe6-elecpulse.md"
+  },
+  {
+    "game": "exe6", "id": "elecpulse2-gba", "layer": "rom", "kind": "timing",
+    "status": "unchanged", "build": "21550575",
+    "title": "ElecPulse2 / ElcPuls2 / エレキパルス2 电力脉冲2 電氣脈衝2",
+    "summary": "All four packaged GBA images retain the 5-tick special case. For the separate Steam implementation see elecpulse2-hold.",
+    "sites": {
+      "BR5J": [["0x080F5278",2,"fire entry"],["0x080F5292",14,"hold selection"]],
+      "BR6J": [["0x080F3F48",2,"fire entry"],["0x080F3F62",14,"hold selection"]],
+      "BR5E": [["0x080EF8E8",2,"fire entry"],["0x080EF902",14,"hold selection"]],
+      "BR6E": [["0x080EE5A8",2,"fire entry"],["0x080EE5C2",14,"hold selection"]]
+    },
+    "source": "docs/research/lc-exe6-elecpulse.md"
+  },
+  {
     "game": "exe6", "id": "elecpulse2", "layer": "runtime", "kind": "timing",
     "status": "reported", "build": null,
-    "title": "ElecPulse2 / ElcPuls2 / エレキパルス2 电力脉冲2 電力脈衝2",
-    "summary": "Reported action lock duration change. Compare the first actionable frame with ElcPuls1 and ElcPuls3. LC code unknown.",
+    "title": "ElecPulse2 / ElcPuls2 / エレキパルス2 电力脉冲2 電氣脈衝2",
+    "summary": "The first actionable frame still needs a live battle test. See elecpulse2-hold for the isolated exit timing.",
     "sites": {},
     "source": "docs/research/lc-diff.md"
   },

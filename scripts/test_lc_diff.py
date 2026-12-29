@@ -36,6 +36,7 @@ class QueryTest(unittest.TestCase):
             self.assertIn(r["status"], diff.STATUSES)
             self.assertTrue((diff.rom_re.REPO_ROOT / r["source"]).is_file())
             if "native" in r:
+                self.assertRegex(r["exe_sha256"], "^[a-f0-9]{64}$")
                 self.assertEqual(
                     set(r["native"]), {site["code"] for site in r["sites"]}
                 )
@@ -88,6 +89,37 @@ class QueryTest(unittest.TestCase):
             self.assertEqual(run_query("lookup", "exe6", addr, "--code", "BR5J")[1], [])
         _, rows = run_query("lookup", "exe6", "0x080CD8B6", "--layer", "host")
         self.assertEqual(rows[0]["native"]["BR6J"]["rva"], "0x028A39C3")
+
+    def test_pulse_timing(self):
+        for addr in ("rva:21040c1", "rva:2ad9f98", "0x080F5292", "0x080F3F62"):
+            _, rows = run_query("lookup", "exe6", addr, "--layer", "host")
+            self.assertEqual([r["id"] for r in rows], ["elecpulse2-hold"])
+        self.assertEqual(run_query("lookup", "exe6", "rva:21041a9")[1], [])
+        _, rows = run_query("search", "exe6", "電氣脈衝2", "--verified")
+        self.assertEqual({r["layer"] for r in rows}, {"rom", "host"})
+
+    def test_executable_version(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "MegaMan_BattleNetwork_LegacyCollection_Vol2/exe"
+            folder.mkdir(parents=True)
+            exe = folder / "MMBN_LC2.exe"
+            args = ["lookup", "exe6", "rva:01e96bc3", "--steam", temp, "--check"]
+            with (
+                contextlib.redirect_stderr(io.StringIO()),
+                self.assertRaises(SystemExit) as err,
+            ):
+                run_query(*args)
+            self.assertEqual(err.exception.code, 2)
+            exe.write_bytes(b"updated")
+            status, rows = run_query(*args)
+            self.assertEqual(status, 1)
+            self.assertFalse(rows[0]["matches_exe"])
+            self.assertNotIn("native", rows[0])
+            self.assertIn("warning", rows[0])
+            row = next(r for r in diff.findings("exe6") if r["id"] == "tornado-host")
+            row["exe_sha256"] = hashlib.sha256(b"updated").hexdigest()
+            self.assertTrue(diff.check_executable(row, Path(temp))["matches_exe"])
+            self.assertEqual(run_query("lookup", "exe6", "rva:0", "--check"), (1, []))
 
     def test_bad_code(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):

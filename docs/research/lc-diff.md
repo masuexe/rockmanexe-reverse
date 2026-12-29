@@ -7,7 +7,8 @@ python3 scripts/lc_diff.py stats
 python3 scripts/lc_diff.py list --layer rom --status located
 python3 scripts/lc_diff.py list exe6 --kind bugfix
 python3 scripts/lc_diff.py search exe6 龙卷风
-python3 scripts/lc_diff.py lookup exe6 rva:0x01E96BC3 --code BR5J
+python3 scripts/lc_diff.py lookup exe6 rva:0x01E96BC3 --code BR5J --check
+python3 scripts/lc_diff.py lookup exe6 0x080F5292 --check
 python3 scripts/lc_diff.py list exe6 --layer host --verified
 python3 scripts/lc_diff.py lookup exe2 BattleModeMain
 python3 scripts/lc_diff.py lookup exe2 0x08005822 --code AE2J
@@ -15,6 +16,12 @@ python3 scripts/lc_diff.py lookup exe4 ApplyCard068_MegEnBom --verified
 ```
 
 Search ignores case. Lookup accepts a symbol, a hexadecimal GBA address or a name like `sub_80C9F98`. For a native function entry or an instruction inside a recorded arithmetic block, prefix the module-relative address with `rva:`. The field `native` maps a Japanese GBA reference to a Steam variant. Always match the module and build before using RVAs. Lookup returns the entire matching finding. Sites are half-open byte ranges in the packaged GBA image. A two-byte entry marks just the first Thumb instruction. No result means the index has no match. Use `--code` to restrict findings to sites for one variant. This excludes unlocated reports and shared resources.
+
+## Native version checks
+
+An RVA is relative to the loaded module. A different load base leaves the RVA unchanged. A new executable can move the function or reuse that address for unrelated code. Use `lookup --check` to compare the installed executable's SHA-256 with the recorded build. Only native findings are considered. A mismatch suppresses the native addresses and emits a warning. A mismatch or no matching native finding exits 1. An unreadable file exits 2. Without this flag the query returns historical records offline. Use `--steam` to select another steamapps/common directory.
+
+A matching EXE confirms the program file only. For an updated executable, recheck the GBA counterpart, the surrounding branches and edition-specific tables before adding a new build. Keep old build records intact.
 
 ## Image checks
 
@@ -65,6 +72,8 @@ python3 scripts/rom_re.py disasm exe6 0x080C9FB4 --code BR6E --count 8
 ```
 
 [Tornado in the Steam executable](lc-exe6-tornado.md) uses a third doubling rule. Both variants preserve the three highest bits. The host finding covers this calculation. The runtime report covers the untested battle outcome.
+
+[ElecPulse2 in the Steam executable](lc-exe6-elecpulse.md) extends the hold from 5 to 60 updates. The first actionable frame remains untested.
 
 The Tornado, ElecPulse2 and DeltaRay reports are leads from the local EXE6 behavior checklist (`rockmanexe-adcolle-patch/docs/battle-parity.md`), which cites [TREZ changes](https://www.therockmanexezone.com/wiki/Changes_in_Mega_Man_Battle_Network_Legacy_Collection) and [EXE6 glitches](https://www.therockmanexezone.com/wiki/Glitches_in_Mega_Man_Battle_Network_6). Live battle tests are pending for all three reports.
 
