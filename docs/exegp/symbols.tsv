@@ -121,6 +121,10 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800E270	A89J	fn	DispatchBattleAnimationPair	none	verified	docs/exegp/notes/battle-launch.md	State 6 starts attacker and defender from +0x27 and +0x28 in one update
 0x0800E5B8	A89J	fn	WaitForBattleDialogue	none	verified	docs/exegp/notes/battle-launch.md	State 12 keeps +0x18 busy until the dialogue poll returns 1
 0x0800E7FC	A89J	func	gBattlePhaseHelper	none	verified	docs/exegp/notes/battle-loop.md	The setup phase calls it: reads 0x02005130 + 0x14 and copies +0xC and +0xE
+0x0800EA2C	A89J	fn	ShowCardHpChangeAndText	r0=side,r1=text,r2=card,r3=before_hp,sp0=after_hp,sp4=max_hp,sp8=delay	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Starts battle presentation state 12 + dialogue state 3 (0x0800FEE8) for Navi/chip HP drain, heal, or delete
+0x0800F74C	A89J	fn	UpdateCardHpBarState	r0=dialog_ctx	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Dialogue state 3 (0x02005160): steps 24-tick card HP bar 1 seg/3 frames with SFX 118 (0x0800F8E4/0x0800F8F0), red flash 0x109F / heal pulse 0x7F9C, prints damage text, then if ticks==0 switches card to CRT static 199 with SFX 167 (0x0800F96E)
+0x0800F99C	A89E	fn	UpdateCardHpBarState	r0=dialog_ctx	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of UpdateCardHpBarState (A89J 0x0800F74C, +0x250): SFX 118 at 0x0800FB32/0x0800FB3E, SFX 167 at 0x0800FBBC
+0x0800FEE8	A89J	fn	StartCardHpBarState	r0=side,r1=after_hp,r2=card,r3=before_hp,...	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Converts before/after HP to 0..24 bar segments ((hp*24)/max_hp, min 1 if hp>0) and enters dialogue state 3 (0x0800F74C)
 0x08011A40	A89J	fn	GetRecord20	r0=index, r4=count -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081D3CC0 + index*0x20, or 0 when the index is out of range
 0x08011A5C	A89J	fn	GetRecord4	r0=index -> ptr	verified	docs/exegp/notes/objects.md	Returns 0x081CD2A8 + index*4, or 0 when the index is 0
 0x08011A74	A89J	fn	GetTopTwoBitsPointer	r0=16-bit value -> word	verified	docs/exegp/notes/objects.md	Keeps the top two bits of r0 and loads the word at 0x08265280 + that: one of four pointers
