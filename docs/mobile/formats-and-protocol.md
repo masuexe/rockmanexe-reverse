@@ -19,9 +19,23 @@ Each DoJa release consists of three files:
 ## 2. ScratchPad (`.sp`) Binary Container & Text Tables
 
 ### Outer TOC Header
-- If `len(sp) % 1024 != 0`, a **64-byte** SDK/emulator header precedes the payload; otherwise offset `0`.
-- Immediately following is a **60-entry big-endian `int32` size table** (`>60i`, 240 bytes).
-- Starting at the first `PK\x03\x04` signature, chunks for each TOC entry `idx` with `size > 0` are stored sequentially. Chunks beginning with `PK\x03\x04` are ZIP local-file-header streams (compression method `0` = stored, `8` = raw DEFLATE `-15`).
+The preserved PoN payload is 511,900 bytes and the LoN payload is 512,000 bytes. A 64-byte SDK header may precede either. Determine the header length by subtracting the title’s payload length from the file length. In particular, headerless PoN is not a multiple of 1,024 bytes.
+
+Read the size words as big-endian `u32` from payload offset 0. The header also stores other fields, including the scenario base at word 48. The image directory below only needs the first four words. Do not sum the entire header or search player save data for a ZIP signature.
+
+### ScratchPad GIF packs
+
+Verified on the Japanese and English translation samples of both games. The first resource (entry 0) starts at payload offset 3,544 in PoN and 3,664 in LoN. Entry `i` for `1 ≤ i ≤ 3` starts at that base plus the sum of the first `i` size words. Slice exactly the number of bytes given by word `i`.
+
+| Game | Entry 1 | Entry 2 | Entry 3 | Total sheets |
+| --- | --- | --- | --- | --- |
+| PoN | 42 raw | 16 ZIP | 22 raw | 80 |
+| LoN | 56 ZIP | 14 ZIP | 24 raw | 94 |
+
+- Each ZIP contains one deflated member named `data.dat`. Japanese samples use a ZIP data descriptor with signature `PK 07 08`. English translation samples put CRC-32 and sizes in the local header. Verify the compressed length, decompressed length and CRC-32 before using the result.
+- Each uncompressed pack begins with one big-endian `u32` byte length per sheet, followed by consecutive GIFs in slot order. There is no count prefix. The table and all GIF lengths exactly consume the pack.
+- These samples contain single-frame indexed GIFs with full-canvas frames. Preserve palette indices and the optional transparent index. LoN entry 3, zero-based slot 16 fails the Rust gif 0.14.2 strict LZW end-code check. The default decoder produced the complete raster.
+- Cross-checking all 348 sheets across the four samples against ImageMagick yielded identical dimensions and RGBA CRC-32 values. PoN entry 3 has 265,832 pixels across the Japanese sheets and 216,002 across the English sheets. Derive sizes from the selected version.
 
 ### `sdat` Sub-Container Format
 - Starts with `N` big-endian `uint32` chunk sizes (`N = first_PK_offset / 4`), followed immediately by `N` concatenated `PK\x03\x04` streams.
