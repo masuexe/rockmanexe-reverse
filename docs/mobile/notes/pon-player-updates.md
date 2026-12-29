@@ -1,6 +1,6 @@
 # PoN player updates
 
-Checked PoN JP 1.00.00 and the English build. Scope is the grounded base form without skills, time stops, barriers or lethal damage. Offsets below refer to JP bytecode. For the animation directory see [sprite tables](sprite-tables.md).
+Checked PoN JP 1.00.00 and the English build. The movement trace covers the grounded base form without skills, time stops, barriers or lethal damage. Offsets below refer to JP bytecode. For the animation directory see [sprite tables](sprite-tables.md).
 
 ## Input and movement
 
@@ -35,3 +35,18 @@ Ran the original `Rock` methods in each JAR with synthetic one-step sequences an
 | 21 | Return to idle with 13 invulnerability counts left. |
 | 33 | Ignore a second hit with one count left. |
 | 34 | Accept a fresh hit and reset to 30. |
+
+## Additional JP player damage checks
+
+These JP 1.00.00 observations concern `Rock.Hit(III)Z` after contact. The comparison ran the original class on a JVM with a minimal canvas fixture and no active buster object (`bas_no = -1`). A separate Rust test decoded the four player methods from the same class and initialized motion and wait data from the ScratchPad. Both agreed on the return value and nine state fields for 12 cases. All observations below are before the next movement update.
+
+| Condition | Observed result |
+| --- | --- |
+| 5 damage on panel 7 | HP 100 → 97. Fractional damage rounds up. |
+| Mode 1, power 40, one invulnerability count | Refused. With time stopped the same contact succeeds, HP becomes 60 and the 30 counts go into `tmp_muteki_cnt`, leaving `muteki_cnt` zero. |
+| Mode 1, power 40, barrier 80 | Accepted. Barrier falls to 40, HP stays 100 and there is no pause. Barrier destruction was outside the comparison. |
+| Mode 1, power 40, `skill_kouka[5] = 1` | HP becomes 60. Pause stays zero and the motion remains idle. Invulnerability still becomes 30. |
+| Mode 1, power 120, `skill_kouka[8] = 1` | From 100 HP the player survives at 1 HP. A separate hit of power 40 starting at 1 HP still deletes the player. |
+| Lethal hit without survival | `Rock.Syoumetu` sets `CpCanvas.over_cnt = -1`. Deletion, pause and invulnerability each read 16, and HP ends at zero. |
+
+For the hurt pose, `Rock.MoveSet` populates the motion rows and `Rock.AniSet(1)` selects motion 1 with `ani_pt[0] = 2`. The fixture does not advance the full battle loop or test attacks that create extra effect objects.
