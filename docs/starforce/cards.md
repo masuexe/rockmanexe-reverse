@@ -33,7 +33,10 @@ Across Star Force 1, 2, and 3, the first byte of each card parameter record enco
 
 Card tables are byte-identical between `ssr2d` and `ssr2s`:
 - **Standard table** (`150` entries, stride `24` bytes): ARM9 `0x020B6660` (`#1..#150`).
-- **MEGA table** (`42` entries, stride `16` bytes): ARM9 `0x020B60A0` (`RR2_CARDNAME_181..222`, followed by extra/blank/command entries up to `0x020B6660`).
+- **MEGA table** (`42` entries, stride `16` bytes): ARM9 `0x020B60A0` (`RR2_CARDNAME_181..222`).
+- **Blank Card exclusive table** (`50` entries, stride `16` bytes, immediately following MEGA at ARM9 `0x020B6340..0x020B6660`, `idx = 42..91`, `art/pal = 210..259`):
+  - `23` Standard (`idx 42..46` = `RR2_CARDNAME_251..255` / `ENG_210..214`; `idx 47..64` = `RR2_CARDNAME2_0..17`), `24` MEGA (`idx 65..88` = `RR2_CARDNAME2_18..41`, fixed damage values), `3` GIGA (`idx 89..91` = `RR2_CARDNAME2_42..44`: Pegasus Magic GX / Leo Kingdom GX / Dragon Sky GX).
+  - `idx = 55` (Muramasa / 妖刀村正) has `(b4 & 1) == 1` with `dmg == 0`, indicating dynamic `???` damage (missing HP, max `500`).
 - **GIGA table** (`15` entries, stride `16` bytes): ARM9 `0x020B5BE0` (`RR2_CARDNAME_231..245`).
   - `+0x03` (`u8`): version ID (`1` = Berserk, `2` = Ninja, `3` = Saurian).
 - **Common fields** (both 24B and 16B structs):
