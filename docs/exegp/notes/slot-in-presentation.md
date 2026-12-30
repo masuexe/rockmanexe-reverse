@@ -39,3 +39,27 @@ The success and miss tables below each have six pointers to null-terminated list
 | First operator palette | 0x080769B4 | 0x080775C4 |
 
 The left dialogue face uses 30 consecutive 4bpp tiles (five columns, six rows) starting at tile 0xED, with BG palette 6. For the six operator miss pages set the player deck reference at stage +0x14 to 0x3000, 0x300F, 0x3002, 0x3068, 0x3024 or 0x300E before the decision. The tile offsets relative to the first face are 0, 0x5E0, 0xBC0, 0x1320, 0x1840 and 0x1EA0. Palette stride is 0x14C. The generic 0x30DC fixture uses offset 0xCB00 and palette index 36. The A89E face blocks match their A89J counterparts byte for byte.
+
+## Speedline BG2 HBlank scroll and palette transition
+
+Verified 2026-12-30 by Thumb disassembly (A89J and A89E byte-identical) and live mGBA 0.10.2 framebuffer and DMA0 table checks on A89J.
+
+When `SlotInPortraitUpdate` requests BG2 ID `0x3D` (left/P1 blue) or `0x3E` (right/P2 orange) via `0x0800BC90(bg_id, 0xFF)`, `gBattleObjectKindTable` (`0x081CC438`) maps `0x3D -> 1` and `0x3E -> 2` into `gBattleObjectVTable` (`0x081CC47C`). Both variants initialize a 32×28 linear BG2 tilemap via `0x0800C150` (every tile row holds tiles `base+0..base+31`, palette bank 4) and use a no-op step (`0x0800C3AC` / `0x0800C45C`). Each frame, `0x0800BBF6` fills a 160-entry `[BG2HOFS, BG2VOFS]` HBlank DMA buffer (sent to `0x04000018` by DMA0: immediate transfer for scanline 0, then HBlank repeat `0xA2600002` for scanlines 1–159, so scanline `y` receives entry `y`).
+
+| Variant | BG ID | A89J | A89E | `y % 32 == 0` seed | `BG2HOFS[y]` output | Scroll direction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 (Blue) | `0x3D` | `0x0800C3B0` | `0x0800C600` | `(base + (y << 1)) & 0xFFFF` | `(0xFF - r3) & 0xFF` | Left-to-right (`->`) |
+| 2 (Orange) | `0x3E` | `0x0800C460` | `0x0800C6B0` | `(base + (y << 2)) & 0xFFFF` | `r3 & 0xFF` | Right-to-left (`<-`) |
+
+Let `frame = *(u16*)0x02003670` (increments by 1 per battle frame) and `base = (frame << 2) & 0xFFFF`. `BG2VOFS[y]` is always `0` (so scanline `y` reads pixel row `y & 7` of the 256×8 strip). For `y = 0..159`:
+
+1. If `(y & 0x1F) == 0`, reset `r3` to `(base + (y << shift)) & 0xFFFF` (`shift = 1` for `0x3D`, `shift = 2` for `0x3E`).
+2. Compute `band = (y & 0x1C) >> 2` (4-scanline bands within each 32-line period) and update `r3` **on every scanline**:
+   - `band == 0` (`y % 32` in `0..3`): `r3 = (r3 + (r3 >> 2)) & 0xFFFF`
+   - `band == 2` (`y % 32` in `8..11`): `r3 = (r3 + (r3 >> 4)) & 0xFFFF`
+   - `band == 4` (`y % 32` in `16..19`): `r3 = (r3 + (r3 >> 3)) & 0xFFFF`
+   - `band == 6` (`y % 32` in `24..27`): `r3 = (r3 + (r3 >> 2) + (r3 >> 3)) & 0xFFFF`
+   - `band == 1, 3, 5, 7`: `r3` unchanged (holds a 5-scanline-tall solid band together with the last line of the preceding band).
+3. Write `BG2HOFS[y] = (0xFF - r3) & 0xFF` for `0x3D` or `r3 & 0xFF` for `0x3E`, and `BG2VOFS[y] = 0`.
+
+Palette transition (`0x0800B6C0` / `0x0800B95C`): calling `0x0800BC90(bg_id, 0xFF)` fades the old BG2 palette (indices 1–15) toward white over 11 frames (`lvl` steps `32 -> 29 -> ... -> 2 -> 0` by `-3`), swaps BG2 to `0x3D`/`0x3E` on frame +11, and fades the new BG2 palette in from white over 11 frames (`lvl` steps `3 -> 6 -> ... -> 30 -> 32` by `+3`). This transition runs for both portrait and non-portrait operators. At turn end, `0x0803420E -> 0x0800E9A0 -> 0x0801027C` calls `0x0800BC90(saved_stage_bg, 0x00)`, which fades BG2 through black using the same 11+11 frame ramp.

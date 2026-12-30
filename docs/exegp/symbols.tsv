@@ -93,11 +93,16 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0800BC90	A89J	func	gScreenSetup	none	verified	docs/exegp/notes/battle-loop.md	Called with (0x40, 0x80) in the battle setup
 0x0800BEE0	A89E	func	gScreenSetup	none	verified	docs/exegp/regions.md	US copy of gScreenSetup at JP 0x0800BC90 (same first 64 bytes)
 0x0800C000	A89J	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/notes/objects.md	Returns the kind unchanged at or below 0x3B, else the signed byte at 0x081CC438 + kind
+0x0800C150	A89J	fn	BuildLinearSpeedlineBg2Map	r0=dst,r1=base_tile	verified	docs/exegp/notes/slot-in-presentation.md	Fills 32x28 linear BG2 tilemap (pal 4, tiles base+0..31 per row) for 0x3D/0x3E speedline BGs
 0x0800C1CC	A89J	fn	LoadSpecialBattleBg	r0=kind	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Uploads one of 6 special BG2 speedline/takeover descriptors from 0x08322B80 into BG2
 0x0800C230	A89J	data	gBattleObjectTables	2 x ptr	verified	docs/exegp/notes/objects.md	Names the vtable 0x081CC47C and the kind table 0x081CC438
 0x0800C250	A89E	fn	RemapObjectKind	r0=kind, r1=same -> s8	verified	docs/exegp/regions.md	US copy of RemapObjectKind at JP 0x0800C000 (same first 20 bytes)
 0x0800C264	A89J	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/notes/objects.md	Tests bit 0x04 of the byte at 0x02003670 + 0x11AE
+0x0800C3B0	A89J	fn	WriteBlueSpeedlineBgOffsets	r0=obj,r1=dst,r2=lines	verified	docs/exegp/notes/slot-in-presentation.md	BG2 0x3D (Left/P1 blue) HBlank HOFS/VOFS generator: 32-line cycle (y<<1 seed), 4-line accumulative bands, (255-r3)&0xFF scrolls left-to-right
+0x0800C460	A89J	fn	WriteOrangeSpeedlineBgOffsets	r0=obj,r1=dst,r2=lines	verified	docs/exegp/notes/slot-in-presentation.md	BG2 0x3E (Right/P2 orange) HBlank HOFS/VOFS generator: 32-line cycle (y<<2 seed), 4-line accumulative bands, r3&0xFF scrolls right-to-left
 0x0800C4B4	A89E	fn	BattleObjectFlagTest	(void)->0 or 1	verified	docs/exegp/regions.md	US copy of BattleObjectFlagTest at JP 0x0800C264 (same first 32 bytes)
+0x0800C600	A89E	fn	WriteBlueSpeedlineBgOffsets	r0=obj,r1=dst,r2=lines	verified	docs/exegp/notes/slot-in-presentation.md	US counterpart of A89J 0x0800C3B0 (byte-identical)
+0x0800C6B0	A89E	fn	WriteOrangeSpeedlineBgOffsets	r0=obj,r1=dst,r2=lines	verified	docs/exegp/notes/slot-in-presentation.md	US counterpart of A89J 0x0800C460 (byte-identical)
 0x0800C714	A89J	fn	InitBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Load the map and initialize the sequence for the ID at +0x14
 0x0800C7C0	A89J	fn	StepBattleBackground	r0=obj	verified	docs/exegp/notes/battle-backgrounds.md	Subtract half-pixel steps and advance the sequence on a zero countdown
 0x0800C848	A89J	fn	WriteBattleBgOffsets	r0=obj, r1=dst, r2=lines	verified	docs/exegp/notes/battle-backgrounds.md	Write scanline offsets and apply pending graphics frame
