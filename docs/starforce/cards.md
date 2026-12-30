@@ -75,8 +75,11 @@ Card tables are byte-identical between `ssr2d` and `ssr2s`:
 - **Special / Galaxy Advance (`SPCARD`, `0x0500..0x0541`) parameter table** (ARM9, stride `16` bytes, identical layout to the regular card table and byte-identical between `ssr3b` and `ssr3r`):
   - `ssr3b`: base `0x020CA4F4` (`66` entries immediately preceding the regular card table at `0x020CA914`)
   - `ssr3r`: base `0x020CA50C` (`66` entries immediately preceding `0x020CA92C`)
-  - Entries `sp = 17..55` (`0x0511..0x0537`) are the `39` dedicated Galaxy Advance cards (`RR3_SPCARDNAME_17..55`), each carrying `raw_dmg = 0x8000 + (0..38)`.
+  - Entries `sp = 17..55` (`0x0511..0x0537`) are the `39` dedicated Galaxy Advance cards (`RR3_SPCARDNAME_17..55`), each carrying `raw_dmg = 0x8000 + (0..38)` and its own GA pixel art (`tile` `76..166`, GA recolor `pal` `575..613`, `27` MEGA `90×68` + `12` GIGA `108×84`).
   - `sp = 32` (`0x0520`, Darkness Hole GA) has `(b2 & 1) == 0` (no displayed attack number); its resolved damage (`510..620`) serves as the boss/player instant-delete HP threshold, and half (`255..310`) as the virus threshold.
+- **Illegal card UI text color (`datbin/com/subscreen.bin[30]`, `384` bytes = `12 × 16`-color BGR555 text palettes)**:
+  - Rows `0..3` store regular card name text palettes (`#f7fff7` white fill with `#6b6b6b` / `#9c6b00` / `#004ab5` / `#840000` shadows).
+  - Rows `8..11` store Illegal card name text palettes (`BGR555 0x7FE6` -> **`#31ffff`** light cyan-blue fill with the same four tier shadows).
 - **Galaxy Advance damage table & resolver** (ARM9, byte-identical between `ssr3b` and `ssr3r`):
   - Clear-time threshold table (`11 × u32`, 8.8 fixed-point seconds `12s..32s` in `2s` steps: `3072, 3584, ..., 8192`): `ssr3b` `0x020CA0BC`, `ssr3r` `0x020CA0D4`.
   - GA damage table (`39 × 26` bytes = `u16 boss_key` + `12 × u16` ascending damage tiers `dmgs[0..11]`): `ssr3b` `0x020CA0E8`, `ssr3r` `0x020CA100`.
