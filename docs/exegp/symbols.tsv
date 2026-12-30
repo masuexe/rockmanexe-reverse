@@ -425,11 +425,11 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08322B80	ALL	table	gSpecialBattleBgTable	6 x 20B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Six 0x20 BG2 descriptors at identical offset in A89J/A89E: index 1=blue speedlines (0x322B94), index 2=orange speedlines (0x322BA8)
 0x08329430	A89E	table	StageFloorDescriptors	7 x 20 bytes	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of StageFloorDescriptors at JP 0x0832BB80
 0x0832AFDC	A89E	table	StageFloorTilemaps	7 x rel u32	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of StageFloorTilemaps at JP 0x08333B80
-0x0832B6C0	A89E	table	gChipEffectTable	174 x 20B	verified	docs/exegp/regions.md	US copy of gChipEffectTable at JP 0x08334380
+0x0832B6C0	A89E	table	gChipCardArtTable	174 x 20B	verified	docs/exegp/notes/chip-card-art.md	US copy of 64x56 4bpp chip/Navi card art descriptor table (JP 0x08334380; +0x0E art_id, +0x0F pal_idx)
 0x0832BB80	A89J	table	StageFloorDescriptors	7 x 20 bytes	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Battle stage floor 4bpp tile and 16-color RGB555 palette descriptors for fields 0..6
 0x0832C458	A89E	table	gChipEffectTableEnd	-	verified	docs/exegp/regions.md	US copy of gChipEffectTableEnd at JP 0x08335118
 0x08333B80	A89J	table	StageFloorTilemaps	7 x rel u32	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Slot-relative 30x4 GBA tilemaps (240x32 px) for battle stage floors 0..6
-0x08334380	A89J	table	gChipEffectTable	174 x 20B	verified	docs/exegp/notes/chip-effect-table.md	The 174 record table the chip data field +0x0E indexes (times 20)
+0x08334380	A89J	table	gChipCardArtTable	174 x 20B	verified	docs/exegp/notes/chip-card-art.md	64x56 4bpp chip/Navi card art descriptor table (self-relative tiles +0x00 and pal +0x0C; indexed by +0x0E and +0x0F)
 0x08335118	A89J	table	gChipEffectTableEnd	-	verified	docs/exegp/notes/chip-effect-table.md	The end of the 174 record chip effect table
 0x0836B038	A89E	data	BattleCardStaticTiles	16 x 32B 4bpp + 32B pal	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleCardStaticTiles at JP 0x08373CF8 (palette at 0x0836B238)
 0x08373CF8	A89J	data	BattleCardStaticTiles	16 x 32B 4bpp + 32B pal	verified	docs/exegp/notes/full-battle-engine-and-assets.md	16 4bpp CRT TV static noise tiles + 5-shade grayscale palette at +0x200 (0x08373EF8) for deleted chip / logged-out Navi 64x56 cards

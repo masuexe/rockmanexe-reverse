@@ -13,7 +13,7 @@ This page ties the chip tables together. Each table has its own note with the de
 | Chip data records | `0x082A1AE0` | 249 records of 16 bytes | [notes/chip-data.md](notes/chip-data.md) |
 | Chip text | `0x08140000` | 16-bit codes, bytes swapped | [notes/text-archive.md](notes/text-archive.md) |
 | 20-byte chip record table | `0x082A3FC4` | 249 records of 20 bytes | [notes/chip-records.md](notes/chip-records.md) |
-| Chip effect table | `0x08334380` | 174 records of 20 bytes, indexed by +0x0E | [notes/chip-effect-table.md](notes/chip-effect-table.md) |
+| Chip card art table | `0x08334380` | 174 records of 20 bytes, indexed by +0x0E (+0x0F palette idx) | [notes/chip-card-art.md](notes/chip-card-art.md) / [notes/chip-effect-table.md](notes/chip-effect-table.md) |
 
 ## 2. The chip id space
 

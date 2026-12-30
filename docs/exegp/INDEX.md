@@ -112,7 +112,8 @@ Target ROMs
      chip data +0x00 = HP, +0x04 = AP, +0x06 = MB
    - [notes/chip-records.md](notes/chip-records.md) — The 20-byte chip record table at `0x082A3FC4`:
      249 records, the +0x10 name index, and the four accessors
-   - [notes/chip-effect-table.md](notes/chip-effect-table.md) — The 174 record table at `0x08334380` that
+   - [notes/chip-card-art.md](notes/chip-card-art.md) — The 174-record 64×56 4bpp chip/Navi card art & multi-palette descriptor table at `0x08334380` (`A89J`) / `0x0832B6C0` (`A89E`), indexed by `+0x0E` and `+0x0F`
+   - [notes/chip-effect-table.md](notes/chip-effect-table.md) — Earlier structural dump of the 174 record table at `0x08334380` that
      the chip data field `+0x0E` indexes
    - [notes/program-deck.md](notes/program-deck.md) — The program deck: three 0x90-byte records, the
      12 slot bytes, the 30-entry chip table, and the capacity rule
