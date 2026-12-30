@@ -72,4 +72,20 @@ Card tables are byte-identical between `ssr2d` and `ssr2s`:
   - Column 0 (`u16` at `+0x00`): in-game Folder ID-sort key (`1..397`), interleaving all `205` regular Library cards (`1..205`), `190` Illegal cards (`208..397`: `116` Standard, `63` MEGA, `11` GIGA), and `2` event/distribution cards (`207` Acid Illegal at sort key `375`, `206` Crimson Meteor at sort key `397`). Filtering to `card_id <= 205` yields the exact regular Library ordering.
   - Column 1 (`u16` at `+0x02`): Japanese kana sort key.
   - Special damage note: `card_id = 251` (Muramasa) has `(b2 & 1) == 1` with `dmg == 0`, indicating dynamic `???` damage (missing HP).
+- **Special / Galaxy Advance (`SPCARD`, `0x0500..0x0541`) parameter table** (ARM9, stride `16` bytes, identical layout to the regular card table and byte-identical between `ssr3b` and `ssr3r`):
+  - `ssr3b`: base `0x020CA4F4` (`66` entries immediately preceding the regular card table at `0x020CA914`)
+  - `ssr3r`: base `0x020CA50C` (`66` entries immediately preceding `0x020CA92C`)
+  - Entries `sp = 17..55` (`0x0511..0x0537`) are the `39` dedicated Galaxy Advance cards (`RR3_SPCARDNAME_17..55`), each carrying `raw_dmg = 0x8000 + (0..38)`.
+  - `sp = 32` (`0x0520`, Darkness Hole GA) has `(b2 & 1) == 0` (no displayed attack number); its resolved damage (`510..620`) serves as the boss/player instant-delete HP threshold, and half (`255..310`) as the virus threshold.
+- **Galaxy Advance damage table & resolver** (ARM9, byte-identical between `ssr3b` and `ssr3r`):
+  - Clear-time threshold table (`11 × u32`, 8.8 fixed-point seconds `12s..32s` in `2s` steps: `3072, 3584, ..., 8192`): `ssr3b` `0x020CA0BC`, `ssr3r` `0x020CA0D4`.
+  - GA damage table (`39 × 26` bytes = `u16 boss_key` + `12 × u16` ascending damage tiers `dmgs[0..11]`): `ssr3b` `0x020CA0E8`, `ssr3r` `0x020CA100`.
+  - Resolver (`ssr3b` ARM9 `0x02022260`, called from `0x02022698` when `raw_dmg & 0x8000 != 0`):
+    - Checks the matching elemental `GA+` Ability Wave by `(b0 >> 2) & 7` (`0x3842` NormalGA+, `0x3843` FireGA+, `0x3844` AquaGA+, `0x3845` ElecGA+, `0x3846` WoodGA+). When equipped, forces tier `11` (`dmgs[11]`, maximum).
+    - Otherwise, if `boss_key == 0` (`27` GAs without an RR3 boss record), uses tier `0` (`dmgs[0]`, base).
+    - Otherwise (`boss_key` in `129..142`, the `12` RR3 boss GAs), compares the boss's best clear time against the `11` thresholds to pick tier `11 - idx` (`<= 12s` -> `dmgs[11]`, `> 32s` -> `dmgs[0]`).
+- **Galaxy Advance recipe table** (`OV9[8]`, uncompressed battle overlay, `44` entries × `8` bytes `{u16 c1, u16 c2, u16 c3, u16 result_id}`, terminated by `0xFFFF × 4`, byte-identical between versions):
+  - `ssr3b`: `OV9[8]` (`RAM 0x02126580`) `+0x561A8` (`RAM 0x0217C728`)
+  - `ssr3r`: `OV9[8]` (`RAM 0x021265A0`) `+0x561C8` (`RAM 0x0217C768`)
+  - Entries `1..39` output `0x0511..0x0537` (the `39` dedicated GA cards); entries `40..44` output `5` Illegal Standard cards (`0x0110` Impact Cannon, `0x0113` Big Grenade, `0x0117` Giant Axe, `0x0119` Platinum Meteor, `0x0137` Hurricane Dance).
 
