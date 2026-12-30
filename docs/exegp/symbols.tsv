@@ -364,6 +364,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0822BB8C	A89E	table	gChipNamePointer	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip and navi name pointer array at JP 0x082A6248
 0x0822C35C	A89E	table	gChipDescMaster	249 x ptr	verified	docs/exegp/regions.md	US copy of the chip description master at JP 0x082A6A18
 0x0822DF3C	A89E	table	BattleActorLines	ptr[]	verified	docs/exegp/notes/battle-pages.md	Actor message group used for the Navi card before a program launch
+0x0822E6B4	A89E	table	SlotInSuccessPages	6 x ptr	verified	docs/exegp/notes/slot-in-presentation.md	Slot-In Success dialogue pages indexed by operator ID minus 50
+0x0822E6CC	A89E	table	SlotInMissPages	6 x ptr	verified	docs/exegp/notes/slot-in-presentation.md	Slot-In Miss dialogue pages indexed by operator ID minus 50
 0x08265280	A89J	table	gTopTwoBitPointers	4 x ptr	verified	docs/exegp/notes/objects.md	The 4-entry pointer table 0x08011A74 indexes; the words are 0x082720B4, 0x082720C0, 0x082720C8 and 0x082720D0
 0x0829E3C8	A89J	table	gNaviActionHandlers	15 x ptr	verified	docs/exegp/notes/full-battle-engine-and-assets.md	15 attacker Navi battle action state machines (0..=14) dispatched by 0x08011EA0 (1=Cannon, 2=Shot, 3=Throw, 4=JungleBomb rear warp -40px, 5=Sword warp +54px, 6=Support idle, 7=Heavy warp +54px, 8=49-Navi table, 9..13=obj6/obj10 VFX, 11=DashAtk vanish, 14=FlameCrash warp +80px)
 0x0829E407	A89J	table	gAct3Obj6Table	6 x 2B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	Action 3 sub 19..=24 (obj6_id, param) pairs; US 0x08223D47 (byte-identical)
@@ -403,6 +405,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x082A8370	A89J	table	gSceneSubState19	bytes	verified	docs/exegp/notes/scene.md	State 19 indexes this by +0x01; it holds no ROM pointers, so it is not a routine table
 0x082A8394	A89J	table	gBattleStageTable	5 x ptr	verified	docs/exegp/notes/battle-stage.md	The 5 entry state table indexed by the byte at 0x0200B810 +0
 0x082A84C4	A89J	table	BattleActorLines	ptr[]	verified	docs/exegp/notes/battle-pages.md	Actor message group used for the Navi card before a program launch
+0x082A8BDC	A89J	table	SlotInSuccessPages	6 x ptr	verified	docs/exegp/notes/slot-in-presentation.md	Slot-In Success dialogue pages indexed by operator ID minus 50
+0x082A8BF4	A89J	table	SlotInMissPages	6 x ptr	verified	docs/exegp/notes/slot-in-presentation.md	Slot-In Miss dialogue pages indexed by operator ID minus 50
 0x082A9080	A89J	table	gSceneSubState12	17 x word	verified	docs/exegp/notes/scene.md	State 12 sub-table: 14 routines then 3 records
 0x082AA258	A89J	table	gPriceTable	u16[]	verified	docs/exegp/notes/damage-and-status.md	The u16 table the subtract caller 0x08036990 indexes; starts with price pairs 300/3000, 500/5000, 1500/15000
 0x082AA4F0	A89J	table	gSceneSubStates13to15	14 x word	verified	docs/exegp/notes/scene.md	States 13, 14 and 15 share this sub-table: 13 routines then 1 record

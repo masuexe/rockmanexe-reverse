@@ -24,3 +24,18 @@ With bit 2 of 0x0200481E set, track the three OAM regions at y = 0, 64 and 128. 
 The entrance at 0x0801CD10 uses 8.8 coordinates, adding the arithmetic right shift of the remaining distance by two, substituting one unit for a zero step. Arrival sets a 30-tick counter. Exit speed starts at 1 pixel/tick and grows by 2 before each move, capped at 16 (0x0801CD6A).
 
 Right-side control only, not a natural opponent trace: populate opponent R/L with 4/9, redirect the successful request before 3139 from stage +0x194 to +0x198 (0 and 2), with deck reference 0x3002 at +0x16. The observed object has operator 0x56 and skips the portrait. Forcing its operator byte to 53 just before initialization at 3210 produces a right-side portrait entering at x = 211, holding at 121, exiting **left** from 3276 and reaching −54 at 3289. Do not assume identical frame counts on both sides or across display modes.
+
+## Automatic confirmation and dialogue assets
+
+Replayed on 2026-12-30 with B at frame 3138 and no further input. Frame +0 is the decision at 3138. With the same player L fixture at gauge 65, the first operator line becomes visible at +24 and the second at +25. Song 110 starts at +49. The left portrait is visible at +50 through +131. A black background pixel at (220,35) rises from 0 to 239 at +50, returns to 0 at +79, and brightens again from +86. The chip page enters state 12 at +133 and its three lines appear at +144, +145 and +146. The next action starts at +164. Gauge 5 instead enters state 14 at +1, shows the two-line miss at +24 and +25 and advances at +49. Both paths show the L entry badge at column 1 of row 19, followed immediately by eight text tiles (map words 0x3211 through 0x3219).
+
+The success and miss tables below each have six pointers to null-terminated lists of line pointers, in operator order. Word 0x0200 inserts the Navi name. The American success pages for operators 53 and 55 have three lines. Other operators use the generic pages. These are cartridge data checks for both regions, not an A89E timing measurement.
+
+| Table | A89J | A89E |
+| --- | --- | --- |
+| Success | 0x082A8BDC | 0x0822E6B4 |
+| Miss | 0x082A8BF4 | 0x0822E6CC |
+| First operator face | 0x0839B3A4 | 0x0838ADC4 |
+| First operator palette | 0x080769B4 | 0x080775C4 |
+
+The left dialogue face uses 30 consecutive 4bpp tiles (five columns, six rows) starting at tile 0xED, with BG palette 6. For the six operator miss pages set the player deck reference at stage +0x14 to 0x3000, 0x300F, 0x3002, 0x3068, 0x3024 or 0x300E before the decision. The tile offsets relative to the first face are 0, 0x5E0, 0xBC0, 0x1320, 0x1840 and 0x1EA0. Palette stride is 0x14C. The generic 0x30DC fixture uses offset 0xCB00 and palette index 36. The A89E face blocks match their A89J counterparts byte for byte.
