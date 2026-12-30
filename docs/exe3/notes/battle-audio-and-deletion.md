@@ -70,3 +70,18 @@
 
 - Custom screen SFX (`0x66..0x6D`, `0xBE`, `0xC0`, `0xC3`, `0xE3`) all have `ms = me = 8` in `gSongTable` (`0x08148B6C`).
 - `bn3.gba` has no Dark Chips and its custom-screen close routines (`0x08096F0A..0x080970A0`) issue no `m4aMPlayVolumeControl` restore calls.
+
+## Escape sample retained at SFX 0x7C
+
+Verified 2026-12-30. Follow the header pointer at `gSongTable + 8 * 0x7C`, then the voice group at header + 4 and the sample pointer at voice 0 + 4. All four EXE3 versions use the same non-looping 7,379-byte PCM payload as EXE1 (AREE, AREJ) and EXE2 (AE2E, AE2J) Escape. The sample rate field is 10,512 Hz × 1024. Compare bytes starting 16 bytes after the sample header.
+
+| ROM | Song table | Sample header |
+| --- | --- | --- |
+| A6BE | 0x08148B6C | 0x0818C6E4 |
+| A3XE | 0x08148C6C | 0x0818C7E4 |
+| A6BJ | 0x08149408 | 0x0818CF80 |
+| A3XJ | 0x08149518 | 0x0818D090 |
+
+The EXE3 track uses a shorter note and waits than EXE1/2. The shared sample alone does not establish an in-game trigger or identical playback duration.
+
+A whole-ROM search for the complete PCM payload found no exact match in B4WE/B4BE/B4WJ/B4BJ, BR4J, BRBE/BRKE/BRBJ/BRKJ/BRBP/BRKP or BR5E/BR6E/BR5J/BR6J. This test cannot exclude modified or re-encoded sounds.
