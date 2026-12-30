@@ -68,3 +68,8 @@ Card tables are byte-identical between `ssr2d` and `ssr2s`:
     - MEGA (`3468` B, or `6924` B for 2-frame sheets): `card.bin[1]` layout = `96×72` (5 OAM pieces, 108 tiles), visible art crop `(3, 2, 93, 70)` -> **`90×68`**
     - GIGA (`4940` B): `card.bin[2]` layout = `112×88` (12 OAM pieces, 154 tiles), visible art crop `(2, 2, 110, 86)` -> **`108×84`**
   - Members `167..622`: `456` standalone 32-byte 16-color BGR555 palettes.
+- **Folder ID-sort master table (`datbin/com/subscreen_infotbl.bin[4]`, `5698` bytes = `407 × 14` bytes = `7 × u16` per row, 0-indexed by `card_id - 1`)**:
+  - Column 0 (`u16` at `+0x00`): in-game Folder ID-sort key (`1..397`), interleaving all `205` regular Library cards (`1..205`), `190` Illegal cards (`208..397`: `116` Standard, `63` MEGA, `11` GIGA), and `2` event/distribution cards (`207` Acid Illegal at sort key `375`, `206` Crimson Meteor at sort key `397`). Filtering to `card_id <= 205` yields the exact regular Library ordering.
+  - Column 1 (`u16` at `+0x02`): Japanese kana sort key.
+  - Special damage note: `card_id = 251` (Muramasa) has `(b2 & 1) == 1` with `dmg == 0`, indicating dynamic `???` damage (missing HP).
+
