@@ -2189,9 +2189,11 @@ outside link battles); ColonelSoul's army (above): the rules' hooks `obstacle_re
 **Chips.** In the range, the branch's 135 chips match all their recordings, and with exe5-navichips' AirSpin1–3,
 AqWhirl1–3, Z-Saver, NumbrBl and NeoVari 144 do (525 of the range's 548 recordings, after merging main on
 2026-10-03; the 23 left are CopyDmg's, DarkInvs', Jealousy's, LeadRaid's, ChaosLrd's and PileDrvr's, exe5-navichips'
-now). The last ones: BugFix; LCrsShld, LStepSwd, LCounter (the Liberation chips: EXE5's
-controller, effect 0x8A, gives the side five uses of the ability, which only a Liberation Mission's specials read,
-nothing a netbattle reads); Poltrgst (EXE5's own: controller effect 0x72, stand-in actor 0x58, poltergeist effect
+now). The last ones: BugFix; LCrsShld, LStepSwd, LCounter (Operation Battle L-button override chips, NOT Liberation
+Mission abilities: EXE5's controller, effect 0x8A at `0x080EA464` in BRBJ, sets `[op_side + 0x51] = 5` uses and
+`[op_side + 0x52] = 0/1/2`; in Operation Battle `0x0802FBC2` overrides the L-button command to index 3 -> `0x0802E71A`,
+which requires & deducts `0x1500` gauge via `0x0802E866(0x95)`, decrements `+0x51`, and fires CurseShield 150 / StepSword
+140 / Counter 180; nothing a regular netbattle reads); Poltrgst (EXE5's own: controller effect 0x72, stand-in actor 0x58, poltergeist effect
 0x73); Navi+20; GunDelEX; InfVulc1–3, LifeSrd, PoisPhar, TimeBom+; GreatYo (controller effect 0x70: the leader and
 two followers); PitHoky (the puck's row 3, chips/airhoc/puck); SuprSpr1–3 (wave kinds 6 to 8, chips/widesht/variants);
 GigaCan1–3 (projectile row 0x0C: hit modifier 0x49, the blast spark; EXE5's projectile has none of EXE6's row-0x0C
