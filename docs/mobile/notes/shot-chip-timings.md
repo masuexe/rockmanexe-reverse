@@ -29,6 +29,8 @@ Uses the same tick convention as [cannon-chip-data.md](cannon-chip-data.md):
 | PitHoky1–3 | PoN | 202–204 | 113 | 6 | 4 | 2 | 52 | `1, 0, 0, 5` (`p[11]=19`) | 4 | 7 |
 | AirHocky | LoN | 99 | 61 | 4 | 4 | 2 | 52 | `1, 0, 0, 5` (`p[11]=10`) | 4 | 6 |
 | PitHocky | LoN | 257 | 155 | 4 | 4 | 2 | 139 | `1, 0, 0, 5` (`p[11]=19`) | 4 | 6 |
+| DrilArm1–3 | LoN | 81–83 | 55 | 19 | 1 | 2 | 48 | `1, 3, 0, 123` (`kp1=7`) | 1 | 12 |
+| SuprDril | LoN | 169 | 55 | 19 | 1 | 2 | 48 | `1, 3, 0, 123` (`kp1=7`) | 1 | 12 |
 
 All listed entries have `stop_time = 0` and no `Rock.ani_wait_cnt` overrides in `app.Rock` or `app.Attack`.
 
