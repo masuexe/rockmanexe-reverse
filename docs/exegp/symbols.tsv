@@ -143,6 +143,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0801B6CC	A89J	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/notes/dispatch.md	Reads the record byte +0x10, indexes 0x082A0EB4 and calls 0x0804D9D8; no bounds check
 0x0801B900	A89E	fn	ObjectDispatchOuter	r0=record, r1=handler	verified	docs/exegp/regions.md	US copy of ObjectDispatchOuter at JP 0x0801B6B0 (same first 4 bytes)
 0x0801B91C	A89E	fn	ObjectDispatchInner	r0=record	verified	docs/exegp/regions.md	US copy of ObjectDispatchInner at JP 0x0801B6CC (same first 18 bytes)
+0x0801CB98	A89J	fn	SlotInPortraitInit	r0	verified	docs/exegp/notes/slot-in-presentation.md	Initializes the side-specific portrait position and requests song 110
+0x0801CC5C	A89J	fn	SlotInPortraitUpdate	r0	verified	docs/exegp/notes/slot-in-presentation.md	Advances entry, hold, speedline change and opposite-edge exit
 0x0801D700	A89J	fn	AssetTableReader	r4=record	verified	docs/exegp/extract-map.md	Reads the table first halfword, scales 0x020031E4, and fills the record +0x12, +0x13 and +0x60
 0x08023F5C	A89J	func	gChipFieldLookupB	r0	verified	docs/exegp/notes/chip-records.md	Sibling typed accessor: kind 3 reads chip record byte +1; 46 call sites
 0x0802400C	A89J	func	gDeckFieldLookup	r0	verified	docs/exegp/notes/program-deck.md	Typed field accessor: the key top nibble selects kind 1 to 4 and the low 12 bits the index
@@ -158,6 +160,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x08024384	A89J	func	gChipDataGetter0D	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0D getter (u8)
 0x080243D4	A89J	func	gChipEffectIdGetter	r0	verified	docs/exegp/notes/chip-effect-table.md	Getter for the chip data +0x0E field; five call sites scale the value by 20
 0x080243F0	A89J	func	gChipDataGetter0F	r0=chip id	verified	docs/exegp/notes/chip-data.md	Chip data field +0x0F getter (u8)
+0x080244A8	A89J	fn	SlotInPortraitIndex	r0	verified	docs/exegp/notes/slot-in-presentation.md	Maps operator IDs 50 through 56 to 0 through 6 and returns -1 otherwise
 0x08025358	A89J	func	gDeckClear	none	verified	docs/exegp/notes/program-deck.md	Clear one deck record: slots 0xFF, +0x0E 0, +0x10 20, +0x01 0
 0x0802539C	A89J	func	gDeckSlotSet	none	verified	docs/exegp/notes/program-deck.md	Write one slot byte by slot index 0 to 11
 0x080253B8	A89J	func	gDeckSlotGet	r0	verified	docs/exegp/notes/program-deck.md	Read one slot byte by slot index 0 to 11

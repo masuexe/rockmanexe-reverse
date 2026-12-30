@@ -721,3 +721,4 @@ notes/chip-descriptions.md, `python3 scripts/exegp_chipdata.py` for notes/chip-d
 `python3 scripts/exegp_tables.py --check` asserts the links between the chip tables recorded in
 chips.md.
 - [Full battle engine, AI Slot-In hooks, all 40 Navi OBJ sprite tables, and all 7 battle stage floor strips](notes/full-battle-engine-and-assets.md) (`A89J` / `A89E`).
+- [Slot-In dialogue, cut-in motion and success versus miss sounds](notes/slot-in-presentation.md) (`A89J`).
