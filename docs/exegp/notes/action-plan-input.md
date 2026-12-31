@@ -123,3 +123,28 @@ request byte at zero. S[6] was 0xB0 and the mask at `0x08028A56`
 blocked registration. Repeating without bit 0x10 accepted right at +537
 with S[6] = 0x20. These are controlled single-core tests. They do not
 establish how two linked consoles exchange or synchronize requests.
+
+## HUD motion, evasion and lethal damage
+
+A89J, 2026-12-31. Use the opening above with frame 2420 as +0.
+The green manual arrows alternate tiles every eight frames. After B
+at +0 the red automatic arrows alternate about every four frames.
+
+For the entry strip, use Navi 200 on both sides, nine copies of chip 1
+per side and R/L 4/9. Pulse B at +0, set the left gauge to 85 at +333
+and pulse R at +336. Count columns from zero within the left 12-tile
+strip, excluding its outside cap. Relative to the R pulse the badge
+occupies columns 9, 7, 6, 5, 4, 3, 2, 1, 0 on frames 2 through 10.
+On frames 255 through 260 it moves through 3, 6, 8, 9, 10, 11 and
+then disappears.
+
+Run the same decks again without R or the gauge edit. Set both Navi HP
+to 10 at frame 2419 and pulse B at +0. Right Cannon hits left at +350.
+The number reads 60 even though only 10 HP remain. The defender is a
+white silhouette from +350 through +359, regains color, turns white
+again at +374 and is gone by +416.
+
+With normal HP and zero accuracy in the nine right program records,
+the attack misses. The left sprite moves from OAM x=45 to x=25 for
++338 through +366, rises from y=52 to y=47 near the middle and returns
+by +369. No separate MISS badge appears.
