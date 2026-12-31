@@ -37,6 +37,7 @@ Target ROMs
 5. **Deep-dive topic notes**:
    - [Battle message pages](notes/battle-pages.md) — Actor cards, program dispatch, glyph indices, field reports and judgment.
    - [Mr. Prog’s turn announcement](notes/turn-callout.md) — Timing after path selection, native 8×16 text, mouth animation and prompt phase.
+   - [Action Plan input and paired Slot-Ins](notes/action-plan-input.md) — L+R threshold, reroll probabilities, timing and attack order.
    - [Battle dialogue and attack sequence](notes/battle-launch.md) — Input-controlled timing for Barrier, Cannon, Sword and two Navi attacks.
    - [LifeAura and Cannon timing](notes/life-aura.md) — KnightMan mirror match, sphere coordinates, misses, sync timing and FireMan’s nine-frame Cannon overlap.
    - [Neutral program targets](notes/neutral-programs.md) — controlled hits, misses, empty slots and continuous traces for IDs 1–7, 16–19 and 23–25.
@@ -186,7 +187,7 @@ Target ROMs
      the negative attempts
    - [notes/navi-abilities.md](notes/navi-abilities.md) — Navi abilities: the navi scan screen and
      the record facts
-   - [notes/route-selection.md](notes/route-selection.md) — Route selection: no route choice found
+   - [notes/route-selection.md](notes/route-selection.md) — Early route search with A only
    - [notes/battle-end.md](notes/battle-end.md) — The battle end paths: win and defeat state tails
    - [notes/battle-core-record.md](notes/battle-core-record.md) — The core battle record 0x0200BD20 is
      zero-filled at the battle-start snapshot

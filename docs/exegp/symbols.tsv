@@ -33,6 +33,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0200B8C2	A89J	ram	gBattleHpRight	u16	verified	docs/exegp/notes/battle-structures.md	The right (opponent) HP: battle stage 0x0200B810 +0xB2; 500 (0x01F4) at the battle start
 0x0200B99C	A89J	ram	gPlayerSlotInSavedGauge	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Player L/R press saves the gauge here before clearing 0x0200B99A. The saved gauge determines the insertion cutoff.
 0x0200B99D	A89J	ram	gOpponentSlotInSavedGauge	u8	verified	docs/exegp/notes/round37-sockets.md	Stage +0x18D, consumed and cleared by the opponent Slot-In decision
+0x0200B9A0	A89J	ram	gActionPlanChangeRequests	u8	verified	docs/exegp/notes/action-plan-input.md	Left low nibble and right high nibble. Value 4 requests a route redraw for that side.
 0x0200B9A4	A89J	ram	gPlayerSlotInRequest	u8	verified	docs/exegp/notes/round16-player-slot-in.md	At manual registration 0x10 selects R and 0x01 selects L. Changes again on entry.
 0x0200B9A8	A89J	ram	gOpponentSlotInRequest	u8	verified	docs/exegp/notes/round37-sockets.md	Opponent L in low nibble, R in high nibble, 2 requests the decision
 0x0200B9AC	A89J	ram	gPlayerSlotInButton	u8	verified	docs/exegp/notes/round16-player-slot-in.md	Latched player slot choice in the first action window. R writes 0x10, L writes 0x01. Both pressed select L.
@@ -251,6 +252,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x0803380A	A89J	func	gBattlePhaseExit	none	verified	docs/exegp/notes/battle-loop.md	The shared exit: reloads 0x50 stack bytes and restores five registers
 0x08033B3C	A89J	fn	BattleSlotInStep	r0=stage	verified	docs/exegp/notes/round37-sockets.md	State 0 chooses player or opponent and resolves one Slot-In cutoff
 0x08033DE4	A89E	fn	BattleSlotInStep	r0=stage	verified	docs/exegp/notes/round37-sockets.md	US counterpart of 0x08033B3C, state 0 tested with 12600 controls
+0x08034A48	A89J	fn	BattlePollActionPlanChange	r0=stage	verified	docs/exegp/notes/action-plan-input.md	Both shoulders held with gauge >= 50 latch 4 in the local side’s request nibble during route display.
 0x08035B44	A89J	func	gSceneState12	none	verified	docs/exegp/notes/scene.md	Scene state 12 routine: dispatches on +0x01 through 0x082A9080
 0x08036344	A89J	func	gSceneState13	none	verified	docs/exegp/notes/scene.md	Scene state 13 routine: dispatches on +0x01 through 0x082AA4F0
 0x08036368	A89J	func	gSceneState14	none	verified	docs/exegp/notes/scene.md	Scene state 14 routine: dispatches on +0x01 through 0x082AA4F0
