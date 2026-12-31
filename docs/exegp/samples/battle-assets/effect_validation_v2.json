@@ -8,10 +8,11 @@
    "descriptor": "0x083C7CE0",
    "tile_source": "0x083C7F50",
    "palette": "ROM 0x083C7D30 (bank 2)",
-   "oam_entries": 5,
+   "oam_entries": 4,
    "opaque": 114,
    "matched": 114,
-   "mismatched": 0
+   "mismatched": 0,
+   "note": "The comparison covers entries 1 through 4 only. Entry 0 uses bank 6 and is excluded."
   },
   {
    "name": "Triple Needle (chip 52)",

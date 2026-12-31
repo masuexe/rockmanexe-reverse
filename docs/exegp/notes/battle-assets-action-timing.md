@@ -30,7 +30,10 @@ script cursor therefore stays on the same word for the six extra frames.
 This is the hit-stop candidate. The write is at 0x080120CE and the count value
 comes from the instruction at 0x080120CC.
 
-The observed timeline for the first Shotgun episode is therefore:
+This animation capture records the HP transition at frame 5759. The short
+HP-only replay in [the idle study](battle-assets.md) uses different input
+timing and records it at 5744. Use the frame numbers below only for this
+animation capture.
 
 | Event | Frame | Difference from episode start |
 |---|---:|---:|
@@ -86,15 +89,13 @@ The palette block and the OAM part list for this effect are still not matched.
 
 ## 5. Validated Shotgun hit-effect frame (frame 5925)
 
-The frame-5925 OAM entries 0..4 are the Shotgun hit effect. They are drawn
-from the 0x083C7CE0 tile bank (tiles 0x100, 0x120, 0x140) after the record's
-three chunks (0x40 bytes each at 0x083C7F50/90/D0) and from palette bank 2
-(ROM 0x083C7D30) and bank 6 (ROM 0x08421DC4). A decode using those ROM
-bytes and the five observed OAM records produces 114 opaque pixels and
-matches the independent frame-5925 capture 114 of 114 (0 mismatched).
-The OAM record list itself is still taken from the captured frame (its
-static table was not found). The palette-bank base is a convention: the
-captured screen uses bank 2 for four parts and bank 6 for one part.
+The captured list includes five entries. Only entries 1 through 4 are
+covered by record 0x083C7CE0. Their tiles start at 0x100, 0x120 and 0x140,
+loaded in three 0x40-byte chunks from 0x083C7F50, 0x083C7F90 and 0x083C7FD0.
+They use palette bank 2 (0x083C7D30). The 114 opaque pixels from these four
+entries match the captured frame. Entry 0 uses tile 0x210 and bank 6. Its
+tile source remains unresolved and the validation excludes it. The sample
+preserves it separately in `excluded_oam`. The OAM list comes from the capture.
 
 ## 6. Validated Triple Needle effect (frame 7065)
 
@@ -109,7 +110,7 @@ OBJ palette bank 2.
 ## 7. Charge Shot effect (frame 8703), partly validated
 
 The frame-8703 Charge Shot effect is descriptor 0x083FB7A4 in the cluster at
-0x083FB740 (21 records): tile_offset 0x15E0, tile_bytes 0x600, chunk 0x600,
+0x083FB740 (21 records). The descriptor gives tile_offset 0x15E0, tile_bytes 0x600, chunk 0xC0,
 palette offset 0x1BD4, palette_bytes 0x20. Its tile bank matches VRAM exactly.
 The five extra OAM entries 0..4 are decoded with palette bank 2 (ROM
 0x083C7D30). The effect layer alone gives 350 opaque pixels with 344 matched

@@ -121,12 +121,12 @@ each episode is one contiguous script activity of either or both navi.
 |---:|---:|---:|---|---|
 | 0 | 5918 | 5953 | ロックマンは ショットガンをはつしゃした (turn-1 order 1) | 200:11,12,13; 239:3 |
 | 1 | 6476 | 6506 | ノーマルナビは ショットガンをはつしゃした (order 2) | 239:11,12,13; 200:3 |
-| 2 | 7034 | 7102 | ロックマンは トリプルニードルをはつしゃした (order 3) | 200:11,12,13; 239:3 (repeated) |
+| 2 | 7034 | 7102 | ロックマンは トリプルニードルをはつしゃした (order 3) | 200:11,12 / 239:3 (repeated) |
 | 3 | 7767 | 7796 | ロックマンは サテライト3を セットした | 239:3 only |
 | 4 | 8367 | 8397 | ノーマルナビの ノーマルスター | 239:11,12,13; 200:3 |
 | 5 | 8677 | 8750 | ロックマンの チャージショット | 200:8,9,10; 239:3 |
 | 13 | 13544 | 13565 | ノーマルナビは ミニボムを なげた | 239:15,16 |
-| 15 | 14598 | 14647 | ロックマンは エレキブレードで きりかかった | 200:1,2,3,18,19 |
+| 15 | 14598 | 14647 | ロックマンは エレキブレードで きりかかった | 200:2,1,18,19 / 239:3 |
 | 6,7,8,9,11,12 | see JSON | | same script families as above | |
 
 These script numbers are generic pose programs, not chip ids: script 11-13
@@ -144,10 +144,14 @@ script token (token entry byte 5). For the first Shotgun episode:
     script 13: token 34, 35, 4, 0
     record path: 4 -> 30 -> 4 -> 0
 
-The actual observed token walk is in animation_episodes.json (247 transition
-rows). The common 200 hurt program script3 walks records 8,9,10,9,10,9,11,12
-and the 239 hurt program script3 walks 1,2,20,2,20,2,1,3,0. A tile-only
-comparison can collapse token34/35 onto record30; use the token table.
+The 16 episodes in animation_episodes.json contain 230 transition rows.
+Collapsing consecutive duplicate tokens in the first hurt episode for each navi
+gives the following walks. A token change can reuse the same art record.
+
+| Navi | Script 3 tokens | Art records |
+|---|---|---|
+| 200 | 8,9,10,9,10,9,11,12,0 | 8,9,9,9,9,9,10,11,0 |
+| 239 | 1,2,20,2,20,2,1,3,0 | 1,2,2,2,2,2,1,3,0 |
 
 ## 4. Pixel validation of two non-idle frames
 
@@ -177,7 +181,7 @@ Commands:
   not followed.
 - The unused script ids and unused descriptor records were not assigned to
   actions. The observed 16 episodes cover the whole R4-S01 route.
-- No hit/guard/guard-hit/defeat/win pose has a verified animation. The
+- Guard, guard-hit, defeat and win poses remain unverified. The
   episode 15 Elec Blade sequence is the last observed action before the
   battle-end state, but a winner pose was not seen in the 310 press window.
 - The per-event M4A sound table is not verified.

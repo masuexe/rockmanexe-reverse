@@ -63,8 +63,7 @@
    "scripts": {
     "200": [
      11,
-     12,
-     13
+     12
     ],
     "239": [
      3
@@ -155,8 +154,8 @@
   }
  ],
  "observations": [
-  "script ids 11-13 are the generic attack pose: Shotgun, Triple Needle and Normal Star reuse them; the effect descriptor separates them.",
+  "Shotgun and Normal Star use scripts 11 through 13. Triple Needle shows only 11 and 12 in the recorded transitions.",
   "script 3 is the shared hurt reaction.",
-  "charge shot uses script 8-10; mini bomb episode 13 uses 239 scripts 15,16; elec blade episode 15 uses 200 scripts 1,2,3,18,19."
+  "Charge Shot uses scripts 8 through 10. Episode 13 uses 239 scripts 15 and 16. Episode 15 uses 200 scripts 2, 1, 18 and 19, with 239 script 3."
  ]
 }

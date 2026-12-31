@@ -37,7 +37,8 @@
   "screen_sha256": "8257d3cd74fe683d6fd5a4ab2280f74ca91c0fabd94be440fb3981d947715b7d",
   "oam_sha256": "af31c0c8cf05b19a42e9d1e58ee7429fa6ba4590b85e740f671d833b4f37ebb9",
   "vram_sha256": "0e1fc27ecde79f32b8eddb04ea00ed85e2fa4d9a932f3cbeea01c2444f7984ec",
-  "palette_sha256": "dd53ef8fd718ca814348e5763d09c8988e57e82d76f89a3db09c7719a80e1dfa"
+  "palette_sha256": "dd53ef8fd718ca814348e5763d09c8988e57e82d76f89a3db09c7719a80e1dfa",
+  "video_digest_status": "Unverified legacy EWRAM-only reads. The screen digest came from the framebuffer."
  },
  "shotgun": {
   "frame_counter": 5744,
@@ -55,7 +56,7 @@
   "navi_tiles_same_as_idle": true,
   "obj_palette_same_as_idle": true,
   "navi_frame_index": 0,
-  "note": "the first HP change after the post-idle Shotgun press; the navi OAM is unchanged"
+  "note": "Historical HP observation. The old EWRAM-only read invalidates video-memory comparisons. Recheck those flags with the bus reader."
  },
  "alignment": "top-left OAM screen coordinates; no shift or scaling",
  "comparison_region": "exactly the pixels where the decoded layer alpha is 255 (not a rectangle)",

@@ -37,19 +37,27 @@ def u16(rom, at):
 
 
 def record_fields(rom, rec):
+    if not 0 <= rec - BASE <= len(rom) - 20:
+        raise ValueError("descriptor outside ROM")
     f = struct.unpack_from("<5I", rom, rec - BASE)
     chunk = f[2] & 0xFFFF
     flags = f[2] >> 16
     step = ((flags >> 3) & 0x1F) << 8
-    return {"tile_off": f[0], "tile_bytes": f[1], "chunk": chunk, "flags": flags,
+    return {"tile_off": f[0], "tile_bytes": f[1] & 0x3FFFFF, "chunk": chunk, "flags": flags,
             "step": step, "pal_off": f[3], "pal_bytes": f[4]}
 
 
 def record_tiles(rom, rec, tile_base):
     """Build {tile_index: 32 bytes} from a 20-byte descriptor record."""
     r = record_fields(rom, rec)
-    if not r["chunk"] or not r["step"]:
-        raise ValueError("record %08X has no chunk/step" % rec)
+    start = rec - BASE + r["tile_off"]
+    if (not r["flags"] & 1 or not r["step"] or not r["chunk"] or r["chunk"] % 32
+            or not r["tile_bytes"] or r["tile_bytes"] % r["chunk"]
+            or start + r["tile_bytes"] > len(rom)):
+        raise ValueError("invalid effect descriptor or tile span")
+    end = tile_base + (r["tile_bytes"] // r["chunk"] - 1) * (r["step"] // 32) + r["chunk"] // 32
+    if tile_base < 0 or end > 1024:
+        raise ValueError("effect outside OBJ memory")
     out = {}
     for k in range(0, r["tile_bytes"], r["chunk"]):
         dest = tile_base + (k // r["chunk"]) * (r["step"] // 32)
@@ -66,6 +74,9 @@ def block_tiles(rom, uploads, tile_base):
     """
     out = {}
     for src, dest, size in uploads:
+        if (src < BASE or size <= 0 or size % 32 or src - BASE + size > len(rom)
+                or dest % 32 or dest < 0x06010000 or dest + size > 0x06018000):
+            raise ValueError("invalid effect upload")
         first = (dest - 0x06000000 - 0x10000) // 32
         for j in range(0, size, 32):
             out[first + j // 32] = rom[src - BASE + j:src - BASE + j + 32]
@@ -73,6 +84,8 @@ def block_tiles(rom, uploads, tile_base):
 
 
 def palette_bytes(rom, at, size):
+    if size <= 0 or not 0 <= at - BASE <= len(rom) - size:
+        raise ValueError("invalid palette span")
     return rom[at - BASE:at - BASE + size]
 
 
@@ -80,17 +93,20 @@ def render(rom, frame):
     """Return {(x, y): (r, g, b)} for one effect frame."""
     if frame["format"] == "record":
         tiles = record_tiles(rom, int(frame["record"], 16), frame["tile_base"])
-        pal = palette_bytes(rom, int(frame["palette"], 16), frame["palette_size"])
     elif frame["format"] == "blocks":
         tiles = block_tiles(rom, [[int(a, 16), int(b, 16), int(c)]
                                   for a, b, c in frame["uploads"]], frame["tile_base"])
-        pal = palette_bytes(rom, int(frame["palette"], 16), frame["palette_size"])
     else:
         raise ValueError(frame["format"])
     skip = frame.get("palette_skip", 0)
+    if skip < 0 or skip % 2 or frame["palette_size"] < 32:
+        raise ValueError("invalid palette offset or size")
+    pal = palette_bytes(rom, int(frame["palette"], 16) + skip, 32)
     out = {}
     # the lowest OAM index wins an overlap at equal priority
     for a0, a1, a2 in reversed(frame["oam"]):
+        if (a2 >> 12) != frame["palette_bank"]:
+            raise ValueError("unexpected OBJ palette bank")
         shape = (a0 >> 14) & 3
         size = (a1 >> 14) & 3
         w, h = D.SIZES[(shape, size)]
@@ -99,6 +115,10 @@ def render(rom, frame):
         vf = (a1 >> 13) & 1
         x = a1 & 0x1FF
         y = a0 & 0xFF
+        if x >= 256:
+            x -= 512
+        if y >= 160:
+            y -= 256
         for yy in range(h):
             for xx in range(w):
                 sx, sy = xx // 8, yy // 8
@@ -111,11 +131,13 @@ def render(rom, frame):
                     py = 7 - py
                 tb = tiles.get(tile + sx + sy * 32)
                 if tb is None:
+                    raise ValueError("missing tile for effect OAM entry")
+                if not (0 <= x + xx < 240 and 0 <= y + yy < 160):
                     continue
                 ci = (tb[py * 4 + px // 2] >> (4 * (px & 1))) & 15
                 if ci == 0:
                     continue
-                c = struct.unpack_from("<H", pal, skip + ci * 2)[0]
+                c = struct.unpack_from("<H", pal, ci * 2)[0]
                 out[(x + xx, y + yy)] = ((c & 31) << 3 | (c & 31) >> 2,
                                          ((c >> 5) & 31) << 3 | ((c >> 5) & 31) >> 2,
                                          ((c >> 10) & 31) << 3 | ((c >> 10) & 31) >> 2)
@@ -186,9 +208,10 @@ def main():
                 return 0
         print("no such frame", file=sys.stderr)
         return 2
-    for line in check(rom):
+    checks = check(rom)
+    for line in checks:
         print("  OK  " + line)
-    print("[OK] exegp_battle_assets_effects: %d assertions held" % len(check(rom)))
+    print("[OK] exegp_battle_assets_effects: %d assertions held" % len(checks))
     return 0
 
 

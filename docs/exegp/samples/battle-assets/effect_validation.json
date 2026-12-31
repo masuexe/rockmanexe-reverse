@@ -6,11 +6,9 @@
  "tile_source": "0x083C7F50",
  "tile_bank_matches_vram": true,
  "palette_banks": [
-  "ROM 0x083C7D30 (bank 2)",
-  "ROM 0x08421DC4 (bank 6)"
+  "ROM 0x083C7D30 (bank 2)"
  ],
  "oam_entries": [
-  0,
   1,
   2,
   3,
@@ -20,5 +18,5 @@
  "matched": 114,
  "mismatched": 0,
  "first_unexplained_difference": null,
- "note": "OAM record list is from captured frame; static OAM table not found."
+ "note": "Captured entries 1 through 4 use bank 2. Entry 0 uses bank 6 and is excluded. The static OAM table remains unknown."
 }

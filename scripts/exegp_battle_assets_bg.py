@@ -9,6 +9,7 @@ tiles and the palettes come from the ROM.
   python3 scripts/exegp_battle_assets_bg.py --rom ROM --map
 """
 import argparse
+import hashlib
 import json
 import struct
 import sys
@@ -84,6 +85,12 @@ def check(rom):
                        / "bg_layer_validation.json").read_text(encoding="utf-8"))
     block = int(data["bg2"]["tile_block"], 16)
     count = data["bg2"]["tile_count"]
+    if block < BASE or count != 16 or block - BASE + count * 32 > len(rom):
+        raise ValueError("incomplete BG2 tile block")
+    reference = json.loads((HERE.parent / "docs" / "exegp" / "samples" / "battle-assets"
+                            / "validation.json").read_text(encoding="utf-8"))
+    if hashlib.sha256(rom).hexdigest() != reference["rom_sha256"]:
+        raise ValueError("input does not match the captured ROM")
     tiles = [rom[block - BASE + i * 32:block - BASE + i * 32 + 32] for i in range(count)]
     if any(not any(t) for t in tiles):
         raise AssertionError("a BG2 tile is empty")

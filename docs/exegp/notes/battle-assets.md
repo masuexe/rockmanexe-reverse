@@ -23,9 +23,9 @@ navi animation state, script/token map and non-idle pixel checks.
 | tile bytes, palette bytes, record layout, upload path | verified |
 | 10-piece OAM composition and its draw order | verified |
 | 1506 opaque idle pixels against the local mGBA frame | 1506 match, 0 mismatch |
-| R4-S01 Shotgun order 1 | state and HP verified; no navi sprite change |
-| full 240x160 scene from ROM only | not done (BG2 and HUD remain) |
-| per-event sound id | not verified |
+| R4-S01 Shotgun order 1 | HP transition measured separately from the later animation |
+| full 240x160 scene | see [the layer study](battle-assets-screen.md) for capture-assisted reconstruction |
+| per-event sound id | see [the timing study](battle-assets-action-timing.md) for the first hit |
 
 ## 2. The settled R4-S01 idle frame
 
@@ -137,12 +137,9 @@ renders tile + sx + sy*32 for a sub-tile. A lower OAM index wins an overlap at
 the same priority. Draw in reverse index order, then let the lower index
 overwrite.
 
-No timed navi animation was found. From the settled state, 3000 blank frames
-give the same OAM, tile and palette bytes. After the first Shotgun HP change,
-400 frames give the same OAM and navi tile/palette. The descriptor record has
-no duration or loop field in the fields read here. All 32 Rockman and 23 Normal
-Navi records are in the JSON, but only record 0 is mapped to a scene action.
-A duration or loop rule for the other records is not verified.
+The initial observation covers the settled idle frame. The descriptor fields
+read here contain no duration or loop count. The later animation study
+connects action scripts to tokens and then to the 20-byte art records.
 
 ## 5. Decoder and pixel comparison
 
@@ -214,12 +211,16 @@ is 5728 and the state is 03000209. The next A press gives frame 5743 state
 03000000 and frame 5744 state 03000301. At frame 5744 the HP pair is
 500/470: this is the first HP change. The action is the same order-1 event.
 
-The OAM bytes, the navi tile bytes and the OBJ palette are equal to the idle
-frame. The navi index stays 0. So this Shotgun event has no dedicated navi
-sprite frame in this scene. The decoder returns the same two navi layers for
-the Shotgun state as for idle. A damage number and a hit effect sprite were
-not found: OAM has the same 10 entries throughout. This is a negative result,
-not a candidate asset.
+This short input route checks the HP transition at frame 5744. The animation
+capture uses a different input schedule and records the same order at 5759.
+Its first episode spans 5918 through 5953, with a visible effect at 5925.
+The earlier conclusion about 400 unchanged frames is withdrawn. An HP
+snapshot alone cannot establish whether a later animation plays.
+
+The two historical frame-5418 samples agree on screen pixels. Their OAM,
+VRAM and palette digests disagree. The original live checker read video
+addresses through an EWRAM-only helper. Treat its old video digests and
+equality flags as unverified. New live checks use the emulator memory bus.
 
 ## 7. HUD, message box and sound
 
@@ -230,12 +231,9 @@ screen after the first press. Their tile addresses and drawing rules are not
 decoded here. The measured 240x160 coordinates and layer evidence are in
 r4s01_frames.json. These are screen observations, not verified ROM fields.
 
-The sound side remains a candidate. notes/sfx.md has the M4A table: ids 100 to
-169 are the 70 SFX songs. notes/battle-loop.md records 50 calls to the
-wrapper 0x0804A080 in the battle code. In the local Shotgun path I single
-stepped from frame 5729 for 100 frames (9,873,403 instructions) and did not
-reach PC 0x0804A080. This is a negative result. No event to M4A number or
-trigger frame is verified. No sound id is asserted.
+The initial PC trace missed the call. The later
+[timing study](battle-assets-action-timing.md) connects the hit-stop write to
+the call for sound 164. The initial trace cannot exclude later hit sounds.
 
 ## 8. What this does not read
 

@@ -26,6 +26,9 @@ import exegp_battle_assets_decode as D  # noqa: E402
 
 def _pixel_compare(decoded, screen):
     """Compare only the pixels the layer marks opaque; return a result dict."""
+    if len(decoded) != 240 * 160 * 4 or len(screen) != 240 * 160 * 3:
+        raise ValueError("expected a full RGBA layer and RGB screen")
+    first = None
     n = m = 0
     xs, ys = [], []
     for i in range(0, len(decoded), 4):
@@ -37,8 +40,11 @@ def _pixel_compare(decoded, screen):
         xs.append(x); ys.append(y)
         if bytes(decoded[i:i + 3]) == screen[q * 3:q * 3 + 3]:
             m += 1
+        elif first is None:
+            first = {"x": x, "y": y, "decoded_rgb": list(decoded[i:i + 3]),
+                     "screen_rgb": list(screen[q * 3:q * 3 + 3])}
     return {"opaque_pixels": n, "matched": m, "mismatched": n - m,
-            "unexplained": n - m,
+            "unexplained": n - m, "first_difference": first,
             "bbox": [min(xs), min(ys), max(xs), max(ys)] if xs else None}
 
 
@@ -50,6 +56,16 @@ def static_check(rom):
         assert all(rs[i]["record"] + 20 == rs[i + 1]["record"] for i in range(len(rs) - 1))
     said.append("both descriptor tables are 20-byte strided and ordered")
     return said
+
+
+def _video_bytes(core, start, size):
+    # Core.ebytes only accepts EWRAM. Read video memory through the bus.
+    return bytes(core.r8(start + offset) for offset in range(size))
+
+
+def _matches(idle):
+    return (idle["opaque_pixels"] == 1506 and idle["mismatched"] == 0
+            and all(v["opaque_pixels"] > 0 for v in idle["by_navi"].values()))
 
 
 def run_live(rom_path, save_path):
@@ -69,20 +85,26 @@ def run_live(rom_path, save_path):
     idle_screen = c.screen()
     by_navi = {str(n): _pixel_compare(D.draw(n, 0, rom), idle_screen) for n in (200, 239)}
     total = {k: sum(v[k] for v in by_navi.values()) for k in ("opaque_pixels", "matched", "mismatched", "unexplained")}
-    idle_oam = c.ebytes(0x07000000, 1024)
-    idle_vram = c.ebytes(0x06000000, 98304)
-    idle_pal = c.ebytes(0x05000000, 1024)
+    idle_oam = _video_bytes(c, 0x07000000, 1024)
+    idle_vram = _video_bytes(c, 0x06000000, 98304)
+    idle_pal = _video_bytes(c, 0x05000000, 1024)
 
     # Ten ordinary A presses to frame 5728, then the press that makes order 1.
     for _ in range(10): c.press("A", 1, 30)
     assert c.frames() == 5728 and c.ebytes(0x0200B810, 4).hex() == "03000209"
     c.set_keys(1); c.run(1); c.set_keys(0)
-    for _ in range(15): c.run(1)
+    c.run(14)
+    state_before = c.ebytes(0x0200B810, 4).hex()
+    hp_before = [c.r16(0x0200B832), c.r16(0x0200B8C2)]
+    c.run(1)
+    state_after = c.ebytes(0x0200B810, 4).hex()
+    hp_after = [c.r16(0x0200B832), c.r16(0x0200B8C2)]
     assert c.frames() == 5744
-    assert (c.ebytes(0x0200B810, 4).hex(), c.r16(0x0200B832), c.r16(0x0200B8C2)) == ("03000301", 500, 470)
-    shot_oam = c.ebytes(0x07000000, 1024)
-    shot_vram = c.ebytes(0x06000000, 98304)
-    shot_pal = c.ebytes(0x05000000, 1024)
+    if hp_before != [500, 500] or hp_after != [500, 470] or state_after != "03000301":
+        raise ValueError("unexpected Shotgun transition")
+    shot_oam = _video_bytes(c, 0x07000000, 1024)
+    shot_vram = _video_bytes(c, 0x06000000, 98304)
+    shot_pal = _video_bytes(c, 0x05000000, 1024)
     return {
         "schema": "exegp-battle-assets-validation-v1",
         "rom_sha256": hashlib.sha256(rom).hexdigest(),
@@ -91,16 +113,20 @@ def run_live(rom_path, save_path):
                  "oam_sha256": hashlib.sha256(idle_oam).hexdigest(),
                  "vram_sha256": hashlib.sha256(idle_vram).hexdigest(),
                  "palette_sha256": hashlib.sha256(idle_pal).hexdigest()},
-        "shotgun": {"frame_counter": 5744, "state_word": "03000301", "state_word_before": "03000000",
-                    "hp_before": [500, 500], "hp_after": [500, 470],
+        "shotgun": {"frame_counter": 5744, "state_word": state_after, "state_word_before": state_before,
+                    "hp_before": hp_before, "hp_after": hp_after,
                     "oam_same_as_idle": shot_oam == idle_oam,
                     "navi_tiles_same_as_idle": shot_vram[0x10000:0x12000] == idle_vram[0x10000:0x12000],
                     "obj_palette_same_as_idle": shot_pal[0x200:0x400] == idle_pal[0x200:0x400],
-                    "navi_frame_index": 0,
-                    "note": "the first HP change after the post-idle Shotgun press; the navi OAM is unchanged"},
+                    "navi_frame_index": 0 if shot_oam == idle_oam and
+                    shot_vram[0x10000:0x12000] == idle_vram[0x10000:0x12000] else None,
+                    "navi_tokens": [c.r8(0x0200530C + 0x1E), c.r8(0x02005280 + 0x1E)],
+                    "note": "HP transition only. The later effect belongs to a separate animation capture."},
         "alignment": "top-left OAM screen coordinates; no shift or scaling",
         "comparison_region": "exactly the pixels where the decoded layer alpha is 255 (not a rectangle)",
-        "first_unexplained_difference": None,
+        "first_unexplained_difference": next(
+            (dict(navi=n, **v["first_difference"]) for n, v in by_navi.items()
+             if v["first_difference"] is not None), None),
         "scope": "OBJ navi sprite layer only; BG1 HUD, BG2 field and full 240x160 scene are not reconstructed from the ROM here",
     }
 
@@ -128,7 +154,7 @@ def main():
         text = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
         if a.json: Path(a.json).write_text(text, encoding="utf-8")
         say(text)
-        return 0
+        return 0 if _matches(out["idle"]) else 1
     ap.print_help()
     return 0
 

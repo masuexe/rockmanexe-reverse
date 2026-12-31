@@ -14,11 +14,6 @@
    "palette_skip": 0,
    "oam": [
     [
-     4147,
-     16550,
-     26128
-    ],
-    [
      20543,
      8276,
      9536
@@ -39,7 +34,16 @@
      9472
     ]
    ],
-   "expected_opaque": 114
+   "expected_opaque": 114,
+   "excluded_oam": [
+    [
+     4147,
+     16550,
+     26128
+    ]
+   ],
+   "scope": "Only captured entries 1 through 4 use this tile record. Entry 0 uses bank 6 and has no verified tile source here.",
+   "palette_bank": 2
   },
   {
    "name": "triple_needle_7065",
@@ -83,7 +87,8 @@
      9472
     ]
    ],
-   "expected_opaque": 399
+   "expected_opaque": 399,
+   "palette_bank": 2
   },
   {
    "name": "charge_shot_8703",
@@ -122,7 +127,8 @@
      9472
     ]
    ],
-   "expected_opaque": 350
+   "expected_opaque": 350,
+   "palette_bank": 2
   },
   {
    "name": "satellite3_7769",
@@ -282,7 +288,8 @@
      26134
     ]
    ],
-   "expected_opaque": 1796
+   "expected_opaque": 1796,
+   "palette_bank": 6
   }
  ]
 }
