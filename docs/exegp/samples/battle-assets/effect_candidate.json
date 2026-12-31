@@ -1,0 +1,21 @@
+{
+ "schema": "exegp-battle-assets-effect-candidate-v1",
+ "status": "unverified",
+ "frame": 5925,
+ "record_cluster": [
+  "0x083C7CA4",
+  "0x083C7CE0"
+ ],
+ "record_example": "0x083C7CE0",
+ "fields": [
+  624,
+  192,
+  2162752,
+  804,
+  32
+ ],
+ "tile_source": "0x083C7F50",
+ "note": "same 20-byte field shape as navi descriptor; palette block size 0x20; needs OAM part list",
+ "tile_upload_log": "frame 5925: 083C7F50->06012000, 083C7F90->06012400, 083C7FD0->06012800; tile bank equals VRAM",
+ "palette_oam_status": "Later capture verified bank 2 for entries 1 through 4 only. See effect_frames.json."
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "exegp-battle-assets-action-timing-v1",
+ "event": "R4-S01 turn-1 order-1 Shotgun (first HP change)",
+ "frames": {
+  "hp_change": 5759,
+  "episode_start": 5918,
+  "hitstop_first_6": 5921,
+  "hitstop_last_1": 5926,
+  "script13_start": 5927,
+  "last_script_frame": 5953,
+  "idle_resume": 5954
+ },
+ "relative_to_episode": {
+  "hitstop_first": 3,
+  "script13": 9,
+  "last_frame": 35,
+  "idle_resume": 36
+ },
+ "result": {
+  "hp_before": [
+   500,
+   500
+  ],
+  "hp_after": [
+   500,
+   470
+  ],
+  "state_word": "03000301"
+ },
+ "hitstop": {
+  "state_offset": "0x12",
+  "writer_pc": "0x080120CE",
+  "load_instruction_pc": "0x080120CC",
+  "count": 6,
+  "after_zero_script": "0x0D",
+  "after_zero_setter": "0x0800D79C"
+ },
+ "sound_call": {
+  "call_pc": "0x080120C8",
+  "wrapper": "0x0804A080",
+  "argument": 164,
+  "argument_hex": "0xA4",
+  "context": "same block that writes the hit-stop counter"
+ },
+ "evidence": "single-step from state 0x0200530C; +0x12 0->6 at 0x080120CE; cursor held on script12 cursor1 during the countdown"
+}

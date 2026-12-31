@@ -1,0 +1,65 @@
+{
+ "schema": "exegp-battle-assets-validation-v1",
+ "rom_sha256": "6c3ac853d06b0fa70d9ac5a0705841ddb4f0e06cd246894e60bcb1cf824ef025",
+ "idle": {
+  "frame_counter": 5418,
+  "state_word": "03000117",
+  "by_navi": {
+   "200": {
+    "opaque_pixels": 737,
+    "matched": 737,
+    "mismatched": 0,
+    "unexplained": 0,
+    "bbox": [
+     43,
+     42,
+     76,
+     85
+    ]
+   },
+   "239": {
+    "opaque_pixels": 769,
+    "matched": 769,
+    "mismatched": 0,
+    "unexplained": 0,
+    "bbox": [
+     164,
+     39,
+     196,
+     83
+    ]
+   }
+  },
+  "opaque_pixels": 1506,
+  "matched": 1506,
+  "mismatched": 0,
+  "unexplained": 0,
+  "screen_sha256": "8257d3cd74fe683d6fd5a4ab2280f74ca91c0fabd94be440fb3981d947715b7d",
+  "oam_sha256": "af31c0c8cf05b19a42e9d1e58ee7429fa6ba4590b85e740f671d833b4f37ebb9",
+  "vram_sha256": "0e1fc27ecde79f32b8eddb04ea00ed85e2fa4d9a932f3cbeea01c2444f7984ec",
+  "palette_sha256": "dd53ef8fd718ca814348e5763d09c8988e57e82d76f89a3db09c7719a80e1dfa",
+  "video_digest_status": "Unverified legacy EWRAM-only reads. The screen digest came from the framebuffer."
+ },
+ "shotgun": {
+  "frame_counter": 5744,
+  "state_word": "03000301",
+  "state_word_before": "03000000",
+  "hp_before": [
+   500,
+   500
+  ],
+  "hp_after": [
+   500,
+   470
+  ],
+  "oam_same_as_idle": true,
+  "navi_tiles_same_as_idle": true,
+  "obj_palette_same_as_idle": true,
+  "navi_frame_index": 0,
+  "note": "Historical HP observation. The old EWRAM-only read invalidates video-memory comparisons. Recheck those flags with the bus reader."
+ },
+ "alignment": "top-left OAM screen coordinates; no shift or scaling",
+ "comparison_region": "exactly the pixels where the decoded layer alpha is 255 (not a rectangle)",
+ "first_unexplained_difference": null,
+ "scope": "OBJ navi sprite layer only; BG1 HUD, BG2 field and full 240x160 scene are not reconstructed from the ROM here"
+}

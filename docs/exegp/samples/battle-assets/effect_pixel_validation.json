@@ -1,0 +1,69 @@
+{
+ "schema": "exegp-battle-assets-effect-pixel-validation-v1",
+ "checks": [
+  {
+   "name": "shotgun_hit_5925",
+   "frame": 5925,
+   "format": "record",
+   "opaque_pixels": 114,
+   "matched": 114,
+   "mismatched": 0,
+   "bbox": [
+    86,
+    39,
+    115,
+    70
+   ],
+   "capture": "seqA_06.png"
+  },
+  {
+   "name": "triple_needle_7065",
+   "frame": 7065,
+   "format": "record",
+   "opaque_pixels": 399,
+   "matched": 399,
+   "mismatched": 0,
+   "bbox": [
+    68,
+    37,
+    120,
+    71
+   ],
+   "capture": "effect7065.png"
+  },
+  {
+   "name": "charge_shot_8703",
+   "frame": 8703,
+   "format": "record",
+   "opaque_pixels": 350,
+   "matched": 344,
+   "mismatched": 6,
+   "bbox": [
+    31,
+    31,
+    92,
+    92
+   ],
+   "capture": "effect8703.png"
+  },
+  {
+   "name": "satellite3_7769",
+   "frame": 7769,
+   "format": "blocks",
+   "opaque_pixels": 1796,
+   "matched": 1796,
+   "mismatched": 0,
+   "bbox": [
+    160,
+    32,
+    207,
+    79
+   ],
+   "capture": "sat7769.png"
+  }
+ ],
+ "first_unexplained_difference": "charge shot 6 pixels: mosaic-bit entries; attributed to another layer",
+ "total_opaque": 2659,
+ "total_matched": 2653,
+ "total_mismatched": 6
+}

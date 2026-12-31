@@ -1,0 +1,1071 @@
+{
+ "schema": "exegp-battle-assets-animation-v1",
+ "navi": {
+  "200": {
+   "name": "ロックマン",
+   "group": 0,
+   "sub": 0,
+   "state_obj": "0x0200530C",
+   "script_table": "0x084406E4",
+   "token_table": "0x084436E4",
+   "script_count": 23,
+   "token_count": 37,
+   "scripts": [
+    [
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 1,
+      "count": 1
+     },
+     {
+      "token": 2,
+      "count": 1
+     },
+     {
+      "token": 3,
+      "count": 1
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     },
+     {
+      "token": 3,
+      "count": 1
+     },
+     {
+      "token": 2,
+      "count": 1
+     },
+     {
+      "token": 1,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 8,
+      "count": 4
+     },
+     {
+      "token": 9,
+      "count": 2
+     },
+     {
+      "token": 10,
+      "count": 2
+     },
+     {
+      "token": 9,
+      "count": 2
+     },
+     {
+      "token": 10,
+      "count": 2
+     },
+     {
+      "token": 9,
+      "count": 2
+     },
+     {
+      "token": 11,
+      "count": 4
+     },
+     {
+      "token": 12,
+      "count": 4
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 24,
+      "count": 2
+     },
+     {
+      "token": 25,
+      "count": 2
+     },
+     {
+      "token": 26,
+      "count": 2
+     },
+     {
+      "token": 25,
+      "count": 2
+     },
+     {
+      "token": 26,
+      "count": 3
+     },
+     {
+      "token": 25,
+      "count": 4
+     },
+     {
+      "token": 27,
+      "count": 4
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     },
+     {
+      "token": 17,
+      "count": 1
+     },
+     {
+      "token": 18,
+      "count": 1
+     },
+     {
+      "token": 17,
+      "count": 1
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 36,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 8,
+      "count": 6
+     },
+     {
+      "token": 9,
+      "count": 6
+     }
+    ],
+    [
+     {
+      "token": 4,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 4,
+      "count": 1
+     },
+     {
+      "token": 6,
+      "count": 1
+     },
+     {
+      "token": 5,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 7,
+      "count": 1
+     },
+     {
+      "token": 4,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 4,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 34,
+      "count": 1
+     },
+     {
+      "token": 35,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 34,
+      "count": 2
+     },
+     {
+      "token": 35,
+      "count": 2
+     },
+     {
+      "token": 4,
+      "count": 3
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 19,
+      "count": 3
+     },
+     {
+      "token": 20,
+      "count": 3
+     },
+     {
+      "token": 21,
+      "count": 3
+     }
+    ],
+    [
+     {
+      "token": 22,
+      "count": 3
+     },
+     {
+      "token": 23,
+      "count": 3
+     },
+     {
+      "token": 18,
+      "count": 3
+     },
+     {
+      "token": 17,
+      "count": 3
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 13,
+      "count": 8
+     },
+     {
+      "token": 14,
+      "count": 2
+     }
+    ],
+    [
+     {
+      "token": 15,
+      "count": 2
+     },
+     {
+      "token": 16,
+      "count": 10
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 28,
+      "count": 24
+     },
+     {
+      "token": 29,
+      "count": 3
+     }
+    ],
+    [
+     {
+      "token": 30,
+      "count": 3
+     },
+     {
+      "token": 31,
+      "count": 3
+     },
+     {
+      "token": 32,
+      "count": 3
+     },
+     {
+      "token": 33,
+      "count": 10
+     },
+     {
+      "token": 17,
+      "count": 2
+     },
+     {
+      "token": 18,
+      "count": 2
+     },
+     {
+      "token": 17,
+      "count": 2
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ]
+   ],
+   "tokens": [
+    {
+     "token": 0,
+     "pointer": 138688524,
+     "part_count": 5,
+     "record": 0
+    },
+    {
+     "token": 1,
+     "pointer": 138688584,
+     "part_count": 5,
+     "record": 1
+    },
+    {
+     "token": 2,
+     "pointer": 138688644,
+     "part_count": 5,
+     "record": 2
+    },
+    {
+     "token": 3,
+     "pointer": 138688704,
+     "part_count": 5,
+     "record": 3
+    },
+    {
+     "token": 4,
+     "pointer": 138688764,
+     "part_count": 5,
+     "record": 4
+    },
+    {
+     "token": 5,
+     "pointer": 138688824,
+     "part_count": 6,
+     "record": 5
+    },
+    {
+     "token": 6,
+     "pointer": 138688896,
+     "part_count": 6,
+     "record": 6
+    },
+    {
+     "token": 7,
+     "pointer": 138688968,
+     "part_count": 6,
+     "record": 7
+    },
+    {
+     "token": 8,
+     "pointer": 138689040,
+     "part_count": 4,
+     "record": 8
+    },
+    {
+     "token": 9,
+     "pointer": 138689088,
+     "part_count": 4,
+     "record": 9
+    },
+    {
+     "token": 10,
+     "pointer": 138689136,
+     "part_count": 4,
+     "record": 9
+    },
+    {
+     "token": 11,
+     "pointer": 138689184,
+     "part_count": 3,
+     "record": 10
+    },
+    {
+     "token": 12,
+     "pointer": 138689220,
+     "part_count": 4,
+     "record": 11
+    },
+    {
+     "token": 13,
+     "pointer": 138689268,
+     "part_count": 5,
+     "record": 12
+    },
+    {
+     "token": 14,
+     "pointer": 138689328,
+     "part_count": 8,
+     "record": 13
+    },
+    {
+     "token": 15,
+     "pointer": 138689424,
+     "part_count": 5,
+     "record": 14
+    },
+    {
+     "token": 16,
+     "pointer": 138689484,
+     "part_count": 5,
+     "record": 15
+    },
+    {
+     "token": 17,
+     "pointer": 138689544,
+     "part_count": 4,
+     "record": 16
+    },
+    {
+     "token": 18,
+     "pointer": 138689592,
+     "part_count": 4,
+     "record": 17
+    },
+    {
+     "token": 19,
+     "pointer": 138689640,
+     "part_count": 4,
+     "record": 18
+    },
+    {
+     "token": 20,
+     "pointer": 138689688,
+     "part_count": 5,
+     "record": 19
+    },
+    {
+     "token": 21,
+     "pointer": 138689748,
+     "part_count": 5,
+     "record": 20
+    },
+    {
+     "token": 22,
+     "pointer": 138689808,
+     "part_count": 6,
+     "record": 21
+    },
+    {
+     "token": 23,
+     "pointer": 138689880,
+     "part_count": 4,
+     "record": 22
+    },
+    {
+     "token": 24,
+     "pointer": 138689928,
+     "part_count": 5,
+     "record": 23
+    },
+    {
+     "token": 25,
+     "pointer": 138689988,
+     "part_count": 5,
+     "record": 24
+    },
+    {
+     "token": 26,
+     "pointer": 138690048,
+     "part_count": 5,
+     "record": 24
+    },
+    {
+     "token": 27,
+     "pointer": 138690108,
+     "part_count": 4,
+     "record": 25
+    },
+    {
+     "token": 28,
+     "pointer": 138690156,
+     "part_count": 5,
+     "record": 26
+    },
+    {
+     "token": 29,
+     "pointer": 138690216,
+     "part_count": 4,
+     "record": 27
+    },
+    {
+     "token": 30,
+     "pointer": 138690264,
+     "part_count": 6,
+     "record": 28
+    },
+    {
+     "token": 31,
+     "pointer": 138690336,
+     "part_count": 6,
+     "record": 29
+    },
+    {
+     "token": 32,
+     "pointer": 138690408,
+     "part_count": 6,
+     "record": 29
+    },
+    {
+     "token": 33,
+     "pointer": 138690480,
+     "part_count": 6,
+     "record": 29
+    },
+    {
+     "token": 34,
+     "pointer": 138690552,
+     "part_count": 4,
+     "record": 30
+    },
+    {
+     "token": 35,
+     "pointer": 138690600,
+     "part_count": 4,
+     "record": 30
+    },
+    {
+     "token": 36,
+     "pointer": 138690648,
+     "part_count": 1,
+     "record": 31
+    }
+   ]
+  },
+  "239": {
+   "name": "ノーマルナビ",
+   "group": 1,
+   "sub": 39,
+   "state_obj": "0x02005280",
+   "script_table": "0x08443168",
+   "token_table": "0x08455E08",
+   "script_count": 23,
+   "token_count": 30,
+   "scripts": [
+    [
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 6,
+      "count": 1
+     },
+     {
+      "token": 5,
+      "count": 1
+     },
+     {
+      "token": 4,
+      "count": 1
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     },
+     {
+      "token": 4,
+      "count": 1
+     },
+     {
+      "token": 5,
+      "count": 1
+     },
+     {
+      "token": 6,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 1,
+      "count": 4
+     },
+     {
+      "token": 2,
+      "count": 2
+     },
+     {
+      "token": 20,
+      "count": 2
+     },
+     {
+      "token": 2,
+      "count": 2
+     },
+     {
+      "token": 20,
+      "count": 2
+     },
+     {
+      "token": 2,
+      "count": 2
+     },
+     {
+      "token": 1,
+      "count": 4
+     },
+     {
+      "token": 3,
+      "count": 4
+     },
+     {
+      "token": 0,
+      "count": 8
+     }
+    ],
+    [
+     {
+      "token": 8,
+      "count": 2
+     },
+     {
+      "token": 21,
+      "count": 2
+     },
+     {
+      "token": 22,
+      "count": 2
+     },
+     {
+      "token": 21,
+      "count": 2
+     },
+     {
+      "token": 22,
+      "count": 3
+     },
+     {
+      "token": 21,
+      "count": 3
+     },
+     {
+      "token": 3,
+      "count": 4
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     },
+     {
+      "token": 3,
+      "count": 3
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 23,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 1,
+      "count": 6
+     },
+     {
+      "token": 2,
+      "count": 6
+     }
+    ],
+    [
+     {
+      "token": 7,
+      "count": 1
+     },
+     {
+      "token": 7,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 25,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 24,
+      "count": 2
+     },
+     {
+      "token": 27,
+      "count": 1
+     },
+     {
+      "token": 28,
+      "count": 1
+     },
+     {
+      "token": 27,
+      "count": 2
+     }
+    ],
+    [
+     {
+      "token": 7,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 7,
+      "count": 1
+     },
+     {
+      "token": 25,
+      "count": 1
+     },
+     {
+      "token": 24,
+      "count": 1
+     },
+     {
+      "token": 26,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 27,
+      "count": 1
+     },
+     {
+      "token": 28,
+      "count": 1
+     },
+     {
+      "token": 27,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 9,
+      "count": 3
+     },
+     {
+      "token": 10,
+      "count": 3
+     },
+     {
+      "token": 11,
+      "count": 3
+     }
+    ],
+    [
+     {
+      "token": 12,
+      "count": 6
+     },
+     {
+      "token": 3,
+      "count": 6
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 13,
+      "count": 8
+     },
+     {
+      "token": 14,
+      "count": 2
+     }
+    ],
+    [
+     {
+      "token": 15,
+      "count": 2
+     },
+     {
+      "token": 16,
+      "count": 10
+     }
+    ],
+    [
+     {
+      "token": 0,
+      "count": 1
+     }
+    ],
+    [
+     {
+      "token": 17,
+      "count": 24
+     },
+     {
+      "token": 18,
+      "count": 3
+     }
+    ],
+    [
+     {
+      "token": 19,
+      "count": 6
+     },
+     {
+      "token": 29,
+      "count": 10
+     },
+     {
+      "token": 3,
+      "count": 6
+     },
+     {
+      "token": 0,
+      "count": 1
+     }
+    ]
+   ],
+   "tokens": [
+    {
+     "token": 0,
+     "pointer": 138764024,
+     "part_count": 5,
+     "record": 0
+    },
+    {
+     "token": 1,
+     "pointer": 138764084,
+     "part_count": 3,
+     "record": 1
+    },
+    {
+     "token": 2,
+     "pointer": 138764120,
+     "part_count": 3,
+     "record": 2
+    },
+    {
+     "token": 3,
+     "pointer": 138764156,
+     "part_count": 5,
+     "record": 3
+    },
+    {
+     "token": 4,
+     "pointer": 138764216,
+     "part_count": 4,
+     "record": 4
+    },
+    {
+     "token": 5,
+     "pointer": 138764264,
+     "part_count": 5,
+     "record": 5
+    },
+    {
+     "token": 6,
+     "pointer": 138764324,
+     "part_count": 4,
+     "record": 6
+    },
+    {
+     "token": 7,
+     "pointer": 138764372,
+     "part_count": 5,
+     "record": 7
+    },
+    {
+     "token": 8,
+     "pointer": 138764432,
+     "part_count": 5,
+     "record": 8
+    },
+    {
+     "token": 9,
+     "pointer": 138764492,
+     "part_count": 5,
+     "record": 9
+    },
+    {
+     "token": 10,
+     "pointer": 138764552,
+     "part_count": 5,
+     "record": 10
+    },
+    {
+     "token": 11,
+     "pointer": 138764612,
+     "part_count": 5,
+     "record": 11
+    },
+    {
+     "token": 12,
+     "pointer": 138764672,
+     "part_count": 5,
+     "record": 12
+    },
+    {
+     "token": 13,
+     "pointer": 138764732,
+     "part_count": 4,
+     "record": 13
+    },
+    {
+     "token": 14,
+     "pointer": 138764780,
+     "part_count": 8,
+     "record": 14
+    },
+    {
+     "token": 15,
+     "pointer": 138764876,
+     "part_count": 6,
+     "record": 15
+    },
+    {
+     "token": 16,
+     "pointer": 138764948,
+     "part_count": 6,
+     "record": 16
+    },
+    {
+     "token": 17,
+     "pointer": 138765020,
+     "part_count": 5,
+     "record": 17
+    },
+    {
+     "token": 18,
+     "pointer": 138765080,
+     "part_count": 5,
+     "record": 18
+    },
+    {
+     "token": 19,
+     "pointer": 138765140,
+     "part_count": 6,
+     "record": 19
+    },
+    {
+     "token": 20,
+     "pointer": 138765212,
+     "part_count": 3,
+     "record": 2
+    },
+    {
+     "token": 21,
+     "pointer": 138765248,
+     "part_count": 5,
+     "record": 8
+    },
+    {
+     "token": 22,
+     "pointer": 138765308,
+     "part_count": 5,
+     "record": 8
+    },
+    {
+     "token": 23,
+     "pointer": 138765368,
+     "part_count": 1,
+     "record": 20
+    },
+    {
+     "token": 24,
+     "pointer": 138765380,
+     "part_count": 5,
+     "record": 21
+    },
+    {
+     "token": 25,
+     "pointer": 138765440,
+     "part_count": 5,
+     "record": 22
+    },
+    {
+     "token": 26,
+     "pointer": 138765500,
+     "part_count": 5,
+     "record": 7
+    },
+    {
+     "token": 27,
+     "pointer": 138765560,
+     "part_count": 5,
+     "record": 7
+    },
+    {
+     "token": 28,
+     "pointer": 138765620,
+     "part_count": 5,
+     "record": 7
+    },
+    {
+     "token": 29,
+     "pointer": 138765680,
+     "part_count": 6,
+     "record": 19
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "schema": "exegp-battle-assets-effect-validation-v2",
+ "status": "verified",
+ "effects": [
+  {
+   "name": "Shotgun hit (chip 4)",
+   "frame": 5925,
+   "descriptor": "0x083C7CE0",
+   "tile_source": "0x083C7F50",
+   "palette": "ROM 0x083C7D30 (bank 2)",
+   "oam_entries": 4,
+   "opaque": 114,
+   "matched": 114,
+   "mismatched": 0,
+   "note": "The comparison covers entries 1 through 4 only. Entry 0 uses bank 6 and is excluded."
+  },
+  {
+   "name": "Triple Needle (chip 52)",
+   "frame": 7065,
+   "descriptor": "0x083DDA84",
+   "tile_source": "0x083DDA98",
+   "palette": "block+12 / ROM bank 2",
+   "oam_entries": 6,
+   "opaque": 399,
+   "matched": 399,
+   "mismatched": 0
+  },
+  {
+   "name": "Charge Shot (navi attack)",
+   "frame": 8703,
+   "descriptor": "0x083FB7A4",
+   "tile_source": "0x083FCD84",
+   "palette": "ROM 0x083C7D30 (bank 2)",
+   "oam_entries": 5,
+   "opaque": 350,
+   "matched": 344,
+   "mismatched": 6,
+   "mismatch_pixels": [
+    [
+     48,
+     90
+    ],
+    [
+     56,
+     90
+    ],
+    [
+     56,
+     91
+    ],
+    [
+     56,
+     92
+    ],
+    [
+     74,
+     88
+    ],
+    [
+     81,
+     88
+    ]
+   ],
+   "mismatch_cause": "both covering OAM entries set the mosaic bit; no mosaic size reduced the difference; attributed to another layer at those points"
+  },
+  {
+   "name": "Satellite 3 set (chip 68)",
+   "frame": 7769,
+   "descriptor": "0x084268B4 (palette only)",
+   "format": "direct 0x160-byte block uploads",
+   "tile_sources": [
+    "0x083D9028",
+    "0x08426E48",
+    "0x083D9188",
+    "0x08426FA8",
+    "0x083D92E8",
+    "0x08427108",
+    "0x083D9448",
+    "0x08427268",
+    "0x084273C8",
+    "0x08427528",
+    "0x08427688",
+    "0x084277E8",
+    "0x08427948",
+    "0x08427AA8",
+    "0x08427C08",
+    "0x08427D68"
+   ],
+   "palette": "0x08427EBC + 12",
+   "oam_entries": 13,
+   "opaque": 1796,
+   "matched": 1796,
+   "mismatched": 0
+  }
+ ],
+ "first_unexplained_difference": "6 pixels in the Charge Shot effect frame (8703)",
+ "note": "Only the effect OAM entries are compared here; the navi entries are excluded from the counts.",
+ "non_attack_effect": {
+  "name": "Recovery 50 (chip 119)",
+  "frame": 7255,
+  "hp_before": [
+   470,
+   410
+  ],
+  "hp_after": [
+   470,
+   460
+  ],
+  "visible_oam_before": 10,
+  "visible_oam_after": 10,
+  "obj_tile_hash_changed": false,
+  "result": "negative: no OBJ sprite found for the heal",
+  "status": "measured"
+ },
+ "format_note": "Two effect tile formats: 20-byte descriptor record (Shotgun, Triple Needle, Charge Shot) and direct 0x160-byte block upload (Satellite 3)."
+}

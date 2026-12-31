@@ -1,0 +1,22 @@
+{
+ "schema": "exegp-battle-assets-effect-validation-v1",
+ "effect": "R4-S01 first Shotgun hit (chip 4), frame 5925",
+ "capture": "seqA_06.png, frameCounter 5925",
+ "tile_record": "0x083C7CE0",
+ "tile_source": "0x083C7F50",
+ "tile_bank_matches_vram": true,
+ "palette_banks": [
+  "ROM 0x083C7D30 (bank 2)"
+ ],
+ "oam_entries": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "opaque_pixels": 114,
+ "matched": 114,
+ "mismatched": 0,
+ "first_unexplained_difference": null,
+ "note": "Captured entries 1 through 4 use bank 2. Entry 0 uses bank 6 and is excluded. The static OAM table remains unknown."
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "exegp-battle-assets-effect-leads-v1",
+ "status": "unverified",
+ "items": [
+  {
+   "frame": 7065,
+   "context": "R4-S01 Triple Needle episode, state 03000301, HP 470/410",
+   "visible_oam_count": 15,
+   "extra_entries": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "oam_a0_a1_a2": [
+    [
+     4147,
+     65,
+     9672
+    ],
+    [
+     4131,
+     16457,
+     9634
+    ],
+    [
+     20531,
+     73,
+     9608
+    ],
+    [
+     4154,
+     24649,
+     9634
+    ],
+    [
+     20530,
+     16473,
+     9476
+    ],
+    [
+     20530,
+     16473,
+     9472
+    ]
+   ],
+   "tile_first_rom_matches": [
+    "0x83de3d8",
+    "0x83de1b8",
+    "0x83de118",
+    "0x83de1b8",
+    "0x83ddb18",
+    "0x804e036"
+   ],
+   "note": "three 0x160-byte chunks to OBJ tiles 0x180/0x1a0/0x1c0; descriptor record/cluster still unresolved; no pixel validation",
+   "upload_log": [
+    "083DE018 -> 06013000 (0x58 words, 0x160 bytes)",
+    "083DE178 -> 06013400 (0x58 words, 0x160 bytes)",
+    "083DE2D8 -> 06013800 (0x58 words, 0x160 bytes)"
+   ],
+   "upload_frame_window": "frame 7065 Triple Needle effect capture"
+  },
+  {
+   "frame": 13587,
+   "context": "post mini-bomb window",
+   "queue_record": "0x083C6B28",
+   "fields": [
+    "0x208",
+    "0x80",
+    "0x210040",
+    "0x27c",
+    "0x20"
+   ],
+   "tile_base": "0x108",
+   "tile_match": "4/4 tiles match VRAM at base 0x108",
+   "note": "record loaded by queue to 0x12100 (OBJ tile 0x108); no visible OAM entry in this frame uses tile index 0x108 -> next-frame or OAM-animation lead; unvalidated"
+  }
+ ]
+}

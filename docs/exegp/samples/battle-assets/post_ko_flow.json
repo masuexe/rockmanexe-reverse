@@ -1,0 +1,28 @@
+{
+ "schema": "exegp-battle-assets-post-ko-flow-v1",
+ "status": "measured-partial",
+ "states": [
+  [
+   15028,
+   "04010301"
+  ],
+  [
+   15821,
+   "04020606"
+  ],
+  [
+   15943,
+   "04020608"
+  ],
+  [
+   16126,
+   "0402060a"
+  ]
+ ],
+ "notes": [
+  "04010301: KO state; no input leaves it there for 400+ frames",
+  "press 13 more units -> 04020606: visible OAM 10 -> 5, navi token fields 0, screen = バスティングレ",
+  "then 04020608, 0402060a with more A presses",
+  "no victory/defeat navi animation found yet"
+ ]
+}
