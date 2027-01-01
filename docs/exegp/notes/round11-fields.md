@@ -64,3 +64,46 @@ the setter frame says nothing about later phase damage. The field
 checks at 0x0802F694 and following, including the field-6 branch at
 0x0802F812, need separate timing and KO tests. Stop after the three
 selected pairs. No field tick is included here.
+
+## Sword failure on holes
+
+Verified 2027-01-01 in mGBA on A89J. Use the opening in
+`scripts/exegp_round17_capture.py` with seed 0x3F52. At frame 2419
+install Navi 200 on each side, nine copies of chip 177 on the left,
+nine copies of chip 1 with SP set to 1 on the right, and R/L 4/9
+on both sides. Change only 0x0200B82D between trials. This isolates
+the field check without reloading the background. Press B on frame
+2420 (+0) and release for the remaining frames. The left route is
+1, 4, 8. Slot 1 spends 140 SP at +270 in both trials.
+
+| Field | Target HP at +270 | Attacker and sound sequence |
+|---|---|---|
+| 0 | 500 → 350 | SFX 152 at +332, body OBJ x moves from 45 to 99 by +340, SFX 129 at +351 and 118 at +405 |
+| 5 | 500 → 500 | Body stays at (45, 52). SFX 108 at +333, then an overhead purple burst with an exclamation mark. No advance, slash or shield. |
+
+The mark is one 32×32 OBJ in palette bank 2 at (76, 22), or
+(133, 22) with the decks and SP adjustment reversed. It is visible
+for 30 frames, +335 through +364 inclusive. The large pose (OBJ tile
+256) appears at +335–336 and +339–340. The small pose (tile 384)
+appears at +337–338 and stays from +341 through +364. The OBJ is gone
+at +365. Sound IDs come from matching the active player header in
+the player table at 0x08160604 to the song table at 0x08160658.
+
+The two poses share a graphics record in category 2, sub-ID 26
+(also indexed under category 8). Script 0 plays poses 0, 1, 0, 1
+for two frames each. The final pose stays on screen beyond the
+eight scripted frames. On A89J, the four 128-byte rows per pose in
+OBJ VRAM, spaced 1024 bytes apart, match the contiguous source data
+at 0x083D6424 and 0x083D6624. Visible palette entries match 0x083D6824.
+
+| ROM | Script 0 | Pose table | Graphics record |
+|---|---|---|---|
+| A89J | 0x083B97B8 | 0x083BC73C | 0x083D6410 |
+| A89E | 0x083A8E58 | 0x083ABDDC | 0x083C5A58 |
+
+A89E has matching script, tiles and palette. Frame timing was tested
+only on A89J. Chips 23 and 179 also produced the mark and SFX 108.
+Putting AirShoes (125) in slot 4 with 1 SP did not help the first
+sword. With 125 in slot 1 at catalog SP and 177 in slot 4, AirShoes
+activated at +270, then the sword reduced HP from 500 to 350 at +672
+on field 5. SFX 152 and 129 followed at +753 and +772.

@@ -448,7 +448,9 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x083B9364	A89J	table	gTextGroupTable2	-	verified	docs/exegp/notes/text-groups.md	Text group table 2: record 0x083B96A0 points at the codes
 0x083B94D4	A89J	table	gTextListStart	-	verified	docs/exegp/notes/text-tables.md	The start of the list that entry 2 of the master text table points at
 0x083B96A4	A89J	table	gAlphabetTable	-	verified	docs/exegp/notes/alphabet.md	The alphabet/code list
+0x083C5A58	A89E	table	BattleExclamationGraphics	20 bytes	verified	docs/exegp/notes/round11-fields.md	Category 2 sub-ID 26, two poses of the overhead exclamation mark for a sword blocked on holes
 0x083CD0CC	A89E	table	NeedlesGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Needles OBJ descriptor with embedded palette reference
+0x083D6410	A89J	table	BattleExclamationGraphics	20 bytes	verified	docs/exegp/notes/round11-fields.md	Category 2 sub-ID 26, two poses of the overhead exclamation mark for a sword blocked on holes
 0x083EADEC	A89E	table	ChargeGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Charge OBJ descriptor with separate palette
 0x083F2854	A89J	table	RockCubeGuardianVfxDesc	20B 0x21	verified	docs/exegp/notes/full-battle-engine-and-assets.md	56x56 OBJ sheet (2 pals; US 0x083E1E9C): 32x32 RockCube at (0,0) and 24x32 calm Guardian statue at (32,0)
 0x083F4B18	A89J	table	AngryGuardianVfxDesc	20B 0x21	verified	docs/exegp/notes/full-battle-engine-and-assets.md	88x64 OBJ sheet (US 0x083E4160): two 32x32 electrified counter Guardian/Ojizousan frames at (0,0) and (0,32)
