@@ -148,3 +148,50 @@ With normal HP and zero accuracy in the nine right program records,
 the attack misses. The left sprite moves from OAM x=45 to x=25 for
 +338 through +366, rises from y=52 to y=47 near the middle and returns
 by +369. No separate MISS badge appears.
+
+## Manual draw speed and deletion sequence
+
+Measured 2027-01-01 on A89J in libmgba 0.10.2, using the opening above
+with 200 vs 200, nine Cannons and R/L 4/9 per side. The frame timings
+below use the first frame of scene 4 as zero for the deck and the
+first white frame of the lethal hit as zero for deletion.
+
+With 500 HP, pulse A at opening +100 to enter the deck at +115 in
+manual mode. In a separate run pulse only B at opening +0 to enter
+at +33 in automatic mode. Read the M4A player header and clock at
+offsets 0 and 12 via 0x08160604, matching headers against 0x08160658.
+The clock restarts even on successive calls for the same sound.
+
+| Mode | SFX 114 restarts | Close SFX 163 | First turn banner frame |
+|---|---|---|---|
+| Manual | 19, 42, 65, 88 | A at 165 | 182 |
+| Automatic | 9, 21, 32, 44 | 73 | 83 |
+
+The automatic draw advances about twice as fast. Switching back to
+manual with B at opening +60 shifts the last two ticks to 38 and 61.
+In manual mode an A pulse at deck +60 does not dismiss the deck.
+A at +90 advances to the banner at +107. In automatic mode A at +44
+advances to the banner at +54.
+
+For deletion, set both Navi HP to 10 and pulse B at opening +0.
+Right Cannon hits left at +350. The first damage pose sequence returns
+to idle at hit +22. At +23 the digits show 60 and pose 8 returns. Pose
+9 holds from +29 to +63. The last white frame at +64 uses the idle
+pose. The Navi is absent from +65 onward.
+
+- From +24 through +59, category 3 sub-ID 6 plays at (60, 80) in OBJ
+  palette bank 4. Script 0 loops after 22 frames, so the expanding ring
+  and diagonal streaks restart at +46. The damage digits disappear with
+  the effect. The seven 192-byte rows at 0x06014000, stride 1024, match
+  the source at 0x0840F8E0. The palette matches 0x0840FE20.
+- Sound 127 starts at +63. The damage page starts at +68, static and
+  sound 167 at +106, the critical damage page at +110 and the logout
+  banner scene at +134. Scene 10 runs for 119 frames. Pressing B at
+  opening +462 holds the critical damage page for manual confirmation.
+- For the mirrored control set all right program SP to 1 before play.
+  The ring now starts at x=181 on the right. The 36-frame duration and
+  three-frame gap from effect removal to sound 127 are unchanged.
+
+A89E has the same graphics and looping script. Its graphics record
+and script are at 0x083FE254 and 0x083F7224. The corresponding A89J
+addresses are 0x0840F8CC and 0x0840889C. Only A89J was timed here.

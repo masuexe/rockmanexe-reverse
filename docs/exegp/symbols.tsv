@@ -454,6 +454,8 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x083EADEC	A89E	table	ChargeGraphics	20 bytes	verified	docs/exegp/notes/regional-graphics.md	Charge OBJ descriptor with separate palette
 0x083F2854	A89J	table	RockCubeGuardianVfxDesc	20B 0x21	verified	docs/exegp/notes/full-battle-engine-and-assets.md	56x56 OBJ sheet (2 pals; US 0x083E1E9C): 32x32 RockCube at (0,0) and 24x32 calm Guardian statue at (32,0)
 0x083F4B18	A89J	table	AngryGuardianVfxDesc	20B 0x21	verified	docs/exegp/notes/full-battle-engine-and-assets.md	88x64 OBJ sheet (US 0x083E4160): two 32x32 electrified counter Guardian/Ojizousan frames at (0,0) and (0,32)
+0x083FE254	A89E	table	BattleNaviDeletionGraphics	20 bytes	verified	docs/exegp/notes/action-plan-input.md	Category 3 sub-ID 6 graphics for the looping ring and rays on Navi deletion
+0x0840F8CC	A89J	table	BattleNaviDeletionGraphics	20 bytes	verified	docs/exegp/notes/action-plan-input.md	Category 3 sub-ID 6 graphics for the looping ring and rays on Navi deletion
 0x08415D50	A89E	data	SatelliteTiles	8 x 0x160 bytes	verified	docs/exegp/notes/regional-graphics.md	Satellite OBJ tile rows
 0x08416844	A89E	data	SatellitePaletteBlock	12-byte header + palette	verified	docs/exegp/notes/regional-graphics.md	Satellite OBJ palette at block +12
 0x0841FED0	A89E	table	BattleRibbonBanners	11 x 20B	verified	docs/exegp/notes/full-battle-engine-and-assets.md	US copy of BattleRibbonBanners at JP 0x08431548
