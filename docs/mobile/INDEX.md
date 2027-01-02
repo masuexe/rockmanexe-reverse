@@ -11,6 +11,7 @@ Target titles (NTT DoCoMo DoJa / i-mode Java ME):
 1. **Formats, ScratchPad TOC, Audio & Capcom i-mode Protocol**:
    - [formats-and-protocol.md](formats-and-protocol.md) — `.sp` binary TOC, `sdat` PK chunks, CP932 text tables, MFi2/MFi3/MFi5 (Yamaha MA-3/MA-5), Capcom HTTP endpoints (`dataget.php`, `isr.php`, `iexe_score.php`)
    - [Sprite tables and panel coordinates](notes/sprite-tables.md) covers entry 0, motion layers, mirrored placement and the static panel pass.
+   - [Program slots and modifiers](notes/navicust.md) covers program data, equipment capacity, element selection, battle effects and stat recalculation.
    - [PoN player updates](notes/pon-player-updates.md) covers movement checks, buster release, queued fire and recovery after a normal hit.
    - [PoN straight shots and damage](notes/pon-shot-contacts.md) covers projectile timing, level scaling, flinch and deletion.
    - [PoN folders and selection](notes/pon-folders.md) records folder limits, draw order, advances and sword reach.
