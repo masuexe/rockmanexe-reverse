@@ -26,3 +26,4 @@ Primary address baselines:
 
 ## Topic Notes (`notes/`)
 - [notes/slashcross-acharge-sonicboom.md](notes/slashcross-acharge-sonicboom.md) — SlashCross A-charge (`action 0x41`), 19-entry SonicBoom descriptor table (`T3 #0x96`), OOB behavior & `sub 0x0B` stack quirk
+- [notes/drag-oob-form-change.md](notes/drag-oob-form-change.md) — Cross-game (EXE4/5/5DS/6) forced-movement (drag) OOB via turn-transition form changes, `arrived()` asymmetry, clear masks, EXE5DS fix, MagCoil `+y` OOB & recovery

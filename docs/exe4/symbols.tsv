@@ -3,6 +3,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x02037AB0	B4WE	ram	gBattlePanelsDrawEnabled	u8	verified	docs/exe4/notes/tournament-intro.md	Non-zero enables BG2 battle panel drawing; kept 0 during tournament intro until Effect #2 variant 0 flash
 0x08007464	B4WE	fn	BattleModeIntro	r5=battle_state	verified	docs/exe4/notes/tournament-intro.md	Battle intro state; checks BattleSettings[+6]&0x20 to spawn Effect #2 variant 4 (tournament) vs 7 (normal) and defers HUD setup
 0x0800A244	B4WE	fn	CollectSideFrontPanels	r0=side,r2=need,r3=forbid,r7=out -> r0=count	verified	docs/exe4/notes/boybomb.md	Tests only the first owned panel in each row from the far edge, packing accepted coordinates into bytes
+0x0800ADDC	B4WJ	fn	battle_coord_crossed_target	r0=new,r1=old,r2=target->r0=bool	verified	docs/exe6/notes/drag-oob-form-change.md	Half-open arrival check shared with EXE5/6; causes +x/+y drag OOB when Soul/DarkSoul start snaps old==target without clearing 0x00100000
 0x0800FCDE	B4WE	fn	TournamentNaviEntryDispatch	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Tournament battle Navi entry action 0 jump-table dispatcher (phases 0x0800FCFC, 0x0800FD80, 0x0800FDB0)
 0x0800FCFC	B4WE	fn	TournamentNaviSilhouetteInit	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Hides normal Navi sprite (flags&=~2) and snapshots static frame-0 OAM parts + tiles via 0x080019D0 into [r5+0x4C] for frozen green hologram display
 0x0800FD80	B4WE	fn	TournamentNaviSilhouetteUpdate	r5=obj	verified	docs/exe4/notes/tournament-intro.md	Hides normal Navi sprite while intro_bits&1==0 and draws neon-green hologram silhouette OAM parts via 0x080078A8(r2=2)
@@ -47,6 +48,7 @@ addr	rom	kind	name	args_ret	status	note_ref	summary
 0x080EB138	B4WE	table	gNaviIdleController0	13 x ptr	verified	docs/exe4/navis.md	Controller 0: 13 times the button idle 0x080EEB38
 0x080EB16C	B4WE	table	gNaviIdleController1	13 x ptr	verified	docs/exe4/navis.md	Controller 1: 0x080EED48 for navi 0, then each story navi's decoder (0x080EF624 Roll to 0x080F5125)
 0x080EB1A0	B4WE	table	gNaviIdleController2	13 x ptr	verified	docs/exe4/navis.md	Controller 2, the operated mode: 13 times OperatedIdle
+0x080EB91C	B4WJ	fn	player_unison_start	r5=player	verified	docs/exe6/notes/drag-oob-form-change.md	Action 0x0D Soul/DarkSoul Unison start (runs before 0x00100000 drag check): snaps at 0x080EB970 without clearing 0x00100000 -> OOB
 0x080EB9BB	B4WE	table	CannonProjectileMap	u8[]	verified	docs/exe3/notes/cannon-hit-reactions.md	Cannon, HiCannon and M-Cannon all select projectile row 1
 0x080EED7C	B4WE	fn	OperatedIdle	(r5=actor)->void	verified	docs/exe4/navis.md	The operated mode's idle, every navi's; calls OperatedCommand at 0x080EEEE8, 0x080EF000, 0x080EF23E, 0x080EF300 and 0x080EF462
 0x08106AF6	B4WE	fn	MenuDrawChipCardDamage	r0=chip_data,r9=is_formula	verified	-	Overworld/library chip card damage draw: flags&0x12==0 draws nothing; flags&0x10 or r9!=0 (damage>999) draws ??? (0xAAA); else BCD damage

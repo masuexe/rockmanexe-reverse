@@ -1,5 +1,9 @@
 addr	rom	kind	name	args_ret	status	note_ref	summary
+0x0800ED04	BR6J	fn	battle_coord_crossed_target	r0=new,r1=old,r2=target->r0=bool	verified	docs/exe6/notes/drag-oob-form-change.md	Half-open arrival check: (new<target<=old) if new<=old else (old<target<=new); causes +x/+y drag OOB when old==target
 0x08010CE0	BR6E	fn	MenuGetSpChipBaseDamage	r0=chip_id	verified	-	Returns SP navi chip menu base damage from 0x08020E54 (step 10) for damage>=1001
+0x08015C2C	BR6J	fn	player_beast_expire_revert	r5=player	verified	docs/exe6/notes/drag-oob-form-change.md	Beast Out / Cross Beast expiry revert: snaps to target center, clears 0x80001440 (omits 0x00100000 drag bit -> OOB)
+0x08015EFA	BR6J	fn	player_transform_clear_flags	r5=player	verified	docs/exe6/notes/drag-oob-form-change.md	Shared active transform helper (Cross/Beast/CrossBeast/BeastOver): clears 0x80111C40 (includes 0x00100000) and snaps to target center (also rescues OOB)
+0x08017F22	BR6J	fn	player_drag_move_update	r5=player	verified	docs/exe6/notes/drag-oob-form-change.md	Forced-movement (drag) step update on X/Y calling battle_coord_crossed_target and extending steps on ice (type 7) for non-Aqua targets
 0x0801ABB8	BR6E	fn	VirusDamageIntake	-	verified	docs/exe3/notes/cannon-hit-reactions.md	Virus path masks hit modifiers with 0x3C, ignoring Cannon flinch and flash bits
 0x0801AC6C	BR6E	fn	PlayerDamageIntake	-	verified	docs/exe3/notes/cannon-hit-reactions.md	Player path processes separate flinch and flash requests for modifier 0x03
 0x080C4C84	BR6E	data	CannonProjectileRow	12 bytes	verified	docs/exe3/notes/cannon-hit-reactions.md	Projectile row 1 has hit modifier flags 0x03 at byte +2
