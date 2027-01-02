@@ -32,3 +32,9 @@ CpCanvas.SkillRun resets attack and charge to 1, Mega capacity to 5 and Giga cap
 - BtSet at 1619 / 1387 computes the initial hand from 5 plus the Custom bonuses and caps it at 10 / 8. BattleMain at 4311 / 4243 computes the charge threshold as 42 minus five times the charge level. LoN adds 0, 5, 0, 5, 20, 10 or 10 according to form.
 - Rock.init at 204 / 184 starts attack 113 / 270 for the initial barrier and sets movement flags. Rock.Hit at 146 / 174 allows UnderShirt to leave 1 HP only if HP before this hit exceeded 1. See [PoN hit checks](pon-player-updates.md).
 - PoN BtSet at 78 sets sec_cha from program 15. LoN BattleMain at 2089 applies program 11 when leaving battle, recovering one tenth of max HP up to max HP. LoN program 24 extends [Trance](../pon-vs-lon-bytecode.md).
+
+## Contact and first Custom Screen
+
+- Rock.Hit at 69–108 / 103–142 deducts the incoming hit from the barrier and ends that hit without carrying excess damage over to HP. The initial attack uses pattern 69 / 92. Attack.HitExp at 368 / 378 copies parameter 11 (10 for these patterns) into Rock.bari. SuperArmor skips the hurt action while preserving the 30-update grace period on a flinching hit.
+- Rock.Check at 55 in both games bypasses the hole check with AirShoes. It does not change panel ownership.
+- PoN BattleTip at 3542–3656 consumes sec_cha on an empty ADD and redraws without starting the battle. Closing the initial selection clears it at 3815.
